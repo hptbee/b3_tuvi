@@ -1,0 +1,84 @@
+{
+ "schema": "b3.domain-activation-packages/1",
+ "id": "DAP-2026-11/v1",
+ "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+ "notAnAdoption": "Activates nothing. Writes no adoption record, pin, signature, authorizedBy, reviewer, approval or authorization. Simulated figures are SIMULATED_ADOPTION_TEST_ONLY and never production.",
+ "preparedBy": "Lead B (AI): Claude Opus 5.5 (claude-opus-5-5); Sonnet subagents (sonnet) for tooling; fresh Opus reviewers (opus)",
+ "baseline": "351d146acf614fba0ffb4a1d1d5e8e48bbd330b0",
+ "narrative": "docs/planning/DOMAIN_ACTIVATION_PACKAGES_2026-11.md",
+ "eolAdoption": {
+  "commit": "783bd7a64aaad07314aaf4a5b6ed8aecb40037d4",
+  "merge": "351d146acf614fba0ffb4a1d1d5e8e48bbd330b0",
+  "signingKeyFingerprint": "SHA256:y+6gI4CImqe/03gxLo7BxY6hgldsdaWUACr7nh1qkpk",
+  "githubVerification": { "verified": true, "reason": "valid" },
+  "localVerifier": { "rangeOnly": "VERIFIED_LOCALLY (exit 0)", "withMerge": "INCOMPLETE (exit 1; web-flow signature UNVERIFIED locally by design)", "allowedSignersSource": "agent-created from GitHub key list; demonstrates verifier behaviour, not an owner pin" },
+  "classification": "OWNER_SIGNED_KEY_ON_AGENT_HOST",
+  "oa0": "NOT_SATISFIED"
+ },
+ "spec": { "id": "M3-DFR/1", "path": "docs/planning/m3-domain-decisions.v1.json", "sha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a" },
+ "packages": [
+  {
+   "decision": "D-8", "contract": "MDC-D8/1", "decisionId": "M3-DFR-D8/1",
+   "reviewedContract": { "path": "docs/planning/M3_DECISION_CONTRACT_D8.md", "sha256": "52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0" },
+   "recordPath": "docs/planning/adoption/M3-D8.adoption.json",
+   "decisions": { "MDC-D8/1#D8-REG": ["S1", "S2"], "MDC-D8/1#D8-L-AGREE/2": ["S3"] },
+   "recommendedStatements": ["S1", "S2", "S3", "S4"],
+   "openDisputes": ["OQ-3", "OQ-4", "F1", "F4", "W1A-YEAR-PILLAR", "M3W2B-STEM-BRANCH-LIST", "OQ-5", "PVE withheld"],
+   "simulatedLifts": { "unapprovedProfile": { "MDC-D8/1#D8-REG": 16, "MDC-D8/1#D8-L-AGREE/2": 8 }, "simulatedR6": { "MDC-D8/1#D8-REG": 22, "MDC-D8/1#D8-L-AGREE/2": 18 } },
+   "productionLifts": 0
+  },
+  {
+   "decision": "D-1/D-6", "contract": "MDC-D1-D6/1", "decisionId": "M3-DFR-D1D6/1",
+   "reviewedContract": { "path": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md", "sha256": "cd41401076465f8d6f295ac71723ff2f5a3d3fbdc343a97ef2449d49cb7626b6" },
+   "recordPath": "docs/planning/adoption/M3-D1-D6.adoption.json",
+   "decisions": { "MDC-D1-D6/1#D1": ["S1", "S4"], "MDC-D1-D6/1#DN-COMBINED": ["S1", "S2"], "MDC-D1-D6/1#D6": ["S3"] },
+   "requires": { "MDC-D1-D6/1#DN-COMBINED": ["MDC-D1-D6/1#D1"] },
+   "recommendedStatements": ["S1", "S3", "S4"],
+   "ownerChoice": "S2 (DN-COMBINED)",
+   "additionalPrerequisite": "R6 approval record for w2-iztro-juan2 v1 (f5bfb1c5...99555), decisionRef Q-BR-04, >=2 real reviewers, covers INF-W2-FOLD-01",
+   "openDisputes": ["B10D18", "B4D08", "AI reviewer counts toward R6?", "AM-DAY-NIGHT", "J2 conflicts invisible to regex"],
+   "simulatedLifts": { "unapprovedProfile": { "MDC-D1-D6/1#D1": 0, "MDC-D1-D6/1#DN-COMBINED": 2 }, "simulatedR6": { "MDC-D1-D6/1#D1": 31, "MDC-D1-D6/1#DN-COMBINED": 7 } },
+   "productionLifts": 0
+  },
+  {
+   "decision": "D-3", "contract": "MDC-D3/1", "decisionId": "M3-DFR-D3/1",
+   "reviewedContract": { "path": "docs/planning/M3_DECISION_CONTRACT_D3.md", "sha256": "5904e9906979c947230b28c2374a8300177bb92025b4fcf19a05b847812e5b95" },
+   "recordPath": "docs/planning/adoption/M3-D3.adoption.json",
+   "decisions": { "MDC-D3/1#L-10": ["S1", "S2", "S4"], "MDC-D3/1#D3-HUA-AGREE": ["S3"] },
+   "requires": { "MDC-D3/1#D3-HUA-AGREE": ["MDC-D3/1#L-10", "MDC-D8/1#D8-L-AGREE/2"] },
+   "recommendedStatements": ["S1", "S2", "S4"],
+   "conditionalStatement": "S3 only together with D-8 S3",
+   "openDisputes": ["庚 Khoa", "庚 Kỵ", "辛 Quyền", "壬 Khoa", "化X lexical reading (MARKER_IN_HOST/HOST_CARRIER)"],
+   "simulatedLifts": { "unapprovedProfile": { "MDC-D3/1#L-10": 3, "MDC-D3/1#D3-HUA-AGREE": 1 }, "simulatedR6": { "MDC-D3/1#L-10": 6, "MDC-D3/1#D3-HUA-AGREE": 1 } },
+   "productionLifts": 0
+  },
+  {
+   "decision": "D-8a", "contract": "MDC-D8A/1", "decisionId": "M3-DFR-D8A/1",
+   "reviewedContract": { "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md", "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29" },
+   "recordPath": "docs/planning/adoption/M3-D8A.adoption.json",
+   "decisions": { "MDC-D8A/1#D8A-SOLO": ["S1", "S2"] },
+   "recommendedStatements": ["S1", "S2"],
+   "openDisputes": ["co-host reading (REPLACE/DIRECTIONAL/ADD) unchosen", "calendar certainty is a caller input"],
+   "simulatedLifts": { "unapprovedProfile": { "MDC-D8A/1#D8A-SOLO": 15 }, "simulatedR6": { "MDC-D8A/1#D8A-SOLO": 24 } },
+   "productionLifts": 0
+  }
+ ],
+ "separate": { "contractSet": "D2-D4-D5-CONTRACTS/v1", "path": "docs/planning/d2-d4-d5-contracts.v1.json", "sha256": "be5604c4a06d15ec98bd9ee8c4528337434f6917d808ad2931080db9d582f826", "adoptionMechanism": "NONE" },
+ "d5TuanTrietScan": {
+  "kind": "engine scan, sample (60 years x 12 months x 8 days x 12 hours x 2 genders), default school profile only",
+  "casts": 138240, "tuTucNoMainStar": 20736, "tuTucNoMainStarWithTuanOrTrietFlag": 6336,
+  "rMainAndRSectionEmpty": 3792, "ofWhichTuanOrTriet": 1139,
+  "minNonMarkerStarsInTuTuc": 2, "markersInPalaceStars": 0,
+  "d5S1Trigger": { "NO_MATCH": 117504, "UNRESOLVED_D5_TRIGGER_READING_DISAGREES": 20736, "MATCH": 0, "D5_MARKER_READING_OPEN": 0 },
+  "options": ["T-0 keep open", "T-1 markers are not stars", "T-2 markers are stars", "T-3 school-scoped"],
+  "ruling": "NONE"
+ },
+ "findings": [
+  { "id": "G-1", "severity": "CRITICAL", "kind": "governance", "summary": "OA-0 not satisfied: owner signing key, its allowed-signers pin, default signing config and hptbee token reachable from the agent account" },
+  { "id": "G-2", "severity": "HIGH", "kind": "procedure conflict", "summary": "oa1-adapter refuses records/pins landed via web-flow merge; OD_M1 section 4 prescribes merge commits" },
+  { "id": "G-3", "severity": "MEDIUM", "kind": "owner-facing", "summary": "adoption record is one-shot per contract version" },
+  { "id": "G-4", "severity": "MEDIUM", "kind": "operational", "summary": "after a pin, any non-owner-signed authority.js commit permanently closes every record pinned before it; recovery needs a new contract version or a history rewrite" },
+  { "id": "G-5", "severity": "MEDIUM", "kind": "tooling", "status": "FIXED", "summary": "eol-correction-readiness reported NOT_READY and 5 tests failed after the owner applied the correction" },
+  { "id": "G-6", "severity": "LOW", "kind": "latent engineering", "summary": "d5S1Trigger reads markers from palace.stars; engine uses isTuan/isTriet flags" }
+ ]
+}

@@ -218,14 +218,19 @@ export function prepareV3Unit(input, registry) {
     return freeze({ valid: true, errors: [], handle });
 }
 
-/** Internal caller supplies an engine-cast normalized chart, never an HTTP/client chart or indexes. */
+/** Supported engine revisions, each bound to the normalized chart format version it produces. */
+export const V3_ENGINE_REVISIONS = Object.freeze({ 'b3-normalized-natal-v1': Object.freeze({ chartVersion: 1 }) });
+
+/** Internal caller supplies an engine-cast normalized chart, never an HTTP/client chart or indexes.
+ *  The engine revision must be in the supported engine table and match the chart's normalized format version, fail-closed. */
 export function prepareV3Chart(input, ref) {
     const c = snapshot(input), r = snapshot(ref);
     const errors = [], keys = ['engineVersion', 'schoolId', 'calendarConvention', 'brightnessProfile', 'tuHoaTable', 'chuMenhBy', 'hourBranch'];
     if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
     if (errors.length) return freeze({ valid: false, errors, handle: null });
     const chart = c.value, chartRef = r.value;
-    if (!chart || chart.ok !== true || typeof chartRef.engineVersion !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(chartRef.engineVersion)
+    if (!chart || chart.ok !== true || typeof chartRef.engineVersion !== 'string' || !Object.hasOwn(V3_ENGINE_REVISIONS, chartRef.engineVersion)
+        || chart.version !== V3_ENGINE_REVISIONS[chartRef.engineVersion].chartVersion
         || chartRef.schoolId !== DEFAULT_SCHOOL.id || chart.schoolId !== chartRef.schoolId
         || chartRef.calendarConvention !== 'b3-vietnamese-utc7/v1' || chartRef.brightnessProfile !== null
         || chartRef.tuHoaTable !== 'RUNTIME_ENGINE' || chartRef.chuMenhBy !== DEFAULT_SCHOOL.chuMenhBy

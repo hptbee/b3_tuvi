@@ -1,5 +1,5 @@
 // The gate for the M3 domain decisions (M3-DFR/1). Pure: texts in, an opaque capability and a public report out. No fs, no environment,
-// no clock (the caller passes `now`), no flag. Style follows backend/src/knowledge/attestation/policyAdoption.js.
+// no clock (the caller passes `now`), no flag. Style follows the owner policy-adoption gate (policyAdoption.js).
 //
 // A decision is ACTIVE only when ALL of these hold:
 //   1. an owner adoption record exists at docs/planning/adoption/<M3-D8|M3-D1-D6|M3-D3|M3-D8A>.adoption.json (a .proposed.json file or a
