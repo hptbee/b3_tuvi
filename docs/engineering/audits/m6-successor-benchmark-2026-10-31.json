@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "b3.m6-successor-benchmark/1",
+  "baselineSha": "e30e09876124a6d9d4316237453deaacecfef857",
+  "dirtyWorktree": true,
+  "node": "v22.23.2",
+  "platform": "win32",
+  "architecture": "x64",
+  "sequential": {
+    "initializationMs": 40612.29,
+    "initializationPhases": {
+      "coldLegacyMs": {
+        "n": 1,
+        "mean": 16226.34,
+        "p50": 16226.34,
+        "p95": 16226.34,
+        "max": 16226.34
+      },
+      "coldM3Ms": {
+        "n": 1,
+        "mean": 24335,
+        "p50": 24335,
+        "p95": 24335,
+        "max": 24335
+      },
+      "coldM5Ms": {
+        "n": 1,
+        "mean": 12.89,
+        "p50": 12.89,
+        "p95": 12.89,
+        "max": 12.89
+      },
+      "runtimeFingerprintMs": {
+        "n": 1,
+        "mean": 37.65,
+        "p50": 37.65,
+        "p95": 37.65,
+        "max": 37.65
+      }
+    },
+    "cohorts": [
+      {
+        "charts": 1,
+        "actualWallMs": 1082.78,
+        "phases": {
+          "castAndDigestMs": {
+            "n": 1,
+            "mean": 6.73,
+            "p50": 6.73,
+            "p95": 6.73,
+            "max": 6.73
+          },
+          "prepareMs": {
+            "n": 1,
+            "mean": 13.99,
+            "p50": 13.99,
+            "p95": 13.99,
+            "max": 13.99
+          },
+          "aggregateMs": {
+            "n": 1,
+            "mean": 690.46,
+            "p50": 690.46,
+            "p95": 690.46,
+            "max": 690.46
+          },
+          "projectMs": {
+            "n": 1,
+            "mean": 137.06,
+            "p50": 137.06,
+            "p95": 137.06,
+            "max": 137.06
+          },
+          "validateMs": {
+            "n": 1,
+            "mean": 217.75,
+            "p50": 217.75,
+            "p95": 217.75,
+            "max": 217.75
+          },
+          "lookupAllMs": {
+            "n": 1,
+            "mean": 1.46,
+            "p50": 1.46,
+            "p95": 1.46,
+            "max": 1.46
+          },
+          "serializeMs": {
+            "n": 1,
+            "mean": 14.91,
+            "p50": 14.91,
+            "p95": 14.91,
+            "max": 14.91
+          }
+        },
+        "bytes": {
+          "n": 1,
+          "mean": 2963274,
+          "p50": 2963274,
+          "p95": 2963274,
+          "max": 2963274
+        },
+        "orderedResultDigest": "86bb275ac942cd5ecdae32d87d461f641248097f71c38f9844ba8ca5fdb19e2e",
+        "recordsPerChart": 774
+      },
+      {
+        "charts": 10,
+        "actualWallMs": 8389.58,
+        "phases": {
+          "castAndDigestMs": {
+            "n": 10,
+            "mean": 1.28,
+            "p50": 1.16,
+            "p95": 1.83,
+            "max": 1.83
+          },
+          "prepareMs": {
+            "n": 10,
+            "mean": 8.66,
+            "p50": 7.53,
+            "p95": 16.96,
+            "max": 16.96
+          },
+          "aggregateMs": {
+            "n": 10,
+            "mean": 462.5,
+            "p50": 449.98,
+            "p95": 518.8,
+            "max": 518.8
+          },
+          "projectMs": {
+            "n": 10,
+            "mean": 136.95,
+            "p50": 133.31,
+            "p95": 165.52,
+            "max": 165.52
+          },
+          "validateMs": {
+            "n": 10,
+            "mean": 213.4,
+            "p50": 208.94,
+            "p95": 235.92,
+            "max": 235.92
+          },
+          "lookupAllMs": {
+            "n": 10,
+            "mean": 0.89,
+            "p50": 0.85,
+            "p95": 1.16,
+            "max": 1.16
+          },
+          "serializeMs": {
+            "n": 10,
+            "mean": 15.09,
+            "p50": 15.15,
+            "p95": 17.17,
+            "max": 17.17
+          }
+        },
+        "bytes": {
+          "n": 10,
+          "mean": 2963232.9,
+          "p50": 2963265,
+          "p95": 2963350,
+          "max": 2963350
+        },
+        "orderedResultDigest": "a48b8b14ec3d0f69b79b2e18efc515da692fa88d697a361b4f903f56a7f35314",
+        "recordsPerChart": 774
+      },
+      {
+        "charts": 100,
+        "actualWallMs": 80515.04,
+        "phases": {
+          "castAndDigestMs": {
+            "n": 100,
+            "mean": 1.2,
+            "p50": 1.09,
+            "p95": 1.75,
+            "max": 3.04
+          },
+          "prepareMs": {
+            "n": 100,
+            "mean": 7.37,
+            "p50": 7.14,
+            "p95": 9.37,
+            "max": 11.54
+          },
+          "aggregateMs": {
+            "n": 100,
+            "mean": 439.08,
+            "p50": 430.25,
+            "p95": 507.44,
+            "max": 542.97
+          },
+          "projectMs": {
+            "n": 100,
+            "mean": 131.99,
+            "p50": 128.5,
+            "p95": 155.22,
+            "max": 189.62
+          },
+          "validateMs": {
+            "n": 100,
+            "mean": 210.47,
+            "p50": 204.43,
+            "p95": 247.76,
+            "max": 323.2
+          },
+          "lookupAllMs": {
+            "n": 100,
+            "mean": 0.85,
+            "p50": 0.81,
+            "p95": 1.21,
+            "max": 1.54
+          },
+          "serializeMs": {
+            "n": 100,
+            "mean": 14.04,
+            "p50": 13.82,
+            "p95": 16.19,
+            "max": 23.53
+          }
+        },
+        "bytes": {
+          "n": 100,
+          "mean": 2963252.19,
+          "p50": 2963258,
+          "p95": 2963412,
+          "max": 2963871
+        },
+        "orderedResultDigest": "4a256375cf9f182a9fe086e7dc91b1a05c62d9ef1e78300f803a693979ef0a6f",
+        "recordsPerChart": 774
+      }
+    ],
+    "memory": {
+      "phaseSampledHeapPeakBytes": 630887904,
+      "phaseSampledRssPeakBytes": 732385280,
+      "postGcHeapBytes": 159642264,
+      "processLifetimeMaxRssKiB": 730988,
+      "samples": 785,
+      "heapSampling": "phase boundaries; transient allocation peaks may be missed",
+      "explicitGc": true
+    },
+    "gc": {
+      "count": 6479,
+      "durationMs": 7390.13
+    },
+    "actualWallMs": 130875.74
+  },
+  "repeatOneChart": {
+    "initializationMs": 39030.95,
+    "initializationPhases": {
+      "coldLegacyMs": {
+        "n": 1,
+        "mean": 15435.8,
+        "p50": 15435.8,
+        "p95": 15435.8,
+        "max": 15435.8
+      },
+      "coldM3Ms": {
+        "n": 1,
+        "mean": 23562,
+        "p50": 23562,
+        "p95": 23562,
+        "max": 23562
+      },
+      "coldM5Ms": {
+        "n": 1,
+        "mean": 3.98,
+        "p50": 3.98,
+        "p95": 3.98,
+        "max": 3.98
+      },
+      "runtimeFingerprintMs": {
+        "n": 1,
+        "mean": 28.62,
+        "p50": 28.62,
+        "p95": 28.62,
+        "max": 28.62
+      }
+    },
+    "cohorts": [
+      {
+        "charts": 1,
+        "actualWallMs": 1038.14,
+        "phases": {
+          "castAndDigestMs": {
+            "n": 1,
+            "mean": 3.61,
+            "p50": 3.61,
+            "p95": 3.61,
+            "max": 3.61
+          },
+          "prepareMs": {
+            "n": 1,
+            "mean": 14.82,
+            "p50": 14.82,
+            "p95": 14.82,
+            "max": 14.82
+          },
+          "aggregateMs": {
+            "n": 1,
+            "mean": 661.09,
+            "p50": 661.09,
+            "p95": 661.09,
+            "max": 661.09
+          },
+          "projectMs": {
+            "n": 1,
+            "mean": 133.16,
+            "p50": 133.16,
+            "p95": 133.16,
+            "max": 133.16
+          },
+          "validateMs": {
+            "n": 1,
+            "mean": 209.86,
+            "p50": 209.86,
+            "p95": 209.86,
+            "max": 209.86
+          },
+          "lookupAllMs": {
+            "n": 1,
+            "mean": 1.21,
+            "p50": 1.21,
+            "p95": 1.21,
+            "max": 1.21
+          },
+          "serializeMs": {
+            "n": 1,
+            "mean": 14.07,
+            "p50": 14.07,
+            "p95": 14.07,
+            "max": 14.07
+          }
+        },
+        "bytes": {
+          "n": 1,
+          "mean": 2963274,
+          "p50": 2963274,
+          "p95": 2963274,
+          "max": 2963274
+        },
+        "orderedResultDigest": "86bb275ac942cd5ecdae32d87d461f641248097f71c38f9844ba8ca5fdb19e2e",
+        "recordsPerChart": 774
+      }
+    ],
+    "memory": {
+      "phaseSampledHeapPeakBytes": 238597104,
+      "phaseSampledRssPeakBytes": 568287232,
+      "postGcHeapBytes": 145634472,
+      "processLifetimeMaxRssKiB": 730988,
+      "samples": 13,
+      "heapSampling": "phase boundaries; transient allocation peaks may be missed",
+      "explicitGc": true
+    },
+    "gc": {
+      "count": 1950,
+      "durationMs": 1564.41
+    },
+    "actualWallMs": 40142.2
+  },
+  "boundedConcurrency": {
+    "workers": 2,
+    "totalCharts": 10,
+    "actualWallMs": 50862.49,
+    "sampledCombinedProcessRssPeakBytes": 1103187968,
+    "processLifetimeMaxRssKiB": 1083112,
+    "workersMeasuredSeparately": [
+      {
+        "initializationMs": 44925.63,
+        "initializationPhases": {
+          "coldLegacyMs": {
+            "n": 1,
+            "mean": 17938.28,
+            "p50": 17938.28,
+            "p95": 17938.28,
+            "max": 17938.28
+          },
+          "coldM3Ms": {
+            "n": 1,
+            "mean": 26948.43,
+            "p50": 26948.43,
+            "p95": 26948.43,
+            "max": 26948.43
+          },
+          "coldM5Ms": {
+            "n": 1,
+            "mean": 4.2,
+            "p50": 4.2,
+            "p95": 4.2,
+            "max": 4.2
+          },
+          "runtimeFingerprintMs": {
+            "n": 1,
+            "mean": 34.33,
+            "p50": 34.33,
+            "p95": 34.33,
+            "max": 34.33
+          }
+        },
+        "cohorts": [
+          {
+            "charts": 5,
+            "actualWallMs": 5076,
+            "phases": {
+              "castAndDigestMs": {
+                "n": 5,
+                "mean": 2.09,
+                "p50": 1.7,
+                "p95": 3.66,
+                "max": 3.66
+              },
+              "prepareMs": {
+                "n": 5,
+                "mean": 10.92,
+                "p50": 9.56,
+                "p95": 16.46,
+                "max": 16.46
+              },
+              "aggregateMs": {
+                "n": 5,
+                "mean": 568.23,
+                "p50": 527.47,
+                "p95": 718.27,
+                "max": 718.27
+              },
+              "projectMs": {
+                "n": 5,
+                "mean": 161.3,
+                "p50": 162.17,
+                "p95": 166.83,
+                "max": 166.83
+              },
+              "validateMs": {
+                "n": 5,
+                "mean": 254.74,
+                "p50": 255.25,
+                "p95": 284.03,
+                "max": 284.03
+              },
+              "lookupAllMs": {
+                "n": 5,
+                "mean": 1.18,
+                "p50": 1.1,
+                "p95": 1.66,
+                "max": 1.66
+              },
+              "serializeMs": {
+                "n": 5,
+                "mean": 16.5,
+                "p50": 16.12,
+                "p95": 17.81,
+                "max": 17.81
+              }
+            },
+            "bytes": {
+              "n": 5,
+              "mean": 2963293.6,
+              "p50": 2963274,
+              "p95": 2963339,
+              "max": 2963339
+            },
+            "orderedResultDigest": "7f758d6b119ad65b804d87893c5e4c72286fbf26c0aeb60fa4a76828ca524892",
+            "recordsPerChart": 774
+          }
+        ],
+        "memory": {
+          "phaseSampledHeapPeakBytes": 482114200,
+          "phaseSampledRssPeakBytes": 1064759296,
+          "postGcHeapBytes": 148129280,
+          "processLifetimeMaxRssKiB": 1083112,
+          "samples": 41,
+          "heapSampling": "phase boundaries; transient allocation peaks may be missed",
+          "explicitGc": true
+        },
+        "gc": {
+          "count": 2112,
+          "durationMs": 1941.02
+        },
+        "actualWallMs": 50140.46
+      },
+      {
+        "initializationMs": 44642.58,
+        "initializationPhases": {
+          "coldLegacyMs": {
+            "n": 1,
+            "mean": 17855.22,
+            "p50": 17855.22,
+            "p95": 17855.22,
+            "max": 17855.22
+          },
+          "coldM3Ms": {
+            "n": 1,
+            "mean": 26748.96,
+            "p50": 26748.96,
+            "p95": 26748.96,
+            "max": 26748.96
+          },
+          "coldM5Ms": {
+            "n": 1,
+            "mean": 3.13,
+            "p50": 3.13,
+            "p95": 3.13,
+            "max": 3.13
+          },
+          "runtimeFingerprintMs": {
+            "n": 1,
+            "mean": 34.81,
+            "p50": 34.81,
+            "p95": 34.81,
+            "max": 34.81
+          }
+        },
+        "cohorts": [
+          {
+            "charts": 5,
+            "actualWallMs": 4978.97,
+            "phases": {
+              "castAndDigestMs": {
+                "n": 5,
+                "mean": 2.16,
+                "p50": 1.59,
+                "p95": 4.4,
+                "max": 4.4
+              },
+              "prepareMs": {
+                "n": 5,
+                "mean": 10.05,
+                "p50": 9.59,
+                "p95": 12.36,
+                "max": 12.36
+              },
+              "aggregateMs": {
+                "n": 5,
+                "mean": 563.61,
+                "p50": 544.68,
+                "p95": 717.56,
+                "max": 717.56
+              },
+              "projectMs": {
+                "n": 5,
+                "mean": 156.18,
+                "p50": 156.28,
+                "p95": 159.53,
+                "max": 159.53
+              },
+              "validateMs": {
+                "n": 5,
+                "mean": 245.5,
+                "p50": 244.86,
+                "p95": 260.74,
+                "max": 260.74
+              },
+              "lookupAllMs": {
+                "n": 5,
+                "mean": 1.1,
+                "p50": 1.14,
+                "p95": 1.33,
+                "max": 1.33
+              },
+              "serializeMs": {
+                "n": 5,
+                "mean": 16.95,
+                "p50": 17.03,
+                "p95": 17.36,
+                "max": 17.36
+              }
+            },
+            "bytes": {
+              "n": 5,
+              "mean": 2963172.2,
+              "p50": 2963258,
+              "p95": 2963350,
+              "max": 2963350
+            },
+            "orderedResultDigest": "48d27dc535891e05b4721fa03a6a3fafddad15105ed0f0c9d99ade75d201ab22",
+            "recordsPerChart": 774
+          }
+        ],
+        "memory": {
+          "phaseSampledHeapPeakBytes": 463555224,
+          "phaseSampledRssPeakBytes": 1103147008,
+          "postGcHeapBytes": 148111776,
+          "processLifetimeMaxRssKiB": 1083112,
+          "samples": 41,
+          "heapSampling": "phase boundaries; transient allocation peaks may be missed",
+          "explicitGc": true
+        },
+        "gc": {
+          "count": 2111,
+          "durationMs": 1930.42
+        },
+        "actualWallMs": 49754.73
+      }
+    ]
+  },
+  "limitations": [
+    "engine-derived chart cohort, not natal source goldens",
+    "timings include memory instrumentation",
+    "GC includes explicit cohort-boundary collection",
+    "heap peaks sampled at phase boundaries, not exact transient peaks",
+    "concurrent cold-start measurement includes two independent provider loads",
+    "no unified M3/M5 verifier available"
+  ]
+}

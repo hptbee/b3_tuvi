@@ -95,7 +95,10 @@ test('M6 is absent from all production/public/preview imports and no provider or
     const root=fileURLToPath(new URL('../../',import.meta.url));
     const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(d=>d.isDirectory()?walk(join(p,d.name)):[join(p,d.name)]);
     for(const dir of ['backend/src','frontend/src'])for(const path of walk(join(root,dir))){
-        if(path.includes('/semantics/m6Evidence/')||!/\.(js|mjs|json|jsx|ts|tsx)$/.test(path))continue;
+        const normalized=path.replaceAll('\\','/');
+        // Authorized private successor only; its own isolation test forbids production consumers.
+        if(normalized.includes('/semantics/m6Evidence/')||
+            ['/semantics/m6Successor/index.js','/semantics/m6Successor/attribution.js'].some(p=>normalized.endsWith(p))||!/\.(js|mjs|json|jsx|ts|tsx)$/.test(path))continue;
         assert.doesNotMatch(readFileSync(path,'utf8'),/m6Evidence/);
     }
     const source=readFileSync(new URL('../src/knowledge/semantics/m6Evidence/index.js',import.meta.url),'utf8');
