@@ -34,9 +34,9 @@ const esc = id => id.replaceAll('~', '~0').replaceAll('/', '~1');
 const str = x => typeof x === 'string' ? x : null;
 const int = x => Number.isInteger(x) ? x : null;
 const LAYERS = ['M3', 'M5', 'M6'];
-// Inactive holds. The referenced contracts (PR #320, docs/planning/d2-d4-d5-contracts.v1.json at 5b364ac0) are AI recommendations
+// Inactive holds. The referenced contracts (PR #320, docs/planning/d2-d4-d5-contracts.v1.json at a085cfe3, the #320 merge on main) are AI recommendations
 // pending owner adoption; nothing here depends on, reads or anticipates adoption. Effects only ever narrow (never grant).
-const CONTRACT_SET = 'D2-D4-D5-CONTRACTS/v1@5b364ac0';
+const CONTRACT_SET = 'D2-D4-D5-CONTRACTS/v1@a085cfe3';
 const HOLDS = freeze({
     D2: {status: 'NOT_ADOPTED', effect: 'FORMATION_INTERPRETATION_UNAVAILABLE', contractId: 'D2-FORMATION-AUTHORITY/v1', recommendedOption: 'D2-C/v1',
         contractStatus: 'RECOMMENDED_PENDING_OWNER_ADOPTION', contractSet: CONTRACT_SET, active: false,

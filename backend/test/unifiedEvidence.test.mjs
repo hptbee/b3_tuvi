@@ -189,7 +189,7 @@ test('P4/P5 and M5 compatibility: independent direct layer calls reproduce the b
 });
 
 test('D-2 / D-4 / D-5 holds, no interpretation, no score anywhere', () => {
-    // Literals copied from docs/planning/d2-d4-d5-contracts.v1.json at 5b364ac0 (PR #320): recommended, NOT adopted, inactive.
+    // Literals copied from docs/planning/d2-d4-d5-contracts.v1.json at a085cfe3 (PR #320 merge on main): recommended, NOT adopted, inactive.
     assert.deepEqual(Object.keys(A.holds), ['D2', 'D4', 'D5']);
     assert.deepEqual(['D2', 'D4', 'D5'].map(k => [A.holds[k].status, A.holds[k].active, A.holds[k].contractId, A.holds[k].recommendedOption]), [
         ['NOT_ADOPTED', false, 'D2-FORMATION-AUTHORITY/v1', 'D2-C/v1'], ['NOT_ADOPTED', false, 'D4-SYNTHESIS-METHOD/v1', 'D4-A/v1'],

@@ -58,7 +58,7 @@ Two fresh independent reviews judged this placement a legitimate boundary, not a
 
 ## D-2, D-4 and D-5 holds
 
-The holds follow the AI-recommended contracts in [PR #320](https://github.com/hptbee/b3_tuvi/pull/320): `docs/planning/d2-d4-d5-contracts.v1.json` at `5b364ac0`. Every hold is `NOT_ADOPTED` and `active: false`, and nothing depends on adoption.
+The holds follow the AI-recommended contracts in [PR #320](https://github.com/hptbee/b3_tuvi/pull/320): `docs/planning/d2-d4-d5-contracts.v1.json` at `a085cfe3` (the #320 merge on main; contract ids and options are unchanged from the reviewed head). Every hold is `NOT_ADOPTED` and `active: false`, and nothing depends on adoption.
 
 - **D-2 (D2-C/v1):**
   - Structural APPLIES grants no meaning.
