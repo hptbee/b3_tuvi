@@ -1,0 +1,281 @@
+{
+  "$id": "b3.private-unified-evidence/2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contextId", "chart", "calculationProfile", "revisions", "layers", "identities", "claims", "crossLayer", "palaces", "wholeChart", "holds", "axes", "method", "publication", "publicationGrant", "interpretation", "route", "resultDigest"],
+  "properties": {
+    "schemaVersion": {"const": "b3.private-unified-evidence/2"},
+    "contextId": {"type": "string", "pattern": "^unified2:[a-f0-9]{64}$"},
+    "resultDigest": {"$ref": "#/$defs/hash"},
+    "chart": {
+      "type": "object", "additionalProperties": false,
+      "required": ["chartId", "revision", "calculationRevision", "profile", "conventionDigest", "calendar"],
+      "properties": {
+        "chartId": {"type": "string", "pattern": "^natal:[a-f0-9]{64}$"},
+        "revision": {"$ref": "#/$defs/hash"}, "calculationRevision": {"$ref": "#/$defs/hash"},
+        "profile": {"type": "object"}, "conventionDigest": {"$ref": "#/$defs/hash"}, "calendar": {"type": "object"}
+      }
+    },
+    "calculationProfile": {
+      "type": "object", "additionalProperties": false, "required": ["profile", "conventionDigest"],
+      "properties": {"profile": {"type": "object"}, "conventionDigest": {"$ref": "#/$defs/hash"}}
+    },
+    "revisions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["unifiedSourceRevision", "moduleFingerprint", "holdContract", "successor", "layers", "corpus"],
+      "properties": {
+        "unifiedSourceRevision": {"$ref": "#/$defs/hash"}, "moduleFingerprint": {"$ref": "#/$defs/hash"},
+        "holdContract": {"$ref": "#/$defs/contractSet"},
+        "successor": {
+          "type": "object", "additionalProperties": false, "required": ["schemaVersion", "contextId", "sourceRevision", "resultDigest", "software"],
+          "properties": {"schemaVersion": {"type": "string"}, "contextId": {"type": "string"}, "sourceRevision": {"$ref": "#/$defs/hash"},
+            "resultDigest": {"$ref": "#/$defs/hash"}, "software": {"type": "object"}}
+        },
+        "layers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "sourceRevision"],
+            "properties": {"kind": {"enum": ["LEGACY_V1", "M3_CROSS_WAVE_V1", "M5_P3_V1"]}, "sourceRevision": {"$ref": "#/$defs/hash"}}}},
+        "corpus": {
+          "type": "object", "additionalProperties": false, "required": ["legacyUnitsDigest", "m3CorpusUnitsDigest", "match"],
+          "properties": {"legacyUnitsDigest": {"$ref": "#/$defs/hashOrNull"}, "m3CorpusUnitsDigest": {"$ref": "#/$defs/hashOrNull"}, "match": {"type": "boolean"}}
+        }
+      }
+    },
+    "layers": {
+      "type": "object", "additionalProperties": false, "required": ["m3", "m5", "m6Legacy"],
+      "properties": {
+        "m3": {"type": "object", "additionalProperties": false, "required": ["schemaVersion", "registryIds", "stats"],
+          "properties": {"schemaVersion": {"type": "string"}, "registryIds": {"$ref": "#/$defs/strList"}, "stats": {"type": "object"}}},
+        "m5": {"type": "object", "additionalProperties": false, "required": ["schemaVersion", "sourceRevision", "memberIds"],
+          "properties": {"schemaVersion": {"type": "string"}, "sourceRevision": {"$ref": "#/$defs/hash"}, "memberIds": {"$ref": "#/$defs/strList"}}},
+        "m6Legacy": {"type": "object", "additionalProperties": false, "required": ["schemaVersion", "scope"],
+          "properties": {"schemaVersion": {"type": "string"}, "scope": {"type": "string"}}}
+      }
+    },
+    "identities": {"type": "array", "items": {"$ref": "#/$defs/identity"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "crossLayer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identityMappings", "migrations", "sharedIdentities", "peerContexts", "unresolvedPeerRelations", "externalPeers", "contradictions", "notIntegrated", "peerPrecedence", "contradictionBasis", "layerDivergence"],
+      "properties": {
+        "peerPrecedence": {"const": "NONE"},
+        "contradictionBasis": {"const": "DECLARED_RELATIONS_DISPUTES_CONTESTED_AND_IDENTITY_CONFLICTS_ONLY"},
+        "layerDivergence": {"const": "DISCLOSED_NOT_A_CONTRADICTION"},
+        "identityMappings": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["canonicalId", "members", "pairs"],
+          "properties": {"canonicalId": {"type": "string"}, "members": {"$ref": "#/$defs/strList"},
+            "pairs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["left", "right", "status", "reasonCodes"],
+              "properties": {"left": {"type": "string"}, "right": {"type": "string"}, "status": {"enum": ["VERIFIED_SAME_PINNED_CORPUS_CONTENT", "NOT_INTEGRATED"]},
+                "reasonCodes": {"$ref": "#/$defs/strList"}}}}}}},
+        "migrations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["key", "declaredTarget", "targetKeys", "status"],
+          "properties": {"key": {"type": "string"}, "declaredTarget": {"type": "string"}, "targetKeys": {"$ref": "#/$defs/strList"}, "status": {"const": "MIGRATION_NOT_ACTIVATED"}}}},
+        "sharedIdentities": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["m3ClaimId", "legacyClaimId", "canonicalId", "m3Status", "legacyStatus", "agreement", "peerRelationIds", "peerSets"],
+          "properties": {"m3ClaimId": {"type": "string"}, "legacyClaimId": {"type": "string"}, "canonicalId": {"type": "string"},
+            "m3Status": {"$ref": "#/$defs/status"}, "legacyStatus": {"$ref": "#/$defs/status"},
+            "agreement": {"enum": ["AGREES_ON_THIS_CHART", "DIVERGES_ON_THIS_CHART"]},
+            "peerRelationIds": {"type": "object", "additionalProperties": false, "required": ["m3", "legacy"],
+              "properties": {"m3": {"$ref": "#/$defs/strList"}, "legacy": {"$ref": "#/$defs/strList"}}},
+            "peerSets": {"enum": ["EQUAL", "DIFFER"]}}}},
+        "peerContexts": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["scope", "peerContextId", "relations", "bound", "unresolvedMissingPeer"],
+          "properties": {"scope": {"$ref": "#/$defs/peerScope"}, "peerContextId": {"type": "string"}, "relations": {"type": "integer", "minimum": 0},
+            "bound": {"type": "integer", "minimum": 0}, "unresolvedMissingPeer": {"type": "integer", "minimum": 0}}}},
+        "unresolvedPeerRelations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["scope", "relationId", "left", "right", "missing"],
+          "properties": {"scope": {"$ref": "#/$defs/peerScope"}, "relationId": {"type": "string"}, "left": {"type": "string"}, "right": {"type": "string"},
+            "missing": {"$ref": "#/$defs/strList"}}}},
+        "externalPeers": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["key", "canonicalId", "referencedBy", "alsoKnownAs"],
+          "properties": {"key": {"type": "string"}, "canonicalId": {"type": "string"}, "referencedBy": {"$ref": "#/$defs/strList"}, "alsoKnownAs": {"$ref": "#/$defs/strList"}}}},
+        "contradictions": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["basis", "ref", "claimIds"],
+          "properties": {"basis": {"enum": ["DECLARED_RELATION", "DECLARED_DISPUTE", "CONTESTED_RESULT", "IDENTITY_CONFLICT"]}, "ref": {"type": "string"},
+            "claimIds": {"$ref": "#/$defs/strList"}}}},
+        "notIntegrated": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["code", "scope", "reason"],
+          "properties": {"code": {"type": "string"}, "scope": {"type": "string"}, "reason": {"type": "string"},
+            "count": {"type": "integer", "minimum": 0}, "countOf": {"type": "string"}}}}
+      }
+    },
+    "palaces": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"$ref": "#/$defs/palace"}},
+    "wholeChart": {
+      "type": "object", "additionalProperties": false,
+      "required": ["palaceIds", "menhPalaceId", "bodyPalaceId", "claimCounts", "statusCounts", "evidenceClassCounts", "contestedClaimIds", "unknownClaimIds", "unassignedClaimIds", "dependsOnUnknownClaimIds", "dependsOnContestedClaimIds", "identityConflicts", "synthesis", "interpretation"],
+      "properties": {
+        "palaceIds": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "string"}},
+        "menhPalaceId": {"const": "menh"}, "bodyPalaceId": {"type": ["string", "null"]},
+        "claimCounts": {"$ref": "#/$defs/layerCounts"},
+        "statusCounts": {"type": "object", "additionalProperties": false, "required": ["M3", "M3_ARCHIVE", "M5", "M6_LEGACY"],
+          "properties": {"M3": {"$ref": "#/$defs/statusCounts"}, "M3_ARCHIVE": {"$ref": "#/$defs/statusCounts"}, "M5": {"$ref": "#/$defs/statusCounts"}, "M6_LEGACY": {"$ref": "#/$defs/statusCounts"}}},
+        "evidenceClassCounts": {"type": "object", "additionalProperties": false, "required": ["M3", "M3_ARCHIVE", "M5", "M6_LEGACY"],
+          "properties": {"M3": {"$ref": "#/$defs/classCounts"}, "M3_ARCHIVE": {"$ref": "#/$defs/classCounts"}, "M5": {"$ref": "#/$defs/classCounts"}, "M6_LEGACY": {"$ref": "#/$defs/classCounts"}}},
+        "contestedClaimIds": {"$ref": "#/$defs/strList"}, "unknownClaimIds": {"$ref": "#/$defs/strList"}, "unassignedClaimIds": {"$ref": "#/$defs/strList"},
+        "dependsOnUnknownClaimIds": {"$ref": "#/$defs/strList"}, "dependsOnContestedClaimIds": {"$ref": "#/$defs/strList"},
+        "identityConflicts": {"type": "array", "items": {"type": "object"}},
+        "synthesis": {"const": "NONE"}, "interpretation": {"const": null}
+      }
+    },
+    "holds": {
+      "type": "object", "additionalProperties": false, "required": ["D2", "D4", "D5", "contractSet"],
+      "properties": {"D2": {"$ref": "#/$defs/hold"}, "D4": {"$ref": "#/$defs/hold"}, "D5": {"$ref": "#/$defs/hold"}, "contractSet": {"$ref": "#/$defs/contractSet"}}
+    },
+    "axes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["structuralApplicability", "semanticSupport", "editorialApproval", "releasePermission", "interpretationAuthority"],
+      "properties": {
+        "structuralApplicability": {"const": "LAYER_EVALUATED"}, "semanticSupport": {"const": "NOT_ESTABLISHED"},
+        "editorialApproval": {"const": "NOT_ESTABLISHED"}, "releasePermission": {"const": "NOT_AUTHORIZED"}, "interpretationAuthority": {"const": "NONE"}
+      }
+    },
+    "method": {"const": "NONE"},
+    "publication": {"const": "WITHHELD"},
+    "publicationGrant": {"const": null},
+    "interpretation": {"const": null},
+    "route": {"const": null}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "hashOrNull": {"oneOf": [{"type": "string", "pattern": "^[a-f0-9]{64}$"}, {"type": "null"}]},
+    "strList": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["APPLIES", "APPLIES_UNDER_CONVENTION", "CONTESTED", "UNRESOLVED", "NOT_EVALUABLE", "DOES_NOT_APPLY", "EXCLUDED"]},
+    "evidenceClass": {"enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"]},
+    "layer": {"enum": ["M3", "M3_ARCHIVE", "M5", "M6_LEGACY"]},
+    "peerScope": {"enum": ["M3_RULE_E", "M5_REGISTERED_FORMATIONS", "M6_LEGACY_LIBRARY"]},
+    "contractSet": {"type": "object", "additionalProperties": false, "required": ["id", "lfSha256"],
+      "properties": {"id": {"const": "D2-D4-D5-CONTRACTS/v1"}, "lfSha256": {"$ref": "#/$defs/hash"}}},
+    "layerCounts": {"type": "object", "additionalProperties": false, "required": ["M3", "M3_ARCHIVE", "M5", "M6_LEGACY"],
+      "properties": {"M3": {"type": "integer", "minimum": 0}, "M3_ARCHIVE": {"type": "integer", "minimum": 0}, "M5": {"type": "integer", "minimum": 0}, "M6_LEGACY": {"type": "integer", "minimum": 0}}},
+    "statusCounts": {"type": "object", "additionalProperties": false,
+      "required": ["APPLIES", "APPLIES_UNDER_CONVENTION", "CONTESTED", "UNRESOLVED", "NOT_EVALUABLE", "DOES_NOT_APPLY", "EXCLUDED"],
+      "properties": {"APPLIES": {"type": "integer", "minimum": 0}, "APPLIES_UNDER_CONVENTION": {"type": "integer", "minimum": 0}, "CONTESTED": {"type": "integer", "minimum": 0},
+        "UNRESOLVED": {"type": "integer", "minimum": 0}, "NOT_EVALUABLE": {"type": "integer", "minimum": 0}, "DOES_NOT_APPLY": {"type": "integer", "minimum": 0}, "EXCLUDED": {"type": "integer", "minimum": 0}}},
+    "classCounts": {"type": "object", "additionalProperties": false, "required": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"],
+      "properties": {"APPLICABLE": {"type": "integer", "minimum": 0}, "NOT_APPLICABLE": {"type": "integer", "minimum": 0}, "UNKNOWN": {"type": "integer", "minimum": 0}, "CONTESTED": {"type": "integer", "minimum": 0}}},
+    "hold": {
+      "type": "object", "additionalProperties": false, "required": ["status", "active", "effect", "contractId", "recommendedOption", "constraints"],
+      "properties": {"status": {"const": "NOT_ADOPTED"}, "active": {"const": false}, "effect": {"type": "string"}, "contractId": {"type": "string"},
+        "recommendedOption": {"type": "string"}, "constraints": {"type": "array", "minItems": 1, "items": {"type": "string"}}}
+    },
+    "passage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sourceId", "editionId", "file", "startLine", "endLine", "hash", "hashMethod", "locator", "passageDigest", "decisionFile", "role", "metadataDigest"],
+      "properties": {
+        "sourceId": {"type": ["string", "null"]}, "editionId": {"type": ["string", "null"]}, "file": {"type": ["string", "null"]},
+        "startLine": {"type": ["integer", "null"]}, "endLine": {"type": ["integer", "null"]}, "hash": {"type": ["string", "null"]},
+        "hashMethod": {"type": ["string", "null"]}, "locator": {"type": ["string", "null"]}, "passageDigest": {"type": ["string", "null"]},
+        "decisionFile": {"type": ["string", "null"]}, "role": {"type": ["string", "null"]}, "metadataDigest": {"type": ["string", "null"]}
+      }
+    },
+    "evidenceRef": {"type": "object", "additionalProperties": false, "required": ["evidenceId", "pointer", "digest"],
+      "properties": {"evidenceId": {"type": "string"}, "pointer": {"type": "string", "pattern": "^/"}, "digest": {"$ref": "#/$defs/hash"}}},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "kind", "namespace", "canonicalId", "functionPalaceIds", "sourceUnitDigest", "successorClaimIds", "alsoKnownAs", "mappingStatus"],
+      "properties": {
+        "key": {"type": "string", "pattern": "^(m3|legacy|natal|legacyformation|m5|archive|external):\\S"},
+        "kind": {"enum": ["STAR_UNIT", "NATAL_RELATION", "FORMATION", "ARCHIVE_UNIT", "EXTERNAL_PEER"]},
+        "namespace": {"type": ["string", "null"]}, "canonicalId": {"type": "string"}, "functionPalaceIds": {"$ref": "#/$defs/strList"},
+        "sourceUnitDigest": {"$ref": "#/$defs/hashOrNull"}, "successorClaimIds": {"$ref": "#/$defs/strList"}, "alsoKnownAs": {"$ref": "#/$defs/strList"},
+        "mappingStatus": {"enum": ["VERIFIED_SAME_PINNED_CORPUS_CONTENT", "NOT_INTEGRATED", "NO_COUNTERPART", "UNRESOLVED_EXTERNAL"]}
+      }
+    },
+    "peerDependency": {
+      "type": "object", "additionalProperties": false, "required": ["relationId", "peerKey", "peerResult", "availability", "live", "peerEffect", "binding"],
+      "properties": {"relationId": {"type": "string"}, "peerKey": {"type": "string"}, "peerResult": {"type": ["string", "null"]}, "availability": {"type": ["string", "null"]},
+        "live": {"type": ["boolean", "null"]}, "peerEffect": {"type": ["string", "null"]}, "binding": {"enum": ["BOUND", "UNRESOLVED_MISSING_PEER"]}}
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claimId", "subjectKey", "layer", "identity", "ids", "chartRevision", "calculationRevision", "profileDigest", "source", "conditions", "exclusions", "structural", "peers", "disputes", "conventions", "breakingConditions", "anchors", "operands", "mapping", "migration", "identityConflict", "unknownProvenance", "axes", "authority", "ineligibilityReasons", "interpretation", "method"],
+      "properties": {
+        "claimId": {"type": "string", "pattern": "^u2:\\S"}, "subjectKey": {"type": "string"}, "layer": {"$ref": "#/$defs/layer"},
+        "identity": {"type": "object", "additionalProperties": false, "required": ["domain", "namespace", "canonicalId"],
+          "properties": {"domain": {"enum": ["P2_UNIT", "FORMATION_DEFINITION", "NATAL_RELATION"]}, "namespace": {"type": "string"}, "canonicalId": {"type": "string"}}},
+        "ids": {"type": "object", "additionalProperties": false,
+          "required": ["m3UnitId", "m5DefinitionId", "m5FormationId", "legacyM6Id", "successorClaimId", "successorEvidenceId", "v1ClaimKey"],
+          "properties": {"m3UnitId": {"type": ["string", "null"]}, "m5DefinitionId": {"type": ["string", "null"]}, "m5FormationId": {"type": ["string", "null"]},
+            "legacyM6Id": {"type": ["string", "null"]}, "successorClaimId": {"type": "string"}, "successorEvidenceId": {"type": "string"}, "v1ClaimKey": {"type": ["string", "null"]}}},
+        "chartRevision": {"$ref": "#/$defs/hash"}, "calculationRevision": {"$ref": "#/$defs/hash"}, "profileDigest": {"$ref": "#/$defs/hash"},
+        "source": {"type": "object", "additionalProperties": false,
+          "required": ["sourceRevision", "sourceUnitDigest", "passages", "authentication", "rights", "binding", "completeness"],
+          "properties": {"sourceRevision": {"$ref": "#/$defs/hash"}, "sourceUnitDigest": {"$ref": "#/$defs/hashOrNull"},
+            "passages": {"type": "array", "items": {"$ref": "#/$defs/passage"}}, "authentication": {"const": "UNRESOLVED"}, "rights": {"const": "UNRESOLVED"},
+            "binding": {"enum": ["SOURCE_BOUND", "NOT_ESTABLISHED"]}, "completeness": {"$ref": "#/$defs/strList"}}},
+        "conditions": {"$ref": "#/$defs/evidenceRef"}, "exclusions": {"$ref": "#/$defs/evidenceRef"},
+        "structural": {"type": "object", "additionalProperties": false, "required": ["status", "evidenceClass", "positiveCap", "capApplied"],
+          "properties": {"status": {"$ref": "#/$defs/status"}, "evidenceClass": {"$ref": "#/$defs/evidenceClass"},
+            "positiveCap": {"enum": [null, "NEVER_POSITIVE_UNSOURCED", "NEVER_POSITIVE_DEFINITION_DISPUTED"]}, "capApplied": {"type": "boolean"}}},
+        "peers": {"type": "object", "additionalProperties": false, "required": ["scope", "dependencies"],
+          "properties": {"scope": {"enum": ["M3_RULE_E", "M5_REGISTERED_FORMATIONS", "M6_LEGACY_LIBRARY", "NONE"]},
+            "dependencies": {"type": "array", "items": {"$ref": "#/$defs/peerDependency"}}}},
+        "disputes": {"type": "object", "additionalProperties": false, "required": ["relationIds", "disputeIds", "readingRelation"],
+          "properties": {"relationIds": {"$ref": "#/$defs/strList"}, "disputeIds": {"$ref": "#/$defs/strList"}, "readingRelation": {"type": ["string", "null"]}}},
+        "conventions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "role", "side", "path", "state"],
+          "properties": {"id": {"type": "string"}, "role": {"enum": ["DECISIVE", "NON_DECISIVE", "DECLARED"]}, "side": {"type": ["string", "null"]}, "path": {"type": ["string", "null"]},
+            "state": {"enum": ["APPROVED", "UNAPPROVED", "NOT_REQUIRED", "NOT_REPORTED_BY_LAYER"]}}}},
+        "breakingConditions": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["exclusions", "qualifiers", "interpretiveEffect"],
+          "properties": {
+            "exclusions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["readingId", "status"],
+              "properties": {"readingId": {"type": ["string", "null"]}, "status": {"type": "string"}}}},
+            "qualifiers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["readingId", "statuses"],
+              "properties": {"readingId": {"type": ["string", "null"]}, "statuses": {"$ref": "#/$defs/strList"}}}},
+            "interpretiveEffect": {"const": "NOT_AUTHORIZED"}}}]},
+        "anchors": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["palaceId", "anchorMatch"],
+          "properties": {"palaceId": {"type": "string"}, "anchorMatch": {"enum": ["MATCHED_RECORDED", "NOT_MATCHED_RECORDED"]}}}},
+        "operands": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["missing", "blocked"],
+          "properties": {"missing": {"$ref": "#/$defs/strList"},
+            "blocked": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["leafPath", "operand", "reasonCode"],
+              "properties": {"leafPath": {"type": ["string", "null"]}, "operand": {"type": ["string", "null"]}, "reasonCode": {"type": ["string", "null"]}}}}}}]},
+        "mapping": {"type": "object", "additionalProperties": false, "required": ["status", "counterpartClaimIds", "reasonCodes"],
+          "properties": {"status": {"enum": ["VERIFIED_SAME_PINNED_CORPUS_CONTENT", "NOT_INTEGRATED", "NO_COUNTERPART"]},
+            "counterpartClaimIds": {"$ref": "#/$defs/strList"}, "reasonCodes": {"$ref": "#/$defs/strList"}}},
+        "migration": {"type": "object", "additionalProperties": false, "required": ["status", "declaredTarget", "targetKeys", "successor"],
+          "properties": {"status": {"enum": ["NONE", "MIGRATION_NOT_ACTIVATED", "MIGRATION_UNRESOLVED", "RESOLVED_BY_VERIFIED_MAPPING"]}, "declaredTarget": {"type": ["string", "null"]}, "targetKeys": {"$ref": "#/$defs/strList"},
+            "successor": {"type": "object", "additionalProperties": false, "required": ["status", "target"],
+              "properties": {"status": {"type": "string"}, "target": {"type": ["string", "null"]}}}}},
+        "identityConflict": {"type": "boolean"},
+        "unknownProvenance": {"$ref": "#/$defs/strList"},
+        "axes": {"type": "object", "additionalProperties": false, "required": ["structuralApplicability", "semanticSupport", "editorialApproval", "releasePermission"],
+          "properties": {
+            "structuralApplicability": {"enum": ["STRUCTURALLY_APPLICABLE", "STRUCTURALLY_APPLICABLE_UNDER_CONVENTION", "UNKNOWN_CAPPED", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"]},
+            "semanticSupport": {"const": "NOT_ESTABLISHED"}, "editorialApproval": {"const": "NOT_ESTABLISHED"}, "releasePermission": {"const": "NOT_AUTHORIZED"}}},
+        "authority": {"type": "object", "additionalProperties": false,
+          "required": ["sourceAuthentication", "interpretationAuthority", "domainAuthority", "editorialReview", "releaseAuthority", "publication"],
+          "properties": {
+            "sourceAuthentication": {"const": "UNRESOLVED"}, "interpretationAuthority": {"const": "NONE"},
+            "domainAuthority": {"type": "object", "additionalProperties": false, "required": ["D2", "D4", "D5"],
+              "properties": {"D2": {"enum": ["HELD_NOT_ADOPTED", "NOT_APPLICABLE"]}, "D4": {"const": "HELD_NOT_ADOPTED"}, "D5": {"const": "HELD_NOT_ADOPTED"}}},
+            "editorialReview": {"type": "object", "additionalProperties": false, "required": ["state", "reviewId"],
+              "properties": {"state": {"const": "NOT_BOUND"}, "reviewId": {"const": null}}},
+            "releaseAuthority": {"type": "object", "additionalProperties": false, "required": ["state", "authorityId"],
+              "properties": {"state": {"const": "NOT_BOUND"}, "authorityId": {"const": null}}},
+            "publication": {"type": "object", "additionalProperties": false, "required": ["status", "grant"],
+              "properties": {"status": {"const": "WITHHELD"}, "grant": {"const": null}}}}},
+        "ineligibilityReasons": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "interpretation": {"const": null},
+        "method": {"const": "NONE"}
+      }
+    },
+    "palace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["palaceId", "branchId", "isBodyPalace", "unitClaimIds", "archiveClaimIds", "natalClaimIds", "byEvidenceClass", "declaredAnchorFormationClaimIds", "matchedAnchorFormationClaimIds", "disclosedClaimIds", "vcd", "interpretation", "method", "publication"],
+      "properties": {
+        "palaceId": {"type": "string"}, "branchId": {"type": "integer"}, "isBodyPalace": {"type": "boolean"},
+        "unitClaimIds": {"type": "object", "additionalProperties": false, "required": ["M3", "M6_LEGACY"],
+          "properties": {"M3": {"$ref": "#/$defs/strList"}, "M6_LEGACY": {"$ref": "#/$defs/strList"}}},
+        "archiveClaimIds": {"$ref": "#/$defs/strList"},
+        "natalClaimIds": {"type": "array", "maxItems": 0},
+        "byEvidenceClass": {"type": "object", "additionalProperties": false, "required": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"],
+          "properties": {"APPLICABLE": {"$ref": "#/$defs/strList"}, "NOT_APPLICABLE": {"$ref": "#/$defs/strList"}, "UNKNOWN": {"$ref": "#/$defs/strList"}, "CONTESTED": {"$ref": "#/$defs/strList"}}},
+        "declaredAnchorFormationClaimIds": {"$ref": "#/$defs/strList"}, "matchedAnchorFormationClaimIds": {"$ref": "#/$defs/strList"}, "disclosedClaimIds": {"$ref": "#/$defs/strList"},
+        "vcd": {"type": "object", "additionalProperties": false,
+          "required": ["isVcd", "oppositePalaceId", "geometryClass", "borrowing", "borrowedClaimIds", "geometryGrantsBorrowing", "d5Scope"],
+          "properties": {"isVcd": {"type": "boolean"}, "oppositePalaceId": {"type": ["string", "null"]}, "geometryClass": {"const": "CALCULATED_PROJECT_GEOMETRY"},
+            "borrowing": {"const": "HELD_D5"}, "borrowedClaimIds": {"type": "array", "maxItems": 0}, "geometryGrantsBorrowing": {"const": false},
+            "d5Scope": {"enum": ["D5-S1_RECOMMENDED_INACTIVE_NO_RECORD", "D5-S2_WITHHELD", "D5-S3_WITHHELD"]}}},
+        "interpretation": {"const": null}, "method": {"const": "NONE"}, "publication": {"const": "WITHHELD"}
+      }
+    }
+  }
+}

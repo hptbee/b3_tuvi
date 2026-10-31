@@ -31,6 +31,7 @@ export const unitTests = [
     'test/m6Evidence.test.mjs',
     'test/m6EvidenceSecurity.test.mjs',
     'test/unifiedEvidenceIsolation.test.mjs',
+    'test/unifiedEvidenceV2Contract.test.mjs',
     'test/unifiedEvidence.test.mjs',
     'test/finalUnifiedSecurity.test.mjs',
         'test/m6Successor.test.mjs',
@@ -301,7 +302,10 @@ export const integrationTests = [
     'test/b3CalendarRoutes.integration.test.mjs',
     'test/starRoutes.integration.test.mjs',
     'test/starKnowledgeAdapterMatrix.integration.test.mjs',
-    'test/supportingStarRoutes.integration.test.mjs'
+    'test/supportingStarRoutes.integration.test.mjs',
+    'test/unifiedEvidenceV2.test.mjs',
+    'test/unifiedEvidenceV2V1Compat.test.mjs',
+    'test/unifiedEvidenceV2Regression.test.mjs'
 ];
 
 const checks = [
