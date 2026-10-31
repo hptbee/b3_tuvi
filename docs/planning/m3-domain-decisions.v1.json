@@ -1,0 +1,2449 @@
+{
+  "schema": "b3.m3-domain-decisions/1",
+  "id": "M3-DFR/1",
+  "status": "AI_DECISION_PENDING_OWNER_ADOPTION",
+  "statusNote": "AI domain decision by Lead A (Claude Opus 5.5, model id claude-opus-5-5). It is a technical/domain choice delegated by the orchestrator. It is NOT an owner adoption, approval, review or authorization, and it names no owner, reviewer or signatory. Nothing activates until the owner records an adoption under docs/planning/adoption/*.adoption.proposed.json.",
+  "preparedBy": {
+    "role": "Lead A, Principal Tử Vi Domain Architect (Workstream A, final domain review)",
+    "model": "claude-opus-5-5",
+    "ownerDecision": false
+  },
+  "preparedOn": "2026-10-31",
+  "baseline": {
+    "branch": "main",
+    "commit": "e30e0987"
+  },
+  "reviewsContracts": [
+    "docs/planning/M3_DECISION_CONTRACT_D8.md",
+    "docs/planning/M3_DECISION_CONTRACT_D1_D6.md",
+    "docs/planning/M3_DECISION_CONTRACT_D3.md",
+    "docs/planning/M3_DECISION_CONTRACT_D8A.md"
+  ],
+  "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md",
+  "pins": {
+    "packets": [
+      {
+        "tag": "W1A",
+        "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+        "sha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda"
+      },
+      {
+        "tag": "W1B",
+        "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+        "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b"
+      },
+      {
+        "tag": "W2A",
+        "path": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+        "sha256": "ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee"
+      },
+      {
+        "tag": "W2B",
+        "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+        "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+      },
+      {
+        "tag": "W2C",
+        "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+        "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194"
+      },
+      {
+        "tag": "GAP",
+        "path": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json",
+        "sha256": "76fe346785b5d3eb7da209ff058cc8e1c0187bb91655dc53fdb2fc281f22e864"
+      }
+    ],
+    "registry": {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "alsoPinnedIn": [
+        "backend/src/knowledge/semantics/interpretationV3/wave1-registry-pins.v1.json",
+        "backend/src/knowledge/semantics/interpretationV3/wave2-registry-pins.v1.json"
+      ]
+    },
+    "j2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "brightnessProfile": {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "profileId": "w2-iztro-juan2",
+      "version": 1,
+      "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555",
+      "approvalStatusAtBaseline": "unapproved",
+      "reviewersAtBaseline": 0
+    },
+    "displayTable": {
+      "path": "backend/src/data/starStatus.json",
+      "sha256": "863b0dd1b7c4218c6e9fe442d5f933ee5e45cee5d62eb4bd3ce5cdaf374dce05",
+      "school": "Tân Biên (T1)"
+    },
+    "tuHoaProfiles": {
+      "path": "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "sha256": "921fe061ca6960c7238c96820cc89ddaa158769bf178898cbbe9a0e12e2034fa",
+      "profiles": [
+        {
+          "profileId": "quanshu-ming-w1-ai",
+          "contentSha256": "2cc2ac722e342f0656645d33d9af8ede58cdcbc3dfdfbf82d6f57d67d4e0e085",
+          "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED"
+        },
+        {
+          "profileId": "quanshu-qing-ws2",
+          "contentSha256": "0158f95fc7f632a623ba866c0d0efbe611033eaa7a7de855bfdfbfb2cf58028b",
+          "sourceClass": "UNAUTHENTICATED_TRANSCRIPTION"
+        },
+        {
+          "profileId": "t1-tan-bien-8-23",
+          "contentSha256": "cbf8f23a15193169bece7bf6483a24b885a6d2d0445a017956c5c3e603612b77",
+          "sourceClass": "DIGITAL_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL"
+        },
+        {
+          "profileId": "iztro-nanpai-2f00e2ab",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "sourceClass": "MODERN_SOFTWARE_DOCUMENTATION"
+        },
+        {
+          "profileId": "RUNTIME_ENGINE",
+          "contentSha256": "0ee546cdad86a5cae0db845f86a4210497efab7befc83e260af464a33a3f668b",
+          "sourceClass": "ENGINE_TABLE_NO_DECLARED_SOURCE",
+          "note": "same content as iztro-nanpai-2f00e2ab: one witness content under two ids"
+        }
+      ]
+    }
+  },
+  "recount": {
+    "level": "TAG_LEVEL_ONLY",
+    "caution": "Counts are tag-level: a unit loses its blocker-tag withholding. They are not chart-positive counts. A tag-lifted unit still returns UNRESOLVED on charts with 閑 seats, no-referent 陷, UNKNOWN or folded cells, profile-dependent Hóa, co-hosted SCOPE-1 seats, or disagreeing alternatives. Per-chart determinacy was not computed (needs the evaluator).",
+    "method": "package §2 group rule; unlock = every blocker group in {D1,D3,D8REG,D8A}; A2 excludes Thái Dương units with a D1 group; strict excludes units whose own record carries (a) an alternative under a registry id that conventions.json does not record (packet-local extension), (b) a RU.* reading alternative, or (c) PVE",
+    "totals": {
+      "units": 313,
+      "distinct": 313,
+      "ready": 22,
+      "blocked": 291,
+      "unclassified": 0
+    },
+    "reproduced313": {
+      "set": "D-1 (A2) + D-3 + D8-REG + D-8a",
+      "count": 71,
+      "matchesPR313Claim": true
+    },
+    "underThisReview": {
+      "strictTagLevel": 62,
+      "strictOfWhichSoloHostOnly": 27,
+      "agreementGated": 5,
+      "withheldAfterAll": 4,
+      "strictUnitIds": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:08",
+        "P2M3:pha_quan:menh:19",
+        "P2M3:pha_quan:menh:21a",
+        "P2M3:pha_quan:menh:24a",
+        "P2M3:pha_quan:menh:24b",
+        "P2M3:vu_khuc:menh:02",
+        "P2M3:vu_khuc:menh:03b",
+        "P2M3:vu_khuc:menh:06a",
+        "P2M3:vu_khuc:menh:07a",
+        "P2M3:vu_khuc:menh:17",
+        "M3:menh:cu_mon:02a",
+        "M3:menh:cu_mon:02b",
+        "M3:menh:cu_mon:08a",
+        "M3:menh:cu_mon:08b",
+        "M3:menh:cu_mon:08d",
+        "M3:menh:cu_mon:10",
+        "M3:menh:cu_mon:12",
+        "M3:menh:cu_mon:16",
+        "M3:menh:cu_mon:20",
+        "M3:menh:cu_mon:22",
+        "M3:menh:thien_tuong:02",
+        "M3:menh:thien_tuong:03",
+        "M3:menh:thien_tuong:05a",
+        "M3:menh:thien_tuong:15a",
+        "M3:menh:thien_tuong:15b",
+        "M3:menh:thien_tuong:17",
+        "M3:menh:thien_co:02a",
+        "M3:menh:thien_co:03a",
+        "M3:menh:thien_co:03c",
+        "M3:menh:thien_co:05",
+        "M3:menh:thien_co:10",
+        "M3:menh:thien_luong:02",
+        "M3:menh:thien_luong:04",
+        "M3:menh:thien_luong:07a",
+        "M3:menh:liem_trinh:02",
+        "M3:menh:liem_trinh:03a",
+        "M3:menh:liem_trinh:04",
+        "M3:menh:liem_trinh:07",
+        "M3:menh:liem_trinh:11b",
+        "M3:menh:liem_trinh:13",
+        "M3:menh:liem_trinh:21",
+        "M3:menh:that_sat:02",
+        "M3:menh:that_sat:03a",
+        "M3:menh:that_sat:04",
+        "M3:menh:that_sat:08b",
+        "M3:menh:that_sat:09b",
+        "M3:menh:that_sat:17a",
+        "M3:menh:that_sat:19",
+        "M3:menh:that_sat:20",
+        "M3:menh:thai_am:02",
+        "M3:menh:thai_am:06b",
+        "M3:menh:thai_am:08",
+        "M3:menh:thai_am:13a",
+        "M3:menh:tham_lang:02a",
+        "M3:menh:tham_lang:02b",
+        "M3:menh:tham_lang:04a",
+        "M3:menh:tham_lang:05a",
+        "M3:menh:tham_lang:05b",
+        "M3:menh:tham_lang:10",
+        "M3:menh:tham_lang:17"
+      ],
+      "strictSoloHostOnlyUnitIds": [
+        "P2M3:pha_quan:menh:02",
+        "P2M3:pha_quan:menh:03",
+        "P2M3:pha_quan:menh:21a",
+        "P2M3:pha_quan:menh:24a",
+        "P2M3:vu_khuc:menh:02",
+        "P2M3:vu_khuc:menh:17",
+        "M3:menh:cu_mon:02a",
+        "M3:menh:cu_mon:02b",
+        "M3:menh:cu_mon:08a",
+        "M3:menh:cu_mon:08b",
+        "M3:menh:cu_mon:08d",
+        "M3:menh:thien_tuong:02",
+        "M3:menh:thien_tuong:05a",
+        "M3:menh:thien_co:02a",
+        "M3:menh:thien_co:05",
+        "M3:menh:thien_luong:02",
+        "M3:menh:thien_luong:07a",
+        "M3:menh:liem_trinh:02",
+        "M3:menh:liem_trinh:03a",
+        "M3:menh:that_sat:02",
+        "M3:menh:that_sat:03a",
+        "M3:menh:that_sat:19",
+        "M3:menh:thai_am:02",
+        "M3:menh:tham_lang:02a",
+        "M3:menh:tham_lang:02b",
+        "M3:menh:tham_lang:04a",
+        "M3:menh:tham_lang:05a"
+      ],
+      "agreementGatedUnits": [
+        {
+          "id": "M3:menh:cu_mon:03",
+          "why": [
+            "REGISTRY_ID_UNREGISTERED_ALTERNATIVE:DSP-59/LIKED_NOT_A_CONDITION"
+          ]
+        },
+        {
+          "id": "M3:menh:liem_trinh:11a",
+          "why": [
+            "REGISTRY_ID_UNREGISTERED_ALTERNATIVE:DSP-12/ALL_MEMBERS",
+            "REGISTRY_ID_UNREGISTERED_ALTERNATIVE:DSP-12/PAIR_THEN_KY",
+            "READING_OPEN_ALTERNATIVE:RU.READING_OPEN/HOST_KY_NOT_COUNTED"
+          ]
+        },
+        {
+          "id": "M3:menh:thai_duong:20a",
+          "why": [
+            "READING_OPEN_ALTERNATIVE:RU.READING_OPEN/HUA_AUSPICIOUS_ONLY"
+          ]
+        },
+        {
+          "id": "M3:menh:thai_am:05e",
+          "why": [
+            "READING_OPEN_ALTERNATIVE:RU.READING_OPEN/MARKER_IN_HOST"
+          ]
+        },
+        {
+          "id": "M3:menh:tham_lang:03",
+          "why": [
+            "READING_OPEN_ALTERNATIVE:RU.READING_OPEN/HOST_CARRIER"
+          ]
+        }
+      ],
+      "withheldUnits": [
+        {
+          "id": "P2M3:pha_quan:menh:21b",
+          "why": "TU_HOA_TEMPORAL_READING_OPEN (化祿)"
+        },
+        {
+          "id": "M3:menh:liem_trinh:06",
+          "why": "PVE_NOT_ADOPTED"
+        },
+        {
+          "id": "M3:menh:liem_trinh:14c",
+          "why": "TU_HOA_TEMPORAL_READING_OPEN (化祿)"
+        },
+        {
+          "id": "M3:menh:thai_am:03b",
+          "why": "TU_HOA_LEXICAL_GENERIC_OPEN (化吉)"
+        }
+      ]
+    },
+    "perDecision": {
+      "D-1 (A2)": {
+        "reproduced": 19,
+        "strict": 19,
+        "gated": [],
+        "withheld": []
+      },
+      "D-3": {
+        "reproduced": 2,
+        "strict": 0,
+        "gated": [
+          "M3:menh:thai_duong:20a"
+        ],
+        "withheld": [
+          "P2M3:pha_quan:menh:21b"
+        ]
+      },
+      "D8-REG": {
+        "reproduced": 14,
+        "strict": 12,
+        "gated": [
+          "M3:menh:cu_mon:03"
+        ],
+        "withheld": [
+          "M3:menh:liem_trinh:06"
+        ]
+      },
+      "D-8a": {
+        "reproduced": 15,
+        "strict": 15,
+        "gated": [],
+        "withheld": []
+      },
+      "D-1 (A2) + D8-REG": {
+        "reproduced": 35,
+        "strict": 33,
+        "gated": [
+          "M3:menh:cu_mon:03"
+        ],
+        "withheld": [
+          "M3:menh:liem_trinh:06"
+        ]
+      },
+      "D-1 (A2) + D-3 + D8-REG": {
+        "reproduced": 44,
+        "strict": 35,
+        "gated": [
+          "M3:menh:cu_mon:03",
+          "M3:menh:liem_trinh:11a",
+          "M3:menh:thai_duong:20a",
+          "M3:menh:thai_am:05e",
+          "M3:menh:tham_lang:03"
+        ],
+        "withheld": [
+          "P2M3:pha_quan:menh:21b",
+          "M3:menh:liem_trinh:06",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:thai_am:03b"
+        ]
+      }
+    },
+    "neverIncreasedBy": "No unit was added to any count by this review. Every change from PR #313 removes a unit from the strict count because its own record carries an uncertainty that the #313 tag rule did not see."
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-D8/1",
+      "decisionId": "M3-DFR-D8/1",
+      "decision": "D-8",
+      "verdict": "ACCEPT_WITH_AMENDMENTS",
+      "selected": "D8-REG over 11 registry entries (PVE withheld) + D8-L-AGREE/2 for packet-local readings, unregistered alternatives recorded under registry ids, and RU.READING_OPEN alternatives. OQ-3, OQ-4, F1, F4, W1A-YEAR-PILLAR, M3W2B-STEM-BRANCH-LIST, OQ-5 withheld (D8-B). CO-1, R-GRADE to D-8a; FDEF to D-2; DSP-60 to OQ-4; TREE-LIMIT to engineering; SI-1, DSP-53, DSP-41, DSP-66, DSP-55 deferred.",
+      "amendments": [
+        {
+          "id": "D8-AM1",
+          "title": "PVE is not adopted",
+          "change": "D8-REG adopts 11 entries, not 12. A node carrying PVE evaluates UNRESOLVED (CONVENTION_NOT_ADOPTED:PVE).",
+          "reason": "conventions.json records no alternative for PVE, calls it a meta-rule \"not itself a node alternative\" and says \"Not attached to nodes\"; liem_trinh:06 attaches it to a node anyway. Under the domain contract §7.2 its alternative would be NEUTRALIZE, which deletes the source-stated 破軍/火鈴 operands inside that node. Adopting it buys one tag-level unit with an effect nobody can audit.",
+          "units": [
+            "M3:menh:liem_trinh:06"
+          ]
+        },
+        {
+          "id": "D8-AM2",
+          "title": "Registry scope is the registry content",
+          "change": "A D8-REG id decides only through the chosen form and alternatives that conventions.json (sha256 87c7cae6…) records. An alternative a unit records under a registry id that the registry does not list is a packet-local reading and is an input of D8-L-AGREE/2. Listed instantiations of a registered alternative stay registry alternatives.",
+          "instantiations": {
+            "DSP-11/RULED_ZONE_COUNTS": "DSP-11/RULED_ZONE",
+            "DSP-11/RULED_ZONE_EXCLUDES": "DSP-11/RULED_ZONE",
+            "EX-4/NOT_EXCLUSION (generated NEUTRALIZE)": "EX-4/NOT_EXCLUSION",
+            "EX-1/NO_TAIL (generated NEUTRALIZE)": "EX-1/NO_TAIL",
+            "DSP-65/LOC_AS_LOC_TON": "part of the DSP-65 chosen form (both 祿 readings must hold)"
+          },
+          "reason": "DSP-12 registers PAIR_CONJUNCTIVE only, admissible for 左右/空劫 only; liem_trinh:03b/06/11a record ANY_MEMBER, ALL_MEMBERS, PAIR_THEN_KY on 火鈴 and 昌曲 lists. cu_mon:03 records DSP-59/LIKED_NOT_A_CONDITION (a lexical reading of 喜). Letting the chosen form decide over an alternative the owner never saw would adopt an AI ruling under a registry label.",
+          "unitsWithUnregisteredAlternatives": [
+            {
+              "id": "M3:menh:cu_mon:03",
+              "alts": [
+                "DSP-59/LIKED_NOT_A_CONDITION"
+              ]
+            },
+            {
+              "id": "M3:menh:cu_mon:07a",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_tuong:06",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_tuong:09",
+              "alts": [
+                "EX-2/ANY_SINGLE",
+                "EX-4/WHICH_ENTRY_TU_VI"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_tuong:10",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_tuong:11",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_tuong:16",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:06",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:07",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:08",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:09",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:12",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_co:13",
+              "alts": [
+                "DSP-64/ZONE_TAM_PHUONG"
+              ]
+            },
+            {
+              "id": "M3:menh:thien_luong:13",
+              "alts": [
+                "EX-4/WHICH_ENTRY_THIEN_DONG"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:03b",
+              "alts": [
+                "DSP-12/ALL_MEMBERS"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:06",
+              "alts": [
+                "DSP-12/ANY_MEMBER",
+                "DSP-12/ALL_MEMBERS"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:11a",
+              "alts": [
+                "DSP-12/ALL_MEMBERS",
+                "DSP-12/PAIR_THEN_KY"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:16",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:18",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:19",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:20",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:22",
+              "alts": [
+                "EX-2/ANY_SINGLE",
+                "EX-4/WHICH_ENTRY_THIEN_PHU"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:23",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:24",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:liem_trinh:27",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:10",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:11",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:12",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:13",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:14",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            },
+            {
+              "id": "M3:menh:that_sat:15",
+              "alts": [
+                "EX-2/ANY_SINGLE",
+                "EX-4/WHICH_ENTRY_TU_VI"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:08a",
+              "alts": [
+                "EX-4/WHICH_ENTRY_TU_VI"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:08b",
+              "alts": [
+                "EX-4/WHICH_ENTRY_TU_VI"
+              ]
+            },
+            {
+              "id": "M3W2:menh:tu_vi:18a",
+              "alts": [
+                "EX-2/ANY_SINGLE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D8-AM3",
+          "title": "RU.READING_OPEN alternatives are agreement inputs",
+          "change": "A recorded RU.READING_OPEN alternative is never decided by the chosen form. It joins the D8-L-AGREE/2 product. No adoption in this set covers RU.* placeholders.",
+          "unitsWithoutOpenTag": [
+            {
+              "id": "M3:menh:liem_trinh:11a",
+              "alts": [
+                "RU.READING_OPEN/HOST_KY_NOT_COUNTED"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_duong:06b",
+              "alts": [
+                "RU.READING_OPEN/CONCESSIVE_AS_CONDITION"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_duong:07d",
+              "alts": [
+                "RU.READING_OPEN/HOST_CARRIER"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_duong:19a",
+              "alts": [
+                "RU.READING_OPEN/HUA_AUSPICIOUS_ONLY"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_duong:20a",
+              "alts": [
+                "RU.READING_OPEN/HUA_AUSPICIOUS_ONLY"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_duong:20b",
+              "alts": [
+                "RU.READING_OPEN/HUA_AUSPICIOUS_ONLY"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:03b",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:03c",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:04",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:05e",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:07",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:09",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:10a",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:thai_am:10b",
+              "alts": [
+                "RU.READING_OPEN/MARKER_IN_HOST"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:03",
+              "alts": [
+                "RU.READING_OPEN/HOST_CARRIER"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:08b",
+              "alts": [
+                "RU.READING_OPEN/HOST_CARRIER"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:09",
+              "alts": [
+                "RU.READING_OPEN/HOST_CARRIER"
+              ]
+            },
+            {
+              "id": "M3:menh:tham_lang:11",
+              "alts": [
+                "RU.READING_OPEN/HOST_CARRIER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D8-AM4",
+          "title": "Exclusion-domain reason corrected",
+          "change": "All 99 EX-DOMAIN/EX-QUATRAIN units stay UNRESOLVED on every chart where an exclusion alternative could change the result: 96/99 because LITERAL_EX4/LITERAL_BLOCK is NOT_COMPUTABLE_YET, and 3 because M3W2A-EX-DOMAIN/ENTAILED_AS_ARM is UNCOMPUTABLE in the evaluator.",
+          "threeByEntailedAsArm": [
+            "M3:menh:thien_co:04",
+            "M3:menh:thien_co:17",
+            "M3:menh:thien_luong:17b"
+          ]
+        },
+        {
+          "id": "D8-AM5",
+          "title": "Condition-side NO_MATCH stays DOES_NOT_APPLY",
+          "change": "Decision-table row 2 (INTERPRETATION_DOMAIN_CONTRACT §7.1) holds under D8-L-AGREE: when every computable combination gives a condition-tree NO_MATCH and every uncomputable alternative is on the exclusion side, the result is DOES_NOT_APPLY, not UNRESOLVED. Uncomputable condition-side alternatives still force UNRESOLVED.",
+          "reason": "An exclusion arm cannot change row 2. Without this an implementer reading \"UNRESOLVED on every chart\" literally would also block negatives."
+        }
+      ],
+      "rejectedAlternatives": [
+        {
+          "option": "MDC-D8/1 as proposed (12 entries incl. PVE with an owner note)",
+          "why": "PVE has no alternative and is attached contrary to its own registry text (D8-AM1)."
+        },
+        {
+          "option": "D8-A-extended (adopt packet-local rulings as conventions)",
+          "why": "Puts AI arm-selection on 99 exclusion units behind a convention label; the chosen EX-DOMAIN rule narrows exclusions on AI-assigned domain tags."
+        },
+        {
+          "option": "Agreement over registry alternatives too (owner variant disclosed in MDC-D8 §5)",
+          "why": "Turns adoption of a named convention into non-adoption; leaves the 4 READY registry-dependent units without basis. The asymmetry is kept, disclosed by ALTERNATIVE_NOT_COMPUTABLE flags."
+        },
+        {
+          "option": "D8-C (drop conventions)",
+          "why": "Withholds all 199 units for good and removes 4 READY units from the private-positive allowlist."
+        }
+      ],
+      "affectedUnitIds": {
+        "d8Tagged": [
+          "P2M3:pha_quan:menh:04d",
+          "P2M3:pha_quan:menh:06",
+          "P2M3:pha_quan:menh:09",
+          "P2M3:pha_quan:menh:11",
+          "P2M3:pha_quan:menh:13",
+          "P2M3:pha_quan:menh:15",
+          "P2M3:pha_quan:menh:16",
+          "P2M3:pha_quan:menh:17",
+          "P2M3:pha_quan:menh:18",
+          "P2M3:pha_quan:menh:22",
+          "P2M3:vu_khuc:menh:04b",
+          "P2M3:vu_khuc:menh:06b",
+          "P2M3:vu_khuc:menh:08",
+          "P2M3:vu_khuc:menh:09",
+          "P2M3:vu_khuc:menh:10",
+          "P2M3:vu_khuc:menh:11",
+          "P2M3:vu_khuc:menh:12",
+          "P2M3:vu_khuc:menh:13",
+          "P2M3:vu_khuc:menh:16b",
+          "M3:menh:cu_mon:02c",
+          "M3:menh:cu_mon:03",
+          "M3:menh:cu_mon:07a",
+          "M3:menh:cu_mon:07b",
+          "M3:menh:cu_mon:07c",
+          "M3:menh:cu_mon:09",
+          "M3:menh:cu_mon:11",
+          "M3:menh:cu_mon:13",
+          "M3:menh:cu_mon:14",
+          "M3:menh:cu_mon:15",
+          "M3:menh:cu_mon:17",
+          "M3:menh:cu_mon:18",
+          "M3:menh:cu_mon:20",
+          "M3:menh:cu_mon:21a",
+          "M3:menh:cu_mon:21b",
+          "M3:menh:cu_mon:21c",
+          "M3:menh:thien_tuong:03",
+          "M3:menh:thien_tuong:06",
+          "M3:menh:thien_tuong:07",
+          "M3:menh:thien_tuong:08",
+          "M3:menh:thien_tuong:09",
+          "M3:menh:thien_tuong:10",
+          "M3:menh:thien_tuong:11",
+          "M3:menh:thien_tuong:12",
+          "M3:menh:thien_tuong:13",
+          "M3:menh:thien_tuong:14",
+          "M3:menh:thien_tuong:15a",
+          "M3:menh:thien_tuong:15b",
+          "M3:menh:thien_tuong:16",
+          "M3:menh:thien_tuong:17",
+          "M3:menh:thien_co:02b",
+          "M3:menh:thien_co:03a",
+          "M3:menh:thien_co:03c",
+          "M3:menh:thien_co:04",
+          "M3:menh:thien_co:06",
+          "M3:menh:thien_co:07",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:09",
+          "M3:menh:thien_co:11",
+          "M3:menh:thien_co:12",
+          "M3:menh:thien_co:13",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:14b",
+          "M3:menh:thien_co:16a",
+          "M3:menh:thien_co:16b",
+          "M3:menh:thien_co:17",
+          "M3:menh:thien_luong:04",
+          "M3:menh:thien_luong:05a",
+          "M3:menh:thien_luong:05b",
+          "M3:menh:thien_luong:06a",
+          "M3:menh:thien_luong:07b",
+          "M3:menh:thien_luong:07c",
+          "M3:menh:thien_luong:08",
+          "M3:menh:thien_luong:09",
+          "M3:menh:thien_luong:10",
+          "M3:menh:thien_luong:11",
+          "M3:menh:thien_luong:12",
+          "M3:menh:thien_luong:13",
+          "M3:menh:thien_luong:14a",
+          "M3:menh:thien_luong:14b",
+          "M3:menh:thien_luong:15",
+          "M3:menh:thien_luong:16",
+          "M3:menh:thien_luong:17a",
+          "M3:menh:thien_luong:17b",
+          "M3:menh:thien_luong:17c",
+          "M3:menh:liem_trinh:03b",
+          "M3:menh:liem_trinh:04",
+          "M3:menh:liem_trinh:06",
+          "M3:menh:liem_trinh:08b",
+          "M3:menh:liem_trinh:10a",
+          "M3:menh:liem_trinh:10b",
+          "M3:menh:liem_trinh:11a",
+          "M3:menh:liem_trinh:11b",
+          "M3:menh:liem_trinh:13",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:liem_trinh:16",
+          "M3:menh:liem_trinh:17",
+          "M3:menh:liem_trinh:18",
+          "M3:menh:liem_trinh:19",
+          "M3:menh:liem_trinh:20",
+          "M3:menh:liem_trinh:22",
+          "M3:menh:liem_trinh:23",
+          "M3:menh:liem_trinh:24",
+          "M3:menh:liem_trinh:25",
+          "M3:menh:liem_trinh:26a",
+          "M3:menh:liem_trinh:26b",
+          "M3:menh:liem_trinh:27",
+          "M3:menh:liem_trinh:28",
+          "M3:menh:that_sat:03b",
+          "M3:menh:that_sat:04",
+          "M3:menh:that_sat:07a",
+          "M3:menh:that_sat:07b",
+          "M3:menh:that_sat:07c",
+          "M3:menh:that_sat:08a",
+          "M3:menh:that_sat:08b",
+          "M3:menh:that_sat:09a",
+          "M3:menh:that_sat:09b",
+          "M3:menh:that_sat:10",
+          "M3:menh:that_sat:11",
+          "M3:menh:that_sat:12",
+          "M3:menh:that_sat:13",
+          "M3:menh:that_sat:14",
+          "M3:menh:that_sat:15",
+          "M3:menh:that_sat:16a",
+          "M3:menh:that_sat:16b",
+          "M3:menh:that_sat:17b",
+          "M3:menh:that_sat:18",
+          "M3:menh:that_sat:20",
+          "M3:menh:thai_duong:02d",
+          "M3:menh:thai_duong:03",
+          "M3:menh:thai_duong:04d",
+          "M3:menh:thai_duong:06c",
+          "M3:menh:thai_duong:07b",
+          "M3:menh:thai_duong:07c",
+          "M3:menh:thai_duong:07d",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:08c",
+          "M3:menh:thai_duong:08d",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:10",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:12",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:19a",
+          "M3:menh:thai_duong:19b",
+          "M3:menh:thai_duong:20b",
+          "M3:menh:thai_duong:20c",
+          "M3:menh:thai_duong:21a",
+          "M3:menh:thai_duong:21b",
+          "M3:menh:thai_duong:22a",
+          "M3:menh:thai_duong:22b",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_am:03b",
+          "M3:menh:thai_am:03c",
+          "M3:menh:thai_am:04",
+          "M3:menh:thai_am:05c",
+          "M3:menh:thai_am:05d",
+          "M3:menh:thai_am:05e",
+          "M3:menh:thai_am:06a",
+          "M3:menh:thai_am:07",
+          "M3:menh:thai_am:09",
+          "M3:menh:thai_am:10a",
+          "M3:menh:thai_am:10b",
+          "M3:menh:thai_am:11a",
+          "M3:menh:thai_am:11b",
+          "M3:menh:thai_am:12",
+          "M3:menh:thai_am:13a",
+          "M3:menh:thai_am:13b",
+          "M3:menh:thai_am:14a",
+          "M3:menh:thai_am:14b",
+          "M3:menh:thai_am:15a",
+          "M3:menh:thai_am:15b",
+          "M3:menh:tham_lang:02c",
+          "M3:menh:tham_lang:03",
+          "M3:menh:tham_lang:04b",
+          "M3:menh:tham_lang:04c",
+          "M3:menh:tham_lang:05c",
+          "M3:menh:tham_lang:06",
+          "M3:menh:tham_lang:07",
+          "M3:menh:tham_lang:08a",
+          "M3:menh:tham_lang:08b",
+          "M3:menh:tham_lang:09",
+          "M3:menh:tham_lang:11",
+          "M3:menh:tham_lang:12",
+          "M3:menh:tham_lang:13a",
+          "M3:menh:tham_lang:13b",
+          "M3:menh:tham_lang:14a",
+          "M3:menh:tham_lang:14b",
+          "M3:menh:tham_lang:15a",
+          "M3:menh:tham_lang:15b",
+          "M3:menh:tham_lang:16a",
+          "M3:menh:tham_lang:16b",
+          "M3W2:menh:tu_vi:17a",
+          "M3W2:menh:tu_vi:17b",
+          "M3W2:menh:tu_vi:18a",
+          "M3W2:menh:tu_vi:21",
+          "M3W2:menh:thien_phu:16b"
+        ],
+        "exclusionDomain": [
+          "M3:menh:cu_mon:07a",
+          "M3:menh:cu_mon:07b",
+          "M3:menh:cu_mon:09",
+          "M3:menh:cu_mon:11",
+          "M3:menh:cu_mon:13",
+          "M3:menh:cu_mon:14",
+          "M3:menh:cu_mon:15",
+          "M3:menh:cu_mon:17",
+          "M3:menh:cu_mon:18",
+          "M3:menh:cu_mon:21a",
+          "M3:menh:cu_mon:21b",
+          "M3:menh:cu_mon:21c",
+          "M3:menh:thien_tuong:06",
+          "M3:menh:thien_tuong:07",
+          "M3:menh:thien_tuong:09",
+          "M3:menh:thien_tuong:10",
+          "M3:menh:thien_tuong:11",
+          "M3:menh:thien_tuong:12",
+          "M3:menh:thien_tuong:13",
+          "M3:menh:thien_tuong:14",
+          "M3:menh:thien_tuong:16",
+          "M3:menh:thien_co:04",
+          "M3:menh:thien_co:07",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:09",
+          "M3:menh:thien_co:11",
+          "M3:menh:thien_co:12",
+          "M3:menh:thien_co:13",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:14b",
+          "M3:menh:thien_co:16a",
+          "M3:menh:thien_co:16b",
+          "M3:menh:thien_co:17",
+          "M3:menh:thien_luong:08",
+          "M3:menh:thien_luong:09",
+          "M3:menh:thien_luong:10",
+          "M3:menh:thien_luong:11",
+          "M3:menh:thien_luong:12",
+          "M3:menh:thien_luong:13",
+          "M3:menh:thien_luong:14a",
+          "M3:menh:thien_luong:14b",
+          "M3:menh:thien_luong:15",
+          "M3:menh:thien_luong:17a",
+          "M3:menh:thien_luong:17b",
+          "M3:menh:liem_trinh:10a",
+          "M3:menh:liem_trinh:16",
+          "M3:menh:liem_trinh:17",
+          "M3:menh:liem_trinh:18",
+          "M3:menh:liem_trinh:19",
+          "M3:menh:liem_trinh:20",
+          "M3:menh:liem_trinh:22",
+          "M3:menh:liem_trinh:23",
+          "M3:menh:liem_trinh:24",
+          "M3:menh:liem_trinh:27",
+          "M3:menh:that_sat:07a",
+          "M3:menh:that_sat:08a",
+          "M3:menh:that_sat:09a",
+          "M3:menh:that_sat:10",
+          "M3:menh:that_sat:11",
+          "M3:menh:that_sat:12",
+          "M3:menh:that_sat:13",
+          "M3:menh:that_sat:14",
+          "M3:menh:that_sat:15",
+          "M3:menh:that_sat:16a",
+          "M3:menh:that_sat:16b",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:19a",
+          "M3:menh:thai_duong:19b",
+          "M3:menh:thai_duong:22a",
+          "M3:menh:thai_duong:22b",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_am:07",
+          "M3:menh:thai_am:09",
+          "M3:menh:thai_am:10a",
+          "M3:menh:thai_am:10b",
+          "M3:menh:thai_am:11a",
+          "M3:menh:thai_am:11b",
+          "M3:menh:thai_am:12",
+          "M3:menh:thai_am:15a",
+          "M3:menh:thai_am:15b",
+          "M3:menh:tham_lang:04b",
+          "M3:menh:tham_lang:06",
+          "M3:menh:tham_lang:08a",
+          "M3:menh:tham_lang:08b",
+          "M3:menh:tham_lang:09",
+          "M3:menh:tham_lang:11",
+          "M3:menh:tham_lang:12",
+          "M3:menh:tham_lang:13a",
+          "M3:menh:tham_lang:13b",
+          "M3:menh:tham_lang:15a",
+          "M3:menh:tham_lang:15b",
+          "M3:menh:tham_lang:16a",
+          "M3:menh:tham_lang:16b",
+          "M3W2:menh:tu_vi:18a"
+        ],
+        "d8regTreeUse": [
+          "P2M3:pha_quan:menh:04a",
+          "P2M3:pha_quan:menh:08",
+          "P2M3:pha_quan:menh:09",
+          "P2M3:pha_quan:menh:11",
+          "P2M3:pha_quan:menh:13",
+          "P2M3:pha_quan:menh:15",
+          "P2M3:pha_quan:menh:16",
+          "P2M3:pha_quan:menh:17",
+          "P2M3:pha_quan:menh:18",
+          "P2M3:pha_quan:menh:20",
+          "P2M3:pha_quan:menh:21b",
+          "P2M3:pha_quan:menh:22",
+          "P2M3:pha_quan:menh:24b",
+          "P2M3:vu_khuc:menh:03b",
+          "P2M3:vu_khuc:menh:04a",
+          "P2M3:vu_khuc:menh:04b",
+          "P2M3:vu_khuc:menh:05a",
+          "P2M3:vu_khuc:menh:06b",
+          "P2M3:vu_khuc:menh:07b",
+          "P2M3:vu_khuc:menh:08",
+          "P2M3:vu_khuc:menh:09",
+          "P2M3:vu_khuc:menh:10",
+          "P2M3:vu_khuc:menh:11",
+          "P2M3:vu_khuc:menh:12",
+          "P2M3:vu_khuc:menh:13",
+          "P2M3:vu_khuc:menh:16a",
+          "P2M3:vu_khuc:menh:16b",
+          "M3:menh:cu_mon:03",
+          "M3:menh:cu_mon:07a",
+          "M3:menh:cu_mon:07b",
+          "M3:menh:cu_mon:07c",
+          "M3:menh:cu_mon:09",
+          "M3:menh:cu_mon:11",
+          "M3:menh:cu_mon:13",
+          "M3:menh:cu_mon:14",
+          "M3:menh:cu_mon:15",
+          "M3:menh:cu_mon:17",
+          "M3:menh:cu_mon:18",
+          "M3:menh:cu_mon:20",
+          "M3:menh:cu_mon:21b",
+          "M3:menh:cu_mon:21c",
+          "M3:menh:thien_tuong:03",
+          "M3:menh:thien_tuong:04b",
+          "M3:menh:thien_tuong:06",
+          "M3:menh:thien_tuong:09",
+          "M3:menh:thien_tuong:10",
+          "M3:menh:thien_tuong:11",
+          "M3:menh:thien_tuong:13",
+          "M3:menh:thien_tuong:15a",
+          "M3:menh:thien_tuong:15b",
+          "M3:menh:thien_tuong:16",
+          "M3:menh:thien_tuong:17",
+          "M3:menh:thien_co:03a",
+          "M3:menh:thien_co:03c",
+          "M3:menh:thien_co:04",
+          "M3:menh:thien_co:06",
+          "M3:menh:thien_co:07",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:09",
+          "M3:menh:thien_co:12",
+          "M3:menh:thien_co:13",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:14b",
+          "M3:menh:thien_co:16b",
+          "M3:menh:thien_luong:04",
+          "M3:menh:thien_luong:05b",
+          "M3:menh:thien_luong:06a",
+          "M3:menh:thien_luong:08",
+          "M3:menh:thien_luong:09",
+          "M3:menh:thien_luong:10",
+          "M3:menh:thien_luong:11",
+          "M3:menh:thien_luong:13",
+          "M3:menh:thien_luong:14b",
+          "M3:menh:thien_luong:16",
+          "M3:menh:liem_trinh:03b",
+          "M3:menh:liem_trinh:04",
+          "M3:menh:liem_trinh:06",
+          "M3:menh:liem_trinh:11a",
+          "M3:menh:liem_trinh:11b",
+          "M3:menh:liem_trinh:13",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:liem_trinh:16",
+          "M3:menh:liem_trinh:17",
+          "M3:menh:liem_trinh:18",
+          "M3:menh:liem_trinh:19",
+          "M3:menh:liem_trinh:20",
+          "M3:menh:liem_trinh:22",
+          "M3:menh:liem_trinh:23",
+          "M3:menh:liem_trinh:24",
+          "M3:menh:liem_trinh:25",
+          "M3:menh:liem_trinh:27",
+          "M3:menh:liem_trinh:28",
+          "M3:menh:that_sat:03b",
+          "M3:menh:that_sat:04",
+          "M3:menh:that_sat:08b",
+          "M3:menh:that_sat:09a",
+          "M3:menh:that_sat:09b",
+          "M3:menh:that_sat:10",
+          "M3:menh:that_sat:11",
+          "M3:menh:that_sat:12",
+          "M3:menh:that_sat:13",
+          "M3:menh:that_sat:14",
+          "M3:menh:that_sat:15",
+          "M3:menh:that_sat:16b",
+          "M3:menh:that_sat:18",
+          "M3:menh:that_sat:20",
+          "M3:menh:thai_duong:03",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:08c",
+          "M3:menh:thai_duong:08d",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:19a",
+          "M3:menh:thai_duong:19b",
+          "M3:menh:thai_duong:21a",
+          "M3:menh:thai_duong:21b",
+          "M3:menh:thai_duong:22a",
+          "M3:menh:thai_duong:22b",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_am:03b",
+          "M3:menh:thai_am:03c",
+          "M3:menh:thai_am:04",
+          "M3:menh:thai_am:05e",
+          "M3:menh:thai_am:06a",
+          "M3:menh:thai_am:07",
+          "M3:menh:thai_am:09",
+          "M3:menh:thai_am:10a",
+          "M3:menh:thai_am:10b",
+          "M3:menh:thai_am:11a",
+          "M3:menh:thai_am:12",
+          "M3:menh:thai_am:13a",
+          "M3:menh:thai_am:13b",
+          "M3:menh:thai_am:14a",
+          "M3:menh:thai_am:14b",
+          "M3:menh:thai_am:15b",
+          "M3:menh:tham_lang:03",
+          "M3:menh:tham_lang:04b",
+          "M3:menh:tham_lang:04c",
+          "M3:menh:tham_lang:06",
+          "M3:menh:tham_lang:08a",
+          "M3:menh:tham_lang:08b",
+          "M3:menh:tham_lang:09",
+          "M3:menh:tham_lang:11",
+          "M3:menh:tham_lang:12",
+          "M3:menh:tham_lang:13a",
+          "M3:menh:tham_lang:13b",
+          "M3:menh:tham_lang:14a",
+          "M3:menh:tham_lang:14b",
+          "M3:menh:tham_lang:15a",
+          "M3:menh:tham_lang:15b",
+          "M3:menh:tham_lang:16b",
+          "M3W2:menh:tu_vi:18a"
+        ],
+        "pve": [
+          "M3:menh:liem_trinh:06"
+        ],
+        "readyDependingOnRegistry": [
+          {
+            "id": "P2M3:pha_quan:menh:04a",
+            "convs": [
+              "DSP-64"
+            ]
+          },
+          {
+            "id": "P2M3:pha_quan:menh:20",
+            "convs": [
+              "DSP-64"
+            ]
+          },
+          {
+            "id": "P2M3:vu_khuc:menh:04a",
+            "convs": [
+              "DSP-64",
+              "EX-1"
+            ]
+          },
+          {
+            "id": "P2M3:vu_khuc:menh:16a",
+            "convs": [
+              "B3-ADJ-v1-016"
+            ]
+          }
+        ],
+        "strictUnlockOnD8RegAlone": {
+          "reproduced": 14,
+          "strict": 12,
+          "gated": [
+            "M3:menh:cu_mon:03"
+          ],
+          "withheld": [
+            "M3:menh:liem_trinh:06"
+          ]
+        }
+      },
+      "runtime": {
+        "predicates": [
+          {
+            "id": "D8REG-DECIDE/1",
+            "input": "unit tree, chart, adopted id set",
+            "adoptedIds": [
+              "DSP-59",
+              "DSP-64",
+              "DSP-11",
+              "DSP-12",
+              "DSP-58",
+              "DSP-65",
+              "B3-ADJ-v1-016",
+              "EX-1",
+              "EX-2",
+              "EX-4",
+              "RD-10"
+            ],
+            "registry": {
+              "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+              "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe"
+            },
+            "rule": "For each node with an adopted id, evaluate the chosen form; evaluate every registry-recorded alternative (and listed instantiations) for decisiveness reporting only. Positive results with a decisive adopted id are APPLIES_UNDER_CONVENTION, never APPLIES.",
+            "flags": "For each entry of unit.notComputable matching ^(<adopted id>)/([A-Z_]+) whose text marks it not computable (NOT_COMPUTABLE_YET, no attachments entry, not generated, RESOLVE_PLACEHOLDER_BOTH), add ALTERNATIVE_NOT_COMPUTABLE:<id>/<alt> to every result whose decisive set contains <id>, or to every result of the unit if the unit has no node for <id>. Derive from data, never from a fixed id list.",
+            "flagCountsAtBaseline": {
+              "DSP-11/RULED_ZONE": 6,
+              "EX-1/PAIR_LEVEL": 23,
+              "EX-1/ENTRY_LEVEL": 23,
+              "DSP-65/DISJUNCTIVE": 3,
+              "DSP-12/PAIR_CONJUNCTIVE": 2
+            },
+            "hashMismatch": "UNRESOLVED (REGISTRY_HASH_MISMATCH) for every dependent result"
+          },
+          {
+            "id": "D8-L-AGREE/2",
+            "supersedes": "D8-L-AGREE in MDC-D8/1 §4",
+            "inputs": [
+              "packet-local convention ids (conventions.local.json, m3w1a-conventions.json) with their recorded alternatives",
+              "alternatives recorded under registry ids that the registry does not list (D8-AM2)",
+              "recorded RU.READING_OPEN alternatives (D8-AM3)"
+            ],
+            "fixed": "D8-REG chosen forms; registry alternatives are not in the product",
+            "rule": "Evaluate the unit under every element of the Cartesian product of (chosen ∪ recorded alternatives) over the inputs. Determinate only if every element gives the same tri-state result; positive is APPLIES_UNDER_CONVENTION.",
+            "reasons": {
+              "disagree": "CONVENTION_ALTERNATIVES_DISAGREE (report one disagreeing combination)",
+              "uncomputable": "CONVENTION_ALTERNATIVE_UNCOMPUTABLE (except D8-AM5 row-2 case)",
+              "productLimit": "CONVENTION_PRODUCT_LIMIT when the product exceeds 64",
+              "relationDrop": "never drop a relation or Rule E peer to compute an alternative"
+            },
+            "shortcut": "One-at-a-time variation only with a recorded proof that the varied nodes have pairwise non-prefix paths on the same side and each subtree value (not only the unit result) is invariant; otherwise full product."
+          },
+          {
+            "id": "CONVENTION-NOT-ADOPTED/1",
+            "rule": "A node whose conventions include an id outside the adopted set (PVE, CO-1, R-GRADE, FDEF, DSP-60, TREE-LIMIT, SI-1, DSP-53, DSP-41, DSP-66, DSP-55, or an unregistered id) evaluates UNRESOLVED with reason CONVENTION_NOT_ADOPTED:<id>, unless that id is a packet-local id handled by D8-L-AGREE/2."
+          }
+        ],
+        "reasonCodes": [
+          "CONVENTION_ALTERNATIVES_DISAGREE",
+          "CONVENTION_ALTERNATIVE_UNCOMPUTABLE",
+          "CONVENTION_PRODUCT_LIMIT",
+          "CONVENTION_NOT_ADOPTED",
+          "REGISTRY_HASH_MISMATCH",
+          "ALTERNATIVE_NOT_COMPUTABLE (flag, not a result)"
+        ],
+        "labels": {
+          "publicText": "theo quy ước của B3",
+          "rule": "Rule D attribution"
+        }
+      },
+      "regressionCases": [
+        {
+          "kind": "positive",
+          "unit": "M3:menh:thien_tuong:17",
+          "witness": "positive",
+          "expect": "APPLIES_UNDER_CONVENTION, decisive [DSP-64]"
+        },
+        {
+          "kind": "positive",
+          "unit": "P2M3:vu_khuc:menh:04a",
+          "witness": "READY witness",
+          "expect": "unchanged private outcome; flags ALTERNATIVE_NOT_COMPUTABLE:EX-1/PAIR_LEVEL and :EX-1/ENTRY_LEVEL when EX-1 is decisive"
+        },
+        {
+          "kind": "positive",
+          "unit": "M3:menh:thien_tuong:03",
+          "witness": "positive",
+          "expect": "APPLIES_UNDER_CONVENTION, decisive [DSP-59], flag ALTERNATIVE_NOT_COMPUTABLE:DSP-12/PAIR_CONJUNCTIVE unconditionally"
+        },
+        {
+          "kind": "negative",
+          "unit": "M3:menh:thien_tuong:17",
+          "witness": "negative_host_absent",
+          "expect": "DOES_NOT_APPLY"
+        },
+        {
+          "kind": "unknown",
+          "unit": "M3:menh:liem_trinh:06",
+          "witness": "positive (cast 1971-10-18 12h female, Mệnh Mão 廉貞+破軍, 火星)",
+          "expect": "UNRESOLVED (CONVENTION_NOT_ADOPTED:PVE); PR #313 would have returned APPLIES_UNDER_CONVENTION"
+        },
+        {
+          "kind": "unknown",
+          "unit": "M3:menh:liem_trinh:06",
+          "witness": "negative_host_absent",
+          "expect": "DOES_NOT_APPLY (host absent: the PVE node cannot change row 2)"
+        },
+        {
+          "kind": "contested",
+          "unit": "M3:menh:cu_mon:03",
+          "witness": "positive",
+          "expect": "UNRESOLVED (CONVENTION_ALTERNATIVES_DISAGREE: chosen UNRESOLVED vs DSP-59/LIKED_NOT_A_CONDITION APPLIES)"
+        },
+        {
+          "kind": "contested",
+          "unit": "M3:menh:liem_trinh:11a",
+          "witness": "positive",
+          "expect": "UNRESOLVED (CONVENTION_ALTERNATIVES_DISAGREE: DSP-12/ALL_MEMBERS DOES_NOT_APPLY); PR #313 would have returned APPLIES_UNDER_CONVENTION"
+        },
+        {
+          "kind": "unknown",
+          "unit": "M3:menh:thien_co:17",
+          "witness": "positive_0",
+          "expect": "UNRESOLVED (ENTAILED_AS_ARM uncomputable)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any EX-DOMAIN unit",
+          "witness": "a chart where the condition tree is NO_MATCH",
+          "expect": "DOES_NOT_APPLY (D8-AM5)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic",
+          "witness": "two packet-local conventions, each one-at-a-time agrees, one joint combination disagrees",
+          "expect": "UNRESOLVED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic",
+          "witness": "product of 65 combinations",
+          "expect": "UNRESOLVED (CONVENTION_PRODUCT_LIMIT)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any registry-dependent unit",
+          "witness": "registry hash mutated",
+          "expect": "UNRESOLVED (REGISTRY_HASH_MISMATCH)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any",
+          "witness": "mutation adds an entry to unit.notComputable",
+          "expect": "flag appears without code change"
+        }
+      ],
+      "engineeringReady": [
+        "D8REG-DECIDE/1 with data-derived flags",
+        "D8-L-AGREE/2 evaluator (pure function, unwired)",
+        "CONVENTION-NOT-ADOPTED/1 node rule",
+        "D8-AM5 row-2 rule",
+        "registry hash check",
+        "all regression cases above as fixtures, expectations pinned as literal policy differences from the research oracle, never generated by the evaluator under test"
+      ],
+      "ownerGated": [
+        "Statement adopting D8-REG for exactly the 11 ids at registry sha256 87c7cae6… and stating that SCOPE-1, D-2 and OQ-4 are not decided",
+        "Separate statement adopting D8-L-AGREE/2 and stating that packet-local rulings are not adopted",
+        "Inherited frozen-manifest integrity blocker cleared under its own record before any gap or migration unit is re-pinned"
+      ],
+      "activationGate": {
+        "requires": [
+          "docs/planning/adoption/M3-D8.adoption.proposed.json completed by the owner (not an agent)",
+          "integrity blocker cleared (OD_RESEARCH_FREEZE_EOL_CORRECTION)"
+        ],
+        "untilThen": "D8REG-DECIDE/1 and D8-L-AGREE/2 may run privately; every positive stays UNRESOLVED (WAVE2_AUTHORITY_PENDING) exactly as today"
+      }
+    },
+    {
+      "contractId": "MDC-D1-D6/1",
+      "decisionId": "M3-DFR-D1D6/1",
+      "decision": "D-1/D-6",
+      "verdict": "ACCEPT_WITH_AMENDMENTS",
+      "selected": "Source-bound D-1 (OD-D1-D6 §6 items 1–6) to w2-iztro-juan2 v1 with A1 generalised to every known J2 cross-line grade contest (A1′), A2 (Thái Dương waits for DN-GRADE) with COMBINED as defined in MDC-D1-D6 §1.1, a fixed DN boundary predicate, D6-B display, and the attribution rule.",
+      "amendments": [
+        {
+          "id": "D1-AM1 (A1′)",
+          "title": "Cross-line contest set from a J2 scan; leaf agreement inside a contest",
+          "change": "Contested cells are thien_luong[申] = {陷地 (J2:338), 入廟 (J2:341 under GRADE_TEMPLE)} and thai_am[酉], thai_am[戌], thai_am[亥] = {入廟 (J2:258), 得地 (J2:260)}. A leaf on a contested cell is evaluated under each candidate grade with the same R12/R13/fold rules; it is determinate only when every candidate gives the same leaf status, otherwise CONTESTED (CROSS_LINE_GRADE_CONTEST).",
+          "reason": "MDC-D1-D6 §9.4 says only one verse-against-table conflict is known. A regex scan of the 14 major-star Mệnh sections (J2:126–386) for \"<branches>(宮|垣)?(為)?<grade>\" against the profile finds exactly two: J2:341 and J2:260. The second is already recorded in the W2C packet (M3W2C-TA-SEAT-LABEL). Leaf agreement keeps both lines visible and asserts only what both support.",
+          "scanLimits": "Pattern scan of explicit branch+grade statements only; phrasing without a branch list is not covered. A human J2 read remains the prerequisite before claiming no other conflict exists.",
+          "countEffect": "none on the 71: no tag-lifted unit has a leaf that differs between the candidate grades"
+        },
+        {
+          "id": "D1-AM2",
+          "title": "DN boundary fixed for COMBINED",
+          "change": "COMBINED calls DN-AGREE/1: hour branch 子 → night, 午 → day; every other hour → UNRESOLVED (DN_BOUNDARY_OPEN); unknown hour → UNRESOLVED.",
+          "reason": "DN-A…DN-D agree on day {辰,巳,午,未} and night {戌,亥,子,丑}, but DN-E (sunrise–sunset) needs the birthplace, which B3 does not hold as chart data. Only 子 and 午 are fixed under DN-E at every inhabited latitude below the polar circles. MDC-D1-D6 left this to the day/night decision; COMBINED cannot be specified without it.",
+          "residual": "Births above the polar circles are not excluded without a birthplace; disclosed."
+        },
+        {
+          "id": "D1-AM3",
+          "title": "Non-J2 variants are not grade inputs",
+          "change": "The Ming Q&A record B10D18 (太陰 未 陷地; 酉戌亥子丑 得垣; untranscribed, SA-09 HUMAN_REVIEW_NEEDED) is not in the bound text. It stays a recorded SOURCE_VARIANT, never decisive, and is disclosed in the adoption text.",
+          "reason": "The binding is to J2 and its own tables; importing another juan would be a crosswalk. Stated so the owner adopts it knowingly."
+        },
+        {
+          "id": "D1-AM4",
+          "title": "Reviewer requirement made explicit",
+          "change": "Activation needs an approval record on the profile with at least two distinct reviewers, decisionRef Q-BR-04, version 1, contentSha256 f5bfb1c5…99555 and covers including INF-W2-FOLD-01. Whether a registered AI reviewer counts toward R6 must be stated by the owner in the adoption record; this decision presumes it does not."
+        }
+      ],
+      "rejectedAlternatives": [
+        {
+          "option": "MDC-D1-D6/1 A1 as written (only 天梁 申; any leaf at 申 CONTESTED)",
+          "why": "Misses the J2:258/J2:260 Thái Âm conflict; and marking a leaf CONTESTED where every candidate grade gives the same status hides nothing but blocks a determinate result."
+        },
+        {
+          "option": "COMBINED with CONSISTENT_SEAT (use the seat grade whenever it lies in the birth-time set)",
+          "why": "Treats 廟旺 at J2:164 as the seat grade without a reader; leaf agreement over {廟, 旺} keeps that reading open."
+        },
+        {
+          "option": "Leaf agreement alone without grade agreement (MDC-D1-D6 §1.1 recorded alternative)",
+          "why": "Would make leaves determinate at 得地/和平 seats where J2:164 and J2:165–170 grade the seat differently."
+        },
+        {
+          "option": "One universal table (T1 or WQC; D1-C)",
+          "why": "Changes 37 of 50 Wave 1 outcomes; imposes one school on another text."
+        },
+        {
+          "option": "SEAT_TABLE_GOVERNS / BIRTH_TIME_GOVERNS / SEAT_HALF",
+          "why": "Each ignores a source line or needs an undefined seat set."
+        },
+        {
+          "option": "DN-A…DN-D agreement without DN-E",
+          "why": "Asserts day/night at 辰巳未戌亥丑 where sunrise/sunset can differ by birthplace."
+        }
+      ],
+      "affectedUnitIds": {
+        "d1Tagged": [
+          "P2M3:pha_quan:menh:08",
+          "P2M3:pha_quan:menh:09",
+          "P2M3:pha_quan:menh:10b",
+          "P2M3:pha_quan:menh:11",
+          "P2M3:pha_quan:menh:13",
+          "P2M3:pha_quan:menh:15",
+          "P2M3:pha_quan:menh:16",
+          "P2M3:pha_quan:menh:17",
+          "P2M3:pha_quan:menh:18",
+          "P2M3:pha_quan:menh:19",
+          "P2M3:pha_quan:menh:21c",
+          "P2M3:pha_quan:menh:24b",
+          "P2M3:vu_khuc:menh:03b",
+          "P2M3:vu_khuc:menh:06a",
+          "P2M3:vu_khuc:menh:06b",
+          "P2M3:vu_khuc:menh:07a",
+          "P2M3:vu_khuc:menh:07b",
+          "P2M3:vu_khuc:menh:08",
+          "P2M3:vu_khuc:menh:09",
+          "P2M3:vu_khuc:menh:10",
+          "P2M3:vu_khuc:menh:11",
+          "P2M3:vu_khuc:menh:12",
+          "P2M3:vu_khuc:menh:13",
+          "M3:menh:cu_mon:02a",
+          "M3:menh:cu_mon:02b",
+          "M3:menh:cu_mon:02c",
+          "M3:menh:cu_mon:08a",
+          "M3:menh:cu_mon:08b",
+          "M3:menh:cu_mon:09",
+          "M3:menh:cu_mon:10",
+          "M3:menh:cu_mon:11",
+          "M3:menh:cu_mon:12",
+          "M3:menh:cu_mon:13",
+          "M3:menh:cu_mon:14",
+          "M3:menh:cu_mon:15",
+          "M3:menh:cu_mon:16",
+          "M3:menh:cu_mon:17",
+          "M3:menh:cu_mon:19",
+          "M3:menh:cu_mon:21a",
+          "M3:menh:cu_mon:21b",
+          "M3:menh:cu_mon:21c",
+          "M3:menh:cu_mon:22",
+          "M3:menh:thien_tuong:05a",
+          "M3:menh:thien_tuong:06",
+          "M3:menh:thien_tuong:07",
+          "M3:menh:thien_tuong:08",
+          "M3:menh:thien_tuong:09",
+          "M3:menh:thien_tuong:10",
+          "M3:menh:thien_tuong:11",
+          "M3:menh:thien_tuong:12",
+          "M3:menh:thien_co:02a",
+          "M3:menh:thien_co:02b",
+          "M3:menh:thien_co:03b",
+          "M3:menh:thien_co:05",
+          "M3:menh:thien_co:07",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:09",
+          "M3:menh:thien_co:10",
+          "M3:menh:thien_co:11",
+          "M3:menh:thien_co:12",
+          "M3:menh:thien_co:13",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:14b",
+          "M3:menh:thien_co:15",
+          "M3:menh:thien_luong:05a",
+          "M3:menh:thien_luong:05b",
+          "M3:menh:thien_luong:07b",
+          "M3:menh:thien_luong:07c",
+          "M3:menh:thien_luong:08",
+          "M3:menh:thien_luong:09",
+          "M3:menh:thien_luong:10",
+          "M3:menh:thien_luong:11",
+          "M3:menh:thien_luong:12",
+          "M3:menh:thien_luong:13",
+          "M3:menh:thien_luong:14b",
+          "M3:menh:thien_luong:16",
+          "M3:menh:liem_trinh:03a",
+          "M3:menh:liem_trinh:03b",
+          "M3:menh:liem_trinh:07",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:liem_trinh:16",
+          "M3:menh:liem_trinh:17",
+          "M3:menh:liem_trinh:18",
+          "M3:menh:liem_trinh:19",
+          "M3:menh:liem_trinh:20",
+          "M3:menh:liem_trinh:21",
+          "M3:menh:liem_trinh:22",
+          "M3:menh:liem_trinh:23",
+          "M3:menh:liem_trinh:26a",
+          "M3:menh:liem_trinh:26b",
+          "M3:menh:that_sat:03a",
+          "M3:menh:that_sat:03b",
+          "M3:menh:that_sat:08b",
+          "M3:menh:that_sat:09a",
+          "M3:menh:that_sat:09b",
+          "M3:menh:that_sat:10",
+          "M3:menh:that_sat:11",
+          "M3:menh:that_sat:12",
+          "M3:menh:that_sat:13",
+          "M3:menh:that_sat:14",
+          "M3:menh:that_sat:15",
+          "M3:menh:that_sat:17a",
+          "M3:menh:that_sat:17b",
+          "M3:menh:thai_duong:02a",
+          "M3:menh:thai_duong:06a",
+          "M3:menh:thai_duong:06b",
+          "M3:menh:thai_duong:06c",
+          "M3:menh:thai_duong:07a",
+          "M3:menh:thai_duong:07b",
+          "M3:menh:thai_duong:07c",
+          "M3:menh:thai_duong:07d",
+          "M3:menh:thai_duong:08a",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:08c",
+          "M3:menh:thai_duong:08d",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:10",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:12",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:15",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:17",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:22a",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_duong:23b",
+          "M3:menh:thai_am:03b",
+          "M3:menh:thai_am:03c",
+          "M3:menh:thai_am:04",
+          "M3:menh:thai_am:06b",
+          "M3:menh:thai_am:07",
+          "M3:menh:thai_am:08",
+          "M3:menh:thai_am:09",
+          "M3:menh:thai_am:10a",
+          "M3:menh:thai_am:10b",
+          "M3:menh:thai_am:11a",
+          "M3:menh:thai_am:11b",
+          "M3:menh:thai_am:12",
+          "M3:menh:thai_am:14a",
+          "M3:menh:thai_am:14b",
+          "M3:menh:thai_am:15b",
+          "M3:menh:thai_am:16",
+          "M3:menh:tham_lang:02a",
+          "M3:menh:tham_lang:02b",
+          "M3:menh:tham_lang:02c",
+          "M3:menh:tham_lang:03",
+          "M3:menh:tham_lang:04a",
+          "M3:menh:tham_lang:04b",
+          "M3:menh:tham_lang:04c",
+          "M3:menh:tham_lang:05b",
+          "M3:menh:tham_lang:05c",
+          "M3:menh:tham_lang:06",
+          "M3:menh:tham_lang:07",
+          "M3:menh:tham_lang:08a",
+          "M3:menh:tham_lang:08b",
+          "M3:menh:tham_lang:09",
+          "M3:menh:tham_lang:10",
+          "M3:menh:tham_lang:11",
+          "M3:menh:tham_lang:12",
+          "M3:menh:tham_lang:15a",
+          "M3:menh:tham_lang:15b",
+          "M3:menh:tham_lang:16b",
+          "M3:menh:tham_lang:17"
+        ],
+        "thaiDuongWaitingDnGrade": [
+          "M3:menh:thai_duong:02a",
+          "M3:menh:thai_duong:06a",
+          "M3:menh:thai_duong:06b",
+          "M3:menh:thai_duong:06c",
+          "M3:menh:thai_duong:07a",
+          "M3:menh:thai_duong:07b",
+          "M3:menh:thai_duong:07c",
+          "M3:menh:thai_duong:07d",
+          "M3:menh:thai_duong:08a",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:08c",
+          "M3:menh:thai_duong:08d",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:10",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:12",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:15",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:17",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:22a",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_duong:23b"
+        ],
+        "contestedCellUnitsKnown": {
+          "thien_luong_申": "units carrying M3W2A-341-READING (stay blocked under D-8 ATT)",
+          "thai_am_酉戌亥": [
+            "M3:menh:thai_am:10a",
+            "M3:menh:thai_am:11b"
+          ]
+        },
+        "strictUnlockOnD1Alone": {
+          "reproduced": 19,
+          "strict": 19,
+          "gated": [],
+          "withheld": []
+        }
+      },
+      "runtime": {
+        "predicates": [
+          {
+            "id": "BR-BIND/1",
+            "rule": "A J2 brightness leaf or seat-label condition evaluates against w2-iztro-juan2 v1 only, pinned by contentSha256 f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555. Any other clause source → PROFILE_NOT_BOUND. No crosswalk, no fallback, chartRef.brightnessProfile stays null.",
+            "cellRules": {
+              "DOCUMENTED": "MATCH/NO_MATCH only if no 閑 overlay, no-referent or 利/利益 dependency, and (for a folded cell) the approval covers INF-W2-FOLD-01; else the specific reason",
+              "UNRESOLVED": "UNKNOWN_CELL",
+              "overlay閑": "OVERLAY_PENDING_QBR01A (R12 set rule, incl. negated leaves)",
+              "noReferent": "NO_REFERENT (R13)",
+              "li": "LI_LIYI_OPEN",
+              "folded": "FOLD_NOT_APPROVED unless covered"
+            },
+            "hashMismatch": "UNRESOLVED (PROFILE_HASH_MISMATCH)"
+          },
+          {
+            "id": "BR-CONTEST/1",
+            "cells": [
+              {
+                "star": "thien_luong",
+                "branch": "申",
+                "candidates": [
+                  {
+                    "grade": "陷地",
+                    "line": 338
+                  },
+                  {
+                    "grade": "入廟",
+                    "line": 341,
+                    "reading": "M3W2A-341-READING/GRADE_TEMPLE"
+                  }
+                ]
+              },
+              {
+                "star": "thai_am",
+                "branch": "酉",
+                "candidates": [
+                  {
+                    "grade": "入廟",
+                    "line": 258
+                  },
+                  {
+                    "grade": "得地",
+                    "line": 260
+                  }
+                ]
+              },
+              {
+                "star": "thai_am",
+                "branch": "戌",
+                "candidates": [
+                  {
+                    "grade": "入廟",
+                    "line": 258
+                  },
+                  {
+                    "grade": "得地",
+                    "line": 260
+                  }
+                ]
+              },
+              {
+                "star": "thai_am",
+                "branch": "亥",
+                "candidates": [
+                  {
+                    "grade": "入廟",
+                    "line": 258
+                  },
+                  {
+                    "grade": "得地",
+                    "line": 260
+                  }
+                ]
+              }
+            ],
+            "rule": "leaf agreement over candidates, else CONTESTED (CROSS_LINE_GRADE_CONTEST)",
+            "label": "hai câu trong cùng nguồn (J2:<a>, J2:<b>) có thể ghi khác nhau"
+          },
+          {
+            "id": "DN-AGREE/1",
+            "ownerGatedBy": "AM-DAY-NIGHT",
+            "rule": "子 → NIGHT, 午 → DAY, any other hour branch → UNRESOLVED (DN_BOUNDARY_OPEN), unknown hour → UNRESOLVED (HOUR_UNKNOWN)"
+          },
+          {
+            "id": "DN-GRADE-COMBINED/1",
+            "definition": "MDC-D1-D6 §1.1 unchanged: g(s) from J2:165–170; B = {廟, 旺} for DAY, {陷} for NIGHT (J2:164); if g(s) ∉ B → UNRESOLVED (DN_GRADE_DISAGREE); else leaf must agree under g(s) and every member of B, else UNRESOLVED (DN_GRADE_DISAGREE). Before activation every Thái Dương grade or seat-label leaf → UNRESOLVED (DN_GRADE_OPEN).",
+            "determinateOnlyAt": "hour 午 with Mệnh seat in {Dần, Mão, Thìn, Tị, Ngọ}; hour 子 with Mệnh seat in {Tý, Sửu, Tuất, Hợi}"
+          },
+          {
+            "id": "BR-ATTRIBUTION/1",
+            "rule": "Every brightness-dependent reading carries evaluatedGrade {source: \"J2\", profileId, version, contentSha256, branch, grade | candidates[]} and never displays or implies the chart grade from starStatus.json. The chart grade shows \"theo Tân Biên\"; the 8 unsourced rows show \"chưa có nguồn\" (D6-B)."
+          }
+        ],
+        "reasonCodes": [
+          "PROFILE_NOT_BOUND",
+          "PROFILE_HASH_MISMATCH",
+          "UNKNOWN_CELL",
+          "OVERLAY_PENDING_QBR01A",
+          "NO_REFERENT",
+          "LI_LIYI_OPEN",
+          "FOLD_NOT_APPROVED",
+          "CROSS_LINE_GRADE_CONTEST",
+          "DN_GRADE_OPEN",
+          "DN_GRADE_DISAGREE",
+          "DN_BOUNDARY_OPEN",
+          "HOUR_UNKNOWN"
+        ]
+      },
+      "regressionCases": [
+        {
+          "kind": "positive",
+          "unit": "M3:menh:cu_mon:16",
+          "witness": "positive",
+          "expect": "APPLIES after activation (fully determinate Wave 1 seat-label unit)"
+        },
+        {
+          "kind": "negative",
+          "unit": "M3:menh:cu_mon:16",
+          "witness": "negative_branch",
+          "expect": "DOES_NOT_APPLY"
+        },
+        {
+          "kind": "unknown",
+          "unit": "any J2 leaf",
+          "witness": "cell thien_luong Hợi (NOT_LISTED)",
+          "expect": "UNRESOLVED (UNKNOWN_CELL)"
+        },
+        {
+          "kind": "unknown",
+          "unit": "M3:menh:thien_co:10",
+          "witness": "a 閑 seat",
+          "expect": "UNRESOLVED (OVERLAY_PENDING_QBR01A)"
+        },
+        {
+          "kind": "contested",
+          "unit": "synthetic Thiên Lương leaf 陷",
+          "witness": "Mệnh 申",
+          "expect": "CONTESTED (CROSS_LINE_GRADE_CONTEST)"
+        },
+        {
+          "kind": "contested",
+          "unit": "synthetic Thái Âm leaf 入廟",
+          "witness": "Mệnh 酉",
+          "expect": "CONTESTED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic Thái Âm leaf 陷",
+          "witness": "Mệnh 酉",
+          "expect": "NO_MATCH (入廟 and 得地 agree)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic Thiên Lương leaf 旺",
+          "witness": "Mệnh 申",
+          "expect": "NO_MATCH (陷地 and 入廟 agree)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "M3:menh:thai_duong:02a",
+          "witness": "hour 午, Mệnh Ngọ (旺)",
+          "expect": "UNRESOLVED (入廟 leaf disagrees between 廟 and 旺)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic Thái Dương 陷 leaf",
+          "witness": "hour 子, Mệnh Tý",
+          "expect": "MATCH"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic Thái Dương 陷 leaf",
+          "witness": "hour 午, Mệnh Ngọ",
+          "expect": "NO_MATCH"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any Thái Dương grade leaf",
+          "witness": "hour 卯 or 酉 or 辰",
+          "expect": "UNRESOLVED (DN_BOUNDARY_OPEN)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any Thái Dương grade leaf",
+          "witness": "Mệnh Mùi/Thân/Dậu",
+          "expect": "UNRESOLVED (DN_GRADE_DISAGREE)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any J2 leaf",
+          "witness": "folded cell without INF-W2-FOLD-01 approval",
+          "expect": "UNRESOLVED (FOLD_NOT_APPROVED)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any",
+          "witness": "profile hash mutated",
+          "expect": "UNRESOLVED (PROFILE_HASH_MISMATCH)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any T1 clause",
+          "witness": "any",
+          "expect": "PROFILE_NOT_BOUND"
+        },
+        {
+          "kind": "positive",
+          "unit": "attribution",
+          "witness": "chart where T1 and W2 grades differ at the Mệnh seat",
+          "expect": "reading names the J2 grade and source, never the T1 grade"
+        }
+      ],
+      "engineeringReady": [
+        "BR-BIND/1 wiring behind binding.adopted=false",
+        "BR-CONTEST/1 table and leaf-agreement evaluator",
+        "DN-AGREE/1 and DN-GRADE-COMBINED/1 as pure functions, unregistered",
+        "BR-ATTRIBUTION/1 fields in the reading payload",
+        "D6-B label and hidden rows behind a display flag",
+        "fixtures above"
+      ],
+      "ownerGated": [
+        "Owner records the OD-D1-D6 §6 adoption with A1′, A2 and D1-AM1…AM4",
+        "Approval record on the profile with ≥2 named reviewers (R6), decisionRef Q-BR-04, hash, INF-W2-FOLD-01 coverage; owner states whether an AI reviewer may count",
+        "AM-DAY-NIGHT adoption of DN-AGREE/1 and DN-GRADE COMBINED",
+        "D-6 display change (visible)"
+      ],
+      "activationGate": {
+        "requires": [
+          "docs/planning/adoption/M3-D1-D6.adoption.proposed.json completed by the owner",
+          "profile approval record valid under the existing validator"
+        ],
+        "untilThen": "every brightness leaf returns UNRESOLVED as today; display unchanged"
+      }
+    },
+    {
+      "contractId": "MDC-D3/1",
+      "decisionId": "M3-DFR-D3/1",
+      "decision": "D-3",
+      "verdict": "ACCEPT_WITH_AMENDMENTS",
+      "selected": "L-10 over the five registered complete profiles (four distinct contents), jointly with recorded RU.READING_OPEN 化X alternatives, with the lexical/temporal guard kept. Chart-casting default RUNTIME_ENGINE preserved.",
+      "verifiedFromData": {
+        "method": "tuHoaCarrier(profileId, stem, slot) over TU_HOA_PROFILE_IDS for all 40 cells",
+        "agreeCells": 36,
+        "disputedCells": [
+          {
+            "stem": "Canh",
+            "slot": "hoa_khoa",
+            "ming": "thien_dong",
+            "others": "thai_am"
+          },
+          {
+            "stem": "Canh",
+            "slot": "hoa_ky",
+            "ming": "thien_tuong",
+            "others": "thien_dong"
+          },
+          {
+            "stem": "Tân",
+            "slot": "hoa_quyen",
+            "t1": "thien_luong",
+            "others": "thai_duong"
+          },
+          {
+            "stem": "Nhâm",
+            "slot": "hoa_khoa",
+            "ming_qing": "thien_phu",
+            "others": "ta_phu"
+          }
+        ],
+        "verifyRuntimeEngineProfile": "ok, 0 mismatches",
+        "defaultChartCastingProfileId": "RUNTIME_ENGINE"
+      },
+      "amendments": [
+        {
+          "id": "D3-AM1",
+          "title": "Profile-set identity",
+          "change": "Results carry profileSet = sorted [(profileId, contentSha256)] and its SHA-256. RUNTIME_ENGINE and iztro-nanpai-2f00e2ab share one content and are reported as one witness content; agreement is unanimity, never a vote."
+        },
+        {
+          "id": "D3-AM2",
+          "title": "Lexical and temporal guard kept (D3 spec §5.4)",
+          "change": "A Hóa leaf from 化吉 (generic-word reading) or 化祿 (natal-against-temporal reading) evaluates UNRESOLVED (TU_HOA_LEXICAL_GENERIC_OPEN / TU_HOA_TEMPORAL_READING_OPEN) after L-10, because no unit records an alternative that captures those readings.",
+          "units": [
+            "P2M3:pha_quan:menh:21b",
+            "M3:menh:cu_mon:18",
+            "M3:menh:liem_trinh:12",
+            "M3:menh:liem_trinh:14c",
+            "M3:menh:thai_duong:21b",
+            "M3:menh:thai_am:03b"
+          ],
+          "reason": "MDC-D3 §4 says these units \"stay UNRESOLVED for that reason\" but MDC-D3 §5 counts pha_quan:21b as a D-3-alone unlock and the joint 71 counts pha_quan:21b, liem_trinh:14c and thai_am:03b. That is inconsistent; this decision follows §4 and the D3 spec."
+        },
+        {
+          "id": "D3-AM3",
+          "title": "化X reading alternatives join the agreement product",
+          "change": "Where a unit records MARKER_IN_HOST, HOST_CARRIER, HUA_AUSPICIOUS_ONLY or HOST_KY_NOT_COUNTED, the unit is evaluated over profiles × D8-L-AGREE/2 combinations; determinate only if every pair agrees."
+        }
+      ],
+      "rejectedAlternatives": [
+        {
+          "option": "One named profile (RUNTIME_ENGINE)",
+          "why": "Binds 全書 clauses to the iztro table, which differs from both 全書 witnesses at 壬 Khoa and from the Ming read at 庚."
+        },
+        {
+          "option": "全書-family profile set (Ming W1-AI + Qing WS2)",
+          "why": "More determinate (辛 Quyền, 壬 Khoa) but rests on one unverified AI read (HW-01) and one text family. Kept visible; revisit after HW-01/HW31-B-03."
+        },
+        {
+          "option": "Dropping the AI-only Ming read",
+          "why": "A source judgement made without a human read."
+        },
+        {
+          "option": "Lifting the lexical guard with L-10 (as MDC-D3 §5 counts implied)",
+          "why": "L-10 settles carriers, not whether 化吉 names a carrier or 化祿 is natal."
+        }
+      ],
+      "affectedUnitIds": {
+        "d3Tagged": [
+          "P2M3:pha_quan:menh:21b",
+          "P2M3:vu_khuc:menh:05a",
+          "P2M3:vu_khuc:menh:06b",
+          "P2M3:vu_khuc:menh:08",
+          "P2M3:vu_khuc:menh:09",
+          "P2M3:vu_khuc:menh:10",
+          "P2M3:vu_khuc:menh:11",
+          "P2M3:vu_khuc:menh:12",
+          "P2M3:vu_khuc:menh:13",
+          "P2M3:vu_khuc:menh:14",
+          "M3:menh:cu_mon:07a",
+          "M3:menh:cu_mon:07b",
+          "M3:menh:cu_mon:07c",
+          "M3:menh:cu_mon:18",
+          "M3:menh:thien_co:04",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:12",
+          "M3:menh:thien_co:13",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:14b",
+          "M3:menh:thien_co:15",
+          "M3:menh:thien_co:16b",
+          "M3:menh:liem_trinh:03b",
+          "M3:menh:liem_trinh:11a",
+          "M3:menh:liem_trinh:11b",
+          "M3:menh:liem_trinh:12",
+          "M3:menh:liem_trinh:13",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:liem_trinh:16",
+          "M3:menh:liem_trinh:18",
+          "M3:menh:liem_trinh:19",
+          "M3:menh:liem_trinh:20",
+          "M3:menh:liem_trinh:22",
+          "M3:menh:liem_trinh:23",
+          "M3:menh:liem_trinh:24",
+          "M3:menh:liem_trinh:25",
+          "M3:menh:that_sat:09a",
+          "M3:menh:thai_duong:07d",
+          "M3:menh:thai_duong:08b",
+          "M3:menh:thai_duong:08c",
+          "M3:menh:thai_duong:08d",
+          "M3:menh:thai_duong:09",
+          "M3:menh:thai_duong:11",
+          "M3:menh:thai_duong:13",
+          "M3:menh:thai_duong:14",
+          "M3:menh:thai_duong:16",
+          "M3:menh:thai_duong:18",
+          "M3:menh:thai_duong:19a",
+          "M3:menh:thai_duong:19b",
+          "M3:menh:thai_duong:20a",
+          "M3:menh:thai_duong:20b",
+          "M3:menh:thai_duong:21a",
+          "M3:menh:thai_duong:21b",
+          "M3:menh:thai_am:03b",
+          "M3:menh:thai_am:03c",
+          "M3:menh:thai_am:04",
+          "M3:menh:thai_am:05e",
+          "M3:menh:thai_am:07",
+          "M3:menh:thai_am:09",
+          "M3:menh:thai_am:10a",
+          "M3:menh:thai_am:10b",
+          "M3:menh:thai_am:12",
+          "M3:menh:tham_lang:03",
+          "M3:menh:tham_lang:08b",
+          "M3:menh:tham_lang:09",
+          "M3:menh:tham_lang:11",
+          "M3:menh:tham_lang:15b"
+        ],
+        "structurallyInsensitivePerMDC": [
+          "P2M3:pha_quan:menh:21b",
+          "P2M3:vu_khuc:menh:05a",
+          "P2M3:vu_khuc:menh:14",
+          "M3:menh:thien_co:08",
+          "M3:menh:thien_co:14a",
+          "M3:menh:thien_co:15",
+          "M3:menh:liem_trinh:12",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:thai_am:12",
+          "M3:menh:tham_lang:15b"
+        ],
+        "lexicalTemporalGuard": [
+          "P2M3:pha_quan:menh:21b",
+          "M3:menh:cu_mon:18",
+          "M3:menh:liem_trinh:12",
+          "M3:menh:liem_trinh:14c",
+          "M3:menh:thai_duong:21b",
+          "M3:menh:thai_am:03b"
+        ],
+        "strictUnlockOnD3Alone": {
+          "reproduced": 2,
+          "strict": 0,
+          "gated": [
+            "M3:menh:thai_duong:20a"
+          ],
+          "withheld": [
+            "P2M3:pha_quan:menh:21b"
+          ]
+        }
+      },
+      "runtime": {
+        "predicates": [
+          {
+            "id": "TUHOA-L10/1",
+            "rule": "Evaluate the whole unit once per profile in TU_HOA_PROFILE_IDS (carrier leaf: tuHoaCarrier(p, stem, hoa) === star and star in target; marker operand: replace by the carrier's palace). Determinate iff all results are identical; else UNRESOLVED (TU_HOA_PROFILE_DEPENDENT) with details.cells[{stem, slot, byProfile}].",
+            "pins": "contentSha256 per profile as in pins.tuHoaProfiles; mismatch → UNRESOLVED (TU_HOA_PROFILE_HASH_MISMATCH) for every Hóa-keyed unit"
+          },
+          {
+            "id": "TUHOA-GUARD/1",
+            "rule": "Before L-10: unknown birth stem or calendar certainty ≠ COMPUTED → UNRESOLVED; decadal-layer Hóa leaf → UNRESOLVED (TU_HOA_DECADAL_OUT_OF_SCOPE); a leaf presupposing a (stem, slot, star) no profile assigns → UNRESOLVED (TU_HOA_UNASSIGNED_CELL); 化吉 / 化祿 leaves per D3-AM2."
+          }
+        ],
+        "invariants": [
+          "DEFAULT_CHART_CASTING_PROFILE_ID === \"RUNTIME_ENGINE\"",
+          "chartRef.tuHoaTable === \"RUNTIME_ENGINE\"",
+          "tuHoaMap.json, tuviRules.mjs, schoolProfile.js unchanged",
+          "verifyRuntimeEngineProfile().ok === true"
+        ],
+        "reasonCodes": [
+          "TU_HOA_PROFILE_DEPENDENT",
+          "TU_HOA_PROFILE_HASH_MISMATCH",
+          "TU_HOA_DECADAL_OUT_OF_SCOPE",
+          "TU_HOA_UNASSIGNED_CELL",
+          "TU_HOA_LEXICAL_GENERIC_OPEN",
+          "TU_HOA_TEMPORAL_READING_OPEN",
+          "TU_HOA_BINDING_UNRESOLVED"
+        ],
+        "userText": "các nguồn ghi khác nhau về sao hóa của năm sinh này (witnesses named)"
+      },
+      "regressionCases": [
+        {
+          "kind": "positive",
+          "unit": "P2M3:vu_khuc:menh:05a",
+          "witness": "Giáp/Ất/Bính/Đinh/Mậu/Kỷ/Quý chart",
+          "expect": "determinate: identical under all five profiles"
+        },
+        {
+          "kind": "negative",
+          "unit": "P2M3:pha_quan:menh:21b",
+          "witness": "neg_stem",
+          "expect": "DOES_NOT_APPLY only where the non-Hóa part is NO_MATCH; else UNRESOLVED (TU_HOA_TEMPORAL_READING_OPEN)"
+        },
+        {
+          "kind": "unknown",
+          "unit": "P2M3:pha_quan:menh:21b",
+          "witness": "pos_hoa",
+          "expect": "UNRESOLVED (TU_HOA_TEMPORAL_READING_OPEN), not APPLIES"
+        },
+        {
+          "kind": "contested",
+          "unit": "any Hóa Kỵ marker unit",
+          "witness": "Canh chart",
+          "expect": "UNRESOLVED (TU_HOA_PROFILE_DEPENDENT, cells Canh hoa_ky {thien_tuong, thien_dong})"
+        },
+        {
+          "kind": "contested",
+          "unit": "any Hóa Quyền unit",
+          "witness": "Tân chart",
+          "expect": "UNRESOLVED (TU_HOA_PROFILE_DEPENDENT)"
+        },
+        {
+          "kind": "contested",
+          "unit": "any Hóa Khoa unit",
+          "witness": "Nhâm chart",
+          "expect": "UNRESOLVED (TU_HOA_PROFILE_DEPENDENT)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "M3:menh:thai_am:05e",
+          "witness": "d3_profiles_agree",
+          "expect": "determinate only if MARKER_IN_HOST also agrees; else UNRESOLVED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any",
+          "witness": "unknown stem",
+          "expect": "UNRESOLVED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any",
+          "witness": "profile hash mutated",
+          "expect": "refused / UNRESOLVED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic",
+          "witness": "decadal Hóa leaf",
+          "expect": "UNRESOLVED (TU_HOA_DECADAL_OUT_OF_SCOPE)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "synthetic 太陽在戌化科",
+          "witness": "any",
+          "expect": "UNRESOLVED (TU_HOA_UNASSIGNED_CELL), not NO_MATCH"
+        },
+        {
+          "kind": "boundary",
+          "unit": "chart casting",
+          "witness": "any chart",
+          "expect": "tuHoaTable RUNTIME_ENGINE, byte-identical chart output"
+        }
+      ],
+      "engineeringReady": [
+        "TUHOA-L10/1 cross-profile evaluator (pure, unwired)",
+        "TUHOA-GUARD/1",
+        "profileSet hash in reports",
+        "joint product with D8-L-AGREE/2",
+        "fixtures above; re-pin thien_co:15/negative_1 from the research oracle"
+      ],
+      "ownerGated": [
+        "Owner ticks OD-D3 §6 second question (L-10) including D3-AM1…AM3",
+        "No change to the chart-casting table (OD-D3 §6 first question untouched)"
+      ],
+      "activationGate": {
+        "requires": [
+          "docs/planning/adoption/M3-D3.adoption.proposed.json completed by the owner"
+        ],
+        "untilThen": "TU_HOA_BINDING_UNRESOLVED stays in the primary result"
+      }
+    },
+    {
+      "contractId": "MDC-D8A/1",
+      "decisionId": "M3-DFR-D8A/1",
+      "decision": "D-8a",
+      "verdict": "ACCEPT_WITH_AMENDMENTS",
+      "selected": "D8a-0 with solo agreement: SCOPE-1 non-decisive on solo-host charts, UNRESOLVED (decisive SCOPE-1) on co-hosted charts; no reading chosen; no re-encoding.",
+      "verified": {
+        "encoding": "All 46 D-8a units encode SCOPE-1 as or(host_stars exact [host], unresolved) on the condition side; all 46 list SCOPE-1/DIRECTIONAL as NOT_COMPUTABLE_YET.",
+        "soloSeats": "Standard 14-star placement: every host of the 15 D-8a-only units has a solo Mệnh seat (Vũ Khúc only Thìn/Tuất; Liêm Trinh only Dần/Thân; the others six seats).",
+        "valence": "FAVOURABLE 22, UNFAVOURABLE 10, NEUTRAL 9, MIXED 5"
+      },
+      "amendments": [
+        {
+          "id": "D8A-AM1",
+          "title": "Machine-checkable exception",
+          "change": "The DIRECTIONAL-uncomputable waiver applies only when (1) the convention id is SCOPE-1, (2) the node is or(host_stars exact [h], unresolved) on the condition side, (3) host_stars exact [h] is MATCH on a complete main-star inventory. Any other NOT_COMPUTABLE alternative gets no waiver."
+        },
+        {
+          "id": "D8A-AM2",
+          "title": "host_stars exact must fail closed on an incomplete inventory",
+          "change": "HOST-STARS-EXACT/2: UNRESOLVED (INSUFFICIENT_FACTS) unless all 14 main stars are placed exactly once across the 12 palaces and calendar certainty is COMPUTED.",
+          "reason": "backend/src/knowledge/semantics/condition.js hostStars() derives the main-star set from the one target palace and has no completeness check, so a partial chart can yield a false solo MATCH. MDC-D8A §4 requires UNRESOLVED there but no code enforces it."
+        }
+      ],
+      "rejectedAlternatives": [
+        {
+          "option": "D8a-R REPLACE",
+          "why": "Evidence leans this way only in Phu Thê/Tật Ách; 獨守 lines cut against it; changes released claim #9 and 12 host claims."
+        },
+        {
+          "option": "D8a-D DIRECTIONAL",
+          "why": "Needs an undecided MIXED/NEUTRAL rule and is not computable."
+        },
+        {
+          "option": "D8a-A ADD",
+          "why": "Asserts two verdicts at once on J2:665-type text; maximal assertion on mixed evidence."
+        },
+        {
+          "option": "D8a-0 as written in the package (no solo agreement)",
+          "why": "Over-blocks solo-host charts where all three readings agree."
+        }
+      ],
+      "affectedUnitIds": {
+        "d8aTagged": [
+          "P2M3:pha_quan:menh:02",
+          "P2M3:pha_quan:menh:03",
+          "P2M3:pha_quan:menh:21a",
+          "P2M3:pha_quan:menh:24a",
+          "P2M3:vu_khuc:menh:02",
+          "P2M3:vu_khuc:menh:17",
+          "M3:menh:cu_mon:02a",
+          "M3:menh:cu_mon:02b",
+          "M3:menh:cu_mon:02c",
+          "M3:menh:cu_mon:08a",
+          "M3:menh:cu_mon:08b",
+          "M3:menh:cu_mon:08d",
+          "M3:menh:thien_tuong:02",
+          "M3:menh:thien_tuong:05a",
+          "M3:menh:thien_tuong:05b",
+          "M3:menh:thien_tuong:14",
+          "M3:menh:thien_tuong:16",
+          "M3:menh:thien_co:02a",
+          "M3:menh:thien_co:02b",
+          "M3:menh:thien_co:05",
+          "M3:menh:thien_luong:02",
+          "M3:menh:thien_luong:05a",
+          "M3:menh:thien_luong:07a",
+          "M3:menh:thien_luong:07b",
+          "M3:menh:thien_luong:14a",
+          "M3:menh:liem_trinh:02",
+          "M3:menh:liem_trinh:03a",
+          "M3:menh:liem_trinh:24",
+          "M3:menh:that_sat:02",
+          "M3:menh:that_sat:03a",
+          "M3:menh:that_sat:19",
+          "M3:menh:thai_duong:02a",
+          "M3:menh:thai_duong:02d",
+          "M3:menh:thai_duong:06a",
+          "M3:menh:thai_duong:06b",
+          "M3:menh:thai_duong:08a",
+          "M3:menh:thai_duong:19a",
+          "M3:menh:thai_duong:23a",
+          "M3:menh:thai_am:02",
+          "M3:menh:tham_lang:02a",
+          "M3:menh:tham_lang:02b",
+          "M3:menh:tham_lang:02c",
+          "M3:menh:tham_lang:04a",
+          "M3:menh:tham_lang:05a",
+          "M3W2:menh:tu_vi:17a",
+          "M3W2:menh:tu_vi:18a"
+        ],
+        "d8aOnly": {
+          "reproduced": 15,
+          "strict": 15,
+          "gated": [],
+          "withheld": []
+        },
+        "inStrictSetSoloHostOnly": [
+          "P2M3:pha_quan:menh:02",
+          "P2M3:pha_quan:menh:03",
+          "P2M3:pha_quan:menh:21a",
+          "P2M3:pha_quan:menh:24a",
+          "P2M3:vu_khuc:menh:02",
+          "P2M3:vu_khuc:menh:17",
+          "M3:menh:cu_mon:02a",
+          "M3:menh:cu_mon:02b",
+          "M3:menh:cu_mon:08a",
+          "M3:menh:cu_mon:08b",
+          "M3:menh:cu_mon:08d",
+          "M3:menh:thien_tuong:02",
+          "M3:menh:thien_tuong:05a",
+          "M3:menh:thien_co:02a",
+          "M3:menh:thien_co:05",
+          "M3:menh:thien_luong:02",
+          "M3:menh:thien_luong:07a",
+          "M3:menh:liem_trinh:02",
+          "M3:menh:liem_trinh:03a",
+          "M3:menh:that_sat:02",
+          "M3:menh:that_sat:03a",
+          "M3:menh:that_sat:19",
+          "M3:menh:thai_am:02",
+          "M3:menh:tham_lang:02a",
+          "M3:menh:tham_lang:02b",
+          "M3:menh:tham_lang:04a",
+          "M3:menh:tham_lang:05a"
+        ]
+      },
+      "runtime": {
+        "predicates": [
+          {
+            "id": "SCOPE1-SOLO-AGREE/1",
+            "rule": "If D8A-AM1 (1)–(3) hold: the SCOPE-1 node is MATCH, reported non-decisive, and the D-8a tag no longer withholds the unit on that chart; the unit's other blockers still apply. If the host is co-hosted (listed or unlisted co-host): the node is UNRESOLVED (CONVENTION_OPEN, decisive SCOPE-1). Supporting stars never break solitude for this gate (SOLO-DEF NO_OTHER_STAR is not used)."
+          },
+          {
+            "id": "HOST-STARS-EXACT/2",
+            "rule": "See D8A-AM2."
+          }
+        ],
+        "reasonCodes": [
+          "CONVENTION_OPEN",
+          "INSUFFICIENT_FACTS"
+        ]
+      },
+      "regressionCases": [
+        {
+          "kind": "positive",
+          "unit": "P2M3:pha_quan:menh:02",
+          "witness": "pos_solo",
+          "expect": "APPLIES; SCOPE-1 non-decisive"
+        },
+        {
+          "kind": "positive",
+          "unit": "M3:menh:liem_trinh:02",
+          "witness": "positive (solo Dần/Thân)",
+          "expect": "APPLIES"
+        },
+        {
+          "kind": "negative",
+          "unit": "P2M3:pha_quan:menh:02",
+          "witness": "neg_absent",
+          "expect": "DOES_NOT_APPLY"
+        },
+        {
+          "kind": "unknown",
+          "unit": "P2M3:pha_quan:menh:02",
+          "witness": "unres_cohost",
+          "expect": "UNRESOLVED, decisive SCOPE-1"
+        },
+        {
+          "kind": "unknown",
+          "unit": "any of the 15",
+          "witness": "main-star inventory with one star missing",
+          "expect": "UNRESOLVED (INSUFFICIENT_FACTS)"
+        },
+        {
+          "kind": "contested",
+          "unit": "P2M3:pha_quan:menh:21a",
+          "witness": "pos_solo",
+          "expect": "CONTESTED (Rule E peer), not APPLIES"
+        },
+        {
+          "kind": "boundary",
+          "unit": "any SCOPE-1 unit",
+          "witness": "co-host not listed in the host entry",
+          "expect": "UNRESOLVED"
+        },
+        {
+          "kind": "boundary",
+          "unit": "mutation",
+          "witness": "host_stars exact replaced by SOLO-DEF NO_OTHER_STAR",
+          "expect": "test fails"
+        },
+        {
+          "kind": "boundary",
+          "unit": "non-SCOPE-1 convention with NOT_COMPUTABLE_YET alternative",
+          "witness": "any",
+          "expect": "UNRESOLVED (no waiver)"
+        },
+        {
+          "kind": "boundary",
+          "unit": "released claim #9 and the other 12 host claims",
+          "witness": "existing fixtures",
+          "expect": "byte-identical"
+        }
+      ],
+      "engineeringReady": [
+        "SCOPE1-SOLO-AGREE/1",
+        "HOST-STARS-EXACT/2 (needed regardless of adoption)",
+        "fixtures above"
+      ],
+      "ownerGated": [
+        "Owner records D8a-0 with the solo-agreement point and D8A-AM1",
+        "Any later reading choice re-encodes all 46 units and legacy encodings in one versioned change"
+      ],
+      "activationGate": {
+        "requires": [
+          "docs/planning/adoption/M3-D8A.adoption.proposed.json completed by the owner"
+        ],
+        "untilThen": "D-8a-tagged positives stay UNRESOLVED as today"
+      }
+    }
+  ],
+  "adoptionRecords": [
+    "docs/planning/adoption/M3-D8.adoption.proposed.json",
+    "docs/planning/adoption/M3-D1-D6.adoption.proposed.json",
+    "docs/planning/adoption/M3-D3.adoption.proposed.json",
+    "docs/planning/adoption/M3-D8A.adoption.proposed.json"
+  ]
+}
