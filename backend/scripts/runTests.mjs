@@ -31,6 +31,7 @@ export const unitTests = [
     'test/m6Evidence.test.mjs',
     'test/m6EvidenceSecurity.test.mjs',
     'test/unifiedEvidenceIsolation.test.mjs',
+    'test/finalUnifiedSecurity.test.mjs',
         'test/m6Successor.test.mjs',
     'test/m6SuccessorSecurity.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',

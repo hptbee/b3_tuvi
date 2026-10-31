@@ -213,7 +213,8 @@ test('LV003 trusted-base injection is scoped; synthetic repositories retain thei
     assert.deepEqual(parent, { Path: 'SYNTHETIC_PATH', SENTINEL: 'retained' });
     assert.equal(commandEnvironment(plan.find(s => s.backend), { parent, base: 'trusted-base', jobs: 2, evidencePath: 'fresh-run.json' }).B3_TEST_EXECUTION_REPORT, 'fresh-run.json');
     assert.equal(commandEnvironment(plan.find(s => s.id === 'tooling-tests'), { parent, jobs: 2, evidencePath: 'must-not-leak.json' }).B3_TEST_EXECUTION_REPORT, undefined);
-    assert.equal(commandEnvironment({}, { parent: { RESEARCH_CI_BASE: 'caller-owned' }, base: 'injected', jobs: 1 }).RESEARCH_CI_BASE, 'caller-owned');
+    assert.equal(commandEnvironment({}, { parent: { RESEARCH_CI_BASE: 'caller-owned' }, base: 'injected', jobs: 1 }).RESEARCH_CI_BASE, undefined,
+        'a parent checkout commit cannot resolve inside a disposable repository');
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-env-scope-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     for (const trustedBase of [false, true]) {
@@ -269,4 +270,46 @@ test('local catalog retains merged EOL and M1 governance security tripwires',()=
     const plan=buildPlan(findNpmCli()??'npm-cli',2);
     assert.ok(plan.find(s=>s.id==='research-regressions').args.includes('scripts/research/freeze-eol-correction.test.mjs'));
     assert.ok(plan.find(s=>s.id==='attestation-tests').args.includes('scripts/release/validate-attestation-governance.test.mjs'));
+});
+
+test('area reports include cross-wave, domain, M6 and private unified execution evidence',()=>{
+    const expectations = [
+        ['test/interpretationV3CrossWave.test.mjs', 'M3 cross-wave'],
+        ['test/domainContractsUnit.test.mjs', 'M3 domain runtime'],
+        ['test/domainContracts.integration.test.mjs', 'M3 domain runtime'],
+        ['test/m5P3RealWitnesses.test.mjs', 'M5'],
+        ['test/m6Evidence.test.mjs', 'M6'],
+        ['test/m6Successor.test.mjs', 'M6'],
+        ['test/m6SuccessorSecurity.test.mjs', 'M6'],
+        ['test/unifiedEvidenceIsolation.test.mjs', 'Unified Evidence']
+    ];
+    for (const [file, area] of expectations) {
+        assert.ok(BACKEND_REGISTRY.includes(file), `${file} must be registered`);
+        assert.ok(backendAreas(file).includes(area), `${file} must appear under ${area}`);
+    }
+    const registry = BACKEND_REGISTRY.map((file, occurrence) => ({file, occurrence, state:'PASS', exitCode:0, signal:null}));
+    const failed = registry.find(r => r.file === 'test/m6SuccessorSecurity.test.mjs');
+    Object.assign(failed, {state:'FAIL', exitCode:1});
+    const areas = aggregate([{id:'backend-ci', backend:true, status:'FAIL', areas:['Backend'], executionEvidence:{registry}}]);
+    assert.equal(areas.M6.FAIL, 1);
+    assert.ok(areas.M6.PASS > 0);
+    for (const area of ['M3 cross-wave','M3 domain runtime','Unified Evidence']) {
+        assert.ok(areas[area].PASS > 0);
+        assert.equal(areas[area].NOT_RUN, 0);
+    }
+    const withoutExecution = aggregate([]);
+    for (const area of ['M6','M3 cross-wave','M3 domain runtime','Unified Evidence']) {
+        assert.equal(withoutExecution[area].PASS, 0);
+        assert.ok(withoutExecution[area].NOT_RUN > 0, 'missing telemetry cannot imply an area PASS');
+    }
+});
+
+test('parent research base cannot contaminate disposable-repository regressions',()=>{
+    const parent = {PATH:'/synthetic/path', RESEARCH_CI_BASE:'a'.repeat(40), SYNTHETIC_KEEP:'yes'};
+    const env = commandEnvironment({args:['--test']}, {parent, base:'b'.repeat(40), jobs:2});
+    assert.equal(Object.hasOwn(env, 'RESEARCH_CI_BASE'), false);
+    assert.equal(env.SYNTHETIC_KEEP, 'yes');
+    assert.equal(parent.RESEARCH_CI_BASE, 'a'.repeat(40), 'parent environment must not be mutated');
+    const trusted = commandEnvironment({trustedBase:true}, {parent, base:'b'.repeat(40), jobs:2});
+    assert.equal(trusted.RESEARCH_CI_BASE, 'b'.repeat(40), 'repository checks use the selected trusted base');
 });
