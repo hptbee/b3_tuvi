@@ -12,7 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { CONFIG_PATH, trustFromWorkingTree, fileHashes, bufferHashes } from './validate-research.mjs';
+import { CONFIG_PATH, trustFromWorkingTree, fileHashes, bufferHashes, makeGit, splitOverrides, baseOwnerLogins } from './validate-research.mjs';
 
 const walk = (p) => fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((f) => walk(`${p}/${f}`)) : [p];
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -66,17 +66,41 @@ function readBlobs(ids, cwd) {
   return blobs;
 }
 
-// (A frozenOverrides sha256 is accepted exactly as the validator accepts it.)
-// Entries (path -> pin) of index-tracked frozen-scope files whose pin is not a hash of the committed blob.
-export function pinBlobMismatches(pins, cfg, { cwd = process.cwd() } = {}) {
+// Diagnosis of a pin that does not match its committed blob. REPORTING ONLY: it never makes a pin match, never
+// changes an exit code and never authorizes anything. A mismatch stays a failure until it is reverted or an
+// authorised frozenOverrides entry exists (see docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md).
+//   EOL_REGISTRATION_CRLF_OF_LF_BLOB  the blob holds no CR, decodes as exact UTF-8, and the pin is the sha256 of the
+//                                     blob with every LF turned into CRLF: the pinned and committed bytes are the
+//                                     same text, differing only in line terminators (a registration error).
+//   CONTENT_MISMATCH                  any other mismatch: the committed content differs from what was pinned.
+//   BLOB_UNREADABLE                   the index blob could not be read.
+export const PIN_FINDINGS = Object.freeze({
+  EOL: 'EOL_REGISTRATION_CRLF_OF_LF_BLOB', CONTENT: 'CONTENT_MISMATCH', UNREADABLE: 'BLOB_UNREADABLE',
+});
+export function classifyPinMismatch(pin, blob) {
+  if (!Buffer.isBuffer(blob)) return PIN_FINDINGS.UNREADABLE;
+  if (blob.includes(0x0d)) return PIN_FINDINGS.CONTENT;
+  const text = blob.toString('utf8');
+  if (!Buffer.from(text, 'utf8').equals(blob)) return PIN_FINDINGS.CONTENT;
+  return sha256(Buffer.from(text.replace(/\n/g, '\r\n'), 'utf8')) === pin ? PIN_FINDINGS.EOL : PIN_FINDINGS.CONTENT;
+}
+
+// A frozenOverrides sha256 is honoured here only when its entry passes the validator's authorization check
+// (checkOverrides): the CLI first reduces cfg.frozenOverrides with splitOverrides, so an unauthorised override never
+// widens what a pin accepts.
+// [{ file, finding }] for index-tracked frozen-scope files whose pin is not a hash of the committed blob.
+export function pinBlobFindings(pins, cfg, { cwd = process.cwd() } = {}) {
   const candidates = Object.keys(pins).filter((f) => !cfg.mutablePaths.includes(f) && f !== cfg.frozenManifest);
   if (!candidates.length) return [];
   const tracked = indexBlobIds(cfg.frozenScope, cwd);
   const checked = candidates.filter((f) => tracked.has(f));
   if (!checked.length) return [];
   const blobs = readBlobs(checked.map((f) => tracked.get(f)), cwd);
-  return checked.filter((f, i) => !blobs[i] || !bufferHashes(blobs[i]).some((h) => h === pins[f] || h === cfg.frozenOverrides?.[f]?.sha256));
+  return checked.flatMap((f, i) => (!blobs[i] || !bufferHashes(blobs[i]).some((h) => h === pins[f] || h === cfg.frozenOverrides?.[f]?.sha256))
+    ? [{ file: f, finding: classifyPinMismatch(pins[f], blobs[i]) }] : []);
 }
+// Entries (path -> pin) of index-tracked frozen-scope files whose pin is not a hash of the committed blob.
+export const pinBlobMismatches = (pins, cfg, opts) => pinBlobFindings(pins, cfg, opts).map((x) => x.file);
 
 export function proposeAdditions(cfg, { hashObject = gitHashObject } = {}) {
   const manifest = JSON.parse(fs.readFileSync(cfg.frozenManifest, 'utf8'));
@@ -94,18 +118,48 @@ export function proposeAdditions(cfg, { hashObject = gitHashObject } = {}) {
   return { manifest, additions, changedExisting };
 }
 
+// The trusted base commit: RESEARCH_CI_BASE when set, else the merge-base with origin/main; null when it cannot be resolved.
+export function baseRef(env = process.env, git = makeGit()) {
+  try {
+    const ref = env.RESEARCH_CI_BASE ? env.RESEARCH_CI_BASE : git.mergeBase('HEAD', 'refs/remotes/origin/main');
+    return /^[a-f0-9]{40}$/.test(ref) ? ref : null;
+  } catch { return null; }
+}
+// The trusted base's frozenOverrides: RESEARCH_CI_BASE when set, else the merge-base with origin/main. null when no base
+// can be read (local run without origin/main): only then are existing entries held to the basic authorization check.
+export function baseFrozenOverrides(env = process.env, git = makeGit()) {
+  try {
+    const ref = env.RESEARCH_CI_BASE ? env.RESEARCH_CI_BASE : git.mergeBase('HEAD', 'refs/remotes/origin/main');
+    if (!/^[a-f0-9]{40}$/.test(ref)) return null;
+    const b = git.show(ref, CONFIG_PATH);
+    return b ? (JSON.parse(b.toString('utf8')).frozenOverrides ?? {}) : null;
+  } catch { return null; }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const cfg = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+  const rawCfg = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+  // CI (CI or GITHUB_ACTIONS set) must resolve a trusted base; without one every override would only get the basic check.
+  const ci = Boolean(process.env.CI) || Boolean(process.env.GITHUB_ACTIONS);
+  const baseOverrides = baseFrozenOverrides();
+  if (ci && baseOverrides === null) { console.error('Trusted base unavailable; CI fails closed (cannot judge frozen override authorization).'); process.exit(1); }
+  let owners;
+  try { owners = baseOwnerLogins(makeGit(), baseRef(), { ci }); } catch (e) { console.error(e.message); process.exit(1); }
+  const { accepted, rejected } = splitOverrides(rawCfg.frozenOverrides, baseOverrides, { owners });
+  const cfg = { ...rawCfg, frozenOverrides: accepted };
+  for (const f of rejected) console.error(`Frozen override ignored, authorization missing or invalid: ${f}`);
   const check = process.argv.includes('--check');
   let proposal;
   try { proposal = proposeAdditions(cfg); } catch (e) { console.error(e.message); process.exit(1); }
   const { manifest, additions, changedExisting } = proposal;
   for (const f of changedExisting) console.error(`Existing frozen entry changed (not rewritten): ${f}`);
-  const mismatches = pinBlobMismatches(check ? manifest.files : additions, cfg);
-  for (const f of mismatches) console.error(`Frozen pin does not match committed (index) blob: ${f}`);
+  const findings = pinBlobFindings(check ? manifest.files : additions, cfg);
+  const mismatches = findings.map((x) => x.file);
+  for (const { file, finding } of findings) console.error(`Frozen pin does not match committed (index) blob: ${file} [${finding}]`);
   if (check) {
-    console.log(JSON.stringify({ wouldAdd: Object.keys(additions).length, changedExisting: changedExisting.length, pinBlobMismatch: mismatches.length }));
-    process.exit(Object.keys(additions).length || changedExisting.length || mismatches.length ? 1 : 0);
+    const eol = findings.filter((x) => x.finding === PIN_FINDINGS.EOL).length;
+    // eolEquivalentPin is diagnostic only: those mismatches still fail.
+    console.log(JSON.stringify({ wouldAdd: Object.keys(additions).length, changedExisting: changedExisting.length, pinBlobMismatch: mismatches.length, eolEquivalentPin: eol, overridesUnauthorised: rejected.length }));
+    process.exit(Object.keys(additions).length || changedExisting.length || mismatches.length || rejected.length ? 1 : 0);
   }
   if (mismatches.length) {
     console.error('Manifest not written. If a new file was edited after staging, `git add` it and re-run.');

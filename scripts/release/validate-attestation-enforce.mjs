@@ -21,7 +21,7 @@ import {
 } from '../../backend/src/knowledge/attestation/policyAdoption.js';
 
 export const AI_REVIEWERS_FILE = 'docs/knowledge/releases/ai-reviewers.json';
-export const ENFORCE_CODES = Object.freeze(Object.fromEntries(['ATTESTATION_MISSING', 'ATTESTATION_BEFORE_ADOPTION', 'ATTESTATION_ENTRY_INVALID', 'LEDGER_MALFORMED', 'SNAPSHOT_UNSAFE_PATH', 'TARGET_TIP_UNAVAILABLE']
+export const ENFORCE_CODES = Object.freeze(Object.fromEntries(['ATTESTATION_MISSING', 'ATTESTATION_BEFORE_ADOPTION', 'ATTESTATION_ENTRY_INVALID', 'LEDGER_MALFORMED', 'SNAPSHOT_UNSAFE_PATH', 'TARGET_TIP_UNAVAILABLE', 'ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH']
     .map((c) => [c, c])));
 const E = ENFORCE_CODES;
 
@@ -83,8 +83,9 @@ export function enforcementResult({ base, head, now, tip, changedPaths } = {}) {
         if (!seen.has(key)) { seen.add(key); problems.push({ code, path: p, detail }); }
     };
     let predates = false;
+    let offDefault = false;
     const finish = (state) => ({
-        state: predates && state !== 'LOCAL_NON_AUTHORITATIVE' ? 'INVALID' : state,
+        state: (predates || offDefault) && state !== 'LOCAL_NON_AUTHORITATIVE' ? 'INVALID' : state,
         problems: problems.sort((a, b) => cmp(a.code, b.code) || cmp(a.path, b.path) || cmp(a.detail, b.detail)),
         notes: [...new Set(notes)].sort(cmp)
     });
@@ -104,6 +105,19 @@ export function enforcementResult({ base, head, now, tip, changedPaths } = {}) {
         else if (isText(tip.adoptionText) && !(isText(b.adoptionText) && lf(b.adoptionText) === lf(tip.adoptionText))) {
             predates = true;
             add(A.ADOPTION_BRANCH_PREDATES, ADOPTION_PATH, 'the target branch has adopted revision 3.1 but this change\'s merge-base predates it; rebase onto the adopted base');
+        }
+        // GAP-P1-02: a base that holds a record is trusted only when EVERY resolved target tip holds the same record, and (when
+        // RESEARCH_CI_BASE selected the base) the base is an ancestor of the default branch. Otherwise the record may live on an
+        // unmerged branch; activation is not trusted and the change fails.
+        if (tip.unavailable === undefined) {
+            if (tip.baseNotAncestor) {
+                offDefault = true;
+                add(E.ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH, ADOPTION_PATH, 'the supplied base is not an ancestor of the default branch; activation is not trusted');
+            }
+            if (isText(b.adoptionText) && Array.isArray(tip.lacking) && tip.lacking.length) {
+                offDefault = true;
+                add(E.ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH, ADOPTION_PATH, 'the base holds an adoption record that a target branch tip does not; the record is not on the default branch');
+            }
         }
     }
 
@@ -280,8 +294,9 @@ const revParse = (ref) => {
 const BRANCH = /^[\w./-]+$/;
 /**
  * Every ref that must be checked as a target tip; null when the event cannot be read. A stale pull_request payload is
- * covered by also checking the LIVE target branch (refs/remotes/origin/<GITHUB_BASE_REF>), and in CI RESEARCH_CI_BASE
- * never replaces the default branch tip.
+ * covered by also checking the LIVE target branch (refs/remotes/origin/<GITHUB_BASE_REF>). In CI the default branch tip is
+ * listed next to RESEARCH_CI_BASE, and tipSnapshot compares EVERY listed tip (not just the first that holds a record) and
+ * proves the supplied base is an ancestor of the default branch.
  */
 export function tipRefs(env, ci, readEvent = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))) {
     if (env.RESEARCH_CI_BASE) return ci ? [env.RESEARCH_CI_BASE, 'refs/remotes/origin/main'] : [env.RESEARCH_CI_BASE];
@@ -301,16 +316,22 @@ export function tipRefs(env, ci, readEvent = (p) => JSON.parse(fs.readFileSync(p
     }
     return ['refs/remotes/origin/main'];
 }
-function tipSnapshot({ env, git, strict, ci }) {
+/** True when `ancestor` is an ancestor of (or equal to) `ref`. Read-only; any error is false (fail closed). */
+const isAncestor = (ancestor, ref) => {
+    try { execFileSync('git', ['merge-base', '--is-ancestor', ancestor, ref], { stdio: 'pipe' }); return true; } catch { return false; }
+};
+function tipSnapshot({ env, git, strict, ci, base }) {
     const refs = tipRefs(env, ci);
     const commits = Array.isArray(refs) ? refs.map((ref) => (typeof ref === 'string' ? revParse(ref) : null)) : [null];
     if (commits.some((c) => !c)) return { unavailable: strict ? 'fail' : 'note' };
-    // Any tip holding a record decides: the guard compares it with the merge-base record.
-    for (const commit of commits) {
-        const buf = git.show(commit, ADOPTION_PATH);
-        if (buf !== null && buf !== undefined) return { commit, adoptionText: lf(buf.toString('utf8')) };
-    }
-    return { commit: commits[0], adoptionText: null };
+    // Read every tip. The first one holding a record is compared with the merge-base record (stale-branch guard); tips that
+    // hold NO record are returned in `lacking`, so a base record missing from any target tip is never trusted.
+    const texts = commits.map((commit) => { const buf = git.show(commit, ADOPTION_PATH); return buf === null || buf === undefined ? null : lf(buf.toString('utf8')); });
+    const first = texts.findIndex((t) => t !== null);
+    // An injected RESEARCH_CI_BASE in CI must be reachable from the default branch (origin/main is always listed there).
+    const baseNotAncestor = Boolean(ci && env.RESEARCH_CI_BASE && base && !isAncestor(base, 'refs/remotes/origin/main'));
+    const lacking = commits.filter((_, i) => texts[i] === null);
+    return { commit: first >= 0 ? commits[first] : commits[0], adoptionText: first >= 0 ? texts[first] : null, lacking, baseNotAncestor };
 }
 
 const redact = (s) => String(s).replace(/req_[A-Za-z0-9]+/g, 'req_[redacted]').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[redacted-id]');
@@ -324,13 +345,14 @@ export function runEnforcement({ env = process.env, git = makeGit(), now = Date.
     }
     const base = range.base ? baseSnapshot(git, range.base) : { commit: null };
     const head = headSnapshot([]);
-    const tip = range.base ? tipSnapshot({ env, git, ci, strict: ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1' }) : undefined;
+    const tip = range.base ? tipSnapshot({ env, git, ci, base: range.base, strict: ci || env.STAR_LEDGER_LOCAL_UNTRUSTED !== '1' }) : undefined;
     const result = enforcementResult({ base, head, now, tip, changedPaths: range.base ? range.paths : undefined });
     const lines = result.problems.map((p) => redact(`FAIL ${p.code} ${p.path} ${p.detail}`));
     for (const n of result.notes) lines.push(redact(`NOTE ${n}`));
     const failed = result.problems.length > 0;
     const predates = result.problems.some((p) => p.code === A.ADOPTION_BRANCH_PREDATES);
-    const adoption = predates ? 'adopted on the target tip, not at this base' : result.state === 'ACTIVE' ? 'adopted at base'
+    const offDefault = result.problems.some((p) => p.code === E.ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH);
+    const adoption = offDefault ? 'record at base not on the default branch; activation not trusted' : predates ? 'adopted on the target tip, not at this base' : result.state === 'ACTIVE' ? 'adopted at base'
         : result.state === 'INVALID' ? 'adoption record at base invalid' : 'not adopted';
     lines.push(`attestation enforcement ${result.state} (base ${range.base ?? 'none'}): ${failed ? 'FAILED' : 'PASSED'} (${result.problems.length} problem(s)); revision 3.1 ${adoption}; validation publishes nothing`);
     return { exitCode: failed ? 1 : 0, lines };

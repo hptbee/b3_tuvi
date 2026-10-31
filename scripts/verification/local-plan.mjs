@@ -6,7 +6,7 @@ export function backendAreas(file) {
     const areas = ['Backend'];
     if (/Wave1/.test(file)) areas.push('M3 Wave 1');
     if (/Wave2/.test(file)) areas.push('M3 Wave 2');
-    if (/formationsV3|m5P3Adapter/.test(file)) areas.push('M5');
+    if (/formationsV3|m5P3Adapter|m5P3Security|independentCrossModuleTrust/.test(file)) areas.push('M5');
     if (/t01ContractVerification|temporal/.test(file)) areas.push('M7');
     return areas;
 }
@@ -16,7 +16,7 @@ export function buildPlan(npmCli, jobs = 2) {
     const node = (id, group, area, args, extra = {}) => ({ id, group, areas: [area], command: process.execPath, args: args[0] === '--test' ? ['--test', `--test-concurrency=${jobs}`, ...args.slice(1)] : args, cwd: '.', ...extra });
     const npm = (id, group, area, dir, script, args = [], extra = {}) => node(id, group, area, [npmCli, '--prefix', dir, 'run', script, ...(args.length ? ['--', ...args] : [])], { requiresNpm: true, ...(dir === 'backend' ? { backend: true, dependencies: [...backendPackages, 'backend/node_modules/c8/package.json'] } : {}), ...extra });
     return [
-        node('tooling-tests', 'tooling', 'Tooling', ['--test', 'scripts/verification/local-gate.test.mjs', 'scripts/verification/eol-integrity.test.mjs']),
+        node('tooling-tests', 'tooling', 'Tooling', ['--test', 'scripts/verification/local-gate.test.mjs', 'scripts/verification/eol-integrity.test.mjs', 'backend/scripts/testExecutionEvidence.test.mjs']),
         node('eol-evidence', 'integrity', 'Research Integrity', ['scripts/verification/eol-audit.mjs'], { eolAudit: true }),
         node('research-validation', 'integrity', 'Research Integrity', ['scripts/research/validate-research.mjs'], { baselineKind: 'research', trustedBase: true }),
         node('freeze-check', 'integrity', 'Freeze Integrity', ['scripts/research/freeze-research.mjs', '--check'], { baselineKind: 'freeze', trustedBase: true }),

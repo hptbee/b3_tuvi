@@ -1,6 +1,7 @@
 // Regression tests for the research CI. Real research files are only read. Every corruption is applied to an
 // in-memory copy, a stub, an injected fake git, or a temporary file outside the repository.
 import './validate-van-xuong-compat.test.mjs';
+import './freeze-eol-correction.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,6 +21,7 @@ import { validateStatuses } from '../../docs/knowledge/research/knowledge-first-
 import { requiresBrowser } from '../../.github/scripts/browser-test-scope.mjs';
 
 const R = 'docs/knowledge/research';
+const OWNER_REF = 'hptbee, https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-999999';
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const cfg = read('scripts/research/research-ci.config.json');
 const index = read(`${R}/KNOWLEDGE_RECORD_INDEX.json`);
@@ -127,7 +129,7 @@ test('undeclared loosening of the CI policy is rejected and the base value stays
 });
 
 test('declared loosening is accepted and reported; tightening needs no declaration', () => {
-  const h = { ...clone(cfg), latestDispositions: { ...cfg.latestDispositions, sequence: 38 }, policyChanges: [{ key: 'latestDispositions', reason: 'New batch 38 carry-forward', authorizedBy: 'research lead' }] };
+  const h = { ...clone(cfg), latestDispositions: { ...cfg.latestDispositions, sequence: 38 }, policyChanges: [...cfg.policyChanges, { key: 'latestDispositions', reason: 'New batch 38 carry-forward', authorizedBy: OWNER_REF }] };
   const r = resolvePolicy(cfg, h);
   assert.deepEqual(r.problems, []);
   assert.equal(r.changes[0].declared, true);
@@ -138,7 +140,7 @@ test('declared loosening is accepted and reported; tightening needs no declarati
 test('frozen overrides need a hash, a reason and an authorization', () => {
   const file = `${R}/knowledge-first-batch-19/knowledge-records.json`;
   assert.ok(checkOverrides({ [file]: { sha256: 'a'.repeat(64) } }).length > 0);
-  const ok = { [file]: { sha256: 'b'.repeat(64), reason: 'Separately authorised update', authorizedBy: 'owner' } };
+  const ok = { [file]: { sha256: 'b'.repeat(64), reason: 'Separately authorised update', authorizedBy: OWNER_REF } };
   assert.deepEqual(checkOverrides(ok), []);
   const entries = new Map([[file, new Set(['a'.repeat(64)])]]); applyOverrides(entries, ok);
   assert.deepEqual(checkFrozen(entries, [], cfg.frozenScope, () => ['b'.repeat(64)]), []);

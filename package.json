@@ -10,7 +10,8 @@
     "review:stars": "node scripts/review/generate-star-review.mjs",
     "review:stars:test": "node --test scripts/review/generate-star-review.test.mjs",
     "verify:local": "node scripts/verification/local-gate.mjs",
-    "verify:local:test": "node --test scripts/verification/local-gate.test.mjs scripts/verification/eol-integrity.test.mjs"
+    "verify:local:test": "node --test scripts/verification/local-gate.test.mjs scripts/verification/eol-integrity.test.mjs backend/scripts/testExecutionEvidence.test.mjs",
+    "verify:authority-contract": "node --test scripts/verification/authority-contract.test.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

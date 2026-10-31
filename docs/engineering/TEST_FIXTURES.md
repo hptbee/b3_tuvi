@@ -440,5 +440,13 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 
 ## Consolidated local verification infrastructure
 
+- `backend/test/independentCrossModuleTrust.test.mjs`: existing Wave1/Wave2 ENGINE_CAST chart inputs drive actual foreign-capability rejection across P2/M5/P3/P4/P5, private DTO replay rejection and the fixed512-member batch bound. Literal rejection codes come from documented trust contracts; no new applicability, source authenticity or adoption oracle.
+- `backend/scripts/testExecutionEvidence.test.mjs`: tiny synthetic registries exercise the actual canonical runner in serial/concurrent/failure modes; missing and duplicate occurrences, stderr and incomplete evidence are infrastructure expectations.
+- `scripts/verification/authority-contract.test.mjs`: explicit clean pinned external-PR conformance for pending/whitespace authorization declarations. It intentionally reports FAIL on the uncorrected #313 implementation and is not part of the main backend registry or a real authorization act.
+
 - `scripts/verification/local-gate.test.mjs`: synthetic subprocess/temporary-Git orchestration regressions; canonical registry selection, raw exits/stderr, zero-test/incomplete evidence rejection, baseline-only classification, lock/evidence preservation and bounded timeout. No domain outcomes or hosted workflows.
 - `scripts/verification/eol-integrity.test.mjs`: independently fixed three-path LF/CRLF digests and historical blobs, append-only manifest behavior, NON_AUTHORITATIVE in-memory/temp-Git correction simulations and content/deletion/policy/tamper negatives. No actual policy, owner authorization, source or release write.
+
+## M6 private evidence foundation
+
+`m6Evidence.test.mjs` reuses Ref001 P4/P5 source-comparative membership, exact source spans, recorded applicability and canonical engine-cast geometry. Two additional real casts cover different geometry and calendar uncertainty. These are engineering/source-comparative controls, not independently verified natal goldens. `m6EvidenceSecurity.test.mjs` uses synthetic metadata/authority/replay mutations and resource probes. Partial charts with unknown opposite operands cannot acquire a canonical M6 chart capability; no reachable partial natal fixture is claimed. The private scope is the pinned 119 P2 records and five natal units; Wave 1/2 and M5 integration remain explicit missing dependencies. All synthesis, sentence eligibility, VCD borrowing and publication stay unavailable. See [M6 handoff](M6_PRIVATE_EVIDENCE_HANDOFF.md).

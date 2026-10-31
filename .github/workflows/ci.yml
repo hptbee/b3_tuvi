@@ -93,6 +93,8 @@ jobs:
           node-version: 22
       - name: Research CI regression tests
         run: node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs
+      - name: Research EOL-correction and attestation governance tripwire tests
+        run: node --test scripts/research/freeze-eol-correction.test.mjs scripts/release/validate-attestation-governance.test.mjs
       - name: Read-only citation remediation planner tests
         run: node --test scripts/research/citation-remediation/planner.test.mjs scripts/research/citation-remediation/plan.integration.test.mjs
       - name: Read-only local star review workbench tests

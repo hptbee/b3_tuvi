@@ -2,10 +2,12 @@ import { spawn, spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/independentCrossModuleTrust.test.mjs',
     'test/m5P3Adapter.test.mjs',
     'test/m5P3Security.test.mjs',
     'test/m5P3RealWitnesses.test.mjs',
@@ -26,6 +28,8 @@ export const unitTests = [
     'test/m2VuKhucFixtures.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',
+    'test/m6Evidence.test.mjs',
+    'test/m6EvidenceSecurity.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
     'test/interpretationV3PalaceDossiers.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
@@ -292,9 +296,15 @@ const checks = [
     ['node', ['--check', 'src/scripts/migrate.js']]
 ];
 
+let executionEvidence = null;
 function run(command, args) {
+    const token = args.length === 1 && args[0].startsWith('test/') ? executionEvidence?.startFile(args[0]) : null;
     const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false });
-    if (result.status !== 0) process.exit(result.status || 1);
+    if (token != null) executionEvidence.finishFile(token, { exitCode: result.status, signal: result.signal });
+    if (result.status !== 0) {
+        executionEvidence?.finishRun({ exitCode: result.status || 1 });
+        process.exit(result.status || 1);
+    }
 }
 
 // TEST_JOBS=<n>|auto runs independent test files concurrently (default 1 = the original serial behaviour).
@@ -310,13 +320,14 @@ export function jobCount(value) {
     return n;
 }
 
-export async function runPool(list, jobs, out = process.stdout) {
+export async function runPool(list, jobs, out = process.stdout, evidence = null) {
     const queue = [...list];
     let failed = null;
     const children = new Set();
     const worker = async () => {
         while (!failed && queue.length) {
             const file = queue.shift();
+            const token = evidence?.startFile(file);
             const code = await new Promise(resolve => {
                 const child = spawn('node', [file], { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
                 children.add(child);
@@ -325,8 +336,12 @@ export async function runPool(list, jobs, out = process.stdout) {
                 child.stderr.on('data', chunk => chunks.push(chunk));
                 child.on('error', () => { children.delete(child); chunks.push(Buffer.from(`failed to start ${file}
 `)); finish(1); });
-                child.on('close', status => { children.delete(child); finish(status); });
-                const finish = status => {
+                child.on('close', (status, signal) => { children.delete(child); finish(status, signal); });
+                let settled = false;
+                const finish = (status, signal = null) => {
+                    if (settled) return;
+                    settled = true;
+                    if (token != null) evidence.finishFile(token, { exitCode: status, signal });
                     if (failed && status !== 0) return resolve(status); // already reporting another failure
                     out.write(`--- ${file}${status === 0 ? '' : ' FAILED'}
 `);
@@ -353,14 +368,17 @@ const files = mode === 'unit'
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const jobs = jobCount(process.env.TEST_JOBS);
+    if (process.env.B3_TEST_EXECUTION_REPORT) executionEvidence = createExecutionEvidence({ registry: files,
+        mode: jobs === 1 ? 'serial' : 'concurrent', reportPath: process.env.B3_TEST_EXECUTION_REPORT });
     if (jobs === 1) for (const file of files) run('node', [file]);
     else {
         const alone = new Set(serialTests);
-        const failed = await runPool(files.filter(file => !alone.has(file)), jobs);
-        if (failed) { console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
+        const failed = await runPool(files.filter(file => !alone.has(file)), jobs, process.stdout, executionEvidence);
+        if (failed) { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
         for (const file of files.filter(file => alone.has(file))) run('node', [file]);
     }
     if (mode === 'all' || mode === 'ci') {
         for (const [command, args] of checks) run(command, args);
     }
+    executionEvidence?.finishRun({ exitCode: 0 });
 }
