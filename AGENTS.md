@@ -106,6 +106,8 @@ This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 
 ## Project testing policy
 
+Follow [B3 Tử Vi testing policy](docs/engineering/quality/TEST_STRATEGY.md) when selecting tests: backend unit tests first, targeted integration next; browser E2E requires a specific browser-only risk. This project policy governs test selection alongside canonical B3 review/source gates.
+
 ## Owner decisions — simplified workflow (effective 2026-11-01)
 
 **Current owner instruction supersedes the OA-0/OA-1 signing requirements in older governance proposals, runbooks and QA checklists.** Do **not** require an Owner SSH/GPG signing key, signed commits, key fingerprints, `allowed-signers`, out-of-band public keys, or `verify-owner-range.mjs` to conduct owner-decision, domain-adoption or release-preparation work. Credential separation is recommended account hygiene, not a mandatory completion gate. Do not ask the owner to supply or generate cryptographic keys for B3 Tử Vi.
@@ -114,6 +116,13 @@ This is product policy; it does not change the portable `{B3_HOME}/rules/`.
 
 **Runtime migration is required:** the old OA-1 adapter and domain authority hook still enforce signatures. Do not silently bypass them or mark a domain decision adopted until the no-signature implementation is reviewed and tested with fail-closed trusted-base/PR evidence. Report `LEGACY_SIGNATURE_GATE_PENDING_MIGRATION` as an engineering blocker, not as a request for an owner key. Historical signed EOL correction #334 stays unchanged.
 
+## Active roadmap priority — M0/M1 skipped (Owner directive 2026-11-01)
 
+**M0 (hosted CI/infrastructure governance) and M1 (attestation/provenance governance) are DEFERRED and OUT OF THE ACTIVE EXECUTION PATH.** Do not put them in a plan, escalate them as release/development prerequisites, or ask the Owner to complete OA-0/OA-1, sign commits, provide keys, enable GitHub Actions, buy Actions minutes, or approve M1 policy revision 3.1. The archived M0/M1 tasks and earlier gate reports remain truthful historical evidence, **not DONE**. This directive supersedes older dependency graphs and recommendations in `MASTER_ROADMAP.md`, M1 decision proposals and older QA reports.
 
-Follow [B3 Tử Vi testing policy](docs/engineering/quality/TEST_STRATEGY.md) when selecting tests: backend unit tests first, targeted integration next; browser E2E requires a specific browser-only risk. This project policy governs test selection alongside canonical B3 review/source gates.
+**Active priority:** M3 domain contract compatibility/migration without signatures -> scoped D-8 and D-8a decisions -> actual M3 evaluation on engine-cast charts -> 168-cell ledger and P2/P4 generalization -> first limited V3 reading where editorial evidence permits. M2 editorial/source review may run in parallel; M4 is completed for its stated engineering scope. M5-M8 follow relevant feature requirements, not M0/M1.
+
+**Lean quality gate:** focused unit and integration tests plus independent code/security review for the affected code; run full backend/release suites at final integration and before public release. Record exact SHA, failures and unrun checks. A local PASS is not a hosted PASS; a hosted PASS is **not required** under this directive. Do not weaken source integrity, leak private interpretations, invent reviews/owner decisions, auto-adopt a proposal, or automatically publish a WITHHELD record.
+
+**Legacy implementation caveat:** the existing signature-dependent OA-1 adapter and activation authority still fail closed. Migrate them to a reviewed, tested, no-signature workflow based on explicit decision records, hashes and trusted-base comparison. Do not bypass an executable gate by editing only documentation, and do not claim M2/M3 released before implementation and tests genuinely allow it.
+

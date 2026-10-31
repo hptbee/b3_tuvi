@@ -2,9 +2,9 @@
 
 **Status:** canonical current-status owner for Tử Vi.
 
-> **Policy change after this audit baseline (2026-11-01):** Mandatory Owner SSH/GPG signatures and owner-key/fingerprint verification are retired. References to OA-0/OA-1 blocking future work in this dated status are now historical, not current required actions. Follow [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01). This policy does **not** certify Owner identity from a GitHub username, adopt any M1/M3 decision, or make the existing signature-gated runtime active. Continue fail-closed until the authority code and tests are migrated. Signed EOL #334 and QA evidence remain unmodified.
+> **Active execution directive (2026-11-01): M0 and M1 are DEFERRED and must not block future implementation, domain activation, merges or a scoped V3 release.** Owner keys, signatures, OA-0/OA-1, attestation revision 3.1 and hosted GitHub Actions are not current project requirements. Follow [AGENTS.md](../../AGENTS.md#active-roadmap-priority--m0m1-skipped-owner-directive-2026-11-01) and the active path in [MASTER_ROADMAP.md](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01). Measurements and historical QA below remain truthful for their original SHAs; `DEFERRED` does not mean PASS. Existing signature-dependent runtime is still fail-closed and needs a tested migration. No domain decision or new V3 record is adopted or published by this directive.
 
- It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
+It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
 **Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
 

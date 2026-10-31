@@ -2,9 +2,7 @@
 
 **Status:** canonical execution roadmap.
 
-> **Owner workflow update (2026-11-01):** Mandatory Owner signing, SSH keys, fingerprints, allowed-signers, and OA-1 evidence have been removed by explicit Owner instruction. The OA-0/OA-1 prerequisites shown in dated milestone descriptions below are **superseded** by [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01). Governance still requires explicit decision records, exact pins, trusted-base checks and independent tests. Existing signature-dependent runtime code must be migrated fail-closed; this note does not activate domain decisions or change publication status. See the historical SHA baseline below.
-
-
+> **ACTIVE OWNER PRIORITY (2026-11-01; supersedes older milestone dependencies): M0 and M1 are DEFERRED / SKIPPED.** Do not schedule their tasks, demand Owner signing or OA-0/OA-1, require hosted Actions, or block M2/M3 on M0/M1. Follow [AGENTS.md](../../AGENTS.md#active-roadmap-priority--m0m1-skipped-owner-directive-2026-11-01). The old M0/M1 descriptions below are historical backlog, not current gates. Runtime still needs a scoped no-signature migration before activating any decision. Continue explicit owner written decisions, source/digest checks, relevant unit/integration tests, independent review, and release withholding until legitimate approval.
 
 - **Rebaselined:** 2026-10-31 at `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (after #334). Evidence: [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md).
 - **Previous baseline:** 2026-10-29 at `26a84933`, with review corrections at `3f9f01a4` ([cleanup report §6](../engineering/audits/DOCUMENTATION_CLEANUP_REPORT.md#6-independent-review-and-reconciliation)). The milestone task text below is kept from that baseline. The state table in §3 and each milestone's **State** line are what is current.
@@ -68,9 +66,9 @@ A milestone with several lanes can run them in parallel only where §4 shows no 
 
 | Milestone | State | Done | Remaining gate |
 | --- | --- | --- | --- |
-| M0 | `PARTIAL` | Tasks 3 (CRLF reader) and 4 (image scope from Docker `COPY`) | ADMIN enables Actions; hosted PASS on the exact head |
-| M1 | `PARTIAL` | Tasks 2 (per-record digests) and 3 (gateway fails closed). OA-1 tooling and the inert attestation enforcer are built. | Owner adopts OA-0, OA-1, the provenance rule or revision 3.1, the correction path and the `tu_vi` disposition. ENG wires E-2. |
-| M2 | `BLOCKED` | Prerequisite PR (engine-cast fixtures, calendar gate, privacy) | M1 decisions; a recorded rejection; a fresh review; the V3-P6 sequencing ruling; hosted CI |
+| M0 | `DEFERRED` (Owner directive 2026-11-01) | Historical implementation/QA evidence retained | No active milestone; hosted Actions not a blocker |
+| M1 | `DEFERRED` (Owner directive 2026-11-01) | Historical governance tooling retained | No M1 adoption, OA-0/OA-1, signing or attestation prerequisite |
+| M2 | `PARTIAL` (0 V3 releases; no M0/M1 dependency) | Engine-cast fixtures, calendar gate and privacy groundwork | Editorial/source review, digest-bound permission, actual release regression and scoped Owner decision |
 | M3 | `PARTIAL` (private) | Ledger (task 1). Mệnh units for all 14 stars (task 2, Mệnh only). Per-cell corpus indexing (task 3, partly; the public path is still Ref001). Gated predicate substitutes (task 4, partly). | Domain-decision adoption; trusted base; wire the per-cell corpus; ledger regeneration; the other 11 palaces |
 | M4 | `DONE` (engineering) | Tasks 1–5 | Residual: unplaced Thiên Vu, Thiên Nguyệt, Âm Sát; owner confirmation of OD-CALC-LH-01 |
 | M5 | `PARTIAL` (private) | `formationsV3` engine; unwired P3 adapter; real-chart witnesses | D-2 adoption; FD-03 and FD-05 positives; explicit cross-palace Rule E |
@@ -79,6 +77,9 @@ A milestone with several lanes can run them in parallel only where §4 shows no 
 | M8 | `PARTIAL` | Smoke and sentinel coverage for the 3 routes (local only) | OD-CHART; staging; proxy identity; deploy and rollback; birth data out of the URL; axe and contrast |
 
 ### M0 — Evidence-producing CI (PRI-0, first)
+
+> **DEFERRED by Owner, 2026-11-01.** Everything in this milestone subsection is retained for history/reference only and must not be treated as the next sprint, an Owner action or a prerequisite to another milestone.
+
 
 - **State (2026-10-31):** tasks 3 and 4 are done (#265/#266, #304). Actions is still `enabled:false`; 23 dispatch runs are queued; the last completed run was 2026-10-25. Tasks 1 and 2 remain.
 
@@ -96,6 +97,9 @@ A milestone with several lanes can run them in parallel only where §4 shows no 
 - **Done when:** a completed hosted PASS exists on the exact `main` head. Queued never counts as passed.
 
 ### M1 — Governance integrity (PRI-0)
+
+> **DEFERRED by Owner, 2026-11-01.** Everything in this milestone subsection is retained for history/reference only and must not be treated as the next sprint, an Owner action or a prerequisite to another milestone.
+
 
 - **State (2026-10-31):**
   - Tasks 2 (#265/#267) and 3 (#264/#269) are done.
@@ -117,7 +121,7 @@ A milestone with several lanes can run them in parallel only where §4 shows no 
 
 ### M2 — One governed V3 release (PRI-1)
 
-- **State (2026-10-31):** step 1, the prerequisite PR, is done (#272, #274; readiness `PREREQUISITES_INCOMPLETE` in `docs/engineering/M2_VU_KHUC_RELEASE_READINESS.md:9`). Steps 2–5 are blocked on M1. 0 releases.
+- **Active priority (Owner directive 2026-11-01):** Step 1 is implemented (#272, #274). Zero releases remain. The M1 dependency is retired; progress on the candidate through source/editorial review and applicable tests without waiting for M0/M1. Old M1-dependent detailed sequence below is historical and must be revised before executable publication.
 - **Scope:** **one** star-in-palace unit, released per record under `b3-release-policy/3`.
   - This is not a claim that the V3-P2 layer gate (acceptance criteria 1 and 3) is met. If the owner reads V3-P6 ("publication never runs ahead of its layer") as layer-wide, M2 waits for M3.
 - **Candidate:** Vũ Khúc / Thiên Di, only if its provenance meets M1.
@@ -262,48 +266,34 @@ A public T01 reading also waits for the V3-P7 phase dependencies (P4/P5), unless
 - Closing F-01 (Thiên Quý).
 - Human or expert reviewer registration: `docs/knowledge/releases/authorized-reviewers.json` is empty. This is an owner action only and not a release gate.
 
-## 4. Critical path and parallelism
+## 4. Active critical path and parallelism (2026-11-01)
 
+```text
+M3 no-signature authority migration (tests + independent security review)
+  -> explicit scoped D-8 / D-8a written decisions -> verified M3 engine-cast metrics
+  -> M3 168-cell ledger / P2-P4 arbitrary-chart generalization -> more verified units
+M2 editorial/source preparation (parallel) -> independent registered review
+  -> exact-digest authorization + local release checks -> first limited V3 release
+M4 engineering complete; M5/M6/M7/M8 are subsequent product tracks.
+M0 hosted Actions: DEFERRED. M1 attestation governance: DEFERRED.
 ```
-ADMIN enable Actions ─► M0 hosted PASS ─┐
-OWN OA-0 + OA-1 (credential separation, owner-signed decisions) ─► ENG E-2 trusted base ─┐
-                                         │                                              ├─► M1 policy adoption ─► M2 one V3 release
-                                         │                                              └─► domain adoption (D-8, D-1/D-6, D-3, D-8a) ─► M3 wired per-cell P2
-M4 engineering: done ────────────────────┘                                                  ─► M5 (needs D-2) ─► M6 (needs D-4/D-5)
-M7 T01 needs contract adoption (under OA-1) + Rule E (M3/M5); public T01 also needs P4/P5. M8 needs OD-CHART.
-```
 
-OA-0 and OA-1 now come before every adoption. Without them, nothing on GitHub separates an owner action from an agent action ([OD_M1_FINAL_DECISIONS](OD_M1_FINAL_DECISIONS.md) §7). Domain activation packages are prepared separately in [DOMAIN_ACTIVATION_PACKAGES_2026-11](DOMAIN_ACTIVATION_PACKAGES_2026-11.md) (#338; recommendations, not adopted).
+Only genuinely required technical dependencies remain. No task may reintroduce M0/M1, owner keys, signatures, fingerprints, allowed-signers or GitHub Actions activation as a gate. Explicit domain/ruling choices are still Owner decisions; simulations are not adoptions. Keep the legacy authority closed until a tested no-signature migration is merged.
 
-**Parallel now, because their file sets do not overlap:**
-- the owner and admin actions (Actions, OA-0, OA-1);
-- ENG E-2 (`run-at-base.mjs` wiring) once Actions is on;
-- DOM regeneration of the 168-cell ledger to include the Mệnh waves (research only);
-- M8 design work that does not need OD-CHART.
+**Parallel:** no-signature runtime migration, ledger regeneration, and editorial research on separate files. **Serial:** migrate authority before activating a decision; review decision evidence before adding adoption records; verify exact released digest and privacy before public release.
 
-**Must be serial:**
-- **CI changes (E-2 wiring) after Actions is enabled and the first hosted run passes.** They share `.github/workflows/ci.yml`.
-- **OA-0/OA-1 before any adoption record,** including M1 revision 3.1 and the domain decisions.
-- **M1 before M2.**
+## 5. Active next PRs (Owner priority 2026-11-01)
 
-## 5. Next PRs (recommended)
+| Order | Lane | Work | Acceptance |
+| --- | --- | --- | --- |
+| 1 | ENG + independent QA | Replace obsolete signer-dependent `oa1-adapter`/authority hook with a no-signature decision-record + trusted-base mechanism | Adversarial tests reject forged/head-only/stale/unpinned decisions; existing gate closed until valid adoption; no publication |
+| 2 | DOM + OWN | Resolve and record D-8 and D-8a scope; D-1/D-6 and D-3 separately when needed | Explicit written decision + reviewed contract/digest; disagreements remain withheld |
+| 3 | ENG + QA | Re-evaluate M3 against canonical engine-cast witnesses after each scoped activation | Actual metrics not simulated; 496 casts regression and negative/UNKNOWN cases |
+| 4 | DOM + ENG | Update 168-cell ledger and generalize P2/P4 beyond Ref001 | Coverage denominators accurate; arbitrary-chart private execution supported; no unauthorized public output |
+| 5 | DOM + GOV + QA | Prepare Vũ Khúc / Thiên Di first V3 reading and its independent editorial review | Source-fidelity, revision/digest, applicable review, scoped publication grant and regression; other V3 records remain withheld |
+| 6 | Research | Investigate F5 completeness separately if it affects the selected units | Evidence-backed results; no blanket blocker for unrelated work |
 
-Done since 2026-10-29 (the previous rows 2, 3, 5, 6, 9, 10 and 11, plus the M8 smoke part of row 13): #265/#266 CRLF, #263/#271/#320 provenance and closure briefs, #265/#267 digest map, #264/#269 gateway, #268/#276 ledger, #270 calendar gating, #272/#274 M2 prerequisites, #309 smoke.
-
-| # | Class | Lane | Change | Depends on | Done when |
-|---|---|---|---|---|---|
-| 1 | PRI-0 | ADMIN + ENG | Enable Actions; cancel the 23 stale queued runs; first full hosted run on `main` | admin | Hosted PASS on the exact `main` head |
-| 2 | PRI-0 | OWN | OA-0: separate agent account; remove owner credentials and the owner signing key from the agent host | — | `gh auth status` on the agent host is not `hptbee`; the owner key is off-host or hardware-backed |
-| 3 | PRI-0 | OWN | OA-1: register the owner-held signing key and pin it out of band | 2 | `verify-owner-range.mjs` returns `VERIFIED_LOCALLY` on a test commit |
-| 4 | PRI-0 | ENG | E-2: wire `scripts/trust/run-at-base.mjs` into CI so validators run base code | 1 | Hosted run shows base-code validation; T1 is closed |
-| 5 | PRI-0 | OWN + GOV | M1 adoption: provenance rule or revision 3.1; correction path; `tu_vi` disposition | 2, 3, 4 | Signed adoption commit; rule = validator = tests |
-| 6 | PRI-1 | OWN + DOM | Domain-decision adoption (D-8, D-1/D-6, D-3, D-8a) from the activation packages | 2, 3, 4 | Adoption record pinned in `authority.js`; metrics re-run |
-| 7 | PRI-1 | GOV | Record the genuine Sprint AB/AC rejections only, when admissible | 1, 5 | Ledger append-only; 0 releases |
-| 8 | PRI-1 | DOM + reviewer + GOV | M2 revision, fresh review, approval-recording PR | 1, 5, 7 | M2 DoD |
-| 9 | PRI-1 | DOM | Regenerate the 168-cell ledger to include the Mệnh waves | — | UNIT_AUTHORED reflects the 313 wave units |
-| 10 | PRI-1 | ENG | Wire the per-cell corpus into the P2/P4 public path (still withheld) | 6 | P2 runs on arbitrary charts with adopted authority only |
-| 11 | PRI-1 | ENG | Full local backend and research runs on the current `main` head (none after #328–#334) | — | Exact-head evidence recorded |
-| 12 | PRI-1 | ENG | Rate-limit identity behind nginx; birth data out of the query string | OD-CHART, 1 | Per-client budget test; no birth data in URLs |
+M0 and M1 have **no active PRs**. Do not request hosted Actions, branch-protection changes, owner keys, signature checks or M1 policy adoption for these tasks. Use the smallest relevant tests and independent review; reserve the full backend suite for integrated executable changes or release candidates. `CURRENT_STATUS.md` and historical reports still describe evidence at their pinned SHAs.
 
 ## 6. Test strategy and release gates
 
@@ -311,8 +301,8 @@ Done since 2026-10-29 (the previous rows 2, 3, 5, 6, 9, 10 and 11, plus the M8 s
   1. backend unit tests;
   2. targeted integration and contract tests (gateway, ledger, API);
   3. browser E2E only for a specific browser risk, namely the released-reading display and the uncertainty disclosure.
-- **Separate gates for every release:**
-  1. hosted CI green on the exact PR head before merge, and on the merge commit after;
+- **Separate gates for every release (excluding deferred M0/M1):**
+  1. scoped local unit/integration/security checks PASS on the exact evaluated SHA, with a full backend run for final integrated code/public release; hosted CI is deferred and is not an active release prerequisite;
   2. a digest-bound registered review whose provenance meets the written policy;
   3. builder `--check` clean, with the `WARNING … is RELEASED` line and the artifact diff inspected;
   4. engine-cast positive, negative and unknown fixtures, including an uncertain-calendar case;
@@ -320,25 +310,18 @@ Done since 2026-10-29 (the previous rows 2, 3, 5, 6, 9, 10 and 11, plus the M8 s
   6. the source-authentication and rights disclosure shown.
 - Passing tests never upgrade source verification or editorial status.
 
-## 7. Owner and admin decisions required
+## 7. Owner decisions currently relevant
 
 | Decision | When needed |
 | --- | --- |
-| **ADMIN:** re-enable GitHub Actions; check minutes and the spending limit | M0, now |
-| **OA-0** credential separation; **OA-1** owner-signed decisions | Before any further adoption, now |
-| Provenance rule (or revision 3.1) and `tu_vi` disposition | M1 |
-| Correction path for approved-but-flawed text | M1 |
-| OD-CHART | M8 |
-| D-1 brightness, D-3 Tứ Hóa | Before grade- or Hóa-keyed releases |
-| D-2 formations | M5 |
-| D-4 / D-5 synthesis and VCD | M6 |
-| D-8a / SCOPE-1 | When a unit depends on it |
-| T01 contract adoption; T01 publication authorization | M7 |
-| OD-01 rights | Before expanding text |
+| D-8 / D-8a: conventions and solo-host scope | Before opening those M3 predicates |
+| D-1/D-6 brightness and D-3 Tứ Hóa | Only for the affected claims/grades |
+| Vũ Khúc / Thiên Di editorial/release authorization | Before its first public V3 reading |
+| D-2 formations; D-4/D-5 synthesis/VCD | When implementing those layers |
+| T01 contract and publication | When temporal reading reaches public scope |
+| OD-CHART / rights / production settings | At their respective public product boundaries |
 
-Already recorded and not reopened here:
-- GPT reviewer governance `NOT_APPROVED` and T01 scope `SCOPE_APPROVED_CONTRACT_PENDING` ([OD_P7_T01_SCOPE_DECISION](OD_P7_T01_SCOPE_DECISION.md));
-- OD-RESEARCH-FREEZE-EOL-01 R-1, applied in owner-signed `783bd7a6` (#334), subject to the OA-0 caveat in [CURRENT_STATUS §1](CURRENT_STATUS.md#owner-decisions-and-authority).
+**Not requested:** M0 CI/hosted Actions/branch-protection enablement; M1 provenance revision/attestation; OA-0/OA-1; Owner key/signing. Those items are not blockers. Retain historical findings and scope disclosures honestly. Decisions are documented explicitly but do not require cryptographic signatures.
 
 ## 8. Progress measures
 
