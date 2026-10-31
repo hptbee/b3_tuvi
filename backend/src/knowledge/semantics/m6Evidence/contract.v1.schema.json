@@ -1,0 +1,944 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "b3.private-m6-evidence/1",
+  "description": "Private evidence shape only. Trust additionally requires module capability validation. No sentence or release authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "contextId",
+    "context",
+    "evidence",
+    "palaces",
+    "citations",
+    "wholeChart",
+    "compatibility",
+    "method",
+    "publication",
+    "interpretation",
+    "resultDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "b3.private-m6-evidence/1"
+    },
+    "contextId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chart",
+        "sourceRevision",
+        "sourceManifest",
+        "dependencies",
+        "authority"
+      ],
+      "properties": {
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceManifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "registries",
+            "software",
+            "unitsDigest"
+          ],
+          "properties": {
+            "registries": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "lfSha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "maxLength": 24000
+                  },
+                  "lfSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            },
+            "unitsDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "software": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scope",
+                "fileCount",
+                "lfSha256"
+              ],
+              "properties": {
+                "scope": {
+                  "const": "BACKEND_SOURCE_DATA_AND_P4_P5_HELPERS_LF_V1"
+                },
+                "fileCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1028
+                },
+                "lfSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "wave1",
+            "wave2",
+            "m5"
+          ],
+          "properties": {
+            "p2": {
+              "const": "PINNED_REF001_119"
+            },
+            "p3": {
+              "const": "b3.p3-evidence/1"
+            },
+            "p4": {
+              "const": "b3.palace-evidence/1"
+            },
+            "p5": {
+              "const": "b3.chart-evidence/2"
+            },
+            "wave1": {
+              "const": "NOT_INTEGRATED_CROSS_WAVE_CONTRACT_PENDING"
+            },
+            "wave2": {
+              "const": "NOT_INTEGRATED_CROSS_WAVE_CONTRACT_PENDING"
+            },
+            "m5": {
+              "const": "NOT_INTEGRATED_D2_AND_PEER_CONTRACT_PENDING"
+            }
+          }
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "palaces": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/palace"
+      },
+      "minItems": 12
+    },
+    "citations": {
+      "type": "array",
+      "maxItems": 124,
+      "items": {
+        "$ref": "#/$defs/citation"
+      },
+      "minItems": 124
+    },
+    "wholeChart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palaceIds",
+        "menh",
+        "bodyPalace",
+        "menhThanColocation",
+        "natalRelationUnitIds",
+        "crossPalaceOperands",
+        "declaredRelationIds",
+        "disputeIds",
+        "contestedUnitIds",
+        "availableDomains",
+        "domainCoverage",
+        "missingDomains",
+        "missingNatalMeanings",
+        "unresolvedPrerequisites",
+        "synthesisAuthorization",
+        "interpretation"
+      ],
+      "properties": {
+        "palaceIds": {
+          "const": [
+            "menh",
+            "phu_mau",
+            "phuc_duc",
+            "dien_trach",
+            "quan_loc",
+            "no_boc",
+            "thien_di",
+            "tat_ach",
+            "tai_bach",
+            "tu_tuc",
+            "phu_the",
+            "huynh_de"
+          ]
+        },
+        "menh": {
+          "const": "menh"
+        },
+        "bodyPalace": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "menhThanColocation": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "natalRelationUnitIds": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "crossPalaceOperands": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object"
+          }
+        },
+        "declaredRelationIds": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "disputeIds": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "contestedUnitIds": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "availableDomains": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        },
+        "domainCoverage": {
+          "const": "SOURCE_RULES_ONLY_NOT_RELEASED_MEANINGS"
+        },
+        "missingDomains": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object"
+          }
+        },
+        "missingNatalMeanings": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object"
+          }
+        },
+        "unresolvedPrerequisites": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        },
+        "synthesisAuthorization": {
+          "const": "OWNER_DECISION_BLOCKED_D4"
+        },
+        "interpretation": {
+          "const": null
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalP3",
+        "m5",
+        "crossWave",
+        "missingDependencies"
+      ],
+      "properties": {
+        "canonicalP3": {
+          "const": "EXISTING_SOURCE_SCOPED_EVIDENCE_ONLY"
+        },
+        "m5": {
+          "const": "MISSING_TRUSTED_INPUT"
+        },
+        "crossWave": {
+          "const": "MISSING_APPROVED_CONTRACT"
+        },
+        "missingDependencies": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        }
+      }
+    },
+    "method": {
+      "const": "NONE"
+    },
+    "publication": {
+      "const": "WITHHELD"
+    },
+    "interpretation": {
+      "const": null
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synthesis",
+        "borrowing",
+        "formations",
+        "reviewedInterpretation",
+        "releasedInterpretation",
+        "sourceAuthentication",
+        "rights"
+      ],
+      "properties": {
+        "synthesis": {
+          "const": "OWNER_DECISION_BLOCKED_D4"
+        },
+        "borrowing": {
+          "const": "OWNER_DECISION_BLOCKED_D5"
+        },
+        "formations": {
+          "const": "OWNER_DECISION_BLOCKED_D2"
+        },
+        "reviewedInterpretation": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "releasedInterpretation": {
+          "const": "NONE"
+        },
+        "sourceAuthentication": {
+          "const": "UNRESOLVED"
+        },
+        "rights": {
+          "const": "UNRESOLVED"
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chartId",
+        "revision",
+        "profile",
+        "conventionDigest",
+        "calendar"
+      ],
+      "properties": {
+        "chartId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engineVersion",
+            "schoolId",
+            "calendarConvention",
+            "brightnessProfile",
+            "tuHoaTable",
+            "chuMenhBy"
+          ],
+          "properties": {
+            "engineVersion": {
+              "const": "b3-normalized-natal-v1"
+            },
+            "schoolId": {
+              "const": "vn-tam-hop-default"
+            },
+            "calendarConvention": {
+              "const": "b3-vietnamese-utc7/v1"
+            },
+            "brightnessProfile": {
+              "const": null
+            },
+            "tuHoaTable": {
+              "const": "RUNTIME_ENGINE"
+            },
+            "chuMenhBy": {
+              "const": "yearChi"
+            }
+          }
+        },
+        "conventionDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "calendar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "convention",
+            "certainty",
+            "reason"
+          ],
+          "properties": {
+            "convention": {
+              "const": "b3-vietnamese-utc7/v1"
+            },
+            "certainty": {
+              "enum": [
+                "COMPUTED",
+                "BOUNDARY_UNCERTAIN"
+              ]
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 24000
+            }
+          }
+        }
+      }
+    },
+    "palace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palaceId",
+        "branchId",
+        "factsRef",
+        "unitIds",
+        "statusGroups",
+        "interpretation",
+        "missingInterpretations",
+        "formationRefs",
+        "interactionRefs",
+        "crossPalaceOperands",
+        "vcd",
+        "completeness",
+        "reasonCodes",
+        "method",
+        "publication"
+      ],
+      "properties": {
+        "palaceId": {
+          "enum": [
+            "menh",
+            "phu_mau",
+            "phuc_duc",
+            "dien_trach",
+            "quan_loc",
+            "no_boc",
+            "thien_di",
+            "tat_ach",
+            "tai_bach",
+            "tu_tuc",
+            "phu_the",
+            "huynh_de"
+          ]
+        },
+        "branchId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "factsRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "unitIds": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "statusGroups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "APPLIES",
+            "APPLIES_UNDER_CONVENTION",
+            "CONTESTED",
+            "UNRESOLVED",
+            "NOT_EVALUABLE",
+            "DOES_NOT_APPLY",
+            "EXCLUDED"
+          ],
+          "properties": {
+            "APPLIES": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "APPLIES_UNDER_CONVENTION": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "CONTESTED": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "UNRESOLVED": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "NOT_EVALUABLE": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "DOES_NOT_APPLY": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "EXCLUDED": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "content",
+            "authorizedUnitIds"
+          ],
+          "properties": {
+            "status": {
+              "const": "UNAVAILABLE"
+            },
+            "content": {
+              "const": null
+            },
+            "authorizedUnitIds": {
+              "const": []
+            }
+          }
+        },
+        "missingInterpretations": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        },
+        "formationRefs": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "interactionRefs": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "projectionId",
+              "unitId"
+            ],
+            "properties": {
+              "projectionId": {
+                "type": "string"
+              },
+              "unitId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "crossPalaceOperands": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object"
+          }
+        },
+        "vcd": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "factClass",
+            "borrowing",
+            "borrowedUnitIds",
+            "borrowedMainStarIds",
+            "geometry",
+            "sourceStatedBorrowingRefs",
+            "sourceScope"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "EMPTY",
+                "OCCUPIED"
+              ]
+            },
+            "factClass": {
+              "const": "CALCULATED_CHART_FACT"
+            },
+            "borrowing": {
+              "enum": [
+                "UNRESOLVED_D5",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "borrowedUnitIds": {
+              "const": []
+            },
+            "borrowedMainStarIds": {
+              "const": []
+            },
+            "geometry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "relation",
+                "origin",
+                "branchId",
+                "palaceId",
+                "status"
+              ],
+              "properties": {
+                "relation": {
+                  "const": "OPPOSITE"
+                },
+                "origin": {
+                  "const": "PROJECT_CONVENTION"
+                },
+                "branchId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "palaceId": {
+                  "enum": [
+                    "menh",
+                    "phu_mau",
+                    "phuc_duc",
+                    "dien_trach",
+                    "quan_loc",
+                    "no_boc",
+                    "thien_di",
+                    "tat_ach",
+                    "tai_bach",
+                    "tu_tuc",
+                    "phu_the",
+                    "huynh_de",
+                    null
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "KNOWN",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            },
+            "sourceStatedBorrowingRefs": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "sourceScope": {
+              "enum": [
+                "TU_TUC_SECTION_ONLY_NOT_ADOPTED",
+                "NO_LOCAL_BORROWING_RULE_BOUND"
+              ]
+            }
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "registeredUnits",
+            "missingSourceUnitIds",
+            "evidenceStatus",
+            "synthesisAuthorized"
+          ],
+          "properties": {
+            "scope": {
+              "const": "PINNED_REF001_LIBRARY_ONLY"
+            },
+            "registeredUnits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 119
+            },
+            "missingSourceUnitIds": {
+              "type": "array",
+              "maxItems": 2048,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "evidenceStatus": {
+              "enum": [
+                "PARTIAL_SOURCE_COVERAGE",
+                "NO_UNIT"
+              ]
+            },
+            "synthesisAuthorized": {
+              "const": false
+            }
+          }
+        },
+        "reasonCodes": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        },
+        "method": {
+          "const": "NONE"
+        },
+        "publication": {
+          "const": "WITHHELD"
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citationId",
+        "unitId",
+        "kind",
+        "chartRevision",
+        "sourceRevision",
+        "evidenceRef",
+        "sourcePassages",
+        "sourceUnitDigest",
+        "conditionRef",
+        "exclusionRef",
+        "conditionEvidenceRef",
+        "formationContextRef",
+        "peerContextRef",
+        "conventionDependencies",
+        "conflictRefs",
+        "sourceCompleteness",
+        "claimAuthorization",
+        "sentenceEligible",
+        "reviewedInterpretation",
+        "publication"
+      ],
+      "properties": {
+        "citationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "unitId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "enum": [
+            "P2_UNIT",
+            "NATAL_RELATION"
+          ]
+        },
+        "chartRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidenceRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "sourcePassages": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "object"
+          }
+        },
+        "sourceUnitDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "conditionRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "exclusionRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "conditionEvidenceRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "formationContextRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "peerContextRef": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "conventionDependencies": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "maxLength": 24000
+          }
+        },
+        "conflictRefs": {
+          "type": "array",
+          "maxItems": 2048,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "sourceCompleteness": {
+          "enum": [
+            "MISSING_CLAUSE",
+            "PINNED_RESEARCH_SPAN"
+          ]
+        },
+        "claimAuthorization": {
+          "const": "EVIDENCE_REFERENCE_ONLY"
+        },
+        "sentenceEligible": {
+          "const": false
+        },
+        "reviewedInterpretation": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "publication": {
+          "const": "WITHHELD"
+        }
+      }
+    }
+  }
+}
