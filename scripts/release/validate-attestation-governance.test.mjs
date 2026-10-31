@@ -11,9 +11,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { sha256Hex } from '../../backend/src/knowledge/stars/starContent.js';
 import { attestationPath } from '../../backend/src/knowledge/attestation/reviewAttestation.js';
+import * as reviewAttestationModule from '../../backend/src/knowledge/attestation/reviewAttestation.js';
 import { ADOPTION_PATH, ADOPTION_SCHEMA, GOVERNANCE_PATH, REVISION_3_1_MARKER } from '../../backend/src/knowledge/attestation/policyAdoption.js';
 import {
-    FIXTURE_DIGEST, FIXTURE_LIBRARY, FIXTURE_STAR, attestationText, fixtureAttestation, fixtureReport, fixtureTranscript, ledgerDecisionFor, reportText
+    FIXTURE_DIGEST, FIXTURE_LIBRARY, FIXTURE_STAR, NOW, fixtureRequestIds, attestationText, fixtureAttestation, fixtureReport, fixtureTranscript, ledgerDecisionFor, reportText
 } from './validate-attestation.fixtures.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -207,4 +208,49 @@ test('G05 the pinned modules are exactly the uncovered attestation modules, and 
         const f = `backend/src/knowledge/attestation/${n}`;
         assert(ownersOf(rules, f) || UNCOVERED_PINS[f], `${f} is neither owner-coded nor pinned`);
     }
+});
+
+test('G10 independence: INDEPENDENCE_CHECKS enumerates exactly what the attestation code checks, and what it cannot', () => {
+    const { INDEPENDENCE_CHECKS, ATTEST_REASONS, validateAttestation, attestationSetProblems, ATTESTATION_KEYS, REVIEWER_KEYS, CAPTURED_BY_AGENT_KEYS, CAPTURED_BY_OWNER_KEYS } = reviewAttestationModule;
+    assert(INDEPENDENCE_CHECKS && Object.isFrozen(INDEPENDENCE_CHECKS), 'INDEPENDENCE_CHECKS must be exported and frozen');
+    assert(Object.isFrozen(INDEPENDENCE_CHECKS.checked) && Object.isFrozen(INDEPENDENCE_CHECKS.notChecked));
+    const report = fixtureReport();
+    const rText = reportText(report);
+    const decision = ledgerDecisionFor(report, rText);
+    const validate = (attestation) => validateAttestation(attestationText(attestation), {
+        path: attestationPath(report.libraryId, report.starId, report.reviewedDigest), reportText: rText, mode: 'recorded', ledgerDecision: decision, contentDigest: null, transcript: null, now: NOW
+    });
+    const valid = fixtureAttestation(report, fixtureTranscript({ report }));
+    assert.deepEqual(validate(valid).problems, [], 'the baseline attestation is valid');
+    const clone = (v) => JSON.parse(JSON.stringify(v));
+    const violations = {
+        'capturer-not-reviewer-profile': () => {
+            const a = clone(valid); a.capturedBy.agent = a.reviewer.profileId;
+            return validate(a).problems.map((p) => p.code);
+        },
+        'capturer-not-reviewer-agentRef': () => {
+            const a = clone(valid); a.capturedBy = { kind: 'ai-agent', agent: 'claude-code', role: 'subagent', agentRef: a.reviewer.agentRef, model: 'claude-opus-5-5' };
+            return validate(a).problems.map((p) => p.code);
+        },
+        'reviewer-agentRef-unique': () => {
+            const reportB = fixtureReport({ starId: 'fixture_star_b' });
+            const b = fixtureAttestation(reportB, fixtureTranscript({ report: reportB, agentId: 'a0000000000000003', requestIds: fixtureRequestIds(2, 10) }));
+            b.reviewer.agentRef = valid.reviewer.agentRef;
+            const head = {
+                [attestationPath(report.libraryId, report.starId, report.reviewedDigest)]: attestationText(valid),
+                [attestationPath(reportB.libraryId, reportB.starId, reportB.reviewedDigest)]: attestationText(b)
+            };
+            return attestationSetProblems({ head }).map((p) => p.code);
+        }
+    };
+    assert.deepEqual(INDEPENDENCE_CHECKS.checked.map((c) => c.id).sort(), Object.keys(violations).sort(), 'every checked entry has a violating fixture');
+    for (const entry of INDEPENDENCE_CHECKS.checked) {
+        assert(Object.hasOwn(ATTEST_REASONS, entry.code), `${entry.code} is a real reason code`);
+        assert(violations[entry.id]().includes(entry.code), `${entry.id} is enforced through ${entry.code}`);
+    }
+    // notChecked is true today: the schema has no source-author, transcriber or unit-author field to compare with the reviewer.
+    assert.deepEqual([...INDEPENDENCE_CHECKS.notChecked].sort(), ['reviewer-outside-bundle-reliance', 'source-author-not-reviewer', 'transcriber-not-reviewer', 'unit-author-not-reviewer']);
+    const keys = [...ATTESTATION_KEYS, ...REVIEWER_KEYS, ...CAPTURED_BY_AGENT_KEYS, ...CAPTURED_BY_OWNER_KEYS];
+    for (const key of keys) assert(!/author|transcrib|locat|source|passage|unit/i.test(key), `schema key ${key} would identify a source author`);
+    assert.deepEqual([...REVIEWER_KEYS], ['profileId', 'model', 'sessionRef', 'agentRef']);
 });

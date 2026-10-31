@@ -82,6 +82,7 @@ The pending patch's `apply[0]` still says "URL or number reference". #319 requir
 # 0. In the GitHub web UI, open an issue stating the adoption of OD-RESEARCH-FREEZE-EOL-01; its URL goes into authorizedBy
 git fetch origin
 git switch -c owner/od-research-freeze-eol-01 origin/main
+node scripts/research/eol-correction-readiness.mjs   # read-only; expect READY_FOR_OWNER (section 8); writes nothing
 # edit scripts/research/research-ci.config.json exactly as in section 3, writing the authorizedBy value yourself
 git diff --stat                     # expect: 1 file changed (research-ci.config.json)
 node scripts/research/validate-research.mjs
@@ -93,6 +94,8 @@ git push -u origin owner/od-research-freeze-eol-01
 gh pr create --base main --title "Adopt OD-RESEARCH-FREEZE-EOL-01" --body "<owner statement>"
 # merge with "Create a merge commit" (never squash or rebase), then run the full-range checks (a)-(c) of OD_M1_FINAL_DECISIONS.md section 4
 ```
+
+After the application, `freeze-eol-correction.test.mjs` test L4 no longer asserts that the correction is absent. It classifies the live config with `scripts/research/eol-correction-state.mjs`: **UNAPPLIED** today, **APPLIED** after a correct application, and it **fails only on INCONSISTENT** (a partial application, a wrong hash, a placeholder `authorizedBy`, an extra override, a rewritten manifest pin, or a `policyChanges` entry that was not appended at the end). The test command above therefore succeeds after a correct application. Post-correction verification is owned by Codex B, not by this runbook.
 
 ## 6. Expected validator output
 
@@ -113,3 +116,19 @@ A PASS shows only that the text is well formed. Whether the owner made the chang
 The 2026-10-18 Batch37 `authorizedBy` ("User request: fix conflict with main; …") was written in agent commit `0b228428` on branch `codex/knowledge-final-three-batch-37`. Commit `f7eabd6c` later changed one override hash under the same text, before PR #84 merged. PR #84 has no comment, review or statement that carries it. Its classification is `AGENT_PARAPHRASE_UNREFERENCED`. It cannot be edited: `policyChanges` is add-only, and an edited override would need a new authorization.
 
 To ratify it, the owner makes a **separate owner-signed commit after R-1**, never inside the R-1 commit. The commit adds a ratification record file, for example `docs/planning/OD_BATCH37_AUTHORIZATION_RATIFICATION.md`, that names the two overrides, the two `policyChanges` entries and commit `f7eabd6c`. The research config does not change. That keeps one fresh `frozenOverrides` declaration per change ([OD_M1_FINAL_DECISIONS.md](OD_M1_FINAL_DECISIONS.md) F4). A PR description is not a ratification, because any token holder can edit it. If the owner does not ratify it, the classification stays recorded and nothing changes.
+
+## 8. Readiness evidence
+
+`node scripts/research/eol-correction-readiness.mjs` is read-only and never writes inside the repository. `--emit-candidate <path>` writes the candidate config, carrying the literal marker `OWNER_WRITES_THIS_VALUE`, to a path outside the repository (inside it, the script exits 2). Rows d to f are **SIMULATION** in memory. They show how the validator behaves, and they are not a PASS of anything. The final line `READY_FOR_OWNER (simulation only; not applied; authorizedBy absent)` means the real checks hold and the simulations behaved as expected. It does not mean the correction is adopted.
+
+| Row | Kind | Check |
+| --- | --- | --- |
+| a | Real | The manifest pin of each file equals `supersedesPin`, and the manifest at `HEAD` is byte-identical to `refs/remotes/origin/main`. |
+| b | Real | `sha256` and `git rev-parse` of the `HEAD` blob equal the proposed `sha256` and `gitBlob`, and the old pin classifies as `EOL_REGISTRATION_CRLF_OF_LF_BLOB`. |
+| c | Real | The overrides cover exactly the 3 files, all under `docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/`. |
+| d | SIMULATION_NEGATIVE | The candidate with the marker as `authorizedBy` is rejected by `resolvePolicy`, `checkOverrides` and the state check. |
+| e | SIMULATION_POSITIVE | The candidate with a syntactically valid synthetic reference is accepted and classified APPLIED. The row verdict is `SIMULATION_ONLY_NOT_A_PASS`. |
+| f | SIMULATION_NEGATIVE | A placeholder, a reused base declaration, a 4th override, a wrong `sha256` and a `policyChanges` entry inserted before existing ones are each rejected. |
+| g | Real | `git diff --name-only refs/remotes/origin/main -- docs/knowledge` is empty. If the ref is missing the row is `NOT_RUN`, never PASS, and the result is `NOT_READY`. |
+
+Codex B owns post-correction verification (the signed commit, the merge method and the full-range checks).

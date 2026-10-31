@@ -439,11 +439,94 @@ test('E17 target tips: a stale pull_request payload, a feature-branch push and R
     assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'main' }, true, ev({ pull_request: { base: { sha: A } } })),
         [A, 'refs/remotes/origin/main'], 'stale payload base.sha plus the live target ref');
     assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x' }, true, ev({ pull_request: { base: { sha: A } } })),
-        [A, null], 'missing GITHUB_BASE_REF leaves an unresolvable tip (fails closed in CI)');
+        [A, null, 'refs/remotes/origin/main'], 'missing GITHUB_BASE_REF leaves an unresolvable tip (fails closed in CI)');
     assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: 'x' }, true, ev({ before: A, repository: { default_branch: 'main' } })),
         [A, 'refs/remotes/origin/main'], 'a push also checks the default branch tip');
     assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, true), [A, 'refs/remotes/origin/main'], 'in CI RESEARCH_CI_BASE never replaces the default branch tip');
-    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, false), [A]);
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, false), [A, 'refs/remotes/origin/main'], 'the default branch tip is listed in every mode');
     assert.deepEqual(tipRefs({}, false), ['refs/remotes/origin/main']);
     assert.equal(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x' }, true, () => { throw new Error('unreadable'); }), null, 'unreadable event: unresolvable');
+});
+
+test('E18 every non-null target tip record is compared with the base record (not just the first)', () => {
+    const other = adoptionText({ adoptedAt: '2026-02-02T00:00:00Z' });
+    const same = adoptionText();
+    const predates = (tip) => run(baseActive(), headActive(), { tip });
+    // Tip #1 equals the base record, tip #2 holds a DIFFERENT non-null record.
+    const bad = predates({ commit: 'c1', adoptionText: same, lacking: [], records: [{ commit: 'c1', adoptionText: same }, { commit: 'c2', adoptionText: other }] });
+    assert(codes(bad).includes(A.ADOPTION_BRANCH_PREDATES), JSON.stringify(bad.problems));
+    assert.equal(bad.state, 'INVALID');
+    // Different record on the FIRST tip only (already caught through the legacy field) stays caught.
+    assert(codes(predates({ adoptionText: other, records: [{ adoptionText: other }, { adoptionText: same }] })).includes(A.ADOPTION_BRANCH_PREDATES));
+    // Two tips differing from each other while the base holds no record.
+    const noBase = run(baseInert(), headAppended(), { tip: { records: [{ adoptionText: same }, { adoptionText: other }], adoptionText: same, lacking: [] } });
+    assert(codes(noBase).includes(A.ADOPTION_BRANCH_PREDATES));
+    // All tips equal the base record: no stale-branch problem.
+    const ok = predates({ adoptionText: same, lacking: [], records: [{ adoptionText: same }, { adoptionText: same }] });
+    assert(!codes(ok).includes(A.ADOPTION_BRANCH_PREDATES));
+    // The legacy { adoptionText } tip shape is still accepted.
+    assert(!codes(predates({ adoptionText: same, lacking: [] })).includes(A.ADOPTION_BRANCH_PREDATES));
+    assert(codes(predates({ adoptionText: other, lacking: [] })).includes(A.ADOPTION_BRANCH_PREDATES));
+});
+
+test('E19 the default branch tip is always a target tip and a base record must be on it', (t) => {
+    const ev = (obj) => () => obj;
+    const A1 = 'a'.repeat(40);
+    const pr = (extra = {}) => ({ pull_request: { base: { sha: A1 } }, ...extra });
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'evil' }, true, ev(pr({ repository: { default_branch: 'main' } }))),
+        [A1, 'refs/remotes/origin/evil', 'refs/remotes/origin/main'], 'a PR into a non-default branch also checks the default branch');
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'evil' }, true, ev(pr({ repository: { default_branch: 'trunk' } }))),
+        [A1, 'refs/remotes/origin/evil', 'refs/remotes/origin/trunk']);
+    assert.deepEqual(tipRefs({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'main' }, true, ev(pr({ repository: { default_branch: 'bad branch;' } }))),
+        [A1, 'refs/remotes/origin/main'], 'an invalid default branch name falls back to main (deduplicated)');
+    assert(tipRefs({ RESEARCH_CI_BASE: A1 }, false).includes('refs/remotes/origin/main'));
+    const r = run(baseActive(), headActive(), { tip: { adoptionText: adoptionText(), lacking: [], baseNotAncestor: true } });
+    assert(codes(r).includes(E.ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH));
+
+    // CLI: a PR whose target is an attacker branch `evil` holding the record (main holds none).
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-attest-enforce-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const put = (files) => { for (const [rel, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); } };
+    const commit = (msg) => { git(dir, 'add', '-A'); git(dir, 'commit', '-q', '--allow-empty', '-m', msg); return git(dir, 'rev-parse', 'HEAD'); };
+    git(dir, 'init', '-q', '-b', 'main');
+    put(INERT_FILES);
+    const a = commit('A: no record');
+    git(dir, 'update-ref', 'refs/remotes/origin/main', a);
+    git(dir, 'checkout', '-q', '-b', 'evil');
+    put(BASE_FILES);
+    const b = commit('B: adoption record on an unmerged branch');
+    git(dir, 'update-ref', 'refs/remotes/origin/evil', b);
+    git(dir, 'checkout', '-q', '-b', 'pr', b);
+    put({ [ledgerFile]: ledger([decision]), [decision.reportPath]: rText });
+    const prTip = commit('PR appends a decision');
+    const file = path.join(os.tmpdir(), `b3-attest-event-evil-${process.pid}.json`);
+    fs.writeFileSync(file, JSON.stringify({ pull_request: { base: { sha: b }, head: { sha: prTip } }, repository: { default_branch: 'main' } }));
+    t.after(() => fs.rmSync(file, { force: true }));
+    const res = cli(dir, { env: { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'evil', GITHUB_EVENT_PATH: file } });
+    assert.equal(res.status, 1, res.all);
+    assert(res.stdout.includes('FAIL ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH'), res.stdout);
+    assert(res.stdout.includes('attestation enforcement INVALID'), res.stdout);
+});
+test('E20 RESEARCH_CI_BASE in CI still checks the pull_request payload base and the live target branch tip', () => {
+    const ev = (obj) => () => obj;
+    const A = 'a'.repeat(40);
+    const B = 'b'.repeat(40);
+    const pr = { RESEARCH_CI_BASE: A, GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x', GITHUB_BASE_REF: 'release' };
+    assert.deepEqual(tipRefs(pr, true, ev({ pull_request: { base: { sha: B } } })), [A, B, 'refs/remotes/origin/release', 'refs/remotes/origin/main'],
+        'RESEARCH_CI_BASE first, then the payload base and the live target, then the default branch');
+    assert.deepEqual(tipRefs({ ...pr, GITHUB_BASE_REF: 'main' }, true, ev({ pull_request: { base: { sha: A } } })), [A, 'refs/remotes/origin/main'], 'deduped');
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A, GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: 'x' }, true, ev({ before: B, repository: { default_branch: 'main' } })),
+        [A, B, 'refs/remotes/origin/main']);
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A, GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'x' }, true, ev({ pull_request: { base: { sha: B } } })),
+        [A, B, null, 'refs/remotes/origin/main'], 'unresolvable live target stays in the list (fails closed in CI)');
+    assert.equal(tipRefs(pr, true, () => { throw new Error('unreadable'); }), null, 'unreadable event with RESEARCH_CI_BASE in CI: fail closed');
+    assert.deepEqual(tipRefs(pr, false, () => { throw new Error('unreadable'); }), [A, 'refs/remotes/origin/main'], 'non-CI keeps the previous behaviour');
+    assert.deepEqual(tipRefs({ RESEARCH_CI_BASE: A }, true), [A, 'refs/remotes/origin/main']);
+});
+
+test('E20 a missing default branch ref in a non-CI RESEARCH_CI_BASE run emits a NOTE', () => {
+    const noted = run(baseInert(), headAppended(), { tip: { adoptionText: null, lacking: [], records: [{ adoptionText: null }], defaultMissing: true } });
+    assert(noted.notes.includes('default branch tip not resolved locally; not checked'), JSON.stringify(noted.notes));
+    const quiet = run(baseInert(), headAppended(), { tip: { adoptionText: null, lacking: [], records: [{ adoptionText: null }] } });
+    assert(!quiet.notes.some((n) => n.includes('default branch tip not resolved')));
 });

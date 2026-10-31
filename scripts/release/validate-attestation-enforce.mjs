@@ -68,6 +68,9 @@ function addsProfile(baseText, headText) {
     return head.some((id) => !known.has(id));
 }
 
+/** Every non-null adoption record held by the target tips. Accepts records: [{commit, adoptionText}] and the legacy { adoptionText } shape. */
+const tipRecords = (tip) => (Array.isArray(tip.records) ? tip.records.map((r) => r?.adoptionText) : [tip.adoptionText]).filter(isText);
+
 /**
  * Pure enforcement decision. base/head: { commit, adoptionText, governanceText, ledgers, reports, attestations, otherAttestationEntries,
  * aiReviewersText, unsafePaths? }. Returns { state, problems: [{code, path, detail}], notes }.
@@ -102,7 +105,7 @@ export function enforcementResult({ base, head, now, tip, changedPaths } = {}) {
     if (!nonAuthoritative && isObject(tip)) {
         if (tip.unavailable === 'fail') add(E.TARGET_TIP_UNAVAILABLE, 'target branch tip', 'the target branch tip could not be resolved; activation cannot be confirmed');
         else if (tip.unavailable === 'note') notes.push('target branch tip not resolved (STAR_LEDGER_LOCAL_UNTRUSTED=1): a stale local branch was not checked');
-        else if (isText(tip.adoptionText) && !(isText(b.adoptionText) && lf(b.adoptionText) === lf(tip.adoptionText))) {
+        else if (tipRecords(tip).some((t) => !(isText(b.adoptionText) && lf(b.adoptionText) === lf(t)))) {
             predates = true;
             add(A.ADOPTION_BRANCH_PREDATES, ADOPTION_PATH, 'the target branch has adopted revision 3.1 but this change\'s merge-base predates it; rebase onto the adopted base');
         }
@@ -110,6 +113,7 @@ export function enforcementResult({ base, head, now, tip, changedPaths } = {}) {
         // RESEARCH_CI_BASE selected the base) the base is an ancestor of the default branch. Otherwise the record may live on an
         // unmerged branch; activation is not trusted and the change fails.
         if (tip.unavailable === undefined) {
+            if (tip.defaultMissing) notes.push('default branch tip not resolved locally; not checked');
             if (tip.baseNotAncestor) {
                 offDefault = true;
                 add(E.ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH, ADOPTION_PATH, 'the supplied base is not an ancestor of the default branch; activation is not trusted');
@@ -298,23 +302,32 @@ const BRANCH = /^[\w./-]+$/;
  * listed next to RESEARCH_CI_BASE, and tipSnapshot compares EVERY listed tip (not just the first that holds a record) and
  * proves the supplied base is an ancestor of the default branch.
  */
+const DEFAULT_REF = 'refs/remotes/origin/main';
+/** The default branch tip ref: the event's repository.default_branch when it is a valid branch name, else origin/main. */
+const defaultRefOf = (event) => {
+    const branch = event?.repository?.default_branch;
+    return typeof branch === 'string' && BRANCH.test(branch) ? `refs/remotes/origin/${branch}` : DEFAULT_REF;
+};
+const dedupe = (refs) => refs.filter((r, i) => r === null || refs.indexOf(r) === i);
 export function tipRefs(env, ci, readEvent = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))) {
-    if (env.RESEARCH_CI_BASE) return ci ? [env.RESEARCH_CI_BASE, 'refs/remotes/origin/main'] : [env.RESEARCH_CI_BASE];
     const name = env.GITHUB_EVENT_NAME;
     let event = {};
-    try { if (env.GITHUB_EVENT_PATH) event = readEvent(env.GITHUB_EVENT_PATH); } catch { return null; }
+    try { if (env.GITHUB_EVENT_PATH) event = readEvent(env.GITHUB_EVENT_PATH); } catch { if (!env.RESEARCH_CI_BASE || (ci && (name === 'pull_request' || name === 'push'))) return null; }
+    const def = defaultRefOf(event);
+    // The default branch tip is ALWAYS a target tip, in every mode: a record on a non-default target branch is never trusted.
+    // A trusted-base runner sets RESEARCH_CI_BASE in CI; the event's own tips (payload base, live target, push `before`) are still checked.
+    const withEvent = (rest) => (env.RESEARCH_CI_BASE ? dedupe([env.RESEARCH_CI_BASE, ...rest]) : rest);
+    if (env.RESEARCH_CI_BASE && !(ci && (name === 'pull_request' || name === 'push'))) return dedupe([env.RESEARCH_CI_BASE, def]);
     if (name === 'pull_request') {
         const live = typeof env.GITHUB_BASE_REF === 'string' && BRANCH.test(env.GITHUB_BASE_REF) ? `refs/remotes/origin/${env.GITHUB_BASE_REF}` : null;
-        return [event.pull_request?.base?.sha ?? null, live];
+        return withEvent(dedupe([event.pull_request?.base?.sha ?? null, live, def]));
     }
     if (name === 'push') {
-        const branch = event.repository?.default_branch;
-        const main = typeof branch === 'string' && BRANCH.test(branch) ? `refs/remotes/origin/${branch}` : null;
         const before = typeof event.before === 'string' && !ZERO_SHA.test(event.before) ? event.before : null;
         // A push to a feature branch: its own previous tip is not the target; the default branch tip is checked too.
-        return [before ?? main, main];
+        return withEvent(dedupe([before ?? def, def]));
     }
-    return ['refs/remotes/origin/main'];
+    return [DEFAULT_REF];
 }
 /** True when `ancestor` is an ancestor of (or equal to) `ref`. Read-only; any error is false (fail closed). */
 const isAncestor = (ancestor, ref) => {
@@ -323,15 +336,23 @@ const isAncestor = (ancestor, ref) => {
 function tipSnapshot({ env, git, strict, ci, base }) {
     const refs = tipRefs(env, ci);
     const commits = Array.isArray(refs) ? refs.map((ref) => (typeof ref === 'string' ? revParse(ref) : null)) : [null];
-    if (commits.some((c) => !c)) return { unavailable: strict ? 'fail' : 'note' };
+    // The default branch ref is mandatory in CI/strict mode. A non-CI run that selected its base with RESEARCH_CI_BASE and has no
+    // default branch ref at all cannot check that tip (the other tips still are); it is non-authoritative for it.
+    const defaultMissing = !ci && Array.isArray(refs) && Boolean(env.RESEARCH_CI_BASE) && refs.length > 1 && !commits[commits.length - 1];
+    const usable = defaultMissing ? commits.slice(0, -1) : commits;
+    if (usable.some((c) => !c)) return { unavailable: strict ? 'fail' : 'note' };
     // Read every tip. The first one holding a record is compared with the merge-base record (stale-branch guard); tips that
     // hold NO record are returned in `lacking`, so a base record missing from any target tip is never trusted.
-    const texts = commits.map((commit) => { const buf = git.show(commit, ADOPTION_PATH); return buf === null || buf === undefined ? null : lf(buf.toString('utf8')); });
+    const texts = usable.map((commit) => { const buf = git.show(commit, ADOPTION_PATH); return buf === null || buf === undefined ? null : lf(buf.toString('utf8')); });
     const first = texts.findIndex((t) => t !== null);
-    // An injected RESEARCH_CI_BASE in CI must be reachable from the default branch (origin/main is always listed there).
-    const baseNotAncestor = Boolean(ci && env.RESEARCH_CI_BASE && base && !isAncestor(base, 'refs/remotes/origin/main'));
-    const lacking = commits.filter((_, i) => texts[i] === null);
-    return { commit: first >= 0 ? commits[first] : commits[0], adoptionText: first >= 0 ? texts[first] : null, lacking, baseNotAncestor };
+    // The base must be an ancestor of the default branch tip whenever it holds an adoption record (any mode), and for an injected
+    // RESEARCH_CI_BASE in CI. A record that lives only on a non-default target branch is therefore never trusted.
+    const baseHoldsRecord = Boolean(base) && git.show(base, ADOPTION_PATH) != null;
+    const defaultCommit = defaultMissing ? null : commits[commits.length - 1];
+    const baseNotAncestor = Boolean(base && defaultCommit && (baseHoldsRecord || (ci && env.RESEARCH_CI_BASE)) && !isAncestor(base, defaultCommit));
+    const lacking = usable.filter((_, i) => texts[i] === null);
+    const records = usable.map((commit, i) => ({ commit, adoptionText: texts[i] }));
+    return { commit: first >= 0 ? usable[first] : usable[0], adoptionText: first >= 0 ? texts[first] : null, lacking, baseNotAncestor, records, ...(defaultMissing ? { defaultMissing: true } : {}) };
 }
 
 const redact = (s) => String(s).replace(/req_[A-Za-z0-9]+/g, 'req_[redacted]').replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[redacted-id]');

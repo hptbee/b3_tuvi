@@ -1,0 +1,474 @@
+{
+  "schema": "b3.trust-roots/1",
+  "purpose": "Paths that can activate domain or release authority. Changes under these paths must be owner-signed (OA-1). Read this manifest from the trusted base, never from the head being judged.",
+  "roots": [
+    {
+      "path": ".github/",
+      "kind": "dir",
+      "category": "ci",
+      "why": "workflows, CI scripts (ci-gate, scope) and CODEOWNERS decide what merges and what is checked"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "kind": "file",
+      "category": "ci",
+      "why": "review-boundary declaration (enforced only if the owner enables the ruleset)"
+    },
+    {
+      "path": "scripts/release/",
+      "kind": "dir",
+      "category": "release",
+      "why": "release gate evaluators, attestation enforcer, append-only ledger check, AI review tools"
+    },
+    {
+      "path": "scripts/research/",
+      "kind": "dir",
+      "category": "release",
+      "why": "research CI validators, base-anchoring, frozen-research tooling, research-ci.config.json and frozen-research-manifest.json"
+    },
+    {
+      "path": "scripts/trust/",
+      "kind": "dir",
+      "category": "trust",
+      "why": "this trust-verification toolkit and manifest; its own change must be owner-signed"
+    },
+    {
+      "path": "scripts/verification/",
+      "kind": "dir",
+      "category": "release",
+      "why": "local gate / target-tip / merge-content contract scripts and adoption-path contract tests"
+    },
+    {
+      "path": "scripts/review/",
+      "kind": "dir",
+      "category": "release",
+      "why": "star review generator imports release gates (starReleaseGates) and the release builder"
+    },
+    {
+      "path": "backend/src/knowledge/attestation/",
+      "kind": "dir",
+      "category": "authority",
+      "why": "attestation enforcement: decides from the trusted base whether enforcement is active; adoption record loader"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/",
+      "kind": "dir",
+      "category": "authority",
+      "why": "domain-contract authority (authority.js pins TRUSTED_ADOPTION_RECORD_SHA256), loader, contracts, M3 units"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/loadAuthority.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "explicit audit entry (already covered by the domainContracts/ dir root); present only once PR #329 lands",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d245Contracts.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "explicit audit entry (already covered by the domainContracts/ dir root); present only once PR #329 lands",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d2FormationAuthority.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "explicit audit entry (already covered by the domainContracts/ dir root); present only once PR #329 lands",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d4Synthesis.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "explicit audit entry (already covered by the domainContracts/ dir root); present only once PR #329 lands",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "backend/src/knowledge/semantics/domainContracts/d5VoChinhDieu.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "explicit audit entry (already covered by the domainContracts/ dir root); present only once PR #329 lands",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "docs/planning/adoption/",
+      "kind": "dir",
+      "category": "adoption",
+      "why": "adoption records (proposed and future authentic) read by the domain-contract authority"
+    },
+    {
+      "path": "docs/knowledge/releases/",
+      "kind": "dir",
+      "category": "release",
+      "why": "reviewer lists, review ledgers, policy adoptions: the reviewer and release authority data"
+    },
+    {
+      "path": "docs/knowledge/releases/policy-adoptions/",
+      "kind": "dir",
+      "category": "adoption",
+      "why": "OD-M1-ATTEST-01 and later policy adoption records",
+      "mayBeAbsent": true
+    },
+    {
+      "path": "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+      "kind": "file",
+      "category": "governance",
+      "why": "governance source text whose revision marker adoption binds"
+    },
+    {
+      "path": "docs/planning/m3-domain-decisions.v1.json",
+      "kind": "file",
+      "category": "authority",
+      "why": "M3 domain decision register read by the domain-contract authority. expectedLfSha256AfterPr329 is informational only and not enforced by any check",
+      "expectedLfSha256AfterPr329": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a"
+    },
+    {
+      "path": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "contract text whose hash adoption binds"
+    },
+    {
+      "path": "docs/planning/M3_DECISION_CONTRACT_D3.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "contract text whose hash adoption binds"
+    },
+    {
+      "path": "docs/planning/M3_DECISION_CONTRACT_D8.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "contract text whose hash adoption binds"
+    },
+    {
+      "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "contract text whose hash adoption binds"
+    },
+    {
+      "path": "docs/planning/M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "decision package read by the domain-contract authority"
+    },
+    {
+      "path": "docs/planning/OD_M1_ATTESTATION_DECISION.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "decision record referenced by policy adoption"
+    },
+    {
+      "path": "docs/planning/OD_M1_FINAL_DECISIONS.md",
+      "kind": "file",
+      "category": "governance",
+      "why": "defines the verification procedure and the generated audit pathspec block"
+    },
+    {
+      "path": "package.json",
+      "kind": "file",
+      "category": "ci",
+      "why": "root scripts and dependency set run by CI and by the trusted-base runner"
+    },
+    {
+      "path": "backend/package.json",
+      "kind": "file",
+      "category": "ci",
+      "why": "backend scripts, module type and dependency set run by CI and by the trusted-base runner"
+    },
+    {
+      "path": ".gitattributes",
+      "kind": "file",
+      "category": "ci",
+      "why": "line-ending and filter attributes change the bytes that hashes and signatures are computed over"
+    },
+    {
+      "path": "docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.pending-config-patch.json",
+      "kind": "file",
+      "category": "authority",
+      "why": "pending frozen-research config patch applied by the EOL correction"
+    },
+    {
+      "path": "docs/planning/OD_RESEARCH_FREEZE_EOL_OWNER_RUNBOOK.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "owner runbook for the frozen-research EOL correction"
+    },
+    {
+      "path": "docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md",
+      "kind": "file",
+      "category": "authority",
+      "why": "decision record for the frozen-research EOL correction"
+    },
+    {
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "kind": "file",
+      "category": "authority",
+      "why": "convention registry bound by contracts.js"
+    },
+    {
+      "path": "docs/knowledge/research/star-library-v2/",
+      "kind": "dir",
+      "category": "research",
+      "why": "frozen star research packets pinned by the frozen-research manifest"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-v1/",
+      "kind": "dir",
+      "category": "research",
+      "why": "frozen supporting-star research packets"
+    },
+    {
+      "path": "docs/knowledge/research/contextual-stars-v2/inputs/editorial-vi.json",
+      "kind": "file",
+      "category": "research",
+      "why": "editorial input bound into every contextual release unit"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-5/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-6/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-7/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-9/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-10/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-13/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-18/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-22/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-25/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-31/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-35/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-37/",
+      "kind": "dir",
+      "category": "research",
+      "why": "research packet module imported and executed in-process by scripts/research/validate-research.mjs through the policy.reuse closure (research-ci.config.json reuse -> batch 18/7/37 validators and their transitive imports)"
+    },
+    {
+      "path": "docs/knowledge/sources.json",
+      "kind": "file",
+      "category": "source-authority",
+      "why": "source registry"
+    },
+    {
+      "path": "docs/knowledge/provenance-contract.json",
+      "kind": "file",
+      "category": "source-authority",
+      "why": "provenance contract"
+    },
+    {
+      "path": "docs/knowledge/interpretation-claims.json",
+      "kind": "file",
+      "category": "source-authority",
+      "why": "interpretation claim registry"
+    },
+    {
+      "path": "docs/knowledge/interpretation-decisions/",
+      "kind": "dir",
+      "category": "source-authority",
+      "why": "interpretation decision records"
+    },
+    {
+      "path": "backend/src/knowledge/stars/",
+      "kind": "dir",
+      "category": "release",
+      "why": "star release runtime, gates, AI release policy, record revisions and release artifacts"
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/",
+      "kind": "dir",
+      "category": "release",
+      "why": "contextual publication runtime, policy and artifact"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/",
+      "kind": "dir",
+      "category": "release",
+      "why": "V3 publication family runtime, policy, inputs and artifact"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/profiles/",
+      "kind": "dir",
+      "category": "release",
+      "why": "semantic profiles bound into releases (contextual stars, domain candidates, tu-hoa tables)"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/personalPrediction.js",
+      "kind": "file",
+      "category": "release",
+      "why": "personal prediction gate"
+    },
+    {
+      "path": "backend/src/engine/palaceCatalog.js",
+      "kind": "file",
+      "category": "release",
+      "why": "palace catalog bound by release governance"
+    },
+    {
+      "path": "backend/scripts/buildStarRelease.mjs",
+      "kind": "file",
+      "category": "release",
+      "why": "star release builder"
+    },
+    {
+      "path": "backend/scripts/buildContextualRelease.mjs",
+      "kind": "file",
+      "category": "release",
+      "why": "contextual release builder"
+    },
+    {
+      "path": "backend/scripts/buildV3Release.mjs",
+      "kind": "file",
+      "category": "release",
+      "why": "V3 release builder"
+    },
+    {
+      "path": "backend/scripts/runTests.mjs",
+      "kind": "file",
+      "category": "release",
+      "why": "test registration; decides which tests run"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/applicability.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/authority.js: applies adopted domain-contract decisions to interpretation output"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts authority, contracts and units: batch application of domain-contract decisions"
+    },
+    {
+      "path": "backend/scripts/m3DomainContractMetrics.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts index and simulation (simulated adoption); reports authority state"
+    },
+    {
+      "path": "backend/src/routes/starRoutes.js",
+      "kind": "file",
+      "category": "release",
+      "why": "star release route"
+    },
+    {
+      "path": "backend/src/routes/contextualRoutes.js",
+      "kind": "file",
+      "category": "release",
+      "why": "contextual release route"
+    },
+    {
+      "path": "backend/src/routes/v3ReleaseRoutes.js",
+      "kind": "file",
+      "category": "release",
+      "why": "V3 release route"
+    },
+    {
+      "path": "backend/src/app.js",
+      "kind": "file",
+      "category": "release",
+      "why": "app mount and test seam"
+    },
+    {
+      "path": "deploy/",
+      "kind": "dir",
+      "category": "deploy",
+      "why": "image build and staging that control server-only governance inputs"
+    },
+    {
+      "path": ".dockerignore",
+      "kind": "file",
+      "category": "deploy",
+      "why": "controls which governance inputs enter the image"
+    }
+  ],
+  "immutableRecords": [
+    "docs/knowledge/releases/policy-adoptions/",
+    "docs/planning/adoption/"
+  ],
+  "authorityLoaders": [
+    "backend/src/knowledge/semantics/domainContracts/authority.js",
+    "backend/src/knowledge/semantics/domainContracts/loadAuthority.js",
+    "backend/src/knowledge/semantics/domainContracts/index.js",
+    "backend/src/knowledge/attestation/policyAdoption.js",
+    "backend/src/knowledge/attestation/reviewAttestation.js",
+    "backend/src/knowledge/stars/starReleaseGates.js",
+    "backend/src/knowledge/stars/aiReleasePolicy.js",
+    "backend/src/knowledge/stars/recordRevisions.js",
+    "backend/src/knowledge/contextualRelease/contextualReleasePolicy.js",
+    "backend/src/knowledge/v3Release/v3Policy.js",
+    "scripts/trust/oa1-adapter.mjs"
+  ],
+  "testExempt": [
+    "backend/test/",
+    "frontend/e2e/",
+    "*.test.mjs",
+    "*.test.js"
+  ]
+}
