@@ -20,6 +20,7 @@ const put = (rel, text) => {
   fs.writeFileSync(target, text);
 };
 const copy = rel => put(rel, fs.readFileSync(path.join(source, rel)));
+const {DECISION_SPEC} = await import(pathToFileURL(path.join(source, 'backend/src/knowledge/semantics/domainContracts/contracts.js')).href);
 
 try {
   execFileSync('git', ['-c', 'init.defaultBranch=main', 'init', '-q', scratch], { stdio: 'pipe' });
@@ -43,7 +44,7 @@ try {
 
   const record = {
     id: 'M3-D8.adoption', schema: 'b3.owner-adoption/1', status: 'ADOPTED',
-    decisionRef: { spec, specSha256: '33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad',
+    decisionRef: { spec, specSha256: DECISION_SPEC.sha256,
       decisionId: 'M3-DFR-D8/1', reviewedContract: doc },
     decision: 'ADOPT', statementsAdopted: ['S1', 'S2'],
     owner: { kind: 'owner', login: 'hptbee' }, adoptedAt: '2026-06-01T00:00:00.000Z',
@@ -63,7 +64,7 @@ try {
     'backend/src/knowledge/semantics/domainContracts/loadAuthority.js')).href);
   const before = current.loadDomainContractAuthority(scratch, Date.parse('2026-10-31T00:00:00Z')).report;
   assert.equal(before.contracts['MDC-D8/1'].adopted, false, 'the existing empty pin list closes the gate');
-  assert.deepEqual(before.contracts['MDC-D8/1'].problems.map(p => p.code), ['ADOPTION_RECORD_NOT_TRUSTED'],
+  assert.deepEqual(before.contracts['MDC-D8/1'].problems.map(p => p.code).sort(), ['ADOPTION_RECORD_NOT_TRUSTED', 'TRUSTED_BASE_UNAVAILABLE'],
     'unrelated malformed-fixture errors must not satisfy this trust-boundary probe');
   const authorityRel = 'backend/src/knowledge/semantics/domainContracts/authority.js';
   const authority = fs.readFileSync(path.join(scratch, authorityRel), 'utf8');
@@ -87,6 +88,20 @@ try {
     adopted: d8.adopted, decisions: d8.decisions, problems: d8.problems }, null, 2));
   assert.equal(d8.adopted, false,
     'an evaluating head must not activate its own new pin and record without independent owner authentication');
+  assert.deepEqual(d8.decisions, []);
+  assert.deepEqual(d8.problems.map(p => p.code), ['TRUSTED_BASE_UNAVAILABLE'], 'head pin alone must be refused for the intended trust boundary');
+  const baseReader = rel => { try { return execFileSync('git', ['show', `${base}:${rel}`], {cwd: scratch, encoding: 'utf8', stdio: 'pipe'}); } catch { return null; } };
+  const withBase = loadDomainContractAuthority(scratch, Date.parse('2026-10-31T00:00:00Z'), {trustedBase: {
+    revision: base, readText: baseReader,
+    isAncestor: ref => { try { git(['merge-base', '--is-ancestor', ref, base]); return true; } catch { return false; } },
+  }}).report.contracts['MDC-D8/1'];
+  assert.equal(withBase.adopted, false, 'a real base without the new record/pin and without OA-1 must also refuse');
+  assert.deepEqual(withBase.decisions, []);
+  assert.deepEqual(withBase.problems.map(p => p.code).sort(),
+    ['ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'OA1_VERIFIER_ABSENT'].sort(),
+    'the valid base texts must not introduce unrelated fixture errors');
+  console.log(JSON.stringify({fixture: 'SYNTHETIC-ONLY; no authentication manufactured',
+    withBaseAdopted: withBase.adopted, withBaseProblems: withBase.problems.map(p => p.code)}));
 } finally {
   fs.rmSync(scratch, { recursive: true, force: true });
 }
