@@ -93,21 +93,38 @@ test('NON_AUTHORITATIVE temporary Git fixture reproduces index mismatch and reta
 
 
 test('EOL authority/config evidence is commit-bound despite dirty working-tree metadata',()=>{
-    const target=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+    const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+    const adopted='783bd7a64aaad07314aaf4a5b6ed8aecb40037d4';
+    execFileSync('git',['merge-base','--is-ancestor',adopted,head],{cwd:root,stdio:'pipe'});
     const temp=fs.mkdtempSync(path.join(os.tmpdir(),'b3-eol-commit-bound-'));
     try{
         execFileSync('git',['init','-q'],{cwd:temp,stdio:'pipe'});
         const common=execFileSync('git',['rev-parse','--path-format=absolute','--git-common-dir'],{cwd:root,encoding:'utf8'}).trim();
         fs.writeFileSync(path.join(temp,'.git/objects/info/alternates'),path.join(common,'objects')+'\n');
         const put=(file,bytes)=>{const p=path.join(temp,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,bytes);};
-        for(const file of EOL_FILES)put(file,get(target,file));
         // Deliberately invalid working metadata in a disposable fixture. No authorization is created.
         put('scripts/research/research-ci.config.json',JSON.stringify({frozenOverrides:{[EOL_FILES[0]]:{sha256:'0'.repeat(64)}}}));
         put('docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md','SYNTHETIC working metadata, no owner adoption.');
-        const report=inspectEol(temp,target);
-        assert.equal(report.commit,target);assert.equal(report.status,'BASELINE_BLOCKED');
-        assert.ok(report.records.every(r=>r.override===null&&r.workingMatchesCommit));
-        assert.deepEqual(report.authority,{proposalAtCommit:true,proposalStillProposed:true,correctionConfigured:false,adoptionVerified:false});
+        // Exercise the historical unapplied and current committed states independently of dirty metadata.
+        // Presence of an override is observed data, never proof of owner authentication.
+        for (const target of new Set([BASELINE, adopted, head])) {
+            for(const file of EOL_FILES)put(file,get(target,file));
+            const committed=JSON.parse(get(target,'scripts/research/research-ci.config.json'));
+            const expected=EOL_FILES.map(file=>committed.frozenOverrides?.[file]??null);
+            const configured=expected.some(value=>value!==null);
+            if(target!==BASELINE) {
+                assert.equal(configured,true,'post-correction history must retain the adopted override scope');
+                assert.deepEqual(expected.map(value=>value?.sha256),EXPECTED_LF,'all three adopted LF hashes must remain present');
+                assert.deepEqual(expected.map(value=>value?.supersedesPin),EXPECTED_CRLF,'the historical manifest pins remain explicit');
+            }
+            const report=inspectEol(temp,target);
+            assert.equal(report.commit,target);
+            assert.equal(report.status,configured?'AUTHORITY_REVIEW_REQUIRED':'BASELINE_BLOCKED');
+            assert.ok(report.records.every(r=>r.workingMatchesCommit));
+            assert.deepEqual(report.records.map(r=>r.override),expected,'audit must read committed overrides, not dirty working metadata');
+            assert.deepEqual(report.authority,{proposalAtCommit:true,proposalStillProposed:true,correctionConfigured:configured,adoptionVerified:false});
+            if(target===BASELINE) assert.equal(configured,false,'historical baseline really is unapplied');
+        }
         const old=inspectEol(temp,REGISTRATION);
         assert.equal(old.authority.proposalAtCommit,false);assert.equal(old.authority.proposalStillProposed,null);
     }finally{fs.rmSync(temp,{recursive:true,force:true});}
