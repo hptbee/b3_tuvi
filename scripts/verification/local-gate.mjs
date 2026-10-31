@@ -52,6 +52,7 @@ export function commandEnvironment(step, { parent = process.env, base, jobs, evi
     const env = { ...parent, TEST_JOBS: String(jobs) };
     // Only repository trust checks receive an injected base; synthetic repositories own their trust setup.
     if (step.trustedBase) env.RESEARCH_CI_BASE = base;
+    else delete env.RESEARCH_CI_BASE;
     if (step.backend && evidencePath) env.B3_TEST_EXECUTION_REPORT = evidencePath;
     const pathKey = Object.keys(env).find(k => k.toLowerCase() === 'path') ?? 'PATH';
     env[pathKey] = path.dirname(process.execPath) + path.delimiter + (env[pathKey] ?? '');
