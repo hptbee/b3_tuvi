@@ -3,7 +3,7 @@
  "proposal": "OD-RESEARCH-FREEZE-EOL-01/proposal-v1",
  "status": "PENDING_OWNER_AUTHORIZATION",
  "target": "scripts/research/research-ci.config.json",
- "note": "Prepared, NOT applied, NOT authorised. authorizedBy is deliberately absent. Only the owner (or an agent on the owner's explicit chat instruction) adds authorizedBy when applying this patch. The validator rejects the marker PENDING_OWNER_AUTHORIZATION as an authorization.",
+ "note": "Prepared, NOT applied, NOT authorised. authorizedBy is deliberately absent. Only the owner adds authorizedBy when applying this patch; no AI agent may write or transcribe it, even on a chat instruction. The validator rejects the marker PENDING_OWNER_AUTHORIZATION as an authorization.",
  "reason": "OD-RESEARCH-FREEZE-EOL-01: the manifest pin is the sha256 of the CRLF working copy; the committed blob is the textually identical LF form (eol=lf). No packet byte, research claim, source or approval changes.",
  "frozenOverrides": {
   "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/SONNET_BUILD_SPEC.md": {

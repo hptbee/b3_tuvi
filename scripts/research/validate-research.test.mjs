@@ -21,7 +21,7 @@ import { validateStatuses } from '../../docs/knowledge/research/knowledge-first-
 import { requiresBrowser } from '../../.github/scripts/browser-test-scope.mjs';
 
 const R = 'docs/knowledge/research';
-const OWNER_REF = 'hptbee, https://github.com/hptbee/b3_tuvi/pull/1#issuecomment-1';
+const OWNER_REF = 'hptbee, https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-999999';
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const cfg = read('scripts/research/research-ci.config.json');
 const index = read(`${R}/KNOWLEDGE_RECORD_INDEX.json`);

@@ -12,7 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { CONFIG_PATH, trustFromWorkingTree, fileHashes, bufferHashes, makeGit, splitOverrides } from './validate-research.mjs';
+import { CONFIG_PATH, trustFromWorkingTree, fileHashes, bufferHashes, makeGit, splitOverrides, baseOwnerLogins } from './validate-research.mjs';
 
 const walk = (p) => fs.statSync(p).isDirectory() ? fs.readdirSync(p).flatMap((f) => walk(`${p}/${f}`)) : [p];
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -118,6 +118,13 @@ export function proposeAdditions(cfg, { hashObject = gitHashObject } = {}) {
   return { manifest, additions, changedExisting };
 }
 
+// The trusted base commit: RESEARCH_CI_BASE when set, else the merge-base with origin/main; null when it cannot be resolved.
+export function baseRef(env = process.env, git = makeGit()) {
+  try {
+    const ref = env.RESEARCH_CI_BASE ? env.RESEARCH_CI_BASE : git.mergeBase('HEAD', 'refs/remotes/origin/main');
+    return /^[a-f0-9]{40}$/.test(ref) ? ref : null;
+  } catch { return null; }
+}
 // The trusted base's frozenOverrides: RESEARCH_CI_BASE when set, else the merge-base with origin/main. null when no base
 // can be read (local run without origin/main): only then are existing entries held to the basic authorization check.
 export function baseFrozenOverrides(env = process.env, git = makeGit()) {
@@ -131,7 +138,13 @@ export function baseFrozenOverrides(env = process.env, git = makeGit()) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const rawCfg = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-  const { accepted, rejected } = splitOverrides(rawCfg.frozenOverrides, baseFrozenOverrides());
+  // CI (CI or GITHUB_ACTIONS set) must resolve a trusted base; without one every override would only get the basic check.
+  const ci = Boolean(process.env.CI) || Boolean(process.env.GITHUB_ACTIONS);
+  const baseOverrides = baseFrozenOverrides();
+  if (ci && baseOverrides === null) { console.error('Trusted base unavailable; CI fails closed (cannot judge frozen override authorization).'); process.exit(1); }
+  let owners;
+  try { owners = baseOwnerLogins(makeGit(), baseRef(), { ci }); } catch (e) { console.error(e.message); process.exit(1); }
+  const { accepted, rejected } = splitOverrides(rawCfg.frozenOverrides, baseOverrides, { owners });
   const cfg = { ...rawCfg, frozenOverrides: accepted };
   for (const f of rejected) console.error(`Frozen override ignored, authorization missing or invalid: ${f}`);
   const check = process.argv.includes('--check');
