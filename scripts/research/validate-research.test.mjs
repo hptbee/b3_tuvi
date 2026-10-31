@@ -129,7 +129,7 @@ test('undeclared loosening of the CI policy is rejected and the base value stays
 });
 
 test('declared loosening is accepted and reported; tightening needs no declaration', () => {
-  const h = { ...clone(cfg), latestDispositions: { ...cfg.latestDispositions, sequence: 38 }, policyChanges: [{ key: 'latestDispositions', reason: 'New batch 38 carry-forward', authorizedBy: OWNER_REF }] };
+  const h = { ...clone(cfg), latestDispositions: { ...cfg.latestDispositions, sequence: 38 }, policyChanges: [...cfg.policyChanges, { key: 'latestDispositions', reason: 'New batch 38 carry-forward', authorizedBy: OWNER_REF }] };
   const r = resolvePolicy(cfg, h);
   assert.deepEqual(r.problems, []);
   assert.equal(r.changes[0].declared, true);
