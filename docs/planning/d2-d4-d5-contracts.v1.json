@@ -1,0 +1,154 @@
+{
+  "schema": "b3.owner-decision-contracts/1",
+  "contractSetId": "D2-D4-D5-CONTRACTS/v1",
+  "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+  "preparedBy": { "kind": "ai_agent", "model": "claude-opus-5-5", "role": "Lead B, governance decision lead (delegated by an orchestrating agent)" },
+  "baseline": "e30e09876124a6d9d4316237453deaacecfef857",
+  "notAnAdoption": "An AI recommendation is not owner adoption. No field in this file is an authorization, an approval, an adoption record or a release input. No runtime, registry, ledger or artifact reads it.",
+  "humanDocuments": {
+    "D-2": "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md",
+    "D-4": "docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md",
+    "D-5": "docs/planning/D5_VO_CHINH_DIEU_CONTRACT.md"
+  },
+  "sourceIndex": {
+    "OPTIONS": "docs/knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md",
+    "RESEARCH63": "docs/knowledge/combination-research.json (version 1, 63 entries)",
+    "DISCREPANCIES": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+    "METHODS": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+    "FD": "backend/src/knowledge/semantics/formationsV3/definitions.js (FORMATION_DEFINITIONS_V1)",
+    "STATUS": "backend/src/knowledge/semantics/formationsV3/status.js",
+    "M5P3": "docs/engineering/M5_P3_ADAPTER_HANDOFF.md",
+    "M6": "docs/engineering/M6_PRIVATE_EVIDENCE_HANDOFF.md",
+    "J2": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (iztro transcription, editionId iztro-juan2-2f00e2ab0c80, sourceType secondary_transcription, originalEditionAuthenticated false)",
+    "T1_19_5": "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt section 19.5 (thai-thu-lang-tan-bien, tan-bien-retypeset-277-cover-1956)",
+    "T1_VCD": "docs/knowledge/passages/menh-vo-chinh-dieu/span.txt (dai-cuong/31)"
+  },
+  "contracts": [
+    {
+      "decisionId": "D-2",
+      "contractId": "D2-FORMATION-AUTHORITY/v1",
+      "title": "Formation interpretive authority",
+      "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+      "selectedOption": "D2-C (refined as D2-C/v1)",
+      "rejectedOptions": [
+        { "option": "D2-A", "reason": "Runtime rule wins: the runtime formula is not a source; 167 source-vs-formula observations (DISCREPANCIES) would be silently resolved in favour of unsourced code." },
+        { "option": "D2-B", "reason": "Source definition wins: sources disagree with each other (e.g. combo_54 formulaComparison CONFLICT; W1 vs WS3 variants in METHODS 0.1); a single winner would require choosing a school, which is not delegated." }
+      ],
+      "rules": [
+        { "id": "D2-R1", "topic": "definition identity", "rule": "A formation definition is identified by (formationId, definitionId, sourceId, editionId, locator, passageDigest, definitionDigest). Two sources never merge by name. Each source reading is a separate variant_of definition with its school or source label." },
+        { "id": "D2-R2", "topic": "source conflicts", "rule": "When readings of the same formation disagree on the outcome for a chart, the result is UNRESOLVED (UNRESOLVED_SOURCE_DISAGREEMENT) or CONTESTED (GENUINE_CONTRADICTION). No winner is chosen. A formation whose research decision is CONFLICT, or whose formulaComparison is CONFLICT, is never positive.", "sourceLocators": ["STATUS mergeReadings", "RESEARCH63 combo_54 formulaComparison CONFLICT"] },
+        { "id": "D2-R3", "topic": "structural APPLIES is not meaning", "rule": "APPLIES or APPLIES_UNDER_CONVENTION is a structural statement that a source-defined configuration is present. It grants no meaning, polarity, strength, grade, score or sentence. Meaning requires a separately reviewed interpretation unit bound to the definitionDigest and released under RELEASE_GOVERNANCE_V2." },
+        { "id": "D2-R4", "topic": "breaking conditions", "rule": "A source-stated exclusion (破格 condition) that is defined and matches gives EXCLUDED. An exclusion whose operand set, zone or star list is undefined in the source gives UNRESOLVED whenever it could match; it never becomes DOES_NOT_APPLY or APPLIES by default. A breaking condition removes structural status only; it never produces an adverse meaning.", "sourceLocators": ["FD FD-01 exclusion undefined_set 'Sát' (T1 phu-giai/57 'vô Sát')"] },
+        { "id": "D2-R5", "topic": "qualifier effects", "rule": "A qualifier (e.g. T1 19.5 'chiết giảm', DIMINISHES; and the same section's strengthening clauses) never changes structural status. Its interpretive effect is NOT_AUTHORIZED: no weakening, strengthening or grade is computed or stated until a successor qualifier-effect contract is adopted for that qualifier.", "sourceLocators": ["T1_19_5", "FD FD-04/FD-05 markerQualifier Q-19.5"] },
+        { "id": "D2-R6", "topic": "formation vs star-unit peers", "rule": "Formation results and natal star units are peers with no precedence. A formation never suppresses, overrides, netts or re-weights a star unit, and a star unit never does so to a formation, except through a source-stated relation bound by explicit ids (FormationRef/StarUnitRef) under the adopted Rule E contract. Missing or unknown peers stay live/unknown; they are never treated as absent.", "sourceLocators": ["M5P3 'Rule E and cross-wave interoperability handoff' requirements 1-6"] },
+        { "id": "D2-R7", "topic": "formation-to-palace anchoring", "rule": "A formation binds only to the function palaces its definition lists as anchors. A physical branch is an operand, never a substitute for a function palace. With several anchors (e.g. menh or quan_loc) the result records which anchor matched. A formation result is attached to no palace that is not one of its anchors, and is not relocated by opposite-palace or tam-hop geometry.", "sourceLocators": ["FD anchors", "M5P3 requirement 3"] },
+        { "id": "D2-R8", "topic": "unapproved formations and conditions", "rule": "Formations with decision PASSAGE_NOT_LOCATED (39), CONFLICT (9) or UNRESOLVED (1), unsourced peers (FD-P58) and any formation without COMPLETE source evidence are never positive (capBySource). A decisive UNAPPROVED convention (CONV-HOI-HOP-ZONE, CONV-HOP-CHIEU-ZONE) gives UNRESOLVED (CONVENTION_UNAPPROVED). Non-decisive conventions are disclosed.", "sourceLocators": ["RESEARCH63 tallies", "STATUS capBySource, mergeConventionOutcomes"] },
+        { "id": "D2-R9", "topic": "runtime change", "rule": "Changing a runtime formation formula (formulaV1, combinations.json) needs one separately reviewed PR per formation, citing a located definition. This contract authorises no such change." }
+      ],
+      "counterexamples": [
+        { "id": "D2-CX1", "case": "combo_54 Phủ Tướng Triều Viên: decision AI_ACCEPTED, formulaComparison CONFLICT", "expected": "never APPLIES; UNRESOLVED with DEFINITION_DISPUTE" },
+        { "id": "D2-CX2", "case": "FD-01 Tử Phủ at Dần with a malefic in Mệnh", "expected": "UNRESOLVED (exclusion 'Sát' undefined); not EXCLUDED, not APPLIES" },
+        { "id": "D2-CX3", "case": "FD-04 Nguyệt Lãng Thiên Môn APPLIES with Tuần present", "expected": "structural APPLIES unchanged; qualifier Q-19.5 recorded; interpretive effect NOT_AUTHORIZED; no 'weakened' text" },
+        { "id": "D2-CX4", "case": "FD-P58 Kình Đà Giáp Mệnh geometry matches", "expected": "never positive (unsourced_peer); FORMULA_GEOMETRY_ONLY on negatives" },
+        { "id": "D2-CX5", "case": "FD-06 Cơ Nguyệt Đồng Lương where tam_hop and tam_phuong_tu_chinh disagree", "expected": "UNRESOLVED CONVENTION_UNAPPROVED:CONV-HOI-HOP-ZONE" },
+        { "id": "D2-CX6", "case": "Formation APPLIES and a star unit in the same palace reads adversely", "expected": "both retained; no precedence, no netting, no contradiction inferred from polarity" }
+      ],
+      "engineeringHolds": [
+        "D2_NOT_ADOPTED stays on every result until an owner adoption record exists.",
+        "interpretation UNAVAILABLE / OWNER_DECISION_BLOCKED, content null, method NONE, publication WITHHELD for every structural status, before and after adoption, until a reviewed interpretation unit exists.",
+        "Qualifier effects NOT_AUTHORIZED.",
+        "No formation result attached outside its anchors."
+      ],
+      "whatAdoptionUnblocks": "Registering source-scoped formation definitions as variant_of units and evaluating them structurally under these rules. It does not unblock meaning, prose or publication.",
+      "ownerActionRequired": "Owner statement adopting D2-FORMATION-AUTHORITY/v1 as written or with named edits, from the owner's account, through the authentication path in OD_M1_FINAL_DECISIONS.md section 4."
+    },
+    {
+      "decisionId": "D-4",
+      "contractId": "D4-SYNTHESIS-METHOD/v1",
+      "title": "Palace and whole-chart synthesis method",
+      "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+      "selectedOption": "D4-A with claim-level traceability (D4-A/v1); D4-B reading order admitted only as presentation order metadata",
+      "rejectedOptions": [
+        { "option": "D4-B as method authority", "reason": "Section-stated orders (J2:664 Tật Ách; J2:601-603 Tử Tức) say what to look at first, not how to combine; using them to derive a verdict would invent a combination rule. Admitted only as ordering metadata with the source ref." },
+        { "option": "D4-C", "reason": "A cross-section method chosen by the owner has no source; sources disagree on order (METHODS 9, 10 'First look' DIFFER), natal vs hạn (METHODS 8) and counting (METHODS 7)." },
+        { "option": "Counting / majority", "reason": "W1 gloss 56R c6 says counting is not final; T1 p.248 'quá nửa' is scoped to hạn only; W1-F 45L c5 counter-case." },
+        { "option": "Scores", "reason": "No witness gives numeric scores (METHODS 10 'Numeric scoring')." }
+      ],
+      "rules": [
+        { "id": "D4-R1", "topic": "claim entailment", "rule": "A synthesis claim exists only as a reference to one or more evidence items (unit result, formation structural result, calculated fact). A claim is eligible for text only when a separately verified entailment record shows the claim follows from the cited source passage under the exact conditions, exclusions and peers evaluated. Aggregation alone never makes a claim eligible (M6 sentenceEligible false)." },
+        { "id": "D4-R2", "topic": "contradiction treatment", "rule": "Contradictions are only those declared by source relations, disputes or CONTESTED results. Opposite polarity alone is not a contradiction. Both sides are kept with their citations; no winner, no netting." },
+        { "id": "D4-R3", "topic": "unknown propagation", "rule": "UNRESOLVED, NOT_EVALUABLE, CONTESTED and missing peers propagate: any claim depending on them is UNKNOWN. An unknown is never dropped, never treated as negative and never averaged away. A palace section with any decisive unknown discloses it." },
+        { "id": "D4-R4", "topic": "attribution", "rule": "Every claim carries unitId or definitionId, source id/edition/locator/passage digest, chart and source revisions, convention dependencies and dispute references. Claims from different sources are never merged into one unattributed statement." },
+        { "id": "D4-R5", "topic": "method authority", "rule": "method is NONE for every palace and the whole chart. A section-stated reading order may be recorded as presentationOrder {sourceRef, order} and used only to order evidence; it never changes any status or produces a conclusion." },
+        { "id": "D4-R6", "topic": "no conclusions", "rule": "No favourable/adverse overall conclusion, verdict, score, grade, ranking or netting at palace or whole-chart level. The legacy score:null is removed only by a versioned API change." },
+        { "id": "D4-R7", "topic": "review and release prerequisites", "rule": "Any synthesis text needs: an adopted successor contract for claim entailment; per-claim independent review bound to the claim digest under RELEASE_GOVERNANCE_V2 (and revision 3.1 attestation if adopted); M5 interoperability for formation-dependent claims; D-5 for any VCD-dependent claim. Until then publication WITHHELD." }
+      ],
+      "counterexamples": [
+        { "id": "D4-CX1", "case": "A palace with 3 favourable units APPLIES and 1 adverse UNRESOLVED", "expected": "no 'mostly favourable' conclusion; the UNRESOLVED is disclosed; method NONE" },
+        { "id": "D4-CX2", "case": "Tật Ách where J2:664 says read Mệnh first", "expected": "Mệnh evidence ordered first via presentationOrder; no status or conclusion changes" },
+        { "id": "D4-CX3", "case": "Natal unit favourable, hạn adverse", "expected": "no precedence applied (W1 WS1 l.135 vs T1 p.249 DIFFER); both kept" },
+        { "id": "D4-CX4", "case": "Two sources state the same star meaning in different words", "expected": "two attributed claims, not one merged claim" }
+      ],
+      "engineeringHolds": [
+        "method NONE, interpretation null, publication WITHHELD in every M6 dossier.",
+        "No text field, narrator or template.",
+        "D4_NOT_ADOPTED until an owner adoption record exists; adoption of this contract still leaves method NONE."
+      ],
+      "whatAdoptionUnblocks": "Building claim-reference indexes, presentation order metadata and unknown propagation in private dossiers. Not prose, not publication.",
+      "ownerActionRequired": "Owner statement adopting D4-SYNTHESIS-METHOD/v1 through the authentication path in OD_M1_FINAL_DECISIONS.md section 4."
+    },
+    {
+      "decisionId": "D-5",
+      "contractId": "D5-VCD-BORROWING/v1",
+      "title": "Vô chính diệu borrowing",
+      "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+      "selectedOption": "D5-B narrowed (D5-B/v1-narrow): Tử Tức child-count clause only, trigger by all-readings-agree; every other palace WITHHELD",
+      "rejectedOptions": [
+        { "option": "D5-A", "reason": "Ignores the one source-stated operation (J2:602). Kept as the behaviour everywhere except the narrow Tử Tức scope." },
+        { "option": "D5-B as written", "reason": "Too broad: it treats J2:602 as VCD borrowing for the whole Tử Tức section, but the sentence's trigger is 無星曜 (no stars), not 無正曜 (no main star), and its consequence is only 主有幾子 (number of children)." },
+        { "option": "D5-C", "reason": "No J2 support; for Mệnh the witnesses give three different rescue routes and W1/Q is internally split (METHODS 10 'Mệnh vô chính diệu' DIFFER)." }
+      ],
+      "scopes": [
+        {
+          "scopeId": "D5-S1",
+          "palace": "tu_tuc",
+          "status": "RECOMMENDED_PENDING_OWNER_ADOPTION",
+          "sourceLocator": "J2 line 602: 如本宮無星曜專看對宮有何星宿主有幾子",
+          "sourceLimitations": "Secondary transcription (iztro, pinned commit 2f00e2ab); not collated against an original edition; not expert-verified.",
+          "operation": "For the child-count judgement of the Tử Tức section only, read the stars of the opposite palace (branch + 6) in place of the empty palace.",
+          "trigger": "Two readings of 無星曜: R-MAIN (no chính tinh in the palace) and R-ALL (no star of any class the section itself names: the main stars and 羊陀火鈴空劫 and the other stars J2 lines 601-630 name). MATCH only when both readings say the palace is empty; NO_MATCH when both say it is occupied; otherwise UNRESOLVED (D5_TRIGGER_READING_DISAGREES).",
+          "borrowedScope": "Only the 主有幾子 clause. Not lines 602b-603 (善星貴星/惡星 守子女宮: stars in the palace itself), not line 603 三方四正 南北斗, not other palaces, not the Tử Tức palace's general meaning.",
+          "geometry": "Opposite palace = branch index + 6 mod 12. Geometry is PROJECT_CONVENTION navigation; a geometry match never itself grants borrowing or meaning.",
+          "restrictions": [
+            "Borrowed stars keep their own palace identity; they are not relocated into Tử Tức.",
+            "Brightness of a borrowed star is not re-evaluated at the empty palace's branch (sources silent: UNRESOLVED if a claim depends on it).",
+            "Tuần/Triệt or Không in the empty palace have no adopted effect on the borrowing (T1 p.53 rescue route not adopted).",
+            "Line 601 次看對宮有沖刑否 and lines 628/630 star-specific 對宮 checks are separate opposite-palace looks, not VCD borrowing, and are not generalised.",
+            "No meaning is borrowed: the borrowed set feeds only units whose own source text is the Tử Tức child-count clause."
+          ],
+          "requiredEvidence": [
+            "A reviewed definition of the R-ALL star roster for this section, with locators.",
+            "An independent collation of line 602 against a second witness of 紫微斗數全書 卷二 子女宮, or an owner statement accepting the secondary transcription as the source for this scope.",
+            "Positive, negative and UNRESOLVED engine-cast fixtures for the trigger."
+          ]
+        },
+        { "scopeId": "D5-S2", "palace": "menh", "status": "WITHHELD", "reason": "Sources conflict: W1/Q 骨髓賦 夭折孤貧 vs 譚星 財官二宮有吉星拱照 (W1-I 29L c10); T1 p.53 needs Tuần/Triệt + Không or bright chính diệu hội chiếu; V1 p.18 borrows xung chiếu as chủ (METHODS 10). The operation is not established." },
+        { "scopeId": "D5-S3", "palace": "all other palaces", "status": "WITHHELD", "reason": "J2 states no borrowing for them (search 無星, 本宮無, 空宮, 借, 對宮; OPTIONS D-5). Silence is not a prohibition and not a permission." }
+      ],
+      "counterexamples": [
+        { "id": "D5-CX1", "case": "Tử Tức has no chính tinh but holds Văn Xương", "expected": "R-MAIN empty, R-ALL occupied: UNRESOLVED; no borrowing" },
+        { "id": "D5-CX2", "case": "Tử Tức holds no star of either reading", "expected": "trigger MATCH; opposite-palace stars cited for the child-count clause only" },
+        { "id": "D5-CX3", "case": "Tài Bạch VCD in Reference Chart 001 (Tị)", "expected": "UNRESOLVED_D5; empty borrowedUnitIds" },
+        { "id": "D5-CX4", "case": "Mệnh VCD with Tuần", "expected": "WITHHELD; no rescue reading from T1 p.53" },
+        { "id": "D5-CX5", "case": "Empty Tử Tức whose opposite palace holds a malefic", "expected": "malefic cited for child-count only; line 602b 惡星守子女宮 text is not applied (the star does not 守 the palace)" }
+      ],
+      "engineeringHolds": [
+        "Every empty palace keeps UNRESOLVED_D5 and empty borrowedUnitIds/borrowedMainStarIds until adoption AND the D5-S1 required evidence exist.",
+        "Even after adoption, borrowing is wired only for D5-S1.",
+        "Opposite-palace geometry stays navigation metadata."
+      ],
+      "whatAdoptionUnblocks": "Only D5-S1, and only after its required evidence. Menh and other palaces stay WITHHELD.",
+      "ownerActionRequired": "Owner statement adopting D5-VCD-BORROWING/v1 (D5-S1) and confirming D5-S2/D5-S3 WITHHELD, through the authentication path in OD_M1_FINAL_DECISIONS.md section 4."
+    }
+  ]
+}
