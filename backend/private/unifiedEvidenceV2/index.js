@@ -150,6 +150,8 @@ function buildContent({source, successorEval, successorDto: dto, corpusBinding})
             shape: scope === 'M3_RULE_E' ? {kind: 'M3_PEER', peerEffect: p.peerEffect ?? null} : {kind: 'M6_LEGACY_PEER', peerEffect: p.peerEffect ?? null, relationStatus: p.relationStatus ?? null},
             chartRevision: rev, sourceRevision: revisionOf[scope]});
     }
+    // A relation class outside the declared formationsV3 set is refused, never pattern-matched (as in V1).
+    for (const x of m5Peer.relations) if (!DISPUTE_RELATION_CLASSES.includes(x.relationClass)) fail('UNIFIED_V2_UNKNOWN_RELATION_CLASS');
     relations.M5_REGISTERED_FORMATIONS = m5Peer.relations.map(x => ({relationId: x.relationId, left: `m5:${x.left}`, right: `m5:${x.right}`,
         shape: {kind: 'M5_PEER', peerEffect: x.peerEffect, relationStatus: x.relationStatus, relationClass: x.relationClass, scope: x.scope},
         chartRevision: m5Peer.chartRevision, sourceRevision: m5Peer.sourceRevision}));
@@ -216,7 +218,12 @@ function buildContent({source, successorEval, successorDto: dto, corpusBinding})
                     .sort((a, b) => compare(JSON.stringify(a), JSON.stringify(b)))};
         }
         const link = migrationOf.get(r.key);
-        const migration = link ? {status: link.status, declaredTarget: link.declaredTarget, targetKeys: link.targetKeys} : {status: 'NONE', declaredTarget: null, targetKeys: []};
+        // The successor's migration state is carried by reference. A cross-namespace id collision stays MIGRATION_UNRESOLVED unless
+        // this module verified the pair; a source-declared archive link is MIGRATION_NOT_ACTIVATED. Nothing is ever merged.
+        const successorMigration = {status: str(c.migration?.status) ?? 'NONE', target: str(c.migration?.target)};
+        const migrationStatus = link ? link.status : successorMigration.status === 'NONE' ? 'NONE'
+            : m.status === 'VERIFIED_SAME_PINNED_CORPUS_CONTENT' ? 'RESOLVED_BY_VERIFIED_MAPPING' : 'MIGRATION_UNRESOLVED';
+        const migration = {status: migrationStatus, declaredTarget: link?.declaredTarget ?? null, targetKeys: link?.targetKeys ?? [], successor: successorMigration};
         const positiveCap = positiveCapOf({namespace: ns, usage: rec?.usage ?? null, readingRelation: disputes.readingRelation, disputedRelationIds: disputes.relationIds,
             sourceBound: c.axes.SOURCE_BOUND === 'SOURCE_BOUND', hasContradictions: c.contradictions.length > 0});
         claimOfRow.set(r.claimId, buildAttribution(c, {claimId: r.claimId, subjectKey: r.key, ids, positiveCap, disputes, peers, breaking, anchors, operands, mapping, migration}));
@@ -266,6 +273,10 @@ function buildContent({source, successorEval, successorDto: dto, corpusBinding})
         nc('M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_M6_LEGACY', 'M5 definitions are not aliased to legacy P3 formations.', countOf(a => a.identity.domain === 'FORMATION_DEFINITION'), 'formation claims'),
         nc('M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5', 'M5 peers are registered formations only.'),
         nc('M6_LEGACY_EVIDENCE_SECTIONS_BY_REFERENCE', 'M6_LEGACY', 'Legacy evidence sections are reachable through the successor resolver only.'),
+        nc('D4_UNKNOWN_DEPENDENCY_NOT_NARROWED', 'M3_M6', 'D4-R3 (inactive) would make a claim that depends on an unknown or missing peer UNKNOWN; this needs a reviewed propagation contract, so such claims keep their layer evidence class and disclose PEER_UNKNOWN/PEER_MISSING.',
+            countOf(a => a.structural.evidenceClass === 'APPLICABLE' && a.unknownProvenance.some(code => /^PEER_(UNKNOWN|MISSING):/.test(code))), 'APPLICABLE claims with an unknown or missing peer'),
+        nc('MAPPING_VERIFIED_BY_CORPUS_NOT_UNIT_DIGEST', 'M3_M6', 'A verified pair is bound by an equal pinned-corpus digest, the pinned corpus handle and equal palace anchors. Legacy and M3 hash a unit under different schemes, so their sourceUnitDigest values differ and are carried side by side, never claimed equal.',
+            countOf(a => a.identity.namespace === 'M3_P2_V1' && a.mapping.status === 'VERIFIED_SAME_PINNED_CORPUS_CONTENT'), 'verified pairs'),
         nc('M6_LEGACY_ONLY_UNITS', 'M6_LEGACY', 'Legacy units without a verified M3 counterpart.', countOf(a => a.identity.namespace === 'LEGACY_P2_V1' && a.mapping.status !== 'VERIFIED_SAME_PINNED_CORPUS_CONTENT'), 'legacy units'),
         nc('M6_NATAL_RELATIONS_NO_M3_MAPPING', 'M6_LEGACY', 'Natal relation units have no M3 counterpart.', countOf(a => a.identity.namespace === 'LEGACY_NATAL_V1'), 'natal relation units'),
         nc('MAPPING_PAIRS_NOT_INTEGRATED', 'ALL', 'Equal canonical ids that could not be verified as the same pinned content.', pairs.filter(p => p.status === 'NOT_INTEGRATED').length, 'mapping pairs'),

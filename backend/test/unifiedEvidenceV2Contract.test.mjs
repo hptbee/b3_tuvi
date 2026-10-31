@@ -214,6 +214,9 @@ test('unknownProvenance discloses every propagated unknown with its own code and
     assert.deepEqual(unknownProvenance({...base, status: 'NOT_EVALUABLE', namespace: 'M3_ARCHIVE_V1'}), ['ARCHIVE_NOT_EVALUABLE', 'STATUS:NOT_EVALUABLE']);
     for (const status of ['APPLIES', 'APPLIES_UNDER_CONVENTION', 'DOES_NOT_APPLY', 'EXCLUDED']) assert.deepEqual(unknownProvenance({...base, status}), [], status);
     assert.deepEqual(unknownProvenance({...base, peers: [peers[1], peers[1]]}), ['PEER_UNKNOWN:m3:A'], 'unique');
+    assert.deepEqual(unknownProvenance({...base, migrationStatus: 'MIGRATION_UNRESOLVED'}), ['MIGRATION_UNRESOLVED']);
+    for (const migrationStatus of ['NONE', 'MIGRATION_NOT_ACTIVATED', 'RESOLVED_BY_VERIFIED_MAPPING', undefined]) assert.deepEqual(unknownProvenance({...base, migrationStatus}), [], String(migrationStatus));
+    assert.deepEqual(unknownProvenance({...base, mappingStatus: 'NOT_INTEGRATED', migrationStatus: 'MIGRATION_UNRESOLVED'}), ['MAPPING_NOT_INTEGRATED', 'MIGRATION_UNRESOLVED']);
 });
 
 test('normalisers: conventions keep role/state exactly as the layer reports; passages carry identity metadata only', () => {
@@ -242,7 +245,7 @@ const succClaim = (over = {}) => ({claimId: `m6claim:${H}`, evidenceId: `m6evide
 const extras = (over = {}) => ({claimId: 'u2:m3:U1', subjectKey: 'm3:U1', ids: {m3UnitId: 'U1', m5DefinitionId: null, m5FormationId: null, legacyM6Id: null,
     successorClaimId: `m6claim:${H}`, successorEvidenceId: `m6evidence:${H}`, v1ClaimKey: 'M3:unit:U1'}, positiveCap: null,
     disputes: {relationIds: [], disputeIds: [], readingRelation: null}, peers: [], breaking: null, anchors: [], operands: null,
-    mapping: {status: 'NO_COUNTERPART', counterpartClaimIds: [], reasonCodes: []}, migration: {status: 'NONE', declaredTarget: null, targetKeys: []}, ...over});
+    mapping: {status: 'NO_COUNTERPART', counterpartClaimIds: [], reasonCodes: []}, migration: {status: 'NONE', declaredTarget: null, targetKeys: [], successor: {status: 'NONE', target: null}}, ...over});
 
 test('a structural positive never yields semantic support, editorial approval, release permission, publication or interpretation', () => {
     for (const status of ['APPLIES', 'APPLIES_UNDER_CONVENTION']) {
@@ -402,6 +405,9 @@ test('schema rejects forged interpretation, publication grant, changed semantic 
         'claim id without u2 prefix': d => {d.claims[0].claimId = 'M3:unit:U1';},
         'claim mapping status invented': d => {d.claims[0].mapping.status = 'SAME_UNIT';},
         'claim migration merged': d => {d.claims[0].migration.status = 'MERGED';},
+        'claim migration unknown status': d => {d.claims[0].migration.status = 'MIGRATION_ACTIVATED';},
+        'claim migration successor missing': d => {delete d.claims[0].migration.successor;},
+        'claim migration successor extra': d => {d.claims[0].migration.successor.merged = true;},
         'top extra property': d => {d.score = 0.5;},
         'top fortune field': d => {d.fortune = 'x';},
         'wholeChart extra': d => {d.wholeChart.fortuneScore = 1;},

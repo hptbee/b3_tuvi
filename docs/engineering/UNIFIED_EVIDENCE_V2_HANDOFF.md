@@ -41,7 +41,17 @@ Source revision: `unifiedSourceRevision = hash(version, successor sourceRevision
   3. The palace anchors are equal.
 
   Every other candidate is `NOT_INTEGRATED` with a reason: `UNIFIED_CORPUS_MISMATCH`, `CORPUS_BINDING_MISSING`, `M3_MEMBER_NOT_PINNED_CORPUS_HANDLE`, `PALACE_ANCHOR_MISMATCH`, `ARCHIVE_ONLY_NOT_EVALUABLE`, `M5_P3_FORMATION_ALIAS_UNVERIFIED`, `DOMAIN_MISMATCH` or `NO_REGISTERED_MAPPING_VERIFIER`.
-- **Migrations:** only source-declared archive links (`existingEncoding.candidateId`) are listed, as `MIGRATION_NOT_ACTIVATED` with target keys. They are never merged.
+- **Migrations:** each claim carries the successor's own migration state by reference (`migration.successor`). The V2 status is one of four values:
+  - `MIGRATION_NOT_ACTIVATED`: a source-declared archive link (`existingEncoding.candidateId`, listed in `crossLayer.migrations` with target keys).
+  - `RESOLVED_BY_VERIFIED_MAPPING`: a successor id collision whose pair V2 verified.
+  - `MIGRATION_UNRESOLVED`: any other successor id collision. It is also disclosed as an unknown-provenance code.
+  - `NONE`: no migration state applies.
+
+  Nothing is ever merged. REF001 counts:
+  - M3: 104 resolved, 506 none.
+  - Legacy P2: 104 resolved, 15 unresolved.
+  - Archives: 9 not activated, 16 unresolved.
+- **M5 relation classes:** a relation class outside the declared formationsV3 set fails closed with `UNIFIED_V2_UNKNOWN_RELATION_CLASS`.
 - **Cross-layer peers:** three peer scopes (`M3_RULE_E`, `M5_REGISTERED_FORMATIONS`, `M6_LEGACY_LIBRARY`) are bound through V1 `bindPeerContexts`. A missing peer stays `UNRESOLVED_MISSING_PEER`.
   - Verified pairs carry `sharedIdentities`, recording `AGREES_ON_THIS_CHART` or `DIVERGES_ON_THIS_CHART` and whether the peer sets are equal. No winner is chosen, and peer precedence is `NONE`.
 - **Provenance:**
@@ -99,6 +109,8 @@ Unknown and contested inputs are propagated as disclosures (`PEER_UNKNOWN`, `PEE
 - `CLAIM_ENTAILMENT_CONTRACT_MISSING`, `EDITORIAL_REVIEW_NOT_BOUND` and `RELEASE_AUTHORITY_NOT_BOUND`: no verifier or authority exists.
 - `CROSS_LAYER_RELATIONS_NONE_TRUSTED`: no pinned relation joins a unit, a formation and a legacy record.
 - `D2_CAP_CRITERIA_PARTIAL` (7): the cap does not read decision files or formula parity.
+- `D4_UNKNOWN_DEPENDENCY_NOT_NARROWED` (6): the inactive D4-R3 would make a claim that depends on an unknown or missing peer UNKNOWN. These claims keep their layer class and disclose `PEER_UNKNOWN` or `PEER_MISSING`.
+- `MAPPING_VERIFIED_BY_CORPUS_NOT_UNIT_DIGEST` (104): a verified pair is bound by the corpus digest, the pinned handle and equal palace anchors. Legacy and M3 unit digests use different hashing schemes and are carried side by side, never claimed equal.
 - `M3_CROSS_REGISTRY_RELATIONS_NONE_PINNED` (0).
 - `M3_EXTERNAL_CROSS_WAVE_LITERAL_GUARD_ONLY` (64).
 - `M3_EXTERNAL_PEERS_UNRESOLVED` (113 relations).

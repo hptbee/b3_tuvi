@@ -47,6 +47,59 @@ const forgedValid = (mutate, which = 'A') => {
     return v2.validateUnifiedEvidenceV2(clone, evaluation[which], source, prep[which].handle).valid;
 };
 
+// ---- independent expectations computed ONLY from the DIRECT successor (evaluation + DTO + resolver + corpus-binding inspector) ----
+const independent = ref => {
+    const claims = ref.dto.claims;
+    const byNs = Object.fromEntries(Object.keys(PREFIX).map(n => [n, new Map(claims.filter(c => c.identity.namespace === n).map(c => [c.identity.canonicalId, c]))]));
+    // Verified same-pinned-corpus pairs: the legacy and M3 pinned corpora share a digest, the M3 unit is the corpus handle's own member, and the palace anchors agree.
+    const binding = s.inspectM6SuccessorCorpusBinding(ref.ev), verified = new Set();
+    const corpusSame = typeof binding.legacyUnitsDigest === 'string' && binding.legacyUnitsDigest === binding.m3?.corpusUnitsDigest;
+    for (const [id, l] of byNs.LEGACY_P2_V1) {
+        const m = byNs.M3_P2_V1.get(id);
+        if (corpusSame && m && binding.m3.corpusHandleUnitIds.includes(id) && JSON.stringify(l.palaceIds) === JSON.stringify(m.palaceIds)) {verified.add(`legacy:${id}`); verified.add(`m3:${id}`);}
+    }
+    // Source-declared archive links via the direct resolver.
+    const links = new Map();
+    for (const [id, a] of byNs.M3_ARCHIVE_V1) {
+        const t = s.resolveM6SuccessorEvidence(ref.ev, a.evidenceId).source?.existingEncoding?.candidateId;
+        if (typeof t === 'string' && t.length) links.set(`archive:${id}`, t);
+    }
+    const migrationStatus = dc => {
+        const key = keyOf(dc), succ = dc.migration?.status ?? 'NONE';
+        return links.has(key) ? 'MIGRATION_NOT_ACTIVATED' : succ === 'NONE' ? 'NONE' : verified.has(key) ? 'RESOLVED_BY_VERIFIED_MAPPING' : 'MIGRATION_UNRESOLVED';
+    };
+    const expectedMigration = dc => {
+        const key = keyOf(dc), target = links.get(key) ?? null;
+        return {status: migrationStatus(dc), declaredTarget: target,
+            targetKeys: target === null ? [] : sorted(claims.filter(c => c.identity.canonicalId === target && keyOf(c) !== key).map(keyOf)),
+            successor: {status: dc.migration?.status ?? 'NONE', target: dc.migration?.target ?? null}};
+    };
+    // Peers: mirror the binding rule against the direct claim set only.
+    const legacyPrefixes = [['LEGACY_P2_V1', 'legacy'], ['LEGACY_NATAL_V1', 'natal'], ['LEGACY_FORMATION_V1', 'legacyformation']];
+    const peerOf = (dc, p) => {
+        const ns = dc.identity.namespace, id = p.unitId ?? p.definitionId;
+        if (ns === 'M3_P2_V1') return byNs.M3_P2_V1.has(id) ? {key: `m3:${id}`, present: true} : {key: `external:${id}`, present: false};
+        if (ns === 'M5_DEFINITION_V1') return {key: `m5:${id}`, present: byNs.M5_DEFINITION_V1.has(id)};
+        const hit = legacyPrefixes.find(([n]) => byNs[n].has(id));
+        return hit ? {key: `${hit[1]}:${id}`, present: true} : {key: `external:${id}`, present: false};
+    };
+    const peers = dc => dc.identity.namespace === 'M3_ARCHIVE_V1' ? [] : dc.peerDependencies.map(p => {
+        const {key, present} = peerOf(dc, p);
+        return {relationId: p.relationId, peerKey: key, peerResult: p.result, present};
+    });
+    const peerCodes = dc => sorted(new Set(peers(dc).flatMap(p => [
+        ...(!p.present ? [`PEER_MISSING:${p.peerKey}`] : []),
+        ...(['UNRESOLVED', 'NOT_EVALUABLE'].includes(p.peerResult) ? [`PEER_UNKNOWN:${p.peerKey}`] : []),
+        ...(p.peerResult === 'CONTESTED' ? [`PEER_CONTESTED:${p.peerKey}`] : [])])));
+    return {byNs, binding, verified, links, migrationStatus, expectedMigration, peers, peerCodes};
+};
+const ind = {A: independent(dA), B: independent(dB)};
+// Observed on REF001 after the independent rule (direct successor + direct archive links + direct corpus binding) agreed with V2.
+const PINNED_MIGRATION_COUNTS = {
+    LEGACY_FORMATION_V1: {NONE: 8}, LEGACY_NATAL_V1: {NONE: 5}, LEGACY_P2_V1: {MIGRATION_UNRESOLVED: 15, RESOLVED_BY_VERIFIED_MAPPING: 104},
+    M3_ARCHIVE_V1: {MIGRATION_NOT_ACTIVATED: 9, MIGRATION_UNRESOLVED: 16}, M3_P2_V1: {NONE: 506, RESOLVED_BY_VERIFIED_MAPPING: 104}, M5_DEFINITION_V1: {NONE: 7}};
+const PINNED_D4_COUNT = 6;
+
 test('preparation and control: both charts prepare, and an untouched JSON copy validates', () => {
     assert.equal(prep.A.valid, true); assert.equal(prep.B.valid, true);
     assert.equal(A.schemaVersion, 'b3.private-unified-evidence/2');
@@ -272,10 +325,98 @@ test('REF001: peer disclosure per claim equals the direct successor peer depende
     assert.equal(missingSeen, 113);
     assert.ok(unknownSeen > 0, 'REF001 has unresolved peers');
     // Propagation is disclosure only: the statuses were already compared to the direct claims above, and the whole-chart lists are consistent.
-    assert.deepEqual(A.wholeChart.dependsOnUnknownClaimIds, A.claims.filter(c => c.unknownProvenance.some(x => /^PEER_(UNKNOWN|MISSING):/.test(x))).map(c => c.claimId));
-    assert.deepEqual(A.wholeChart.dependsOnContestedClaimIds, A.claims.filter(c => c.unknownProvenance.some(x => x.startsWith('PEER_CONTESTED:'))).map(c => c.claimId));
+    // Whole-chart lists are derived from the DIRECT successor peerDependencies across ALL scopes (M3, legacy x3, M5), not from the V2 output.
+    const expectUnknown = dA.dto.claims.filter(c => ind.A.peerCodes(c).some(x => /^PEER_(UNKNOWN|MISSING):/.test(x))).map(c => `u2:${keyOf(c)}`);
+    const expectContested = dA.dto.claims.filter(c => ind.A.peerCodes(c).some(x => x.startsWith('PEER_CONTESTED:'))).map(c => `u2:${keyOf(c)}`);
+    assert.deepEqual(A.wholeChart.dependsOnUnknownClaimIds, sorted(expectUnknown));
+    assert.deepEqual(A.wholeChart.dependsOnContestedClaimIds, sorted(expectContested));
+    assert.ok(expectUnknown.length > 0);
+    assert.ok(expectUnknown.some(id => id.startsWith('u2:legacy:')), 'legacy scope contributes');
     assert.equal(contestedSeen, 0, 'no M3 peer of REF001 is contested');
     assert.deepEqual(A.wholeChart.dependsOnContestedClaimIds.filter(id => id.startsWith('u2:m3:')), []);
+});
+
+const MIGRATION_COUNTS = {};
+for (const [label, d, ref, I] of [['REF001', A, dA, ind.A], ['second chart', B, dB, ind.B]]) {
+    test(`${label}: peer disclosure in EVERY scope (M3, legacy, natal, legacy formation, M5) equals the direct successor peerDependencies; whole-chart lists derive from them`, () => {
+        const mine = bySuccessor(d), seen = {};
+        for (const dc of ref.dto.claims) {
+            const c = mine.get(dc.claimId), exp = I.peers(dc);
+            seen[dc.identity.namespace] = (seen[dc.identity.namespace] ?? 0) + exp.length;
+            assert.deepEqual(sorted(c.peers.dependencies.map(p => `${p.relationId}|${p.peerKey}|${p.peerResult}`)), sorted(exp.map(p => `${p.relationId}|${p.peerKey}|${p.peerResult}`)), dc.claimId);
+            assert.deepEqual(sorted(c.peers.dependencies.map(p => p.relationId)), sorted(exp.map(p => p.relationId)), `${dc.claimId} relationIds`);
+            assert.deepEqual(c.unknownProvenance.filter(x => x.startsWith('PEER_')), I.peerCodes(dc), dc.claimId);
+            for (const p of c.peers.dependencies) assert.equal(p.binding, exp.find(e => e.relationId === p.relationId && e.peerKey === p.peerKey).present ? 'BOUND' : 'UNRESOLVED_MISSING_PEER', `${dc.claimId} ${p.relationId}`);
+            if (dc.identity.namespace === 'M5_DEFINITION_V1') for (const p of c.peers.dependencies) assert.ok(p.peerKey.startsWith('m5:'));
+        }
+        assert.ok(seen.LEGACY_P2_V1 > 0 && seen.M5_DEFINITION_V1 > 0 && seen.M3_P2_V1 > 0, JSON.stringify(seen));
+        assert.equal(seen.M3_ARCHIVE_V1 ?? 0, 0);
+        const ids = pred => ref.dto.claims.filter(pred).map(c => `u2:${keyOf(c)}`);
+        assert.deepEqual(d.wholeChart.dependsOnUnknownClaimIds, sorted(ids(c => I.peerCodes(c).some(x => /^PEER_(UNKNOWN|MISSING):/.test(x)))));
+        assert.deepEqual(d.wholeChart.dependsOnContestedClaimIds, sorted(ids(c => I.peerCodes(c).some(x => x.startsWith('PEER_CONTESTED:')))));
+    });
+
+    test(`${label}: every claim migration.successor equals the DIRECT successor claim migration and migration.status follows the independent rule`, () => {
+        const mine = bySuccessor(d), counts = {};
+        for (const dc of ref.dto.claims) {
+            const c = mine.get(dc.claimId);
+            assert.deepEqual(c.migration.successor, {status: dc.migration.status, target: dc.migration.target}, dc.claimId);
+            assert.deepEqual(c.migration, I.expectedMigration(dc), dc.claimId);
+            assert.equal(c.unknownProvenance.includes('MIGRATION_UNRESOLVED'), c.migration.status === 'MIGRATION_UNRESOLVED', dc.claimId);
+            if (c.migration.status === 'RESOLVED_BY_VERIFIED_MAPPING') assert.equal(c.mapping.status, 'VERIFIED_SAME_PINNED_CORPUS_CONTENT');
+            if (c.migration.status === 'MIGRATION_UNRESOLVED') assert.notEqual(c.mapping.status, 'VERIFIED_SAME_PINNED_CORPUS_CONTENT');
+            const bucket = counts[dc.identity.namespace] ??= {};
+            bucket[c.migration.status] = (bucket[c.migration.status] ?? 0) + 1;
+        }
+        assert.equal(d.crossLayer.migrations.length, I.links.size);
+        MIGRATION_COUNTS[label] = counts;
+    });
+}
+
+test('REF001: the verified set derived from the direct corpus binding is the 104 shared ids; migration counts per namespace are pinned', () => {
+    const I = ind.A;
+    const legacyIds = [...I.byNs.LEGACY_P2_V1.keys()];
+    const v1Shared = legacyIds.filter(id => I.byNs.M3_P2_V1.has(id) && !/^P2:[^:]+:section:/.test(id));
+    assert.equal(v1Shared.length, 104);
+    assert.deepEqual(sorted([...I.verified].filter(k => k.startsWith('legacy:')).map(k => k.slice(7))), sorted(v1Shared));
+    assert.deepEqual(sorted([...I.verified].filter(k => k.startsWith('m3:')).map(k => k.slice(3))), sorted(v1Shared));
+    assert.equal(I.verified.size, 208);
+    assert.deepEqual(sorted(A.claims.filter(c => c.mapping.status === 'VERIFIED_SAME_PINNED_CORPUS_CONTENT').map(c => c.subjectKey)), sorted(I.verified));
+    // Literal: a legacy-only Tu Tuc section unit whose id is an archive id is not verified and its successor migration stays unresolved.
+    const borrow = claim('u2:legacy:P2:tu_tuc:section:borrow');
+    assert.ok(borrow, 'literal claim exists');
+    assert.equal(borrow.migration.status, 'MIGRATION_UNRESOLVED');
+    assert.ok(borrow.unknownProvenance.includes('MIGRATION_UNRESOLVED'));
+    // Counts by namespace and status: computed from the DIRECT successor + rule, equal to V2, then pinned literally.
+    const counts = {};
+    for (const dc of dA.dto.claims) {const b = counts[dc.identity.namespace] ??= {}; const st = I.migrationStatus(dc); b[st] = (b[st] ?? 0) + 1;}
+    assert.deepEqual(counts, MIGRATION_COUNTS.REF001);
+    const mine = {}; for (const c of A.claims) {const b = mine[c.identity.namespace] ??= {}; b[c.migration.status] = (b[c.migration.status] ?? 0) + 1;}
+    assert.deepEqual(mine, counts);
+    assert.deepEqual(counts, PINNED_MIGRATION_COUNTS);
+});
+
+test('REF001: the two new notIntegrated codes and the digest-scheme difference of the 104 verified pairs', () => {
+    const count = code => A.crossLayer.notIntegrated.find(n => n.code === code);
+    assert.equal(count('MAPPING_VERIFIED_BY_CORPUS_NOT_UNIT_DIGEST').count, 104);
+    assert.equal(count('MAPPING_VERIFIED_BY_CORPUS_NOT_UNIT_DIGEST').count, A.crossLayer.sharedIdentities.length);
+    const classOf = c => A.claims.find(x => x.ids.successorClaimId === c.claimId).structural.evidenceClass;
+    const expectD4 = dA.dto.claims.filter(c => ['APPLIES', 'APPLIES_UNDER_CONVENTION'].includes(c.evaluationStatus)
+        && ind.A.peerCodes(c).some(x => /^PEER_(UNKNOWN|MISSING):/.test(x)) && classOf(c) === 'APPLICABLE').length;
+    assert.ok(expectD4 > 0);
+    assert.equal(count('D4_UNKNOWN_DEPENDENCY_NOT_NARROWED').count, expectD4);
+    assert.equal(count('D4_UNKNOWN_DEPENDENCY_NOT_NARROWED').count, PINNED_D4_COUNT);
+    assert.deepEqual(A.crossLayer.notIntegrated.map(n => n.code), sorted(A.crossLayer.notIntegrated.map(n => n.code)));
+    // The verified pairs are corpus-level: the per-unit digests of the two layers come from different schemes and DIFFER for every pair.
+    const byKey = new Map(dA.dto.claims.map(c => [keyOf(c), c]));
+    assert.equal(A.crossLayer.sharedIdentities.length, 104);
+    for (const x of A.crossLayer.sharedIdentities) {
+        const m3 = byKey.get(`m3:${x.canonicalId}`), legacy = byKey.get(`legacy:${x.canonicalId}`);
+        assert.ok(ind.A.verified.has(`m3:${x.canonicalId}`));
+        assert.match(m3.sourceUnitDigest, /^[a-f0-9]{64}$/); assert.match(legacy.sourceUnitDigest, /^[a-f0-9]{64}$/);
+        assert.notEqual(m3.sourceUnitDigest, legacy.sourceUnitDigest, x.canonicalId);
+        assert.notEqual(claim(`u2:m3:${x.canonicalId}`).source.sourceUnitDigest, claim(`u2:legacy:${x.canonicalId}`).source.sourceUnitDigest, x.canonicalId);
+    }
 });
 
 test('REF001: all seven M5 definitions, source passages equal the M5 adapter, breaking conditions are not authorized, FREL-01 is a declared dispute', () => {
@@ -350,7 +491,9 @@ test('REF001: archive units are NOT_EVALUABLE and migrations equal the archive e
         assert.equal(c.ids.v1ClaimKey, null);
         assert.equal(c.mapping.status === 'VERIFIED_SAME_PINNED_CORPUS_CONTENT', false);
         const link = expected.find(m => m.key === c.subjectKey);
-        assert.deepEqual(c.migration, link ? {status: 'MIGRATION_NOT_ACTIVATED', declaredTarget: link.declaredTarget, targetKeys: link.targetKeys} : {status: 'NONE', declaredTarget: null, targetKeys: []});
+        assert.deepEqual(c.migration, ind.A.expectedMigration(a));
+        assert.deepEqual(c.migration, {status: link ? 'MIGRATION_NOT_ACTIVATED' : c.migration.status, declaredTarget: link?.declaredTarget ?? null, targetKeys: link?.targetKeys ?? [], successor: {status: a.migration.status, target: a.migration.target}});
+        assert.equal(link === undefined, c.migration.status !== 'MIGRATION_NOT_ACTIVATED');
     }
     // Never merged: the archive subject and each target subject keep their own identity and claim lists.
     for (const m of expected) {

@@ -72,7 +72,7 @@ export function normConventions(deps) {
 }
 
 /** Disclosure only: statuses never change (D-4 inactive). Codes are sorted and unique. */
-export function unknownProvenance({namespace, status, capApplied, positiveCap, peers, operands, conventions, completeness, sourceBound, identityConflict, mappingStatus}) {
+export function unknownProvenance({namespace, status, capApplied, positiveCap, peers, operands, conventions, completeness, sourceBound, identityConflict, mappingStatus, migrationStatus = 'NONE'}) {
     const codes = [];
     if (['UNRESOLVED', 'NOT_EVALUABLE', 'CONTESTED'].includes(status)) codes.push(`STATUS:${status}`);
     if (capApplied) codes.push(`D2_POSITIVE_CAP:${positiveCap}`);
@@ -89,6 +89,7 @@ export function unknownProvenance({namespace, status, capApplied, positiveCap, p
     if (identityConflict) codes.push('IDENTITY_CONFLICT');
     if (namespace === 'M3_ARCHIVE_V1') codes.push('ARCHIVE_NOT_EVALUABLE');
     if (mappingStatus === 'NOT_INTEGRATED') codes.push('MAPPING_NOT_INTEGRATED');
+    if (migrationStatus === 'MIGRATION_UNRESOLVED') codes.push('MIGRATION_UNRESOLVED');
     return sortedUnique(codes);
 }
 
@@ -111,7 +112,7 @@ export function buildAttribution(c, x) {
         disputes: x.disputes, conventions, breakingConditions: x.breaking, anchors: x.anchors, operands: x.operands,
         mapping: x.mapping, migration: x.migration, identityConflict: c.identityConflict === true,
         unknownProvenance: unknownProvenance({namespace: c.identity.namespace, status: c.evaluationStatus, capApplied: cap.capApplied, positiveCap: x.positiveCap,
-            peers: x.peers, operands: x.operands, conventions, completeness: c.completeness, sourceBound, identityConflict: c.identityConflict === true, mappingStatus: x.mapping.status}),
+            peers: x.peers, operands: x.operands, conventions, completeness: c.completeness, sourceBound, identityConflict: c.identityConflict === true, mappingStatus: x.mapping.status, migrationStatus: x.migration.status}),
         axes: {structuralApplicability: structuralAxis(c.evaluationStatus, cap.capApplied), semanticSupport: 'NOT_ESTABLISHED',
             editorialApproval: 'NOT_ESTABLISHED', releasePermission: 'NOT_AUTHORIZED'},
         authority: {sourceAuthentication: 'UNRESOLVED', interpretationAuthority: 'NONE',
