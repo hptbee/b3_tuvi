@@ -163,7 +163,7 @@ A1 as written, because it misses a conflict and blocks leaves on which the candi
 
 Each [adoption proposal](adoption/) lists the exact statements, the pinned files and hashes, and the questions only the owner can answer. Every owner field is absent: there is no signature, no `authorizedBy`, no approval and no date. An agent must not complete them.
 
-The proposals are never edited into adoptions. An adoption is a separate record that identifies itself as the adoption. It counts only when it is authenticated under **OA-1**: every commit that carries it must be signed with an owner-held SSH or GPG key that GitHub verifies as `valid`. OA-1 is proposed in PR #320 (`docs/planning/OD_M1_FINAL_DECISIONS.md` on branch `claude/m1-d2-d4-d5-decisions`, not yet on `main`) and is not yet adopted.
+The proposals are never edited into adoptions. An adoption is a separate record that identifies itself as the adoption. It counts only when it is authenticated under **OA-1**: every commit that carries it must be signed with an owner-held SSH or GPG key that GitHub verifies as `valid`. OA-1 is defined in [OD_M1_FINAL_DECISIONS](OD_M1_FINAL_DECISIONS.md), merged to `main` through PR #320. It is on `main` but not adopted.
 
 | Record | The owner authenticates |
 | --- | --- |
