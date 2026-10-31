@@ -1,0 +1,3149 @@
+{
+  "schema": "b3.final-main-head-qa/1",
+  "testedSha": "e30e09876124a6d9d4316237453deaacecfef857",
+  "toolingTestedSha": "4ca1acd4438eaf66241aa946e42a60415eea1faa",
+  "conclusion": "NO_GO_FOR_PUBLICATION_OR_OWNER_ADOPTION",
+  "backendStatus": "PASS",
+  "rawGateStatus": "FAIL",
+  "rawGateExitCode": 1,
+  "testedTree": {
+    "head": "e30e09876124a6d9d4316237453deaacecfef857",
+    "dirty": false,
+    "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "finishedTree": {
+    "head": "e30e09876124a6d9d4316237453deaacecfef857",
+    "dirty": false,
+    "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "coherent": true,
+  "metadata": {
+    "testedSha": "e30e09876124a6d9d4316237453deaacecfef857",
+    "gitTree": "0f80d82eb288873d7c5353d2e291f5d529301652",
+    "clean": true,
+    "node": "v24.19.0",
+    "npm": "11.9.0",
+    "os": {
+      "platform": "linux",
+      "arch": "x64",
+      "release": "6.18.57",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "availableParallelism": 4,
+      "visibleMemoryBytes": 35743748096
+    },
+    "command": "B3_CROSS_WAVE_FULL=1 node scripts/verification/local-gate.mjs --run --groups tooling,integrity,backend,release --jobs 2 --output .b3/verification/final-main-e30e098",
+    "environmentOverrides": {
+      "B3_CROSS_WAVE_FULL": "1",
+      "TEST_JOBS": "2"
+    },
+    "hashes": {
+      "backend/package.json": "29a740048f61b1693c8cf80e8b8e01f5fc992306bfe501b3d6b2e598bce14361",
+      "backend/package-lock.json": "2d2f1933d8e34c7c2eda94148992bbb6d3a9e1a6913fc711066af2c54aa49375",
+      "package.json": "3cce305bb0ef67b1d1950c12f0d7cb541ae37e886ab9fe03ec469ce91216934a",
+      "package-lock.json": "989e0c4caa90e992988c71f4a7393f019dcf26a6e4519f3e2fb7de45ef63757a",
+      "frontend/package-lock.json": "0b81bf304f027bb7b749a0d74091840390886fefbadb249fc7929eb43e073d33",
+      "backend/scripts/runTests.mjs": "03488665fef252bf63ee0bdf3835831c480c3a78cbde840ddaa26630744ecf36",
+      "backend/scripts/checkCoverageFloor.mjs": "d1c19e76210673532b600c7eb10fec2dc580cdd3e60b69a6bf9f5d0de4a418dc",
+      "docs/engineering/quality/coverage-baseline.json": "9aceedf16836ac6de4ffa5f08db692f4c540e383cc8a5323aebb88b82319333d",
+      "backend/src/knowledge/semantics/interpretationV3/crossWave.js": "0d7c1644a309bc2c100b1be266eebee272ac11cc772d1ec39afdfdb296747ec1",
+      "backend/src/knowledge/semantics/m6Evidence/index.js": "f6980d647c66074210195415351caef8f0f3376a3a9f5a123d7e69b49ad9b18c",
+      "scripts/release/validate-attestation-enforce.mjs": "39870b3d084bcb0d51b8fb6746736f74db41817541663c6a8d8bc64d071cc49d",
+      "scripts/research/validate-research.mjs": "87621bbdfd0a1d28a05c5b2805ec3af2b24b987062d7af7aaa1dcde4b03a4637",
+      "scripts/research/frozen-research-manifest.json": "708fd4dd5fec887d2c8a906650c8de80f5bececb13e1e413ec9302395fdbb36f"
+    },
+    "source": {
+      "algorithm": "sorted tracked backend/src path + NUL + SHA256 raw bytes + LF",
+      "files": 274,
+      "sha256": "d0ecc51ad90a073f34fa08f593c0c57c97165ed273745b716a47ad5e2b3a7208"
+    },
+    "witnesses": [
+      {
+        "wave": 1,
+        "witnesses": 386,
+        "distinctCasts": 124
+      },
+      {
+        "wave": 2,
+        "witnesses": 1051,
+        "distinctCasts": 372
+      }
+    ],
+    "distinctIntegratedWitnessCasts": 496,
+    "releaseArtifacts": {
+      "backend/src/knowledge/stars/star-release.v2.json": {
+        "sha256": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c",
+        "matchesCommittedBytes": true
+      },
+      "backend/src/knowledge/stars/supporting-star-release.v1.json": {
+        "sha256": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a",
+        "matchesCommittedBytes": true
+      },
+      "backend/src/knowledge/contextualRelease/contextual-release.v1.json": {
+        "sha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58",
+        "matchesCommittedBytes": true
+      },
+      "backend/src/knowledge/v3Release/v3-release.v1.json": {
+        "sha256": "ee2835848643ede54ca363b402440d0d4e9b9eb1f2d3f610286eda40d75335a0",
+        "matchesCommittedBytes": true
+      }
+    }
+  },
+  "backend": {
+    "command": "npm run test:ci --prefix backend (c8 node scripts/runTests.mjs all; unchanged coverage floor)",
+    "elapsedMs": 1205554,
+    "exitCode": 0,
+    "registry": {
+      "scriptExecutions": 266,
+      "unitExecutions": 212,
+      "integrationExecutions": 54
+    },
+    "completion": {
+      "expected": 266,
+      "completed": 266,
+      "passed": 266,
+      "failed": 0,
+      "pending": 0,
+      "running": 0
+    },
+    "mode": "concurrent",
+    "complete": true,
+    "runnerExitCode": 0,
+    "reportedNodeCases": {
+      "tests": 1849,
+      "pass": 1849,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+    },
+    "coverage": {
+      "lines": {
+        "total": 29276,
+        "covered": 28061,
+        "skipped": 0,
+        "pct": 95.84
+      },
+      "statements": {
+        "total": 29276,
+        "covered": 28061,
+        "skipped": 0,
+        "pct": 95.84
+      },
+      "functions": {
+        "total": 1816,
+        "covered": 1778,
+        "skipped": 0,
+        "pct": 97.9
+      },
+      "branches": {
+        "total": 18797,
+        "covered": 17198,
+        "skipped": 0,
+        "pct": 91.49
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "floors": {
+      "lines": 76.06,
+      "statements": 76.06,
+      "functions": 88.67,
+      "branches": 82.29
+    },
+    "coverageSummarySha256": "905ea7473eec04fcd18bb53768064a5b256cc9cf58cf5015a764ebd1bd250194",
+    "stdoutPoolHeaders": 259,
+    "serialExecutions": 7,
+    "inventory": [
+      {
+        "file": "test/independentCrossModuleTrust.test.mjs",
+        "occurrence": 0,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3Adapter.test.mjs",
+        "occurrence": 1,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3Security.test.mjs",
+        "occurrence": 2,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m5P3RealWitnesses.test.mjs",
+        "occurrence": 3,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/privateCalendarHelpers.test.mjs",
+        "occurrence": 4,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarSafety.test.mjs",
+        "occurrence": 5,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/annualMa.test.mjs",
+        "occurrence": 6,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalPreview.test.mjs",
+        "occurrence": 7,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalContext.test.mjs",
+        "occurrence": 8,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalClauseContract.test.mjs",
+        "occurrence": 9,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalCanonicalProposal.test.mjs",
+        "occurrence": 10,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalClauseReadiness.test.mjs",
+        "occurrence": 11,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalReadinessObservations.test.mjs",
+        "occurrence": 12,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/t01ContractVerification.test.mjs",
+        "occurrence": 13,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3NatalDossier.test.mjs",
+        "occurrence": 14,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3NatalRelations.test.mjs",
+        "occurrence": 15,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3Publication.test.mjs",
+        "occurrence": 16,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3RevisionsSuperseded.test.mjs",
+        "occurrence": 17,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m2VuKhucFixtures.test.mjs",
+        "occurrence": 18,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3RuntimeSelection.test.mjs",
+        "occurrence": 19,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3WholeChart.test.mjs",
+        "occurrence": 20,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6Evidence.test.mjs",
+        "occurrence": 21,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m6EvidenceSecurity.test.mjs",
+        "occurrence": 22,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P3Runtime.test.mjs",
+        "occurrence": 23,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PalaceDossiers.test.mjs",
+        "occurrence": 24,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Encoding.test.mjs",
+        "occurrence": 25,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Preparation.test.mjs",
+        "occurrence": 26,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Execution.test.mjs",
+        "occurrence": 27,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Cells.test.mjs",
+        "occurrence": 28,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Integration.test.mjs",
+        "occurrence": 29,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave1.test.mjs",
+        "occurrence": 30,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2.test.mjs",
+        "occurrence": 31,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2Reconciliation.test.mjs",
+        "occurrence": 32,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3CrossWave.test.mjs",
+        "occurrence": 33,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Peers.test.mjs",
+        "occurrence": 34,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Applicability.test.mjs",
+        "occurrence": 35,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3M3Predicates.test.mjs",
+        "occurrence": 36,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Alternatives.test.mjs",
+        "occurrence": 37,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ApplicabilityParity.test.mjs",
+        "occurrence": 38,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ApplicabilityMutation.test.mjs",
+        "occurrence": 39,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ReviewedPacket.test.mjs",
+        "occurrence": 40,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ReviewedContract.test.mjs",
+        "occurrence": 41,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Migration.test.mjs",
+        "occurrence": 42,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3MigrationTreeAudit.test.mjs",
+        "occurrence": 43,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3MigrationParity.test.mjs",
+        "occurrence": 44,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Contract.test.mjs",
+        "occurrence": 45,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PlacementAudit.test.mjs",
+        "occurrence": 46,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/referenceChart001.test.mjs",
+        "occurrence": 47,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/luuHaProfile.test.mjs",
+        "occurrence": 48,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfile.test.mjs",
+        "occurrence": 49,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfileCells.test.mjs",
+        "occurrence": 50,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/tuHoaProfileRuntimeParity.test.mjs",
+        "occurrence": 51,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicRateConfig.test.mjs",
+        "occurrence": 52,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/runTestsPool.test.mjs",
+        "occurrence": 53,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicAnalysis.test.mjs",
+        "occurrence": 54,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateStorage.test.mjs",
+        "occurrence": 55,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContext.test.mjs",
+        "occurrence": 56,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/derivedAge.test.mjs",
+        "occurrence": 57,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarConventions.test.mjs",
+        "occurrence": 58,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalFoundation.test.mjs",
+        "occurrence": 59,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/vnEditorialRecommendation.test.mjs",
+        "occurrence": 60,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/legacyMeaningContent.test.mjs",
+        "occurrence": 61,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningV2.test.mjs",
+        "occurrence": 62,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjection.test.mjs",
+        "occurrence": 63,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionTrust.test.mjs",
+        "occurrence": 64,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2.test.mjs",
+        "occurrence": 65,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2Supporting.test.mjs",
+        "occurrence": 66,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionLive.test.mjs",
+        "occurrence": 67,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyCore.test.mjs",
+        "occurrence": 68,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyAdvanced.test.mjs",
+        "occurrence": 69,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyPinnacles.test.mjs",
+        "occurrence": 70,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyCharts.test.mjs",
+        "occurrence": 71,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyIndicators.test.mjs",
+        "occurrence": 72,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyContent.test.mjs",
+        "occurrence": 73,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/engine.test.mjs",
+        "occurrence": 74,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calculationAudit.test.mjs",
+        "occurrence": 75,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentProperties.test.mjs",
+        "occurrence": 76,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentEligibility.test.mjs",
+        "occurrence": 77,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/independentFormation.test.mjs",
+        "occurrence": 78,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarUtc7Oracle.test.mjs",
+        "occurrence": 79,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publishedCalendarReferences.test.mjs",
+        "occurrence": 80,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/lunisolarOracle.test.mjs",
+        "occurrence": 81,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publishedNewMoons.test.mjs",
+        "occurrence": 82,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfiles.test.mjs",
+        "occurrence": 83,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfilesSegments.test.mjs",
+        "occurrence": 84,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarProfilesVariants.test.mjs",
+        "occurrence": 85,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3Calendar.test.mjs",
+        "occurrence": 86,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3CalendarOracle.test.mjs",
+        "occurrence": 87,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarTableDecode.test.mjs",
+        "occurrence": 88,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticRegressionV2.test.mjs",
+        "occurrence": 89,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contradictionRegressionV2.test.mjs",
+        "occurrence": 90,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalBoundariesV2.test.mjs",
+        "occurrence": 91,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarBoundaryExtensionV1.test.mjs",
+        "occurrence": 92,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticScenarioV1.test.mjs",
+        "occurrence": 93,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticReliabilityV1.test.mjs",
+        "occurrence": 94,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowDifferential.test.mjs",
+        "occurrence": 95,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowAdversarial.test.mjs",
+        "occurrence": 96,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/adjudicationShadowOracle.test.mjs",
+        "occurrence": 97,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/adjudicationHardeningAudit.test.mjs",
+        "occurrence": 98,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/verificationMutationHarness.test.mjs",
+        "occurrence": 99,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/placement.tables.test.mjs",
+        "occurrence": 100,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingPlacementOracle.test.mjs",
+        "occurrence": 101,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationMatch.test.mjs",
+        "occurrence": 102,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/palaceRelation.test.mjs",
+        "occurrence": 103,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/normalizeChart.test.mjs",
+        "occurrence": 104,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/aliasParity.test.mjs",
+        "occurrence": 105,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/ruleEngine.test.mjs",
+        "occurrence": 106,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provenance.test.mjs",
+        "occurrence": 107,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeValidate.test.mjs",
+        "occurrence": 108,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/safeErrorLog.test.mjs",
+        "occurrence": 109,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/apiErrors.test.mjs",
+        "occurrence": 110,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/evidenceV3.test.mjs",
+        "occurrence": 111,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationPipeline.test.mjs",
+        "occurrence": 112,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contradictionHandling.test.mjs",
+        "occurrence": 113,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimSemanticsContract.test.mjs",
+        "occurrence": 114,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticCondition.test.mjs",
+        "occurrence": 115,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticQualifiers.test.mjs",
+        "occurrence": 116,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessProfiles.test.mjs",
+        "occurrence": 117,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessSourceProfile.test.mjs",
+        "occurrence": 118,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/brightnessSourceProfileIsolation.test.mjs",
+        "occurrence": 119,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimTraceability.test.mjs",
+        "occurrence": 120,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionQueue.test.mjs",
+        "occurrence": 121,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticContradiction.test.mjs",
+        "occurrence": 122,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticDiagnostics.test.mjs",
+        "occurrence": 123,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticHardening.test.mjs",
+        "occurrence": 124,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticHardeningV2.test.mjs",
+        "occurrence": 125,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provisionalProfile.test.mjs",
+        "occurrence": 126,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/provisionalProfileAudit.test.mjs",
+        "occurrence": 127,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/candidateProfile.test.mjs",
+        "occurrence": 128,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualLeaves.test.mjs",
+        "occurrence": 129,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualResolver.test.mjs",
+        "occurrence": 130,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualPeerContract.test.mjs",
+        "occurrence": 131,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualQuality.test.mjs",
+        "occurrence": 132,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualGolden.test.mjs",
+        "occurrence": 133,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualEditorialFidelity.test.mjs",
+        "occurrence": 134,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateAgreement.test.mjs",
+        "occurrence": 135,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalStructure.test.mjs",
+        "occurrence": 136,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContextV2.test.mjs",
+        "occurrence": 137,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContextClassical.test.mjs",
+        "occurrence": 138,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalEvidence.test.mjs",
+        "occurrence": 139,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/thaiTueSources.test.mjs",
+        "occurrence": 140,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateOracle.test.mjs",
+        "occurrence": 141,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowEvaluation.test.mjs",
+        "occurrence": 142,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowRelations.test.mjs",
+        "occurrence": 143,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/shadowDifferential.test.mjs",
+        "occurrence": 144,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationBinding.test.mjs",
+        "occurrence": 145,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationApplicability.test.mjs",
+        "occurrence": 146,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/claimReleaseInvariant.test.mjs",
+        "occurrence": 147,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/evaluatorBoundary.test.mjs",
+        "occurrence": 148,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalOperators.test.mjs",
+        "occurrence": 149,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceBinding.test.mjs",
+        "occurrence": 150,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceInterpretation.test.mjs",
+        "occurrence": 151,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceQuan.test.mjs",
+        "occurrence": 152,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalacePhucCoCu.test.mjs",
+        "occurrence": 153,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceTaiTuViPha.test.mjs",
+        "occurrence": 154,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceQuanMao.test.mjs",
+        "occurrence": 155,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFoundational.test.mjs",
+        "occurrence": 156,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFamily.test.mjs",
+        "occurrence": 157,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint11bInterpretation.test.mjs",
+        "occurrence": 158,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint11c12Evidence.test.mjs",
+        "occurrence": 159,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeCoverage.test.mjs",
+        "occurrence": 160,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/wholeChart.test.mjs",
+        "occurrence": 161,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeEngine.test.mjs",
+        "occurrence": 162,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorBinding.test.mjs",
+        "occurrence": 163,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajor.test.mjs",
+        "occurrence": 164,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/classicalMajor.test.mjs",
+        "occurrence": 165,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/classicalDaiHanGolden.test.mjs",
+        "occurrence": 166,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStemBinding.test.mjs",
+        "occurrence": 167,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStem.test.mjs",
+        "occurrence": 168,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagenBinding.test.mjs",
+        "occurrence": 169,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagen.test.mjs",
+        "occurrence": 170,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinorBinding.test.mjs",
+        "occurrence": 171,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinor.test.mjs",
+        "occurrence": 172,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/thienDuc.test.mjs",
+        "occurrence": 173,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/nguyetDucSourceVerification.test.mjs",
+        "occurrence": 174,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/fixtureClasses.test.mjs",
+        "occurrence": 175,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeCatalog.test.mjs",
+        "occurrence": 176,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourceHygiene.test.mjs",
+        "occurrence": 177,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/crossReview.test.mjs",
+        "occurrence": 178,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionRegistry.test.mjs",
+        "occurrence": 179,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/storedDecision.test.mjs",
+        "occurrence": 180,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/decisionIntegrity.test.mjs",
+        "occurrence": 181,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourceBinding.test.mjs",
+        "occurrence": 182,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/internalSlice.test.mjs",
+        "occurrence": 183,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/crossReviewNegatives.test.mjs",
+        "occurrence": 184,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationBatch.test.mjs",
+        "occurrence": 185,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationResearch.test.mjs",
+        "occurrence": 186,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9cDiscovery.test.mjs",
+        "occurrence": 187,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9Adjudication.test.mjs",
+        "occurrence": 188,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formulaV1.test.mjs",
+        "occurrence": 189,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationConsistency.test.mjs",
+        "occurrence": 190,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationBoundary.test.mjs",
+        "occurrence": 191,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationIntegration.test.mjs",
+        "occurrence": 192,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Status.test.mjs",
+        "occurrence": 193,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Sources.test.mjs",
+        "occurrence": 194,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Definitions.test.mjs",
+        "occurrence": 195,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Peers.test.mjs",
+        "occurrence": 196,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/formationsV3Boundary.test.mjs",
+        "occurrence": 197,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sprint9Closure.test.mjs",
+        "occurrence": 198,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionEval.test.mjs",
+        "occurrence": 199,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/qualityEdges.test.mjs",
+        "occurrence": 200,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/perfSmoke.test.mjs",
+        "occurrence": 201,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starLibrary.test.mjs",
+        "occurrence": 202,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starLibraryV2.test.mjs",
+        "occurrence": 203,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starReleaseGates.test.mjs",
+        "occurrence": 204,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/aiReleasePolicy.test.mjs",
+        "occurrence": 205,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/recordRevisions.test.mjs",
+        "occurrence": 206,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualRelease.test.mjs",
+        "occurrence": 207,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starReleaseRuntime.test.mjs",
+        "occurrence": 208,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starRuntimePackaging.test.mjs",
+        "occurrence": 209,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarContent.test.mjs",
+        "occurrence": 210,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarRelease.test.mjs",
+        "occurrence": 211,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/t01ContractVerification.integration.test.mjs",
+        "occurrence": 212,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/privateCalendarHelpers.integration.test.mjs",
+        "occurrence": 213,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/calendarSafety.integration.test.mjs",
+        "occurrence": 214,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/temporalPreview.integration.test.mjs",
+        "occurrence": 215,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/v3PublicGateway.test.mjs",
+        "occurrence": 216,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/m2VuKhucPrerequisites.integration.test.mjs",
+        "occurrence": 217,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3P2Integration.integration.test.mjs",
+        "occurrence": 218,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave1.integration.test.mjs",
+        "occurrence": 219,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3Wave2.integration.test.mjs",
+        "occurrence": 220,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3LocalPreview.test.mjs",
+        "occurrence": 221,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3PalacePreview.test.mjs",
+        "occurrence": 222,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/interpretationV3ChartPreview.test.mjs",
+        "occurrence": 223,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/referenceChart001.integration.test.mjs",
+        "occurrence": 224,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/semanticShadowIsolation.integration.test.mjs",
+        "occurrence": 225,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/contextualRoutes.integration.test.mjs",
+        "occurrence": 226,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicApiSecurity.integration.test.mjs",
+        "occurrence": 227,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/httpSecuritySmoke.integration.test.mjs",
+        "occurrence": 228,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateCapacity.integration.test.mjs",
+        "occurrence": 229,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/apiPrivacy.integration.test.mjs",
+        "occurrence": 230,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/timeContext.integration.test.mjs",
+        "occurrence": 231,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/conditionalFoundation.integration.test.mjs",
+        "occurrence": 232,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFoundationalApi.test.mjs",
+        "occurrence": 233,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sourcePalaceFamilyApi.test.mjs",
+        "occurrence": 234,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/structuredAnalysisContract.integration.test.mjs",
+        "occurrence": 235,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorApi.test.mjs",
+        "occurrence": 236,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorStemApi.test.mjs",
+        "occurrence": 237,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMajorMutagenApi.test.mjs",
+        "occurrence": 238,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/modernMinorApi.test.mjs",
+        "occurrence": 239,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyApi.test.mjs",
+        "occurrence": 240,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/numerologyRateLimit.test.mjs",
+        "occurrence": 241,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/combinationRoute.integration.test.mjs",
+        "occurrence": 242,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/sqlite.test.mjs",
+        "occurrence": 243,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/legacyMeaningSeed.test.mjs",
+        "occurrence": 244,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningRouteCompat.integration.test.mjs",
+        "occurrence": 245,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/meaningV2.integration.test.mjs",
+        "occurrence": 246,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectCli.integration.test.mjs",
+        "occurrence": 247,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectOperations.integration.test.mjs",
+        "occurrence": 248,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2.integration.test.mjs",
+        "occurrence": 249,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeProjectionV2Supporting.integration.test.mjs",
+        "occurrence": 250,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgePrototype.test.mjs",
+        "occurrence": 251,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/knowledgeQuery.test.mjs",
+        "occurrence": 252,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/narrator.test.mjs",
+        "occurrence": 253,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/chartGenerate.test.mjs",
+        "occurrence": 254,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/httpApi.test.mjs",
+        "occurrence": 255,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/publicApiContract.test.mjs",
+        "occurrence": 256,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/pcAcceptance.test.mjs",
+        "occurrence": 257,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/logPrivacy.integration.test.mjs",
+        "occurrence": 258,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/backendHardening.test.mjs",
+        "occurrence": 259,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/domainCandidateSynthetic.test.mjs",
+        "occurrence": 260,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/lunarOutputGuard.test.mjs",
+        "occurrence": 261,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/b3CalendarRoutes.integration.test.mjs",
+        "occurrence": 262,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starRoutes.integration.test.mjs",
+        "occurrence": 263,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/starKnowledgeAdapterMatrix.integration.test.mjs",
+        "occurrence": 264,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "file": "test/supportingStarRoutes.integration.test.mjs",
+        "occurrence": 265,
+        "state": "PASS",
+        "exitCode": 0,
+        "signal": null
+      }
+    ]
+  },
+  "crossWave": {
+    "status": "PASS",
+    "configuredEnvironment": "B3_CROSS_WAVE_FULL=1",
+    "activeHandles": 610,
+    "batchLimit": 512,
+    "wave1AuthoredWitnesses": 386,
+    "wave2AuthoredWitnesses": 1051,
+    "distinctIntegratedCasts": 496,
+    "realCrossRegistryEdges": 0,
+    "nontrivialSyntheticPartitionControl": true,
+    "meaning": "Same-SHA authored expectation checks plus full-cast integrated vs per-registry equivalence; not independent source truth"
+  },
+  "supplementalGovernance": {
+    "command": "node --test scripts/research/freeze-eol-correction.test.mjs scripts/release/validate-attestation-governance.test.mjs",
+    "exitCode": 0,
+    "counts": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+    }
+  },
+  "release": [
+    {
+      "path": "backend/src/knowledge/stars/star-release.v2.json",
+      "sha256": "b598ecef2a8bdbce2df32e247b9356fa82df9d8f7966480bfa0f10edcacd461c",
+      "unchanged": true,
+      "released": 1,
+      "withheld": 13
+    },
+    {
+      "path": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "sha256": "d5a4091058c4115175874648ca637a980fe1306fffdf62b1e95bfe816006967a",
+      "unchanged": true,
+      "released": 0,
+      "withheld": 12
+    },
+    {
+      "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+      "sha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58",
+      "unchanged": true,
+      "released": 0,
+      "withheld": 161
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "sha256": "ee2835848643ede54ca363b402440d0d4e9b9eb1f2d3f610286eda40d75335a0",
+      "unchanged": true,
+      "released": 0,
+      "withheld": 4
+    }
+  ],
+  "releaseStatus": "CURRENT_ARTIFACTS_PRESERVED",
+  "m1": {
+    "state": "INERT",
+    "adoption": "PENDING_OWNER_ADOPTION",
+    "g6": "NOT_WIRED",
+    "latentTargetTipDefect": "CONFIRMED_MEDIUM",
+    "reviewerEligibility": "UNCHANGED_CLAUDE_ONLY"
+  },
+  "eol": {
+    "status": "BASELINE_BLOCKED",
+    "postCorrection": "NOT_RUN",
+    "historicalEvidence": {
+      "schema": "b3.local-eol-evidence/1",
+      "commit": "e30e09876124a6d9d4316237453deaacecfef857",
+      "registration": "5a9f6e9b0d2a5462555a062a34bc08de3e70aae5",
+      "status": "BASELINE_BLOCKED",
+      "authority": {
+        "proposalStillProposed": true,
+        "correctionConfigured": false,
+        "adoptionVerified": false
+      },
+      "historicalPinsPreserved": true,
+      "records": [
+        {
+          "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/SONNET_BUILD_SPEC.md",
+          "lfSha256": "8fed5e3993dbf5e39cf0e36c5e6b5f2f5a5c8bed7084a59c96ddde35c0d2c981",
+          "crlfSha256": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+          "historicalPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+          "currentPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+          "committedHasCR": false,
+          "utf8RoundTrip": true,
+          "sameAsRegistration": true,
+          "workingMatchesCommit": true,
+          "override": null
+        },
+        {
+          "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/tools/verify-witnesses.mjs",
+          "lfSha256": "ef8cc0a4f504a317bbfa2de04a8a753abf2391e047e0e8d0c9395a19eadb33f1",
+          "crlfSha256": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+          "historicalPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+          "currentPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+          "committedHasCR": false,
+          "utf8RoundTrip": true,
+          "sameAsRegistration": true,
+          "workingMatchesCommit": true,
+          "override": null
+        },
+        {
+          "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/validate-reconciliation.test.mjs",
+          "lfSha256": "3b6f877b2a6bd6c65de82e9b8ddf14db90aa060767fe7e42534a19606fabe202",
+          "crlfSha256": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+          "historicalPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+          "currentPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+          "committedHasCR": false,
+          "utf8RoundTrip": true,
+          "sameAsRegistration": true,
+          "workingMatchesCommit": true,
+          "override": null
+        }
+      ],
+      "limitation": "Configured metadata is not authentic owner adoption. NON_AUTHORITATIVE simulations do not change repository integrity."
+    },
+    "primaryFreeze": {
+      "exitCode": null,
+      "signal": "SIGKILL",
+      "elapsedMs": 1230631,
+      "reason": "Printed baseline result then stalled during shutdown; raw gate evidence preserved"
+    },
+    "directRetry": {
+      "command": "RESEARCH_CI_BASE=e30e09876124a6d9d4316237453deaacecfef857 timeout 60s node scripts/research/freeze-research.mjs --check",
+      "exitCode": 1,
+      "result": {
+        "wouldAdd": 0,
+        "changedExisting": 3,
+        "pinBlobMismatch": 3,
+        "eolEquivalentPin": 3,
+        "overridesUnauthorised": 0
+      },
+      "classification": {
+        "status": "BASELINE_BLOCKED",
+        "reason": "THREE_HISTORICAL_EOL_PINS"
+      },
+      "stdoutSha256": "a4666797a2a8ffe4f4961f9854dd39f1ce5a8b2fee84c1a819cac6126d036ed6",
+      "stderrSha256": "33d2c0ef42f4528954b329291b54831f8c1e868d95bd9929be4e3218232caeed"
+    }
+  },
+  "remote": {
+    "repository": {
+      "default_branch": "main",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "private": true
+    },
+    "apiActor": {
+      "login": "hptbee",
+      "type": "User"
+    },
+    "rulesets": {
+      "status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature."
+    },
+    "mainProtection": {
+      "status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "actionsPermissions": {
+      "status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "protectionStatus": "REMOTE_PROTECTION_UNVERIFIED",
+    "hostedCI": "NOT_RUN_PENDING_QUOTA",
+    "mutations": "NONE"
+  },
+  "incomingReview": {
+    "pr": 320,
+    "sha": "5b364ac0b48bdf3841551a6456f2349a416c53ed",
+    "scope": "Seven documentation/inventory files; no adoption/runtime activation",
+    "docsLinks": {
+      "status": "PASS",
+      "markdownFiles": 1323
+    },
+    "recommendation": "CORRECT_DOCUMENTATION_BEFORE_TREATING_ADOPTION_AS_READY",
+    "parentNoCodeChanges": true
+  },
+  "frontend": {
+    "status": "NOT_RUN",
+    "reason": "No affected frontend files or contracts since previous exact-SHA QA baseline 80f1e64386fcc279f955f8abe74430415f4d1ff5"
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "reason": "No browser-only regression risk"
+  },
+  "aggregateElapsedMs": 2623129,
+  "orchestratorResources": {
+    "orchestratorPeakRSSKiB": 43892,
+    "scope": "Orchestrator only; child-process peak memory is not measured. Parallelism is bounded by jobs."
+  },
+  "steps": [
+    {
+      "id": "tooling-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/verification/local-gate.test.mjs",
+        "scripts/verification/eol-integrity.test.mjs",
+        "backend/scripts/testExecutionEvidence.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "EXIT_1",
+      "exitCode": 1,
+      "signal": null,
+      "elapsedMs": 1171,
+      "counts": {
+        "tests": 27,
+        "pass": 26,
+        "fail": 1,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "FAIL",
+        "reason": "EXIT_1"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/tooling-tests.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/tooling-tests.stderr.log"
+    },
+    {
+      "id": "eol-evidence",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/verification/eol-audit.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "BASELINE_BLOCKED",
+      "rawReason": "BASELINE_BLOCKED",
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 69,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "BASELINE_BLOCKED",
+        "reason": "BASELINE_BLOCKED",
+        "eol": {
+          "schema": "b3.local-eol-evidence/1",
+          "commit": "e30e09876124a6d9d4316237453deaacecfef857",
+          "registration": "5a9f6e9b0d2a5462555a062a34bc08de3e70aae5",
+          "status": "BASELINE_BLOCKED",
+          "authority": {
+            "proposalStillProposed": true,
+            "correctionConfigured": false,
+            "adoptionVerified": false
+          },
+          "historicalPinsPreserved": true,
+          "records": [
+            {
+              "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/SONNET_BUILD_SPEC.md",
+              "lfSha256": "8fed5e3993dbf5e39cf0e36c5e6b5f2f5a5c8bed7084a59c96ddde35c0d2c981",
+              "crlfSha256": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+              "historicalPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+              "currentPin": "7fcf82a9ec187609bd2286fab7860e10c12862dd0aa8fbcca742e934f5e40db3",
+              "committedHasCR": false,
+              "utf8RoundTrip": true,
+              "sameAsRegistration": true,
+              "workingMatchesCommit": true,
+              "override": null
+            },
+            {
+              "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/tools/verify-witnesses.mjs",
+              "lfSha256": "ef8cc0a4f504a317bbfa2de04a8a753abf2391e047e0e8d0c9395a19eadb33f1",
+              "crlfSha256": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+              "historicalPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+              "currentPin": "01f1379f9480094f9a23252ae06cb82e745d045f5437c92dc273d35c2acb5890",
+              "committedHasCR": false,
+              "utf8RoundTrip": true,
+              "sameAsRegistration": true,
+              "workingMatchesCommit": true,
+              "override": null
+            },
+            {
+              "file": "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/validate-reconciliation.test.mjs",
+              "lfSha256": "3b6f877b2a6bd6c65de82e9b8ddf14db90aa060767fe7e42534a19606fabe202",
+              "crlfSha256": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+              "historicalPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+              "currentPin": "7a3344016b9e7f128967371ee0ddea669e91b1dbab91019d5de90e618f89949c",
+              "committedHasCR": false,
+              "utf8RoundTrip": true,
+              "sameAsRegistration": true,
+              "workingMatchesCommit": true,
+              "override": null
+            }
+          ],
+          "limitation": "Configured metadata is not authentic owner adoption. NON_AUTHORITATIVE simulations do not change repository integrity."
+        }
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/eol-evidence.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/eol-evidence.stderr.log"
+    },
+    {
+      "id": "research-validation",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/research/validate-research.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "BASELINE_BLOCKED",
+      "rawReason": "THREE_HISTORICAL_EOL_PINS",
+      "exitCode": 1,
+      "signal": null,
+      "elapsedMs": 1942,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "BASELINE_BLOCKED",
+        "reason": "THREE_HISTORICAL_EOL_PINS"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-validation.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-validation.stderr.log"
+    },
+    {
+      "id": "freeze-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/research/freeze-research.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "BLOCKED",
+      "rawReason": "SIGNAL:SIGKILL",
+      "exitCode": null,
+      "signal": "SIGKILL",
+      "elapsedMs": 1230631,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "BLOCKED",
+        "reason": "SIGNAL:SIGKILL"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/freeze-check.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/freeze-check.stderr.log"
+    },
+    {
+      "id": "research-regressions",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/research/validate-research.test.mjs",
+        "scripts/research/audit-integrity.test.mjs",
+        "scripts/research/wave2-integrity.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "EXIT_1",
+      "exitCode": 1,
+      "signal": null,
+      "elapsedMs": 59174,
+      "counts": {
+        "tests": 99,
+        "pass": 96,
+        "fail": 3,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "FAIL",
+        "reason": "EXIT_1"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-regressions.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-regressions.stderr.log"
+    },
+    {
+      "id": "citation-regressions",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/research/citation-remediation/planner.test.mjs",
+        "scripts/research/citation-remediation/plan.integration.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "NO_NODE_TEST_EVIDENCE",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 44231,
+      "counts": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/citation-regressions.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/citation-regressions.stderr.log"
+    },
+    {
+      "id": "review-workbench-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/review/generate-star-review.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "NO_NODE_TEST_EVIDENCE",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 12263,
+      "counts": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/review-workbench-tests.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/review-workbench-tests.stderr.log"
+    },
+    {
+      "id": "docs-link-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/check-doc-links.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 39,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-link-tests.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-link-tests.stderr.log"
+    },
+    {
+      "id": "docs-links",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/check-doc-links.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 141,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-links.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-links.stderr.log"
+    },
+    {
+      "id": "wave1-registration",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/registerWave1.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 369,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave1-registration.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave1-registration.stderr.log"
+    },
+    {
+      "id": "wave2-registration",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/registerWave2.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 568,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave2-registration.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave2-registration.stderr.log"
+    },
+    {
+      "id": "existing-reconciliation",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/verifyWave2Reconciliation.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "BLOCKED",
+      "rawReason": "RECONCILIATION_RESEARCH_GAPS",
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 35365,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "BLOCKED",
+        "reason": "RECONCILIATION_RESEARCH_GAPS"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/existing-reconciliation.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/existing-reconciliation.stderr.log"
+    },
+    {
+      "id": "backend-ci",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+        "--prefix",
+        "backend",
+        "run",
+        "test:ci"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1205554,
+      "counts": {
+        "tests": 1849,
+        "pass": 1849,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null,
+        "completionEvidence": "EXACT_REGISTERED_INVENTORY_AND_PER_FILE_SUCCESS"
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/backend-ci.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/backend-ci.stderr.log"
+    },
+    {
+      "id": "frontend-components",
+      "status": "NOT_RUN",
+      "reason": "GROUP_NOT_SELECTED"
+    },
+    {
+      "id": "frontend-lint",
+      "status": "NOT_RUN",
+      "reason": "GROUP_NOT_SELECTED"
+    },
+    {
+      "id": "frontend-build",
+      "status": "NOT_RUN",
+      "reason": "GROUP_NOT_SELECTED"
+    },
+    {
+      "id": "ledger-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/release/check-star-ledger.test.mjs",
+        "scripts/release/ai-review-tools.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "NO_NODE_TEST_EVIDENCE",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 22683,
+      "counts": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-tests.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-tests.stderr.log"
+    },
+    {
+      "id": "ledger-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/release/check-star-ledger.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1319,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-check.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-check.stderr.log"
+    },
+    {
+      "id": "attestation-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "scripts/release/validate-attestation.test.mjs",
+        "scripts/release/validate-attestation-enforce.test.mjs",
+        "scripts/release/validate-attestation-compat.test.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "FAIL",
+      "rawReason": "NO_NODE_TEST_EVIDENCE",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 6082,
+      "counts": {
+        "tests": 91,
+        "pass": 91,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-tests.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-tests.stderr.log"
+    },
+    {
+      "id": "attestation-enforcement",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/release/validate-attestation-enforce.mjs"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 141,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-enforcement.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-enforcement.stderr.log"
+    },
+    {
+      "id": "star-release-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/buildStarRelease.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 464,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/star-release-check.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/star-release-check.stderr.log"
+    },
+    {
+      "id": "contextual-release-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/buildContextualRelease.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 503,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/contextual-release-check.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/contextual-release-check.stderr.log"
+    },
+    {
+      "id": "v3-release-check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "backend/scripts/buildV3Release.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "rawStatus": "PASS",
+      "rawReason": null,
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 354,
+      "counts": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "cancelled": 0
+      },
+      "diagnosticReparse": {
+        "status": "PASS",
+        "reason": null
+      },
+      "stdout": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/v3-release-check.stdout.log",
+      "stderr": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/v3-release-check.stderr.log"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-enforcement.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-enforcement.stdout.log",
+      "bytes": 157,
+      "sha256": "1718cbea88df46563bc16a085c1d3f13c1e19fb2e6e633796ef115ff1a6f221a"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/attestation-tests.stdout.log",
+      "bytes": 7945,
+      "sha256": "2fb09fbdbe8f97b33924bf4930744de933b2e5ae54ab42c2dc3729a659f47318"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/backend-ci.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/backend-ci.stdout.log",
+      "bytes": 502552,
+      "sha256": "b4211e2f9842916b60bd66c7afbc128abb3d97d18de4a2cd8d9ebdf636379752"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/citation-regressions.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/citation-regressions.stdout.log",
+      "bytes": 1472,
+      "sha256": "54ed9c07a8bd33f7ce2448643a997b8378a1ed52d033f7a67acdc3a562738c14"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/contextual-release-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/contextual-release-check.stdout.log",
+      "bytes": 14822,
+      "sha256": "a2ecc2f9886ac220d7ca79db0a4c810d79819adb1d3e26acc138679759bd2caa"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-link-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-link-tests.stdout.log",
+      "bytes": 48,
+      "sha256": "3374653a3f2a6d35b10c904ff6b6fae6cf31140fd5c520cc3a6b7bb219f13794"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-links.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/docs-links.stdout.log",
+      "bytes": 62,
+      "sha256": "2fbb0b7eed89d433934b17048df459f14577b6b2233604480aee7163bda54c88"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/eol-evidence.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/eol-evidence.stdout.log",
+      "bytes": 2390,
+      "sha256": "66bc61d35873d6e84340277fd17894daadeb67266512dd9d48c1f3faa442f22f"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/existing-reconciliation.stderr.log",
+      "bytes": 240,
+      "sha256": "8f2c36bbf962b2b6d1a612ad72f53225f8bfee93769e737ee6e915b838ff2f3a"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/existing-reconciliation.stdout.log",
+      "bytes": 94098,
+      "sha256": "bd1b68dfb140a8383109740d300e445072e2e2ae0503dc882ad02b02f609b6e9"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/freeze-check.stderr.log",
+      "bytes": 948,
+      "sha256": "33d2c0ef42f4528954b329291b54831f8c1e868d95bd9929be4e3218232caeed"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/freeze-check.stdout.log",
+      "bytes": 102,
+      "sha256": "a4666797a2a8ffe4f4961f9854dd39f1ce5a8b2fee84c1a819cac6126d036ed6"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-check.stdout.log",
+      "bytes": 82,
+      "sha256": "0ea11f13c39566955b7c6ae5b33d74f65d19af3253b67cdec026786dc4312d77"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/ledger-tests.stdout.log",
+      "bytes": 4119,
+      "sha256": "f36a11bf5876e5e4518a163a4a4a6573f961fcc3f10c1da6c58c7ddd18d84b55"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-regressions.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-regressions.stdout.log",
+      "bytes": 14028,
+      "sha256": "dd3d61671f424a2fe5845bffcad450dfe226b2e6b46b41a2f9d104fbe873a071"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-validation.stderr.log",
+      "bytes": 384,
+      "sha256": "1259ab16b4f4d82fa6eaa012a9c64b69fa7b5b7ef22b01b216cba5ce8b191df0"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/research-validation.stdout.log",
+      "bytes": 321,
+      "sha256": "216988f98555a8ea595ad8874f036002d6766cebedd5f7480a78b9696440f8fc"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/review-workbench-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/review-workbench-tests.stdout.log",
+      "bytes": 5349,
+      "sha256": "2905bdac2694396d9f8bb64e6c732d7141ffcbbc180f21ef9382103626da190e"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/star-release-check.stderr.log",
+      "bytes": 358,
+      "sha256": "216d49858c65ed96e1075f3f52c941b87b89f46c477275812e3dd617fd9e03b1"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/star-release-check.stdout.log",
+      "bytes": 2112,
+      "sha256": "d04bf3a7cded63d9c3af5ab6cf581be083b8aaab026bafc68072894130e79379"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/supplemental-governance.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/supplemental-governance.stdout.log",
+      "bytes": 2903,
+      "sha256": "47b18b4619c8f45f3053b5b4b0aa514cffe54cf266c8f2275cc592e5f252b6a7"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/tooling-tests.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/tooling-tests.stdout.log",
+      "bytes": 4401,
+      "sha256": "d7985605f915f46c02e586c6275e371ced941640b9916f03603d938544596344"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/v3-release-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/v3-release-check.stdout.log",
+      "bytes": 448,
+      "sha256": "b2157f228c1af95c5eb4608e7c6eb6058d276af444b8ea9221c9a405d7e1363a"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave1-registration.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave1-registration.stdout.log",
+      "bytes": 96,
+      "sha256": "fdc91a017ee45dd66a605d33353018c7765e5d6645fbb9ce0680416f0b6d4af2"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave2-registration.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/b3_tuvi-final-main-qa/.b3/verification/final-main-e30e098/wave2-registration.stdout.log",
+      "bytes": 105,
+      "sha256": "7bf8e3faf8f313d5d48f994aa900234cde58cd83c9ee995b7870df819c008746"
+    }
+  ],
+  "limitations": [
+    "Raw main orchestrator report remains FAIL; corrected parser replays are diagnostic analysis of the same logs, never a new run or a PASS of main tooling.",
+    "Backend result applies only to testedSha, not incoming PR320 or the QA tooling branch.",
+    "Reviewer/code preparation does not authenticate owner adoption, sources, natal formulas or provider review.",
+    "Lead previously authored M5/M6 preparation; isolated independent reviewer assessed merged boundaries.",
+    "No native Windows execution; EOL equivalence uses historical bytes and synthetic stored-byte fixtures.",
+    "Child-process peak heap/RSS and production M6/cross-wave worker concurrency not measured."
+  ],
+  "qaTooling": {
+    "testedSha": "4ca1acd4438eaf66241aa946e42a60415eea1faa",
+    "command": "node scripts/verification/local-gate.mjs --run --groups tooling --jobs 2 --output .b3/verification/final-tooling",
+    "reportedCases": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "selectionStatus": "PASS",
+    "readiness": "INCOMPLETE_GROUPS_NOT_SELECTED",
+    "elapsedMs": 1522
+  },
+  "standaloneConformance": [
+    {
+      "kind": "target-tip",
+      "targetSha": "e30e09876124a6d9d4316237453deaacecfef857",
+      "exitCode": 1,
+      "expectedContractStatus": "FAIL",
+      "log": "/tmp/finalqa-final-tip-contract.log",
+      "logSha256": "4068d5bd0f82f5c705b9cbc0d6efaa128873fa7ad0b88d1a2e4c596b4be09d72",
+      "observed": {
+        "fixture": "SYNTHETIC-ONLY disposable Git repository",
+        "eventBase": "0b8952839326c0c9d5d5034273852a60bb793bda",
+        "eventHead": "a9e4f19c0851f71e3a02fda88ea526bbe9b827b1",
+        "liveMain": "cef637ec9673d1c61e8449479877e9d241d8bcf1",
+        "baseAdoptionSha256": "2c7f680b938c753998f92ba4076fb7014785dd45ed15fa31ec770f154f4dff0d",
+        "liveAdoptionSha256": "c0729a954cba5d0ef80b62a74a4034830bea0cb165f16545076a295412b2687f",
+        "recordsDiffer": true,
+        "exitCode": 0,
+        "stdout": "attestation enforcement ACTIVE (base 0b8952839326c0c9d5d5034273852a60bb793bda): PASSED (0 problem(s)); revision 3.1 adopted at base; validation publishes nothing",
+        "stderr": ""
+      }
+    },
+    {
+      "kind": "policy-history",
+      "targetSha": "e30e09876124a6d9d4316237453deaacecfef857",
+      "exitCode": 1,
+      "expectedContractStatus": "FAIL",
+      "log": "/tmp/finalqa-final-history-contract.log",
+      "logSha256": "fa6e223e350e5ad966b943c03c4e46e9311708082ed4beb8572ea053eecada8f"
+    },
+    {
+      "kind": "merge-content",
+      "targetSha": "5b364ac0b48bdf3841551a6456f2349a416c53ed",
+      "exitCode": 1,
+      "expectedContractStatus": "FAIL",
+      "log": "/tmp/finalqa-final-merge-contract.log",
+      "logSha256": "5ac5d247ef0ee57049c48ba8df839ce40887fc7baf215ec603de790a82fc5e4d",
+      "observed": {
+        "fixture": "SYNTHETIC structural merge counterexample; no signature/owner authorization verified",
+        "reviewedSha": "5b364ac0b48bdf3841551a6456f2349a416c53ed",
+        "parentMatches": true,
+        "pathListsMatch": true,
+        "paths": [
+          "control.txt"
+        ],
+        "expectedTree": "0f6d89e7d6a412284427208493ba524c415dc21c",
+        "actualMergeTree": "49b1de83c5228296d2e0abe9033578d005f6c677",
+        "treeMatches": false
+      }
+    }
+  ],
+  "laterMainDelta": {
+    "sha": "a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7",
+    "status": "FOLLOWUP_IN_PROGRESS_NOT_COVERED_BY_THIS_FULL_RUN",
+    "changes": "Merged M6 successor #323 and revised #320 f171c71c; no new full-main claim"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "M3-D1-D6.adoption.proposed",
+  "schema": "b3.owner-adoption-proposal/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "preparedBy": "Lead A (AI, Claude Opus 5.5, claude-opus-5-5). This file is a proposal prepared for the owner. It is not an adoption, approval, review, signature or authorization. It is never edited into an adoption: the owner records a separate, self-identifying adoption record.",
+  "requiredAuthentication": {
+    "rule": "OA-1 owner authentication of decisions (proposed in PR #320; docs/planning/OD_M1_FINAL_DECISIONS.md on branch claude/m1-d2-d4-d5-decisions)",
+    "requirement": "The adoption counts only if every commit carrying it is signed with an owner-held SSH or GPG key registered to the owner account and GitHub reports verification.verified: true with reason \"valid\" (S/MIME excluded). Until OA-0/OA-1 are in place no adoption can be shown to be the owner's, so none of these decisions can activate.",
+    "status": "OA-1 itself is not adopted at the time of writing"
+  },
+  "decisionRef": {
+    "spec": "docs/planning/m3-domain-decisions.v1.json",
+    "specSha256AtPreparation": "33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad",
+    "decisionId": "M3-DFR-D1D6/1",
+    "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md",
+    "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md"
+  },
+  "ownerSection": {
+    "completedBy": "OWNER_ONLY",
+    "fieldsTheOwnerAdds": [
+      "decision (ADOPT | ADOPT_WITH_CHANGES | DECLINE)",
+      "owner identity",
+      "date",
+      "the commit and spec SHA-256 actually reviewed",
+      "answers to ownerQuestions"
+    ],
+    "note": "No owner value is present in this proposal. The owner records the adoption in a record that names itself as the adoption."
+  },
+  "ownerMustAuthenticate": [
+    {
+      "item": "Brightness profile",
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "profileId": "w2-iztro-juan2",
+      "version": 1,
+      "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555"
+    },
+    {
+      "item": "J2 text",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "item": "Display table (D-6)",
+      "path": "backend/src/data/starStatus.json",
+      "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+    },
+    {
+      "item": "Contested cells (BR-CONTEST/1)",
+      "value": [
+        {
+          "star": "thien_luong",
+          "branch": "申",
+          "candidates": [
+            {
+              "grade": "陷地",
+              "line": 338
+            },
+            {
+              "grade": "入廟",
+              "line": 341,
+              "reading": "M3W2A-341-READING/GRADE_TEMPLE"
+            }
+          ]
+        },
+        {
+          "star": "thai_am",
+          "branch": "酉",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": 258
+            },
+            {
+              "grade": "得地",
+              "line": 260
+            }
+          ]
+        },
+        {
+          "star": "thai_am",
+          "branch": "戌",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": 258
+            },
+            {
+              "grade": "得地",
+              "line": 260
+            }
+          ]
+        },
+        {
+          "star": "thai_am",
+          "branch": "亥",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": 258
+            },
+            {
+              "grade": "得地",
+              "line": 260
+            }
+          ]
+        },
+        {
+          "star": "tham_lang",
+          "branch": "辰",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": "profile table"
+            },
+            {
+              "grade": "廟",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            },
+            {
+              "grade": "旺",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            }
+          ]
+        },
+        {
+          "star": "tham_lang",
+          "branch": "戌",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": "profile table"
+            },
+            {
+              "grade": "廟",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            },
+            {
+              "grade": "旺",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            }
+          ]
+        },
+        {
+          "star": "tham_lang",
+          "branch": "丑",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": "profile table"
+            },
+            {
+              "grade": "廟",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            },
+            {
+              "grade": "旺",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            }
+          ]
+        },
+        {
+          "star": "tham_lang",
+          "branch": "未",
+          "candidates": [
+            {
+              "grade": "入廟",
+              "line": "profile table"
+            },
+            {
+              "grade": "廟",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            },
+            {
+              "grade": "旺",
+              "line": 282,
+              "reading": "四墓貪狼廟旺宮: 廟旺 as the set {廟, 旺}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "statements": [
+    "S1: OD-D1-D6 §6 items 1–6 are adopted with A1′ (BR-CONTEST/1 including leaf agreement, which amends OD-D1-D6 §4 item 4 and MDC-D1-D6 §8 test 3) and A2.",
+    "S2: DN-GRADE is decided as COMBINED (MDC-D1-D6 §1.1), computed with DN-AGREE/1 (子 night, 午 day, all other hours UNRESOLVED), recorded through AM-DAY-NIGHT, with the stated high-latitude and clock-time residual.",
+    "S3: D6-B: the 14 chart grades are labelled \"theo Tân Biên\"; 8 unsourced rows show \"chưa có nguồn\"; every brightness-dependent reading names the J2 grade and source (BR-ATTRIBUTION/1).",
+    "S4: B10D18 and B4D08 are disclosed non-J2 variants: never decisive, shown as disputes where they would change a result."
+  ],
+  "ownerQuestions": [
+    "Name at least two reviewers who actually reviewed the table for the R6 approval record (decisionRef Q-BR-04, version, hash, INF-W2-FOLD-01 coverage)",
+    "State explicitly whether a registered AI reviewer may count toward R6 (this proposal presumes not)",
+    "Adopt the D-6 visible display change now or defer it"
+  ]
+}

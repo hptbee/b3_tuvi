@@ -1,0 +1,145 @@
+{
+  "schema": "b3.main-delta-qa/1",
+  "testedSha": "a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7",
+  "gitTree": "0e083ec294705c9d2b699af5ddc17f214137bd8a",
+  "clean": true,
+  "baselineFullTestedSha": "e30e09876124a6d9d4316237453deaacecfef857",
+  "scope": "Targeted latest-main M6 successor/isolation/compatibility delta; NOT a full backend PASS on this SHA",
+  "command": "Existing backend/scripts/runTests.mjs runPool(files,2)",
+  "exitCode": 0,
+  "files": [
+    {
+      "file": "test/m6SuccessorSecurity.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/m6Successor.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/m6EvidenceSecurity.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/m5P3Adapter.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/m5P3Security.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/m6Evidence.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/interpretationV3P3Runtime.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/independentCrossModuleTrust.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/interpretationV3PalaceDossiers.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/v3RuntimeSelection.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/apiPrivacy.integration.test.mjs",
+      "failed": false
+    },
+    {
+      "file": "test/interpretationV3WholeChart.test.mjs",
+      "failed": false
+    }
+  ],
+  "counts": {
+    "tests": 87,
+    "pass": 87,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "checks": {
+    "ledger": {
+      "status": "PASS",
+      "base": "a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7"
+    },
+    "v3Release": {
+      "status": "PASS",
+      "released": 0,
+      "withheld": 4
+    },
+    "docsLinks": {
+      "status": "PASS",
+      "markdownFiles": 1325
+    },
+    "research": {
+      "status": "BASELINE_BLOCKED",
+      "actualExitCode": 1,
+      "knownFrozenPins": 3
+    },
+    "hosted": "NOT_RUN_PENDING_QUOTA"
+  },
+  "changedFilesSinceFullBaseline": [
+    "backend/scripts/benchmarkM6Successor.mjs",
+    "backend/scripts/runTests.mjs",
+    "backend/src/knowledge/semantics/m6Successor/attribution.js",
+    "backend/src/knowledge/semantics/m6Successor/contract.v2.schema.json",
+    "backend/src/knowledge/semantics/m6Successor/index.js",
+    "backend/test/m5P3Security.test.mjs",
+    "backend/test/m6EvidenceSecurity.test.mjs",
+    "backend/test/m6Successor.test.mjs",
+    "backend/test/m6SuccessorSecurity.test.mjs",
+    "docs/engineering/M6_SUCCESSOR_HANDOFF.md",
+    "docs/engineering/TEST_FIXTURES.md",
+    "docs/engineering/audits/M6_SUCCESSOR_VERIFICATION_2026-10-31.md",
+    "docs/engineering/audits/m6-successor-benchmark-2026-10-31.json",
+    "docs/engineering/meta/DOCUMENTATION_INVENTORY.json",
+    "docs/planning/D2_FORMATION_AUTHORITY_CONTRACT.md",
+    "docs/planning/D4_SYNTHESIS_METHOD_CONTRACT.md",
+    "docs/planning/D5_VO_CHINH_DIEU_CONTRACT.md",
+    "docs/planning/OD_M1_FINAL_DECISIONS.md",
+    "docs/planning/OD_RESEARCH_FREEZE_EOL_OWNER_RUNBOOK.md",
+    "docs/planning/d2-d4-d5-contracts.v1.json"
+  ],
+  "sourceHashes": {
+    "backend/package-lock.json": "2d2f1933d8e34c7c2eda94148992bbb6d3a9e1a6913fc711066af2c54aa49375",
+    "backend/scripts/runTests.mjs": "437f07255a997a5bbb4a0ce1adec8bd16cc2d0cd7631dd214139f52601b20b46",
+    "backend/src/knowledge/semantics/m6Successor/index.js": "5031d6a74efe8504898ab6609f5e9f5a433526caebf9d68c7b381818453f16a5",
+    "backend/src/knowledge/semantics/m6Successor/attribution.js": "bcddfd6d1d84fc32409ed82fc67016665e8884491ab1e4a94769a9082ad1750e",
+    "backend/src/knowledge/semantics/m6Successor/contract.v2.schema.json": "097864fe1b0d466a6f74dd540d84bb12b9e424a677a953782b7150f99430525e"
+  },
+  "logs": [
+    {
+      "path": "/tmp/finalqa-a085-focused.log",
+      "sha256": "b7c6b8f774226ea8a4abefc2f713c856db60fc1e194544f17e171e1f5a8b6394"
+    },
+    {
+      "path": "/tmp/finalqa-a085-ledger.log",
+      "sha256": "66a8b453595987130949bc746e5cb7a98d04fe7480a6888a0a944176d772f00c"
+    },
+    {
+      "path": "/tmp/finalqa-a085-v3.log",
+      "sha256": "b2157f228c1af95c5eb4608e7c6eb6058d276af444b8ea9221c9a405d7e1363a"
+    },
+    {
+      "path": "/tmp/finalqa-a085-docs.log",
+      "sha256": "30c95f8eb7d46b40e09bbd9ad1a4a808d36ae6258a672422c1d4054f5d705c56"
+    },
+    {
+      "path": "/tmp/finalqa-a085-research.log",
+      "sha256": "a8c1ea466dc19356c679baf96afd35653a120f83ae9964f342f39a5770dc9a90"
+    }
+  ],
+  "limits": [
+    "No repeat benchmark; Codex P owns M6 performance.",
+    "No frontend or public contract change; no E2E.",
+    "Existing 119-unit M6 and new successor are separate private APIs."
+  ]
+}
