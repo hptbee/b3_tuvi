@@ -4,10 +4,10 @@
 
 **Later-main delta:** main advanced to `a085cfe3c63dfbc9517a87724e69ce5f9c8a4bb7`
 after this run, merging M6 successor #323 and revised #320 at `f171c71c`. Follow-up
-QA is in progress. This full PASS applies only to `e30e098`; it does not certify
+[Completed follow-up QA](FINAL_INTEGRATION_DELTA_QA_2026-10-31.md) records the separate latest-main delta and local integration run. This full PASS applies only to `e30e098`; it does not certify
 the successor or new incoming #324/#325/#326. Findings below against #320
 `5b364ac0` are historical: the revised merge-tree check fixes that counterexample;
-the remaining findings and expanded audit scope are being rechecked separately.
+the remaining findings and expanded audit scope are documented in that follow-up.
 
 The full canonical backend command passed once on clean merged main
 `e30e09876124a6d9d4316237453deaacecfef857`: **212 unit +54 integration registrations,
