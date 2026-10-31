@@ -5,14 +5,18 @@ import { validateInterpretationUnit } from './validate.js';
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const reference = 'v3-domain-rulings-p1';
+/** The per-unit reviewed packet slice the migration compiler validates against. Shared with the offline overlay verifier. */
+export function migrationPacket(d, origin, row) {
+    return { nodeOrigins: { units: [origin] }, conventions: d.conventions, relations: d.relations,
+        specs: { sources: d.specs.sources }, migrationRegister: { rows: [row] } };
+}
 export function compileMigrationUnit(row, source, inputs) {
     if (row.family !== 'contextual') return { unit: null, validation: null,
         blockers: ['ATOMIC_STATEMENT_MAPPING_NOT_REVIEWED', ...(['star-library-v2', 'supporting-stars-v1'].includes(row.family)
             ? ['THEME_LEVEL_UNIT_IDENTITIES_AND_VALENCE_DOMAINS_UNMAPPED'] : ['CONDITION_NODE_ORIGINS_NOT_REVIEWED', 'ATOMIC_VALENCE_DOMAINS_UNMAPPED'])], unresolvedFields: [] };
     const d = inputs.documents;
     const origin = d.nodeOrigins.units.find(u => u.unit === row.unit);
-    const packet = { nodeOrigins: { units: [origin] }, conventions: d.conventions, relations: d.relations,
-        specs: { sources: d.specs.sources }, migrationRegister: { rows: [row] } };
+    const packet = migrationPacket(d, origin, row);
     const blockers = [], unresolvedFields = ['statement.sourceStrength'];
     if (origin.nodes.some(n => n.conventions.includes('TREE-LIMIT') || n.withinConventions?.includes('TREE-LIMIT'))) blockers.push('ORIGINAL_FULL_TREE_UNAVAILABLE');
     if (!row.inProfile) blockers.push('SPEC_ONLY_NOT_EVALUABLE');

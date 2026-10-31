@@ -6,7 +6,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const relationId = index => `REL-${String(index + 1).padStart(4, '0')}`;
 const reference = 'v3-domain-rulings-p1';
 
-export function reviewedUnitChecks(unit, packet, errors) {
+export function reviewedUnitChecks(unit, packet, errors, { pins = true } = {}) {
     if (!packet || typeof packet !== 'object' || Array.isArray(packet)
         || !Array.isArray(packet.nodeOrigins?.units) || !Array.isArray(packet.conventions?.conventions)
         || !Array.isArray(packet.relations?.relations) || !packet.specs?.sources
@@ -20,7 +20,7 @@ export function reviewedUnitChecks(unit, packet, errors) {
         return;
     }
     const row = rows[0];
-    const integrity = validateReviewedPacket(packet);
+    const integrity = validateReviewedPacket(packet, { pins });
     if (!integrity.valid) { errors.push(...integrity.errors); return; }
     const origin = packet.nodeOrigins.units.find(r => r.unit === unit.unitId);
     const expectedSources = Object.values(origin?.evidence ?? {}).map(e => {

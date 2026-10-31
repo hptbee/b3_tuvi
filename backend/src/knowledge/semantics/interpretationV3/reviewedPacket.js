@@ -96,15 +96,23 @@ export function validateReviewedTree(unit, side, tree, packet) {
     catch (e) { return { valid: false, errors: [{ path: `/${side}`, code: e.code ?? 'INVALID_REGISTRY', message: e.message }] }; }
 }
 
-export function validateReviewedPacket(input) {
+/** Capability token for the offline structure-only mode. Only wave2Reconciliation.js and tests may reference it (enforced by a test); production paths always pin. */
+export const OFFLINE_NO_PINS = Symbol('b3.offline-no-pins');
+export function validateReviewedPacket(input, { pins: pinMode = true } = {}) {
+    if (pinMode !== true && pinMode !== OFFLINE_NO_PINS) return { valid: false, errors: [{ path: '/', code: 'PINS_BYPASS_NOT_PERMITTED', message: 'Only the offline capability token may skip pin comparison.' }] };
+    const checkPins = pinMode === true;
     try {
         const p = plain(input), keys = new Set();
         // These are reviewed research pins, not source authentication or a human decision.
         // A new domain packet requires an explicit compatibility review and a new pin version.
-        if (reviewedDigest(p.conventions) !== pins.conventions || reviewedDigest(p.relations) !== pins.relations
-            || reviewedDigest(p.specs.sources) !== pins.sources) fail('INVALID_REGISTRY', 'Reviewed conventions, relations or source bindings differ from the merged packet.');
-        for (const u of p.nodeOrigins.units) if (reviewedDigest(u) !== pins.units[u.unit]) fail('INVALID_NODE_MAPPING', 'Reviewed node registry differs from the merged unit record.');
-        for (const r of p.migrationRegister?.rows ?? []) if (reviewedDigest(r) !== pins.register[r.unit]) fail('INVALID_REGISTRY', 'Migration-register row differs from the merged packet.');
+        // the OFFLINE_NO_PINS token is offline-only (patched overlays that cannot match the committed pins by construction): every
+        // structural check below still runs, only the digest comparison against the committed pin version is skipped.
+        if (checkPins) {
+            if (reviewedDigest(p.conventions) !== pins.conventions || reviewedDigest(p.relations) !== pins.relations
+                || reviewedDigest(p.specs.sources) !== pins.sources) fail('INVALID_REGISTRY', 'Reviewed conventions, relations or source bindings differ from the merged packet.');
+            for (const u of p.nodeOrigins.units) if (reviewedDigest(u) !== pins.units[u.unit]) fail('INVALID_NODE_MAPPING', 'Reviewed node registry differs from the merged unit record.');
+            for (const r of p.migrationRegister?.rows ?? []) if (reviewedDigest(r) !== pins.register[r.unit]) fail('INVALID_REGISTRY', 'Migration-register row differs from the merged packet.');
+        }
         for (const u of p.nodeOrigins.units) for (const n of u.nodes) {
             const key = `${u.unit}|${n.side}|${n.path}`;
             if (keys.has(key)) fail('AMBIGUOUS_NODE_MAPPING', 'Duplicate reviewed node identity.');

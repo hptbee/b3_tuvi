@@ -126,6 +126,11 @@ export function createP2IntegrationWithArchives(primaryHandles, archiveHandles =
     const archived = handles(archiveHandles, preparedP2Archive).map(h => ({...preparedP2Archive(h), handle:null}));
     return register([...primary, ...archived], handles(contextHandles), WAVE2_EVIDENCE_LIMITS);
 }
+/** Read-only member list for the cross-registry planner. Handles stay opaque; no registry can be created or widened through it. */
+export function p2RegistryMembers(handle) {
+    const registry = registries.get(handle); if (!registry) fail('P2_UNREGISTERED_INTEGRATION');
+    return freeze({registryId: registry.registryId, handles: [...registry.handles], recordCount: registry.records.length});
+}
 export function p2IntegrationUnits(handle) {
     const registry = registries.get(handle); if (!registry) fail('P2_UNREGISTERED_INTEGRATION');
     return registry.records;

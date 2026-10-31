@@ -18,6 +18,8 @@
 
 `interpretationV3Wave2Reconciliation.test.mjs`: read-only reconciliation of the 80 existing Tử Vi/Thiên Đồng/Thiên Phủ Mệnh candidates against the frozen inventory (hash and pointer preconditions, 54/1/25 confirmations), in-memory RFC 6902 overlays F1–F5 with literal handoff parity casts (F5 reported as a blocked research item), and cross-cell anchor guards. Patch/op/input-hash mutations are synthetic. No overlay is applied to runtime; no release authorization.
 
+`interpretationV3CrossWave.test.mjs`: bounded cross-registry (Wave 1 + Wave 2, 610 handles) Rule E evaluation by relation components. Reuses the existing ENGINE_CAST witnesses (386 + 1,051) with exact equality against the per-registry path; relation-shape, identity, wrong-chart/revision, unknown-operand and large-payload cases are synthetic planner inputs. No new interpretation outcome, no release authorization.
+
 `interpretationV3Wave2.integration.test.mjs`: Wave2 research stays private behind the actual public gateway; existing V3 candidates withheld. No release authorization.
 
 `interpretationV3P2Integration.test.mjs`: source-comparative ENGINE_CAST checks reuse six frozen P2 cast witnesses plus two explicit J2:691 cohost controls. Eight casts cover six units, not independently certified natal formulas; uncovered units and status axes remain UNVERIFIED/PARTIAL. Registry, AST, source, identity, missing-input, peer and size mutations are synthetic engineering controls, not new interpretation evidence.

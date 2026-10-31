@@ -1,0 +1,173 @@
+// Bounded, deterministic cross-registry Rule E evaluation. Private, read-only, no publication or interpretation authority.
+//
+// Why this is safe without a unified evaluator or a larger batch bound:
+//   evaluateV3Batch resolves a unit's peers ONLY through that unit's own pinned relations (data.relations) and only against units
+//   present in the same batch. Peer lookup never ranges over the whole batch, so the batch is semantically the union of its
+//   relation-connected components. Evaluating every connected component of the cross-registry relation graph as ONE batch is
+//   therefore identical to a single global batch, while each call stays inside the existing 512-handle bound. Registries (Wave 1,
+//   Wave 2, legacy context) are only a storage partition; a relation that crosses registries is evaluated with its real peer here
+//   instead of being treated as a missing encoding.
+// External peers (literal absence guards) are partition-independent by construction: they are never replaced by another unit's
+// evaluation, wherever that unit lives. Cross-wave resolutions of such externals are reported as disclosure only.
+//
+// Not implemented on purpose (still guarded, each needs a separate reviewed decision):
+//   - Resolving an external peer to the unit it "resolvesTo" in another wave. Today the packet's literal absence guard is the whole
+//     evaluation; substituting a unit's own result would change applicability semantics (it is reported as disclosure only).
+//   - REPLACES_RIGHT relations (REPLACEMENT_REQUIRES_REVIEWED_HISTORY_CONTRACT) and any relation shape that is conflicting or asymmetric.
+//   - A relation component larger than the 512-handle batch bound, more than 8 registries or 2048 units: refused, never truncated.
+//   - Per-chart caching or a public/route surface: results are recomputed per call and carry publication WITHHELD.
+import {inspectPreparedP2Unit, inspectV3Chart, evaluateV3Batch} from './applicability.js';
+import {p2RegistryMembers} from './p2Integration.js';
+import {reviewedDigest} from './reviewedPacket.js';
+
+export const CROSS_WAVE_SCHEMA = 'b3.p2-cross-wave-evidence/1';
+export const CROSS_WAVE_LIMITS = Object.freeze({registries: 8, units: 2048, batch: 512, edges: 8192});
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const freeze = value => {if (value && typeof value === 'object' && !Object.isFrozen(value)) {Object.values(value).forEach(freeze); Object.freeze(value);} return value;};
+const fail = code => {throw Error(code);};
+const pairKey = (a, b) => a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`;
+
+/**
+ * Pure planner. members: [{unitId, registryId, handle, relations:[{id,left,right,type,status,peerEffect,anchors}]}].
+ * Fails closed on duplicate/conflicting identities, conflicting or asymmetric relations, replacement semantics and oversized components.
+ */
+export function planCrossWave(members) {
+    const errors = [], error = (code, detail = {}) => errors.push({code, ...detail});
+    if (!Array.isArray(members)) return freeze({valid: false, errors: [{code: 'CROSS_WAVE_INVALID_MEMBERS'}], components: [], stats: {}});
+    if (members.length > CROSS_WAVE_LIMITS.units * CROSS_WAVE_LIMITS.registries) return freeze({valid: false, errors: [{code: 'CROSS_WAVE_UNIT_LIMIT'}], components: [], stats: {}});
+    // 1. identity pool: one handle per unit id; the SAME handle in several registries is one unit (shared source), never two.
+    const pool = new Map();
+    for (const member of members) {
+        if (!member || typeof member.unitId !== 'string' || !member.unitId || !member.handle || typeof member.registryId !== 'string' || !Array.isArray(member.relations)) {
+            error('CROSS_WAVE_INVALID_MEMBER'); continue;
+        }
+        const known = pool.get(member.unitId);
+        if (!known) pool.set(member.unitId, {unitId: member.unitId, handle: member.handle, registryIds: new Set([member.registryId]), relations: member.relations});
+        else if (known.handle !== member.handle) error('CROSS_WAVE_CONFLICTING_UNIT_ID', {unitId: member.unitId});
+        else known.registryIds.add(member.registryId);
+    }
+    if (pool.size > CROSS_WAVE_LIMITS.units) error('CROSS_WAVE_UNIT_LIMIT');
+    // 2. relation graph over the pool, one record per unordered pair.
+    const pairs = new Map(), relationIds = new Map(), missing = [];
+    for (const unit of pool.values()) {
+        for (const relation of unit.relations) {
+            if (!relation || typeof relation.left !== 'string' || typeof relation.right !== 'string' || ![relation.left, relation.right].includes(unit.unitId) || relation.left === relation.right) {
+                error('CROSS_WAVE_RELATION_FOREIGN', {unitId: unit.unitId, relationId: relation?.id ?? null}); continue;
+            }
+            if (relation.peerEffect === 'REPLACES_RIGHT') error('REPLACEMENT_REQUIRES_REVIEWED_HISTORY_CONTRACT', {unitId: unit.unitId, relationId: relation.id ?? null});
+            const key = pairKey(relation.left, relation.right);
+            const side = {effect: relation.peerEffect, status: relation.status ?? null, type: relation.type ?? null, left: relation.left, right: relation.right, palace: relation.anchors?.functionPalace ?? null};
+            const slot = pairs.get(key) ?? {left: relation.left, right: relation.right, declaredBy: new Set(), shapes: new Map(), ids: new Set()};
+            slot.declaredBy.add(unit.unitId); slot.ids.add(relation.id ?? null);
+            slot.shapes.set(JSON.stringify([side.effect, side.status, side.type, side.palace, side.left, side.right]), side);
+            pairs.set(key, slot);
+            if (relation.id != null) {
+                if (relationIds.has(relation.id) && relationIds.get(relation.id) !== key) error('CROSS_WAVE_RELATION_ID_COLLISION', {relationId: relation.id});
+                relationIds.set(relation.id, key);
+            }
+        }
+    }
+    if (pairs.size > CROSS_WAVE_LIMITS.edges) error('CROSS_WAVE_EDGE_LIMIT');
+    const parent = new Map([...pool.keys()].map(id => [id, id]));
+    const find = id => {while (parent.get(id) !== id) {parent.set(id, parent.get(parent.get(id))); id = parent.get(id);} return id;};
+    const crossRegistry = [];
+    for (const [key, slot] of [...pairs].sort(([a], [b]) => compare(a, b))) {
+        const a = pool.get(slot.left), b = pool.get(slot.right);
+        if (slot.shapes.size > 1) error('CROSS_WAVE_RELATION_CONFLICT', {left: slot.left, right: slot.right});
+        if (!a || !b) {for (const id of slot.declaredBy) missing.push({unitId: id, peerId: id === slot.left ? slot.right : slot.left, relationIds: [...slot.ids].sort()}); continue;}
+        // Both endpoints are present: both must declare the relation, otherwise the batch would apply it to one side only.
+        if (slot.declaredBy.size !== 2) error('CROSS_WAVE_RELATION_ASYMMETRIC', {left: slot.left, right: slot.right});
+        const ra = find(slot.left), rb = find(slot.right);
+        if (ra !== rb) parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb);
+        if (![...a.registryIds].some(id => b.registryIds.has(id))) crossRegistry.push({left: slot.left, right: slot.right, leftRegistries: [...a.registryIds].sort(), rightRegistries: [...b.registryIds].sort(), relationIds: [...slot.ids].sort()});
+    }
+    const groups = new Map();
+    for (const id of [...pool.keys()].sort(compare)) {const root = find(id); (groups.get(root) ?? groups.set(root, []).get(root)).push(id);}
+    const components = [...groups.values()].map(unitIds => ({unitIds, size: unitIds.length})).sort((x, y) => compare(x.unitIds[0], y.unitIds[0]));
+    for (const c of components) if (c.size > CROSS_WAVE_LIMITS.batch) error('CROSS_WAVE_COMPONENT_LIMIT', {size: c.size, first: c.unitIds[0]});
+    const multi = [...pool.values()].filter(u => u.registryIds.size > 1).map(u => ({unitId: u.unitId, registryIds: [...u.registryIds].sort()})).sort((x, y) => compare(x.unitId, y.unitId));
+    return freeze({valid: errors.length === 0, errors, components,
+        units: [...pool.values()].sort((x, y) => compare(x.unitId, y.unitId)).map(u => ({unitId: u.unitId, registryIds: [...u.registryIds].sort(), handle: u.handle})),
+        crossRegistryEdges: crossRegistry, missingPeers: missing.sort((x, y) => compare(x.unitId + x.peerId, y.unitId + y.peerId)), multiRegistryUnits: multi,
+        stats: {units: pool.size, relations: pairs.size, components: components.length, largestComponent: Math.max(0, ...components.map(c => c.size)),
+            crossRegistryEdges: crossRegistry.length, missingPeers: missing.length, multiRegistryUnits: multi.length}});
+}
+
+function planRegistries(registryHandles) {
+    if (!Array.isArray(registryHandles) || registryHandles.length < 1 || registryHandles.length > CROSS_WAVE_LIMITS.registries
+        || new Set(registryHandles).size !== registryHandles.length) fail('CROSS_WAVE_INVALID_REGISTRY_LIST');
+    const registries = registryHandles.map(h => p2RegistryMembers(h)); // throws P2_UNREGISTERED_INTEGRATION for anything else
+    if (new Set(registries.map(r => r.registryId)).size !== registries.length) fail('CROSS_WAVE_DUPLICATE_REGISTRY');
+    const members = registries.flatMap(registry => registry.handles.map(handle => {
+        const data = inspectPreparedP2Unit(handle); if (!data) fail('P2_UNPREPARED_UNIT');
+        return {unitId: data.unit.unitId, registryId: registry.registryId, handle, relations: data.relations};
+    }));
+    return {registries, plan: planCrossWave(members)};
+}
+
+function evaluateFull(registryHandles, chartHandle, expectedRevision) {
+    const context = inspectV3Chart(chartHandle); if (!context) fail('P2_UNPREPARED_INTEGRATION');
+    if (expectedRevision !== undefined && expectedRevision !== context.contextId) fail('CROSS_WAVE_REVISION_MISMATCH');
+    const {registries, plan} = planRegistries(registryHandles);
+    if (!plan.valid) return {context, registries, plan, valid: false, errors: plan.errors, results: new Map(), batches: 0};
+    const byId = new Map(plan.units.map(u => [u.unitId, u]));
+    // Deterministic packing of whole components into <=512-handle batches; packing never splits a component.
+    const bins = [];
+    for (const component of plan.components) {
+        const last = bins.at(-1);
+        if (last && last.size + component.size <= CROSS_WAVE_LIMITS.batch) {last.ids.push(...component.unitIds); last.size += component.size;}
+        else bins.push({ids: [...component.unitIds], size: component.size});
+    }
+    const results = new Map();
+    for (const bin of bins) {
+        const batch = evaluateV3Batch(bin.ids.map(id => byId.get(id).handle), chartHandle);
+        if (!batch.valid) return {context, registries, plan, valid: false, errors: batch.errors, results, batches: bins.length};
+        for (const row of batch.results) results.set(row.unitId, row);
+    }
+    return {context, registries, plan, valid: true, errors: [], results, batches: bins.length};
+}
+
+/** Compact, bounded cross-registry evidence. Registry membership and evaluation order never affect any result. */
+export function evaluateP2CrossWave(registryHandles, chartHandle, {expectedRevision} = {}) {
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision);
+    const {plan, context} = run;
+    const head = {schemaVersion: CROSS_WAVE_SCHEMA, valid: run.valid, errors: run.errors, method: 'NONE', publication: 'WITHHELD',
+        registryIds: run.registries.map(r => r.registryId).sort(), calculationRevision: context.contextId, chartRef: context.chartRef};
+    if (!run.valid) return freeze({...head, units: {}, plan: {stats: plan.stats ?? {}}});
+    const units = {}, externalCrossWave = [];
+    for (const u of plan.units) {
+        const row = run.results.get(u.unitId);
+        units[u.unitId] = {registryIds: u.registryIds, result: row.result, intrinsicResult: row.intrinsicResult, errors: row.errors.map(e => e.code),
+            peers: row.peers.map(p => ({relationId: p.relationId, unitId: p.unitId, result: p.result, availability: p.availability, live: p.live, peerEffect: p.peerEffect}))};
+        for (const peer of row.peers) {
+            const resolves = peer.relation.externalIdentity?.resolvesTo;
+            if (resolves?.length) externalCrossWave.push({unitId: u.unitId, relationId: peer.relationId, externalPeer: peer.unitId, effect: 'LITERAL_ABSENCE_GUARD_ONLY',
+                resolvesTo: resolves.map(id => ({id, registryIds: byRegistry(plan, id), evaluatedResult: run.results.get(id)?.result ?? null}))});
+        }
+    }
+    return freeze({...head, units, batches: run.batches,
+        plan: {stats: plan.stats, crossRegistryEdges: plan.crossRegistryEdges, missingPeers: plan.missingPeers, multiRegistryUnits: plan.multiRegistryUnits, externalCrossWave}});
+}
+const byRegistry = (plan, id) => plan.units.find(u => u.unitId === id)?.registryIds ?? [];
+
+/**
+ * Proof obligation as an executable check: every registry evaluated ALONE (the existing path) must give, for each of its units, the same
+ * full applicability outcome (digest over result, peers, traces and errors) as the cross-registry evaluation. A difference means a
+ * relation crosses registries and the per-registry result had to treat a real peer as a missing encoding.
+ */
+export function verifyCrossWavePartitionIndependence(registryHandles, chartHandle) {
+    const run = evaluateFull(registryHandles, chartHandle);
+    if (!run.valid) return freeze({valid: false, equal: false, errors: run.errors, differences: []});
+    const differences = [];
+    let compared = 0;
+    for (const [index, registry] of run.registries.entries()) {
+        const alone = evaluateV3Batch(registry.handles, chartHandle);
+        if (!alone.valid) return freeze({valid: false, equal: false, errors: alone.errors, differences});
+        for (const row of alone.results) {
+            compared++;
+            const unified = run.results.get(row.unitId);
+            if (reviewedDigest(row) !== reviewedDigest(unified)) differences.push({unitId: row.unitId, registryId: registry.registryId, registryIndex: index, registryResult: row.result, crossWaveResult: unified.result, outcomeChanged: row.result !== unified.result});
+        }
+    }
+    return freeze({valid: true, equal: differences.length === 0, outcomeEqual: !differences.some(d => d.outcomeChanged), errors: [], compared, differences, stats: run.plan.stats});
+}
