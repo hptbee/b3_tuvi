@@ -93,16 +93,22 @@ gh api repos/hptbee/b3_tuvi/commits/$MERGE --jq '{v:.commit.verification.verifie
 #   required: v=true, r="valid", committer="noreply@github.com" (web-flow). A hand-made merge pushed by any other identity fails.
 # recompute the merge from its parents (needs merge-tree --write-tree, available since 2.38) and compare trees: any difference is content not produced by merging the two parents
 test "$(git merge-tree --write-tree $MERGE^1 $MERGE^2)" = "$(git rev-parse $MERGE^{tree})" || echo "MERGE CONTENT MISMATCH"
-# and the PR's own change must be byte-identical whether seen from its base or through the merge
+# and the PR's own change must be byte-identical whether seen from its base or through the merge.
+# Fail-closed false positive: if main changed the same files after BASE, the two diffs differ although nothing was smuggled.
+# Then rebase the PR onto current main, re-sign, and re-run (a)-(b); never accept a mismatch by inspection alone.
 diff <(git diff $BASE $HEAD) <(git diff $MERGE^1 $MERGE -- $(git diff --name-only $BASE $HEAD)) || echo "PR CHANGE ALTERED IN MERGE"
 # (c) post-merge audit of main (needed on Free: nothing prevents direct pushes)
 # history rewrite: the owner keeps the last audited main sha (KNOWN_GOOD) outside the repository and the agent host
 git fetch origin && git merge-base --is-ancestor $KNOWN_GOOD origin/main || echo "MAIN HISTORY REWRITTEN (force-push)"
 # every first-parent commit since KNOWN_GOOD that touches a trust-root path must be an owner-signed commit or a web-flow merge whose ^2 passed (a)-(b)
 git log --first-parent --format='%H %G? %GF %ce %an' $KNOWN_GOOD..origin/main -- \
-  .github/CODEOWNERS .github/workflows .github/scripts scripts/release scripts/research/*.mjs \
+  .github/CODEOWNERS .github/workflows .github/scripts scripts/release ':(glob)scripts/research/*.mjs' \
   scripts/research/research-ci.config.json scripts/research/frozen-research-manifest.json \
-  backend/src/knowledge/attestation docs/knowledge/releases/policy-adoptions docs/tuvi/RELEASE_GOVERNANCE_V2.md
+  backend/src/knowledge/attestation docs/knowledge/releases/policy-adoptions docs/tuvi/RELEASE_GOVERNANCE_V2.md \
+  backend/src/knowledge/semantics/domainContracts/authority.js docs/planning/adoption
+# the pathspec glob is quoted so git, not bash, expands it (new .mjs files are included)
+# authority.js holds TRUSTED_ADOPTION_RECORD_SHA256 (added by #325): adding or changing a pin there is itself an owner
+# decision and must be an OA-1 owner-signed commit; docs/planning/adoption/ holds future authentic adoption records
 # after a clean audit, record origin/main as the new KNOWN_GOOD (outside the repository)
 gh api users/hptbee/ssh_signing_keys --jq '.[] | {id, created_at, key}'   # compare with the out-of-band pinned key and its registration date
 ```
