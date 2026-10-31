@@ -26,6 +26,25 @@ export function profileSetIdentity() {
         distinctContents: new Set(set.map((x) => x[1])).size };
 }
 
+/**
+ * Cross-profile consistency (D3-AM1): the chart's own Hoa casting (natal.carriers, RUNTIME_ENGINE) must be exactly the RUNTIME_ENGINE
+ * member of the evaluated profile set for the natal stem: one carrier per slot, carried by the profile's star. Otherwise the profile
+ * product does not contain the chart actually cast, and nothing evaluated under L-10 can be determinate. Pure.
+ * Returns null (consistent) or 'TU_HOA_RUNTIME_CASTING_INCONSISTENT' / 'TU_HOA_RUNTIME_CASTING_UNKNOWN'.
+ */
+export function runtimeCastingProblem(natal) {
+    const stem = natal?.canIndex;
+    if (!validStem(stem) || !Array.isArray(natal?.carriers)) return 'TU_HOA_RUNTIME_CASTING_UNKNOWN';
+    for (const slot of TU_HOA_SLOTS) {
+        const rows = natal.carriers.filter((c) => c?.starId === slot);
+        if (rows.length !== 1 || typeof rows[0].sourceStarId !== 'string' || rows[0].status === 'unresolved') return 'TU_HOA_RUNTIME_CASTING_UNKNOWN';
+        let expected;
+        try { expected = tuHoaCarrier('RUNTIME_ENGINE', stem, slot); } catch { return 'TU_HOA_RUNTIME_CASTING_UNKNOWN'; }
+        if (rows[0].sourceStarId !== expected) return 'TU_HOA_RUNTIME_CASTING_INCONSISTENT';
+    }
+    return natal.carriers.every((c) => TU_HOA_SLOTS.includes(c?.starId)) ? null : 'TU_HOA_RUNTIME_CASTING_UNKNOWN';
+}
+
 const FIELDS = ['starId', 'star'];
 const LISTS = ['starIds', 'stars'];
 /** Hoa marker ids (catalog category tu_hoa) named by a leaf operand. */

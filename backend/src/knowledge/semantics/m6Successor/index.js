@@ -7,6 +7,7 @@ import {hourBranchIndex} from '../../../engine/hourBranch.js';
 import {castLocalChart,LOCAL_PROFILE} from '../interpretationV3/natalCast.js';
 import {prepareV3Chart,inspectPreparedP2Unit} from '../interpretationV3/applicability.js';
 import {p2RegistryMembers,p2IntegrationUnits} from '../interpretationV3/p2Integration.js';
+import {registeredP2Units} from '../interpretationV3/p2Corpus.js';
 import {loadP2Wave1} from '../interpretationV3/p2Wave1.js';
 import {loadP2Wave2} from '../interpretationV3/p2Wave2.js';
 import {evaluateP2CrossWave,CROSS_WAVE_SCHEMA} from '../interpretationV3/crossWave.js';
@@ -67,7 +68,11 @@ export function loadM6M3Source(){
         for(const record of p2IntegrationUnits(registry))if(record.kind==='SOURCE_BLOCKED')archives.push(record);
     }
     const revision=digest({schema:CROSS_WAVE_SCHEMA,units:[...pool].sort(([a],[b])=>compare(a,b)).map(([id,r])=>({id,digest:r.sourceDigest,registryIds:r.registryIds})),archives});
-    return mintSource('M3_CROSS_WAVE_V1',{registries,pool,archives,revision});
+    // Additive, read-only corpus identity facts (see inspectM6SuccessorCorpusBinding). Not part of the source revision.
+    const corpusHandles=new Map(w1.corpus.entries.filter(e=>e.handle).map(e=>[e.id,e.handle]));
+    const corpusBinding=freeze({corpusUnitsDigest:digest(registeredP2Units(w1.corpus)),
+        corpusHandleUnitIds:[...pool].filter(([id,r])=>corpusHandles.get(id)===r.handle).map(([id])=>id).sort(compare)});
+    return mintSource('M3_CROSS_WAVE_V1',{registries,pool,archives,revision,corpusBinding});
 }
 
 /** This status object is deliberately NOT a registered source capability. */
@@ -148,7 +153,7 @@ function legacyRecords(provider,chart){
                 passages:f.sources,status:f.applicability.result,sourceBound:f.sources.length>0,contradictions:f.disputes??[],
                 completeness:['LEGACY_SOURCE_SCOPED_FORMATION','FULL_M5_BINDING_NOT_IMPORTED']}));
     }
-    return {rows,revision:dto.context.sourceRevision,context:{schemaVersion:dto.schemaVersion,scope:'PINNED_P4_P5_LIBRARY',
+    return {rows,revision:dto.context.sourceRevision,unitsDigest:dto.context.sourceManifest.unitsDigest,context:{schemaVersion:dto.schemaVersion,scope:'PINNED_P4_P5_LIBRARY',
         crossPalaceOperands:dto.wholeChart.crossPalaceOperands,declaredRelationIds:dto.wholeChart.declaredRelationIds,
         disputeIds:dto.wholeChart.disputeIds,interactionReferences:Object.entries(dto.evidence.interactions).map(([id,r])=>({projectionId:id,sourceUnitId:r.sourceUnitId})),
         missingPrerequisites:dto.wholeChart.unresolvedPrerequisites}};
@@ -204,7 +209,9 @@ export function aggregateM6Successor(runtimeHandle,chartHandle){
     const context=freeze({chart:chart.identity,sourceRevision,software:runtime.software,authority,
         sources:values.map(v=>({kind:v.kind,sourceRevision:v.revision,context:v.context})),unifiedSource:pendingM6UnifiedSource()});
     const claims=indexed.records.map(r=>prepareClaimReference(r,context)),handle=Object.freeze({kind:'m6v2-evaluation'});
-    evaluations.set(handle,{runtime,chart,context,indexed,claims:freeze(claims),originals,
+    const corpusBinding=freeze({legacyUnitsDigest:values.find(v=>v.kind==='LEGACY_V1')?.unitsDigest??null,
+        m3:runtime.providers.find(p=>p.kind==='M3_CROSS_WAVE_V1')?.corpusBinding??null});
+    evaluations.set(handle,{runtime,chart,context,indexed,claims:freeze(claims),originals,corpusBinding,
         claimRows:new Map(claims.map((c,i)=>[c.evidenceId,indexed.records[i]]))});return handle;
 }
 
@@ -232,6 +239,18 @@ export function projectM6Successor(evaluationHandle){
         interpretation:null,method:'NONE',publication:'WITHHELD'};
     checkBytes(content);const dto=snapshot({...content,resultDigest:digest(content)});
     if(!check(dto))fail(`M6V2_OUTPUT_SCHEMA:${check.errors[0].instancePath}:${check.errors[0].keyword}`);return freeze(dto);
+}
+
+/**
+ * Additive read-only inspector for the private unified evidence successor (b3.private-unified-evidence/2).
+ * Returns corpus identity facts only: the legacy M6 pinned-corpus units digest and, for M3, the Wave1 corpus units digest
+ * plus the M3 unit ids whose registry member IS the pinned corpus entry's own prepared handle. It verifies nothing,
+ * registers nothing and never changes a projection; a mapping decision belongs to the consumer.
+ */
+export function inspectM6SuccessorCorpusBinding(evaluationHandle){
+    if(arguments.length!==1)fail('M6V2_OVERRIDES_FORBIDDEN');
+    const state=evaluations.get(evaluationHandle);if(!state)fail('M6V2_UNPREPARED_EVALUATION');
+    return state.corpusBinding;
 }
 
 /** Complete provider evidence is resolved by opaque provenance, not caller citation JSON. */

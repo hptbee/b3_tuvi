@@ -6,7 +6,7 @@ export {
 } from './contracts.js';
 export {
     ADOPTION_SCHEMA, PROPOSAL_SCHEMA, ADOPTION_KEYS, ADOPTION_PROBLEM, TRUSTED_ADOPTION_RECORD_SHA256, adoptionRecordProblems, decisionsForStatements,
-    resolveDomainContractAuthority, inspectAuthority, activeDecisions, authorityMode,
+    resolveDomainContractAuthority, inspectAuthority, activeDecisions, authorityMode, trustedBaseProblems, pinnedRecordShasInSource, AUTHORITY_SOURCE_PATH, OA1_VERIFIER_INTERFACE,
 } from './authority.js';
 export { loadDomainContractAuthority, fileReader, repositoryRoot } from './loadAuthority.js';
 export { BLOCKER_GROUPS, classifyBlocker, blockerCoverage, unitBlockerCoverage, groupDecision, withheldNamed } from './blockerGroups.js';

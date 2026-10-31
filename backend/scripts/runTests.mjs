@@ -31,10 +31,12 @@ export const unitTests = [
     'test/m6Evidence.test.mjs',
     'test/m6EvidenceSecurity.test.mjs',
     'test/unifiedEvidenceIsolation.test.mjs',
+    'test/unifiedEvidenceV2Contract.test.mjs',
     'test/unifiedEvidence.test.mjs',
     'test/finalUnifiedSecurity.test.mjs',
         'test/m6Successor.test.mjs',
     'test/m6SuccessorSecurity.test.mjs',
+    'test/performanceEquivalence.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
     'test/interpretationV3PalaceDossiers.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
@@ -47,6 +49,8 @@ export const unitTests = [
     'test/interpretationV3Wave2Reconciliation.test.mjs',
     'test/interpretationV3CrossWave.test.mjs',
     'test/domainContractsUnit.test.mjs',
+    'test/domainContractsD245.test.mjs',
+    'test/domainContractsTrust.test.mjs',
     'test/interpretationV3Peers.test.mjs',
     'test/interpretationV3Applicability.test.mjs',
     'test/interpretationV3M3Predicates.test.mjs',
@@ -239,6 +243,8 @@ export const serialTests = [
     'test/semanticHardening.test.mjs',
     'test/backendHardening.test.mjs',
     'test/perfSmoke.test.mjs',
+    // Asserts a 2 s budget for depth-200 reviewedDigest input; run alone to avoid sibling CPU contention.
+    'test/performanceEquivalence.test.mjs',
 ];
 
 export const integrationTests = [
@@ -296,7 +302,10 @@ export const integrationTests = [
     'test/b3CalendarRoutes.integration.test.mjs',
     'test/starRoutes.integration.test.mjs',
     'test/starKnowledgeAdapterMatrix.integration.test.mjs',
-    'test/supportingStarRoutes.integration.test.mjs'
+    'test/supportingStarRoutes.integration.test.mjs',
+    'test/unifiedEvidenceV2.test.mjs',
+    'test/unifiedEvidenceV2V1Compat.test.mjs',
+    'test/unifiedEvidenceV2Regression.test.mjs'
 ];
 
 const checks = [

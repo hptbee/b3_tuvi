@@ -1,0 +1,123 @@
+// D2-FORMATION-AUTHORITY/v1 (option D2-C/v1). INERT and structural only: no meaning, polarity, strength, grade, score or sentence exists
+// in any output, D2_NOT_ADOPTED is on every result, and no module in backend/src imports this file. Pure (no fs/env/clock/network).
+import { classifyApplicability } from '../interpretationV3/applicability.js';
+import { mergeReadings, capBySource, isPositive, kleeneOr } from '../formationsV3/status.js';
+import { INTERPRETATION_HOLD, PUBLICATION } from './d245Contracts.js';
+
+const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
+const isStr = (v) => typeof v === 'string' && v.length > 0;
+const uniq = (a) => [...new Set(a)];
+const M = 'MATCH', N = 'NO_MATCH', U = 'UNRESOLVED';
+
+// ---- D2-R1 definition identity ----------------------------------------------------------------------------------
+export const DEFINITION_IDENTITY_FIELDS = Object.freeze(['formationId', 'definitionId', 'sourceId', 'editionId', 'locator', 'passageDigest', 'definitionDigest']);
+
+export function definitionIdentity(def) {
+    const missing = DEFINITION_IDENTITY_FIELDS.filter((f) => !isStr(def?.[f]));
+    return deepFreeze({ ok: missing.length === 0, key: missing.length === 0 ? DEFINITION_IDENTITY_FIELDS.map((f) => def[f]).join('|') : null, missing });
+}
+/** Same definition only when all seven identity fields are equal. Never by name, alias or text. */
+export function sameDefinition(a, b) {
+    const ia = definitionIdentity(a), ib = definitionIdentity(b);
+    return ia.ok && ib.ok && DEFINITION_IDENTITY_FIELDS.every((f) => a[f] === b[f]);
+}
+
+/** D2-R2: research decision CONFLICT, formulaComparison CONFLICT, non-null readingRelation or an open dispute. */
+export function definitionDisputed(def) {
+    return def?.researchDecision === 'CONFLICT' || def?.formulaComparison === 'CONFLICT'
+        || (def?.readingRelation !== null && def?.readingRelation !== undefined)
+        || (Array.isArray(def?.openDisputes) && def.openDisputes.length > 0);
+}
+
+// ---- D2-R4 / D2-R5 per-reading status ---------------------------------------------------------------------------
+const tri = (s) => (s === M || s === N ? s : U);
+/**
+ * conditionStatus: MATCH|NO_MATCH|UNRESOLVED. exclusions: [{defined:boolean, status}]; an exclusion with defined !== true is UNRESOLVED whatever its status
+ * (its operand set, zone or star list is not defined in the source). qualifiers: [{status}]; consulted only when the base is APPLIES or UNRESOLVED.
+ */
+export function d2ReadingStatus({ conditionStatus, exclusions = [], qualifiers = [] } = {}) {
+    const reasonCodes = [];
+    const effective = exclusions.map((e) => (e?.defined === true ? tri(e.status) : U));
+    const undefinedPresent = exclusions.some((e) => e?.defined !== true);
+    const combined = effective.length ? kleeneOr(effective) : null;
+    const base = classifyApplicability(conditionStatus, combined);
+    let status = base;
+    if (undefinedPresent && conditionStatus !== N && base !== 'EXCLUDED' && base !== 'NOT_EVALUABLE') { status = 'UNRESOLVED'; reasonCodes.push('BREAKING_CONDITION_UNDEFINED'); }
+    if (status === 'DOES_NOT_APPLY') reasonCodes.push('CONDITION_NOT_MET');
+    if (status === 'EXCLUDED') reasonCodes.push('BREAKING_CONDITION_MET');
+    if (base === 'NOT_EVALUABLE') reasonCodes.push('INPUT_NOT_EVALUABLE');
+    if (status === 'UNRESOLVED' && !reasonCodes.length) reasonCodes.push('CONDITION_UNRESOLVED');
+    // D2-R5 (evaluate.js:92-102): consulted only on a base of APPLIES or UNRESOLVED; a qualifier can only lower to UNRESOLVED, never raise.
+    if (base === 'APPLIES' || base === 'UNRESOLVED') {
+        const q = qualifiers.map((x) => tri(x?.status));
+        if (q.includes(U)) reasonCodes.push('QUALIFIER_UNRESOLVED');
+        if (q.includes(M)) reasonCodes.push('QUALIFIER_EFFECT_REQUIRES_D2');
+        if (q.includes(U) || q.includes(M)) status = 'UNRESOLVED';
+    }
+    return deepFreeze({ status, reasonCodes: uniq(reasonCodes), qualifierEffect: 'NOT_AUTHORIZED' });
+}
+
+// ---- D2-R2 / R4 / R8 policy -------------------------------------------------------------------------------------
+export function applyD2Policy({ definition, readings = [], readingRelation = null, conventions = [], evidenceState, usage = 'source_bound' } = {}) {
+    const reasonCodes = ['D2_NOT_ADOPTED'];
+    const identity = definitionIdentity(definition);
+    let status;
+    // (a) merge readings exactly like formationsV3 mergeReadings: no winner.
+    if (!readings.length) { status = 'UNRESOLVED'; reasonCodes.push('NO_READINGS'); }
+    else {
+        const merged = mergeReadings(readings.map((r) => r.status), readingRelation ?? definition?.readingRelation ?? null);
+        status = merged.status; reasonCodes.push(...merged.reasonCodes);
+    }
+    // (b) conventions (as status.js mergeConventionOutcomes): a decisive unapproved one gives UNRESOLVED, but a CONTESTED reading merge stays
+    // CONTESTED (the declared contradiction is never hidden); a positive that depends on an approved decisive convention is APPLIES_UNDER_CONVENTION;
+    // non-decisive ones are disclosed.
+    const disclosedConventions = conventions.filter((c) => c?.decisive !== true).map((c) => c.id);
+    const decisive = conventions.filter((c) => c?.decisive === true);
+    for (const c of decisive) if (c.approved !== true) { reasonCodes.push(`CONVENTION_UNAPPROVED:${c.id}`); if (status !== 'CONTESTED') status = 'UNRESOLVED'; }
+    if (status === 'APPLIES' && decisive.length && decisive.every((c) => c.approved === true)) status = 'APPLIES_UNDER_CONVENTION';
+    // (c) source evidence (capBySource) and research decisions (D2-R8).
+    const capped = capBySource(status, evidenceState, usage);
+    status = capped.status; reasonCodes.push(...capped.reasonCodes);
+    if (['PASSAGE_NOT_LOCATED', 'CONFLICT', 'UNRESOLVED'].includes(definition?.researchDecision) && isPositive(status)) {
+        status = 'UNRESOLVED'; reasonCodes.push(definition.researchDecision === 'CONFLICT' ? 'DEFINITION_DISPUTE' : 'SOURCE_EVIDENCE_INCOMPLETE');
+    }
+    // (d) D2-R2: a disputed definition is never positive; negatives keep their status.
+    if (definitionDisputed(definition) && isPositive(status)) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_DISPUTE'); }
+    if (!identity.ok) { status = 'UNRESOLVED'; reasonCodes.push('DEFINITION_IDENTITY_INCOMPLETE'); }
+    // (e) gate: D-2 is not adopted, so no positive status is ever released.
+    const prospectiveStatus = status;
+    if (isPositive(status)) status = 'UNRESOLVED';
+    return deepFreeze({
+        status, prospectiveStatus, reasonCodes: uniq(reasonCodes), disclosedConventions, identity, structuralOnly: true,
+        meaning: null, polarity: null, strength: null, grade: null, score: null, sentence: null,
+        qualifierEffect: 'NOT_AUTHORIZED', interpretation: INTERPRETATION_HOLD, publication: PUBLICATION,
+        breakingEffect: 'STRUCTURAL_ONLY', runtimeFormulaChange: 'NOT_AUTHORIZED',
+    });
+}
+
+// ---- D2-R7 anchoring --------------------------------------------------------------------------------------------
+const BRANCH_LABELS = new Set(['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi', 'Tỵ', ...'子丑寅卯辰巳午未申酉戌亥']);
+const isBranchRef = (v) => typeof v === 'number' || (typeof v === 'string' && (v.startsWith('branch:') || BRANCH_LABELS.has(v.normalize('NFC'))));
+export function attachFormationToPalace({ result, functionId, anchors, via = 'ANCHOR' } = {}) {
+    const out = (o) => deepFreeze({ attached: false, matchedAnchor: null, reason: null, ...o });
+    if (via !== 'ANCHOR') return out({ reason: 'GEOMETRY_RELOCATION_REFUSED' });
+    if (typeof functionId !== 'string' || isBranchRef(functionId)) return out({ reason: 'BRANCH_NOT_FUNCTION_PALACE' });
+    if (!Array.isArray(anchors) || !anchors.includes(functionId)) return out({ reason: 'NOT_AN_ANCHOR' });
+    return out({ attached: true, matchedAnchor: functionId, functionId, status: result?.status ?? null });
+}
+
+// ---- D2-R6 peers ------------------------------------------------------------------------------------------------
+const refKey = (r) => (r?.kind === 'FormationRef' && isStr(r.definitionId) ? `F:${r.definitionId}` : r?.kind === 'StarUnitRef' && isStr(r.unitId) ? `S:${r.unitId}` : null);
+/** No flag can apply a relation here: every effect is NOT_APPLIED until an adopted Rule E contract is wired by a versioned change. */
+export function formationStarPeers({ formations = [], starUnits = [], relations = [] } = {}) {
+    const present = new Set([...formations.map((f) => (isStr(f?.definitionId) ? `F:${f.definitionId}` : null)), ...starUnits.map((s) => (isStr(s?.unitId) ? `S:${s.unitId}` : null))].filter(Boolean));
+    const kept = [], refused = [];
+    for (const rel of relations) {
+        const a = refKey(rel?.from), b = refKey(rel?.to);
+        if (!a || !b) { refused.push({ relation: structuredClone(rel ?? null), reason: 'RELATION_NOT_ID_BOUND' }); continue; }
+        const peerState = present.has(a) && present.has(b) ? 'PEERS_PRESENT' : 'PEER_UNKNOWN';
+        kept.push({ relation: structuredClone(rel), peerState, sourceStated: rel.sourceStated === true, effect: 'NOT_APPLIED' });
+    }
+    return deepFreeze({ formations: structuredClone(formations), starUnits: structuredClone(starUnits), relations: kept, refusedRelations: refused,
+        precedence: 'NONE', netting: false, suppression: false, polarityRead: false });
+}
