@@ -8,12 +8,19 @@
 //      statement and is not dated in the future,
 //   3. the decision spec it names (docs/planning/m3-domain-decisions.v1.json) is present and byte-for-byte (LF) the pinned text,
 //      and the reviewed contract text is byte-for-byte the pinned text,
-//   4. the LF sha256 of the record itself is listed in TRUSTED_ADOPTION_RECORD_SHA256 below.
-// RUNTIME TRUST ANCHOR: TRUSTED_ADOPTION_RECORD_SHA256 is the only thing that makes a record authentic at runtime. The runtime cannot
-// verify signatures or GitHub identities; adding a pin must therefore be an owner-signed commit under OA-1 (decision spec M3-DFR/1,
-// pinned sha 33facb9a...). A pin added by anyone else, or by a change nobody reviewed, is an authority forgery.
-// (4) is a frozen code constant: adding a pin is a reviewed code change made by the owner. A valid-looking record that is not
-// pinned is NOT adopted. Today the list is empty and no record exists, so the gate is closed for every decision.
+//   4. the LF sha256 of the record itself is listed in TRUSTED_ADOPTION_RECORD_SHA256 below,
+//   5. TRUSTED BASE (QA #325 MEDIUM): a head-side record, pin or spec alone never activates. A caller-supplied trusted base revision must show
+//      the SAME record bytes, the pinned spec and contract texts, the SAME record pin in ITS copy of this file, and reviewedCommit as an
+//      ancestor; and an OA-1 verifier (interface OA1_VERIFIER_INTERFACE below, built by the attestation lead under scripts/trust/)
+//      must report the commits carrying the record and the pin as owner-signed. No trusted base or no verifier => closed.
+// RUNTIME TRUST ANCHOR: TRUSTED_ADOPTION_RECORD_SHA256 is a frozen code constant, required at head AND on the trusted base. The
+// runtime cannot verify signatures or GitHub identities itself; adding a pin must be an owner-signed commit under OA-1 (decision spec
+// M3-DFR/1, pinned sha 077a0803...). A pin added by anyone else, or by a change nobody reviewed, is an authority forgery. A valid-looking
+// record that is not pinned is NOT adopted. Today the list is empty and no record exists, so the gate is closed for every decision.
+// Residual risk (documented, review MEDIUM): `trustedBase` (revision, readText, isAncestor, oa1) is INJECTED and cannot be authenticated here.
+// The guarantee holds only when the evaluating code is itself base-revision code (OD_M1 E-2, base-side activation, not built): a caller in
+// the change under review could hand the head tree in as "base". Until E-2 exists no record can be shown to be authentic; today the head pin
+// list is empty, so nothing activates whatever a caller passes.
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
@@ -29,8 +36,71 @@ export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze([]);
 
 export const ADOPTION_PROBLEM = Object.freeze(Object.fromEntries(['ADOPTION_RECORD_ABSENT', 'ADOPTION_PROPOSAL_NOT_RECORD', 'ADOPTION_MALFORMED', 'ADOPTION_SCHEMA_UNKNOWN',
     'ADOPTION_PLACEHOLDER', 'ADOPTION_NOT_OWNER', 'ADOPTION_STATEMENT_INVALID', 'ADOPTION_TIMESTAMP_IN_FUTURE', 'CONTRACT_TEXT_CHANGED', 'DECISION_SPEC_MISSING',
-    'DECISION_SPEC_CHANGED', 'ADOPTION_NOT_PLAIN_ADOPT', 'ADOPTION_STATEMENTS_INVALID', 'ADOPTION_RECORD_NOT_TRUSTED'].map((c) => [c, c])));
+    'DECISION_SPEC_CHANGED', 'ADOPTION_NOT_PLAIN_ADOPT', 'ADOPTION_STATEMENTS_INVALID', 'ADOPTION_RECORD_NOT_TRUSTED',
+    // trusted-base problems (only reported for a record that exists in the evaluated tree)
+    'TRUSTED_BASE_UNAVAILABLE', 'ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_BASE_HEAD_DIFFER', 'TRUSTED_BASE_SPEC_CHANGED', 'TRUSTED_BASE_CONTRACT_CHANGED',
+    'TRUSTED_BASE_PIN_UNPARSEABLE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'OA1_VERIFIER_ABSENT', 'OA1_NOT_VERIFIED'].map((c) => [c, c])));
 const P = ADOPTION_PROBLEM;
+
+/** Repository path of this file; its copy at the trusted base revision must carry the same record pin. */
+export const AUTHORITY_SOURCE_PATH = 'backend/src/knowledge/semantics/domainContracts/authority.js';
+/**
+ * OA-1 verifier hook (documented interface; no implementation lives in this directory). The caller passes
+ *   trustedBase.oa1(evidence) with evidence = { schema: 'b3.oa1-evidence/1', contractId, trustedBaseRevision, recordPath, recordSha256,
+ *   authorityPath }, and it must return exactly { schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision, recordSha256 }
+ *   (same values). Anything else, a throw, or no verifier => OA1_NOT_VERIFIED / OA1_VERIFIER_ABSENT (closed).
+ */
+export const OA1_VERIFIER_INTERFACE = Object.freeze({ evidence: 'b3.oa1-evidence/1', verification: 'b3.oa1-verification/1', home: 'scripts/trust/ (attestation lead)' });
+const PIN_LIST = /export const TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[([^\]]*)\]\);/g;
+/** The record pins in a copy of this file's text: string[] or null when not exactly one parseable pin list exists (fail closed). */
+export function pinnedRecordShasInSource(text) {
+    if (typeof text !== 'string') return null;
+    const all = [...lf(text).matchAll(PIN_LIST)];
+    if (all.length !== 1) return null;
+    const body = all[0][1].replace(/\/\/[^\n]*/g, '');
+    const items = body.split(',').map((s) => s.trim()).filter((s) => s !== '');
+    const shas = items.map((s) => /^'([a-f0-9]{64})'$/.exec(s)?.[1] ?? null);
+    return shas.includes(null) ? null : shas;
+}
+const COMMIT40 = /^[a-f0-9]{40}$/;
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/** Trusted-base problems of one present head record. Pure (all reads go through the injected trustedBase). */
+export function trustedBaseProblems(contract, headText, trustedBase) {
+    const out = [];
+    const add = (code, detail) => out.push({ code, detail });
+    if (!isObj(trustedBase) || typeof trustedBase.revision !== 'string' || !COMMIT40.test(trustedBase.revision) || typeof trustedBase.readText !== 'function') {
+        add(P.TRUSTED_BASE_UNAVAILABLE, 'no trusted base revision reader'); return out;
+    }
+    const read = (rel) => { try { const t = trustedBase.readText(rel); return typeof t === 'string' ? t : null; } catch { return null; } };
+    const recordPath = adoptionPathFor(contract.id);
+    const baseRecord = read(recordPath);
+    if (baseRecord === null) add(P.ADOPTION_NOT_ON_TRUSTED_BASE, recordPath);
+    else if (lf(baseRecord) !== lf(headText)) add(P.ADOPTION_BASE_HEAD_DIFFER, recordPath);
+    const spec = read(DECISION_SPEC.path);
+    if (spec === null || sha256Hex(lf(spec)) !== DECISION_SPEC.sha256) add(P.TRUSTED_BASE_SPEC_CHANGED, DECISION_SPEC.path);
+    const doc = read(contract.docPath);
+    if (doc === null || sha256Hex(lf(doc)) !== contract.docSha256) add(P.TRUSTED_BASE_CONTRACT_CHANGED, contract.docPath);
+    const recordSha256 = sha256Hex(lf(headText));
+    const basePins = pinnedRecordShasInSource(read(AUTHORITY_SOURCE_PATH));
+    if (basePins === null) add(P.TRUSTED_BASE_PIN_UNPARSEABLE, AUTHORITY_SOURCE_PATH);
+    else if (!basePins.includes(recordSha256)) add(P.ADOPTION_PIN_NOT_ON_TRUSTED_BASE, AUTHORITY_SOURCE_PATH);
+    let reviewed = null;
+    try { reviewed = parseStrictJson(lf(headText))?.reviewedCommit ?? null; } catch { reviewed = null; }
+    let ancestor = false;
+    try { ancestor = typeof reviewed === 'string' && COMMIT40.test(reviewed) && typeof trustedBase.isAncestor === 'function' && trustedBase.isAncestor(reviewed) === true; } catch { ancestor = false; }
+    if (!ancestor) add(P.REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE, 'reviewedCommit');
+    if (typeof trustedBase.oa1 !== 'function') add(P.OA1_VERIFIER_ABSENT, OA1_VERIFIER_INTERFACE.home);
+    else {
+        const evidence = Object.freeze({ schema: OA1_VERIFIER_INTERFACE.evidence, contractId: contract.id, trustedBaseRevision: trustedBase.revision, recordPath, recordSha256, authorityPath: AUTHORITY_SOURCE_PATH });
+        let v = null;
+        try { v = trustedBase.oa1(evidence); } catch { v = null; }
+        const ok = isObj(v) && Object.keys(v).length === 4 && v.schema === OA1_VERIFIER_INTERFACE.verification && v.verified === true
+            && v.trustedBaseRevision === trustedBase.revision && v.recordSha256 === recordSha256;
+        if (!ok) add(P.OA1_NOT_VERIFIED, 'oa1');
+    }
+    return out;
+}
 
 const STATEMENT_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(pull|issues)\/[1-9]\d{0,9}(?:#[A-Za-z0-9_-]{1,100})?$/;
 const SHA256 = /^[a-f0-9]{64}$/;
@@ -126,18 +196,25 @@ function mint(mode, decisions, report, extra = {}) {
  * Resolve the authority from the filesystem-independent reader. readText(relPath) -> string | null (injected by the caller).
  * Returns { capability, report }. Gate closed (no active decision) when every contract is adopted:false, as today.
  */
-export function resolveDomainContractAuthority({ readText, now } = {}) {
+export function resolveDomainContractAuthority({ readText, now, trustedBase = null } = {}) {
     const contracts = {};
     const active = [];
     const read = (rel) => { try { const t = typeof readText === 'function' ? readText(rel) : null; return typeof t === 'string' ? t : null; } catch { return null; } };
     for (const c of CONTRACTS) {
-        const { problems, decisions } = adoptionRecordProblems(c, read(adoptionPathFor(c.id)), { docText: read(c.docPath), specText: read(DECISION_SPEC.path), now });
+        const headText = read(adoptionPathFor(c.id));
+        const own = adoptionRecordProblems(c, headText, { docText: read(c.docPath), specText: read(DECISION_SPEC.path), now });
+        // Trusted base (condition 5): checked for every record that exists in the evaluated tree, whatever its other problems.
+        const base = typeof headText === 'string' ? trustedBaseProblems(c, headText, trustedBase) : [];
+        const problems = [...own.problems, ...base];
+        const decisions = problems.length ? [] : own.decisions;
         const adopted = problems.length === 0 && decisions.length > 0;
         contracts[c.id] = { adopted, decisions: adopted ? decisions : [], problems };
         if (adopted) for (const d of decisions) active.push(decisionKey(c.id, d));
     }
     const effective = [...closeDecisions(active)].sort();
-    const report = { mode: AUTHORITY_MODES.OWNER, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id, contracts, decisions: effective };
+    const baseRevision = isObj(trustedBase) && typeof trustedBase.revision === 'string' && COMMIT40.test(trustedBase.revision) ? trustedBase.revision : null;
+    const report = { mode: AUTHORITY_MODES.OWNER, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
+        decisionSpecSha256: DECISION_SPEC.sha256, trustedBaseRevision: baseRevision, contracts, decisions: effective };
     return { capability: mint(AUTHORITY_MODES.OWNER, effective, report), report: cloneReport(report) };
 }
 const cloneReport = (report) => deepFreeze(structuredClone(report));

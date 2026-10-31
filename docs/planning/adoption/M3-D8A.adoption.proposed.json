@@ -10,21 +10,42 @@
   },
   "decisionRef": {
     "spec": "docs/planning/m3-domain-decisions.v1.json",
-    "specSha256AtPreparation": "33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad",
+    "specSha256AtPreparation": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a",
     "decisionId": "M3-DFR-D8A/1",
     "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
     "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md"
   },
   "ownerSection": {
     "completedBy": "OWNER_ONLY",
-    "fieldsTheOwnerAdds": [
-      "decision (ADOPT | ADOPT_WITH_CHANGES | DECLINE)",
-      "owner identity",
-      "date",
-      "the commit and spec SHA-256 actually reviewed",
-      "answers to ownerQuestions"
-    ],
-    "note": "No owner value is present in this proposal. The owner records the adoption in a record that names itself as the adoption."
+    "note": "No owner value is present in this proposal, and this file is never edited into an adoption. The owner writes a separate record at recordPath, in exactly the recordTemplate shape (schema b3.owner-adoption/1, the adoptionRecordContract of the decision spec). Every <...> value is a placeholder the owner replaces; a record that still contains one is refused (ADOPTION_PLACEHOLDER).",
+    "recordPath": "docs/planning/adoption/M3-D8A.adoption.json",
+    "recordTemplate": {
+      "id": "M3-D8A.adoption",
+      "schema": "b3.owner-adoption/1",
+      "status": "ADOPTED",
+      "decisionRef": {
+        "spec": "docs/planning/m3-domain-decisions.v1.json",
+        "specSha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a",
+        "decisionId": "M3-DFR-D8A/1",
+        "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D8A.md"
+      },
+      "decision": "<ADOPT | ADOPT_WITH_CHANGES | DECLINE: only ADOPT can activate; ADOPT_WITH_CHANGES and DECLINE are recorded and never activate>",
+      "statementsAdopted": [
+        "<statement ids, e.g. S1 and S2: a decision activates only when every statement it lists is named together>"
+      ],
+      "owner": {
+        "kind": "owner",
+        "login": "<the bootstrap owner GitHub login>"
+      },
+      "adoptedAt": "<ISO-8601 UTC timestamp, not in the future>",
+      "reviewedCommit": "<40-hex commit the owner reviewed; it must be an ancestor of the trusted base revision>",
+      "ownerStatement": {
+        "kind": "<github-pull-request | github-issue-comment | github-pull-request-review>",
+        "url": "<https://github.com/hptbee/b3_tuvi/pull/N or /issues/N#comment>"
+      },
+      "answers": {}
+    },
+    "activation": "The record activates only from the trusted base: it must already be on the trusted base revision, byte-identical to the evaluated tree; its LF sha256 must be pinned in TRUSTED_ADOPTION_RECORD_SHA256 by an OA-1 owner-signed commit (in the base copy of authority.js as well); and an OA-1 verifier must report those commits as owner-signed. Adding the record and the pin in the change under review never activates it."
   },
   "ownerMustAuthenticate": [
     {

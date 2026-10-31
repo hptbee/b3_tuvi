@@ -464,9 +464,18 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 ## M3 domain-contract runtime (authority-gated, M3-DFR/1)
 
 - `domainContractsUnit.test.mjs`: synthetic test case plus source-comparative literals. Gate closure (no adoption record, empty frozen trust list, proposal / ADOPT_WITH_CHANGES / partial-statement / changed-document records, environment variables, forged and simulated capabilities), D-8 blocker groups and registry-alternative classification (literal ids from the decision spec, checked against the raw research units), joint agreement bounds, D-1 contest / day-night / attribution cells, D-3 disputed Tu Hoa cells (literals typed from the spec, not computed by the code under test), D-8a SCOPE-1 shape mutations, and static isolation scans of backend/src. No expert-verified golden case; no wave loading.
+- `domainContractsTrust.test.mjs`: synthetic test case plus property/invariant test. It covers:
+  - one adoption-record schema across the decision spec `adoptionRecordContract`, the four proposal templates and the runtime keys;
+  - the recomputed spec pin, as a literal;
+  - trusted-base conjuncts and the OA-1 verifier hook, using in-memory records only (no record file is ever written);
+  - Tứ Hóa runtime-casting consistency, with literal carriers;
+  - a static scan of all 313 M3 units for mixed computed/uncomputable shapes, with pinned counts;
+  - production reachability.
+- `domainContractsD245.test.mjs`: synthetic test case. It covers the inert D-2/D-4/D-5 readiness modules, with literal oracles typed from
+  the contract counterexamples (D2-CX1..6, D4-CX1..4, D5-CX1..5), the contract-text pins and static isolation. Nothing is adopted or
+  activatable.
 - `domainContracts.integration.test.mjs`: regression fixture over the existing ENGINE_CAST witness charts (386 Wave 1 + 1,051 Wave 2). Gate-closed byte equivalence with the unchanged batch on every distinct cast; simulated (SIMULATED_ADOPTION_TEST_ONLY, never an adoption) spec regression cases pinned as literals, with each knowing conservative deviation documented; lift invariants (never plain APPLIES, legacy and review-withheld units untouched, publication WITHHELD). Engineering observations, not independently certified natal charts and not an approval of any decision.
 
 ## Performance equivalence (2026-11)
 
 - `performanceEquivalence.test.mjs`: regression fixture. Embeds the pre-optimisation `snapshotData` and `reviewedDigest` as verbatim references and requires identical results (ok, value, truncated, key order, digest) over 6,000 deterministic generated inputs under eight limit sets, structural adversaries (accessors, Proxies, symbols, holes, cycles, prototype-pollution keys), both sides of every limit boundary and the repository registry JSON. Synthetic data only; see [performance optimisation](quality/PERFORMANCE_OPTIMIZATION_2026-11.md).
-

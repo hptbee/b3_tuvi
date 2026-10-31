@@ -74,7 +74,8 @@ function runMode(label, capability) {
     let publicationFields = 0, batches = 0;
     for (const { key, handles } of WAVES) {
         for (const [ck, cast] of CASTS[key]) {
-            const batch = evaluateV3BatchUnderDomainContractsForSimulation(handles, chartFor(key, cast), capability);
+            // the witness conversion's own calendar certainty (unknown certainty keeps every contract-shaped result UNRESOLVED)
+            const batch = evaluateV3BatchUnderDomainContractsForSimulation(handles, chartFor(key, cast), capability, { calendarCertainty: castLocalChart(cast).calendar.certainty });
             if (!batch.valid) throw new Error(`BATCH_INVALID:${label}`);
             batches += 1;
             const rows = new Map(batch.results.map((r) => [r.unitId, r]));
