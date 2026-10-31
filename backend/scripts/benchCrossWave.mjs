@@ -4,7 +4,8 @@
 // with --witnesses, the cross-registry == per-registry check over every distinct ENGINE_CAST witness cast. No caching is added; the only
 // retained state is the per-chart handle (WeakMap-owned) and the pinned registries.
 import {fileURLToPath} from 'node:url';
-import {performance} from 'node:perf_hooks';
+import {performance, PerformanceObserver} from 'node:perf_hooks';
+import {createHash} from 'node:crypto';
 import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
 import {loadP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import {buildP2PalaceEvidence} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
@@ -29,6 +30,10 @@ const stats = list => {
 const time = fn => { const start = performance.now(), value = fn(); return {value, ms: performance.now() - start}; };
 const prepare = input => prepareV3Chart(castLocalChart(input).normalizedChart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(input.hour)});
 
+const gcStats = {count: 0, totalMs: 0, maxMs: 0, byKind: {}};
+const gcObserver = new PerformanceObserver(list => { for (const e of list.getEntries()) { gcStats.count++; gcStats.totalMs += e.duration; gcStats.maxMs = Math.max(gcStats.maxMs, e.duration); const k = e.detail?.kind ?? e.kind; gcStats.byKind[k] = (gcStats.byKind[k] ?? 0) + 1; } });
+gcObserver.observe({entryTypes: ['gc']});
+const sha = text => createHash('sha256').update(text).digest('hex');
 const report = {schema: 'b3.cross-wave-benchmark/1', node: process.version, platform: `${process.platform}-${process.arch}`, gcExposed: !!gc, measured: {}, notMeasured: []};
 const heap0 = heapMb();
 const init1 = time(() => loadP2Wave1(root)), heapAfter1 = heapMb();
@@ -42,22 +47,45 @@ report.measured.registryInit = {
 const registries = [wave1.registry, wave2.registry];
 const cohort = cohortInputs(), runs = [];
 const plan = [...sizes, ...(args.get('cohort') ? [cohort.length] : [])];
-for (const n of [...new Set(plan)]) {
-    const inputs = Array.from({length: n}, (_, i) => cohort[(i * Math.max(1, Math.floor(cohort.length / n))) % cohort.length]);
-    const prepareMs = [], evalMs = [], bytes = [], batches = new Set(), results = {};
-    const heapBefore = heapMb();
-    let heapPeak = heapBefore;
+const tick = () => new Promise(resolve => setImmediate(resolve));
+// One pass over a fixed input list. The evidence of each chart is hashed and dropped immediately: only a running digest and counters survive.
+const runPass = (inputs) => {
+    const prepareMs = [], evalMs = [], bytes = [], batches = new Set(), results = {}, running = createHash('sha256');
+    let peerEvaluations = 0, liveEdges = 0, componentsMax = 0, heapPeak = mb(process.memoryUsage().heapUsed);
     for (const [i, input] of inputs.entries()) {
         const p = time(() => prepare(input)); if (!p.value.valid) throw Error('chart preparation failed');
         const e = time(() => evaluateP2CrossWave(registries, p.value.handle));
         if (!e.value.valid) throw Error(`cross-wave evaluation failed: ${JSON.stringify(e.value.errors)}`);
-        prepareMs.push(p.ms); evalMs.push(e.ms); bytes.push(Buffer.byteLength(JSON.stringify(e.value))); batches.add(e.value.batches);
-        for (const u of Object.values(e.value.units)) results[u.result] = (results[u.result] ?? 0) + 1;
-        if (i % 50 === 49) heapPeak = Math.max(heapPeak, mb(process.memoryUsage().heapUsed));
+        const json = JSON.stringify(e.value);
+        // calculationRevision is a per-preparation UUID (it binds evidence to one prepared chart); it is the only field that differs between two
+        // preparations of the same input, so it is excluded from the repeatability digest. Everything else must be byte-identical.
+        running.update(sha(JSON.stringify({...e.value, calculationRevision: null})));
+        prepareMs.push(p.ms); evalMs.push(e.ms); bytes.push(Buffer.byteLength(json)); batches.add(e.value.batches);
+        componentsMax = Math.max(componentsMax, e.value.plan.stats.largestComponent);
+        for (const u of Object.values(e.value.units)) {
+            results[u.result] = (results[u.result] ?? 0) + 1; peerEvaluations += u.peers.length;
+            liveEdges += u.peers.filter(x => x.live).length;
+        }
+        if (i % 25 === 24) heapPeak = Math.max(heapPeak, mb(process.memoryUsage().heapUsed));
     }
+    return {prepareMs, evalMs, bytes, batches, results, digest: running.digest('hex'), peerEvaluations, liveEdges, componentsMax, heapPeak};
+};
+for (const n of [...new Set(plan)]) {
+    const inputs = Array.from({length: n}, (_, i) => cohort[(i * Math.max(1, Math.floor(cohort.length / n))) % cohort.length]);
+    const heapBefore = heapMb(), gcBefore = {count: gcStats.count, totalMs: gcStats.totalMs};
+    const first = runPass(inputs);
     const heapAfter = heapMb();
-    runs.push({charts: n, prepare: stats(prepareMs), crossWaveEvaluate: stats(evalMs), compactEvidenceBytes: {mean: Math.round(bytes.reduce((a, b) => a + b, 0) / n), max: Math.max(...bytes)},
-        batchesPerChart: [...batches], resultCounts: results, heapBeforeMb: heapBefore, heapPeakSampledMb: heapPeak, heapAfterGcMb: heapAfter, heapGrowthAfterGcMb: ms(heapAfter - heapBefore), peakRssMb: peakRssMb()});
+    const second = runPass(inputs); // deterministic repeatability: same inputs, same process, hashes must be identical
+    await tick();
+    const sum = list => list.reduce((a, b) => a + b, 0);
+    runs.push({charts: n, prepare: stats(first.prepareMs), crossWaveEvaluate: stats(first.evalMs), crossWaveEvaluateSecondPass: stats(second.evalMs),
+        coldFirstChartMs: ms(first.evalMs[0]),
+        compactEvidenceBytes: {mean: Math.round(sum(first.bytes) / n), max: Math.max(...first.bytes), totalNotRetained: sum(first.bytes)},
+        batchesPerChart: [...first.batches], largestComponent: first.componentsMax, peerEvaluations: first.peerEvaluations, peerEvaluationsPerChart: Math.round(first.peerEvaluations / n * 10) / 10,
+        liveCrossWaveRelationsEvaluated: first.liveEdges, resultCounts: first.results,
+        cohortDigest: first.digest, repeatDigest: second.digest, repeatable: first.digest === second.digest && JSON.stringify(first.results) === JSON.stringify(second.results),
+        gcDuringRun: {count: gcStats.count - gcBefore.count, totalMs: ms(gcStats.totalMs - gcBefore.totalMs)},
+        heapBeforeMb: heapBefore, heapPeakSampledMb: first.heapPeak, heapAfterGcMb: heapAfter, heapGrowthAfterGcMb: ms(heapAfter - heapBefore), peakRssMb: peakRssMb()});
 }
 report.measured.perChart = runs;
 if (!args.get('no-registry-evidence')) {
@@ -81,6 +109,9 @@ if (args.get('witnesses')) {
     report.measured.witnessPartitionIndependence = {distinctCasts: sorted.length, equalOnAll: differences.length === 0, differences, verifyPerCast: stats(times),
         note: 'every distinct ENGINE_CAST cast of the 386 Wave 1 + 1,051 Wave 2 witnesses; each cast evaluated per registry and cross-registry over 610 units'};
 }
+report.measured.cache = {implemented: false, note: 'no result cache exists (nothing is unbounded); each call re-plans the relation components and re-evaluates. Effectiveness is therefore observable only as the cold first-chart versus warm median in perChart[].coldFirstChartMs vs crossWaveEvaluate.p50Ms (JIT warm-up), not as hit rate'};
+await tick();
+report.measured.gc = {count: gcStats.count, totalMs: ms(gcStats.totalMs), maxPauseMs: ms(gcStats.maxMs), byKind: gcStats.byKind, observer: 'PerformanceObserver(gc)'};
 report.measured.finalPeakRssMb = peakRssMb();
 if (!gc) report.notMeasured.push('retained heap after GC (run with --expose-gc); heap figures are raw heapUsed');
 report.notMeasured.push('wall-clock under production load, HTTP/serialisation cost (no route exists), multi-process concurrency, Windows-vs-Linux differences');

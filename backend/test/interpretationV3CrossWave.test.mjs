@@ -194,3 +194,26 @@ test('planner: conflicting, asymmetric, foreign and replacing relations and conf
     const a=planCrossWave(base()),b=planCrossWave([...base()].reverse());
     assert.deepEqual(a.components,b.components);assert.deepEqual(a.crossRegistryEdges,b.crossRegistryEdges);
 });
+
+test('conflict precedence and missing-peer guards: a peer can only demote, and an absent peer never produces a positive',()=>{
+    const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
+    let demoted=0,compared=0;
+    for(const cast of sortedCasts.filter((_,i)=>i%25===3)){
+        const chart=chartFor(cast),full=evaluateP2CrossWave(registries,chart);
+        for(const [id,u] of Object.entries(full.units)){
+            // Rule E only demotes: a non-positive intrinsic never becomes positive, and a changed outcome is CONTESTED with a live peer behind it.
+            if(!positive.has(u.intrinsicResult)&&u.intrinsicResult!=='CONTESTED')assert.equal(positive.has(u.result),false,id);
+            if(u.result!==u.intrinsicResult){
+                demoted++;assert.equal(u.result,'CONTESTED',id);assert.ok(positive.has(u.intrinsicResult),id);
+                assert.ok(u.peers.some(p=>p.live&&p.availability==='EVALUATED'),`${id} needs an evaluated live peer`);
+            }
+        }
+        // Dropping Wave 2 removes real peers of Wave 1 units; the per-unit outcome is then never MORE positive than with the full closure.
+        const partial=evaluateP2CrossWave([wave1.registry],chart);
+        for(const [id,u] of Object.entries(partial.units)){
+            compared++;
+            if(positive.has(u.result))assert.equal(full.units[id].result,u.result,`${id}: a positive without its peers must equal the full-closure outcome`);
+        }
+    }
+    assert.ok(demoted>0&&compared>0);
+});

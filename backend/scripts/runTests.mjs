@@ -36,6 +36,7 @@ export const unitTests = [
     'test/interpretationV3Wave1.test.mjs',
     'test/interpretationV3Wave2.test.mjs',
     'test/interpretationV3Wave2Reconciliation.test.mjs',
+    'test/interpretationV3CrossWave.test.mjs',
     'test/interpretationV3Peers.test.mjs',
     'test/interpretationV3Applicability.test.mjs',
     'test/interpretationV3M3Predicates.test.mjs',
