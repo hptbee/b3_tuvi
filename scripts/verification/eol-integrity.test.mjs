@@ -32,14 +32,17 @@ test('literal historical three-file LF/CRLF registration evidence and original p
     });
 });
 
-test('NON_AUTHORITATIVE simulation accepts only intended LF bytes while preserving manifest history', () => {
+test('NON_AUTHORITATIVE byte simulation cannot authorize a correction and preserves manifest history', () => {
     const before = JSON.stringify([...trust()].map(([p,h]) => [p,[...h]]));
     const overrides = simulation(), head = structuredClone(cfg);
     head.frozenOverrides = { ...head.frozenOverrides, ...overrides };
-    head.policyChanges = [...head.policyChanges.filter(c => c.key !== 'frozenOverrides'), { key: 'frozenOverrides', reason: 'NON_AUTHORITATIVE synthetic declared correction', authorizedBy: 'SIMULATION_ONLY_NOT_ADOPTED' }];
-    const policy = resolvePolicy(cfg, head); assert.deepEqual(policy.problems, []);
-    assert.equal(policy.changes.find(c => c.key === 'frozenOverrides').accepted, true);
-    assert.deepEqual(checkOverrides(overrides), []);
+    head.policyChanges = [...head.policyChanges, { key: 'frozenOverrides', reason: 'NON_AUTHORITATIVE synthetic declared correction', authorizedBy: 'SIMULATION_ONLY_NOT_ADOPTED' }];
+    const policy = resolvePolicy(cfg, head);
+    assert.ok(policy.problems.some(p => p.includes('Undeclared loosening')));
+    assert.equal(policy.changes.find(c => c.key === 'frozenOverrides').accepted, false);
+    assert.deepEqual(policy.policy.frozenOverrides, cfg.frozenOverrides, 'invalid authorization cannot change effective policy');
+    assert.equal(checkOverrides(overrides).length, EOL_FILES.length, 'every simulation marker is rejected');
+    // applyOverrides below is only a byte-matching helper simulation; it grants no authorization.
     assert.deepEqual(checkFrozen(correctedTrust(overrides), [], cfg.frozenScope, f => bufferHashes(get(BASELINE,f)), () => true), []);
     assert.equal(JSON.stringify([...trust()].map(([p,h]) => [p,[...h]])), before);
     const fakeGit = { show: (_sha, f) => get(BASELINE, f) };
@@ -86,4 +89,26 @@ test('NON_AUTHORITATIVE temporary Git fixture reproduces index mismatch and reta
     fs.appendFileSync(path.join(tmp,'packet/file.txt'),'TAMPER\n');run(['add','.']);
     assert.deepEqual(pinBlobMismatches(pins,simulated,{cwd:tmp}),['packet/file.txt']);
     assert.equal(pins['packet/file.txt'],hash(crlf));
+});
+
+
+test('EOL authority/config evidence is commit-bound despite dirty working-tree metadata',()=>{
+    const target=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+    const temp=fs.mkdtempSync(path.join(os.tmpdir(),'b3-eol-commit-bound-'));
+    try{
+        execFileSync('git',['init','-q'],{cwd:temp,stdio:'pipe'});
+        const common=execFileSync('git',['rev-parse','--path-format=absolute','--git-common-dir'],{cwd:root,encoding:'utf8'}).trim();
+        fs.writeFileSync(path.join(temp,'.git/objects/info/alternates'),path.join(common,'objects')+'\n');
+        const put=(file,bytes)=>{const p=path.join(temp,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,bytes);};
+        for(const file of EOL_FILES)put(file,get(target,file));
+        // Deliberately invalid working metadata in a disposable fixture. No authorization is created.
+        put('scripts/research/research-ci.config.json',JSON.stringify({frozenOverrides:{[EOL_FILES[0]]:{sha256:'0'.repeat(64)}}}));
+        put('docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md','SYNTHETIC working metadata, no owner adoption.');
+        const report=inspectEol(temp,target);
+        assert.equal(report.commit,target);assert.equal(report.status,'BASELINE_BLOCKED');
+        assert.ok(report.records.every(r=>r.override===null&&r.workingMatchesCommit));
+        assert.deepEqual(report.authority,{proposalAtCommit:true,proposalStillProposed:true,correctionConfigured:false,adoptionVerified:false});
+        const old=inspectEol(temp,REGISTRATION);
+        assert.equal(old.authority.proposalAtCommit,false);assert.equal(old.authority.proposalStillProposed,null);
+    }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

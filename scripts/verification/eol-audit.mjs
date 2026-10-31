@@ -12,8 +12,12 @@ export function inspectEol(root, commit) {
     if (!/^[a-f0-9]{40}$/.test(commit)) throw Error('Expected exact commit SHA');
     const blob = (ref, file) => execFileSync('git', ['cat-file', 'blob', `${ref}:${file}`], { cwd: root, maxBuffer: 16 << 20 });
     const current = JSON.parse(blob(commit, manifestPath)), historical = JSON.parse(blob(REGISTRATION, manifestPath));
-    const cfg = JSON.parse(fs.readFileSync(path.join(root, 'scripts/research/research-ci.config.json')));
-    const proposal = fs.readFileSync(path.join(root, 'docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md'), 'utf8');
+    // Authority/configuration evidence belongs to the named commit, never the working tree.
+    const cfg = JSON.parse(blob(commit, 'scripts/research/research-ci.config.json'));
+    const proposalPath = 'docs/planning/OD_RESEARCH_FREEZE_EOL_CORRECTION.md';
+    // Older baseline commits predate the proposal. Absence is explicit, not current-worktree evidence.
+    const proposalExists = execFileSync('git', ['ls-tree', '--name-only', commit, '--', proposalPath], {cwd:root,encoding:'utf8'}).trim() === proposalPath;
+    const proposal = proposalExists ? blob(commit, proposalPath).toString('utf8') : null;
     const records = EOL_FILES.map(file => {
         const bytes = blob(commit, file), lf = bytes.toString('utf8').replace(/\r\n/g, '\n');
         const working = fs.readFileSync(path.join(root, file));
@@ -28,7 +32,7 @@ export function inspectEol(root, commit) {
     const baseline = historicalPinsPreserved && !configured && records.every(r => !r.committedHasCR && r.utf8RoundTrip && r.sameAsRegistration && r.workingMatchesCommit && r.currentPin === r.crlfSha256 && r.lfSha256 !== r.currentPin);
     return { schema: 'b3.local-eol-evidence/1', commit, registration: REGISTRATION,
         status: baseline ? 'BASELINE_BLOCKED' : configured ? 'AUTHORITY_REVIEW_REQUIRED' : 'FAIL',
-        authority: { proposalStillProposed: proposal.includes('**Status: `PROPOSED`'), correctionConfigured: configured, adoptionVerified: false },
+        authority: { proposalAtCommit: proposalExists, proposalStillProposed: proposal === null ? null : proposal.includes('**Status: `PROPOSED`'), correctionConfigured: configured, adoptionVerified: false },
         historicalPinsPreserved, records,
         limitation: 'Configured metadata is not authentic owner adoption. NON_AUTHORITATIVE simulations do not change repository integrity.' };
 }
