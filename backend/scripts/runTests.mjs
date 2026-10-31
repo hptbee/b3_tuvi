@@ -26,6 +26,8 @@ export const unitTests = [
     'test/m2VuKhucFixtures.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',
+    'test/m6Evidence.test.mjs',
+    'test/m6EvidenceSecurity.test.mjs',
     'test/interpretationV3P3Runtime.test.mjs',
     'test/interpretationV3PalaceDossiers.test.mjs',
     'test/interpretationV3P2Encoding.test.mjs',
