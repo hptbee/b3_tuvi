@@ -313,3 +313,10 @@ test('parent research base cannot contaminate disposable-repository regressions'
     const trusted = commandEnvironment({trustedBase:true}, {parent, base:'b'.repeat(40), jobs:2});
     assert.equal(trusted.RESEARCH_CI_BASE, 'b'.repeat(40), 'repository checks use the selected trusted base');
 });
+
+test('every backend test file is registered exactly once in the canonical runner',()=>{
+    const directory = new URL('../../backend/test/', import.meta.url);
+    const actual = fs.readdirSync(directory).filter(file=>file.endsWith('.mjs')).map(file=>`test/${file}`).sort();
+    assert.equal(BACKEND_REGISTRY.length, new Set(BACKEND_REGISTRY).size, 'duplicate registrations repeat tests');
+    assert.deepEqual([...BACKEND_REGISTRY].sort(), actual, 'test files must not silently fall outside canonical coverage');
+});

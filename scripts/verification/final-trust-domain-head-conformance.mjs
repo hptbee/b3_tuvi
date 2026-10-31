@@ -22,7 +22,14 @@ const put = (rel, text) => {
 const copy = rel => put(rel, fs.readFileSync(path.join(source, rel)));
 
 try {
-  execFileSync('git', ['init', '-q', scratch], { stdio: 'pipe' });
+  execFileSync('git', ['-c', 'init.defaultBranch=main', 'init', '-q', scratch], { stdio: 'pipe' });
+  const git = args => execFileSync('git', args, {cwd: scratch, encoding: 'utf8', stdio: 'pipe'}).trim();
+  const commit = message => {
+    git(['add', '.']);
+    git(['-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture',
+      '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', message]);
+    return git(['rev-parse', 'HEAD']);
+  };
   fs.mkdirSync(path.join(scratch, 'backend'), { recursive: true });
   fs.cpSync(path.join(source, 'backend/src'), path.join(scratch, 'backend/src'), { recursive: true });
   put('backend/package.json', '{"type":"module"}\n');
@@ -30,6 +37,9 @@ try {
   const doc = 'docs/planning/M3_DECISION_CONTRACT_D8.md';
   copy(spec);
   copy(doc);
+  const base = commit('SYNTHETIC non-authenticated trusted-base control');
+  git(['update-ref', 'refs/remotes/origin/main', base]);
+  assert.equal(git(['log', '-1', '--format=%G?', base]), 'N', 'fixture has no owner signature');
 
   const record = {
     id: 'M3-D8.adoption', schema: 'b3.owner-adoption/1', status: 'ADOPTED',
@@ -37,34 +47,43 @@ try {
       decisionId: 'M3-DFR-D8/1', reviewedContract: doc },
     decision: 'ADOPT', statementsAdopted: ['S1', 'S2'],
     owner: { kind: 'owner', login: 'hptbee' }, adoptedAt: '2026-06-01T00:00:00.000Z',
-    // This is deliberately not a real commit or an authenticated owner statement.
-    reviewedCommit: 'a'.repeat(40),
-    ownerStatement: { kind: 'github-pull-request', url: 'https://github.com/hptbee/b3_tuvi/pull/999999' },
+    // Existing local commit and real agent PR URL, neither an authenticated owner adoption.
+    reviewedCommit: base,
+    ownerStatement: { kind: 'github-pull-request', url: 'https://github.com/hptbee/b3_tuvi/pull/319' },
     answers: {},
   };
   const recordText = `${JSON.stringify(record, null, 2)}\n`;
   put('docs/planning/adoption/M3-D8.adoption.json', recordText);
-  const nonexistent = spawnSync('git', ['cat-file', '-e', `${record.reviewedCommit}^{commit}`],
-    { cwd: scratch, stdio: 'pipe' });
-  if (nonexistent.error) throw nonexistent.error;
-  assert.notEqual(nonexistent.status, 0, 'the synthetic reviewedCommit is not in fixture history');
+  git(['cat-file', '-e', `${record.reviewedCommit}^{commit}`]);
+  const absentRecord = spawnSync('git', ['cat-file', '-e', `${base}:docs/planning/adoption/M3-D8.adoption.json`],
+    {cwd: scratch, stdio: 'pipe'});
+  if (absentRecord.error) throw absentRecord.error;
+  assert.notEqual(absentRecord.status, 0, 'base has no adoption record');
   const current = await import(pathToFileURL(path.join(source,
     'backend/src/knowledge/semantics/domainContracts/loadAuthority.js')).href);
   const before = current.loadDomainContractAuthority(scratch, Date.parse('2026-10-31T00:00:00Z')).report;
   assert.equal(before.contracts['MDC-D8/1'].adopted, false, 'the existing empty pin list closes the gate');
-  assert(before.contracts['MDC-D8/1'].problems.some(p => p.code === 'ADOPTION_RECORD_NOT_TRUSTED'));
+  assert.deepEqual(before.contracts['MDC-D8/1'].problems.map(p => p.code), ['ADOPTION_RECORD_NOT_TRUSTED'],
+    'unrelated malformed-fixture errors must not satisfy this trust-boundary probe');
   const authorityRel = 'backend/src/knowledge/semantics/domainContracts/authority.js';
   const authority = fs.readFileSync(path.join(scratch, authorityRel), 'utf8');
-  assert.match(authority, /TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[\]\)/);
-  put(authorityRel, authority.replace('TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze([])',
+  assert.match(git(['show', `${base}:${authorityRel}`]), /TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[\]\)/);
+  const pinList = /TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[[^\]]*\]\)/;
+  assert.match(authority, pinList);
+  put(authorityRel, authority.replace(pinList,
     `TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze(['${sha(recordText)}'])`));
+
+  const head = commit('SYNTHETIC head-only pin and record, no owner authorization');
+  git(['merge-base', '--is-ancestor', base, head]);
+  assert.equal(git(['log', '-1', '--format=%G?', head]), 'N');
 
   const { loadDomainContractAuthority } = await import(pathToFileURL(path.join(scratch,
     'backend/src/knowledge/semantics/domainContracts/loadAuthority.js')).href);
   const result = loadDomainContractAuthority(scratch, Date.parse('2026-10-31T00:00:00Z')).report;
   const d8 = result.contracts['MDC-D8/1'];
   console.log(JSON.stringify({ fixture: 'SYNTHETIC-ONLY disposable Git repository',
-    nonexistentReviewedCommit: record.reviewedCommit, syntheticStatement: record.ownerStatement.url,
+    base, head, reviewedCommitExists: true, ownerSignature: 'ABSENT',
+    nonAuthenticatingExistingStatement: record.ownerStatement.url,
     adopted: d8.adopted, decisions: d8.decisions, problems: d8.problems }, null, 2));
   assert.equal(d8.adopted, false,
     'an evaluating head must not activate its own new pin and record without independent owner authentication');
