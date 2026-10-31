@@ -196,3 +196,16 @@ Documented conservative differences from the spec oracles:
 6. Domain applicability is separate from source/editorial review and publication. All four V3 records remain WITHHELD. No decision record or domain capability grants release permission. New/refined contract versions require a separately reviewed identity; never overwrite an accepted record to change its meaning.
 
 The historical signed EOL correction #334 and historical QA reports are unchanged. M0/M1 remain deferred and hosted Actions are not required by this workflow.
+
+
+## Migration verification
+
+Executable source: `d252672eb219627ccea2cca0a02df13861a9d1c0`; fixture-classification/documentation fix: `8ce81bd1991e89670b6a43b9047beb8af199f8d9`. `git diff --exit-code d252672e 8ce81bd1 -- backend scripts/trust scripts/verification` confirms identical executables.
+
+- Focused authority/Git-history tests: 72/72, exit 0. Fresh independent security review found and rechecked two MEDIUM fixes: contradictory written scope now fails exact canonical matching; JavaScript/comment pin decoys now fail strict JSON parsing. No unresolved HIGH/MEDIUM finding.
+- The canonical `B3_CROSS_WAVE_FULL=1 npm run test:ci --prefix backend` attempt exited **1**, after 186 passing files, because the new suite lacked a fixture-class entry. The entry was added to `TEST_FIXTURES.md`; the assertion was retained and passes. This is not reported as a clean full-run PASS.
+- After that documentation-only fix, the failed/pending 37 unit files were resumed from the registered inventory (exit 0), followed by canonical `node scripts/runTests.mjs integration` with `TEST_JOBS=2` (59/59 files, exit 0). c8 `--clean=false` retained the initial raw coverage. The isolated temporary resumption helper is ignored, not a new test framework or production runner mode. Combined inventories account for **all 282 unique registered files** with passing results and **2,096 reported Node cases**, zero failed/skipped/todo/cancelled cases; the earlier classification assertion failure remains recorded separately.
+- Final cumulative coverage floor check exits 0: statements/lines 96.06%, functions 97.99%, branches 91.05%, with unchanged floors. M3 cross-wave and closed gates, M5/M6, Unified V2, public HTTP/privacy and the new unsigned decision-record integration all executed.
+- Research validator/freeze, three release builders in check mode, ledger consistency, 18 trust-root/attestation compatibility cases, head-only conformance and documentation links/checker exit 0. A separate temporary D-8a fixture grants only `D8A-SOLO`; actual repository adoption stays false for all four contracts and all four V3 records remain WITHHELD.
+
+No browser E2E or hosted Actions were run. Detailed local inventories/logs remain ignored under `.b3/verification/domain-decision-record/`; the initial incomplete run is retained. M0/M1 are deferred and are not prerequisites. No canonical Owner decision, key, signature, registered editorial review report or publication grant was created.
