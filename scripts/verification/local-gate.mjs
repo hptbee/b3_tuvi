@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { GROUPS, BACKEND_REGISTRY, buildPlan, backendAreas } from './local-plan.mjs';
-import { serialTests } from '../../backend/scripts/runTests.mjs';
+import { readExecutionEvidence, validateExecutionEvidence } from '../../backend/scripts/testExecutionEvidence.mjs';
 import { EOL_FILES } from './eol-audit.mjs';
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const hash = x => createHash('sha256').update(x).digest('hex');
@@ -35,23 +35,24 @@ export function findNpmCli() {
     return candidates.filter(Boolean).map(p => { try { return fs.realpathSync(p); } catch { return null; } }).find(p => p && /npm-cli\.js$/.test(p)) ?? null;
 }
 export function observeOutput() {
-    const state = { tap: { tests: 0, pass: 0, fail: 0, skipped: 0 }, files: [], vitest: null };
+    const state = { tap: { tests: 0, pass: 0, fail: 0, skipped: 0, todo: 0, cancelled: 0 }, files: [], vitest: null };
     let current = null;
     return { state, line(raw) {
         const line = raw.replace(/\x1b\[[0-9;]*m/g, '');
         const file = /^--- (test\/\S+?)( FAILED)?$/.exec(line);
         if (file) { current = { file: file[1], failed: Boolean(file[2]) }; state.files.push(current); }
-        const tap = /^# (tests|pass|fail|skipped) (\d+)$/.exec(line);
+        const tap = /^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$/.exec(line);
         if (tap) { state.tap[tap[1]] += Number(tap[2]); }
         if (/^# duration_ms /.test(line)) current = null;
         const vitest = /^\s*Tests\s+(.+?)\((\d+)\)/.exec(line);
         if (vitest) state.vitest = { total: Number(vitest[2]), pass: Number(/(\d+) passed/.exec(vitest[1])?.[1] ?? 0), fail: Number(/(\d+) failed/.exec(vitest[1])?.[1] ?? 0), skipped: Number(/(\d+) skipped/.exec(vitest[1])?.[1] ?? 0) };
     } };
 }
-export function commandEnvironment(step, { parent = process.env, base, jobs } = {}) {
+export function commandEnvironment(step, { parent = process.env, base, jobs, evidencePath } = {}) {
     const env = { ...parent, TEST_JOBS: String(jobs) };
     // Only repository trust checks receive an injected base; synthetic repositories own their trust setup.
     if (step.trustedBase) env.RESEARCH_CI_BASE = base;
+    if (step.backend && evidencePath) env.B3_TEST_EXECUTION_REPORT = evidencePath;
     const pathKey = Object.keys(env).find(k => k.toLowerCase() === 'path') ?? 'PATH';
     env[pathKey] = path.dirname(process.execPath) + path.delimiter + (env[pathKey] ?? '');
     return env;
@@ -83,7 +84,7 @@ export async function runCommand(step, { root, directory, env, out = process.std
         if (step.reconciliation && fs.statSync(stdoutPath).size <= (16 << 20)) {
             try { const doc = JSON.parse(fs.readFileSync(stdoutPath, 'utf8')); declaredStatus = doc.status; researchBlockers = doc.blockedItems; } catch { /* Non-JSON failure stays a failure. */ }
         }
-        return { ...result, workerJobs: Number(env.TEST_JOBS ?? 1), declaredStatus, researchBlockers, elapsedMs: Date.now() - started, logBytes: bytes, stdoutPath, stderrPath, stdoutTail, stderrTail, timedOut, spawnError, counts: observer.state };
+        return { ...result, workerJobs: Number(env.TEST_JOBS ?? 1), declaredStatus, researchBlockers, startedAt: started, elapsedMs: Date.now() - started, logBytes: bytes, stdoutPath, stderrPath, stdoutTail, stderrTail, timedOut, spawnError, counts: observer.state };
     } finally { clearTimeout(timer); fs.closeSync(a); fs.closeSync(b); }
 }
 const lastJson = text => { for (const line of text.trim().split('\n').reverse()) { try { return JSON.parse(line); } catch { /* Not a JSON line. */ } } return null; };
@@ -108,15 +109,33 @@ export function classify(step, raw, eol) {
     if (raw.counts.tap.fail > 0 || raw.counts.files.some(f => f.failed) || raw.counts.vitest?.fail > 0) return { status: 'FAIL', reason: 'TEST_FAILURE_WITH_ZERO_EXIT' };
     if (step.id === 'frontend-components' && !(raw.counts.vitest?.pass > 0)) return { status: 'FAIL', reason: 'NO_FRONTEND_TEST_EVIDENCE' };
     if (step.args?.includes('--test') && !(raw.counts.tap.tests > 0 && raw.counts.tap.pass > 0)) return { status: 'FAIL', reason: 'NO_NODE_TEST_EVIDENCE' };
-    if (step.backend && raw.workerJobs === 1) return raw.counts.tap.tests > 0 && raw.counts.files.length === 0
-        ? { status: 'PASS', reason: null, completionEvidence: 'CANONICAL_SERIAL_EXIT_AND_COVERAGE_NOT_PER_FILE_OBSERVATION' }
-        : { status: 'FAIL', reason: 'MISSING_SERIAL_BACKEND_EVIDENCE' };
     if (step.backend) {
-        const counts = rows => rows.reduce((m, f) => { m[f] = (m[f] ?? 0) + 1; return m; }, {});
-        const expected = counts(BACKEND_REGISTRY.filter(f => !serialTests.includes(f))), actual = counts(raw.counts.files.map(f => f.file));
-        if (JSON.stringify(Object.entries(expected).sort()) !== JSON.stringify(Object.entries(actual).sort())) return { status: 'FAIL', reason: 'BACKEND_EXECUTION_INVENTORY_INCOMPLETE' };
+        const evidence = validateExecutionEvidence(raw.executionEvidence, BACKEND_REGISTRY, raw.workerJobs === 1 ? 'serial' : 'concurrent');
+        if (!evidence.valid) return { status: 'FAIL', reason: evidence.reason };
     }
-    return { status: 'PASS', reason: null, ...(step.backend ? { completionEvidence: 'EXACT_CONCURRENT_INVENTORY_PLUS_SERIAL_RUNNER_EXIT_AND_COVERAGE' } : {}) };
+    return { status: 'PASS', reason: null, ...(step.backend ? { completionEvidence: 'EXACT_REGISTERED_INVENTORY_AND_PER_FILE_SUCCESS' } : {}) };
+}
+export function validateCoverage(summary, { modifiedAt, startedAt }) {
+    if (!summary || typeof summary !== 'object' || Array.isArray(summary) || !summary.total || typeof summary.total !== 'object' || Array.isArray(summary.total)) return { valid: false, reason: 'MALFORMED_COVERAGE_EVIDENCE' };
+    for (const metric of ['lines', 'statements', 'functions', 'branches']) {
+        const value = summary.total[metric];
+        if (!value || typeof value !== 'object' || Array.isArray(value)
+            || !Number.isInteger(value.total) || value.total <= 0
+            || !Number.isInteger(value.covered) || value.covered < 0 || value.covered > value.total
+            || !Number.isInteger(value.skipped) || value.skipped < 0 || value.skipped > value.total
+            || value.covered + value.skipped > value.total
+            || !Number.isFinite(value.pct) || value.pct < 0 || value.pct > 100
+            || Math.abs(value.pct - value.covered / value.total * 100) > 0.02) return { valid: false, reason: `MALFORMED_COVERAGE_${metric.toUpperCase()}` };
+    }
+    if (!Number.isFinite(modifiedAt) || !Number.isFinite(startedAt) || modifiedAt < startedAt) return { valid: false, reason: 'STALE_COVERAGE_EVIDENCE' };
+    return { valid: true, total: summary.total };
+}
+export const dirtyBackendBlocked = (step, dirty) => Boolean(step.backend && dirty);
+export function readinessFor(exitCode, complete, steps) {
+    const skipped = steps.reduce((n, s) => n + (s.counts?.tap?.skipped ?? 0) + (s.counts?.vitest?.skipped ?? 0), 0);
+    const todo = steps.reduce((n, s) => n + (s.counts?.tap?.todo ?? 0), 0);
+    const cancelled = steps.reduce((n, s) => n + (s.counts?.tap?.cancelled ?? 0), 0);
+    return { readiness: exitCode === 1 ? 'FAIL' : exitCode === 2 || !complete || skipped > 0 || todo > 0 || cancelled > 0 ? 'INCOMPLETE' : 'PASS', skipped, todo, cancelled };
 }
 export function selectedExit(steps) { return steps.some(s => s.status === 'FAIL') ? 1 : steps.some(s => ['BLOCKED', 'BASELINE_BLOCKED'].includes(s.status)) ? 2 : 0; }
 export function treeIdentity(root) {
@@ -126,14 +145,17 @@ export function treeIdentity(root) {
     const diff = execFileSync('git', ['diff', '--binary', 'HEAD'], { cwd: root, maxBuffer: 32 << 20 });
     return { head, dirty: diff.length > 0 || files.length > 0, fingerprint: hash(Buffer.concat([Buffer.from(JSON.stringify(untracked)), diff])) };
 }
-function aggregate(steps) {
+export function aggregate(steps) {
     const map = new Map();
     const add = (area, check) => { if (!map.has(area)) map.set(area, []); map.get(area).push(check); };
     for (const step of steps) for (const area of step.areas) add(area, { id: step.id, status: step.status, cases: step.counts?.vitest?.total ?? step.counts?.tap.tests ?? null });
     const backend = steps.find(s => s.backend);
     for (const [index, file] of BACKEND_REGISTRY.entries()) for (const area of backendAreas(file).filter(a => a !== 'Backend')) {
-        const observed = backend?.counts?.files.find(f => f.file === file);
-        add(area, { id: `backend:${index}:${file}`, status: backend?.status === 'PASS' ? 'PASS' : observed ? observed.failed ? 'FAIL' : 'PASS' : 'NOT_RUN', cases: null });
+        const entry = backend?.executionEvidence?.registry?.[index];
+        const observed = entry?.file === file && entry?.occurrence === index ? entry : null;
+        const status = observed?.state === 'PASS' && observed.exitCode === 0 && observed.signal == null ? 'PASS'
+            : observed?.state === 'FAIL' ? 'FAIL' : 'NOT_RUN';
+        add(area, { id: `backend:${index}:${file}`, status, cases: null });
     }
     return Object.fromEntries([...map].map(([area, checks]) => [area, { checks: checks.length, PASS: checks.filter(c => c.status === 'PASS').length,
         FAIL: checks.filter(c => c.status === 'FAIL').length, BLOCKED: checks.filter(c => ['BLOCKED','BASELINE_BLOCKED'].includes(c.status)).length,
@@ -167,12 +189,22 @@ export async function verify(options, { root = ROOT, out = process.stdout, err =
             const missing = deps.filter(p => !fs.existsSync(path.join(root, p)));
             if (step.requiresNpm && !npmCli) missing.push('npm CLI');
             if (missing.length) { steps.push({ ...record, status: 'BLOCKED', reason: `MISSING_DEPENDENCY:${missing.join(',')}`, exitCode: null }); continue; }
+            if (dirtyBackendBlocked(step, before.dirty)) { steps.push({ ...record, status: 'BLOCKED', reason: 'DIRTY_TREE_REQUIRES_SINGLE_SHA', exitCode: null }); continue; }
             out.write(`\n[local verification] ${step.id}\n`);
-            const raw = await runCommand(step, { root, directory, env: commandEnvironment(step, { base, jobs: options.jobs }), out, err });
+            const executionEvidencePath = step.backend ? path.join(directory, `${step.id}.execution.json`) : undefined;
+            const raw = await runCommand(step, { root, directory, env: commandEnvironment(step, { base, jobs: options.jobs, evidencePath: executionEvidencePath }), out, err });
+            if (executionEvidencePath) {
+                try { raw.executionEvidence = readExecutionEvidence(executionEvidencePath); }
+                catch { raw.executionEvidence = null; }
+            }
             const outcome = classify(step, raw, eol); if (outcome.eol) eol = outcome.eol;
             if (['backend-ci','frontend-components'].includes(step.id) && outcome.status === 'PASS') {
-                try { raw.coverage = JSON.parse(fs.readFileSync(path.join(root, step.backend ? 'backend' : 'frontend', 'coverage/coverage-summary.json'), 'utf8')).total; }
-                catch { outcome.status = 'FAIL'; outcome.reason = 'MISSING_COVERAGE_EVIDENCE'; }
+                try {
+                    const coveragePath = path.join(root, step.backend ? 'backend' : 'frontend', 'coverage/coverage-summary.json');
+                    const coverage = validateCoverage(JSON.parse(fs.readFileSync(coveragePath, 'utf8')), { modifiedAt: fs.statSync(coveragePath).mtimeMs, startedAt: raw.startedAt });
+                    if (!coverage.valid) { outcome.status = 'FAIL'; outcome.reason = coverage.reason; }
+                    else raw.coverage = coverage.total;
+                } catch { outcome.status = 'FAIL'; outcome.reason = 'MISSING_COVERAGE_EVIDENCE'; }
             }
             if (step.id === 'attestation-enforcement') raw.enforcementState = /attestation enforcement (INERT|ACTIVE|INVALID)/.exec(raw.stdoutTail)?.[1] ?? 'UNKNOWN';
             const { stdoutTail, stderrTail, ...evidence } = raw;
@@ -182,16 +214,16 @@ export async function verify(options, { root = ROOT, out = process.stdout, err =
         const after = treeIdentity(root), coherent = before.head === after.head && before.fingerprint === after.fingerprint;
         if (!coherent) steps.push({ id: 'tree-coherence', areas: ['Repository Integrity'], status: 'FAIL', reason: 'TREE_CHANGED_DURING_RUN' });
         const exitCode = selectedExit(steps), complete = options.groups.length === GROUPS.length;
-        const skippedCases = steps.reduce((n, s) => n + (s.counts?.tap.skipped ?? 0) + (s.counts?.vitest?.skipped ?? 0), 0);
+        const readiness = readinessFor(exitCode, complete, steps);
         const report = { schema: 'b3.local-verification/1', testedTree: before, base, finishedTree: after, coherent,
             backendRegistry: { scriptExecutions: BACKEND_REGISTRY.length, unitExecutions: (await import('../../backend/scripts/runTests.mjs')).unitTests.length,
                 integrationExecutions: (await import('../../backend/scripts/runTests.mjs')).integrationTests.length },
             resources: { orchestratorPeakRSSKiB: process.resourceUsage().maxRSS || null, scope: 'Orchestrator only; child-process peak memory is not measured. Parallelism is bounded by jobs.' },
             platform: process.platform, node: process.version, cpus: os.availableParallelism(), jobs: options.jobs, elapsedMs: Date.now() - started,
             selectedGroups: options.groups, selectionStatus: exitCode === 0 ? 'PASS' : exitCode === 1 ? 'FAIL' : 'BLOCKED',
-            readiness: exitCode === 1 ? 'FAIL' : exitCode === 2 || !complete || skippedCases > 0 ? 'INCOMPLETE' : 'PASS', exitCode,
-            notes: ['Local evidence only; no hosted workflows invoked.', 'Area counts overlap; TAP cases differ from plain assertion scripts. Per-file backend case counts are unknown because serial runner output is unlabelled.', 'Backend wave witness verifiers run inside registered tests, not repeated as standalone casts.', 'No browser-specific change: E2E NOT_RUN.', 'Adoption authenticity is not inferred from authorization strings.'],
-            skippedCases, areas: aggregate(steps), eol, steps };
+            readiness: readiness.readiness, exitCode,
+            notes: ['Local evidence only; hosted CI PENDING_QUOTA / NOT_RUN.', 'Area counts overlap; per-file completion comes from canonical runner telemetry; TAP cases differ from plain assertion scripts.', 'Backend wave witness verifiers run inside registered tests, not repeated as standalone casts.', 'No browser-specific change: E2E NOT_RUN.', 'Adoption authenticity is not inferred from authorization strings.'],
+            skippedCases: readiness.skipped, todoCases: readiness.todo, cancelledCases: readiness.cancelled, areas: aggregate(steps), eol, steps };
         fs.writeFileSync(path.join(directory, 'report.json'), JSON.stringify(report, null, 2) + '\n');
         out.write(`\nLOCAL_GATE_RESULT ${JSON.stringify({ status: report.selectionStatus, readiness: report.readiness, exitCode, report: path.join(directory, 'report.json'), elapsedMs: report.elapsedMs })}\n`);
         return report;

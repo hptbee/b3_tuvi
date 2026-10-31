@@ -436,5 +436,9 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 
 ## Consolidated local verification infrastructure
 
+- `backend/test/independentCrossModuleTrust.test.mjs`: existing Wave1/Wave2 ENGINE_CAST chart inputs drive actual foreign-capability rejection across P2/M5/P3/P4/P5, private DTO replay rejection and the fixed512-member batch bound. Literal rejection codes come from documented trust contracts; no new applicability, source authenticity or adoption oracle.
+- `backend/scripts/testExecutionEvidence.test.mjs`: tiny synthetic registries exercise the actual canonical runner in serial/concurrent/failure modes; missing and duplicate occurrences, stderr and incomplete evidence are infrastructure expectations.
+- `scripts/verification/authority-contract.test.mjs`: explicit clean pinned external-PR conformance for pending/whitespace authorization declarations. It intentionally reports FAIL on the uncorrected #313 implementation and is not part of the main backend registry or a real authorization act.
+
 - `scripts/verification/local-gate.test.mjs`: synthetic subprocess/temporary-Git orchestration regressions; canonical registry selection, raw exits/stderr, zero-test/incomplete evidence rejection, baseline-only classification, lock/evidence preservation and bounded timeout. No domain outcomes or hosted workflows.
 - `scripts/verification/eol-integrity.test.mjs`: independently fixed three-path LF/CRLF digests and historical blobs, append-only manifest behavior, NON_AUTHORITATIVE in-memory/temp-Git correction simulations and content/deletion/policy/tamper negatives. No actual policy, owner authorization, source or release write.
