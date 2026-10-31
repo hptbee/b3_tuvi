@@ -6,6 +6,7 @@
 | **Status** | **RECOMMENDED_PENDING_OWNER_ADOPTION.** Nothing here is adopted. It records no owner decision, approval, reviewer or authorization. |
 | Prepared by | AI domain analyst (Claude, Workstream A), from a delegated task |
 | Prepared on | 2026-10-31, from `main` at `3ea8ec01` |
+| Revised | 2026-10-31, applying the independent A4 domain review (L1, L6, and the CO-1 / R-GRADE routing from H3). See the [index](M3_DECISION_CONTRACTS_INDEX.md#independent-review-a4). |
 | Evaluates | [OWNER_DECISION_OPTIONS D-8a](../knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md); registry `SCOPE-1`; [P2_RULINGS](../knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md) R-P2-1; [M3 decision package §3.6](M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md) |
 | Index | [M3_DECISION_CONTRACTS_INDEX](M3_DECISION_CONTRACTS_INDEX.md) |
 
@@ -45,7 +46,7 @@ This contract does not re-encode any of them.
 
 | Option | Assessment |
 | --- | --- |
-| **D8a-0 + solo agreement (recommended)** | It changes no co-hosted result. It is exact: on a solo-host chart, REPLACE keeps the opening (it is solo-scoped), ADD keeps it, and DIRECTIONAL keeps it (there is no co-host to oppose). So agreement is a logical fact about the three readings, not a choice. |
+| **D8a-0 + solo agreement (recommended)** | It changes no co-hosted result. It is exact: on a solo-host chart, REPLACE keeps the opening (it is solo-scoped), ADD keeps it, and DIRECTIONAL keeps it (there is no co-host to oppose). So agreement is a logical fact about the three readings, not a choice. **This is an analytic exception to mechanical agreement.** DIRECTIONAL is `NOT_COMPUTABLE_YET` on all 46 units, and under [MDC-D8](M3_DECISION_CONTRACT_D8.md) D8-L-AGREE a non-computable alternative alone would force `UNRESOLVED`. Here it does not, because DIRECTIONAL is vacuous on a solo-host chart: it withholds only through a co-host clause, and on such a chart none exists. The exception is limited to SCOPE-1 on solo-host charts, and it is not a precedent for any other non-computable alternative. |
 | D8a-R, REPLACE | **Rejected.** The evidence leans this way in Phu Thê and Tật Ách only, and 獨守 cuts against it. It also changes released-pipeline behaviour for claim #9 and the other host claims. |
 | D8a-D, DIRECTIONAL | **Rejected for now.** It needs an undecided rule for MIXED and NEUTRAL sides (14 of the 46 units are MIXED or NEUTRAL), and it is not computable today. |
 | D8a-A, ADD | **Rejected.** It is the maximal assertion on mixed evidence. On J2:665-type texts it would assert two different verdicts at once. It would unlock the most units, which is not a reason to choose it. |
@@ -74,7 +75,15 @@ This contract does not re-encode any of them.
 - **Units whose only blocker group is D-8a: 15.** Reproduced: pha_quan:02, 03, 21a, 24a; vu_khuc:02, 17; cu_mon:08d; thien_tuong:02; thien_luong:02, 07a; liem_trinh:02; that_sat:02, 19; thai_am:02; tham_lang:05a.
   - Under this contract they unlock **on solo-host charts only**. On co-hosted charts they stay `UNRESOLVED`. Placement geometry should give each of these stars at least one solo-host Mệnh seat (for example, Liêm Trinh at Dần/Thân, per the liem_trinh:02 note). This was not re-verified per unit here.
 - **Valence of the 46:** FAVOURABLE 22, UNFAVOURABLE 10, NEUTRAL 9, MIXED 5. The solo-agreement rule is polarity-blind, so favourable and unfavourable openings are treated alike (Rule E).
-- **Joint counts** (package rule, tags only): D-8 + D-8a 47; D-1 + D-8a 51; D-1 + D-3 + D-8 + D-8a 165. With the D-1 Thái Dương amendment, the last is 152. Each of these holds on solo-host charts only for the SCOPE-1 units.
+- **Joint counts** (package rule, tags only; D-8 here means registry and packet-local rulings, as in the package):
+
+| Resolved together | Package D-1 | D-1 with A2 ([MDC-D1-D6](M3_DECISION_CONTRACT_D1_D6.md)) |
+| --- | ---: | ---: |
+| D-8 + D-8a | 47 | 47 |
+| D-1 + D-8a | 51 | 46 |
+| D-1 + D-3 + D-8 + D-8a | 165 | 152 |
+
+Each of these holds on solo-host charts only for the SCOPE-1 units. With D-8 as recommended in [MDC-D8](M3_DECISION_CONTRACT_D8.md) (registry only), D-1 (A2) + D-3 + D8-REG + D-8a is 71.
 
 **All 46 D-8a-tagged units:**
 - **W1A (6):** pha_quan 02, 03, 21a, 24a; vu_khuc 02, 17.
@@ -92,6 +101,7 @@ This contract does not re-encode any of them.
 | --- | --- |
 | REPLACE / DIRECTIONAL / ADD on co-hosted charts | Unresolved. It needs a Mệnh-section witness, the W1 image check, or an expert reading of the base-plus-variant pattern. |
 | Inconsistency of existing encodings | Recorded, not fixed: SPECS uses REPLACE, claim #9 uses DIRECTIONAL, the other 12 host claims are ADD-like. A future D-8a ruling must migrate all of them together. |
+| Registry entries CO-1 and R-GRADE | Routed here from [MDC-D8](M3_DECISION_CONTRACT_D8.md) §3.1b and not adopted by D8-REG. CO-1 records REPLACE practice with a direction-of-verdict test; R-GRADE is ADD-like. SPECS encodings that use them stay as they are, unratified, until a D-8a ruling. |
 
 ## 7. Backward compatibility and migration
 
@@ -108,6 +118,7 @@ This contract does not re-encode any of them.
 3. An incomplete star inventory returns `UNRESOLVED`.
 4. Released claims #9 and the other host claims give byte-identical results before and after.
 5. A mutation that swaps `host_stars exact` for SOLO-DEF `NO_OTHER_STAR` is caught by a test.
+6. **Analytic DIRECTIONAL exception.** On a solo-host chart the SCOPE-1 node is non-decisive although DIRECTIONAL is `NOT_COMPUTABLE_YET`. On a co-hosted chart the same unit returns `UNRESOLVED`. A non-SCOPE-1 convention with a `NOT_COMPUTABLE_YET` alternative does not get this exception and returns `UNRESOLVED`.
 
 ## 9. Adoption prerequisites
 

@@ -6,6 +6,7 @@
 | **Status** | **RECOMMENDED_PENDING_OWNER_ADOPTION.** Nothing here is adopted. It records no owner decision, approval, reviewer or authorization. The OD-D3 §6 owner statement stays unticked. |
 | Prepared by | AI domain analyst (Claude, Workstream A), from a delegated task |
 | Prepared on | 2026-10-31, from `main` at `3ea8ec01` |
+| Revised | 2026-10-31, applying the independent A4 domain review (M4, L5, L7). See the [index](M3_DECISION_CONTRACTS_INDEX.md#independent-review-a4). |
 | Evaluates | [OD-D3-TUHOA/v1](OD_D3_TUHOA_DECISION.md) §6, second question; [D3_IMPLEMENTATION_SPEC §5](../engineering/D3_IMPLEMENTATION_SPEC.md); [M3 decision package §3.3](M3_DOMAIN_BLOCKER_DECISION_PACKAGE.md) |
 | Index | [M3_DECISION_CONTRACTS_INDEX](M3_DECISION_CONTRACTS_INDEX.md) |
 
@@ -48,7 +49,7 @@
 | --- | --- |
 | **L-10, all registered profiles agree (recommended)** | Never asserts a carrier that any witness disputes. Adding a weak witness, such as the AI-only Ming read, can only add `UNRESOLVED`; it can never create a false determinate result. So including it is the conservative choice. |
 | One named profile (for example `RUNTIME_ENGINE`) | **Rejected.** It would bind J2 (全書) clauses to the modern iztro 南派 table. That table differs from both 全書 witnesses at 壬 Khoa, and from the Ming verse at 庚. This is the Tứ Hóa analogue of the universal-table option rejected for D-1. |
-| Source-bound "全書 family" (J2 clauses evaluated under Ming W1-AI and Qing WS2 only) | **Not recommended now; kept visible.** It is the closest analogue to source-bound D-1, and it would make 壬 Khoa determinate (Thiên Phủ). But: (a) one of its two profiles is an unverified AI read; (b) the two are one family; (c) the chart is cast with the runtime table (Tả Phù at 壬 Khoa), so the interpretation would contradict the displayed chart. Revisit after HW-01 / HW31-B-03. Every result it gives is a subset of L-10's determinate results except at 壬 Khoa. |
+| Source-bound "全書 family" (J2 clauses evaluated under Ming W1-AI and Qing WS2 only) | **Not recommended now; kept visible.** It is the closest analogue to source-bound D-1. **L-10's determinate set is a subset of the 全書 family's.** The 全書 family is additionally determinate at 辛 Quyền (Thái Dương: Ming and Qing agree; only T1 gives Thiên Lương) and at 壬 Khoa (Thiên Phủ: Ming and Qing agree). At 庚 Khoa and 庚 Kỵ it is `UNRESOLVED`, like L-10, because Ming and Qing differ there. It is not recommended because: (a) one of its two profiles is an unverified AI read (HW-01); (b) the two are one text family, so their agreement is weaker than agreement across families. A third argument, that the chart is cast with the runtime table (Tả Phù at 壬 Khoa) so the interpretation would differ from the displayed chart, is **not** used. [MDC-D1-D6](M3_DECISION_CONTRACT_D1_D6.md) does not use it against source-bound brightness either; there the divergence is handled by an attribution rule, and the same rule would apply here (a Hóa-dependent reading names the profile set it was evaluated under). Revisit after HW-01 / HW31-B-03. |
 | No adoption | 67 units stay withheld. |
 
 ## 4. Runtime behaviour
@@ -62,11 +63,12 @@
 - Per-leaf profile mixing.
 - Skipping a profile for low confidence.
 - Changing `tuHoaMap.json`, `tuviRules.mjs`, `schoolProfile.js` or `chartRef.tuHoaTable` (which stays `RUNTIME_ENGINE`).
-- Inheriting the natal table in the decadal overlay.
+- Inheriting the natal table in the decadal overlay. Decadal-layer (大限) Hóa leaves are **out of scope** of this contract and stay `UNRESOLVED`: the variant matrix records no classical witness for decadal 四化.
 
 **UNRESOLVED handling:**
 - An unknown birth stem, or a calendar certainty other than `COMPUTED`, gives `UNRESOLVED`.
 - A profile registry hash mismatch gives `UNRESOLVED` for every Hóa-keyed unit.
+- **Unassigned-cell guard.** A leaf whose (stem, slot, star) no registered profile assigns, while the clause presupposes that assignment, is `UNRESOLVED`, never a unanimous `NO_MATCH`. `TU_HOA_VARIANT_MATRIX.json` `calculationVsMeaning` lists such clauses (太陽在戌化科, 天同戌化忌丁人, 巨門辰化忌辛人). No J2 Mệnh line used by M3 has one today, so this has no M3 impact yet.
 - L-10 does **not** lift `TU_HOA_BINDING_UNRESOLVED` for the 化X lexical reading (MARKER_IN_HOST against HOST_CARRIER, RU.READING_OPEN; AM-TRANSFORM) or for the natal-against-temporal reading of 化祿. Units carrying those stay `UNRESOLVED` for that reason.
 
 ## 5. Affected units and recalculated unlock counts
@@ -117,6 +119,8 @@ The [D3 spec §5.3](../engineering/D3_IMPLEMENTATION_SPEC.md) tests 1–5 apply,
 8. A profile-hash mutation is refused.
 9. An unknown stem returns `UNRESOLVED`.
 10. `TU_HOA_BINDING_UNRESOLVED` still blocks lexical-reading units after L-10 is wired.
+11. A synthetic clause presupposing a (stem, slot, star) that no registered profile assigns returns `UNRESOLVED`, not `NO_MATCH`.
+12. A decadal-layer Hóa leaf returns `UNRESOLVED`.
 
 ## 9. Adoption prerequisites
 
@@ -130,5 +134,7 @@ The [D3 spec §5.3](../engineering/D3_IMPLEMENTATION_SPEC.md) tests 1–5 apply,
 | --- | --- |
 | "Including RUNTIME_ENGINE and iztro, which are modern, imposes a non-classical table on 全書 clauses." | **Rejected.** Under L-10 a modern profile can only withhold a result. Where every profile agrees, the result equals what both 全書 witnesses say. |
 | "Including the AI-only Ming read makes Canh charts needlessly UNRESOLVED." | **Holds as a cost, not an error.** This is accepted until HW-01. Excluding the read would itself be a source judgement made without a human read. |
-| "L-10 hides the 全書 reading at 壬 Khoa." | **Partly holds.** It withholds the result rather than asserting Thiên Phủ. The dispute is shown, not hidden (Rule D), and the source-bound option stays on record (§3). |
+| "L-10 hides the 全書 reading at 壬 Khoa." | **Partly holds.** It withholds the result rather than asserting Thiên Phủ at 壬 Khoa (or Thái Dương at 辛 Quyền, where only T1 differs). The dispute is shown, not hidden (Rule D), and the source-bound option stays on record (§3). |
+| "Unanimity over five profiles is only as good as the witnesses registered." | **Holds as a residual risk.** L-10 determinacy is relative to the registered witnesses only. An unregistered tradition could disagree. The unassigned-cell guard (§4) closes the case where a clause presupposes a cell no profile has. |
+| "The comparison with the 全書 family was wrong." | **Accepted and corrected.** The first draft called the 全書 family's results a subset of L-10's; the reverse is true, and it is additionally determinate at 辛 Quyền and 壬 Khoa (§3). The display argument was dropped for consistency with MDC-D1-D6. The recommendation still stands on (a) and (b). |
 | "The 57-unit sensitivity figure overstates." | **Holds.** It ignores stem gates and is labelled an upper bound. The tag-level unlock count (2) does not depend on it. |
