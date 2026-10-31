@@ -45,10 +45,13 @@ const SIM = createSimulatedAdoption();                          // all decisions
 const SIM_APPROVED = createSimulatedAdoption({ profileApproval: true }); // simulated R6 approval covering INF-W2-FOLD-01
 const POSITIVE = new Set(['APPLIES', 'APPLIES_UNDER_CONVENTION']);
 
+// The calendar certainty of each witness conversion (b3Calendar), passed to the open gate (unknown certainty => nothing determinate).
+const certainties = new Map();
+const certaintyFor = (cast) => { const k = castKey(cast); if (!certainties.has(k)) certainties.set(k, castLocalChart(cast).calendar.certainty); return certainties.get(k); };
 const cache = new Map();
 const batchAt = (wave, cast, label, cap) => {
     const k = `${wave}|${castKey(cast)}|${label}`;
-    if (!cache.has(k)) cache.set(k, evaluateV3BatchUnderDomainContractsForSimulation(HANDLES[wave], chartFor(cast), cap));
+    if (!cache.has(k)) cache.set(k, evaluateV3BatchUnderDomainContractsForSimulation(HANDLES[wave], chartFor(cast), cap, { calendarCertainty: certaintyFor(cast) }));
     return cache.get(k);
 };
 const witness = (unitId, id) => { const w = witnesses.find((x) => x.unitId === unitId && x.id === id); assert.ok(w, `${unitId}@${id}`); return w; };
@@ -289,4 +292,66 @@ test('wrong-profile / source mismatch: a tampered chartRef is refused by prepare
     const good = inspectV3Chart(chartFor(cast));
     assert.equal(good.chartRef.tuHoaTable, 'RUNTIME_ENGINE');
     assert.equal(good.chartRef.brightnessProfile, null);
+});
+
+test('Tu Hoa runtime casting guard at batch level: a chart whose Hoa carrier differs from the RUNTIME_ENGINE row lifts nothing under L-10', () => {
+    // tamper the cast BEFORE preparation (prepareV3Chart accepts it: association.sourceStarId is a chart fact, not re-derived)
+    let tested = 0;
+    for (const cast of CASTS.w1.slice(0, 40)) {
+        const good = batchAt('w1', cast, 'SIM', SIM);
+        const l10 = good.results.filter((r) => r.domainContracts?.decisions?.includes('MDC-D3/1#L-10'));
+        if (!l10.length) continue;
+        const chart = structuredClone(castLocalChart(cast).normalizedChart);
+        let swapped = false;
+        for (const p of chart.palaces) for (const s of p.stars) if (s.starId === 'hoa_loc' && s.association) { s.association = { ...s.association, sourceStarId: s.association.sourceStarId === 'tu_vi' ? 'pha_quan' : 'tu_vi' }; swapped = true; }
+        assert.ok(swapped);
+        const prepared = prepareV3Chart(chart, { ...LOCAL_PROFILE, hourBranch: hourBranchIndex(cast.hour) });
+        assert.equal(prepared.valid, true);
+        const bad = evaluateV3BatchUnderDomainContractsForSimulation(HANDLES.w1, prepared.handle, SIM, { calendarCertainty: 'COMPUTED' });
+        const byId = new Map(bad.results.map((r) => [r.unitId, r]));
+        for (const r of l10) {
+            const b = byId.get(r.unitId);
+            assert.notEqual(b.domainContracts?.lifted, true, r.unitId);
+            if (b.domainContracts?.details?.chartGuards) { assert.deepEqual(b.domainContracts.details.chartGuards, ['TU_HOA_RUNTIME_CASTING_INCONSISTENT']); assert.equal(b.result, 'UNRESOLVED'); tested += 1; }
+        }
+        // the closed gate does not look at it (byte-identical to evaluateV3Batch on the same tampered chart)
+        assert.equal(JSON.stringify(evaluateV3BatchUnderDomainContracts(HANDLES.w1, prepared.handle, CLOSED, { calendarCertainty: 'COMPUTED' })), JSON.stringify(evaluateV3Batch(HANDLES.w1, prepared.handle)));
+    }
+    assert.ok(tested > 0, 'the casting guard fired on real L-10 units');
+});
+
+test('calendar certainty (open gate only): unknown or non-COMPUTED certainty leaves no contract-shaped determinate result; closed gate ignores it', () => {
+    let sawLift = 0, sawGuard = 0;
+    const KEEP = new Set(['UNRESOLVED', 'NOT_EVALUABLE', 'CONTESTED']);
+    for (const cast of CASTS.w1.slice(0, 40)) {
+        const chart = chartFor(cast);
+        assert.equal(certaintyFor(cast), 'COMPUTED');
+        const ok = batchAt('w1', cast, 'SIM', SIM);
+        const byId = new Map(ok.results.map((r) => [r.unitId, r]));
+        sawLift += ok.results.filter((r) => r.domainContracts?.lifted).length;
+        // every real witness chart has a consistent RUNTIME_ENGINE Hoa casting and a complete inventory: no guard fires with COMPUTED
+        for (const r of ok.results) assert.equal(r.domainContracts?.details?.chartGuards, undefined, r.unitId);
+        for (const [opts, reason] of [[undefined, 'CALENDAR_CERTAINTY_UNKNOWN'], [{}, 'CALENDAR_CERTAINTY_UNKNOWN'], [{ calendarCertainty: 'BOUNDARY_UNCERTAIN' }, 'CALENDAR_CERTAINTY_NOT_COMPUTED']]) {
+            const un = evaluateV3BatchUnderDomainContractsForSimulation(HANDLES.w1, chart, SIM, opts);
+            assert.equal(un.valid, true);
+            for (const r of un.results) {
+                assert.notEqual(r.domainContracts?.lifted, true, `${r.unitId} lifted without a COMPUTED calendar`);
+                const was = byId.get(r.unitId);
+                if (r.domainContracts?.details?.chartGuards) {
+                    // a pending M3 result the open gate kept determinate becomes UNRESOLVED with the calendar reason
+                    assert.equal(r.result, 'UNRESOLVED');
+                    assert.deepEqual(r.domainContracts.details.chartGuards, [reason]);
+                    sawGuard += 1;
+                } else {
+                    // unguarded rows keep their intrinsic result; Rule E peers see the guarded peer, so a row may only become MORE conservative
+                    assert.ok(r.result === was.result || KEEP.has(r.result), `${r.unitId}: ${was.result} -> ${r.result}`);
+                    assert.equal(r.intrinsicResult ?? null, was.intrinsicResult ?? null, r.unitId);
+                }
+            }
+        }
+        // the closed gate is byte-identical to evaluateV3Batch whatever certainty is passed
+        for (const opts of [undefined, { calendarCertainty: 'BOUNDARY_UNCERTAIN' }]) assert.equal(JSON.stringify(evaluateV3BatchUnderDomainContracts(HANDLES.w1, chart, CLOSED, opts)), JSON.stringify(evaluateV3Batch(HANDLES.w1, chart)));
+    }
+    assert.ok(sawLift > 0, 'with a COMPUTED calendar some units are lifted (the guard is what blocks them)');
+    assert.ok(sawGuard > 0, 'the guard fired on real charts');
 });

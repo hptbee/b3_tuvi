@@ -69,8 +69,8 @@ test('gate: no adoption records => every contract closed with ADOPTION_RECORD_AB
     assert.equal(boom.report.adopted, false);
 });
 
-test('gate: the decision spec pin (33facb9a...) and an absent spec file close the gate with DECISION_SPEC_MISSING', () => {
-    assert.equal(DECISION_SPEC.sha256, '33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad');
+test('gate: the decision spec pin (077a0803...) and an absent spec file close the gate with DECISION_SPEC_MISSING', () => {
+    assert.equal(DECISION_SPEC.sha256, '077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a');
     assert.equal(DECISION_SPEC.id, 'M3-DFR/1');
     assert.equal(DECISION_SPEC.path, 'docs/planning/m3-domain-decisions.v1.json');
     const r = check(goodRecord());
@@ -99,7 +99,7 @@ test('gate: TRUSTED_ADOPTION_RECORD_SHA256 is empty and frozen; a well-formed bu
     // resolve() with such a record on disk is not adopted and activates nothing
     const resolved = resolveDomainContractAuthority({ readText: (p) => (p === adoptionPathFor('MDC-D8/1') ? text : p === D8.docPath ? docText : null), now: NOW });
     assert.equal(resolved.report.contracts['MDC-D8/1'].adopted, false);
-    assert.deepEqual(resolved.report.contracts['MDC-D8/1'].problems.map((p) => p.code).sort(), ['ADOPTION_RECORD_NOT_TRUSTED', 'DECISION_SPEC_MISSING']);
+    assert.deepEqual(resolved.report.contracts['MDC-D8/1'].problems.map((p) => p.code).sort(), ['ADOPTION_RECORD_NOT_TRUSTED', 'DECISION_SPEC_MISSING', 'TRUSTED_BASE_UNAVAILABLE']);
     assert.equal(activeDecisions(resolved.capability).size, 0);
     // CRLF is normalised before hashing: the pin is over LF text
     assert.deepEqual(codes(check(text.replaceAll(',', ',\r\n'), pinned)).includes('ADOPTION_RECORD_NOT_TRUSTED'), true);
@@ -871,7 +871,7 @@ test('D-8a: SCOPE-1 exact shape accepted; SOLO-DEF NO_OTHER_STAR shape refused; 
     const view = { conventions: [{ id: 'SCOPE-1', side: 'condition', path: '$' }] };
     const evalWith = (result) => (leafNode) => (leafNode.op === 'host_stars' ? result : 'UNRESOLVED');
     const complete = { palaces: ['tu_vi', 'thien_phu', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_co', 'thien_luong', 'that_sat', 'pha_quan']
-        .reduce((acc, s, i) => { acc[i % 12].stars.push({ starId: s }); return acc; }, Array.from({ length: 12 }, (_, i) => ({ branchId: i + 1, stars: [] }))) };
+        .reduce((acc, s, i) => { acc[i % 12].stars.push({ starId: s, category: 'chinh_tinh' }); return acc; }, Array.from({ length: 12 }, (_, i) => ({ branchId: i + 1, functionId: `f${i}`, stars: [] }))) };
     const solved = evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH'), normalized: complete });
     assert.deepEqual([solved.covered, solved.scope1, solved.reasons], [true, 'SOLO_HOST_NON_DECISIVE', []]);
     const co = evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('NO_MATCH'), normalized: complete });
@@ -903,10 +903,22 @@ test('D-8a: SCOPE-1 exact shape accepted; SOLO-DEF NO_OTHER_STAR shape refused; 
     assert.deepEqual(mainStarInventory(missing).missing, ['cu_mon']);
     const partial = evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH'), normalized: missing });
     assert.deepEqual([partial.covered, partial.scope1, partial.reasons], [true, 'DECISIVE', ['INSUFFICIENT_FACTS']]);
-    const dup = { palaces: complete.palaces.map((p, i) => (i === 0 ? { ...p, stars: [...p.stars, { starId: 'tu_vi' }, { starId: 'tu_vi' }] } : p)) };
+    const dup = { palaces: complete.palaces.map((p, i) => (i === 0 ? { ...p, stars: [...p.stars, { starId: 'tu_vi', category: 'chinh_tinh' }, { starId: 'tu_vi', category: 'chinh_tinh' }] } : p)) };
     assert.deepEqual(mainStarInventory(dup).duplicated, ['tu_vi']);
     assert.deepEqual(evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH'), normalized: dup }).reasons, ['INSUFFICIENT_FACTS']);
     assert.equal(mainStarInventory({ palaces: complete.palaces.slice(0, 11) }).complete, false);
+    // fail-open fix: no chart facts is never a complete inventory (it used to default to complete)
+    assert.equal(mainStarInventory(null).complete, false);
+    assert.deepEqual(evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH') }).reasons, ['INSUFFICIENT_FACTS']);
+    assert.deepEqual(evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH'), normalized: null }).reasons, ['INSUFFICIENT_FACTS']);
+    // category / catalog disagreement (hostStars() in condition.js trusts the category): a forged main star or a demoted one => unknown
+    const forged = { palaces: complete.palaces.map((p, i) => (i === 0 ? { ...p, stars: [...p.stars, { starId: 'ta_phu', category: 'chinh_tinh' }] } : p)) };
+    assert.deepEqual([mainStarInventory(forged).complete, mainStarInventory(forged).inconsistent], [false, ['ta_phu']]);
+    const demoted = { palaces: complete.palaces.map((p, i) => (i === 0 ? { ...p, stars: p.stars.map((s) => ({ ...s, category: 'phu_tinh' })) } : p)) };
+    assert.equal(mainStarInventory(demoted).complete, false);
+    assert.deepEqual(evaluateScope1({ view, unit: { condition: gate }, host, evalLeaf: evalWith('MATCH'), normalized: forged }).reasons, ['INSUFFICIENT_FACTS']);
+    // two palaces with one function id (or a missing one) is not a complete 12-palace inventory
+    assert.equal(mainStarInventory({ palaces: complete.palaces.map((p) => ({ ...p, functionId: 'menh' })) }).complete, false);
 });
 
 test('D-8a: only SCOPE-1 gets the NOT_COMPUTABLE_YET waiver; a non-SCOPE-1 convention with such an alternative does not', () => {

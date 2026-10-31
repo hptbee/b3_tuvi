@@ -17,7 +17,7 @@ export const AUTHORITY_MODES = Object.freeze({ OWNER: 'OWNER_ADOPTION', SIMULATE
 export const DECISION_SPEC = deepFreeze({
     id: 'M3-DFR/1',
     path: 'docs/planning/m3-domain-decisions.v1.json',
-    sha256: '33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad',
+    sha256: '077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a',
 });
 
 /** The 11 p1 registry entries M3-DFR-D8/1 adopts as D8-REG (PVE is NOT adopted, D8-AM1). */
