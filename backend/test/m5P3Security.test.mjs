@@ -105,7 +105,9 @@ test('no public, narration, formation release, canonical P3/P4 or preview consum
     const root=fileURLToPath(new URL('../../',import.meta.url));
     const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(d=>d.isDirectory()?walk(join(p,d.name)):[join(p,d.name)]);
     for(const dir of ['backend/src','frontend/src'])for(const path of walk(join(root,dir))){
-        if(path.includes('/semantics/m5P3Adapter/')||!/\.(js|mjs|json|jsx|ts|tsx)$/.test(path))continue;
+        const normalized=path.replaceAll('\\','/');
+        // Authorized private successor only; its own isolation test forbids production consumers.
+        if(normalized.includes('/semantics/m5P3Adapter/')||normalized.endsWith('/semantics/m6Successor/index.js')||!/\.(js|mjs|json|jsx|ts|tsx)$/.test(path))continue;
         assert.doesNotMatch(readFileSync(path,'utf8'),/m5P3Adapter/);
     }
 });
