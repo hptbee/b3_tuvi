@@ -269,7 +269,7 @@ M4 engineering: done ───────────────────�
 M7 T01 needs contract adoption (under OA-1) + Rule E (M3/M5); public T01 also needs P4/P5. M8 needs OD-CHART.
 ```
 
-OA-0 and OA-1 now come before every adoption. Without them, nothing on GitHub separates an owner action from an agent action ([OD_M1_FINAL_DECISIONS](OD_M1_FINAL_DECISIONS.md) §7). Domain activation packages are prepared separately (`docs/planning/DOMAIN_ACTIVATION_PACKAGES_2026-11.md`, not yet on `main`).
+OA-0 and OA-1 now come before every adoption. Without them, nothing on GitHub separates an owner action from an agent action ([OD_M1_FINAL_DECISIONS](OD_M1_FINAL_DECISIONS.md) §7). Domain activation packages are prepared separately in [DOMAIN_ACTIVATION_PACKAGES_2026-11](DOMAIN_ACTIVATION_PACKAGES_2026-11.md) (#338; recommendations, not adopted).
 
 **Parallel now, because their file sets do not overlap:**
 - the owner and admin actions (Actions, OA-0, OA-1);

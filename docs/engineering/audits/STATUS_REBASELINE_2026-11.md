@@ -9,7 +9,7 @@
 
 **This audit is not authority.** It is not an owner decision, an adoption, an editorial approval, expert verification or release permission. It changes no code, research, ledger or release artifact.
 
-**Out of scope.** Domain activation packages are being prepared separately in `docs/planning/DOMAIN_ACTIVATION_PACKAGES_2026-11.md`. That file is referenced here by path only: it was not on `main` at this baseline, and nothing here depends on it.
+**Out of scope.** Domain activation packages are being prepared separately in `docs/planning/DOMAIN_ACTIVATION_PACKAGES_2026-11.md`. It was not on `main` at this baseline and landed afterwards in #338; nothing here depends on it.
 
 ## 1. Method
 
