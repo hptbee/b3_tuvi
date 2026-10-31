@@ -9,6 +9,13 @@
 //   instead of being treated as a missing encoding.
 // External peers (literal absence guards) are partition-independent by construction: they are never replaced by another unit's
 // evaluation, wherever that unit lives. Cross-wave resolutions of such externals are reported as disclosure only.
+//
+// Not implemented on purpose (still guarded, each needs a separate reviewed decision):
+//   - Resolving an external peer to the unit it "resolvesTo" in another wave. Today the packet's literal absence guard is the whole
+//     evaluation; substituting a unit's own result would change applicability semantics (it is reported as disclosure only).
+//   - REPLACES_RIGHT relations (REPLACEMENT_REQUIRES_REVIEWED_HISTORY_CONTRACT) and any relation shape that is conflicting or asymmetric.
+//   - A relation component larger than the 512-handle batch bound, more than 8 registries or 2048 units: refused, never truncated.
+//   - Per-chart caching or a public/route surface: results are recomputed per call and carry publication WITHHELD.
 import {inspectPreparedP2Unit, inspectV3Chart, evaluateV3Batch} from './applicability.js';
 import {p2RegistryMembers} from './p2Integration.js';
 import {reviewedDigest} from './reviewedPacket.js';
