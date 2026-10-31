@@ -92,7 +92,7 @@ The baseline production audit reported body-parser, proxy-addr and qs advisories
 
 ## Claude/owner handoffs
 
-PR #313 was still OPEN at exact head `509e61964eb0e4fe80f812a26a3ffdb12559be39` on final state check. Its separate detached checkout remained clean. Domain contracts D-8, D-1/D-6, D-3 and D-8a are recommendation-only; no confirmed new HIGH/MEDIUM domain finding or runtime activation was found.
+PR #313 was initially reviewed OPEN at exact head `509e61964eb0e4fe80f812a26a3ffdb12559be39`. Its separate detached checkout remained clean. Domain contracts D-8, D-1/D-6, D-3 and D-8a are recommendation-only; no confirmed new HIGH/MEDIUM domain finding or runtime activation was found. A later successor-head check is recorded below.
 
 - **AUTH-01 MEDIUM:** `scripts/research/validate-research.mjs:220` accepts `authorizationStated('   ')`. A new whitespace-only override and policy-change declaration produce no validation problem. Independent `authority-contract.test.mjs` reports1 pass/2 FAIL, exit1, against the pinned PR. Claude C should trim/reject empty declarations and extend negatives. Free-text validity is still separate from authentic adoption; no real record was added.
 - **G01b / GAP-P1-01:** missing CODEOWNERS coverage for `backend/src/knowledge/attestation/`; owner action and verified enforcement are required.
@@ -124,6 +124,12 @@ While this frozen run was executing, another workstream advanced shared `origin/
 I separately checked out exact `f4bef5ad` and ran its added witness file:4/4 passed, exit0,7457ms wall time. This separate result is not part of the262-file PASS or its coverage. Main #315 has its own added test, while this QA branch has its independent added test; a combined tree would have263 registrations and has **not** received a full-suite run here. The final integration owner must validate that explicitly reconciled tree rather than relabel this baseline as latest-main integration PASS.
 
 Release builders preserved baseline state: main star library1 released/13 withheld, supporting library0/12; contextual0 released/161 withheld; four V3 candidates WITHHELD. The existing Tử Vi publication is not a new grant by this PR. No release artifact, ledger, frozen manifest, adoption record, M3 Rule E implementation, chart calculation or M5 semantic module is changed.
+
+### Submission-time follow-up (separate evidence)
+
+At Draft PR #317 creation, main had further advanced to `cc399e21607aa7cb01bfdf1c1ed7f7a9204332bc` (#316, private M6 evidence foundation). On that exact separate checkout, the two newly registered M6 test files passed15/15, exit0,43973ms wall time (`.b3/qa313-review/m6-current-main.log`). This is focused validation, not a full independent M6 security audit or a replacement for the `80f1e643` baseline. Combining current main with this QA branch would have265 registrations; that combined full run is NOT_RUN. GitHub reports #317 draft, MERGEABLE/CLEAN against this base; no merge was performed.
+
+PR #313 remained OPEN and advanced to `18c5710640440dcc06288c09a8fc77ea8f43136d` by incorporating main #315. Its reviewed research validator, M1 enforcer, governance tests and research configuration are byte-unchanged from the original reviewed head. The independent authority conformance test was rerun in another clean checkout at the new exact head:1 pass/2 FAIL, exit1 (`.b3/qa313-review/authority-contract-current.log`). AUTH-01 remains reproduced on that successor. The full backend PASS, its262-file inventory and its coverage remain scoped solely to `80f1e643`; none of these later results are combined into it.
 
 ## Evidence, review and next integration
 
