@@ -1,0 +1,333 @@
+{
+  "$id": "b3.private-unified-evidence/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contextId", "chart", "calculationProfile", "sourceRevision", "layers", "identities", "claims", "crossLayer", "palaces", "wholeChart", "holds", "axes", "method", "publication", "publicationGrant", "interpretation", "route", "resultDigest"],
+  "properties": {
+    "schemaVersion": {"const": "b3.private-unified-evidence/1"},
+    "contextId": {"type": "string", "pattern": "^unified:[a-f0-9]{64}$"},
+    "resultDigest": {"$ref": "#/$defs/hash"},
+    "sourceRevision": {"$ref": "#/$defs/hash"},
+    "chart": {
+      "type": "object", "additionalProperties": false,
+      "required": ["chartId", "revision", "profile", "conventionDigest", "calendar"],
+      "properties": {
+        "chartId": {"type": "string", "pattern": "^natal:[a-f0-9]{64}$"},
+        "revision": {"$ref": "#/$defs/hash"},
+        "profile": {"type": "object"},
+        "conventionDigest": {"$ref": "#/$defs/hash"},
+        "calendar": {"type": "object"}
+      }
+    },
+    "calculationProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "conventionDigest"],
+      "properties": {"profile": {"type": "object"}, "conventionDigest": {"$ref": "#/$defs/hash"}}
+    },
+    "layers": {
+      "type": "object", "additionalProperties": false,
+      "required": ["m3", "m5", "m6", "corpus", "evaluationSourceRevision"],
+      "properties": {
+        "evaluationSourceRevision": {"$ref": "#/$defs/hash"},
+        "m3": {
+          "type": "object", "additionalProperties": false,
+          "required": ["schema", "registryIds", "sourceRevision", "evidenceDigest", "stats"],
+          "properties": {
+            "schema": {"type": "string"},
+            "registryIds": {"type": "array", "items": {"type": "string"}},
+            "sourceRevision": {"$ref": "#/$defs/hash"},
+            "evidenceDigest": {"$ref": "#/$defs/hash"},
+            "stats": {"type": "object"}
+          }
+        },
+        "m5": {
+          "type": "object", "additionalProperties": false,
+          "required": ["schemaVersion", "contextId", "sourceRevision", "resultDigest"],
+          "properties": {
+            "schemaVersion": {"type": "string"}, "contextId": {"type": "string"},
+            "sourceRevision": {"$ref": "#/$defs/hash"}, "resultDigest": {"$ref": "#/$defs/hash"}
+          }
+        },
+        "m6": {
+          "type": "object", "additionalProperties": false,
+          "required": ["schemaVersion", "contextId", "sourceRevision", "resultDigest", "library"],
+          "properties": {
+            "schemaVersion": {"type": "string"}, "contextId": {"type": "string"},
+            "sourceRevision": {"$ref": "#/$defs/hash"}, "resultDigest": {"$ref": "#/$defs/hash"},
+            "library": {"const": "PINNED_REF001_119"}
+          }
+        },
+        "corpus": {
+          "type": "object", "additionalProperties": false,
+          "required": ["unitsDigest", "m6UnitsDigest", "sharedWithM6"],
+          "properties": {
+            "unitsDigest": {"$ref": "#/$defs/hash"}, "m6UnitsDigest": {"$ref": "#/$defs/hash"}, "sharedWithM6": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "identities": {"type": "array", "items": {"$ref": "#/$defs/identity"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "crossLayer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sharedIdentities", "peerContexts", "unresolvedPeerRelations", "notIntegrated", "peerPrecedence", "contradictionBasis", "layerDivergence"],
+      "properties": {
+        "peerPrecedence": {"const": "NONE"},
+        "contradictionBasis": {"const": "DECLARED_RELATIONS_DISPUTES_AND_CONTESTED_ONLY"},
+        "layerDivergence": {"const": "DISCLOSED_NOT_A_CONTRADICTION"},
+        "sharedIdentities": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["key", "m3ClaimId", "m6ClaimId", "m3Status", "m6Status", "agreement", "peerContexts"],
+            "properties": {
+              "key": {"type": "string"}, "m3ClaimId": {"type": "string"}, "m6ClaimId": {"type": "string"},
+              "m3Status": {"$ref": "#/$defs/status"}, "m6Status": {"$ref": "#/$defs/status"},
+              "agreement": {"enum": ["AGREES_ON_THIS_CHART", "DIVERGES_ON_THIS_CHART"]},
+              "peerContexts": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}
+            }
+          }
+        },
+        "peerContexts": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["peerContextId", "layer", "relations", "bound", "unresolvedMissingPeer"],
+            "properties": {
+              "peerContextId": {"type": "string"}, "layer": {"enum": ["M3", "M5"]},
+              "relations": {"type": "integer", "minimum": 0}, "bound": {"type": "integer", "minimum": 0},
+              "unresolvedMissingPeer": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "unresolvedPeerRelations": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["peerContextId", "relationId", "left", "right", "missing", "status"],
+            "properties": {
+              "peerContextId": {"type": "string"}, "relationId": {"type": "string"}, "left": {"type": "string"}, "right": {"type": "string"},
+              "missing": {"type": "array", "items": {"type": "string"}}, "status": {"const": "UNRESOLVED_MISSING_PEER"}
+            }
+          }
+        },
+        "notIntegrated": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["code", "scope", "reason"],
+            "properties": {
+              "code": {"type": "string"}, "scope": {"type": "string"}, "reason": {"type": "string"},
+              "count": {"type": "integer", "minimum": 0},
+              "countOf": {"type": "string"},
+              "detail": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+            }
+          }
+        }
+      }
+    },
+    "palaces": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"$ref": "#/$defs/palace"}},
+    "wholeChart": {
+      "type": "object", "additionalProperties": false,
+      "required": ["palaceIds", "menhPalaceId", "claimCounts", "statusCounts", "evidenceClassCounts", "contestedClaimIds", "unknownClaimIds", "unanchoredClaimIds", "disclosedClaimIds", "interpretation", "synthesis"],
+      "properties": {
+        "disclosedClaimIds": {"type": "array", "items": {"type": "string"}},
+        "palaceIds": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "string"}},
+        "menhPalaceId": {"const": "menh"},
+        "claimCounts": {"type": "object"},
+        "statusCounts": {"type": "object"},
+        "evidenceClassCounts": {"type": "object"},
+        "contestedClaimIds": {"type": "array", "items": {"type": "string"}},
+        "unknownClaimIds": {"type": "array", "items": {"type": "string"}},
+        "unanchoredClaimIds": {"type": "array", "items": {"type": "string"}},
+        "interpretation": {"$ref": "#/$defs/holdInterpretation"},
+        "synthesis": {"const": "NONE"}
+      }
+    },
+    "holds": {
+      "type": "object", "additionalProperties": false,
+      "required": ["D2", "D4", "D5"],
+      "properties": {
+        "D2": {"$ref": "#/$defs/hold"}, "D4": {"$ref": "#/$defs/hold"}, "D5": {"$ref": "#/$defs/hold"}
+      }
+    },
+    "axes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["structuralApplicability", "interpretationAuthority", "publication"],
+      "properties": {
+        "structuralApplicability": {"const": "LAYER_EVALUATED"},
+        "interpretationAuthority": {"const": "NONE"},
+        "publication": {"const": "WITHHELD"}
+      }
+    },
+    "method": {"const": "NONE"},
+    "publication": {"const": "WITHHELD"},
+    "publicationGrant": {"const": null},
+    "interpretation": {"const": null},
+    "route": {"const": null}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["APPLIES", "APPLIES_UNDER_CONVENTION", "CONTESTED", "UNRESOLVED", "NOT_EVALUABLE", "DOES_NOT_APPLY", "EXCLUDED"]},
+    "evidenceClass": {"enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"]},
+    "layer": {"enum": ["M3", "M5", "M6"]},
+    "hold": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "effect", "contractId", "recommendedOption", "contractStatus", "contractSet", "active", "constraints"],
+      "properties": {"status": {"const": "NOT_ADOPTED"}, "effect": {"type": "string"}, "contractId": {"type": "string"},
+        "recommendedOption": {"type": "string"}, "contractStatus": {"type": "string"}, "contractSet": {"type": "string"},
+        "active": {"const": false}, "constraints": {"type": "array", "minItems": 1, "items": {"type": "string"}}}
+    },
+    "holdInterpretation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "method", "content", "holds"],
+      "properties": {
+        "status": {"const": "UNAVAILABLE"}, "method": {"const": "NONE"}, "content": {"const": null},
+        "holds": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sourceId", "editionId", "file", "startLine", "endLine", "hash", "hashMethod", "locator", "passageDigest", "decisionFile", "researchId"],
+      "properties": {
+        "locator": {"type": ["string", "null"]}, "passageDigest": {"type": ["string", "null"]},
+        "decisionFile": {"type": ["string", "null"]}, "researchId": {"type": ["string", "null"]},
+        "sourceId": {"type": ["string", "null"]}, "editionId": {"type": ["string", "null"]},
+        "file": {"type": ["string", "null"]},
+        "startLine": {"type": ["integer", "null"]}, "endLine": {"type": ["integer", "null"]},
+        "hash": {"type": ["string", "null"]}, "hashMethod": {"type": ["string", "null"]}
+      }
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "kind", "layers", "identityStatus", "functionPalaceId", "sourceRefs", "sourceRefCoherence", "contentDigests", "alsoKnownAs", "migration", "p3Alias", "digest"],
+      "properties": {
+        "sourceRefCoherence": {"enum": [null, "M3_M6_SPAN_MATCH", "M3_M6_SPAN_DIFFERENT"]},
+        "contentDigests": {
+          "type": "object", "additionalProperties": false, "required": ["M3", "M5", "M6"],
+          "properties": {"M3": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]}, "M5": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+            "M6": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]}}
+        },
+        "alsoKnownAs": {"type": ["string", "null"]},
+        "key": {"type": "string", "pattern": "^(unit|formation|natal|external):\\S"},
+        "kind": {"enum": ["STAR_UNIT", "FORMATION", "NATAL_RELATION", "EXTERNAL_PEER"]},
+        "layers": {"type": "array", "items": {"$ref": "#/$defs/layer"}},
+        "identityStatus": {"enum": ["SHARED_SAME_PINNED_CORPUS_CONTENT", "SINGLE_LAYER", "UNRESOLVED_EXTERNAL", "ARCHIVE_ONLY"]},
+        "functionPalaceId": {"type": ["string", "null"]},
+        "sourceRefs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}},
+        "migration": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "object", "additionalProperties": false, "required": ["candidateId", "status"],
+             "properties": {"candidateId": {"type": "string"}, "status": {"const": "MIGRATION_NOT_ACTIVATED"}}}
+          ]
+        },
+        "p3Alias": {"enum": [null, "NOT_INTEGRATED"]},
+        "digest": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claimId", "layer", "subjectKey", "evidenceRef", "structural", "peerContextId", "peers", "breakingConditions", "anchors", "inputs", "disclosures", "provenance", "interpretation", "publication"],
+      "properties": {
+        "anchors": {
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["palaceId", "anchorMatch"],
+            "properties": {"palaceId": {"type": "string"}, "anchorMatch": {"enum": ["MATCHED_RECORDED", "NOT_MATCHED_RECORDED", "DECLARED_ANCHOR_MATCH_UNRECORDED"]}}}
+        },
+        "inputs": {
+          "type": "object", "additionalProperties": false, "required": ["operandDetail", "unresolvedOperands"],
+          "properties": {
+            "operandDetail": {"enum": ["CARRIED", "BY_REFERENCE_TO_LAYER_EVIDENCE"]},
+            "unresolvedOperands": {
+              "type": "object", "additionalProperties": false, "required": ["missing", "blocked"],
+              "properties": {"missing": {"type": "array", "items": {"type": "string"}},
+                "blocked": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["leafPath", "operand", "reasonCode"],
+                    "properties": {"leafPath": {"type": ["string", "null"]}, "operand": {"type": ["string", "null"]}, "reasonCode": {"type": ["string", "null"]}}}}}
+            }
+          }
+        },
+        "disclosures": {"type": "array", "items": {"type": "string"}},
+        "claimId": {"type": "string", "pattern": "^M[356]:\\S"},
+        "layer": {"$ref": "#/$defs/layer"},
+        "subjectKey": {"type": "string"},
+        "evidenceRef": {
+          "type": "object", "additionalProperties": false,
+          "required": ["layer", "pointer", "layerDigest"],
+          "properties": {"layer": {"$ref": "#/$defs/layer"}, "pointer": {"type": "string", "pattern": "^/"}, "layerDigest": {"$ref": "#/$defs/hash"}}
+        },
+        "structural": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "intrinsicStatus", "evidenceClass", "conditionTruth", "errorCodes", "positiveCap"],
+          "properties": {
+            "status": {"$ref": "#/$defs/status"},
+            "intrinsicStatus": {"oneOf": [{"$ref": "#/$defs/status"}, {"type": "null"}]},
+            "evidenceClass": {"$ref": "#/$defs/evidenceClass"},
+            "conditionTruth": {"enum": [null, "MATCH", "NO_MATCH", "UNKNOWN"]},
+            "errorCodes": {"type": "array", "items": {"type": "string"}},
+            "positiveCap": {"enum": [null, "NEVER_POSITIVE_UNSOURCED", "NEVER_POSITIVE_DEFINITION_DISPUTED"]}
+          }
+        },
+        "peerContextId": {"type": "string"},
+        "peers": {"type": "array", "items": {"type": "object"}},
+        "breakingConditions": {"type": ["object", "null"]},
+        "provenance": {
+          "type": "object", "additionalProperties": false,
+          "required": ["chartRevision", "sourceRevision", "layerSourceRevision", "citationId", "sourceRefs", "conflictRefs", "conventionDependencies", "sourceCompleteness", "sourceUnitDigest"],
+          "properties": {
+            "conflictRefs": {"type": "array", "items": {"type": "string"}},
+            "conventionDependencies": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "role", "approval"],
+                "properties": {"id": {"type": "string"}, "role": {"enum": ["DECISIVE", "NON_DECISIVE"]}, "approval": {"enum": ["APPROVED", "UNAPPROVED", "NOT_REQUIRED", "NOT_REPORTED_BY_LAYER"]}}}},
+            "sourceCompleteness": {"type": ["string", "null"]},
+            "sourceUnitDigest": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+            "chartRevision": {"$ref": "#/$defs/hash"}, "sourceRevision": {"$ref": "#/$defs/hash"},
+            "layerSourceRevision": {"$ref": "#/$defs/hash"},
+            "citationId": {"type": ["string", "null"]},
+            "sourceRefs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}}
+          }
+        },
+        "interpretation": {"$ref": "#/$defs/holdInterpretation"},
+        "publication": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "grant"],
+          "properties": {"status": {"const": "WITHHELD"}, "grant": {"const": null}}
+        }
+      }
+    },
+    "claimIdList": {"type": "array", "items": {"type": "string"}},
+    "palace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["palaceId", "branchId", "claimIds", "declaredAnchorFormationClaimIds", "matchedAnchorFormationClaimIds", "disclosedClaimIds", "m5AnchorSemantics", "byEvidenceClass", "vcd", "interpretation", "publication"],
+      "properties": {
+        "palaceId": {"type": "string"},
+        "branchId": {"type": "integer"},
+        "claimIds": {
+          "type": "object", "additionalProperties": false, "required": ["M3", "M6"],
+          "properties": {"M3": {"$ref": "#/$defs/claimIdList"}, "M6": {"$ref": "#/$defs/claimIdList"}}
+        },
+        "declaredAnchorFormationClaimIds": {"$ref": "#/$defs/claimIdList"},
+        "matchedAnchorFormationClaimIds": {"$ref": "#/$defs/claimIdList"},
+        "disclosedClaimIds": {"$ref": "#/$defs/claimIdList"},
+        "m5AnchorSemantics": {"const": "M5_DEFINITION_ANCHOR_NOT_P3"},
+        "byEvidenceClass": {
+          "type": "object", "additionalProperties": false, "required": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN", "CONTESTED"],
+          "properties": {
+            "APPLICABLE": {"$ref": "#/$defs/claimIdList"}, "NOT_APPLICABLE": {"$ref": "#/$defs/claimIdList"},
+            "UNKNOWN": {"$ref": "#/$defs/claimIdList"}, "CONTESTED": {"$ref": "#/$defs/claimIdList"}
+          }
+        },
+        "vcd": {
+          "type": "object", "additionalProperties": false, "required": ["status", "borrowing", "borrowedClaimIds", "d5Scope", "geometryGrantsBorrowing"],
+          "properties": {
+            "status": {"enum": ["EMPTY", "OCCUPIED"]}, "borrowing": {"const": "HELD_D5"},
+            "borrowedClaimIds": {"type": "array", "maxItems": 0},
+            "d5Scope": {"enum": ["D5-S1_RECOMMENDED_INACTIVE_NO_RECORD", "D5-S2_WITHHELD", "D5-S3_WITHHELD"]},
+            "geometryGrantsBorrowing": {"const": false}
+          }
+        },
+        "interpretation": {"$ref": "#/$defs/holdInterpretation"},
+        "publication": {"const": "WITHHELD"}
+      }
+    }
+  }
+}

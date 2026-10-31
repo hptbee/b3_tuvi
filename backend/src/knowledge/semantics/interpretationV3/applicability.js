@@ -15,6 +15,7 @@ import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { transformedDependency, hoaCarrierDependency } from './p2ExecutionPlan.js';
 import {preparedNatalRelationData,evaluateNatalRelationLeaf} from './natalRelationUnit.js';
+import { inspectAuthority, activeDecisions } from '../domainContracts/authority.js';
 
 const units = new WeakMap(), charts = new WeakMap();
 // Keys are immutable prepared AST nodes, never charts or birth inputs. Collection follows the unit handle.
@@ -66,10 +67,22 @@ export function classifyApplicability(condition, exclusion, requiredInputMissing
     return 'APPLIES';
 }
 
+/** Uncached leaf evaluation by the SAME evaluator (used only for domain-contract leaf hooks; the default path never calls it). */
+function evaluateLeafUncached(chart, node) {
+    const leaf = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
+    const context = makeLeafContext(chart.context), result = evaluateSemanticCondition(leaf, chart.facts, context.ctx);
+    return { status: result.status, reasonCode: context.details.at(-1)?.code ?? result.unresolved[0]?.reason ?? null,
+        invalid: result.unresolved.some(r => ['INVALID_INPUT', 'INVALID_LEAF', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'MALFORMED_NODE'].includes(r.reason)) };
+}
+const hookEnvOf = chart => Object.freeze({ normalized: chart.normalized, natal: chart.natal, chartRef: chart.chartRef, inputMissing: chart.missing === true, evalLeaf: node => evaluateLeafUncached(chart, node) });
+
 /** Bounded V3 logic over the SAME existing structural and school-aware leaf evaluators. */
-function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, unitId = null, natalUnit = null } = {}) {
+function runTree(tree, side, chart, { overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, unitId = null, natalUnit = null, leafHook = null } = {}) {
     if (tree === null) return { status: N, trace: [], invalid: false };
     let count = 0, invalid = false, requiredInputMissing = false; const trace = [];
+    // Domain-contract leaf hook (internal; null on the default path, which is unchanged). It may answer LEAF ops only.
+    const hookEnv = leafHook ? hookEnvOf(chart) : null;
+    if (leafHook?.beginTree) leafHook.beginTree(tree, side);
     const discloseUnresolved = (row, operand) => {
         row.unresolvedOperand = { ...operand, additionalReasons: [...(operand.additionalReasons ?? [])] };
         row.operand = row.unresolvedOperand.operand;
@@ -77,19 +90,29 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
         row.blocker = row.unresolvedOperand.blocker;
         row.additionalReasons = row.unresolvedOperand.additionalReasons;
     };
+    // Domain-contract subtree override (internal): a composite OR leaf node the hook names evaluates UNRESOLVED whatever its children say.
+    // With no hook (the default path) this returns `status` untouched and has no side effect.
+    const applyForce = (row, path, status) => {
+        const force = leafHook?.forceNode ? leafHook.forceNode(side, path) : null;
+        if (!force) return status;
+        const detail = force.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
+        row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
+        discloseUnresolved(row, { operand: row.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+        return U;
+    };
     const visit = (node, path, depth) => {
         if (++count > REVIEWED_TREE_LIMITS.nodes || depth > REVIEWED_TREE_LIMITS.depth) { invalid = true; return U; }
         if (!node || typeof node !== 'object' || Array.isArray(node)) { invalid = true; return U; }
         const row = { side, path, op: node.op, evidence: node.evidence ?? [], status: U, reasonCode: null };
         trace.push(row);
-        let status;
+        let status, hooked = null;
         if (node.op === 'and' || node.op === 'or') {
             if (!Array.isArray(node.items) || !node.items.length || node.items.length > REVIEWED_TREE_LIMITS.children || Object.hasOwn(node, 'item')) { invalid = true; return U; }
             const statuses = node.items.map((n, i) => visit(n, `${path}.items[${i}]`, depth + 1));
             status = node.op === 'and' ? statuses.includes(N) ? N : statuses.includes(U) ? U : M : statuses.includes(M) ? M : statuses.includes(U) ? U : N;
         } else if (node.op === 'not') {
             if (!node.item || Object.hasOwn(node, 'items')) { invalid = true; return U; }
-            const status = visit(node.item, `${path}.item`, depth + 1); row.status = status === M ? N : status === N ? M : U; return row.status;
+            const status = visit(node.item, `${path}.item`, depth + 1); row.status = applyForce(row, path, status === M ? N : status === N ? M : U); return row.status;
         } else if (Object.hasOwn(node, 'items') || Object.hasOwn(node, 'item')) { invalid = true; return U; }
         else if (constants && node.op === '__v3_constant' && [M, N].includes(node.value)) status = node.value;
         else if (node.op === 'unresolved') {
@@ -102,6 +125,15 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
             status=answer.status;requiredInputMissing ||= answer.requiredInputMissing;
             Object.assign(row,{reasonCode:answer.reasonCode,origin:node.origin,originRef:node.originRef,
                 ...(answer.operands?{operands:answer.operands}:{}),...(answer.relation?{relation:answer.relation}:{})});
+        }
+        else if (leafHook && node.op !== '__v3_constant' && (hooked = leafHook(node, side, path, hookEnv))) {
+            status = [M, N, U].includes(hooked.status) ? hooked.status : U;
+            const detail = hooked.detail ?? {}, reasons = Array.isArray(detail.reasons) ? detail.reasons : [];
+            row.contract = detail; row.reasonCode = reasons[0] ?? detail.state ?? null;
+            if (status === U) {
+                row.operandIdentity = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
+                discloseUnresolved(row, { operand: node.op, reasonCode: row.reasonCode ?? 'CONTRACT_UNRESOLVED', blocker: row.reasonCode ?? 'CONTRACT_UNRESOLVED', additionalReasons: reasons.slice(1) });
+            }
         }
         else if (schoolGuard && (transformedDependency(node, {}) || hoaCarrierGuard && hoaCarrierDependency(node, {}))) {
             status = U;
@@ -133,6 +165,7 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
                     blocker: school ?? answer.reasonCode ?? 'PREDICATE_UNSUPPORTED', additionalReasons: [] });
             }
         }
+        status = applyForce(row, path, status);
         if (overrides.has(key(side, path))) status = overrides.get(key(side, path));
         row.status = status; return status;
     };
@@ -237,10 +270,10 @@ export function inspectPreparedP2Unit(handle) {
         executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
 }
 
-function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false) {
+function intrinsic(unit, chart, trees = unit, overrides = new Map(), constants = false, schoolGuard = false, hoaCarrierGuard = false, leafHook = null) {
     const natalUnit=unit.scope==='NATAL_RELATION'?unit:null;
-    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit });
-    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit });
+    const condition = runTree(trees.condition, 'condition', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook });
+    const exclusion = runTree(trees.exclusion, 'exclusion', chart, { overrides, constants, schoolGuard, hoaCarrierGuard, unitId: unit.unitId, natalUnit, leafHook });
     if(natalUnit)return {result:condition.invalid||exclusion.invalid?'NOT_EVALUABLE':classifyApplicability(condition.status,exclusion.status,chart.missing||condition.requiredInputMissing||exclusion.requiredInputMissing),condition,exclusion};
     const target = unit.anchors.palace.functionPalaceId, starId = unit.anchors.stars.find(s => s.role === 'host').starId;
     const cacheKey = `anchor:${target}:${starId}`;
@@ -262,7 +295,11 @@ function supports(tree, side, trace, path = '$', out = []) {
     return out;
 }
 
-export function evaluateV3Applicability(unitHandle, chartHandle) {
+export function evaluateV3Applicability(unitHandle, chartHandle) { return evaluateApplicability(unitHandle, chartHandle, null); }
+
+// overlay (internal, null by default): { leafHook, deferAuthority }. Reachable only through the capability-checked
+// evaluateWithOverlay below (module-private; see __registerDomainContractChannel); the default path above passes null and is byte-identical to before.
+function evaluateApplicability(unitHandle, chartHandle, overlay) {
     const data = units.get(unitHandle) ?? preparedP2Data(unitHandle) ?? preparedNatalRelationData(unitHandle), chart = charts.get(chartHandle);
     const base = { unitId: data?.unit.unitId ?? null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
@@ -270,7 +307,8 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
     const { unit } = data;
     const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
     if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
-    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true, data.hoaCarrierGuard === true);
+    const leafHook = overlay?.leafHook ?? null;
+    const execute = (trees = unit, overrides = new Map(), constants = false) => intrinsic(unit, chart, trees, overrides, constants, data.schoolGuard === true, data.hoaCarrierGuard === true, leafHook);
     const current = execute(); base.result = current.result;
     if(data.natalRelation&&(current.condition.requiredInputMissing||current.exclusion.requiredInputMissing))base.errors.push(fault('/chart/facts','NATAL_REQUIRED_FACT_MISSING'));
     if (chart.missing) return freeze({ ...base, errors: [fault('/chart/input', 'REQUIRED_INPUT_MISSING')] });
@@ -297,13 +335,58 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
                     unknown.add(id); base.uncomputableAlternatives.push({ ...check, reasonCode: generated.reason ?? 'ALTERNATIVE_RESOURCE_LIMIT' });
                 } else if (experiment.origin === 'PROJECT_CONVENTION') { if (changed) decisive.add(id); else nonDecisive.add(id); }
     }
+    // Domain-contract path only: full-replacement trees of recorded reading alternatives the plan above could not bind (D8-L-AGREE/2).
+    if (overlay?.extraVariants) base.extraVariantResults = overlay.extraVariants.map(v => ({ key: v.key,
+        result: execute({ condition: Object.hasOwn(v.tree, 'condition') ? v.tree.condition : unit.condition, exclusion: Object.hasOwn(v.tree, 'exclusion') ? v.tree.exclusion : unit.exclusion }, new Map(), true).result }));
     base.conventions = [...decisive].sort();
     base.nonDecisiveConventions = [...nonDecisive].filter(id => !decisive.has(id) && !unknown.has(id)).sort();
     if (base.result === 'APPLIES' && decisive.size) base.result = 'APPLIES_UNDER_CONVENTION';
     if(data.interpretationAllowed===false && ['APPLIES','APPLIES_UNDER_CONVENTION'].includes(base.result)){
-        base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE${data.wave===2?2:1}_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
+        if(overlay?.deferAuthority){
+            // Domain-contract path: keep the would-be result; the caller decides whether a contract lifts the downgrade.
+            base.domainOverlay={interpretationAllowed:false,downgradeWouldApply:true,wave:data.wave===2?2:1,encodeStatus:unit.provenance.encodeStatus,
+                authorityError:fault('/provenance/encodeStatus',`WAVE${data.wave===2?2:1}_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`)};
+        }else{
+            base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE${data.wave===2?2:1}_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
+        }
     }
+    if(overlay?.deferAuthority&&!base.domainOverlay)base.domainOverlay={interpretationAllowed:data.interpretationAllowed!==false,downgradeWouldApply:false,wave:data.wave===2?2:1,encodeStatus:unit.provenance.encodeStatus,authorityError:null};
     return freeze(base);
+}
+
+const authorised = capability => activeDecisions(capability).size > 0 && inspectAuthority(capability) !== null;
+
+/**
+ * Domain-contract evaluation of ONE unit. Internal: accepted only when domainContracts/authority.js recognises `capability`
+ * (module-private WeakMap) and it carries at least one active decision; a forged object gets CONTRACT_AUTHORITY_INVALID.
+ * overlay: { leafHook(node, side, path, env) -> {status, detail}|undefined, deferAuthority: boolean }.
+ */
+function evaluateWithOverlay(unitHandle, chartHandle, overlay, capability) {
+    if (!authorised(capability)) return freeze({ unitId: null, result: 'NOT_EVALUABLE', determiningNodes: [], unresolved: [], maskedUnresolved: [], conventions: [], nonDecisiveConventions: [], peers: [],
+        chartRef: null, alternativeChecks: [], uncomputableAlternatives: [], errors: [fault('/', 'CONTRACT_AUTHORITY_INVALID')] });
+    return evaluateApplicability(unitHandle, chartHandle, { leafHook: overlay?.leafHook ?? null, deferAuthority: overlay?.deferAuthority === true,
+        extraVariants: Array.isArray(overlay?.extraVariants) ? overlay.extraVariants : null });
+}
+
+/** One leaf on a prepared chart by the existing evaluator (capability-checked). Returns 'MATCH' | 'NO_MATCH' | 'UNRESOLVED'. */
+function evaluateLeafForDomainContracts(chartHandle, leaf, capability) {
+    const chart = charts.get(chartHandle);
+    if (!authorised(capability) || !chart || !leaf || typeof leaf !== 'object') return U;
+    const snap = snapshot(leaf);
+    return snap.ok ? evaluateLeafUncached(chart, snap.value).status : U;
+}
+
+let channelRegistered = false;
+/**
+ * One-shot, module-private channel: hands the three capability-checked domain-contract primitives to the single registrant
+ * (interpretationV3/domainContractBatch.js registers at import). A second registration throws; the primitives are not exported, so no
+ * other module can reach them. Each primitive additionally checks the capability (authorised()).
+ */
+export function __registerDomainContractChannel(receive) {
+    if (channelRegistered) throw new Error('DOMAIN_CONTRACT_CHANNEL_ALREADY_REGISTERED');
+    if (typeof receive !== 'function') throw new TypeError('DOMAIN_CONTRACT_CHANNEL_RECEIVER_REQUIRED');
+    channelRegistered = true;
+    receive(Object.freeze({ evaluateWithOverlay, evaluateLeafForDomainContracts, evaluateBatchWithIntrinsic }));
 }
 
 /** Relationship-resolved internal corpus evaluation, never a publication permission.
@@ -311,6 +394,19 @@ export function evaluateV3Applicability(unitHandle, chartHandle) {
  * A missing encoding is an unknown peer, not an evaluated NOT_EVALUABLE unit.
  */
 export function evaluateV3Batch(handles, chartHandle) {
+    return evaluateBatch(handles, chartHandle, handle => evaluateV3Applicability(handle, chartHandle));
+}
+
+/**
+ * Domain-contract batch (internal). The batch/peer/Rule E machinery is the SAME function as evaluateV3Batch; only the per-unit
+ * intrinsic evaluation differs. Capability-checked: a forged capability fails the batch with CONTRACT_AUTHORITY_INVALID.
+ */
+function evaluateBatchWithIntrinsic(handles, chartHandle, intrinsicFor, capability) {
+    if (!authorised(capability) || typeof intrinsicFor !== 'function') return freeze({ valid: false, errors: [fault('/batch', 'CONTRACT_AUTHORITY_INVALID')], results: [] });
+    return evaluateBatch(handles, chartHandle, intrinsicFor);
+}
+
+function evaluateBatch(handles, chartHandle, intrinsicFor) {
     const fail = code => freeze({ valid: false, errors: [fault('/batch', code)], results: [] });
     if (!charts.has(chartHandle)) return fail('UNPREPARED_CHART');
     if (types.isProxy(handles) || !Array.isArray(handles) || Object.getPrototypeOf(handles) !== Array.prototype) return fail('INVALID_BATCH_INPUT');
@@ -329,7 +425,7 @@ export function evaluateV3Batch(handles, chartHandle) {
         const data = units.get(handle) ?? preparedP2Data(handle) ?? preparedNatalRelationData(handle);
         if (!data) return fail('UNPREPARED_UNIT');
         if (byId.has(data.unit.unitId)) return fail('DUPLICATE_UNIT');
-        const row = { data, intrinsic: evaluateV3Applicability(handle, chartHandle) };
+        const row = { data, intrinsic: intrinsicFor(handle) };
         rows.push(row); byId.set(data.unit.unitId, row);
     }
     const results = [];

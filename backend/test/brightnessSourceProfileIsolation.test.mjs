@@ -15,8 +15,10 @@ const moduleDir = path.join(src, 'knowledge', 'semantics', 'sourceBrightness');
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 
+// The authority-gated M3 domain-contract runtime (semantics/domainContracts/) is the one reviewed consumer of the evaluator (MDC-D1-D6/1).
+const domainContractsDir = path.join(src, 'knowledge', 'semantics', 'domainContracts');
 test('I1 no file outside the module directory refers to sourceBrightness/', () => {
-    const offenders = walk(src).filter((f) => !f.startsWith(moduleDir + path.sep) && readFileSync(f, 'utf8').includes('sourceBrightness/'));
+    const offenders = walk(src).filter((f) => !f.startsWith(moduleDir + path.sep) && !f.startsWith(domainContractsDir + path.sep) && readFileSync(f, 'utf8').includes('sourceBrightness/'));
     assert.deepEqual(offenders.map((f) => path.relative(backend, f)), []);
 });
 
