@@ -238,6 +238,8 @@ export const serialTests = [
     'test/semanticHardening.test.mjs',
     'test/backendHardening.test.mjs',
     'test/perfSmoke.test.mjs',
+    // Asserts a 2 s budget for depth-200 reviewedDigest input; run alone to avoid sibling CPU contention.
+    'test/performanceEquivalence.test.mjs',
 ];
 
 export const integrationTests = [
