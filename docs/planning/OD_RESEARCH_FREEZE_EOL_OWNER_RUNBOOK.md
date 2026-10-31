@@ -13,7 +13,7 @@ This runbook does not apply the correction. It writes no `authorizedBy`, and it 
 | Write the `authorizedBy` text | **Owner only** | An agent writing it would fabricate authorization. The validator checks syntax only, so it cannot tell the difference ([OD_M1_FINAL_DECISIONS.md](OD_M1_FINAL_DECISIONS.md) F1). |
 | Create the adoption issue | **Owner**, from the web UI | It gives the URL the validator requires. It does not prove authorship, because agents share the `hptbee` token today. |
 | Sign the commit | **Owner**, with an owner-held key registered on GitHub (OA-1) | This is the only signal that tells the owner apart from an agent. |
-| Merge | **Owner**, with "Create a merge commit" or a fast-forward push | Squash and rebase merges replace the owner's signature with GitHub's web-flow signature. |
+| Merge | **Owner**, with GitHub's "Create a merge commit" only (no fast-forward push, which §4(b) of OD_M1_FINAL_DECISIONS.md cannot verify) | Squash and rebase merges replace the owner's signature with GitHub's web-flow signature. |
 | Prepare diffs and run read-only checks | An agent may help | No agent commits, signs, merges or writes `authorizedBy`. |
 
 **Preconditions.** OA-0 and OA-1 are done (an owner signing key exists and agents no longer hold the `hptbee` token). If they are not, the owner may still apply the change, but the result is indistinguishable from an agent's action, and it must be recorded as `OWNER_IDENTITY_UNVERIFIABLE`.
@@ -69,7 +69,7 @@ It must contain:
 - the URL of an issue or pull request in **this** repository (`https://github.com/hptbee/b3_tuvi/issues/<n>` or `/pull/<n>`, optionally with `#issuecomment-<n>`) where the owner states the adoption of `OD-RESEARCH-FREEZE-EOL-01`.
 
 **It must not contain** any word or form the marker filter rejects:
-- the words `pending`, `placeholder`, `simulation`, `not adopted`, `owner here`, `fixme`, `awaiting`, `draft` (this also rejects "drafted"), `todo`, `tbd`, `tba`, `xxx`, `n/a`;
+- the words `pending`, `placeholder`, `simulation`, `not adopted`, `owner here`, `fixme`, `awaiting`, `draft` (this also rejects "drafted"), `todo`, `tbd`, `tba`, `xxx`, and `n/a` (rejected only when it is the whole value);
 - any `<…>`, `{{…}}`, `${…}` or `[…owner…]`.
 
 Replace the **entire** instruction string. A value that keeps the instruction text after the owner reference still passes the validator (OD_M1_FINAL_DECISIONS.md F5), so this is the owner's own check. The same value goes in all four places.

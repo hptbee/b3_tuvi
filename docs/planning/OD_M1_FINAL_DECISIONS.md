@@ -55,7 +55,7 @@ Labels: `SOURCE_FACT` (checked here, with the method), `ENGINEERING_DECISION`, `
 | **E-1 / GAP-P1-02** Base record must be on the default branch | Implemented in #319 (`ADOPTION_BASE_NOT_ON_DEFAULT_BRANCH`; tests G04b and G04c pass) | **Accept.** | Done | None |
 | **E-2 / GAP-P1-04** Where the enforcement code comes from | Not done. The enforcer is not wired into `ci.yml`. The research validators and `check-star-ledger.mjs` already run **head** code, so a PR can change the code that judges it. | **Base-revision code for every gate that judges governed paths:** CI runs the enforcer, `validate-research.mjs` and `check-star-ledger.mjs` from a checkout of the merge-base (`git worktree add <tmp> <base>`), against the head tree. A PR that changes those scripts is then judged by the old scripts, and the new scripts take effect only after merge. **Limit:** `pull_request` runs take `ci.yml` and `.github/scripts/` from the PR's merge ref, so a PR can still edit the workflow to skip or replace the step. E-2 therefore holds only together with owner control of `/.github/`, through CO-1 or its alternative. This record moves E-2 ahead of G1 (the matrix placed it with G6). Earlier is stricter, and E-2 does not depend on G6. | Engineering PR under `scripts/release/` and `.github/`, owner-reviewed | Owner review of that PR (CO-1 or its alternative) |
 | **Attestation on trusted base** | Activation is read only from the merge-base and the target tips (V9) | **Keep base-anchored activation as built.** Activation needs a record that is both on the base and on every target tip. | Done (#290, #319) | None |
-| **G1** Revision 3.1, R1–R5 | Not adopted | **Adopt R1–R5 as written, in English and Vietnamese,** once OA-0 and OA-1 are in place. One named addition to R5: "Every commit of the adopting pull request is signed by the bootstrap owner's registered signing key; `ownerStatement.url` names that pull request." A commit cannot contain its own sha, and `policyAdoption.js` accepts only pull-request or issue URLs, so the URL names the PR. The enforcer does not check the signature. Signature checking is an owner verification step (§4), stated as a residual risk. | Enforcer built, `INERT` | A signed adoption commit with the governance diff, pin updates and the adoption record |
+| **G1** Revision 3.1, R1–R5 | Not adopted | **Adopt R1–R5 as written, in English and Vietnamese,** once OA-0 and OA-1 are in place. One named addition to R5: "Every commit of the adopting pull request is signed by the bootstrap owner's OA-1 out-of-band-pinned, owner-held signing key; `ownerStatement.url` names that pull request." A commit cannot contain its own sha, and `policyAdoption.js` accepts only pull-request or issue URLs, so the URL names the PR. The enforcer does not check the signature. Signature checking is an owner verification step (§4), stated as a residual risk. | Enforcer built, `INERT` | A signed adoption commit with the governance diff, pin updates and the adoption record |
 | **G2** First-time attestation for a never-committed report | Not decided | **Allow.** Retroactive attestation stays refused (`ATTEST_RETROACTIVE`). | Validator ready | Answered in the G1 statement |
 | **G3** Request ids in clear or hashed | Not decided | **Clear in `/1`.** A hashed form would be a new schema version. | Ready | Answered in the G1 statement |
 | **G4** Historical `tu_vi` provenance | Released, shortfall known but not yet disclosed | **T1.** `RETAINED_PRE_AMENDMENT_PROVENANCE_SHORTFALL_DISCLOSED`, using the §4.4 disclosure text. No post-hoc attestation. Re-review only at the next substantive revision. Rejected: T3 withdrawal (no content defect is recorded, and no withdrawal mechanism exists); T1+ (back-fill). | Disclosure text prepared | A signed G4 answer, then a signed disclosure PR |
@@ -77,9 +77,9 @@ No AI agent performs any step on the owner's behalf. An agent may prepare a diff
 
 ## 4. Verifying that an owner action is genuine
 
-Run each check from a shell **not** logged in with an agent's credentials. Only GitHub `GET` calls are used.
+Run each check from a shell **not** logged in with an agent's credentials. Only GitHub `GET` calls are used. The block needs bash, because it uses process substitution. Every owner PR is merged with a GitHub "Create a merge commit"; fast-forward pushes are not used, so `$MERGE^2` always exists.
 
-```sh
+```bash
 # allowed_signers: written by the owner when registering the key, kept outside the repository and the agent host
 git config gpg.ssh.allowedSignersFile ~/.config/git/allowed_signers
 BASE=<merge-base of the PR>; HEAD=<signed PR head>; MERGE=<merge commit on main>
@@ -87,11 +87,23 @@ BASE=<merge-base of the PR>; HEAD=<signed PR head>; MERGE=<merge commit on main>
 git log --format='%G? %GF %H' $BASE..$HEAD
 for c in $(git rev-list $BASE..$HEAD); do git verify-commit $c || echo "UNSIGNED $c"; done
 gh api repos/hptbee/b3_tuvi/commits/$HEAD --jq '{v:.commit.verification.verified, r:.commit.verification.reason, committer:.commit.committer.email}'
-# (b) the merge brought in exactly the signed head
+# (b) the merge is GitHub's own merge of exactly the signed head, with no content smuggled in
 test "$(git rev-parse $MERGE^2)" = "$(git rev-parse $HEAD)" || echo "MERGE PARENT MISMATCH"
-diff <(git diff --name-only $HEAD $MERGE) <(git diff --name-only $BASE $MERGE^1)   # the merge may add only main-side changes
+gh api repos/hptbee/b3_tuvi/commits/$MERGE --jq '{v:.commit.verification.verified, r:.commit.verification.reason, committer:.commit.committer.email}'
+#   required: v=true, r="valid", committer="noreply@github.com" (web-flow). A hand-made merge pushed by any other identity fails.
+# recompute the merge from its parents (needs merge-tree --write-tree, available since 2.38) and compare trees: any difference is content not produced by merging the two parents
+test "$(git merge-tree --write-tree $MERGE^1 $MERGE^2)" = "$(git rev-parse $MERGE^{tree})" || echo "MERGE CONTENT MISMATCH"
+# and the PR's own change must be byte-identical whether seen from its base or through the merge
+diff <(git diff $BASE $HEAD) <(git diff $MERGE^1 $MERGE -- $(git diff --name-only $BASE $HEAD)) || echo "PR CHANGE ALTERED IN MERGE"
 # (c) post-merge audit of main (needed on Free: nothing prevents direct pushes)
-git log --first-parent --format='%H %G? %GF %an' origin/main -- .github/CODEOWNERS scripts/research/research-ci.config.json docs/knowledge/releases/policy-adoptions docs/tuvi/RELEASE_GOVERNANCE_V2.md
+# history rewrite: the owner keeps the last audited main sha (KNOWN_GOOD) outside the repository and the agent host
+git fetch origin && git merge-base --is-ancestor $KNOWN_GOOD origin/main || echo "MAIN HISTORY REWRITTEN (force-push)"
+# every first-parent commit since KNOWN_GOOD that touches a trust-root path must be an owner-signed commit or a web-flow merge whose ^2 passed (a)-(b)
+git log --first-parent --format='%H %G? %GF %ce %an' $KNOWN_GOOD..origin/main -- \
+  .github/CODEOWNERS .github/workflows .github/scripts scripts/release scripts/research/*.mjs \
+  scripts/research/research-ci.config.json scripts/research/frozen-research-manifest.json \
+  backend/src/knowledge/attestation docs/knowledge/releases/policy-adoptions docs/tuvi/RELEASE_GOVERNANCE_V2.md
+# after a clean audit, record origin/main as the new KNOWN_GOOD (outside the repository)
 gh api users/hptbee/ssh_signing_keys --jq '.[] | {id, created_at, key}'   # compare with the out-of-band pinned key and its registration date
 ```
 

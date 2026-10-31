@@ -147,7 +147,7 @@
         }
       ],
       "engineeringHolds": [
-        "D2_NOT_ADOPTED stays on every result until an owner adoption record exists.",
+        "D2_NOT_ADOPTED stays on every result until a signed owner adoption exists.",
         "interpretation UNAVAILABLE / OWNER_DECISION_BLOCKED, content null, method NONE, publication WITHHELD for every structural status, before and after adoption, until a reviewed interpretation unit exists.",
         "Qualifier effects NOT_AUTHORIZED.",
         "No formation result attached outside its anchors.",
@@ -242,7 +242,7 @@
       "engineeringHolds": [
         "method NONE, interpretation null, publication WITHHELD in every M6 dossier.",
         "No text field, narrator or template.",
-        "D4_NOT_ADOPTED until an owner adoption record exists; adoption of this contract still leaves method NONE."
+        "D4_NOT_ADOPTED until a signed owner adoption exists; adoption of this contract still leaves method NONE."
       ],
       "whatAdoptionUnblocks": "Building claim-reference indexes, presentation order metadata and unknown propagation in private dossiers. Not prose, not publication.",
       "ownerActionRequired": "Owner-signed statement adopting D4-SYNTHESIS-METHOD/v1 through the authentication path in OD_M1_FINAL_DECISIONS.md section 4.",
