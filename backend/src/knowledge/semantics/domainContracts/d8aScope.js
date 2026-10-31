@@ -13,12 +13,21 @@ const MAIN_STAR_IDS = Object.freeze(listCatalogStars().filter((s) => s.category 
  * by the chart facts today: a generic condition.js follow-up, reported.)
  */
 export function mainStarInventory(normalized) {
-    const palaces = normalized?.palaces ?? [];
+    const palaces = Array.isArray(normalized?.palaces) ? normalized.palaces : [];
     const count = new Map();
-    for (const p of palaces) for (const s of p.stars ?? []) if (MAIN_STAR_IDS.includes(s.starId)) count.set(s.starId, (count.get(s.starId) ?? 0) + 1);
+    // A star that claims the main-star category under an id the catalog does not list as chinh_tinh, or a catalog main star listed
+    // under another category, makes the inventory unknowable (hostStars() in condition.js reads the category, not the catalog).
+    const inconsistent = [];
+    for (const p of palaces) for (const s of p.stars ?? []) {
+        const main = MAIN_STAR_IDS.includes(s?.starId);
+        if (main !== (s?.category === 'chinh_tinh')) inconsistent.push(String(s?.starId ?? null));
+        if (main) count.set(s.starId, (count.get(s.starId) ?? 0) + 1);
+    }
     const missing = MAIN_STAR_IDS.filter((id) => !count.has(id));
     const duplicated = MAIN_STAR_IDS.filter((id) => (count.get(id) ?? 0) > 1);
-    return { complete: palaces.length === 12 && MAIN_STAR_IDS.length === 14 && !missing.length && !duplicated.length, missing, duplicated };
+    const functions = palaces.map((p) => p?.functionId);
+    const palacesOk = palaces.length === 12 && new Set(functions).size === 12 && functions.every((f) => typeof f === 'string');
+    return { complete: palacesOk && MAIN_STAR_IDS.length === 14 && !missing.length && !duplicated.length && !inconsistent.length, missing, duplicated, inconsistent: [...new Set(inconsistent)].sort() };
 }
 
 /** Node at a '$'-rooted path ('$', '$.items[1]', '$.items[0].item'), or null. */
@@ -66,7 +75,8 @@ export function evaluateScope1({ view, unit, host, evalLeaf, normalized = null }
         rows.push({ ...e, shape: true, hostStars: evalLeaf(node.items[0]) });
     }
     // D8A-AM2 / HOST-STARS-EXACT/2: host_stars exact is only a solo MATCH on a complete main-star inventory.
-    const inventory = normalized ? mainStarInventory(normalized) : { complete: true };
+    // No chart facts => no proof of completeness (previously this defaulted to complete: fail-open, fixed).
+    const inventory = mainStarInventory(normalized);
     if (!inventory.complete) return { covered: true, scope1: 'DECISIVE', reasons: ['INSUFFICIENT_FACTS'], entries: rows, inventory };
     if (rows.every((r) => r.hostStars === 'MATCH')) return { covered: true, scope1: 'SOLO_HOST_NON_DECISIVE', reasons: [], entries: rows };
     return { covered: true, scope1: 'DECISIVE', reasons: ['CONVENTION_OPEN'], entries: rows };

@@ -23,7 +23,10 @@ export function fileReader(root) {
 /**
  * The production entry point: resolve the authority from the records on disk. `now` is a number (ms); the default reads the clock
  * here, at the boundary, so authority.js stays pure. There is no environment variable, flag or option that opens the gate.
+ * `trustedBase` ({ revision, readText, isAncestor, oa1 }, see authority.js OA1_VERIFIER_INTERFACE) is supplied by the caller from the
+ * trusted base revision (never from this working tree). This module builds none: without it every present record stays closed
+ * (TRUSTED_BASE_UNAVAILABLE).
  */
-export function loadDomainContractAuthority(root = repositoryRoot(), now = Date.now()) {
-    return resolveDomainContractAuthority({ readText: fileReader(root), now });
+export function loadDomainContractAuthority(root = repositoryRoot(), now = Date.now(), { trustedBase = null } = {}) {
+    return resolveDomainContractAuthority({ readText: fileReader(root), now, trustedBase });
 }

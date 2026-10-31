@@ -24,8 +24,8 @@ import { loadM3Units } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT } from '../domainContracts/d1Brightness.js';
-import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
-import { evaluateScope1 } from '../domainContracts/d8aScope.js';
+import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
+import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
 
 // The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
 // module can obtain them). Every primitive also verifies the capability.
@@ -83,6 +83,19 @@ function mergeProfiles(runs, stem, slots) {
     return { agree: false, merged: { ...runs[0], result: 'UNRESOLVED' }, byProfile, cells: profileCells(stem, slots) };
 }
 
+/**
+ * Reasons the chart facts cannot support a determinate contract-shaped result for this unit (empty = none). Pure; exported for tests.
+ * trees: every tree the evaluation can use (the unit's own condition/exclusion and the D8-L-AGREE/2 replacement trees).
+ * facts: { calendarCertainty, inventory: mainStarInventory(chart), castingProblem: () => runtimeCastingProblem(natal) | null }.
+ */
+export function domainContractChartGuards(trees, facts, l10) {
+    const out = [];
+    if (facts.calendarCertainty !== 'COMPUTED') out.push(facts.calendarCertainty == null ? 'CALENDAR_CERTAINTY_UNKNOWN' : 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+    if (trees.some((t) => hasOp(t, 'host_stars')) && facts.inventory?.complete !== true) out.push('HOST_STARS_INVENTORY_INCOMPLETE');
+    if (l10) { const p = facts.castingProblem(); if (p) out.push(p); }
+    return out;
+}
+
 function m3Intrinsic(handle, view, info, ctx) {
     const { chartHandle, capability, active } = ctx;
     const unit = info.unit;
@@ -132,6 +145,18 @@ function m3Intrinsic(handle, view, info, ctx) {
     if (pinProblem) meta.reasons.push(pinProblem);
     if (l10) meta.profileSet = profileSetIdentity();
     finishDecisions(meta, used);
+
+    // Chart-fact guards of the open gate (never applied when the gate is closed): every chart fact derives from the calendar
+    // conversion, so a certainty other than COMPUTED (or none supplied) leaves nothing determinate; a host_stars leaf needs a complete
+    // main-star inventory (HOST-STARS-EXACT/2); an L-10 evaluation needs the chart's own Hoa casting to be the RUNTIME_ENGINE profile.
+    const trees = [unit.condition, unit.exclusion, ...classes.inputs.flatMap((i) => (i.tree ? [i.tree.condition, i.tree.exclusion] : []))];
+    const guards = domainContractChartGuards(trees, ctx, l10);
+    if (guards.length && !['UNRESOLVED', 'NOT_EVALUABLE', 'CONTESTED'].includes(base.result)) {
+        meta.reasons = [...new Set([...meta.reasons, ...guards])];
+        meta.details.chartGuards = guards;
+        const pending = POSITIVE.has(base.result) && base.domainOverlay?.authorityError ? [base.domainOverlay.authorityError] : [];
+        return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, ...pending, ...guards.map((g) => fault('/domainContracts', g))], domainContracts: meta };
+    }
 
     // A not-adopted convention (CONVENTION-NOT-ADOPTED/1) or an uncomputable alternative disturbs a determinate negative / exclusion only
     // when the result DEPENDS on that node: re-evaluate with the node forced UNRESOLVED; if the unit keeps `expected`, no reading of the
@@ -242,23 +267,25 @@ function m3Intrinsic(handle, view, info, ctx) {
  * `capability` must be minted by domainContracts/authority.js (owner adoption) or simulation.js (tests/scripts); a forged object
  * fails the batch with CONTRACT_AUTHORITY_INVALID. With no active decision the result is exactly evaluateV3Batch's.
  */
-export function evaluateV3BatchUnderDomainContracts(handles, chartHandle, capability) {
+export function evaluateV3BatchUnderDomainContracts(handles, chartHandle, capability, options = {}) {
     if (!inspectAuthority(capability)) return failBatch('CONTRACT_AUTHORITY_INVALID');
     // A SIMULATED_ADOPTION_TEST_ONLY capability is refused here: production code can only ever act on an owner adoption.
     if (authorityMode(capability) === AUTHORITY_MODES.SIMULATED) return failBatch('SIMULATED_CAPABILITY_REQUIRES_TEST_ENTRY');
-    return evaluateUnderCapability(handles, chartHandle, capability);
+    return evaluateUnderCapability(handles, chartHandle, capability, options);
 }
 
 /**
  * TEST / REPORT ONLY. The sole entry that accepts a SIMULATED_ADOPTION_TEST_ONLY capability (and also an owner capability). Tests and
  * backend/scripts/*.mjs use it; a static test pins that no module under backend/src (other than this file) references it.
  */
-export function evaluateV3BatchUnderDomainContractsForSimulation(handles, chartHandle, capability) {
+export function evaluateV3BatchUnderDomainContractsForSimulation(handles, chartHandle, capability, options = {}) {
     if (!inspectAuthority(capability)) return failBatch('CONTRACT_AUTHORITY_INVALID');
-    return evaluateUnderCapability(handles, chartHandle, capability);
+    return evaluateUnderCapability(handles, chartHandle, capability, options);
 }
 
-function evaluateUnderCapability(handles, chartHandle, capability) {
+// options.calendarCertainty: the `calendar.certainty` of the conversion the chart was cast from (b3Calendar: COMPUTED |
+// BOUNDARY_UNCERTAIN). The prepared chart does not carry it; absent => unknown => no determinate contract-shaped result (open gate only).
+function evaluateUnderCapability(handles, chartHandle, capability, options) {
     const active = activeDecisions(capability);
     if (!active.size) return evaluateV3Batch(handles, chartHandle);
     const chartInfo = inspectV3Chart(chartHandle);
@@ -271,6 +298,9 @@ function evaluateUnderCapability(handles, chartHandle, capability) {
         hourBranch: chartInfo.chartRef?.hourBranch ?? null, inputMissing: chartInfo.requiredInputMissing === true,
         menhBranch: chartInfo.chart?.palaces?.find((p) => p.functionId === 'menh')?.branchId ?? null,
         d1Hook: active.has(DK.D1) ? createD1Hook({ profiles: extras?.d1Profiles ?? null, dnCombined: active.has(DK.DN_COMBINED) }) : null,
+        calendarCertainty: options !== null && typeof options === 'object' && typeof options.calendarCertainty === 'string' ? options.calendarCertainty : null,
+        inventory: mainStarInventory(chartInfo.chart),
+        castingProblem: (() => { let memo; return () => (memo === undefined ? (memo = runtimeCastingProblem(chartInfo.natal)) : memo); })(),
     };
     return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
         const info = inspectPreparedP2Unit(handle);

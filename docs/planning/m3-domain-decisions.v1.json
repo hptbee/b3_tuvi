@@ -1427,7 +1427,7 @@
       ],
       "activationGate": {
         "requires": [
-          "docs/planning/adoption/M3-D8.adoption.proposed.json completed by the owner (not an agent)",
+          "a separate owner adoption record docs/planning/adoption/M3-D8.adoption.json in the adoptionRecordContract shape (never an edit of M3-D8.adoption.proposed.json), carried by OA-1 owner-signed commits and already present on the trusted base revision; written by the owner, not an agent",
           "integrity blocker cleared (OD_RESEARCH_FREEZE_EOL_CORRECTION)"
         ],
         "untilThen": "D8REG-DECIDE/1 and D8-L-AGREE/2 may run privately; every positive stays UNRESOLVED (WAVE2_AUTHORITY_PENDING) exactly as today"
@@ -2024,7 +2024,7 @@
       ],
       "activationGate": {
         "requires": [
-          "docs/planning/adoption/M3-D1-D6.adoption.proposed.json completed by the owner",
+          "a separate owner adoption record docs/planning/adoption/M3-D1-D6.adoption.json in the adoptionRecordContract shape (never an edit of M3-D1-D6.adoption.proposed.json), carried by OA-1 owner-signed commits and already present on the trusted base revision",
           "profile approval record valid under the existing validator"
         ],
         "untilThen": "every brightness leaf returns UNRESOLVED as today; display unchanged"
@@ -2362,7 +2362,7 @@
       ],
       "activationGate": {
         "requires": [
-          "docs/planning/adoption/M3-D3.adoption.proposed.json completed by the owner"
+          "a separate owner adoption record docs/planning/adoption/M3-D3.adoption.json in the adoptionRecordContract shape (never an edit of M3-D3.adoption.proposed.json), carried by OA-1 owner-signed commits and already present on the trusted base revision"
         ],
         "untilThen": "TU_HOA_BINDING_UNRESOLVED stays in the primary result"
       }
@@ -2589,18 +2589,72 @@
       ],
       "activationGate": {
         "requires": [
-          "docs/planning/adoption/M3-D8A.adoption.proposed.json completed by the owner"
+          "a separate owner adoption record docs/planning/adoption/M3-D8A.adoption.json in the adoptionRecordContract shape (never an edit of M3-D8A.adoption.proposed.json), carried by OA-1 owner-signed commits and already present on the trusted base revision"
         ],
         "untilThen": "D-8a-tagged positives stay UNRESOLVED as today"
       }
     }
   ],
-  "adoptionRecords": [
+  "adoptionProposals": [
     "docs/planning/adoption/M3-D8.adoption.proposed.json",
     "docs/planning/adoption/M3-D1-D6.adoption.proposed.json",
     "docs/planning/adoption/M3-D3.adoption.proposed.json",
     "docs/planning/adoption/M3-D8A.adoption.proposed.json"
   ],
+  "adoptionRecordContract": {
+    "note": "The proposals are owner-facing explanations and are never adoptions. The runtime (backend/src/knowledge/semantics/domainContracts/authority.js) reads only the record paths below, in exactly this shape. Its tests pin that these key lists equal the runtime constants.",
+    "recordPaths": [
+      "docs/planning/adoption/M3-D8.adoption.json",
+      "docs/planning/adoption/M3-D1-D6.adoption.json",
+      "docs/planning/adoption/M3-D3.adoption.json",
+      "docs/planning/adoption/M3-D8A.adoption.json"
+    ],
+    "schema": "b3.owner-adoption/1",
+    "status": "ADOPTED",
+    "keys": [
+      "id",
+      "schema",
+      "status",
+      "decisionRef",
+      "decision",
+      "statementsAdopted",
+      "owner",
+      "adoptedAt",
+      "reviewedCommit",
+      "ownerStatement",
+      "answers"
+    ],
+    "decisionRefKeys": [
+      "spec",
+      "specSha256",
+      "decisionId",
+      "reviewedContract"
+    ],
+    "ownerKeys": [
+      "kind",
+      "login"
+    ],
+    "ownerStatementKinds": [
+      "github-pull-request",
+      "github-issue-comment",
+      "github-pull-request-review"
+    ],
+    "decisionValues": {
+      "ADOPT": "the only value that can activate",
+      "ADOPT_WITH_CHANGES": "recorded, never activates: changes need a new versioned spec and contract",
+      "DECLINE": "recorded, never activates"
+    },
+    "activation": "A decision activates only when the record names every statement that decision lists, together.",
+    "pinFormat": "TRUSTED_ADOPTION_RECORD_SHA256 holds single-quoted lowercase 64-hex strings inside the one Object.freeze([...]) declaration; any other form is unparseable on the base and stays closed.",
+    "trustedBase": [
+      "The record is byte-identical (LF) on the trusted base revision and in the evaluated tree; a record introduced or changed by the change under review never activates.",
+      "Activation is evaluated by base-revision code (OD_M1 E-2: base-side activation). The runtime accepts the trusted base as an injected reader; a reader, ancestry check or verifier supplied by code in the change under review proves nothing, so until E-2 exists no record can be shown to be authentic.",
+      "Its LF sha256 is listed in TRUSTED_ADOPTION_RECORD_SHA256 both in the evaluated authority.js and in the trusted base copy of authority.js; adding that pin is an OA-1 owner-signed commit.",
+      "The decision spec and the reviewed contract text have their pinned bytes on the trusted base.",
+      "reviewedCommit is an ancestor of the trusted base revision.",
+      "An OA-1 verifier (evidence b3.oa1-evidence/1 in, b3.oa1-verification/1 out; built under scripts/trust/) reports the commits carrying the record and the pin as owner-signed. Without a verifier the gate stays closed."
+    ]
+  },
   "independentReview": {
     "reviewer": "independent Claude Opus subagent (model \"opus\"), fresh context, read-only; not an owner, not a registered release reviewer",
     "result": "UNKNOWN / INCOMPLETE as an adoption candidate before fixes: 0 CRITICAL, 3 HIGH, 8 MEDIUM, 11 LOW; counts and hashes reproduced exactly",
