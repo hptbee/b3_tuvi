@@ -1,5 +1,8 @@
 # M3 domain-contract runtime (authority-gated, not adopted)
 
+> **Policy update (2026-11-01):** The Owner retired mandatory cryptographic signatures, Owner keys, fingerprints and `allowed-signers` for future approvals. The OA-1 hook and signer-dependent adapter documented below are **legacy implementation**, not a renewed request for credentials. They have **not yet been migrated**: keep the domain gate closed until a reviewed, tested no-signature trusted-base/decision-record implementation replaces them. No domain contracts are adopted by this note. Current workflow: [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01).
+
+
 Base: `main` at `ecad6c3f` (activation-readiness revision; first built on `e30e0987`). This is private engineering support for the four M3 decision contracts
 ([D-8](../planning/M3_DECISION_CONTRACT_D8.md), [D-1/D-6](../planning/M3_DECISION_CONTRACT_D1_D6.md),
 [D-3](../planning/M3_DECISION_CONTRACT_D3.md), [D-8a](../planning/M3_DECISION_CONTRACT_D8A.md)) as amended by the final
