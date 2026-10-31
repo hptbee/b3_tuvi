@@ -2,10 +2,15 @@
   "id": "M3-D8A.adoption.proposed",
   "schema": "b3.owner-adoption-proposal/1",
   "status": "PROPOSED_NOT_ADOPTED",
-  "preparedBy": "Lead A (AI, Claude Opus 5.5, claude-opus-5-5). This file is a proposal prepared for the owner. It is not an adoption, approval, review, signature or authorization, and an agent must never complete it.",
+  "preparedBy": "Lead A (AI, Claude Opus 5.5, claude-opus-5-5). This file is a proposal prepared for the owner. It is not an adoption, approval, review, signature or authorization. It is never edited into an adoption: the owner records a separate, self-identifying adoption record.",
+  "requiredAuthentication": {
+    "rule": "OA-1 owner authentication of decisions (proposed in PR #320; docs/planning/OD_M1_FINAL_DECISIONS.md on branch claude/m1-d2-d4-d5-decisions)",
+    "requirement": "The adoption counts only if every commit carrying it is signed with an owner-held SSH or GPG key registered to the owner account and GitHub reports verification.verified: true with reason \"valid\" (S/MIME excluded). Until OA-0/OA-1 are in place no adoption can be shown to be the owner's, so none of these decisions can activate.",
+    "status": "OA-1 itself is not adopted at the time of writing"
+  },
   "decisionRef": {
     "spec": "docs/planning/m3-domain-decisions.v1.json",
-    "specSha256AtPreparation": "9cb05b328af9779ac714ae24a0bed8906885ad8bea581cb227dc5838da0f33c5",
+    "specSha256AtPreparation": "33facb9a727ebb378c95ba93bf9e0fe13c6028e24842dcf003c9cd2511cbc6ad",
     "decisionId": "M3-DFR-D8A/1",
     "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
     "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md"

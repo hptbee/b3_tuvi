@@ -2,7 +2,7 @@
   "schema": "b3.m3-domain-decisions/1",
   "id": "M3-DFR/1",
   "status": "AI_DECISION_PENDING_OWNER_ADOPTION",
-  "statusNote": "AI domain decision by Lead A (Claude Opus 5.5, model id claude-opus-5-5). It is a technical/domain choice delegated by the orchestrator. It is NOT an owner adoption, approval, review or authorization, and it names no owner, reviewer or signatory. Nothing activates until the owner records an adoption under docs/planning/adoption/*.adoption.proposed.json.",
+  "statusNote": "AI domain decision by Lead A (Claude Opus 5.5, model id claude-opus-5-5). It is a technical/domain choice delegated by the orchestrator. It is NOT an owner adoption, approval, review or authorization, and it names no owner, reviewer or signatory. Nothing activates until the owner records a separate, self-identifying adoption record (never by editing the docs/planning/adoption/*.adoption.proposed.json proposals), authenticated under OA-1 (owner-signed commits; docs/planning/OD_M1_FINAL_DECISIONS.md, PR #320, branch claude/m1-d2-d4-d5-decisions).",
   "preparedBy": {
     "role": "Lead A, Principal Tử Vi Domain Architect (Workstream A, final domain review)",
     "model": "claude-opus-5-5",
@@ -20,6 +20,7 @@
     "docs/planning/M3_DECISION_CONTRACT_D8A.md"
   ],
   "narrative": "docs/planning/M3_DOMAIN_FINAL_REVIEW.md",
+  "pinsHashBasis": "Every file sha256 is over the committed git blob bytes (LF), i.e. `git show origin/main:<path> | sha256sum`, never a CRLF working copy. contentSha256 values are the files' own internal content hashes.",
   "pins": {
     "packets": [
       {
@@ -75,12 +76,12 @@
     },
     "displayTable": {
       "path": "backend/src/data/starStatus.json",
-      "sha256": "863b0dd1b7c4218c6e9fe442d5f933ee5e45cee5d62eb4bd3ce5cdaf374dce05",
+      "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f",
       "school": "Tân Biên (T1)"
     },
     "tuHoaProfiles": {
       "path": "backend/src/knowledge/tuHoa/profiles.v1.json",
-      "sha256": "921fe061ca6960c7238c96820cc89ddaa158769bf178898cbbe9a0e12e2034fa",
+      "sha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
       "profiles": [
         {
           "profileId": "quanshu-ming-w1-ai",
@@ -114,7 +115,7 @@
   "recount": {
     "level": "TAG_LEVEL_ONLY",
     "caution": "Counts are tag-level: a unit loses its blocker-tag withholding. They are not chart-positive counts. A tag-lifted unit still returns UNRESOLVED on charts with 閑 seats, no-referent 陷, UNKNOWN or folded cells, profile-dependent Hóa, co-hosted SCOPE-1 seats, or disagreeing alternatives. Per-chart determinacy was not computed (needs the evaluator).",
-    "method": "package §2 group rule; unlock = every blocker group in {D1,D3,D8REG,D8A}; A2 excludes Thái Dương units with a D1 group; strict excludes units whose own record carries (a) an alternative under a registry id that conventions.json does not record (packet-local extension), (b) a RU.* reading alternative, or (c) PVE",
+    "method": "Package §2 first-match blocker-group rule over the six pinned packets. unlocked = blocked and every blocker group in {D1, D3, D8REG, D8A}, excluding Thái Dương units with a D1 group (A2). withheld = uses PVE; or a D-3 unit whose clause matches 化吉|化[^，。]{0,3}祿 (lexical/temporal guard); or records an RU.READING_OPEN MARKER_IN_HOST or HOST_CARRIER alternative (化X lexical reading); or is M3:menh:cu_mon:03 (chosen form contains an unresolved formation arm, never positive). gated = not withheld and (records an alternative under one of the 11 D8-REG ids that conventions.json does not list, excluding the listed instantiations DSP-11/RULED_ZONE_COUNTS, DSP-11/RULED_ZONE_EXCLUDES, generated NEUTRALIZE forms EX-4/NOT_EXCLUSION and EX-1/NO_TAIL, and DSP-65/LOC_AS_LOC_TON; or records any other RU.* alternative). strict = unlocked and not gated and not withheld. Rule E live peers are reported separately (livePeerCaution), not removed.",
     "totals": {
       "units": 313,
       "distinct": 313,
@@ -2603,7 +2604,7 @@
   "independentReview": {
     "reviewer": "independent Claude Opus subagent (model \"opus\"), fresh context, read-only; not an owner, not a registered release reviewer",
     "result": "UNKNOWN / INCOMPLETE as an adoption candidate before fixes: 0 CRITICAL, 3 HIGH, 8 MEDIUM, 11 LOW; counts and hashes reproduced exactly",
-    "disposition": "All HIGH and MEDIUM findings applied in this version; LOW findings applied except where noted in M3_DOMAIN_FINAL_REVIEW.md §9",
+    "disposition": "All HIGH, MEDIUM and LOW findings applied in this version (M3_DOMAIN_FINAL_REVIEW.md §9). A later fresh Opus re-review of 626422c4 passed and raised one MEDIUM (two pins hashed from CRLF working copies) and three LOW items, applied in the following commit.",
     "findings": [
       {
         "id": "R-H1",

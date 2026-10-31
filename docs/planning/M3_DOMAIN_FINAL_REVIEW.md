@@ -109,7 +109,7 @@ Full ids are in the spec (`recount.underThisReview`). No unit was added to any c
 | COMBINED | §1.1 is exact. A looser variant, CONSISTENT_SEAT, would use g(s) whenever g(s) ∈ B. That would read the compound 廟旺 at J2:164 as "whatever the seat says" without a reader. | Accepted as written (strict). CONSISTENT_SEAT is rejected. |
 | The DN boundary that COMBINED inherits | DN-A…DN-D agree on day {辰, 巳, 午, 未} and night {戌, 亥, 子, 丑}. DN-E (sunrise to sunset) needs the birthplace, which B3 does not hold as chart data. | **Decided (D1-AM2).** DN-AGREE/1: 子 is night, 午 is day, every other hour is `UNRESOLVED` (DN_BOUNDARY_OPEN). COMBINED can then be determinate only at hour 午 with a Mệnh seat in Dần–Ngọ, or at hour 子 with a seat in Tý, Sửu, Tuất or Hợi, and in each case only when the leaf agrees. A residual is disclosed: near the June solstice, sunset falls after 00:00 at about 63°–66.5° latitude, and DST or time-zone offsets move clock time away from solar time. Owner-gated through AM-DAY-NIGHT. |
 | The non-J2 variants B10D18 (Ming Q&A: 太陰 未 陷地; 酉戌亥子丑 得垣) and B4D08 (the Ming 天機 chart) | Both are untranscribed and marked HUMAN_REVIEW_NEEDED (SA-09, SA-08). They **would** change results. With B10D18, a 陷 leaf at 太陰 未 becomes MATCH, against NO_MATCH on J2's 利益 (thai_am:06b, 03b). B4D08 is recorded on thien_co:02a, 05 and 10. | Not grade inputs (D1-AM3); importing them would be a crosswalk. Where a variant would give a different leaf status, the reading must carry a `disputes[]` entry naming it, and must never be presented as uncontested. Both are disclosed in the adoption text. |
-| Displayed against evaluated grade | The chart shows T1 (`starStatus.json`, SHA-256 `863b0dd1…`); clause evaluation uses J2. The two differ on at least one branch in 37 of 50 Wave 1 units (OD-D1-D6 R2). | BR-ATTRIBUTION/1: a reading carries `evaluatedGrade{source: J2, profileId, version, contentSha256, branch, grade \| candidates}` and never the displayed grade. Where the J2 grade differs from the T1 grade, the user-facing text states the J2 grade and its source. D6-B shows "theo Tân Biên" and "chưa có nguồn". |
+| Displayed against evaluated grade | The chart shows T1 (`starStatus.json`, committed blob SHA-256 `2e354de3…`); clause evaluation uses J2. The two differ on at least one branch in 37 of 50 Wave 1 units (OD-D1-D6 R2). | BR-ATTRIBUTION/1: a reading carries `evaluatedGrade{source: J2, profileId, version, contentSha256, branch, grade \| candidates}` and never the displayed grade. Where the J2 grade differs from the T1 grade, the user-facing text states the J2 grade and its source. D6-B shows "theo Tân Biên" and "chưa có nguồn". |
 | Effect on the count | The Thái Âm units affected by J2:258/260 (thai_am:10a, 11b) are not tag-lifted. The J2:282 cells affect tham_lang:02a and 04a at chart level only. | 19 stays 19. |
 
 ### 4.2 Rejected
@@ -120,7 +120,7 @@ A1 as written, because it misses a conflict and blocks leaves on which the candi
 
 | Challenge | Evidence | Outcome |
 | --- | --- | --- |
-| All five profiles complete and the disputed cells | Computed here with `tuHoaCarrier` from `profiles.v1.json` (SHA-256 `921fe061…`), not cited. 36 cells agree across all five. The 4 disputed cells: 庚 Khoa (Ming: Thiên Đồng; the others: Thái Âm); 庚 Kỵ (Ming: Thiên Tướng; the others: Thiên Đồng); 辛 Quyền (T1: Thiên Lương; the others: Thái Dương); 壬 Khoa (Ming and Qing: Thiên Phủ; the others: Tả Phù). | Confirmed. |
+| All five profiles complete and the disputed cells | Computed here with `tuHoaCarrier` from `profiles.v1.json` (committed blob SHA-256 `b6688669…`), not cited. 36 cells agree across all five. The 4 disputed cells: 庚 Khoa (Ming: Thiên Đồng; the others: Thái Âm); 庚 Kỵ (Ming: Thiên Tướng; the others: Thiên Đồng); 辛 Quyền (T1: Thiên Lương; the others: Thái Dương); 壬 Khoa (Ming and Qing: Thiên Phủ; the others: Tả Phù). | Confirmed. |
 | Duplicate witness | RUNTIME_ENGINE and iztro share content hash `0ee546cd…`. | D3-AM1: the result reports the profile set with its hash, as 4 distinct contents. Agreement is unanimity, never a vote. |
 | Preservation of the natal default | `DEFAULT_CHART_CASTING_PROFILE_ID` is `RUNTIME_ENGINE`; `verifyRuntimeEngineProfile()` returns ok with 0 mismatches. | Kept as invariants: chart output byte-identical, `chartRef.tuHoaTable` unchanged. |
 | **The #313 inconsistency** | MDC-D3 §4 says that L-10 does not lift `TU_HOA_BINDING_UNRESOLVED` for the 化X lexical reading or for natal-against-temporal 化祿, so such units "stay UNRESOLVED for that reason". The D3 spec §5.4 says the same for 化吉. Yet MDC-D3 §5 counts pha_quan:21b (化祿科權喜異常) as a D-3-alone unlock, and the 71 includes pha_quan:21b, liem_trinh:14c (逢化祿) and thai_am:03b (化吉科權祿). | **Amended (D3-AM2).** The guard stays, and it is defined on data: the clause matches `化吉\|化[^，。]{0,3}祿` and the tree has a Hóa leaf. That covers 化科權祿, which the independent review found the first draft's literal regex missed. The 8 guarded units are pha_quan:21b, cu_mon:18, liem_trinh:12, liem_trinh:14c, thai_duong:21b, thai_am:03b, thai_am:05e and tham_lang:15b. The smallest subtree that holds the phrase's Hóa leaves is `UNRESOLVED`, and a sibling Hóa leaf inside it cannot rescue it. D-3 alone now unlocks 0 strict units. |
@@ -163,6 +163,8 @@ A1 as written, because it misses a conflict and blocks leaves on which the candi
 
 Each [adoption proposal](adoption/) lists the exact statements, the pinned files and hashes, and the questions only the owner can answer. Every owner field is absent: there is no signature, no `authorizedBy`, no approval and no date. An agent must not complete them.
 
+The proposals are never edited into adoptions. An adoption is a separate record that identifies itself as the adoption. It counts only when it is authenticated under **OA-1**: every commit that carries it must be signed with an owner-held SSH or GPG key that GitHub verifies as `valid`. OA-1 is proposed in PR #320 (`docs/planning/OD_M1_FINAL_DECISIONS.md` on branch `claude/m1-d2-d4-d5-decisions`, not yet on `main`) and is not yet adopted.
+
 | Record | The owner authenticates |
 | --- | --- |
 | [M3-D8](adoption/M3-D8.adoption.proposed.json) | The 11 ids and the registry SHA-256. That SCOPE-1, D-2 and OQ-4 are not decided. That PVE is not adopted. D8-L-AGREE/2 as a separate statement. Clearing of the integrity blocker. |
@@ -170,7 +172,7 @@ Each [adoption proposal](adoption/) lists the exact statements, the pinned files
 | [M3-D3](adoption/M3-D3.adoption.proposed.json) | The 5 profile ids and their hashes. L-10 with D3-AM1…AM3. That the chart-casting table is unchanged. |
 | [M3-D8A](adoption/M3-D8A.adoption.proposed.json) | D8a-0 with solo agreement and D8A-AM1. That no reading is chosen. |
 
-Each record also pins the decision spec by its SHA-256 at the commit the owner reviews.
+Each record also pins the decision spec by its SHA-256 at the commit the owner reviews. Every file hash in the spec and the proposals is taken over the committed LF blob (`git show origin/main:<path> | sha256sum`), never over a CRLF working copy.
 
 ## 9. Independent adversarial review
 
@@ -207,7 +209,16 @@ The 11 LOW findings were all applied:
 - the attribution user text;
 - this section.
 
-The strata changed from 62 / 5 / 4 to **62 / 2 / 7**. No HIGH or MEDIUM finding was left open. A second review run was not done, so the fixes themselves have not been independently re-verified.
+The strata changed from 62 / 5 / 4 to **62 / 2 / 7**. No HIGH or MEDIUM finding was left open.
+
+**Re-review of `626422c4`.** A second fresh Opus review, run by the orchestrator, gave **PASS**. It reproduced 62 / 2 / 7 and found no adoption wording. It raised one MEDIUM and three LOW findings, all applied in the next commit:
+
+| Finding | Severity | Fix |
+| --- | --- | --- |
+| Two pins were hashed from CRLF working copies, not from the committed blobs: `profiles.v1.json` and `starStatus.json` | MEDIUM | Re-pinned to the LF blob hashes `b6688669…` and `2e354de3…`. Every other pin was re-checked the same way and is unchanged. |
+| `recount.method` did not state the full strict rule | LOW | It now states it in full. |
+| The spec's and this section's wording on the LOW fixes did not match | LOW | Aligned. |
+| Where the adoption is recorded, and OA-1 authentication | LOW | Adoption is a separate record that identifies itself, authenticated under OA-1 (§8). |
 
 ## 10. Method and reproduction
 
