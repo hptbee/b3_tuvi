@@ -9,10 +9,13 @@ import {verifyP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1
 import {verifyP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2Verification.js';
 import {evaluateP2Cell} from '../src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {evaluateP2IntegrationCell,p2IntegrationUnits} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
-import {prepareV3Chart} from '../src/knowledge/semantics/interpretationV3/applicability.js';
+import {prepareV3Chart,inspectPreparedP2Unit} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
-import {evaluateP2CrossWaveCell,verifyCrossWavePartitionIndependence} from '../src/knowledge/semantics/interpretationV3/crossWave.js';
+import {compileP2Placement,wave1Blocked} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
+import {prepareV3P2Unit} from '../src/knowledge/semantics/interpretationV3/p2Preparation.js';
+import {createP2Integration} from '../src/knowledge/semantics/interpretationV3/p2Integration.js';
+import {evaluateP2CrossWaveCell,evaluateP2CrossWaveCells,verifyCrossWavePartitionIndependence} from '../src/knowledge/semantics/interpretationV3/crossWave.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),wave1=loadP2Wave1(root),wave2=loadP2Wave2(root,wave1);
 const registries=[wave1.registry,wave2.registry];
@@ -20,6 +23,8 @@ const chartFor=input=>prepareV3Chart(castLocalChart(input).normalizedChart,{...L
 const REF001={day:10,month:3,year:1993,hour:12,gender:1};
 const OTHERS=[{day:17,month:7,year:1979,hour:12,gender:1},{day:3,month:11,year:1985,hour:6,gender:-1},{day:25,month:1,year:2001,hour:22,gender:-1}];
 const POSITIVE=new Set(['APPLIES','APPLIES_UNDER_CONVENTION']);
+// Real callers take certainty from the cast result; every cast used here must be COMPUTED.
+const certaintyOf=input=>castLocalChart(input).calendar.certainty;
 const cell=(chart,palace,star,opts={calendarCertainty:'COMPUTED'})=>evaluateP2CrossWaveCell(registries,chart,palace,star,opts);
 const refCells=[...new Map(wave1.corpus.packet.units.filter(u=>u.starId).map(u=>[`${u.palace}|${u.starId}`,[u.palace,u.starId]])).values()];
 const waveUnits=[...p2IntegrationUnits(wave1.registry),...p2IntegrationUnits(wave2.registry)];
@@ -28,9 +33,10 @@ const menhStars=[...new Set(p2IntegrationUnits(wave2.registry).filter(r=>r.palac
 test('Ref001 cells: applicability and unit set equal evaluateP2Cell on the Ref001 chart and three other engine casts',()=>{
     assert.ok(refCells.length>10);
     for(const cast of [REF001,...OTHERS]){
-        const chart=chartFor(cast);
+        const chart=chartFor(cast),calendarCertainty=certaintyOf(cast);
+        assert.equal(calendarCertainty,'COMPUTED');
         for(const [palace,star] of refCells){
-            const expected=evaluateP2Cell(wave1.corpus,chart,palace,star),actual=cell(chart,palace,star);
+            const expected=evaluateP2Cell(wave1.corpus,chart,palace,star),actual=cell(chart,palace,star,{calendarCertainty});
             assert.equal(actual.valid,true);assert.equal(actual.state,'evaluated');
             const refIds=new Set(expected.units.map(u=>u.unit.unitId)),mine=new Map(actual.units.map(u=>[u.unitId,u]));
             assert.deepEqual([...mine.keys()].filter(id=>refIds.has(id)).sort(),[...refIds].sort(),`${palace}/${star}`);
@@ -57,7 +63,8 @@ test('Menh cells of four main stars: wave units equal the per-registry cell path
         assert.ok(casts.get(star).length>=2,star);
         const anchored=[...new Set(waveUnits.filter(r=>r.palaceId==='menh'&&r.starId===star).map(r=>r.unitId))].sort();
         for(const cast of casts.get(star)){
-            const chart=chartFor(cast),actual=cell(chart,'menh',star);
+            assert.equal(certaintyOf(cast),'COMPUTED');
+            const chart=chartFor(cast),actual=cell(chart,'menh',star,{calendarCertainty:certaintyOf(cast)});
             assert.deepEqual(actual.units.map(u=>u.unitId),anchored,star);
             const mine=new Map(actual.units.map(u=>[u.unitId,u.applicability]));
             for(const registry of registries)for(const row of evaluateP2IntegrationCell(registry,chart,'menh',star).units)
@@ -82,7 +89,8 @@ test('allowlisted READY units: cell result equals the literal research witness e
         for(const wid of [posId,negId]){
             const w=unit.witnesses.find(x=>x.id===wid);
             const palace=unit.palace??'menh';
-            const out=cell(chartFor(w.cast),palace,unit.starId);
+            assert.equal(certaintyOf(w.cast),'COMPUTED');
+            const out=cell(chartFor(w.cast),palace,unit.starId,{calendarCertainty:certaintyOf(w.cast)});
             assert.equal(out.units.find(u=>u.unitId===id).applicability.result,w.expected,`${id}/${wid}`);
         }
     }
@@ -123,4 +131,47 @@ test('a Menh star absent from the chart Menh never applies',()=>{
         const out=cell(chart,'menh',star);assert.ok(out.units.length>0,star);
         for(const u of out.units)assert.ok(!POSITIVE.has(u.applicability.result),`${star} ${u.unitId} ${u.applicability.result}`);
     }
+});
+
+test('multi-cell evaluation: one full run, each entry identical to the single-cell function, bounded and validated',()=>{
+    const chart=chartFor(REF001),calendarCertainty=certaintyOf(REF001);assert.equal(calendarCertainty,'COMPUTED');
+    const cells=[{palaceId:'menh',starId:menhStars[0]},{palaceId:'menh',starId:menhStars[1]},refCells[0],refCells[3]].map(c=>Array.isArray(c)?{palaceId:c[0],starId:c[1]}:c);
+    const many=evaluateP2CrossWaveCells(registries,chart,cells,{calendarCertainty});
+    assert.equal(many.schemaVersion,'b3.p2-cross-wave-cells/1');assert.equal(many.valid,true);assert.equal(many.state,'evaluated');
+    assert.equal(many.method,'NONE');assert.equal(many.publication,'WITHHELD');assert.ok(Object.isFrozen(many)&&Object.isFrozen(many.cells));
+    assert.equal(many.cells.length,cells.length);
+    cells.forEach((c,i)=>assert.deepEqual(many.cells[i],cell(chart,c.palaceId,c.starId,{calendarCertainty}),`${c.palaceId}/${c.starId}`));
+    const guarded=evaluateP2CrossWaveCells(registries,chart,cells);
+    assert.equal(guarded.state,'not_evaluable');
+    cells.forEach((c,i)=>assert.deepEqual(guarded.cells[i],evaluateP2CrossWaveCell(registries,chart,c.palaceId,c.starId)));
+    assert.throws(()=>evaluateP2CrossWaveCells(registries,chart,[cells[0],cells[0]],{calendarCertainty}),/P2_INVALID_CELL/);
+    assert.throws(()=>evaluateP2CrossWaveCells(registries,chart,[{palaceId:'nope',starId:null}],{calendarCertainty}),/P2_INVALID_CELL/);
+    assert.throws(()=>evaluateP2CrossWaveCells(registries,chart,[{palaceId:'menh',starId:'no_such_star'}],{calendarCertainty}),/P2_INVALID_CELL/);
+    assert.throws(()=>evaluateP2CrossWaveCells(registries,chart,'x',{calendarCertainty}),/P2_INVALID_CELL/);
+    const tooMany=Array.from({length:169},(_,i)=>({palaceId:'menh',starId:`s${i}`}));
+    assert.throws(()=>evaluateP2CrossWaveCells(registries,chart,tooMany,{calendarCertainty}),/P2_INVALID_CELL/);
+    assert.deepEqual(evaluateP2CrossWaveCells(registries,chart,[],{calendarCertainty}).cells,[]);
+});
+
+test('invalid run and conflicting unit identity fail closed: valid false, not_evaluable, no units',()=>{
+    // The same unit id prepared twice yields two different handles: the planner refuses to pick one.
+    const ctx=wave1.sources.contexts[0],raw=ctx.packet.units.find(u=>!wave1Blocked(u)&&u.starId&&u.palace);
+    assert.ok(raw);
+    const input={...ctx.context,raw},prepare=()=>{
+        const compiled=compileP2Placement(input),prepared=prepareV3P2Unit(compiled.unit,input,wave1.sources.relations);
+        assert.equal(prepared.valid,true);return prepared.handle;
+    };
+    const other=wave1.handles.find(h=>inspectPreparedP2Unit(h).unit.unitId!==raw.unitId); // distinct registry identity
+    const twin=[createP2Integration([prepare()]),createP2Integration([prepare(),other])];
+    const chart=chartFor(REF001);
+    for(const out of [evaluateP2CrossWaveCell(twin,chart,raw.palace,raw.starId,{calendarCertainty:'COMPUTED'}),
+        evaluateP2CrossWaveCells(twin,chart,[{palaceId:raw.palace,starId:raw.starId}],{calendarCertainty:'COMPUTED'})]){
+        const one=out.cells?out.cells[0]:out;
+        assert.equal(one.valid,false);assert.equal(one.state,'not_evaluable');assert.deepEqual(one.units,[]);
+        assert.ok(one.errors.some(e=>e.code==='CROSS_WAVE_CONFLICTING_UNIT_ID'&&e.unitId===raw.unitId));
+        assert.equal(one.publication,'WITHHELD');assert.ok(Object.isFrozen(one));
+    }
+    // Registry-list errors are refusals, never partial output.
+    assert.throws(()=>evaluateP2CrossWaveCell([wave1.registry,wave1.registry],chart,'menh',menhStars[0]),/CROSS_WAVE_INVALID_REGISTRY_LIST/);
+    assert.throws(()=>evaluateP2CrossWaveCells([],chart,[],{}),/CROSS_WAVE_INVALID_REGISTRY_LIST/);
 });

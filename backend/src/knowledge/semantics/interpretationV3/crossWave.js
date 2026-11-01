@@ -24,6 +24,8 @@ import {reviewedDigest} from './reviewedPacket.js';
 
 export const CROSS_WAVE_SCHEMA = 'b3.p2-cross-wave-evidence/1';
 export const CROSS_WAVE_CELL_SCHEMA = 'b3.p2-cross-wave-cell/1';
+export const CROSS_WAVE_CELLS_SCHEMA = 'b3.p2-cross-wave-cells/1';
+export const CROSS_WAVE_CELL_LIMIT = 168;
 export const CROSS_WAVE_LIMITS = Object.freeze({registries: 8, units: 2048, batch: 512, edges: 8192});
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const freeze = value => {if (value && typeof value === 'object' && !Object.isFrozen(value)) {Object.values(value).forEach(freeze); Object.freeze(value);} return value;};
@@ -151,19 +153,12 @@ export function evaluateP2CrossWave(registryHandles, chartHandle, {expectedRevis
     return freeze({...head, units, batches: run.batches,
         plan: {stats: plan.stats, crossRegistryEdges: plan.crossRegistryEdges, missingPeers: plan.missingPeers, multiRegistryUnits: plan.multiRegistryUnits, externalCrossWave}});
 }
-/**
- * One (function palace, star) cell evaluated against the full cross-registry peer context (never a per-cell unit subset).
- * Units are the registry records anchored to the cell, deduplicated by unitId. calendarCertainty is a caller input (the prepared chart
- * does not carry it): anything other than exactly 'COMPUTED' yields NOT_EVALUABLE for every unit, never an evaluated result.
- */
-export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, starId, {calendarCertainty, expectedRevision} = {}) {
-    if (!PALACE_FUNCTION_ORDER.includes(palaceId) || (starId !== null && (typeof starId !== 'string' || !getStarById(starId)))) fail('P2_INVALID_CELL');
-    const run = evaluateFull(registryHandles, chartHandle, expectedRevision);
-    const {context} = run;
-    const head = {schemaVersion: CROSS_WAVE_CELL_SCHEMA, valid: run.valid, errors: run.errors,
-        registryIds: run.registries.map(r => r.registryId).sort(), calculationRevision: context.contextId, chartRef: context.chartRef, palaceId, starId};
+const validCell = (palaceId, starId) => PALACE_FUNCTION_ORDER.includes(palaceId) && (starId === null || (typeof starId === 'string' && !!getStarById(starId)));
+/** Shared projection of one cell from an already evaluated full run (never re-evaluates). */
+function projectCell(run, registryHandles, head, palaceId, starId, calendarCertainty) {
+    const cellHead = {schemaVersion: CROSS_WAVE_CELL_SCHEMA, valid: run.valid, errors: run.errors, ...head, palaceId, starId};
     const tail = {method: 'NONE', publication: 'WITHHELD'};
-    if (!run.valid) return freeze({...head, state: 'not_evaluable', units: [], ...tail});
+    if (!run.valid) return {...cellHead, state: 'not_evaluable', units: [], ...tail};
     const records = new Map(), conflicts = [];
     for (const handle of registryHandles) {
         for (const record of p2IntegrationUnits(handle)) {
@@ -173,14 +168,42 @@ export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, 
             else if (reviewedDigest(known) !== reviewedDigest(record)) conflicts.push({code: 'CROSS_WAVE_CONFLICTING_UNIT_ID', unitId: record.unitId});
         }
     }
-    if (conflicts.length) return freeze({...head, valid: false, errors: conflicts, state: 'not_evaluable', units: [], ...tail});
+    if (conflicts.length) return {...cellHead, valid: false, errors: conflicts, state: 'not_evaluable', units: [], ...tail};
     const computed = calendarCertainty === 'COMPUTED';
     const guard = calendarCertainty === undefined ? 'CALENDAR_CERTAINTY_UNKNOWN' : 'CALENDAR_CERTAINTY_NOT_COMPUTED';
     const units = [...records.values()].sort((a, b) => compare(a.unitId, b.unitId)).map(record => ({...record,
         applicability: !computed ? {unitId: record.unitId, result: 'NOT_EVALUABLE', errors: [{code: guard}]}
             : run.results.get(record.unitId) ?? {unitId: record.unitId, result: 'NOT_EVALUABLE', errors: record.executionBlockers.map(code => ({code}))},
         publication: 'WITHHELD'}));
-    return freeze({...head, state: computed ? 'evaluated' : 'not_evaluable', units, ...tail});
+    return {...cellHead, state: computed ? 'evaluated' : 'not_evaluable', units, ...tail};
+}
+const runHead = run => ({registryIds: run.registries.map(r => r.registryId).sort(), calculationRevision: run.context.contextId, chartRef: run.context.chartRef});
+
+/**
+ * One (function palace, star) cell evaluated against the full cross-registry peer context (never a per-cell unit subset).
+ * Units are the registry records anchored to the cell, deduplicated by unitId. calendarCertainty is a caller input (the prepared chart
+ * does not carry it): anything other than exactly 'COMPUTED' yields NOT_EVALUABLE for every unit, never an evaluated result.
+ */
+export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, starId, {calendarCertainty, expectedRevision} = {}) {
+    if (!validCell(palaceId, starId)) fail('P2_INVALID_CELL');
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision);
+    return freeze(projectCell(run, registryHandles, runHead(run), palaceId, starId, calendarCertainty));
+}
+
+/** Many cells (max 168, no duplicates) from ONE full evaluation. Each entry is identical to evaluateP2CrossWaveCell for that cell. */
+export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision} = {}) {
+    if (!Array.isArray(cells) || cells.length > CROSS_WAVE_CELL_LIMIT) fail('P2_INVALID_CELL');
+    const seen = new Set();
+    for (const c of cells) {
+        if (!c || typeof c !== 'object' || !validCell(c.palaceId, c.starId ?? null) || (c.starId === undefined)) fail('P2_INVALID_CELL');
+        const key = `${c.palaceId}|${c.starId}`;
+        if (seen.has(key)) fail('P2_INVALID_CELL');
+        seen.add(key);
+    }
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision), head = runHead(run);
+    const projected = cells.map(c => projectCell(run, registryHandles, head, c.palaceId, c.starId, calendarCertainty));
+    return freeze({schemaVersion: CROSS_WAVE_CELLS_SCHEMA, valid: run.valid, errors: run.errors, state: run.valid && calendarCertainty === 'COMPUTED' ? 'evaluated' : 'not_evaluable',
+        ...head, cells: projected, method: 'NONE', publication: 'WITHHELD'});
 }
 const byRegistry = (plan, id) => plan.units.find(u => u.unitId === id)?.registryIds ?? [];
 

@@ -22,7 +22,7 @@
 
 `interpretationV3CrossWave.test.mjs`: bounded cross-registry (Wave 1 + Wave 2, 610 handles) Rule E evaluation by relation components. Reuses the existing ENGINE_CAST witnesses (386 + 1,051) with exact equality against the per-registry path; relation-shape, identity, wrong-chart/revision, unknown-operand and large-payload cases are synthetic planner inputs. No new interpretation outcome, no release authorization.
 
-`interpretationV3CrossWaveCells.test.mjs`: per-cell projection of the cross-registry (Ref001 + Wave 1 + Wave 2) evaluation on real engine casts. Equality is asserted against the existing per-registry cell paths (`evaluateP2Cell`, `evaluateP2IntegrationCell`) and the literal ENGINE_CAST packet witnesses for allowlisted READY units; calendar-certainty guard, invalid-cell and determinism cases are synthetic inputs. No new interpretation outcome, no release authorization.
+`interpretationV3CrossWaveCells.test.mjs`: per-cell projection of the cross-registry (Ref001 + Wave 1 + Wave 2) evaluation on real engine casts. Equality is asserted against the existing per-registry cell paths (`evaluateP2Cell`, `evaluateP2IntegrationCell`) and the literal ENGINE_CAST packet witnesses for allowlisted READY units; calendar certainty is read from the cast result (`COMPUTED` asserted); the multi-cell function is compared entry by entry with the single-cell one; the calendar guard, invalid-cell, determinism and conflicting-unit-identity cases (the same unit id prepared twice from a real Wave 1 packet unit) are synthetic inputs. No new interpretation outcome, no release authorization.
 
 `interpretationV3Wave2.integration.test.mjs`: Wave2 research stays private behind the actual public gateway; existing V3 candidates withheld. No release authorization.
 
