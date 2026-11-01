@@ -4,6 +4,7 @@ import {factProblems as facts2a} from '../../../../../docs/knowledge/research/v3
 import {factProblems as facts2b} from '../../../../../docs/knowledge/research/v3-m3-menh-wave2b-units/tools/eval-lib.mjs';
 import {factProblems as facts2c} from '../../../../../docs/knowledge/research/v3-m3-menh-wave2c-units/tools/eval-lib.mjs';
 import {factProblems as factsGap} from '../../../../../docs/knowledge/research/v3-m3-menh-wave1b-units/tools/eval-lib.mjs';
+import {factProblems as facts2e} from '../../../../../docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/tools/eval-lib.mjs';
 import {castLocalChart,LOCAL_PROFILE} from './natalCast.js';
 import {prepareV3Chart,evaluateV3Batch} from './applicability.js';
 import {hourBranchIndex} from '../../../engine/hourBranch.js';
@@ -14,7 +15,7 @@ const AXES=['UNRESOLVED','EXCLUDED','APPLIES_UNDER_CONVENTION','CONTESTED','DOES
 const PINNED_POLICY={'M3:menh:thien_co:15|negative_1|DOES_NOT_APPLY':{expected:'UNRESOLVED',rule:'D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD'}};
 const premise=(family,chart,w)=>{
     const {birthStem,...facts}=w.requiredFacts,hb=BRANCHES[hourBranchIndex(w.cast.hour)-1];
-    const out=family==='wave2a'?facts2a(chart,facts):family==='wave2b'?facts2b(chart,facts):family==='wave2c'?facts2c(chart,facts,hb):factsGap(chart,facts);
+    const out=family==='wave2a'?facts2a(chart,facts):family==='wave2b'?facts2b(chart,facts):family==='wave2c'?facts2c(chart,facts,hb):family==='wave2e'?facts2e(chart,facts,hb):factsGap(chart,facts);
     return [...out];
 };
 const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());

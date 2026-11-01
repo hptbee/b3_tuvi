@@ -21,7 +21,7 @@
   "NO_UNIT": "no counted unit"
  },
  "rules": [
-  "Counted units are the Ref001 P2 packet units with a major-star starId and the 313 M3 Mệnh wave units, mapped mechanically by recorded starId and palace.",
+  "Counted units are the Ref001 P2 packet units with a major-star starId and the M3 Mệnh wave units (313 in waves 1-2d, 338 with wave 2e), mapped mechanically by recorded starId and palace.",
   "Legacy migrated contextual candidates (CSI-*) that are evaluation context in the P2 corpus but not registered P2 packet units are reported per cell as legacyMigratedCandidates and never change the state.",
   "The primary state is the highest reached in the order RELEASED > VERIFIED > COMPILED > AUTHORED > SOURCE_LIMITED > NO_UNIT. The per-cell counts must be read with it.",
   "Ref001 packet units have no engine-cast positive and negative witness oracle in the observation, so they never reach VERIFIED here.",

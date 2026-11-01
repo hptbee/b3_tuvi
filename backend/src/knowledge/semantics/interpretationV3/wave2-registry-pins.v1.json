@@ -25,7 +25,9 @@
     "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
     "docs/knowledge/research/v3-m3-menh-wave2c-units/conventions.local.json": "aca3c7a67120352244a82d92f86fbe1caddd952c3c4f68c52ac829ebc239506c",
     "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json": "76fe346785b5d3eb7da209ff058cc8e1c0187bb91655dc53fdb2fc281f22e864",
-    "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json": "f571d23e68bdec3f2c8ef366482933a55bdfb7c344a579c827ddc9bbebdf4c08"
+    "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json": "f571d23e68bdec3f2c8ef366482933a55bdfb7c344a579c827ddc9bbebdf4c08",
+    "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb",
+    "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json": "901b887b232bea63f87b3817b2888c5b212371197cf1b528f4c13a13461b4b8c"
   },
   "families": [
     {
@@ -328,7 +330,55 @@
       },
       "positiveUnitIds": [],
       "withheldReady": {}
+    },
+    {
+      "id": "wave2e",
+      "packetRef": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json",
+      "conventionRefs": [
+        "docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json",
+        "docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json",
+        "docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json",
+        "docs/knowledge/research/v3-m3-menh-wave2b-units/conventions.local.json",
+        "docs/knowledge/research/v3-m3-menh-wave2c-units/conventions.local.json",
+        "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json"
+      ],
+      "stars": [
+        "thien_dong"
+      ],
+      "packet": "9a875b78c2ba4f29cd0c9ca54259aac1e1cc3ce01035ebdbf81f169e4597d423",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "a0ab4b104cafeaa7cc4e3df6388acfbf7f54a90434388f18774bb480f17ec73e",
+      "units": {
+        "M3:menh:thien_dong:02": "106d5a5e7f18ec46598cf6106869a34b0c42c948f27f63aa79429e1eed884f65",
+        "M3:menh:thien_dong:03a": "2be34e5c45cd4f54cfe3d27a67643ec38a5d21ad272c2d9852a385174f0a95f1",
+        "M3:menh:thien_dong:03b": "dd9877b638d36a476fe00486cc0197f317db6685ab27616685423c0286f1a056",
+        "M3:menh:thien_dong:03c": "1407fcc50d01ad2a12d929abf7e01ee82a5f230b8bbfd2bb9a71b71c28c5f493",
+        "M3:menh:thien_dong:04a": "71dcf0463f89f005b275b0ac8a159d7303fa87a447877a56bf64d34f88026ddb",
+        "M3:menh:thien_dong:04b": "07975e8979d0c16e3421a57b4de21513c311e4d12d76c91a82af5c1c034791a8",
+        "M3:menh:thien_dong:05a": "199a3eda4cb198751f2aa40a9ceb3ec6a052320c874338f36fb1c9423f417687",
+        "M3:menh:thien_dong:05b": "f9d9aa27038d403cde61e63b3569668cd967ecc55ae94df54141eb5d11bcfd0a",
+        "M3:menh:thien_dong:06": "48d17948f39822815d4777141a9a3fdd3b165f86e0ce420f8c95d61fab80800f",
+        "M3:menh:thien_dong:07": "fdf281a392b3bdc6f0c5149aca0cf0ac7421e6b46272871273db8e7c430d34a4",
+        "M3:menh:thien_dong:08": "4f2879824226fffd0fd6eddd971b421830ad5c79d4d7e933975063dbdf4231a3",
+        "M3:menh:thien_dong:09": "b008804a63acae80a9cc577eea8a0aaedd5443a7b6ecbfc8dbe557c13040d796",
+        "M3:menh:thien_dong:10": "e4394baafc45d1c4ba5be32e6440f68993c896974115a4974de53cbd8e5ddb6a",
+        "M3:menh:thien_dong:11": "ce3fe9e30be4bcc3195b3d671942c76ff5857e637a1d19181af456767effd424",
+        "M3:menh:thien_dong:12": "e65eda4ead0c205c0731b3d877e77190b762a8078750f1567f58da226cd26dcd",
+        "M3:menh:thien_dong:13a": "857cece5d0c81329f176c209fbc64c6322c7671a1fe85578d92f39dae8a552ef",
+        "M3:menh:thien_dong:13b": "43e2f17cc6a64ca25c97d4b242b2a226f31d283025daafb6578f1e48ee848ce3",
+        "M3:menh:thien_dong:14a": "ca0ba73836e6b90dbf4937f03f92e392823c5bb59f2a960410992c2779e5c797",
+        "M3:menh:thien_dong:14b": "56961462f783305e5e805636fd9f992bce4273479476052ffe45ad16892d1a56",
+        "M3:menh:thien_dong:14c": "50ca620191c771969de5ecf5f2c140a6914bad7a181152a699ceabf5569f6211",
+        "M3:menh:thien_dong:15a": "9a9995d7c959225f86d4030b653ef75f768d45b032b3953744c5691fe04d483d",
+        "M3:menh:thien_dong:15b": "62c7c94d50d2b51cbff5854f481795b16e004b878e7dea437e1a3c875984cca5",
+        "M3:menh:thien_dong:16a": "a6253535159ac729be3a2a535dc21e18d224939a745061dbdc13da29a65f93f6",
+        "M3:menh:thien_dong:16b": "42a4f8caefba89e46dc34fab89a185045093df74b3994ed7ee5f871a6b8a3f16",
+        "M3:menh:thien_dong:17": "3ee7ac9b4ab9f94d9ba21a465a1fa9608fdf433425f85aed1cf0d4adc692e778"
+      },
+      "positiveUnitIds": [],
+      "withheldReady": {}
     }
   ],
-  "relations": "345a78906c3aa039b9bf9f5ecb915b6507e0e9e3f6ea85c4b3fdc9d686d26334"
+  "relations": "ae5fb927f14911168b97e8d94829f62e623c83c5acdb7f633c5f507227c163d7"
 }

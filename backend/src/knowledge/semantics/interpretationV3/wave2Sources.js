@@ -24,6 +24,10 @@ export const WAVE2_REFS=freeze({
             conventionRefs:[`${R}v3-m3-menh-wave1a-units/m3w1a-conventions.json`,`${R}v3-m3-menh-wave1b-units/conventions.local.json`,`${R}v3-m3-menh-wave2c-units/conventions.local.json`]},
         {id:'wave2d',packetRef:`${R}v3-m3-menh-wave2-existing-reconciliation/gap-units.json`,stars:['tu_vi','thien_phu'],
             conventionRefs:[`${R}v3-m3-menh-wave2-existing-reconciliation/conventions.local.json`]},
+        // Thiên Đồng × Mệnh successor encodings (the legacy SPECS candidates stay evaluation context only, unchanged).
+        {id:'wave2e',packetRef:`${R}v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json`,stars:['thien_dong'],
+            conventionRefs:[`${R}v3-m3-menh-wave1a-units/m3w1a-conventions.json`,`${R}v3-m3-menh-wave1b-units/conventions.local.json`,`${R}v3-m3-menh-wave2a-units/conventions.local.json`,
+                `${R}v3-m3-menh-wave2b-units/conventions.local.json`,`${R}v3-m3-menh-wave2c-units/conventions.local.json`,`${R}v3-m3-menh-wave2e-thien-dong-units/conventions.local.json`]},
     ],
 });
 /** Combined P2 registry for one family: Ref001 base plus the exact imported/local registries, no duplicate ids. */

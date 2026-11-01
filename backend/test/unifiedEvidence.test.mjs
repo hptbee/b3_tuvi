@@ -46,17 +46,17 @@ test('palace order literal equals the catalog and the DTO carries exactly the 12
     assert.equal(UNIFIED_VERSION, 'b3.private-unified-evidence/1');
 });
 
-test('layer claim census on REF001: 610 M3, 119 + 5 M6, 7 M5 with literal ids', () => {
+test('layer claim census on REF001: 635 M3, 119 + 5 M6, 7 M5 with literal ids', () => {
     // All counts below are pinned engineering observations on REF001 (cross-wave plan, M6 P4 membership, definitions.js ids), not natal goldens.
-    assert.equal(ofLayer('M3').length, 610);
+    assert.equal(ofLayer('M3').length, 635);
     assert.equal(ofLayer('M6').filter(c => c.subjectKey.startsWith('unit:')).length, 119);
     assert.equal(ofLayer('M6').filter(c => c.subjectKey.startsWith('natal:')).length, 5);
     assert.deepEqual(ofLayer('M5').map(c => c.subjectKey.replace('formation:', '')), ['FD-01', 'FD-02', 'FD-03', 'FD-04', 'FD-05', 'FD-06', 'FD-P58']);
-    assert.equal(A.claims.length, 741);
-    assert.deepEqual(A.wholeChart.claimCounts, {M3: 610, M5: 7, M6: 124});
+    assert.equal(A.claims.length, 766);
+    assert.deepEqual(A.wholeChart.claimCounts, {M3: 635, M5: 7, M6: 124});
     assert.deepEqual(A.palaces.map(p => p.claimIds.M6.length), [20, 11, 12, 7, 10, 12, 9, 7, 4, 15, 12, 0], 'M6 frozen P4 membership');
     assert.deepEqual(A.wholeChart.unanchoredClaimIds, ['M6:natal:H-HOUR-01', 'M6:natal:H-HOUR-02', 'M6:natal:H-MC-01', 'M6:natal:H-MC-02', 'M6:natal:H-MC-03']);
-    assert.equal(new Set(A.claims.map(c => c.claimId)).size, 741);
+    assert.equal(new Set(A.claims.map(c => c.claimId)).size, 766);
 });
 
 test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave evaluation on a fresh chart', () => {
@@ -64,7 +64,7 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
     const chart = castLocalChart(REF001).normalizedChart;
     const v3 = prepareV3Chart(chart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(REF001.hour)});
     const direct = evaluateP2CrossWave([wave1.registry, wave2.registry], v3.handle, {expectedRevision: inspectV3Chart(v3.handle).contextId});
-    assert.deepEqual(direct.plan.stats, {units: 610, relations: 532, components: 338, largestComponent: 42, crossRegistryEdges: 0, missingPeers: 113, multiRegistryUnits: 0});
+    assert.deepEqual(direct.plan.stats, {units: 635, relations: 554, components: 348, largestComponent: 42, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
     assert.deepEqual(A.layers.m3.stats, direct.plan.stats);
     for (const [id, u] of Object.entries(direct.units)) {
         const c = claim(`M3:unit:${id}`);
@@ -73,22 +73,22 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
         assert.equal(c.peers.length, u.peers.length, id);
         assert.deepEqual(c.structural.errorCodes, u.errors, id);
     }
-    // 61 distinct external peer ids behind the 113 missing-peer relations, derived from the direct plan.
+    // 64 distinct external peer ids behind the 117 missing-peer relations, derived from the direct plan.
     const externalIds = [...new Set(direct.plan.missingPeers.map(m => m.peerId))];
-    assert.equal(externalIds.length, 61);
+    assert.equal(externalIds.length, 64);
     assert.deepEqual(A.identities.filter(i => i.kind === 'EXTERNAL_PEER').map(i => i.key), externalIds.map(id => `external:${id}`).sort());
     assert.ok(A.identities.filter(i => i.kind === 'EXTERNAL_PEER').every(i => i.identityStatus === 'UNRESOLVED_EXTERNAL'));
-    assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.peerContextId.startsWith('m3-')).length, 113);
+    assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.peerContextId.startsWith('m3-')).length, 117);
     assert.ok(A.crossLayer.unresolvedPeerRelations.every(r => r.status === 'UNRESOLVED_MISSING_PEER' && r.missing.length > 0));
 });
 
 // Census numbers are pinned engineering observations on REF001 (measured from the registries), not independent goldens.
-test('identity table: 104 shared verified, 15 M6-only, 506 M3-only, 10 archive-only, migrations linked never merged', () => {
+test('identity table: 104 shared verified, 15 M6-only, 531 M3-only, 10 archive-only, migrations linked never merged', () => {
     const units = A.identities.filter(i => i.kind === 'STAR_UNIT');
     assert.equal(units.filter(i => i.identityStatus === 'SHARED_SAME_PINNED_CORPUS_CONTENT').length, 104);
     assert.ok(units.filter(i => i.identityStatus === 'SHARED_SAME_PINNED_CORPUS_CONTENT').every(i => i.layers.join() === 'M3,M6'));
     assert.equal(units.filter(i => i.identityStatus === 'SINGLE_LAYER' && i.layers.join() === 'M6').length, 15);
-    assert.equal(units.filter(i => i.identityStatus === 'SINGLE_LAYER' && i.layers.join() === 'M3').length, 506);
+    assert.equal(units.filter(i => i.identityStatus === 'SINGLE_LAYER' && i.layers.join() === 'M3').length, 531);
     assert.equal(units.filter(i => i.identityStatus === 'ARCHIVE_ONLY').length, 10);
     assert.ok(units.filter(i => i.identityStatus === 'ARCHIVE_ONLY').every(i => i.layers.length === 0));
     assert.equal(A.identities.filter(i => i.migration).length, 9);
@@ -238,16 +238,16 @@ test('not-integrated disclosure is fixed, sorted and carries the measured counts
     const codes = A.crossLayer.notIntegrated.map(n => n.code);
     assert.deepEqual(codes, [...codes].sort());
     const count = code => A.crossLayer.notIntegrated.find(n => n.code === code);
-    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 113);
+    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 117);
     assert.equal(count('M3_CROSS_REGISTRY_RELATIONS_NONE_PINNED').count, 0);
     assert.equal(count('M6_LEGACY_LIBRARY_119_NOT_EXTENDED').count, 15);
-    assert.deepEqual(count('M6_LEGACY_LIBRARY_119_NOT_EXTENDED').detail, {m3UnitsOutsideM6: 506, m6UnitsOutsideM3: 15});
+    assert.deepEqual(count('M6_LEGACY_LIBRARY_119_NOT_EXTENDED').detail, {m3UnitsOutsideM6: 531, m6UnitsOutsideM3: 15});
     assert.equal(count('WAVE_MIGRATIONS_NOT_ACTIVATED').count, 9);
     assert.equal(count('M6_NATAL_RELATIONS_NO_M3_MAPPING').count, 5);
     for (const code of ['M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_ANCHOR_SEMANTICS_DIFFER_FROM_P3', 'M6_P3_FORMATIONS_NO_M5_MAPPING', 'CROSS_LAYER_RELATIONS_NONE_TRUSTED'])
         assert.ok(count(code), code);
     assert.ok(!count('UNIFIED_CORPUS_MISMATCH'), 'corpora match on REF001');
-    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 532, 419, 113], ['M5', 1, 1, 0]]);
+    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 554, 437, 117], ['M5', 1, 1, 0]]);
 });
 
 test('provenance binds every claim to the chart revision and the layer source revision; no per-preparation UUIDs', () => {
