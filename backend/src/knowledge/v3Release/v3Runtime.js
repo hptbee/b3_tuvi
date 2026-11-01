@@ -51,7 +51,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=executor(chart,unitId);}catch{actual=null;}
+     try{actual=executor(chart,unitId,conversion.calendar.certainty);}catch{actual=null;}
      // CONTESTED or convention-dependent results require an independently reviewed typed
      // disclosure contract; the current records authorize only unconditional APPLIES.
      if(actual&&actual.unitId===unitId&&actual.result==='APPLIES'&&Array.isArray(actual.conventions)&&!actual.conventions.length)

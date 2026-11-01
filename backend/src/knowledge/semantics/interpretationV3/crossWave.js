@@ -15,7 +15,11 @@
 //     evaluation; substituting a unit's own result would change applicability semantics (it is reported as disclosure only).
 //   - REPLACES_RIGHT relations (REPLACEMENT_REQUIRES_REVIEWED_HISTORY_CONTRACT) and any relation shape that is conflicting or asymmetric.
 //   - A relation component larger than the 512-handle batch bound, more than 8 registries or 2048 units: refused, never truncated.
-//   - Per-chart caching or a public/route surface: results are recomputed per call and carry publication WITHHELD.
+//   - Per-chart caching or a public/route surface of its own: results are recomputed per call and carry publication WITHHELD.
+//     One reviewed public caller exists (INTERPRETATION_F_PUBLIC_GATEWAY, version 2): the V3 release executor
+//     (v3Release/v3Execution.js) evaluates released wave units through evaluateP2CrossWaveCells only after the release
+//     runtime has authorized the exact records under policy/3 and established a COMPUTED calendar. This module itself
+//     still grants no publication or interpretation authority.
 import {inspectPreparedP2Unit, inspectV3Chart, evaluateV3Batch} from './applicability.js';
 import {p2RegistryMembers, p2IntegrationUnits} from './p2Integration.js';
 import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';

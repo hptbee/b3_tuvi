@@ -34,6 +34,10 @@ function waveRegistry(root){
  if(createHash('sha256').update(unitsText).digest('hex')!==V3_WAVE_PINS.units)throw Error('V3_WAVE_UNITS_PIN_MISMATCH');
  const sources=loadWave1Sources(root),relations=sources.relations.relations;
  const ids=closure(WAVE_UNIT_IDS,relations),handles=[];
+ // Every closure id must be a Wave 1 unit (compiled, or blocked and evaluated by its literal absence guard) or an
+ // external guard: otherwise a Rule E peer would silently be missing.
+ const known=new Set(sources.contexts.flatMap(c=>c.packet.units.map(u=>u.unitId)));
+ for(const id of ids)if(!known.has(id)&&!id.startsWith('W1-EXTERNAL-'))throw Error('V3_WAVE_CLOSURE_INCOMPLETE');
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
   if(!ids.has(raw.unitId)||wave1Blocked(raw))continue;
   const input={...context,raw},compiled=compileP2Placement(input);if(!compiled.valid)throw Error('V3_UNIT_NOT_EXECUTABLE');
@@ -44,12 +48,13 @@ function waveRegistry(root){
  return createP2Integration(handles);
 }
 /**
- * executor(chart, unitId) -> applicability row for one released unit, or null. The runtime calls it only after it has
- * established a COMPUTED calendar; the wave path passes that certainty to the cross-wave guard.
+ * executor(chart, unitId, calendarCertainty) -> applicability row for one released unit, or null. The runtime passes the
+ * certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
+ * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
  */
 export function createPublishedP2Executor(root){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
- return (chart,unitId=PILOT_UNIT_ID)=>{
+ return (chart,unitId=PILOT_UNIT_ID,calendarCertainty)=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_UNIT_IDS.includes(unitId)){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
@@ -57,7 +62,7 @@ export function createPublishedP2Executor(root){
   }
   if(WAVE_UNIT_IDS.includes(unitId)){
    const [star,palace]=unitId.split(':').slice(1,3);
-   const out=evaluateP2CrossWaveCells([wave],prepared.handle,[{palaceId:palace,starId:star}],{calendarCertainty:'COMPUTED'});
+   const out=evaluateP2CrossWaveCells([wave],prepared.handle,[{palaceId:palace,starId:star}],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

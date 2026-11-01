@@ -10,7 +10,14 @@ Six verified, gate-closed M3 Mệnh Wave 1a units ([MENH_14_STAR_COVERAGE_2026-1
 
 ## Reviews (append-only AI ledger)
 
-Every review is by profile `claude-opus-editorial` (`claude-opus-5-5`, tier default). Each reviewer was a fresh Claude Code subagent given only the generated bundle, J2:366–386, the frozen unit research and the two policies; it was never told the author's conclusion.
+Every review is by profile `claude-opus-editorial` (`claude-opus-5-5`, tier default). Each reviewer was a fresh Claude Code subagent. Its brief named the generated bundle, J2:366–386, the frozen unit research and the two policies, and did not state the author's verdict.
+
+**What the reviewers saw beyond that (stated plainly).** These inputs carry the author's reasoning, so the reviews are not bundle-only in the strict sense of RELEASE_GOVERNANCE_V2 §3:
+- A revised record's bundle includes `editorialDefinition.revision.rationale`, the author's stated reason for the revision. This applies to the approved reviews of 10a (2nd) and 12 (3rd).
+- The briefs for those revised digests also pointed to `REVISIONS-2.json`/`REVISIONS-3.json` and the earlier rejection reports.
+- The 04a reviewer read `backend/src/knowledge/v3Release/v3Content.js`, whose comment explains why `pha_quan:20` is excluded and why convention-dependent results are not presented.
+
+Each report's `provenanceEvidence` lists what that reviewer read. Whether this satisfies §3 is for the Owner to decide at merge. A later improvement could leave `rationale` out of future bundles, keeping it verifiable by hash.
 
 | Unit | Decision | Reviewed digest | Report sha256 | reviewedAt |
 | --- | --- | --- | --- | --- |
@@ -40,7 +47,7 @@ Parent session `7fdb6650-b369-44a2-b154-7f054e713775`. Request ids are not visib
 - **12 (3rd)**: agent `a966ad647f3ebe963`, transcript `subagents/agent-a966ad647f3ebe963.jsonl` sha256 `dd67a5a75c67b175e1244c50ace5b6a83387ecf5337ba8182ca19687057bf9f4`, host-recorded model `claude-opus-5-5`, window 2026-11-01T11:36:23.487Z to 2026-11-01T11:40:21.676Z. Request ids: `req_011Cgc94aZrFvpHNnSW8Y3Wk`, `req_011Cgc95QEkzb6J57rM7TG4E`, `req_011Cgc95hogutE9TWBEzg9uf`, `req_011Cgc96NbKfKvksaBTfEZvH`, `req_011Cgc96rgXKDHwjhZFjEmjz`, `req_011Cgc97M4pWZ1UPifqsbeNA`, `req_011Cgc984ddQcFwiKQoU8K4s`, `req_011Cgc99ZaTUXLRYv3rL9j7F`, `req_011Cgc9A5w55mv1ozTsDtwwA`, `req_011Cgc9B59jECyKtTye2pDyE`, `req_011Cgc9BbAkfMwCvFanRYogJ`, `req_011Cgc9EGpGupuCRR5C7ENTY`, `req_011Cgc9H7Zk7GHDr3pTNfTEo`, `req_011Cgc9HoByz4P45TA1sFE68`, `req_011Cgc9KkkgUoRDpnZQ1cq7P`, `req_011Cgc9L6ijN8Hf9ozLz3vB6`, `req_011Cgc9LgDcrr7Ly9arxXKnf`, `req_011Cgc9LxRSYVCMwNjUddZSU`.
 - **14**: agent `a676a5a628ea88f2a`, transcript `subagents/agent-a676a5a628ea88f2a.jsonl` sha256 `3b8308b671ec33e6ac7544c92539c77575c80f03eb99c5d7c4abb149191f3a80`, host-recorded model `claude-opus-5-5`, window 2026-11-01T11:26:11.612Z to 2026-11-01T11:29:22.531Z. Request ids: `req_011Cgc8HRHjpKMWSyrzkvfRy`, `req_011Cgc8J1TJp7tQWmiJM6Pj3`, `req_011Cgc8JLBByeiE6KzhXKjCx`, `req_011Cgc8KCS8ewjRsW6h5PHLr`, `req_011Cgc8KdXVf1bGXYGYHUK1n`, `req_011Cgc8L6L3PS9sfsmpAmyDr`, `req_011Cgc8Lq6nZBF5JgtGiMHFa`, `req_011Cgc8MfpxKkjFUqNidWAA7`, `req_011Cgc8MzqCoLD3wBwni2nsy`, `req_011Cgc8R818zYbW8pb7mibcT`, `req_011Cgc8TkbNcEsuuutrxXU8p`, `req_011Cgc8VsLjfG3uFoQQwnnYD`, `req_011Cgc8WJeVmUTvSVUsFaZEu`.
 
-Independence: each reviewer is a fresh, bundle-only subagent of the session that authored the text, disclosed in its report. Whether that counts as the "separate review session" of RELEASE_GOVERNANCE_V2 §3 is for the Owner to accept at merge, as for #345.
+Independence: each reviewer is a fresh subagent of the session that authored the text, disclosed in its report (see "What the reviewers saw" above). Whether that counts as the "separate review session" of RELEASE_GOVERNANCE_V2 §3 is for the Owner to accept at merge, as for #345.
 
 ## Builder
 

@@ -116,13 +116,13 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
   assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
   let effective=0;
-  for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong',d=>d.clause+='X']){
+  for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId=d.anchors.functionPalaceId==='menh'?'quan_loc':'menh',d=>d.anchors.cohostStarIds=d.anchors.cohostStarIds.length?[]:['thien_co'],d=>d.attributes.valence=d.attributes.valence==='FAVOURABLE'?'UNFAVOURABLE':'FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong',d=>d.clause+='X']){
    const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId),before=item.contentDigest;mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
-   // A mutation that leaves the exact definition unchanged (e.g. empty cohost list already empty) changes nothing and stays eligible.
-   if(item.contentDigest===before)continue;effective++;
+   // Every mutation is chosen to differ from the record's own value, so each one must change the digest.
+   assert.notEqual(item.contentDigest,before);effective++;
    assert.equal(v3AiReleaseEvaluator.evaluate({...x,packet:JSON.stringify(p),now:NOW}).records.find(v=>v.starId===r.starId).eligible,false);
   }
-  assert.ok(effective>=3,`${r.starId}: effective mutations`);
+  assert.equal(effective,7,`${r.starId}: effective mutations`);
  }
  const sources=JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json'));
  const cited=new Set(ref001.flatMap(r=>r.definition.lineage.sourceRefs.map(ref=>ref.id)));

@@ -60,14 +60,24 @@ adds exactly one key, `undetermined` (boolean):
 - No APPLIES item: `not_evaluable` if any record is undetermined, else `no_applicable`.
 
 The chart envelope is `b3.v3-public-chart-readings/2`; its readings are /2 items.
-Version 1 is no longer served or accepted. Wave-unit records (`P2M3:*`) are executed
-from the pinned Wave 1 sources with their full relation closure through
-`evaluateP2CrossWaveCells`; a differential test proves equality with the full
-Wave 1 + Wave 2 cross-registry evaluation.
+Version 1 is no longer served or accepted.
 
-The canonical candidate remains WITHHELD / AI_NO_DECISION. The real default
-endpoint returns none_released. Positive HTTP cases use synthetic isolated
-registered-review fixtures only. General Tử Vi and all legacy contextual release
+**Wave-unit execution (reviewed decision, 2026-11-01).** Wave-unit records (`P2M3:*`)
+are executed from the pinned Wave 1 sources (same file hashes as the private Wave 1
+registry) with their full relation closure, through `evaluateP2CrossWaveCells`. This
+is the one sanctioned public caller of the cross-wave evaluator: it runs only for
+records the policy/3 runtime has already authorized, only after a COMPUTED calendar,
+and the runtime passes that certainty through. A closure id that is neither a Wave 1
+unit nor an external guard fails startup. `backend/test/v3WaveRelease.integration.test.mjs`
+proves row equality with the full Wave 1 + Wave 2 cross-registry evaluation on every
+witness cast of the released units. The cross-wave evaluator itself still grants no
+publication authority.
+
+Released records are exactly those whose registered AI review is recorded for their
+current digest (7 of 10 after the Phá Quân × Mệnh cohort: Vũ Khúc/Thiên Di and six
+Phá Quân/Mệnh records); every other candidate stays WITHHELD. Synthetic positive
+HTTP cases use isolated registered-review fixtures; real-release cases are pinned in
+`v3WaveRelease.integration.test.mjs`. General Tử Vi and all legacy contextual release
 states are unaffected. The authenticated local preview remains a different,
 unmounted public route; no URL/query/client toggle enables it.
 

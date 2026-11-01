@@ -8,7 +8,7 @@ Baseline: `45f2d5578abfad6a8b29b4168b8212ea96e161c0`. Production implementation:
 
 **P4:** users can compare released natal readings at the function palace selected by an existing calculated Đại hạn/Tiểu hạn pointer. Existing `b3.time-overlay/2`, explicit profile/nominal-age controls, calendar checks and chart highlighting are reused. The panel states that these are **birth-chart readings, not temporal predictions**. A changed/cleared/draft/uncertain period removes stale context. Temporal prose remains withheld; no period arithmetic or classical meaning is invented.
 
-The actual published-content count is still **0/4**. Synthetic approvals prove the path in isolated tests; they are not actual reviews or release grants. The P3/P4 interpretation DoDs are unmet where real source/release authority is absent.
+The actual published-content count is **7/10** V3 records (Vũ Khúc/Thiên Di and six Phá Quân/Mệnh, 2026-11-01). Synthetic approvals prove the path in isolated tests; they are not actual reviews or release grants. The P3/P4 interpretation DoDs are unmet where real source/release authority is absent.
 
 ## Public contract
 

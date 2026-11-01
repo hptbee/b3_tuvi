@@ -147,7 +147,7 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
         const chart = normalizedChartOf({...birth, name: ''});
         assert.ok(chart?.ok, JSON.stringify(birth));
         for (const id of WAVE_UNIT_IDS) {
-            const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id), label = `${JSON.stringify(birth)} ${id}`;
+            const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id, 'COMPUTED'), label = `${JSON.stringify(birth)} ${id}`;
             assert.ok(row, label);
             assert.equal(row.unitId, id, label);
             assert.equal(row.result, expected.result, label);
@@ -162,4 +162,10 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
     const uncertain = castLocalChart(CASES[8][1]);
     assert.notEqual(uncertain.calendar.certainty, 'COMPUTED');
     assert.ok(skipped >= 1);
+});
+
+test('the wave executor refuses anything but a COMPUTED calendar certainty', () => {
+    const execute = createPublishedP2Executor(root), chart = normalizedChartOf({...CASES[1][1], name: ''});
+    assert.equal(execute(chart, WAVE_UNIT_IDS[0], 'COMPUTED').result, 'APPLIES');
+    for (const certainty of [undefined, null, 'BOUNDARY_UNCERTAIN']) assert.equal(execute(chart, WAVE_UNIT_IDS[0], certainty), null, String(certainty));
 });
