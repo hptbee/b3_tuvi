@@ -1,0 +1,109 @@
+{
+ "schema": "b3.v3-m3-wave2e-corpus-evaluation/1",
+ "about": "Every wave 2e unit evaluated (research oracle tools/eval-lib.mjs: contract 7.1 with the D-3 guard, packet relations) on every distinct ENGINE_CAST witness chart of the existing M3 wave packets (124 Wave 1 + 372 Wave 2 casts). Evidence only: a result tally per unit, not a witness oracle and not the production evaluator.",
+ "casts": 496,
+ "castsWithThienDongInMenh": 24,
+ "resultsByUnit": {
+  "M3:menh:thien_dong:02": {
+   "DOES_NOT_APPLY": 472,
+   "UNRESOLVED": 24
+  },
+  "M3:menh:thien_dong:03a": {
+   "DOES_NOT_APPLY": 495,
+   "CONTESTED": 1
+  },
+  "M3:menh:thien_dong:03b": {
+   "DOES_NOT_APPLY": 496
+  },
+  "M3:menh:thien_dong:03c": {
+   "DOES_NOT_APPLY": 496
+  },
+  "M3:menh:thien_dong:04a": {
+   "DOES_NOT_APPLY": 495,
+   "APPLIES": 1
+  },
+  "M3:menh:thien_dong:04b": {
+   "DOES_NOT_APPLY": 495,
+   "APPLIES_UNDER_CONVENTION": 1
+  },
+  "M3:menh:thien_dong:05a": {
+   "DOES_NOT_APPLY": 487,
+   "UNRESOLVED": 9
+  },
+  "M3:menh:thien_dong:05b": {
+   "DOES_NOT_APPLY": 493,
+   "CONTESTED": 3
+  },
+  "M3:menh:thien_dong:06": {
+   "DOES_NOT_APPLY": 493,
+   "APPLIES": 3
+  },
+  "M3:menh:thien_dong:07": {
+   "DOES_NOT_APPLY": 496
+  },
+  "M3:menh:thien_dong:08": {
+   "DOES_NOT_APPLY": 494,
+   "UNRESOLVED": 1,
+   "APPLIES_UNDER_CONVENTION": 1
+  },
+  "M3:menh:thien_dong:09": {
+   "DOES_NOT_APPLY": 495,
+   "CONTESTED": 1
+  },
+  "M3:menh:thien_dong:10": {
+   "DOES_NOT_APPLY": 496
+  },
+  "M3:menh:thien_dong:11": {
+   "DOES_NOT_APPLY": 496
+  },
+  "M3:menh:thien_dong:12": {
+   "DOES_NOT_APPLY": 494,
+   "APPLIES": 2
+  },
+  "M3:menh:thien_dong:13a": {
+   "DOES_NOT_APPLY": 481,
+   "UNRESOLVED": 14,
+   "APPLIES_UNDER_CONVENTION": 1
+  },
+  "M3:menh:thien_dong:13b": {
+   "DOES_NOT_APPLY": 481,
+   "UNRESOLVED": 15
+  },
+  "M3:menh:thien_dong:14a": {
+   "DOES_NOT_APPLY": 481,
+   "UNRESOLVED": 15
+  },
+  "M3:menh:thien_dong:14b": {
+   "DOES_NOT_APPLY": 481,
+   "UNRESOLVED": 15
+  },
+  "M3:menh:thien_dong:14c": {
+   "DOES_NOT_APPLY": 487,
+   "UNRESOLVED": 9
+  },
+  "M3:menh:thien_dong:15a": {
+   "DOES_NOT_APPLY": 488,
+   "UNRESOLVED": 8
+  },
+  "M3:menh:thien_dong:15b": {
+   "DOES_NOT_APPLY": 481,
+   "UNRESOLVED": 15
+  },
+  "M3:menh:thien_dong:16a": {
+   "DOES_NOT_APPLY": 487,
+   "CONTESTED": 3,
+   "UNRESOLVED": 6
+  },
+  "M3:menh:thien_dong:16b": {
+   "DOES_NOT_APPLY": 491,
+   "APPLIES": 1,
+   "UNRESOLVED": 1,
+   "CONTESTED": 1,
+   "EXCLUDED": 2
+  },
+  "M3:menh:thien_dong:17": {
+   "DOES_NOT_APPLY": 494,
+   "APPLIES": 2
+  }
+ }
+}

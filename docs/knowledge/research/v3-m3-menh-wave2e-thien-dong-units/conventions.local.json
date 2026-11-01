@@ -1,0 +1,39 @@
+{
+ "schema": "b3.v3-m3-wave2e-conventions/1",
+ "about": "Packet-local convention registry (authored, Claude claude-opus-5-5; AI domain research, not an owner decision). Same fields as ../v3-domain-rulings-p1/conventions.json and the wave packet registries. This packet also uses, unchanged, ATT-CONT (wave 1a), M3W2A-EX-DOMAIN (wave 2a), M3W2B-IDLE-DEF (wave 2b), DSP-40 and M3W2C-SEAT-PAIR (wave 2c), and the P1 conventions.",
+ "conventions": [
+  {
+   "id": "M3W2E-210-SEX",
+   "origin": "PROJECT_CONVENTION",
+   "title": "J2:210 sits under the 男命 header but names both 男子 and 女人",
+   "chosen": "SPLIT_AS_WRITTEN: the first couplet 天同若與吉星逢，性格聰明百事通 keeps the 男命 header gate (DSP-58 rule-classes: the header gate on a verse used as its own candidate is SOURCE_STATED); 男子定然食天祿 is read on male charts and 女人樂守繡房中 on female charts, as each clause states its subject.",
+   "alternatives": [
+    {
+     "id": "LINE_UNGATED",
+     "rewrite": "SEX_GATE_REMOVE",
+     "semantics": "The line addresses both sexes: the first couplet holds on every chart.",
+     "recordedIn": "units.src.mjs (thien_dong:14a)"
+    },
+    {
+     "id": "HEADER_GOVERNS",
+     "rewrite": "NOT_COMPUTABLE_YET",
+     "semantics": "SPECS CSI-v2-thien_dong-menh-19: one male reading for the whole line; the female clause is not a separate reading and so reaches no chart (A3: not generated).",
+     "recordedIn": "units' notComputable (thien_dong:14c)"
+    }
+   ],
+   "evidence": {
+    "disputes": [
+     "DSP-58"
+    ],
+    "docs": [
+     "docs/knowledge/research/contextual-stars-v2/SPECS.json (CSI-v2-thien_dong-menh-19 classificationReason)"
+    ]
+   },
+   "decisiveness": "Decisive for thien_dong:14a on a female chart (LINE_UNGATED) and for thien_dong:14c (HEADER_GOVERNS would remove it). Today all three units are also blocked by the undefined 吉星 set.",
+   "verdict": "PROJECT_CONVENTION, AI ruling, unruled; escalated under D-8. Splitting keeps the female statement on a chart (OD-INTERP-01: no statement is dropped by topic).",
+   "limitations": "No punctuation or commentary in the source decides whether the header or the stated subject governs.",
+   "codex": "Sex leaves of 14a and 14c tagged M3W2E-210-SEX; 14b carries the blocker only (男子 is stated).",
+   "ownerDecision": "D-8"
+  }
+ ]
+}

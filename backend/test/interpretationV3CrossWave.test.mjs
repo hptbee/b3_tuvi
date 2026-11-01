@@ -1,5 +1,5 @@
 // Cross-registry (Wave 1 + Wave 2 + legacy context) Rule E evaluation. Expectations come from the existing per-registry path and the
-// existing ENGINE_CAST witnesses (386 Wave 1, 1,051 Wave 2); nothing here defines a new interpretation outcome.
+// existing ENGINE_CAST witnesses (386 Wave 1, 1,190 Wave 2); nothing here defines a new interpretation outcome.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,7 @@ for(const c of wave2.sources.contexts)for(const u of c.packet.units)for(const w 
 const sortedCasts=[...witnessCasts.keys()].sort().map(k=>witnessCasts.get(k));
 const registries=[wave1.registry,wave2.registry];
 const resultsOf=evidence=>Object.fromEntries(Object.entries(evidence.units).map(([id,u])=>[id,[u.result,u.intrinsicResult,u.errors,u.peers]]));
-// Existing per-registry path: exactly what the 386/1,051 witness verifications run.
+// Existing per-registry path: exactly what the 386/1,190 witness verifications run.
 const baseline=chart=>{
     const out={};
     for(const h of [wave1.registry,wave2.registry])for(const row of evaluateV3Batch(p2RegistryMembers(h).handles,chart).results)out[row.unitId]=[row.result,row.intrinsicResult,row.errors.map(e=>e.code),row.peers.map(p=>({relationId:p.relationId,unitId:p.unitId,result:p.result,availability:p.availability,live:p.live,peerEffect:p.peerEffect}))];
@@ -35,20 +35,20 @@ const partition=(handles,k,seed)=>{
     return buckets.filter(b=>b.length).map(b=>createP2Integration(b));
 };
 
-test('610 handles (406 + 204) exceed the 512 batch bound yet evaluate as bounded relation components',()=>{
-    assert.equal(p2RegistryMembers(wave1.registry).handles.length,406);assert.equal(p2RegistryMembers(wave2.registry).handles.length,204);
+test('635 handles (406 + 229) exceed the 512 batch bound yet evaluate as bounded relation components',()=>{
+    assert.equal(p2RegistryMembers(wave1.registry).handles.length,406);assert.equal(p2RegistryMembers(wave2.registry).handles.length,229);
     assert.equal(CROSS_WAVE_LIMITS.batch,512);
     assert.equal(evaluateV3Batch([...p2RegistryMembers(wave1.registry).handles,...p2RegistryMembers(wave2.registry).handles],chartFor(sortedCasts[0])).valid,false,'the batch bound is unchanged');
     const chart=chartFor(sortedCasts[0]),evidence=evaluateP2CrossWave(registries,chart);
     assert.equal(evidence.valid,true);assert.equal(evidence.schemaVersion,CROSS_WAVE_SCHEMA);
-    assert.equal(Object.keys(evidence.units).length,610);assert.equal(evidence.plan.stats.units,610);
+    assert.equal(Object.keys(evidence.units).length,635);assert.equal(evidence.plan.stats.units,635);
     assert.ok(evidence.plan.stats.largestComponent<=512);assert.ok(evidence.batches>=2);
     assert.equal(evidence.plan.stats.crossRegistryEdges,0,'today no pinned relation joins two registries');
     assert.equal(evidence.publication,'WITHHELD');assert.equal(evidence.method,'NONE');assert.ok(Object.isFrozen(evidence));
 });
 
 test('engine-cast witnesses: cross-wave results equal the existing per-registry results for every unit',()=>{
-    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1051);
+    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1190);
     // Full cohort: B3_CROSS_WAVE_FULL=1 (about 1 s per distinct cast). Default is a deterministic stratified sample.
     const step=process.env.B3_CROSS_WAVE_FULL==='1'?1:Math.ceil(sortedCasts.length/24);
     let compared=0;
@@ -56,7 +56,7 @@ test('engine-cast witnesses: cross-wave results equal the existing per-registry 
         const chart=chartFor(sortedCasts[i]),evidence=evaluateP2CrossWave(registries,chart);
         assert.equal(evidence.valid,true);assert.deepEqual(resultsOf(evidence),baseline(chart),JSON.stringify(sortedCasts[i]));
         const proof=verifyCrossWavePartitionIndependence(registries,chart);
-        assert.deepEqual([proof.valid,proof.equal,proof.outcomeEqual,proof.compared],[true,true,true,610]);compared++;
+        assert.deepEqual([proof.valid,proof.equal,proof.outcomeEqual,proof.compared],[true,true,true,635]);compared++;
     }
     assert.ok(compared>=24);
 });
@@ -215,8 +215,8 @@ test('conflict precedence and missing-peer guards: a peer can only demote, and a
     const seen={demoted:0,missingOnly:0};
     for(const cast of sortedCasts.filter((_,i)=>i%25===3))checkCast(cast,seen);
     assert.ok(seen.demoted>0);
-    // Fixed control (the sample above skips it): cast 110 demotes CSI-v1-tu_vi-tai_bach-01 only because its LIVE_PEER CSI-v1-tu_vi-tai_bach-10 is missing from both registries.
-    const control=checkCast(sortedCasts[110],seen),row=control.units['CSI-v1-tu_vi-tai_bach-01'];
+    // Fixed control (the sample above skips it): this cast (index 110 before the wave 2e casts were added) demotes CSI-v1-tu_vi-tai_bach-01 only because its LIVE_PEER CSI-v1-tu_vi-tai_bach-10 is missing from both registries.
+    const control=checkCast(sortedCasts.find(c=>JSON.stringify(c)==='{"day":17,"month":11,"year":1984,"hour":13,"gender":-1}'),seen),row=control.units['CSI-v1-tu_vi-tai_bach-01'];
     assert.equal(row.result,'CONTESTED');assert.ok(positive.has(row.intrinsicResult));
     const missing=row.peers.find(p=>p.unitId==='CSI-v1-tu_vi-tai_bach-10');
     assert.ok(missing&&missing.live&&missing.peerEffect==='LIVE_PEER'&&missing.availability==='MISSING_ENCODING_OR_BATCH_MEMBER');

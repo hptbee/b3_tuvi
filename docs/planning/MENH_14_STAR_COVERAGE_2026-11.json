@@ -11,15 +11,15 @@
   },
   "castCount": {
     "w1": 124,
-    "w2": 372
+    "w2": 432
   },
   "totals": {
-    "m3Registered": 313,
-    "m3Compiled": 303,
+    "m3Registered": 338,
+    "m3Compiled": 328,
     "allowlistedReady": 20,
     "verifiedGateClosed": 17,
     "partialGateClosed": 3,
-    "engineCastObservations": 1437,
+    "engineCastObservations": 1576,
     "failingObservations": 0,
     "simulated": {
       "SIMULATED_ALL": {
@@ -307,16 +307,29 @@
     },
     "thien_dong": {
       "m3Units": {
-        "authored": 0,
-        "compiled": 0,
+        "authored": 25,
+        "compiled": 25,
         "archived": 0,
-        "encodeStatus": {},
+        "encodeStatus": {
+          "ENCODABLE_PENDING_RESEARCH": 8,
+          "READY_PENDING_DECISION": 17
+        },
         "allowlistedReady": 0,
         "withheldReady": [],
-        "engineCastWitnesses": 0,
+        "engineCastWitnesses": 139,
         "verifiedGateClosed": [],
         "partialGateClosed": [],
-        "blockerGroups": {},
+        "blockerGroups": {
+          "D1": 10,
+          "D3": 1,
+          "D8A": 3,
+          "D8_ATT": 12,
+          "D8_EX": 13,
+          "D8_REG": 5,
+          "OPEN": 3,
+          "SET": 5,
+          "UNCLASSIFIED": 10
+        },
         "predicateNeeds": {},
         "simulated": {
           "SIMULATED_ALL": {
@@ -15260,6 +15273,1145 @@
         }
       },
       "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:02",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8A"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 5,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 5,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:03a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "DSP-59",
+        "DSP-64",
+        "DSP-66 (LIVE_PEER thien_dong:05b)"
+      ],
+      "blockerGroups": [
+        "D8_REG",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 9,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 9,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:03b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "DSP-41",
+        "DSP-59",
+        "DSP-64"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "D8_REG",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 5,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 5,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:03c",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label)",
+        "D-8 (ATT-CONT)",
+        "DSP-41",
+        "DSP-59",
+        "DSP-64"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_ATT",
+        "D8_REG",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 10,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 10,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:04a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED: whether the seat operand 亥 is a transcription or a layer-specific condition; needs an identified full edition or gloss)"
+      ],
+      "blockerGroups": [
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:04b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "DSP-59",
+        "DSP-64"
+      ],
+      "blockerGroups": [
+        "D3",
+        "D8_ATT",
+        "D8_REG"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 11,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 11,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:05a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "LIVE_PEER thien_dong:05b (packet-authored)",
+        "RU.UNDEFINED_SET (吉星)"
+      ],
+      "blockerGroups": [
+        "SET",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 3,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 3,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:05b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "DSP-66",
+        "DSP-66 (LIVE_PEER thien_dong:03a)",
+        "DSP-66 (LIVE_PEER thien_dong:09)",
+        "DSP-66 (LIVE_PEER thien_dong:16a)",
+        "DSP-66 (LIVE_PEER thien_dong:16b)",
+        "LIVE_PEER thien_dong:05a (packet-authored)"
+      ],
+      "blockerGroups": [
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:06",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_dong:17)",
+        "DSP-40"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_ATT",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 5,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 5,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:07",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 3,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 3,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:08",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-IDLE-DEF)",
+        "D-8 (M3W2C-SEAT-PAIR)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_ATT",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 8,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 8,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:09",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-66 (LIVE_PEER thien_dong:05b)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_EX",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:10",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-IDLE-DEF)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_ATT",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 7,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 7,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:11",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+      ],
+      "blockerGroups": [
+        "D1"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 3,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 3,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:12",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 3,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 3,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:13a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-IDLE-DEF)",
+        "D-8a (SCOPE-1)"
+      ],
+      "blockerGroups": [
+        "D8A",
+        "D8_ATT",
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 8,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 8,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:13b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (福人)"
+      ],
+      "blockerGroups": [
+        "D1",
+        "D8_EX",
+        "OPEN"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:14a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2E-210-SEX)",
+        "RU.UNDEFINED_SET (吉星)"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "D8_EX",
+        "SET"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:14b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2E-210-SEX: the split of J2:210)",
+        "RU.UNDEFINED_SET (吉星)"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "D8_EX",
+        "SET"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:14c",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W2E-210-SEX)",
+        "RU.UNDEFINED_SET (吉星)"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "SET"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:15a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2B-IDLE-DEF)",
+        "RU.READING_OPEN (落閑宮)",
+        "RU.UNDEFINED_SET (殺)"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "OPEN",
+        "SET"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 5,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 5,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:15b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "authority": "POSITIVE_WITHHELD_PENDING_RESEARCH_DEFINITION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W2B-IDLE-DEF)",
+        "DSP-53",
+        "RU.READING_OPEN (落閑宮)"
+      ],
+      "blockerGroups": [
+        "D8_ATT",
+        "OPEN",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 6,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 6,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": false,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:16a",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8a (SCOPE-1)",
+        "DSP-66 (LIVE_PEER thien_dong:05b)"
+      ],
+      "blockerGroups": [
+        "D8A",
+        "D8_EX",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 6,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 6,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:16b",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-59",
+        "DSP-64",
+        "DSP-66 (LIVE_PEER thien_dong:05b)"
+      ],
+      "blockerGroups": [
+        "D8_EX",
+        "D8_REG",
+        "UNCLASSIFIED"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 10,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 10,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
+    },
+    {
+      "unitId": "M3:menh:thien_dong:17",
+      "layer": "W2",
+      "family": "wave2e",
+      "starId": "thien_dong",
+      "palaceId": "menh",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "authority": "POSITIVE_WITHHELD_PENDING_OWNER_DECISION",
+      "withheldReason": null,
+      "compiled": true,
+      "interpretationAllowed": false,
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_dong:06)"
+      ],
+      "blockerGroups": [
+        "D8_EX"
+      ],
+      "predicateNeeds": [],
+      "engineCastWitnesses": 4,
+      "publication": "WITHHELD",
+      "closed": {
+        "eligible": false,
+        "verified": false,
+        "passingWitnesses": 4,
+        "failingWitnesses": 0,
+        "positiveWitnessLiteral": true,
+        "negativeWitnessLiteral": true
+      },
+      "simulated": {
+        "SIMULATED_ALL": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        },
+        "SIMULATED_ALL_PROFILE_APPROVED": {
+          "lifted": null,
+          "eligible": false,
+          "verified": false
+        }
+      },
+      "released": false
     }
   ],
   "ref001AndLegacyUnits": [
@@ -16225,7 +17377,7 @@
       "encodeStatus": "READY",
       "disposition": "EXECUTABLE",
       "compiled": true,
-      "released": false
+      "released": true
     },
     {
       "unitId": "P2:vu_khuc:thien_di:3",
@@ -18560,5 +19712,5 @@
       "released": false
     }
   ],
-  "contentSha256": "36783c306dc4d94fa9313e2ce82e3255ae1af5e3f50778261bdfc1b59f41f9e2"
+  "contentSha256": "1cf321345fe03c8b115a2eb63947ce334e091a43ecc4c702991ef548c2358e40"
 }

@@ -32,11 +32,11 @@ async function run(counts,offset=0){
             phase('lookupAllMs',()=>{for(const c of dto.claims)m.resolveM6SuccessorEvidence(evaluation,c.evidenceId);});
             sizes.push(phase('serializeMs',()=>Buffer.byteLength(JSON.stringify(dto))));
             checksums.push(dto.resultDigest);
-            if(dto.claims.length!==774||dto.statistics.eligibleClaims!==0)throw Error('BENCH_IDENTITY_OR_AUTHORITY');
+            if(dto.claims.length!==799||dto.statistics.eligibleClaims!==0)throw Error('BENCH_IDENTITY_OR_AUTHORITY');
             // Strong references to chart/evaluation/DTO are scoped to this iteration only.
         }
         cohorts.push({charts:count,actualWallMs:round(performance.now()-begin),phases:Object.fromEntries(Object.entries(local).map(([k,v])=>[k,distribution(v)])),
-            bytes:distribution(sizes),orderedResultDigest:digest(checksums),recordsPerChart:774});
+            bytes:distribution(sizes),orderedResultDigest:digest(checksums),recordsPerChart:799});
         if(global.gc)global.gc();sample();await new Promise(resolve=>setImmediate(resolve));
     }
     await new Promise(resolve=>setImmediate(resolve));observer.disconnect();

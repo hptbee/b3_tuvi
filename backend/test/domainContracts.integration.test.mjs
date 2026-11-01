@@ -2,7 +2,7 @@
 // Oracles: gate closed => byte-identical to evaluateV3Batch; simulated regression cases are LITERALS from the final decision spec
 // (M3-DFR/1 regressionCases) with every knowing deviation pinned below as a documented, conservative policy difference.
 // Simulated adoption (SIMULATED_ADOPTION_TEST_ONLY) lives only here and in backend/scripts/m3DomainContractMetrics.mjs.
-// Scope/time: closed-gate byte equivalence covers EVERY distinct witness cast of both waves (124 + 372). The simulated invariants
+// Scope/time: closed-gate byte equivalence covers EVERY distinct witness cast of both waves (124 + 432; Wave 2 includes the 60 wave 2e Thiên Đồng casts). The simulated invariants
 // cover every Wave 1 cast and a deterministic stride-3 sample of Wave 2 (the metrics script covers all casts in every mode).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,11 +58,12 @@ const witness = (unitId, id) => { const w = witnesses.find((x) => x.unitId === u
 const row = (unitId, id, label = 'SIM', cap = SIM) => { const w = witness(unitId, id); return batchAt(w.wave, w.cast, label, cap).results.find((r) => r.unitId === unitId); };
 const closedRow = (unitId, id) => { const w = witness(unitId, id); return batchAt(w.wave, w.cast, 'CLOSED', CLOSED).results.find((r) => r.unitId === unitId); };
 
-test('witness inventory: 386 Wave 1 + 1051 Wave 2 ENGINE_CAST witnesses over 124 + 372 canonical charts', () => {
+test('witness inventory: 386 Wave 1 + 1190 Wave 2 ENGINE_CAST witnesses over 124 + 432 canonical charts', () => {
     assert.equal(witnesses.filter((w) => w.wave === 'w1').length, 386);
-    assert.equal(witnesses.filter((w) => w.wave === 'w2').length, 1051);
+    assert.equal(witnesses.filter((w) => w.wave === 'w2').length, 1190);
     assert.equal(CASTS.w1.length, 124);
-    assert.equal(CASTS.w2.length, 372);
+    assert.equal(CASTS.w2.length, 432);
+    // The 25 wave 2e units are not M3 domain-contract units: the open gate leaves them at their evaluateV3Batch result.
     assert.equal(m3.units.size, 313);
 });
 
@@ -80,7 +81,7 @@ test('gate closed (real adoption authority): byte-identical to evaluateV3Batch o
             compared += 1;
         }
     }
-    assert.equal(compared, 124 + 372);
+    assert.equal(compared, 124 + 432);
     // a simulated capability with no active decision is the same closed gate
     const none = createSimulatedAdoption({ decisions: [] });
     const cast = CASTS.w1[0], chart = chartFor(cast);
