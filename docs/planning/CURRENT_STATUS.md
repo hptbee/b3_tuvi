@@ -137,7 +137,7 @@ All three release builders and the release ledger validator pass on integrated `
 | F-23 | Whole-chart synthesis | `PARTIAL` (dossier only) | `interpretationV3/wholeChartDossier.js`; legacy `interpretation/wholeChart.js` | Test asserts no score | No Thân cư Mệnh / Chủ Mệnh units; legacy `score: null` still at `wholeChart.js:15` | D-4 | M6 |
 | F-24 | P7 T01 Lưu Thái Tuế | `BLOCKED` | `temporalCanonicalProposal.js`, `temporalClauseReadiness.js`; private Tết helper `backend/src/calendar/b3TetDate.js` (#288) | Contract verification ([M7_T01](../engineering/M7_T01_CONTRACT_VERIFICATION.md), #299); natal guard `NATAL_CALENDAR_BOUNDARY_UNCERTAIN` | Contract `PROPOSED_NOT_ADOPTED`; execution `DENIED`; Rule E integration `BLOCKED_BY_M3_M5` | T01 adoption; D-T01-1/3/3b/4 | M7 |
 | F-25 | Annual Thiên Mã | `BLOCKED` | `interpretationV3/annualMa.js` (table verified by triad) | 5 tests | Profile not adopted | D-7 | — |
-| F-26 | V3 public gateway | `DONE` (fail-closed) / nothing released | `backend/src/knowledge/v3Release/v3Runtime.js`, mounted at `backend/src/app.js:59`. Calendar gate (`:43`); more than one match → `not_evaluable` (`:50`). | Gateway tests; smoke (`deploy/smoke.mjs:247-265`) | CONTESTED and convention results are withheld rather than disclosed | — | M2 |
+| F-26 | V3 public gateway | `DONE` (fail-closed); 7/10 records released | `v3Runtime.js`, public contract `/2`: multiple certain APPLIES records in artifact order; undetermined siblings disclosed, never served as certain. Calendar uncertainty stays not_evaluable. | Gateway/wave HTTP tests and canonical Workspace/inspector tests | Public source-authentication disclosure remains unverified; no general or private fallback | — | Preserve per-record filtering for next releases |
 | F-27 | AI narration | `NOT_STARTED` (product) | `backend/src/ai/narrator.js` unrouted; `/ask` returns ids only with `prose:null` | Tests | No provider; grounding does not check release status | — | M8 (PRI-3) |
 | F-28 | Frontend chart, inspector, print / JSON export | `DONE` (structural) | `frontend/src/*` | Vitest; axe | 3 pinned axe violations (`a11y.axe.test.jsx:60-79`); `color-contrast` disabled; no PDF or image export; Vietnamese only | — | M8 |
 | F-29 | HTTP API and security | `PARTIAL` | `backend/src/app.js`, `backend/src/http/hardening.js`; smoke covers contextual, V3 and supporting-star routes (`deploy/smoke.mjs:228-277`, #309) | Contract tests; `httpSecuritySmoke.integration.test.mjs` | Shared public rate-limit budget behind nginx (`app.js:28-30` `trustProxy:false`); birth data in the `/la-so` query string (`App.jsx:126-130`); open CORS | OD-CHART | M8 |
@@ -148,7 +148,7 @@ All three release builders and the release ledger validator pass on integrated `
 | F-35 | Tuần / Triệt | `DONE` (placement); interpretation `NOT_STARTED` | `tuviRules.mjs:260-264`; public `markers` | `calculationAudit.test.mjs:195-198` | Only interpretive use is the `avoid_tuan` / `avoid_triet` conditions; A-17 | — | — |
 | F-36 | Thân cư palace, Tràng Sinh ring, Âm Dương thuận/nghịch lý, Mệnh–Cục relation | `DONE` (calculation); interpretation `PARTIAL` | `tuviRules.mjs:105-110,134-135`; V3 natal-relation units H-MC-01..03 and H-HOUR-01..02 | Tests | No Thân cư Mệnh units; Mệnh–Cục SAME / OVERCOME_BY have no unit | D-4 | M6 |
 | F-37 | Frontend content displays (`CachCucPanel`, `StructuredAnalysis`, star views) | `DONE` (display of withheld states) | `frontend/src/components/CachCucPanel.jsx`, `StructuredAnalysis.jsx`, `tuvi/useStarKnowledge.js`, `contextualClient.js`, `v3PublicClient.js` | Vitest | These are the visible paths for any future release | — | — |
-| F-38 | Research CI EOL integrity | `DONE` (R-1 applied) | `scripts/research/research-ci.config.json:319-356`; `eol-correction-state.mjs` | `eol-correction-readiness.mjs` → `APPLIED`; freeze tooling hardened (#300) | No full research run after #334 recorded; OA-0 caveat | OD-RESEARCH-FREEZE-EOL-01 | Run research CI locally on `main` |
+| F-38 | Research integrity / EOL correction | `DONE` for current local scope | Existing freeze manifest and R-1 overrides; no new policy | Current research validator passes; freezer wouldAdd/changedExisting/mismatches/unauthorized overrides all 0 after two exact-blob pin additions. R-1 remains APPLIED. | Historical packet snapshots retain their original inputs | OD-RESEARCH-FREEZE-EOL-01; no new decision | Preserve append-only hashes and immutable research |
 | F-39 | Performance | `DONE` (byte-equivalent) | `plainSnapshot.js`, `reviewedPacket.js` (#328) | `performanceEquivalence.test.mjs` 6/6; digests identical at 1/10/100 charts | Cold init about −50%. `PREVIEW_STARTUP_TIMEOUT` was given more headroom, not fixed. | — | — |
 | F-32 | Source authority | `PARTIAL` | `docs/knowledge/**` | AI-only | One witness family; Quanshu juan 1 and 3 absent; rights unresolved | OD-01 | Standing research |
 
@@ -171,18 +171,18 @@ These documents keep their wording; this file wins.
 | Measure | Denominator | Current |
 |---|---|---|
 | Research passages located | 168 major cells | 167 (missing: Thất Sát × Tài Bạch) |
-| Cells with authored units (ledger) | 168 | Ledger: 14 Ref001 cells across 10 palaces (it predates the waves). The Mệnh waves cover the 14 `menh:*` cells; the overlap is 1 (`menh:thien_phu`). That makes **27** distinct cells with authored units and 141 without (ledger not regenerated). **Corrected at `45f2d557`:** the waves cover 13 Mệnh cells, because `menh:thien_dong` has no V3 unit. The count is **26** authored cells, 6 verified, 0 released ([ledger v2](../knowledge/research/v3-p2-cell-coverage-ledger-v2/README.md), [Mệnh audit](MENH_14_STAR_COVERAGE_2026-11.md)). |
-| Authored V3 units | — | 119 Ref001 + 313 Mệnh waves (104 + 209) |
-| Compiled M3 wave units (private) | 313 registered | 303 |
-| Engine-cast witness observations | — | **1,437** on 496 charts (was 0) |
-| Wave units verified with an engine-cast positive and negative witness, gate closed | 303 compiled | **17** (3 partial) |
-| The same under **simulated** decisions (test-only, never adoption) | 303 | 46 (53 with simulated R6 profile approval) |
+| Cells with counted authored units | 168 | **27** authored-or-better, 1 source-limited, 140 no-unit; **2 released cells**. See the current engineering snapshot; frozen ledger v3 remains a historical 1-release snapshot. |
+| Authored V3 units | — | 119 Ref001 + 338 Mệnh wave units (104 + 234); counted major-star subset 424 |
+| Compiled M3 wave units | 338 registered | **328**; separate domain-decision loader intentionally retains its 313-unit source scope |
+| Recorded engine-cast witness observations | — | **1,576** over 124 Wave 1 + 432 Wave 2 casts |
+| Wave units verified with an engine-cast positive and negative witness, gate closed | 328 compiled | **17** (3 partial); publication remains a separate axis |
+| The same under **simulated** decisions (test-only, never adoption) | recorded observation cohort | 46 (53 with simulated R6 profile approval) |
 | Owner decisions adopted since the 2026-10-29 baseline | pending M1, research and domain decisions | **1**: R-1, research CI, `OWNER_IDENTITY_UNVERIFIABLE` until OA-0/OA-1. Domain decisions: **0**. Earlier standing decisions (OD-IR-01, OD-REL-01..04, OD-P2-01..04, OD-P7-T01-SCOPE-01) are unchanged. |
 | Digests with a recorded registered review | candidates per library at `e55e0d5b` | 1/14 general; 7/10 V3; 0 contextual/supporting |
 | Released records | per artifact at `e55e0d5b` | 1/14, 0/12, 0/161, 7/10 V3 (2 star×palace cells) |
-| User value: share of random charts with ≥ 1 released applicable Mệnh reading | N sampled charts | ≈ 0 (no harness yet) |
+| User value: share of random charts with ≥ 1 released applicable Mệnh reading | representative N sampled charts | NOT_MEASURED; positive engine-cast witnesses exist, no representative rate established |
 | Operations: hosted CI PASS on the `main` head | — | none since 2026-10-25 |
-| Production readiness | — | Not ready (no hosted CI, no staging, OD-CHART open) |
-| Open owner decisions | — | M1 set (OA-0, OA-1, provenance, revision 3.1, correction path, `tu_vi`); D-1…D-8a; D-2/D-4/D-5; T01 contract; OD-CHART; OD-01 |
+| Production readiness | — | Not established by local QA; no deployment or staging acceptance in this scope. Hosted CI is deferred. |
+| Open domain/source decisions | selected reading scope | D-1…D-8a, D-2/D-4/D-5, T01, OD-CHART, OD-01 as relevant; archived M1 work remains DEFERRED |
 
 Never combine these into a single completion percentage.
