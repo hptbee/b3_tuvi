@@ -50,6 +50,10 @@ COPY docs/knowledge/research/v3-p6-editorial-cohort/candidates.authored.json doc
 COPY docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json /app/docs/knowledge/research/v3-p6-release-candidate-pilot/
 COPY docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json /app/docs/knowledge/research/v3-p2-ref001-star-specs/
 COPY docs/knowledge/research/v3-domain-rulings-p1/relations.json docs/knowledge/research/v3-domain-rulings-p1/conventions.json docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md /app/docs/knowledge/research/v3-domain-rulings-p1/
+# Released M3 Mệnh wave units: authored editorial input and the pinned Wave 1 sources the executor verifies and compiles.
+COPY docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-pha-quan-editorial/
+COPY docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave1a-units/
+COPY docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave1b-units/
 COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
 

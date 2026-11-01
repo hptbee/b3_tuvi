@@ -7,9 +7,9 @@ import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
-export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/1';
+export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
-const response=(availability,selection,interpretations=[])=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations});
+const response=(availability,selection,interpretations=[],undetermined=false)=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations,undetermined});
 /** Fixtures supply only server-owned input texts, never a frontend allowlist or approval boolean. */
 export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=Date.now(),executorFactory=createPublishedP2Executor}={}){
  const authorized=new Map();
@@ -25,10 +25,13 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
 /**
  * Serves already-authorized records only. Exported so tests can exercise the selection
  * logic with synthetic authorized sets the governance derivation cannot yet produce.
- * Contract /1 carries at most one item per selection; more than one authorized match is
- * ambiguous and fails closed as `not_evaluable` (the contract's "cannot evaluate" state)
- * without disclosing which or how many records matched. Multi-result output needs a
- * new, explicitly versioned contract.
+ * Contract /2 (INTERPRETATION_F_PUBLIC_GATEWAY.md): every authorized record of the selected
+ * star and function palace is evaluated on the chart; each one whose result is an
+ * unconditional, convention-free APPLIES is served, in release (artifact) order.
+ * `undetermined` is true only with `released`, when at least one other authorized record of
+ * the selection could not be determined on this chart (CONTESTED, UNRESOLVED, a decisive
+ * convention, NOT_EVALUABLE or a failed execution). With no APPLIES item, any undetermined
+ * record makes the selection `not_evaluable`; otherwise it is `no_applicable`.
  */
 export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=createPublishedP2Executor}={}){
  const authorized=Object.freeze([...records].map(r=>freeze(structuredClone(r))));let executor=null;
@@ -42,19 +45,21 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const conversion=convertB3(input);
     if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
-    const released=matches[0],c=released.publicContent;
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    // Checked only after the chart/occupancy outcomes shared with the single-match path,
-    // so the response for an ambiguous selection never differs by cardinality alone.
-    if(matches.length!==1)return response('not_evaluable',selection);
-    executor??=executorFactory(root);const unitId=unitIdOf(released.candidateId),actual=executor(chart,unitId);
-    if(!actual||actual.unitId!==unitId)return response('not_evaluable',selection);
-    // CONTESTED or convention-dependent responses require an independently reviewed typed
-    // disclosure contract; the current bounded records authorize only unconditional APPLIES.
-    if(actual.result!=='APPLIES'||actual.conventions.length)return response(['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)?'no_applicable':'not_evaluable',selection);
-    const item={...c,applicability:'APPLIES',provenance:released.provenance};
-    const out=response('released',selection,[item]);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);
+    executor??=executorFactory(root);
+    const items=[];let undetermined=false;
+    for(const released of matches){
+     const unitId=unitIdOf(released.candidateId);let actual=null;
+     try{actual=executor(chart,unitId);}catch{actual=null;}
+     // CONTESTED or convention-dependent results require an independently reviewed typed
+     // disclosure contract; the current records authorize only unconditional APPLIES.
+     if(actual&&actual.unitId===unitId&&actual.result==='APPLIES'&&Array.isArray(actual.conventions)&&!actual.conventions.length)
+      items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
+     else if(!(actual&&actual.unitId===unitId&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
+    }
+    if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
+    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);
     return out;
    }catch{return response('not_evaluable',selection);}
   }

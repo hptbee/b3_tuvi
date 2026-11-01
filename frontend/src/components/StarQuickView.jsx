@@ -51,7 +51,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const released=releasedChartResource?.palaces?.find(p=>p.palaceId===selected.palaceId)?.readings.find(r=>r.selection.starId===selected.starId);
   const batchStatus=releasedChartResource?.status==='loading'?'loading':releasedChartResource?.status!=='available'?'error'
     :releasedChartResource.availability==='not_evaluable'||released?.availability==='not_evaluable'?'uncertain':'ready';
-  const v3=releasedChartResource?{status:batchStatus,interpretations:released?.interpretations??[]}:single;
+  const v3=releasedChartResource?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}:single;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
@@ -79,7 +79,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       {star.element && <div><dt>Ngũ hành</dt><dd>{star.element}</dd></div>}
       {hoaFacts && <div><dt>Tứ Hóa</dt><dd>{hoaFacts}</dd></div>}
     </dl>}
-    <ReleasedV3Readings interpretations={v3.interpretations} starName={star.name} palaceName={palaceName}/>
+    <ReleasedV3Readings interpretations={v3.interpretations} undetermined={v3.undetermined===true} starName={star.name} palaceName={palaceName}/>
     {readings.length > 0
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
         context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} />

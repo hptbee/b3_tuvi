@@ -11,7 +11,7 @@ function PalaceReadings({resource,palaceId}){
  return <>
   {unknown&&<p>Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
   {!released.length&&!unknown&&<p>Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
-  {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} starName={CONTEXT_STAR_NAMES[r.selection.starId]} palaceName={PALACE_LABELS[palaceId]}/>)}
+  {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]} palaceName={PALACE_LABELS[palaceId]}/>)}
  </>;
 }
 export default function ChartReadings({resource,temporalFocus=null}){
