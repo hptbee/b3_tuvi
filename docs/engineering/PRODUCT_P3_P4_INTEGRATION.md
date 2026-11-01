@@ -48,6 +48,8 @@ An initial backend run stopped because a synthetic temporary Git repository inhe
 
 The full backend integration run also identified the old single-consumer publication-isolation assertion. Its allowlist now names exactly the original route and the new chart consumer, and additionally checks that the new chart route reaches the same governed runtime. Existing private-import graph checks and mutation-bypass controls are preserved. The focused isolation suite passes; this is an explicit authorized product boundary change, not permission for arbitrary evaluator imports.
 
+A later full-backend attempt reached 269 files before an existing immutable-reader test hit Windows `EPERM` creating an OS symlink. Its fixture now uses the existing `run-at-base.test.mjs` pattern: construct an actual Git `120000` symlink blob/index entry without OS privileges. The test additionally asserts that exact tree mode and retains the original immutable-reader rejection. The focused test passes; no authority code, decision record, assertion or system privilege was relaxed. This is a test-only cross-platform fix for the observed local gate, not an M1/governance workstream.
+
 ## Claude handoff / next product-visible delivery
 
 1. Genuine P0/P1/P2 release artifacts: applicable readings will appear in the palace collection, inspector and explicitly natal period context through the existing interpreter, without frontend permission changes.
