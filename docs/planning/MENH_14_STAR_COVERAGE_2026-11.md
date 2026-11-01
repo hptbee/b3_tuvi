@@ -52,7 +52,7 @@ How to read the columns:
 | --- | --- | --- | ---: | --- | --- | --- | --- |
 | Tử Vi | 4 / 4 | 0 / 27 | 0 | 0 | — | D8_REG 4, BODY 2, OPEN 2, D8A 2 | No simulated decision lifts a unit. Needs research (身, 命身相遇) plus reviewed successor encodings; the legacy candidates need migration and witnesses. |
 | Thiên Cơ | 21 / 21 | 0 / 0 | 0 | 0 | — | D1 14, D8_EX 12, D3 8, D8_REG 7 | **D-8 S1+S2** → `03a`, `03c` |
-| Thái Dương | 44 / 44 | 0 / 0 | 0 | 0 | — | D1 25, D8_ATT 18, D3 16, D8_EX 11 (also OPEN 9, SET 9, BODY 8, DN 5) | **D-1/D-6 S1+S2+S4 (DN-COMBINED) + D-8 S3** → `04d`. The other brightness units also need a real R6 profile approval. |
+| Thái Dương | 44 / 44 | 0 / 0 | 0 | 0 | — | D1 25, D8_ATT 18, D3 16, D8_EX 11 (also OPEN 9, SET 9, BODY 8, DN 5) | **D-1/D-6 with S2 (`["S1","S2","S3","S4"]`, DN-COMBINED) + D-8 S3** → `04d`. The other brightness units also need a real R6 profile approval. |
 | Vũ Khúc | 24 / 23 | 0 / 0 | 3 | `03a`, `04a` | `16a` | D1 11, SET 10, D3 9, D8_ATT 9 | D-8a → `02`; D-8 S1–S3 → `04b` |
 | Thiên Đồng | **0 / 0** | 0 / 33 | 0 | 0 | — | — | **No V3 unit at all.** Needs authoring (J2 passage located) and migration of the 33 legacy candidates. |
 | Liêm Trinh | 35 / 34 | 0 / 0 | 3 (+`05` review-withheld) | `08a`, `09` | `15b` | D8_ATT 16, D1 14, D3 14, D8_EX 10 | D-8 S1+S2 → `04`; D-8 S3 → `08b`; D-3 L-10 + D-8 → `11b`, `13` |
