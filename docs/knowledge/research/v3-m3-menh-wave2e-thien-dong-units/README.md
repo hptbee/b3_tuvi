@@ -138,6 +138,7 @@ An independent Opus domain review (given the sources and the units, not these co
   - Cross-wave cells (`evaluateP2CrossWaveCell(s)`) now return the 25 units for `menh:thien_dong`, all WITHHELD.
   - The Wave 2 handle count is 229, and the combined Wave 1 + Wave 2 universe is 635 (the per-registry 512 bound is unchanged).
 - **Domain contracts.** The 25 units are not in `domainContracts/m3Units.js` (`M3_UNIT_COUNT` stays 313), so the open (simulated) gate leaves them at their `evaluateV3Batch` result. Simulating D-8 / D-8a for Thiên Đồng needs a reviewed successor that adds this packet to `M3_PACKETS`, together with its blocker-group classification. 10 of the blockers are unclassified today (B19D19, DSP-41, DSP-66, packet-authored peers).
+- **Ledger.** The [168-cell ledger v3](../v3-p2-cell-coverage-ledger-v3/README.md) (new packet; v2 is unchanged) shows `menh:thien_dong` COMPILED (25 / 25 / 0 verified).
 - **Legacy context.** The P2 corpus still carries the 33 CSI-v2-thien_dong-menh-* candidates as evaluation context. A reviewed projection change should show the successor and not the legacy candidate for each J2 clause.
 
 ## Limitations

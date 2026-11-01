@@ -877,224 +877,21 @@
    "cellId": "menh:thien_dong",
    "palaceId": "menh",
    "starId": "thien_dong",
-   "state": "COMPILED",
+   "state": "NO_UNIT",
    "counts": {
-    "authored": 25,
-    "compiled": 25,
+    "authored": 0,
+    "compiled": 0,
     "verified": 0,
     "released": 0
    },
-   "layers": {
-    "M3_W2": 25
-   },
+   "layers": {},
    "sourceLocated": "LOCATED",
    "disputed": "DISPUTED",
    "legacyMigratedCandidates": {
     "count": 33,
     "released": 0
    },
-   "units": [
-    {
-     "unitId": "M3:menh:thien_dong:02",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:03a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:03b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:03c",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:04a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:04b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:05a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:05b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:06",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:07",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:08",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:09",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:10",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:11",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:12",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:13a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:13b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:14a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:14b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:14c",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:15a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:15b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "ENCODABLE_PENDING_RESEARCH"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:16a",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:16b",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    },
-    {
-     "unitId": "M3:menh:thien_dong:17",
-     "layer": "M3_W2",
-     "compiled": true,
-     "verified": false,
-     "released": false,
-     "disposition": "READY_PENDING_DECISION"
-    }
-   ]
+   "units": []
   },
   {
    "cellId": "menh:liem_trinh",
@@ -4996,12 +4793,12 @@
    "cellId": "thien_di:vu_khuc",
    "palaceId": "thien_di",
    "starId": "vu_khuc",
-   "state": "RELEASED",
+   "state": "COMPILED",
    "counts": {
     "authored": 4,
     "compiled": 4,
     "verified": 0,
-    "released": 1
+    "released": 0
    },
    "layers": {
     "REF001_PACKET": 4
@@ -5026,7 +4823,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": true,
+     "released": false,
      "disposition": "EXECUTABLE"
     },
     {

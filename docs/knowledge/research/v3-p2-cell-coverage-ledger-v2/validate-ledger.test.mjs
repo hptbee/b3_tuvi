@@ -19,15 +19,12 @@ test('independent recomputation of the headline counts from the raw observation'
     const verifiedCells = new Set(menh.units.filter((u) => u.closed.verified).map((u) => `${u.palaceId}:${u.starId}`));
     assert.equal(menh.units.filter((u) => u.closed.verified).length, 17);
     assert.equal(summary.byState.VERIFIED, verifiedCells.size);
-    // RELEASED is data-driven from the committed release artifact: thien_di:vu_khuc (P2:vu_khuc:thien_di:2) is released on main.
-    assert.equal(summary.byState.RELEASED, 1);
-    assert.equal(ledger.cells.find((c) => c.cellId === 'thien_di:vu_khuc').state, 'RELEASED');
+    assert.equal(summary.byState.RELEASED, 0);
     assert.equal(summary.cells, 168);
-    // menh:thien_dong: 25 wave 2e successor units (compiled, none verified); the 33 legacy candidates are still counted apart.
+    // menh:thien_dong has no Ref001 or M3 unit: only legacy migrated candidates.
     const td = ledger.cells.find((c) => c.cellId === 'menh:thien_dong');
-    assert.deepEqual(td.counts, { authored: 25, compiled: 25, verified: 0, released: 0 });
-    assert.equal(td.state, 'COMPILED');
-    assert.equal(td.legacyMigratedCandidates.count, 33);
+    assert.equal(td.counts.authored, 0);
+    assert.ok(td.legacyMigratedCandidates.count > 0);
     assert.equal(ledger.cells.find((c) => c.cellId === 'tai_bach:that_sat').state, 'SOURCE_LIMITED');
 });
 

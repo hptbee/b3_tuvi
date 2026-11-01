@@ -38,7 +38,7 @@ node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v2/validate-ledge
 
 - `COMPILED` means the unit has an evaluation handle and is evaluable on any prepared engine-cast chart. For Ref001 units, a `BLOCKED_*` disposition does not count as compiled. Compiled is not applicable, verified or released.
 - `VERIFIED` means gate closed (production authority), an allowlisted READY unit, and a premise-clean ENGINE_CAST positive and DOES_NOT_APPLY witness. It is the definition used by `m3DomainContractMetrics.mjs`.
-- **Counted units:** Ref001 P2 packet units with a major-star `starId` (86), and the M3 Mệnh wave units (313 in waves 1 to 2d; 338 with wave 2e).
+- **Counted units:** Ref001 P2 packet units with a major-star `starId` (86), and the 313 M3 Mệnh wave units.
 - **Not counted:** legacy migrated contextual candidates (`CSI-*` evaluation context, 203 major-star rows in 24 cells). They are listed per cell as `legacyMigratedCandidates` and never change a state.
 
 **Mapping to the MASTER_ROADMAP M3 vocabulary.** The roadmap names seven states: `SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED`.
@@ -57,35 +57,31 @@ node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v2/validate-ledge
 
 ## Results at this checkpoint
 
-Regenerated 2026-11-01 after [wave 2e](../v3-m3-menh-wave2e-thien-dong-units/README.md) (Thiên Đồng × Mệnh) was registered, with the release artifact on `main` at `77d17770`. The first regeneration (baseline `45f2d557`) read 0 released, 6 verified, 20 compiled, 141 NO_UNIT; 26 cells authored or better; 399 units.
-
 | State | Cells (of 168) |
 | --- | ---: |
-| `RELEASED` | 1 (`thien_di:vu_khuc`: `P2:vu_khuc:thien_di:2` is released in `v3-release.v1.json`) |
+| `RELEASED` | 0 |
 | `VERIFIED` | 6 (all Mệnh: Phá Quân, Vũ Khúc, Liêm Trinh, Thái Âm, Cự Môn, Thiên Tướng) |
-| `COMPILED` | 20 (now including `menh:thien_dong`; `thien_di:vu_khuc` moved to RELEASED) |
+| `COMPILED` | 20 |
 | `AUTHORED` (and not compiled) | 0 |
 | `SOURCE_LIMITED` | 1 (`tai_bach:that_sat`) |
-| `NO_UNIT` | 140 |
+| `NO_UNIT` | 141 |
 
 The cells reached by each threshold:
-- authored or better: **27** (all 14 Mệnh cells and 13 non-Mệnh Ref001 cells);
-- verified: **7** counting the released cell (6 VERIFIED);
-- released: **1**.
+- authored or better: **26**;
+- verified: **6**;
+- released: **0**.
 
 The units:
-- 424 counted (86 Ref001, 104 Wave 1, 234 Wave 2 including 25 wave 2e);
-- 401 compiled;
+- 399 counted (86 Ref001, 104 Wave 1, 209 Wave 2);
+- 376 compiled;
 - 17 verified;
-- 1 released.
+- 0 released.
 
-`menh:thien_dong` is `COMPILED`: 25 units, all compiled, none verified (no unit is allowlisted READY; see the wave 2e README). Its 33 legacy candidates are still reported apart.
-
-**Correction to the earlier 27/168 figure (first regeneration).** [CURRENT_STATUS §4](../../../planning/CURRENT_STATUS.md) derived 27 cells by assuming that the Mệnh waves covered all 14 `menh:*` cells. At baseline `45f2d557` they covered 13, so the count was 26. With wave 2e, `menh:thien_dong` has authored units and the count is 27.
+**Correction to the earlier 27/168 figure.** [CURRENT_STATUS §4](../../../planning/CURRENT_STATUS.md) derived 27 cells by assuming that the Mệnh waves covered all 14 `menh:*` cells. They cover 13. `menh:thien_dong` has **no** Ref001 or M3 unit; it has only 33 legacy migrated candidates. The correct count of cells with authored V3 units is **26**: 13 Mệnh cells and 13 non-Mệnh Ref001 cells.
 
 ## Limitations
 
-- **Checkpoint-bound.** The packet was not in the research freeze manifest on `main` (`freeze-research.mjs --check` reported its files as additions), so it was regenerated in place for wave 2e and is frozen with this change. A later ledger is a new packet.
+- **Checkpoint-bound.** After merge this packet is frozen like the others. A later ledger is a new packet.
 - **Mechanical mapping.** Units map by recorded `starId` and `palace`. A cell state is an any-unit aggregation; read it with `counts`.
 - **No Ref001 verification.** Ref001 units have no engine-cast positive+negative oracle in the observation, so they never reach `VERIFIED` here. Ref001 self-consistency is not verification.
 - **No simulation.** Simulated decision results appear only in the Mệnh audit and never set a state.
