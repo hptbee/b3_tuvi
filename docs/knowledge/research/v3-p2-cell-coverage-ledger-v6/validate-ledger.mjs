@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Research CI validator for the 168-cell coverage ledger v3: input pins, regeneration, canonical identity, state vocabulary,
+// Research CI validator for the 168-cell coverage ledger v6: input pins, regeneration, canonical identity, state vocabulary,
 // per-cell count consistency, and the content hash of the pinned Mệnh runtime observation. Inputs are read from the Git
 // blobs named by the input pins (a point-in-time snapshot), never from the live files.
 import { createHash } from 'node:crypto';
@@ -37,9 +37,8 @@ export function validateObservation(menh) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const method = readJson(METHOD);
-    const { inputs } = pinnedInputs();
-    const problems = [...check(), ...validateLedger(readJson(LEDGER), readJson(SUMMARY), method),
-        ...(inputs ? validateObservation(inputs.menh) : ['pinned Mệnh observation is unavailable'])];
+    const checked = check(), { inputs } = checked.length ? {} : pinnedInputs();
+    const problems = [...checked, ...validateLedger(readJson(LEDGER), readJson(SUMMARY), method), ...(inputs ? validateObservation(inputs.menh) : [])];
     for (const p of problems) console.error(p);
     if (problems.length) process.exit(1);
     console.log('v3-p2-cell-coverage-ledger-v6: OK');

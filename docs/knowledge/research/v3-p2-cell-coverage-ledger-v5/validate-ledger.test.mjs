@@ -3,6 +3,7 @@
 // The pins name committed blobs, so these tests run against a committed packet.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { check, build, pinnedInputs, gitBlobText, readJson, lfText, sha256, LEDGER, SUMMARY, METHOD, PINS } from './build-ledger.mjs';
 import { validateLedger, validateObservation } from './validate-ledger.mjs';
 
@@ -64,17 +65,28 @@ test('a changed input or observation fails the pin and hash checks', () => {
     }
 });
 
-test('a pin naming a blob that is missing, uncommitted at its path, or at another path is rejected', () => {
+test('a pin naming a blob that is missing, not committed with these pins, or at another path is rejected', () => {
     const missing = (oid) => { if (oid === pins.v3Release.gitBlob) throw new Error('missing'); return gitBlobText(oid); };
     assert.ok(check({ blobText: missing }).some((p) => p.startsWith('pinned input blob is not in the repository: v3Release')));
     const never = (oid, p) => p !== method.inputs.contextualRelease;
-    assert.ok(check({ committed: never }).some((p) => p.startsWith('pinned input blob was never committed at its path in HEAD history: contextualRelease')));
+    assert.ok(check({ committed: never }).some((p) => p.startsWith('pinned input blob is not stored with these pins in any commit reachable from HEAD: contextualRelease')));
     // The real history check: the v3 release blob was never stored at the Mệnh observation's path.
     const swapped = clone(pins); swapped.menhCoverageObservation = { ...pins.v3Release, path: pins.menhCoverageObservation.path };
     const read = (p) => (p === PINS ? swapped : readJson(p));
-    assert.ok(check({ read }).some((p) => p.startsWith('pinned input blob was never committed at its path in HEAD history: menhCoverageObservation')));
+    assert.ok(check({ read }).some((p) => p.startsWith('pinned input blob is not stored with these pins in any commit reachable from HEAD: menhCoverageObservation')));
     const dropped = clone(pins); delete dropped.contextualRelease.gitBlob;
     assert.ok(check({ read: (p) => (p === PINS ? dropped : readJson(p)) }).some((p) => p.startsWith('input pin malformed: contextualRelease')));
+});
+
+test('an older or reverted version of an input, committed at its path but never with these pins, is rejected', () => {
+    // A real earlier v3 release artifact from history: it was committed at the same path, but not together with these pins.
+    const path = method.inputs.v3Release, git = (a) => execFileSync('git', a, { encoding: 'utf8' });
+    const older = git(['rev-list', 'HEAD', '--', path]).split('\n').filter(Boolean)
+        .map((c) => git(['ls-tree', c, '--', path]).split(/\s+/)[2]).find((b) => b && b !== pins.v3Release.gitBlob);
+    assert.ok(older, 'history holds an earlier release artifact');
+    const forged = clone(pins); forged.v3Release = { path, gitBlob: older, lfSha256: sha256(gitBlobText(older)) };
+    const problems = check({ read: (p) => (p === PINS ? forged : readJson(p)) });
+    assert.ok(problems.some((p) => p.startsWith('pinned input blob is not stored with these pins in any commit reachable from HEAD: v3Release')), problems.join('\n'));
 });
 
 test('the snapshot is point-in-time: a later change to a live input does not change the check', () => {
