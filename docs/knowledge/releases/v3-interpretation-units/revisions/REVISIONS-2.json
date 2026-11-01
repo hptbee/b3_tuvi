@@ -1,0 +1,249 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ",
+      "baseDigest": "6e84394f91462ad4ab3bf7166af65afe3c5a8ff589922738b65d0be47ba4835b",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ-6e84394f9146.json",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Tý hoặc Ngọ là “nhập miếu”, tức ở miếu địa, vị trí sao được xem là đắc thế nhất. Đây là lời xếp hạng vị trí của sao; tự nó, sách không kèm lời tốt hay xấu."
+        ],
+        "conditionVi": "Lời này áp dụng khi Phá Quân ở cung Mệnh và cung Mệnh ở Tý hoặc Ngọ. Hạng miếu ở đây được lấy theo vị trí Tý, Ngọ đúng như bảng của sách ghi.",
+        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính hay Tứ Hóa.",
+        "cautionVi": "Miếu địa chỉ là hạng vị trí của sao theo sách; tự nó không phải lời đoán tốt hay xấu cho người có lá số. Ở vị trí này, sách luận tốt xấu riêng theo những điều kiện khác, như năm sinh, giới tính và các sao gặp cùng.",
+        "detailVi": "Dòng này là dòng đầu bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, sách viết tiếp rằng ở hãm địa mà thêm sát tinh thì tàn tật, hạ tiện, dâm dục; vế ấy nói về hãm địa, không thuộc vị trí Tý, Ngọ.",
+        "relationNoticeVi": "Trong mục sao Phá Quân, sách còn có nhiều lời khác cho Phá Quân thủ Mệnh ở Tý, Ngọ. Mỗi lời có điều kiện riêng (năm sinh, giới tính, các sao gặp cùng) và mức độ tốt xấu khác nhau: có lời rất tốt, có lời rất bất lợi. Những lời ấy được xét riêng và không được đưa ra ở đây; hạng miếu địa nêu trên không thay thế, không làm nhẹ và không làm nặng thêm lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng đầu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d2a8c5446d5c90a0a60f5fc37b3ca1c32433d633c3ab42df88806e72af1c3b54",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "bc3c2fa82189e31d477c6025d4b96ba5e244ea0f4485f571c48bc33bffdb01d3",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9d627bfe1d8b26bdb08a3a31dec98d3ba2faeb69992d01964eb57fdffc99e82f",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "7b90a928caa11dd2d021410dfaae550c451bcfef423dd0ca5aa72504b9096c5e",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bf69700beb2986601dc24f578826952871e9695b4ba284f49683bc9b0a5d7fc8",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8ed82738d9673e8bf847bb079d0bf290bd513a8cddc44a9778d20208449d6c26",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "51524b7e00cd8df74f3dd280f6fce23a906557c862ff2157c92d73051362677f",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-366",
+            "J2-368",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejection of the base digest (polarity_preservation and disputes_and_gaps FAIL): the relation notice paraphrased only the J2:369 stem verdicts, understating that other lines of the section give stronger favourable and adverse readings for this seat, and the caution named birth year as the only deciding factor. The notice now says neutrally that the section gives further readings for this seat under their own conditions and at differing strength, without paraphrasing any withheld reading; the caution names the kinds of conditions the section uses."
+    },
+    {
+      "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "baseDigest": "0b3fcc077a0447bf87a23a3f2d7b166350dcecca8db57d3e88bc521f012e5d7d",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy-0b3fcc077a04.json",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Tý hoặc Ngọ là miếu địa; người sinh năm Bính hoặc năm Mậu thì “chủ khốn”, tức chủ về khốn khó, vất vả. Theo sách, đây là lời không thuận lợi, dù Phá Quân ở miếu địa."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Tý hoặc Ngọ; và năm sinh (theo âm lịch) có thiên can Bính hoặc Mậu.",
+        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói khốn khó về mặt nào, mức độ hay thời điểm. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
+        "detailVi": "Dòng này thuộc bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, trước lời trên, sách ghi người sinh năm Đinh, Kỷ, Quý thì phúc dày; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Bính, Mậu.",
+        "relationNoticeVi": "Trong đoạn văn xuôi đầu mục, sách có một câu riêng cho người sinh năm Bính, Mậu có Phá Quân thủ Mệnh ở Tý, Ngọ, trong đó năm sinh được ghi kèm chữ “Dần”. Câu ấy cùng chiều bất lợi và nặng hơn lời trên. Chữ “Dần” có thể được hiểu là chỉ các năm Bính Dần, Mậu Dần, hoặc không giới hạn thêm năm sinh; cách hiểu này chưa thống nhất, nên câu ấy có thể cũng liên quan đến người sinh các năm Bính, Mậu khác. Câu ấy chưa được đưa ra ở đây; lời trên không thay thế và không làm nhẹ câu ấy.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng Tý Ngọ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a1c640d2d3a2c153fd8e2002eb7902eb477a1a017d5b2b8cb83dec82520034e8",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a4b14078952f2c4cc4721ab672e236adc6dfd1fcdcbc150911b92378575acbd2",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "192bc322b2efce64956b4c136c1b480c5cdbfdfe3f5539a9f7a67e0aed5362f6",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4e20f882ebab656b7880ef71fe1da5a3098ad948a9c4b7192d585bd28256b37d",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a0778f6f5e3b3c097182a3cf2a0cfad2baeba63520951fe49ca2c9abe69b9db3",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9699a02809b7985c17798aa9e68a4755abf3ce66d92f633a1250fae2f05802b0",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "22e919973925fa58f114ad8ffe3bc76f59a50f7a44b65992f6b9dd0fcace33d5",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejection of the base digest (disputes_and_gaps FAIL): the relation notice presented the reading of 丙戊寅生人 as Bính Dần / Mậu Dần years as settled, although it is an unruled packet convention (W1A-YEAR-PILLAR) with a recorded alternative in which 寅 does not narrow the year; the harsher clause may then concern every Bính or Mậu year at this seat. The notice now states that the reading is open and that the harsher clause may also concern other Bính or Mậu years. LOW wording finding: \"dù sao ở miếu địa\" becomes \"dù Phá Quân ở miếu địa\"."
+    }
+  ]
+}

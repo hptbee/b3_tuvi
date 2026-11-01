@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+  "reviewedDigest": "c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:28:52Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:367 六癸甲生人，坐子午宮者位至三公 faithfully: Quý or Giáp birth years, Phá Quân seated in Mệnh at Tý/Ngọ, verdict 位至三公 transliterated as \"vị chí tam công\" and glossed as rank reaching the Tam công. The context sentences (section content, the following 丙戊寅 clause, the Văn Khúc clause, the J2:369 table row 丁己癸生人福厚) match lines 366-369.",
+          "locator": "publicContent.paragraphs[0]; J2:367"
+        },
+        {
+          "severity": "INFO",
+          "text": "\"Bảng các cung ở dòng sau\" points to J2:369; J2:368 (子午入廟，陷地加殺…) sits between them. Read as \"the table in the following lines\" this is accurate; it is not a fidelity error.",
+          "locator": "publicContent.relationNoticeVi; J2:368-369"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi states exactly the three source conditions encoded in the definition (star_present menh pha_quan; branch Tý/Ngọ; birth_stem Quý/Giáp). No sex, brightness, Tứ Hóa or co-host condition is invented, and exclusionVi truthfully says the clause states none. The reading of 坐子午宮 as the Mệnh seat follows the section's subject (Phá Quân thủ Mệnh) and is disclosed in sourceExplanationVi. Phá Quân at Tý/Ngọ has no main co-host, consistent with cohostStarIds [].",
+          "locator": "publicContent.conditionVi; definition.condition"
+        },
+        {
+          "severity": "INFO",
+          "text": "The gloss of 六癸甲 as all Quý and all Giáp years of the sexagenary cycle is sound; the packet notes that any reading of the list yields the same stem set.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and its high strength are kept (\"lời rất tốt về địa vị và quan chức\", rank of Tam công); not softened or amplified. The adverse Văn Khúc peer reading is acknowledged as unfavourable and as contesting this reading rather than omitted.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned Vietnamese with the classical terms thủ Mệnh, vị chí tam công, Tam công and lục Quý, Giáp kept. Capitalisation of \"tam công\" inside the quoted transliteration versus \"Tam công\" elsewhere is a trivial stylistic inconsistency.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi presents the following clause 若丙戊寅生人 as \"người sinh năm Bính Dần hoặc Mậu Dần\" as if settled. That is the unruled packet convention W1A-YEAR-PILLAR (D-8); its recorded alternative STEMS_ONLY reads Bính/Mậu years generally. The conclusion drawn here (different birth-year condition, so not part of this reading) holds under both recorded readings, so the effect on this record is minor; a hedge such as \"được đọc là\" would be more neutral.",
+          "locator": "publicContent.sourceExplanationVi; J2:367 若丙戊寅生人"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Văn Khúc contradiction (relation 04c contradicts 05, LIVE_PEER) is shown neutrally: the book gives no precedence and the reading is not served as a conclusion in that case. The relation is PROPOSED_W1A (extension of DSP-61) rather than ruled; the served wording describes the textual conflict without overstating a ruling. No unreleased peer is quoted.",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.relations[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No relation is recorded between this unit and the female counter-verse J2:382 破軍女命不宜逢; the packet's W1A-F04 criterion limits the contradicts relations to the Văn Khúc clause. Not a defect of this record's served text.",
+          "locator": "J2:382"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames Tam công as a traditional symbolic expression and explicitly denies a certain claim about career, office or fate; no reader address, no scientific or certain prediction. The explanation of Tam công as the three highest court offices is standard terminology gloss, not a claim beyond the source.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, quyển 2, mục Phá Quân, opening prose) matches the cited locator J2:366-367. The only reproduction is the four-character phrase 位至三公 in transliteration. sourceDisclosureVi states that the transcription has not been collated with the original print. Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of unit P2M3:pha_quan:menh:05 (digest c478a9b4c5ad...). The served Vietnamese faithfully renders J2:367 六癸甲生人，坐子午宮者位至三公 with its exact conditions (Phá Quân in Mệnh at Tý/Ngọ, Quý or Giáp birth year), favourable polarity at its source strength, a Rule G caution, a neutral disclosure of the Văn Khúc contradiction and the same-direction J2:369 row, correct attribution and the unverified-source disclosure. One LOW finding: the neighbouring 丙戊寅 clause is described with the unruled year-pillar reading stated as settled, without affecting this record's applicability. All seven dimensions PASS; approved. Source authentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Review performed by a fresh Claude Code subagent with no authoring context, model claude-opus-5-5, acting under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775, on repository commit c7f15298 (read-only worktree agent-a09680f19b9e6b41b). Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1.json (sha256 verified by the reviewer as ee6c351e173a69834f77d0d8a4c225cda25d28d999f776f7c9725264c0f94f52); derived-juan2.txt lines 366-386; the menh-wave1a-units.json entry P2M3:pha_quan:menh:05 with its notes, witnesses, the packet relations, sibling pha_quan units and findings; the wave 1a README; m3w1a-conventions.json (W1A-YEAR-PILLAR); INTERPRETATION_EDITORIAL_POLICY.md; RELEASE_GOVERNANCE_V2.md sections 2, 3, 9.2 and 9.4. No API request id is visible to the reviewer, so none is recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
