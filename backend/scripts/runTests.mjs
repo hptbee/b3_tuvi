@@ -49,6 +49,7 @@ export const unitTests = [
     'test/interpretationV3Wave2.test.mjs',
     'test/interpretationV3Wave2Reconciliation.test.mjs',
     'test/interpretationV3CrossWave.test.mjs',
+    'test/interpretationV3CrossWaveCells.test.mjs',
     'test/domainContractsUnit.test.mjs',
     'test/domainContractsD245.test.mjs',
     'test/domainContractsTrust.test.mjs',
