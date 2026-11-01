@@ -1,4 +1,5 @@
 import { request } from 'node:http';
+import { Buffer } from 'node:buffer';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
@@ -9,6 +10,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const configFile = resolve(root, 'vite.config.js');
 const statusWithHeaders = (url, headers) => new Promise((resolveStatus, reject) => {
   const req = request(url, { headers }, res => { res.resume(); resolveStatus(res.statusCode); });
+  req.on('error', reject); req.end();
+});
+// Preserve alternate separators and dot segments instead of a URL client's normalization.
+const rawResponse = (base, path) => new Promise((resolveResponse, reject) => {
+  const url = new URL(base);
+  const req = request({hostname: url.hostname, port: url.port, path}, res => {
+    const chunks = [];
+    res.on('data', chunk => chunks.push(chunk));
+    res.on('end', () => resolveResponse({status: res.statusCode, body: Buffer.concat(chunks).toString()}));
+  });
   req.on('error', reject); req.end();
 });
 test('loopback workflow checks connection, Host and Origin', () => {
@@ -28,6 +39,38 @@ test('real internal Vite server accepts loopback requests and denies foreign Hos
     assert.equal(await statusWithHeaders(url, { Host: 'attacker.example' }), 403);
     assert.equal((await fetch(url, { headers: { Origin: 'https://attacker.example' } })).status, 403);
   } finally { await server.close(); }
+});
+test('ordinary dev blocks case, encoded and Windows filesystem aliases even with a wider Vite allowlist', async () => {
+  const server = await createServer({root, configFile, mode: 'development', logLevel: 'error', server: {port: 0, host: '127.0.0.1', fs: {allow: [resolve(root, '..')]}}});
+  try {
+    await server.listen();
+    const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+    const repo = resolve(root, '..').replaceAll('\\', '/');
+    const targets = [
+      'frontend/src/preview/p5Registry.js',
+      'frontend/src/test/v3PublicHost.mjs',
+      'frontend/src/tuvi/v3PreviewData.js',
+      'frontend/src/tuvi/v3PreviewHostIds.js',
+      'frontend/.v3-preview/provider.js',
+      'backend/src/knowledge/semantics/interpretationV3/temporalContext.js',
+      'docs/knowledge/releases/ai-reviewers.json',
+      'docs/knowledge/research/v3-p7-temporal-domain/fixtures.authored.json'
+    ];
+    const paths = ['/src/Preview/p5Registry.js', '/SRC/PREVIEW/p5Registry.js', '/src/preview/../Preview/p5Registry.js', '/src//preview/p5Registry.js', '/src/%50review/p5Registry.js', '/src/%2550review/p5Registry.js', '/src%5cPreview%5cp5Registry.js', '/src/tuvi/v3Preview.js', '/src/tuvi/v3PalacePreview.js', '/src/tuvi/v3ChartPreview.js'];
+    for (const target of targets) {
+      const file = `${repo}/${target}`;
+      paths.push(`/@fs/${file}`, `/@fs${file.replaceAll('/', '\\')}`, `/@fs/${file.replaceAll('/', '%5c')}`, `/@fs/${file.toUpperCase()}`);
+    }
+    for (const path of paths) {
+      const response = await rawResponse(base, path + '?raw');
+      assert.equal(response.status, 403, path);
+      assert.doesNotMatch(response.body, /P5_SOURCE_BINDING|prepareTemporalNatal|claude-opus-editorial|SYNTHETIC|<!doctype html>/i, path);
+    }
+    for (const path of ['/src/%zz/preview/x', '/%252525252ev3-preview/provider.js']) assert.equal((await rawResponse(base, path)).status, 400, path);
+    for (const path of ['/src/main.jsx?raw', '/src/tuvi/v3PublicInterpretations.js?raw', `/@fs/${root.replaceAll('\\', '/')}/src/tuvi/v3PublicInterpretations.js?raw`, '/la-so']) {
+      assert.equal((await rawResponse(base, path)).status, 200, `public control ${path}`);
+    }
+  } finally {await server.close();}
 });
 test('internal workflow rejects an external network bind', async () => {
   await assert.rejects(createServer({ root, configFile, mode: 'internal-preview', server: { host: '0.0.0.0' }, logLevel: 'error' }), /network binding is forbidden/);

@@ -13,6 +13,7 @@ it('rejects incomplete conditions/cautions, private fields, malformed states/ide
  d=>d.interpretations[0].paragraphs=['<script>'],d=>d.interpretations[0].paragraphs=['x'.repeat(4097)],d=>d.interpretations.push(item()),d=>d.availability='WITHHELD',d=>d.availability='none_released'];
  for(const attack of attacks){const d=payload();attack(d);expect(normalizeV3PublicInterpretations(d,selection)).toEqual({status:'invalid_response'});}
  const privateTexts=["backend/src/private.js", "scripts/release/private.json", "frontend/src/private.js", "src/private.json", ".b3/review.json", "../private/review.json", "/workspace/review.json", "/etc/private.json", "/private", "C:\\private\\review.json", "C:/private/review.json", "\\\\server\\private\\review.json", "\\private\\review.json", "file:///workspace/review.json", "P3-I-011", "LuậnP3-I-011", "P3-F-PRIVATE", "P5-C-HOUR-PARITY", "P5-G-PRIVATE", "P1:private", "P7:private", "REL-R-03", "CSI-v1-private", "v3u-private"];
+ privateTexts.push('P2M3:pha_quan:menh:04a','p2m3:pha_quan:menh:04a','LuậnP2M3:pha_quan:menh:04a','M3:menh:thien_dong:02','m3:menh:thien_dong:02','LuậnM3:menh:thien_dong:02');
  const publicTextFields=['paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
  for(const privateText of privateTexts)for(const field of publicTextFields){
   const d=payload(),text=`Tham khảo ${privateText} trong hồ sơ.`;d.interpretations[0][field]=field==='paragraphs'?[text]:text;
