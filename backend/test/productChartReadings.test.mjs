@@ -22,12 +22,15 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns twelve unavailable palace groups and no private structural claims',async t=>{
- assert.equal(defaultV3Release.releasedCount(),0);
+test('actual artifact returns only released Vu Khuc at Thien Di across twelve palace groups',async t=>{
+ assert.equal(defaultV3Release.releasedCount(),1);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
- assert.equal(body.availability,'none_released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
- assert.ok(body.palaces.every(p=>!p.readings.length));
+ assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
+ const readings=body.palaces.flatMap(p=>p.readings);
+ assert.equal(readings.length,1);assert.deepEqual(readings[0].selection,{starId:'vu_khuc',palaceId:'thien_di'});
+ assert.deepEqual(readings[0],defaultV3Release.interpret(input,readings[0].selection));
+ assert.ok(body.palaces.filter(p=>p.palaceId!=='thien_di').every(p=>!p.readings.length));
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
@@ -90,8 +93,10 @@ test('existing Unified V2/M6 positives remain evidence, never a substitute for p
  assert.ok(dto.claims.some(c=>c.structural.status==='APPLIES'));
  assert.ok(dto.claims.every(c=>c.axes.releasePermission==='NOT_AUTHORIZED'&&c.interpretation===null));
  const h=await host(t),body=await (await h.post({input})).json();
- assert.equal(body.availability,'none_released');assert.equal(body.synthesis.availability,'withheld');
- assert.doesNotMatch(JSON.stringify(body),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_|APPLIES/);
+ assert.equal(body.availability,'released');assert.equal(body.synthesis.availability,'withheld');
+ assert.deepEqual(body.formations,{availability:'withheld',interpretation:null,method:'NONE'});
+ assert.deepEqual(body.synthesis,{availability:'withheld',interpretation:null,method:'NONE'});
+ assert.doesNotMatch(JSON.stringify(body),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_/);
 });
 test('real temporal API uses the pinned period boundary, preserves unknown/profile isolation and never promotes natal prose',async t=>{
  const h=await host(t,runtime),url=new URL('/api/interpretations/analyze',h.url);

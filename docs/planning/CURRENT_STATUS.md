@@ -6,7 +6,7 @@
 
 It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
-> **New product delivery order (2026-11-01):** M2 first *user-visible* V3 reading (Vũ Khúc / Thiên Di) → M3 Mệnh 14 major stars → 11 other palaces → M5/M6/M7. This replaces the M3-domain-adoption-first execution order, not the technical release requirements. On `main` there are still **0/4 released V3 units**. PR `claude/p0-first-v3-release` records a genuine registered AI approval of the corrected Vũ Khúc / Thiên Di digest `c9dfb285…` and makes it **1/4 released on merge** (the other 3 stay withheld); merging that PR is the publication act. Previous figures below are scoped evidence at their recorded SHAs, not fresh runs on this update. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
+> **Post-merge product baseline (2026-11-01):** `main` `77d177701838a17403b82dc969936e7708c8481b`, including #342–#345. V3 is **1/4 RELEASED**: Vũ Khúc / Thiên Di, digest `c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95`; the other three remain WITHHELD. The committed artifact, registered review and runtime agree. General knowledge remains 1/14; legacy contextual 0/161; supporting 0/12. The chart collection and selected-star inspector share released P2 data; formation/synthesis prose stays withheld and computed-period context is explicitly natal, not temporal interpretation. Mệnh waves remain private with 0/14 stars publicly released at Mệnh. #344 adds private arbitrary-chart cross-registry cell evaluation, not a public wave release. Historical measurements below retain their original SHA and are superseded where this current statement differs. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
 
 **Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
 
@@ -39,25 +39,25 @@ It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md),
 
 ### Public interpretation
 
-Unchanged since 2026-10-29. All three builders pass `--check` on `351d146a`.
+All three release builders pass `--check` on integrated `77d17770` (2026-11-01).
 
 - **1** of 14 general major-star records is released: `tu_vi` (`backend/src/knowledge/stars/star-release.v2.json`).
-- Nothing else is released:
+- Other libraries:
 
 | Library | Released |
 | --- | --- |
 | Supporting-star records | 0 of 12 |
 | Contextual star-in-palace records | 0 of 161 |
-| V3 units | 0 of 4 (all `AI_NO_DECISION`) |
+| V3 units | 1 of 4 (Vũ Khúc / Thiên Di); other 3 `AI_NO_DECISION` |
 | Formation prose | none |
 | Synthesis | none |
 | Fortune meaning | none |
 
 ### Recorded AI review decisions
 
-- Three in total, all for `tu_vi`: two rejections, then one approval at digest `bac0934f…`.
+- The general library has three decisions for `tu_vi`: two rejections, then one approval at digest `bac0934f…`.
 - The approval's provenance text says that no API request id was recorded. `docs/tuvi/RELEASE_GOVERNANCE_V2.md:185` requires one. The validator accepts any non-empty text (`aiReleasePolicy.js:452,512`).
-- The V3 ledger has `aiVerification: []` for all 4 records.
+- The V3 ledger has a registered AI approval for the exact Vũ Khúc / Thiên Di digest above. The other three records have no decision.
 
 ### Reviewers
 
@@ -119,7 +119,7 @@ Unchanged since 2026-10-29. All three builders pass `--check` on `351d146a`.
 | F-16 | General 14 major-star knowledge | `PARTIAL` (1/14 public) | `backend/src/knowledge/stars/starReleaseV2.js` | Release tests; 1 AI approval | Provenance gap on the live release | M1 decision | M1 |
 | F-17 | Supporting-star knowledge (12) | `BLOCKED` | `supporting-star-release.v1.json` | — | 0 reviews | — | — |
 | F-18 | Contextual star-in-palace V2 (161) | `BLOCKED` | `backend/src/knowledge/contextualRelease/` | — | 0/161 reviewed | — | Superseded in priority by V3 |
-| F-19 | V3 P2 star-in-palace units | Public and P4: `PARTIAL` (Ref001 only). Mệnh waves: `PRIVATE`. | Ref001: 119 units, 14 cells; the public executor loads the Ref001 packet (`v3Execution.js:4,11`, `palaceDossiers.js:6,15`). Mệnh Wave 1 (104 units) and Wave 2 (209 units) are compiled into private registries, 303 compiled ([Wave 1](../engineering/M3_WAVE1_INTEGRATION_HANDOFF.md), [Wave 2](../engineering/M3_WAVE2_INTEGRATION_HANDOFF.md)). | **1,437 engine-cast** witness observations on 496 charts, all passing. Gate closed: 17 units verified with positive and negative witnesses, 3 partial ([runtime metrics](../engineering/M3_DOMAIN_CONTRACT_RUNTIME.md#metrics-actual-evaluation)). | The 168-cell ledger is not regenerated for the waves. Positive authority is closed for most wave units. No route uses the waves. | D-1, D-3, D-8, D-8a (AI-recommended) | M3 |
+| F-19 | V3 P2 star-in-palace units | Public `PARTIAL`: 1/4 candidates. Mệnh waves `PRIVATE`. | Public four-candidate executor handles arbitrary birth inputs; #344 adds private cross-registry per-cell evaluation. Wave compilation remains 303/313; no public wave route. | API/UI tests exercise the committed Vũ Khúc / Thiên Di release. Earlier gate-closed wave metrics: 17 verified, 3 partial on 496 engine casts ([runtime metrics](../engineering/M3_DOMAIN_CONTRACT_RUNTIME.md#metrics-actual-evaluation)). | Version 2 cell ledger merged in #343, but its eight files lack freeze pins and its release snapshot predates #345. No Mệnh release. | Relevant D-1/D-3/D-8/D-8a scopes remain unadopted | Source/editorial next Mệnh reading; repair integrity pins separately |
 | F-20 | Conditional predicates | `PRIVATE` (substitutes) / `NOT_STARTED` (named) | No named `solo_host`, `day_night_birth`, `brightness_any_palace` or `vo_chinh_dieu` operator (`M3_PREDICATE_READINESS.md:14`). Gated substitutes exist: exact `host_stars`, DN-AGREE/1, D8A-SOLO, inert `d5VoChinhDieu.js`. | Tests | NEEDS_PREDICATE units return `PREDICATE_UNSUPPORTED` (9 in Wave 1, 16 in Wave 2) | D-8, D-8a, D-5 | M3 |
 | F-21 | Rule E peers | `DONE` (same-palace scope); cross-registry `PRIVATE` | `interpretationV3/peers.js`, `applicability.js`; `crossWave.js` evaluates 610 handles by relation component ([benchmark](../engineering/M3_CROSS_WAVE_BENCHMARK.md)) | 496-cast partition independence | 0 pinned cross-registry relations; cross-palace semantics not explicit | — | M5 |
 | F-22 | Palace synthesis and vô chính diệu | `PARTIAL` (dossier only) + `PRIVATE` evidence | `interpretationV3/palaceDossiers.js` (`method:'NONE'`). Private M6 evidence `/1` and successor `/2` (774 references); unified evidence `/1` and `/2` (`backend/private/unifiedEvidenceV2/`); inert D-2/D-4/D-5 modules (`domainContracts/d245Contracts.js`). All `method: NONE`, `WITHHELD`, unwired. | Successor verification ([audit](../engineering/audits/M6_SUCCESSOR_VERIFICATION_2026-10-31.md)) | No reading; Huynh Đệ has 0 Ref001 units | **D-4, D-5** (recommended, not adopted) | M6 |
@@ -167,8 +167,8 @@ These documents keep their wording; this file wins.
 | Wave units verified with an engine-cast positive and negative witness, gate closed | 303 compiled | **17** (3 partial) |
 | The same under **simulated** decisions (test-only, never adoption) | 303 | 46 (53 with simulated R6 profile approval) |
 | Owner decisions adopted since the 2026-10-29 baseline | pending M1, research and domain decisions | **1**: R-1, research CI, `OWNER_IDENTITY_UNVERIFIABLE` until OA-0/OA-1. Domain decisions: **0**. Earlier standing decisions (OD-IR-01, OD-REL-01..04, OD-P2-01..04, OD-P7-T01-SCOPE-01) are unchanged. |
-| Digests with a recorded registered review | candidates per library | 1/14 general; 0 elsewhere |
-| Released records | per artifact | 1/14, 0/12, 0/161, 0/4 (V3 becomes 1/4 when the P0 release PR merges) |
+| Digests with a recorded registered review | candidates per library at `77d17770` | 1/14 general; 1/4 V3; 0 contextual/supporting |
+| Released records | per artifact at `77d17770` | 1/14, 0/12, 0/161, 1/4 V3 |
 | User value: share of random charts with ≥ 1 released applicable Mệnh reading | N sampled charts | ≈ 0 (no harness yet) |
 | Operations: hosted CI PASS on the `main` head | — | none since 2026-10-25 |
 | Production readiness | — | Not ready (no hosted CI, no staging, OD-CHART open) |

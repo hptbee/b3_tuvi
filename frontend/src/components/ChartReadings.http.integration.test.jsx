@@ -1,6 +1,6 @@
 /* global Buffer */
 // Actual mounted HTTP -> strict public client -> chart/selected-star/time UI.
-// The host uses isolated SYNTHETIC approvals; committed publication remains unchanged.
+// Canonical committed release, without synthetic approvals or publication changes.
 import {beforeAll,afterAll,it,expect,vi} from 'vitest';
 import {cleanup,render,screen,within,waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -13,7 +13,7 @@ import {TIME_TEXT} from '../tuvi/vocabulary';
 let child,host;
 beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{
-  child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
+  child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
   const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},30000);
   child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Fixture host exit ${code}`));});
  });
@@ -30,8 +30,9 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
    });request.on('error',reject);request.end(options.body);
   });
  });
- expect(host.realReleased).toBe(0);expect(host.fixtureReleased).toBe(4);
- const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.chart} userInfo={{...host.input,name:'SYN_PRIVATE_NAME'}}/>);
+ expect(host.realReleased).toBe(1);
+ const input=host.cases.find(c=>c.id==='positive-that-sat').input;
+ const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument());
  await user.selectOptions(within(panel).getByRole('combobox',{name:'Cung đang đọc'}),'thien_di');
