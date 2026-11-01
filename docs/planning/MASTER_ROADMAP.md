@@ -1,338 +1,177 @@
 # Tử Vi master roadmap
 
-**Status:** canonical execution roadmap.
+**Status:** canonical product execution roadmap. **Product-first rebaseline:** 2026-11-01, based on \`main\` \`6b286d24017a20eb80329173845ef3ab52e706d4\` (#341).
+**Owner direction:** Deliver source-grounded **V3 readings that users can actually see on real charts**, then expand coverage. Do not optimize PR counts, evidence documents, internal adapters or governance ceremonies as substitutes for product delivery.
 
-> **ACTIVE OWNER PRIORITY (2026-11-01; supersedes older milestone dependencies): M0 and M1 are DEFERRED / SKIPPED.** Do not schedule their tasks, demand Owner signing or OA-0/OA-1, require hosted Actions, or block M2/M3 on M0/M1. Follow [AGENTS.md](../../AGENTS.md#active-roadmap-priority--m0m1-skipped-owner-directive-2026-11-01). The old M0/M1 descriptions below are historical backlog, not current gates. The scoped no-signature decision-record runtime supports future adoption; accepted pins and a maintainer-selected main base are still required before activating any decision. Continue explicit owner written decisions, source/digest checks, relevant unit/integration tests, independent review, and release withholding until legitimate approval.
-
-- **Rebaselined:** 2026-10-31 at `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (after #334). Evidence: [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md).
-- **Previous baseline:** 2026-10-29 at `26a84933`, with review corrections at `3f9f01a4` ([cleanup report §6](../engineering/audits/DOCUMENTATION_CLEANUP_REPORT.md#6-independent-review-and-reconciliation)). The milestone task text below is kept from that baseline. The state table in §3 and each milestone's **State** line are what is current.
-- Numerology is excluded.
-
-**Where to find other things:**
-- **Current state of each feature:** [CURRENT_STATUS.md](CURRENT_STATUS.md). This file says only what to do next.
-- **Phase definitions and acceptance criteria (V3-P0…V3-P7):** [TUVI_INTERPRETATION_ROADMAP_V3.md](TUVI_INTERPRETATION_ROADMAP_V3.md). That file's owner decision OD-IR-01 (interpretation-first, with Claude as domain owner and Codex as engineering owner) is **unchanged**. This roadmap orders the work across those phases and adds the operational and governance milestones they depend on. Where the two seem to differ, the V3 phase dependencies win unless the owner records an exception.
-- **Research method:** [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md).
-- **Evidence for this rebaseline:**
-  - [ROADMAP_REBASELINE_AUDIT.md](../engineering/audits/ROADMAP_REBASELINE_AUDIT.md);
-  - the [Claude feature audit](../engineering/audits/B3_TUVI_FEATURE_AUDIT_CLAUDE_2026-10-29.md);
-  - the [owner-supplied audit comparison (V4)](../engineering/audits/B3_TUVI_AUDIT_COMPARISON_V4_2026-10-29.md).
-
-**Not authority:** this roadmap is not an owner decision, an editorial approval, expert verification or release permission. Every release gate in [RELEASE_GOVERNANCE_V2](../tuvi/RELEASE_GOVERNANCE_V2.md) and every open owner decision stays in force.
+- **M0 and M1:** DEFERRED; never prerequisites for active M2/M3 work. No Owner keys, signed commits, OA-0/OA-1, or hosted Actions requirements. The original engineering/governance history remains in [CURRENT_STATUS](CURRENT_STATUS.md) and [status rebaseline audit](../engineering/audits/STATUS_REBASELINE_2026-11.md); deferred does not mean passed.
+- **Interpretation phase requirements:** [TUVI_INTERPRETATION_ROADMAP_V3](TUVI_INTERPRETATION_ROADMAP_V3.md) remains the hash-pinned source for P0–P7 definitions/acceptance; do **not** edit or re-hash it just to change execution priority. This plan controls the active delivery order, not classical/source facts or release authorization.
+- **Other sources of truth:** [current evidence/status](CURRENT_STATUS.md), [release governance](../tuvi/RELEASE_GOVERNANCE_V2.md), [editorial policy](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md), [M3 domain runtime](../engineering/M3_DOMAIN_CONTRACT_RUNTIME.md), [test strategy](../engineering/quality/TEST_STRATEGY.md).
+- A merged PR, PASS test, authored unit, engine-cast match, accepted domain decision and public \`RELEASED\` reading are distinct states. Never promote one to another without evidence.
 
 ## 1. Where the product stands
 
-**The product is an accurate chart with an almost empty public interpretive layer.** Behind it sits a large private, unwired evidence stack whose authority is closed.
+**Engineering foundation is mature; public V3 value is not.** The next success metric is a visible, correct, narrowly scoped V3 reading for a matching server-cast chart.
 
-| Layer | State |
-| --- | --- |
-| Calculation (calendar, chart, stars, time overlays) | Mature and well tested. Calendar-uncertainty guards are in place (M4). |
-| Public interpretation | **1** general star record (`tu_vi`) |
-| Withheld | 13 general major-star records, 12 supporting-star records, 161 contextual records, 4 V3 units |
-| Public V3 interpretation engine | **Reference Chart 001 only**: 119 units touching 14 of the 168 star × palace cells |
-| Private M3 Mệnh registries | 313 units (303 compiled) with 1,437 engine-cast witnesses. Positive authority is closed; no route uses them. |
-| Private M5 and M6 stacks | `formationsV3`, the P3 adapter, M6 evidence `/1` and `/2`, unified evidence `/1` and `/2`. All unwired, `method: NONE`, `WITHHELD`. |
-| Owner decisions adopted since 2026-10-29 | R-1 (research CI EOL) only; GitHub attribution is an audit trail, not independent human authentication. **0** domain decisions. Earlier standing decisions (OD-IR-01, OD-REL, OD-P2, T01 scope) are unchanged. |
+| Product metric | Verified starting point | Important interpretation |
+| --- | ---: | --- |
+| General main-star knowledge released | 1/14 (\`tu_vi\`) | Different from V3 star-in-palace reading |
+| Contextual and supporting readings released | 0/161 contextual; 0/12 supporting | Not user-visible contextual coverage |
+| V3 candidates released | **0/4** | The first V3 release is still to be delivered |
+| Cells with authored interpretation units | **27/168** | 141 of 168 cells have no authored units; ledger predates Mệnh waves |
+| M3 registered / compiled private units | 313 / 303 | Focused on 14 Mệnh stars; compilation is not applicability or publication |
+| M3 verified in actual gate-closed tests | 17/303 compiled (3 partial) | Simulated adoption is not actual verification |
+| Source passages located | 167/168 | Passage location is not authored/released coverage |
+| Domain decisions adopted | 0 (D-8, D-8a, D-1/D-6, D-3) | #341 made no-signing adoption technically possible, **not** adopted |
+| M5/M6 and Unified V2 | private/unwired | No public synthesis delivery |
 
-**Hosted CI is not running.** GitHub Actions is disabled for the repository. Details are in [CURRENT_STATUS §1](CURRENT_STATUS.md#1-headline-facts).
+These are separate denominators and evidence snapshots, not an additive project-completion percentage. Any future report must state the exact SHA and measurement cohort. The latest #341 QA covered 282 registered backend files across documented local runs; **it was not one clean canonical run**.
 
 ## 2. Priority classes
 
-The classes are named **PRI-0…PRI-3** so they are not confused with the V3 phases (V3-P0…V3-P7).
-
-| Class | Meaning |
+| Priority | Outcome, not architecture |
 | --- | --- |
-| **PRI-0 blocker** | Without it, no claim about the product can be trusted |
-| **PRI-1 essential** | Required for a reliable, source-grounded reading for real users |
-| **PRI-2 improvement** | Broadens coverage and quality after PRI-1 |
-| **PRI-3 optional** | Nice to have |
+| **P0 — V3 vertical slice** | A user with an eligible real chart selects a star and sees one genuinely \`RELEASED\`, source-grounded contextual reading; nonmatching/uncertain charts are safely handled |
+| **P1 — Mệnh 14 stars** | Source-reviewed, executable and incrementally releasable star-in-Mệnh coverage on arbitrary server-cast charts |
+| **P2 — 11 remaining palaces** | Reuse the same P2 engine and authored per-cell rules; extend actual user-visible coverage |
+| **P3 — Synthesis and temporal** | Integrate relevant M5/M6/M7 functionality after corresponding P2 evidence, no premature new adapters |
+| **DEFERRED — M0/M1** | Historical tasks retained, never used to block these deliveries |
 
-Correctness and governance integrity come before any feature expansion. Record counts are never a goal.
+**Do not** start more broad architecture, generic evidence pipelines, M6/Unified V3, new governance waves, full-repository reviews or docs-only sprints unless a specific failing acceptance test proves they are necessary to ship the next reading. Engineering work must close an actual scoped blocker.
 
 ## 3. Milestones
 
-**Lanes:**
-
-| Lane | Who |
-| --- | --- |
-| **ENG** | Engineering. Codex is the engineering owner (OD-IR-01). Another session does ENG work only when the owner assigns it. |
-| **DOM** | Claude domain research |
-| **GOV** | Governance and audit |
-| **OWN** | Product Owner |
-| **ADMIN** | Repository administrator |
-
-A milestone with several lanes can run them in parallel only where §4 shows no dependency.
-
-**Milestone state at `351d146a` (2026-10-31).** Evidence per row is in [STATUS_REBASELINE_2026-11 §4](../engineering/audits/STATUS_REBASELINE_2026-11.md#4-milestones-m0m8).
-
-| Milestone | State | Done | Remaining gate |
-| --- | --- | --- | --- |
-| M0 | `DEFERRED` (Owner directive 2026-11-01) | Historical implementation/QA evidence retained | No active milestone; hosted Actions not a blocker |
-| M1 | `DEFERRED` (Owner directive 2026-11-01) | Historical governance tooling retained | No M1 adoption, OA-0/OA-1, signing or attestation prerequisite |
-| M2 | `PARTIAL` (0 V3 releases; no M0/M1 dependency) | Engine-cast fixtures, calendar gate and privacy groundwork | Editorial/source review, digest-bound permission, actual release regression and scoped Owner decision |
-| M3 | `PARTIAL` (private) | Ledger (task 1). Mệnh units for all 14 stars (task 2, Mệnh only). Per-cell corpus indexing (task 3, partly; the public path is still Ref001). Gated predicate substitutes (task 4, partly). | Domain-decision adoption; trusted base; wire the per-cell corpus; ledger regeneration; the other 11 palaces |
-| M4 | `DONE` (engineering) | Tasks 1–5 | Residual: unplaced Thiên Vu, Thiên Nguyệt, Âm Sát; owner confirmation of OD-CALC-LH-01 |
-| M5 | `PARTIAL` (private) | `formationsV3` engine; unwired P3 adapter; real-chart witnesses | D-2 adoption; FD-03 and FD-05 positives; explicit cross-palace Rule E |
-| M6 | `PARTIAL` (private) | M6 evidence `/1` and `/2`; unified evidence `/1` and `/2`; inert D-4/D-5 modules | D-4 and D-5 adoption; Thân cư / Chủ Mệnh units; versioned `score` removal |
-| M7 | `PARTIAL` | Contract readiness and verification; natal guard; private Tết helper | Owner contract adoption; Rule E (`BLOCKED_BY_M3_M5`) |
-| M8 | `PARTIAL` | Smoke and sentinel coverage for the 3 routes (local only) | OD-CHART; staging; proxy identity; deploy and rollback; birth data out of the URL; axe and contrast |
+| Milestone | Active state | Near-term expected product output |
+| --- | --- | --- |
+| M0 | **DEFERRED** | None |
+| M1 | **DEFERRED** | None |
+| **M2** | **P0 FIRST**; 0/4 V3 released | One governed V3 star-in-palace reading on the UI |
+| **M3** | **P1**; private Mệnh waves exist | 14 major stars at Mệnh, then 11 other palaces, each with truthful applicability and release state |
+| M4 | DONE (engineering scope) | Reuse existing calendar-certainty guard |
+| M5 | LATER | Formations only when backed by released source-bound P2 results |
+| M6 | LATER | Palace/whole-chart synthesis after relevant star coverage |
+| M7 | LATER | Time-dependent interpretation after applicable prerequisites |
+| M8 | SCOPED | Production/privacy/UX fixes needed by the actual vertical slice; broad deployment roadmap later |
 
 ### M0 — Evidence-producing CI (PRI-0, first)
 
-> **DEFERRED by Owner, 2026-11-01.** Everything in this milestone subsection is retained for history/reference only and must not be treated as the next sprint, an Owner action or a prerequisite to another milestone.
-
-
-- **State (2026-10-31):** tasks 3 and 4 are done (#265/#266, #304). Actions is still `enabled:false`; 23 dispatch runs are queued; the last completed run was 2026-10-25. Tasks 1 and 2 remain.
-
-- **Diagnosis (2026-10-29):** GitHub Actions is **disabled** for the repository. `GET /repos/hptbee/b3_tuvi/actions/permissions` returns `{"enabled": false}`, and there are 0 self-hosted runners.
-  - This explains why no push run has existed since 2026-10-25, and why `workflow_dispatch` runs sit queued (22 then; 23 on 2026-10-31).
-  - It is not a defect in the repository's code. The repository is private, so hosted minutes and billing apply once Actions is re-enabled.
-- **Tasks:**
-  1. **ADMIN:** re-enable Actions (Settings → Actions → General → allow actions and reusable workflows). Check the account's Actions minutes and spending limit. Cancel the stale queued dispatch runs (23 on 2026-10-31).
-  2. **ENG:** run the full pipeline on the current `main` head and record the run id.
-  3. **(Done: #265/#266.)** **ENG:** fix the Windows-only `check-star-ledger` failure **in the checker's reader**.
-     - At 2026-10-29, the checker passed raw bytes to `readV3Inputs` (`scripts/release/check-star-ledger.mjs:383`), while the builder LF-normalizes (`backend/scripts/buildV3Release.mjs` `readV3Text`). The committed bytes are already LF.
-     - No `.gitattributes` change and no re-hashing.
-  4. **(Done: #304, which derives image scope from Docker `COPY`.)** **ENG:** align `.github/scripts/ci-scope.mjs` `RUNTIME_KNOWLEDGE` with the files that `deploy/backend.Dockerfile:49-53` copies into the image, with a test that derives one from the other. Today some baked-in files can skip the image job.
-- **Tests:** existing jobs only. No gate may be weakened or skipped. The CRLF fix needs a CRLF-injecting reader test plus a local Windows reproduction, because hosted `check-star-ledger` runs on Ubuntu only (`ci.yml:107-110`).
-- **Done when:** a completed hosted PASS exists on the exact `main` head. Queued never counts as passed.
+**DEFERRED — historical heading preserved for existing links.** Hosted GitHub Actions, quota, workflow wiring and other M0 work are not requirements for this active roadmap. Report local checks honestly; do not claim hosted PASS.
 
 ### M1 — Governance integrity (PRI-0)
 
-> **DEFERRED by Owner, 2026-11-01.** Everything in this milestone subsection is retained for history/reference only and must not be treated as the next sprint, an Owner action or a prerequisite to another milestone.
-
-
-- **State (2026-10-31):**
-  - Tasks 2 (#265/#267) and 3 (#264/#269) are done.
-  - Task 1 has gone through options, closure, attestation, a revision 3.1 package and final recommendations (`OD_M1_FINAL_DECISIONS.md`, `RECOMMENDED_PENDING_OWNER_ADOPTION`). Nothing is adopted, and the policy is still `b3-release-policy/3`.
-  - The final recommendations add OA-0 (separate agent credentials) and OA-1 (owner-signed decisions) as preconditions for any adoption. Today agents act through the owner's credentials (`OD_M1_FINAL_DECISIONS.md:29,41`). Per the rebaseline brief (not otherwise recorded in the repository), the owner's signing key also sits in the agents' Windows account.
-  - OA-1 verifier tooling is built (`scripts/trust/`). E-2 (validators run base code) is not wired into CI.
-  - Task 4 is open.
-- **Tasks:**
-  1. **OWN + GOV: decide the provenance gap.**
-     - The gap: `RELEASE_GOVERNANCE_V2.md:185` requires an API request id, but `aiReleasePolicy.js` accepts any non-blank text (the validator is shared by contextual and V3 policy). The one live release (`tu_vi-bac0934f590e.json`) states it has no request id. It also says the field was filled in by the lead after the review, and discloses reviewer contamination.
-     - **"Enforce as written" would block every future Claude Code approval,** because sessions cannot obtain a request id. So M2 can proceed only if the rule is amended or an obtainable evidence type is defined.
-     - **What happens to `tu_vi`:** reports are immutable and the ledger is append-only, so any withdrawal is a governed change that regenerates `star-release.v2.json`.
-     - Never back-fill ids. Never revoke history silently.
-     - **GOV prepares** the evidence pack and options brief.
-  2. **(Done: #265/#267.)** **ENG: per-record V3 superseded digests.** At 2026-10-29, `scripts/release/check-star-ledger.mjs:386` bound them all to `V3_LIBRARY.starIds[0]`, and `applyV3Revisions` (`backend/src/knowledge/v3Release/v3Revisions.js:7`) returns a flat Set. Return a per-record map from the shared function, and update `buildV3Release.mjs` and the checker. Add regressions for a first item, a non-first item and two concurrent revisions. This blocks M2.
-  3. **(Done: #264/#269; now `v3Runtime.js:50`.)** **ENG: gateway fails closed on more than one match** (2026-10-29: `v3Runtime.js:30`, `matches[0]`). It is latent, because the four records are in distinct cells, but cheap hardening. Multi-result output needs a versioned contract.
-  4. **OWN: correction path for approved-but-flawed text** that was never recorded (Thiên Tướng / Quan Lộc). Never invent a rejection.
-- **Done when:** the written rule, report schema, validator and tests agree; the integrity regressions are green on hosted CI; nothing new is published.
+**DEFERRED — historical heading preserved for existing links.** No Owner keys/signatures, OA-0/OA-1 or M1 attestation revision adoption. Preserve actual source, editorial, digest, explicit decision and release-gate checks that apply directly to a reading; do not invent owner decisions.
 
 ### M2 — One governed V3 release (PRI-1)
 
-- **Active priority (Owner directive 2026-11-01):** Step 1 is implemented (#272, #274). Zero releases remain. The M1 dependency is retired; progress on the candidate through source/editorial review and applicable tests without waiting for M0/M1. Old M1-dependent detailed sequence below is historical and must be revised before executable publication.
-- **Scope:** **one** star-in-palace unit, released per record under `b3-release-policy/3`.
-  - This is not a claim that the V3-P2 layer gate (acceptance criteria 1 and 3) is met. If the owner reads V3-P6 ("publication never runs ahead of its layer") as layer-wide, M2 waits for M3.
-- **Candidate:** Vũ Khúc / Thiên Di, only if its provenance meets M1.
-- **Release happens automatically** once an approval is recorded and the builder runs (OD-REL-02), so the order matters:
-  1. **Prerequisite PR (0 releases).** It must add:
-     - engine-cast positive, negative and unknown fixtures for the unit;
-     - a calendar-uncertainty gate in the V3 gateway, with an "uncertain date → not_evaluable" fixture (M4 task 5);
-     - UI and privacy regression.
-  2. **Genuine Sprint AB/AC rejections, recorded only when admissible.** "Admissible" means the profile was registered before the decision and the transcripts and hashes are reconciled.
-  3. **A source-faithful revision under a new digest.**
-  4. **A fresh review in a separate session**, using the registered `claude-opus-editorial` profile, or `claude-fable-escalation` only on documented escalation. No new reviewer profile. GPT reviewers stay `NOT_APPROVED`.
-  5. **The approval-recording PR on its own.** It carries:
-     - builder `--write` then `--check`;
-     - the printed `WARNING … is RELEASED` line;
-     - the artifact diff;
-     - exact-head hosted CI.
+**First vertical slice: \`P2:vu_khuc:thien_di:2\` — Vũ Khúc / Thiên Di.** The existing source clause is qualified by **Thất Sát OR Phá Quân** as a co-host and has an adverse meaning. Preserve the disjunction, polarity and every actual source condition. This is one *unit*, never a complete Thiên Di reading.
 
-     The owner checks the provenance before merge (`RELEASE_GOVERNANCE_V2.md:185`).
-- **Do not:**
-  - release all four units;
-  - imply a full palace reading;
-  - drop disjunctive or adverse qualifications;
-  - publish text that contains internal vocabulary (MIXED, "hồ sơ", "đơn vị nguồn").
-- **Human review is not a release gate** (OD-REL-01). Consider a second unit only after the first has been observed working.
-- **Done when:** the reading appears only for matching server-cast charts with certain calendar dates; private source, AST and reviewer data are never exposed; every other unit stays withheld.
+**Work backwards from the observable user journey:**
+1. **Chart and UI contract:** use a real server-cast eligible chart and a nonmatching/uncertain fixture. Trace chart → V3 matcher → release state → API DTO → star selection UI. Identify the smallest actual code gap. UI must show only \`RELEASED\` content for the **function palace**, not an unrelated general-star fallback. No private packet, AST, reviewer transcript, internal scores or birth information in URLs.
+2. **Content/review gap:** check the current candidate digest, source evidence, rights/source-authentication disclosure, prior rejection history and published policy. Make the minimal source-faithful Vietnamese editorial revision if necessary, register a *new digest*, and obtain a genuine fresh review from the existing registered editorial profile. Never fabricate request IDs, reviewers, rejections or approval evidence. Previous approval cannot be reused for changed bytes.
+3. **Release boundary:** obtain the exact scoped authorization and apply the existing release ledger/builder only when its requirements are legitimately met. A builder can publish as soon as an approval is recorded, so verify diffs and other candidates **before** recording. Do not bypass a failing release validator; implement a narrow, reviewed compatibility fix only for a demonstrated mismatch with the current Owner instruction. M0/M1 ceremonies are not prerequisites; *real* editorial and privacy release checks remain.
+4. **Product acceptance:** for a matching server-cast chart with certain calendar, selecting Vũ Khúc in Thiên Di visibly displays this released reading and its necessary conditions/cautions; nonmatching charts show no false match; uncertain dates return \`not_evaluable\`; the 3 other V3 candidates remain WITHHELD; UI/API leak tests pass. Capture the actual UI/API result at exact SHA and release artifact status.
+
+**Sequencing question:** V3-P6 is incremental per layer. If the narrower one-unit publication conflicts with an unambiguous current P2 layer-wide constraint, surface that **one** concrete Owner ruling instead of silently bypassing the condition, and continue preparing the fully tested withheld vertical slice. Do not turn this into an M1 governance program.
+
+**DoD:** one *actual*, visible, correctly scoped V3 contextual reading, confirmed by API/component and engine-cast fixtures, with genuine \`RELEASED\` artifact; if authorization is missing, explicitly report the singular release blocker and \`0/4\` — a private preview does not count.
 
 ### M3 — Per-cell P2 coverage (PRI-1; critical path for user value)
 
-- **State (2026-10-31):**
-  - Task 1 is done: ledger #268, disputes #276. It is frozen before the waves.
-  - Task 2 is done for Mệnh: Wave 1 (#278, #280, #298) and Wave 2 (#293, #297, #307, #309) give 313 units and 303 compiled, all private.
-  - Task 3 is partly done (#273, #286): the corpus is indexed per cell, but the public and P4 path still seeds Ref001.
-  - Task 4: no named predicate is enabled. Gated substitutes and domain decision contracts exist (#313, #322, #325, #329); they are AI-recommended and not adopted.
-  - Engine-cast witnesses: 1,437. Gate-closed verified units: 17 of 303.
-- **Why:** P2 acceptance (1) and (3) are unmet (`TUVI_INTERPRETATION_ROADMAP_V3.md`).
-  - At 2026-10-29, the runtime was locked to 119 Ref001 units (`palaceDossiers.js:26`).
-  - At 2026-10-29, 39 of 119 units had positive and negative evidence only when the Ref001 baseline was counted, and **none** had an engine-cast positive and negative witness. For the current wave figures, see the State line.
-  - 167/168 cells have *located passages* (`docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json`), but that is a text-location metric, not interpretation coverage.
-- **Tasks:**
-  1. **DOM + GOV:** a 168-cell coverage ledger that records, per cell and condition, `SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / DISPUTED / NO_SOURCE / UNRESOLVED / RELEASED`. No new meanings are written.
-  2. **DOM:** author units **per cell**, not per chart, for one palace across all 14 stars. Mệnh first.
-  3. **ENG:** remove the Ref001 hard-wiring from P2/P4 so any chart is evaluated against the per-cell corpus.
-  4. **ENG + DOM:** add typed predicates only where located clauses require them: `solo_host`, `day_night_birth`, `brightness_any_palace`, `vo_chinh_dieu` (5 Ref001 NEEDS_PREDICATE units at 2026-10-29; the waves add 9 + 16).
-- **Tests:** unit tests per predicate with positive, negative and unknown cases; engine-cast witnesses for every new unit; the existing applicability regressions.
-- **Done when:** every cell has a truthful state with an evidence pointer; every unit has engine-cast positive and negative witnesses; P2 runs on arbitrary charts. **168 tracked cells is not 168 readings.**
+**Stage 1 — Mệnh (14 major stars):** reuse the 313 authored/303 compiled private units, classify disputed or non-executable items, and resolve only domain choices required by the next independently verified reading (D-8/D-8a first when relevant; D-1/D-6 brightness and D-3 Tứ Hóa only if a selected unit needs them). #341 provides unsigned, pinned decision-record runtime; its canonical adoption pins are still empty. An AI recommendation/proposed JSON never auto-adopts.
+
+**Stage 2 — arbitrary-chart P2/P4:** remove the Ref001-only runtime path with a small tested change. Build exact engine-cast positive, negative, unknown/contested fixtures; track missing witnesses without pretending all 303 units are verified. Re-run actual witness metrics after genuinely accepted domain decisions; simulation counts remain separate.
+
+**Stage 3 — remaining 11 palaces:** regenerate the 168-cell evidence ledger and author/review/release by priority of user-visible gaps, not by batch PR count. Each cell tracks \`SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED\`. The target is eventually all 168 cells covered truthfully, **not** 168 fabricated releases. Retain explicit uncertainty and school/profile attribution.
+
+**DoD per delivered cohort:** matching and nonmatching real charts work on the supported pathway; released units are user-visible, while unreviewed/contested units are withheld or labelled per the existing policy. Report **star/Mệnh coverage, cell coverage, applicable-chart coverage and published reading coverage separately**.
 
 ### M4 — Calendar and time correctness (PRI-1; parallel with M3, prerequisite to M2 and M7)
 
-**State (2026-10-31): engineering tasks done.**
-- Tasks 1, 2 and 5 landed in #270: overlay `b3.time-overlay/2`, T01 natal guard, V3 gateway `COMPUTED` gate.
-- Task 3 landed in #279.
-- Task 4 landed in #282: 17 stars against a source oracle.
-- Lưu Hà default (#281) is AI-recorded.
-
-1. **ENG: public overlay disclosure.** Propagate calendar `BOUNDARY_UNCERTAIN` into the public `/analyze` Đại/Tiểu hạn overlay (`backend/src/time/timeEngine.js`), and disclose it on the chart.
-   - The V3 temporal DTO already closes these (`timeContext.js:324-325`); the public overlay does not.
-   - This is a **versioned API contract change** (`PUBLIC_API_CONTRACT_V1.md` §11.5).
-   - Tests: contract and component tests for a flagged date and an unflagged date. Browser E2E only for the disclosure.
-2. **ENG: T01 readiness on uncertain natal dates.** Close T01 readiness and evaluation on uncertain natal dates **inside the T01 readiness and evaluator path** (`interpretationV3/temporalClauseReadiness.js:19,28`).
-   - Do not change the view-year public capability at `timeContext.js:338`; that would be a separate contract change.
-   - Fixtures: 1967-07-20, 2031-05-01, 2054-05-20 and near-Tết dates.
-3. **DOM: check the page image for annual Nguyệt Đức** (`backend/src/time/thienDuc.js:47`; transcription `月德星從子上起子`). It currently equals Thái Tuế, while natal Nguyệt Đức starts from Tị. Treat it as a hypothesis until checked; no silent formula change. **Done 2026-10-29:** the Ming print (内閣文庫 子060-0001, 卷三, frame 79) reads 子, so the code is faithful: `VERIFIED_CORRECT`. A 巳 start appears in one modern web text with an ambiguous year operand and is recorded as an unverified possible variant. No formula change; serving another school would need an owner decision. See `docs/knowledge/research/m4-annual-nguyet-duc-verification/VERIFICATION.json`.
-4. **(Done: #282, 17 stars.)** **ENG: independent assertions** for the roughly 15 supporting stars that have no test (see [CURRENT_STATUS F-05](CURRENT_STATUS.md)).
-5. **ENG: V3 gateway calendar-uncertainty gate.** Fail closed (`not_evaluable`) for boundary-uncertain birth dates. **(Done: #270, `v3Runtime.js:43`.)** This is required before M2.
-- **Done when:** fixtures prove that every uncertain date is disclosed or closed, and the new star assertions come from an oracle that is not the engine's own tables.
+Engineering scope complete. Reuse \`b3.time-overlay/2\` and \`COMPUTED\` gating. Preserve disclosure of supported dates, historical calendar uncertainty and unplaced/ambiguous supporting stars; address a residual only if it affects the selected product slice.
 
 ### M5 — Formations and interactions (PRI-2)
 
-- **State (2026-10-31):**
-  - Private and unwired: `formationsV3` with 7 definitions (#308); the P3 evidence adapter (#310, #311, #314); real-chart witnesses (#315); cross-wave Rule E (#318).
-  - The D-2 contract is recommended, not adopted (#320).
-  - Legacy P3 still forces UNRESOLVED.
-- **Prerequisites:** owner decision D-2, and M3's per-cell unit layer.
-- **Tasks:**
-  - **Integrate the formation passages already located** (handoff H-02). `docs/knowledge/combination-research.json` still records 24 SOURCE_LOCATED. The later full-knowledge audit reports 33 more located, so reconcile the two counts first.
-  - **Source-specify definitions and breaking conditions,** starting with the 14 AI_ACCEPTED formations. Breaking conditions are encoded for only 2 of 63 today.
-  - **Build an interpretive interaction evaluator only together with independent witnesses.** The relation geometry already exists (`backend/src/interpretation/pipeline.js:133-138`); the V3 P3 projections are reference-only.
-  - **Make Rule E cross-palace semantics explicit** (`applicability.js:317-318`).
-- **Done when:** every targeted formation binds to a source, its exact geometry and its qualifiers; a mismatch cannot become APPLIES.
+Existing private \`formationsV3\`/P3 adapter and source-bound witnesses remain available. Defer expansion until P2 content used by the formation is executable and reviewed. Preserve exact formation conditions and disagreements; do not silently upgrade structural applicability into interpretive prose.
 
 ### M6 — Palace and whole-chart synthesis (PRI-2)
 
-- **State (2026-10-31):**
-  - Private evidence only: M6 `/1` (#316), successor `/2` (#323), unified `/1` (#324) and `/2` (#330), and inert D-2/D-4/D-5 modules (#329). All are `method: NONE`, `WITHHELD` and unwired.
-  - D-4 and D-5 are recommended, not adopted (#320).
-  - `score: null` remains.
-- **Prerequisites:**
-  - owner decisions D-4 (method) and D-5 (VCD borrowing);
-  - M3's generalized unit layer;
-  - M5 (V3-P3), for any section that depends on interactions.
-- **Tasks:**
-  - A per-palace reading that traces sentence by sentence to units and discloses contradictions.
-  - Units for Thân cư Mệnh, Chủ Mệnh and Chủ Thân.
-  - Remove the latent `score: null` from the legacy public payload (`backend/src/interpretation/wholeChart.js:15`) in a versioned API change.
-  - No fate scores.
-- **Done when:** one palace's reading is fully traceable, unknowns stay unknown, and the dossiers stay `method: NONE` wherever sources are insufficient.
+Existing M6 evidence and Unified Evidence V2 are reusable private foundations. **No Unified V3 / new private adapter sprint now.** Start with a genuinely released, cited group of P2 readings; then integrate palace synthesis and whole chart without arithmetic net-polarity scores.
 
 ### M7 — Temporal T01 (PRI-2; separate track)
 
-Follows the five conditions of [OD-P7-T01-SCOPE-01](OD_P7_T01_SCOPE_DECISION.md).
-
-**State (2026-10-31):**
-- Readiness work: #283, #287, #289 and the private helpers in #288.
-- Independent contract verification: #299 (step 1's technical review, partly).
-- The contract is `PROPOSED_NOT_ADOPTED`, and execution is `DENIED`.
-- Step 2's natal guard is done (M4).
-
-1. Independent domain and technical review of the proposed contract (`temporalCanonicalProposal.js`), then **owner adoption** (condition 1). Adoption is separate from the scope confirmation recorded in #257.
-2. Verify the source, period, chart, revision, convention and context bindings, including M4 task 2's uncertainty guard (condition 2).
-3. Integrate with the canonical evaluator and Rule E (condition 3), as a private evaluator that stays DENIED for publication.
-4. Independent MATCH, NO_MATCH, missing/uncertain-operand and stale-profile regressions (condition 4).
-5. Separate governed editorial review **plus explicit owner publication authorization** (condition 5). **T01 never auto-publishes.**
-
-A public T01 reading also waits for the V3-P7 phase dependencies (P4/P5), unless the owner records an exception. No other D-7 scope (T02–T05) is activated by association.
+Keep readiness and research separately. Public time interpretations wait for the relevant source-bound P2/P4/P5 evidence and temporal contract; not an M0/M1 ceremony.
 
 ### M8 — Production readiness (PRI-1 ops; PRI-3 UX extras)
 
-- **State (2026-10-31):**
-  - Smoke and log-sentinel coverage for the three routes is done in #309: `deploy/smoke.mjs` and `httpSecuritySmoke.integration.test.mjs`. It is local only, because hosted CI is off.
-  - Performance optimisation is in #328.
-  - Everything else below is open. OD-CHART is `OWNER_DECISION_PENDING`.
-- **Prerequisite:** OD-CHART (owner). Work before OD-CHART is design only.
-- **PRI-1 tasks:**
-  - **Real staging** with TLS, HSTS and an HTML CSP.
-  - **Backend rate-limit budget.** It is a single global budget (`backend/src/app.js:28-31` hard-codes `trustProxy:false`), so one or two clients at nginx's per-IP cap can return 429 to everyone. The fix coordinates three changes:
-    - `app.js`;
-    - `deploy/compose.staging.yml:40` (`NUMEROLOGY_TRUST_PROXY: "0"`);
-    - `deploy/nginx/nginx.conf:93`, which blanks the proxy token. It needs a shared secret or a trusted internal peer.
-  - **(Done locally: #309; hosted run pending.)** **Smoke and PII log-sentinel coverage** for `POST /api/contextual-interpretations`, `/api/released-interpretations/v3` and `/api/supporting-stars`.
-  - **Move birth data** out of the `/la-so?…` query string.
-  - **A deploy job and a rehearsed rollback.**
-  - **Accessibility:** fix axe violations A11Y-1..3 and add an automated contrast check.
-- **PRI-3 tasks:** PDF/image export, i18n, and a natural-language narrator built only from released, typed claims with sentence attribution.
+Fix concrete UI privacy/API defects exposed by the first released vertical slice. Full staging, proxy identity, birth-data URL removal, rollback and broader usability checks become mandatory before a production deployment, **not** before local research/implementation. Do not present local tests as production readiness.
 
 ### Standing research (PRI-2; parallel, no release authority)
 
-- A second independent witness family: a print edition, for the Mệnh cells first.
-- The rights posture (OD-01).
-- Supporting-star palace knowledge.
-- Brightness sources (D-1, D-6).
-- The Tứ Hóa per-school table (D-3).
-- Closing F-01 (Thiên Quý).
-- Human or expert reviewer registration: `docs/knowledge/releases/authorized-reviewers.json` is empty. This is an owner action only and not a release gate.
+F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separate scoped research threads. Advance them when their evidence matters for the next selected cell; they do not freeze unrelated product work. Source authentication and rights questions remain disclosed, never claimed resolved by test coverage.
 
 ## 4. Active critical path and parallelism (2026-11-01)
 
-```text
-M3 no-signature authority migration (tests + independent security review)
-  -> explicit scoped D-8 / D-8a written decisions -> verified M3 engine-cast metrics
-  -> M3 168-cell ledger / P2-P4 arbitrary-chart generalization -> more verified units
-M2 editorial/source preparation (parallel) -> independent registered review
-  -> exact-digest authorization + local release checks -> first limited V3 release
-M4 engineering complete; M5/M6/M7/M8 are subsequent product tracks.
-M0 hosted Actions: DEFERRED. M1 attestation governance: DEFERRED.
-```
+\`\`\`text
+P0 — first V3 user-visible vertical slice
+  selected real chart → source-bound candidate/editorial revision
+  → registered review + exact digest release gate
+  → server matcher/API/UI/privacy checks → one released unit visible
+                   |
+                   v
+P1 — 14 Mệnh major stars → per-cell arbitrary-chart runtime
+  → D-8/D-8a decisions only where required → real-chart verification
+  → incrementally released units → 11 other palaces
+                   |
+                   v
+P2/P3 — formations → palace & whole-chart synthesis → temporal
+\`\`\`
 
-Only genuinely required technical dependencies remain. No task may reintroduce M0/M1, owner keys, signatures, fingerprints, allowed-signers or GitHub Actions activation as a gate. Explicit domain/ruling choices are still Owner decisions; simulations are not adoptions. Keep the legacy authority closed until a tested no-signature migration is merged.
+Parallel work: Claude domain/editorial research on the first candidate and Mệnh; Codex engineering trace/UI-contract checks and narrow release regressions. Serialize only when the exact same release ledger/pin is being changed. Scope each PR to one deliverable or closely related fix.
 
-**Parallel:** no-signature runtime migration, ledger regeneration, and editorial research on separate files. **Serial:** migrate authority before activating a decision; review decision evidence before adding adoption records; verify exact released digest and privacy before public release.
+**The first V3 visible reading is not blocked by unrelated M3-wide domain adoption if its own source, matcher and release conditions are independently valid.** Never invent an exception to a real source or release rule. M0/M1 remain DEFERRED.
 
 ## 5. Active next PRs (Owner priority 2026-11-01)
 
-| Order | Lane | Work | Acceptance |
+| Order | Deliverable | Suggested lead | Stop condition / acceptance |
 | --- | --- | --- | --- |
-| 1 | ENG + independent QA | Replace obsolete signer-dependent `oa1-adapter`/authority hook with a no-signature decision-record + trusted-base mechanism | Adversarial tests reject forged/head-only/stale/unpinned decisions; existing gate closed until valid adoption; no publication |
-| 2 | DOM + OWN | Resolve and record D-8 and D-8a scope; D-1/D-6 and D-3 separately when needed | Explicit written decision + reviewed contract/digest; disagreements remain withheld |
-| 3 | ENG + QA | Re-evaluate M3 against canonical engine-cast witnesses after each scoped activation | Actual metrics not simulated; 496 casts regression and negative/UNKNOWN cases |
-| 4 | DOM + ENG | Update 168-cell ledger and generalize P2/P4 beyond Ref001 | Coverage denominators accurate; arbitrary-chart private execution supported; no unauthorized public output |
-| 5 | DOM + GOV + QA | Prepare Vũ Khúc / Thiên Di first V3 reading and its independent editorial review | Source-fidelity, revision/digest, applicable review, scoped publication grant and regression; other V3 records remain withheld |
-| 6 | Research | Investigate F5 completeness separately if it affects the selected units | Evidence-backed results; no blanket blocker for unrelated work |
+| 1 | **First V3 user journey (Vũ Khúc / Thiên Di)**: identify smallest source/review/runtime/UI gap; revise only necessary content, build safe integration and release-evidence handoff | Claude (domain/editorial), Codex (engineering) | Actual eligible/noneligible/uncertain chart behavior demonstrated; release status truthful |
+| 2 | **First legitimate V3 release**: fresh registered review + exact digest ledger/builder + final UI verification | Claude review, Codex verify | \`1/4\` released when permitted; other 3 withheld. If blocked, one actionable reason, not a new governance wave |
+| 3 | **Mệnh delivery batch**: first relevant D-8/D-8a scoped adoption, 496-chart re-evaluation and 168-cell ledger update | Claude domain, Codex engineering | Genuine accepted decision if needed; actual verified/released counts increase; simulation separately labelled |
+| 4 | **Mệnh arbitrary-chart integration** and progressively 14-star coverage | Codex engineering, Claude authoring | No Ref001 hard-wire; each delivered cohort has source, witnesses and UI result |
+| 5 | **11 other palaces** in small cohorts | Claude + Codex | Measurable cell/released applicable coverage, not raw PR count |
+| Later | M5/M6/M7/M8 on real product demand | Scoped owners | Released input evidence and relevant integration checks exist |
 
-M0 and M1 have **no active PRs**. Do not request hosted Actions, branch-protection changes, owner keys, signature checks or M1 policy adoption for these tasks. Use the smallest relevant tests and independent review; reserve the full backend suite for integrated executable changes or release candidates. `CURRENT_STATUS.md` and historical reports still describe evidence at their pinned SHAs.
+**No new roadmap/rebaseline/architecture-only sprint** unless needed to fix a concrete blocker in the above acceptance list. Do not generate more private V3/M6 layers solely because the next UI release is blocked by editorial evidence. Prefer updating this file and the relevant code/test directly.
 
 ## 6. Test strategy and release gates
 
-- **Test order** (per [TEST_STRATEGY](../engineering/quality/TEST_STRATEGY.md)):
-  1. backend unit tests;
-  2. targeted integration and contract tests (gateway, ledger, API);
-  3. browser E2E only for a specific browser risk, namely the released-reading display and the uncertainty disclosure.
-- **Separate gates for every release (excluding deferred M0/M1):**
-  1. scoped local unit/integration/security checks PASS on the exact evaluated SHA, with a full backend run for final integrated code/public release; hosted CI is deferred and is not an active release prerequisite;
-  2. a digest-bound registered review whose provenance meets the written policy;
-  3. builder `--check` clean, with the `WARNING … is RELEASED` line and the artifact diff inspected;
-  4. engine-cast positive, negative and unknown fixtures, including an uncertain-calendar case;
-  5. no internal vocabulary in public prose;
-  6. the source-authentication and rights disclosure shown.
-- Passing tests never upgrade source verification or editorial status.
+Use [TEST_STRATEGY](../engineering/quality/TEST_STRATEGY.md): unit → focused integration/HTTP + component → final integrated backend/release suite. Browser E2E only for a demonstrated browser-only issue. Avoid expensive full-suite repetition for doc-only edits. For a release candidate include engine-cast positive/negative/UNKNOWN, calendar uncertainty, privacy, released/nonreleased identity, source/digest and ledger checks, and actual UI behavior evidence.
+
+**Exact claim discipline:** \`tests PASS\` ≠ \`editorially reviewed\` ≠ \`authorized\` ≠ \`RELEASED\`. The existing \`b3-release-policy/3\` and release checker remain executable constraints until changed through a separate narrow reviewed implementation decision. Never edit a ledger to bypass the validator. No hosted CI/signing/OA-0/OA-1/M1 attestation prerequisite. If a release remains blocked by a legitimate source/editorial/rights requirement, report that specific reason, not an overall V3-ready claim.
 
 ## 7. Owner decisions currently relevant
 
-| Decision | When needed |
-| --- | --- |
-| D-8 / D-8a: conventions and solo-host scope | Before opening those M3 predicates |
-| D-1/D-6 brightness and D-3 Tứ Hóa | Only for the affected claims/grades |
-| Vũ Khúc / Thiên Di editorial/release authorization | Before its first public V3 reading |
-| D-2 formations; D-4/D-5 synthesis/VCD | When implementing those layers |
-| T01 contract and publication | When temporal reading reaches public scope |
-| OD-CHART / rights / production settings | At their respective public product boundaries |
+Ask only for a concrete decision *needed by the next user-visible unit*: the layer-sequencing interpretation if it actually conflicts, a specific D-8/D-8a statement set if required, a disputed brightness/Tứ Hóa meaning if the chosen unit relies on it, or a scoped publish/rights decision. Prepare one concise evidence-backed recommendation; never create or sign an answer on the Owner's behalf. An AI recommendation is not adoption.
 
-**Not requested:** M0 CI/hosted Actions/branch-protection enablement; M1 provenance revision/attestation; OA-0/OA-1; Owner key/signing. Those items are not blockers. Retain historical findings and scope disclosures honestly. Decisions are documented explicitly but do not require cryptographic signatures.
+Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attestation revision 3.1 are not current priorities.
 
 ## 8. Progress measures
 
-There is **no overall completion percentage.** Each measure has its own denominator, listed in [CURRENT_STATUS §4](CURRENT_STATUS.md#4-measures-separate-denominators).
+**Report after every delivered cohort with evidence at exact SHA** (avoid one invented overall percent):
+
+| Metric | Starting point | Target / reporting convention |
+| --- | --- | --- |
+| Visible released V3 contextual readings | **0/4 candidates** | First **1/4**; only count actual \`RELEASED\` artifact + matching UI |
+| Mệnh major-star coverage | 14 stars with private wave units; public V3 Mệnh coverage not established | Report # stars with ≥1 released applicable Mệnh reading **out of 14** |
+| Authored major-star × palace cells | **27/168** | Grow the numerator by source-authored units, never equate located passage with coverage |
+| Compiled / verified M3 wave units | 303/313 compiled; 17/303 verified closed | Report verified under real accepted domain decisions; do not blend simulations |
+| Chart-level useful reading rate | No representative release harness | Test an explicitly defined supported chart sample; share eligible charts with ≥1 released contextual reading |
+| Production readiness | Not ready | Independent of development and public V3 release count |
+
+The first KPI is a **working reading visible to a real user**, not 100% tests/coverage, 168 metadata rows, document count, model token usage or merged PRs.
 
 ## 9. Maintenance
 
-- Update this file only when a milestone, dependency or priority changes. Feature status changes go to [CURRENT_STATUS.md](CURRENT_STATUS.md).
-- Re-baseline against `main`, merged PRs, hosted CI and the release artifacts; never against a draft PR.
-- **Pinned runtime inputs:** documents hash-pinned as V3 sources must never be edited or moved by documentation cleanups. Two are pinned:
-  - `docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md`, pinned by 8 files in 6 V3 research packets.
-  - `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md`, pinned FULL_FILE_BYTES and copied into the backend image.
-
-  Before editing any doc, grep for its SHA-256. Any edit silently withholds every V3 release and fails the ledger check.
+- Check current \`main\` and \`CURRENT_STATUS\` before starting; older dated technical reports do not override this execution priority.
+- Deliver the smallest tested end-to-end outcome each sprint, preferably one or two focused PRs. Report the user-visible change, source/release scope, test evidence, exact SHA, and a single next blocker if applicable.
+- Stop speculative framework growth, duplicate review ceremonies, new private adapter versions, broad doc sweeps and repeated full backend runs with no behavior change.
+- Keep historical research, immutable release artifacts and the hash-pinned interpretation-phase roadmap unchanged except through their own existing rules.

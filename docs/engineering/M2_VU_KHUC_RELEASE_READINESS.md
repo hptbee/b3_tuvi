@@ -1,5 +1,7 @@
 # M2 VÅ© KhÃºc / ThiÃªn Di release readiness
 
+> **CURRENT EXECUTION NOTE — 2026-11-01:** This is an older, dated gate audit; its requests to re-enable hosted Actions, obtain Owner signatures/OA-0/OA-1 or adopt M1 attestation revision 3.1 are **superseded as scheduling prerequisites** by the [product-first master roadmap](../planning/MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01). The historical audit and actual code behavior remain as recorded: the current release checker/policy still must be satisfied, not bypassed. Focus on a genuine source-faithful editorial revision, registered review, exact digest/release artifact, privacy and matching UI behavior. Source authentication/rights remain unresolved/disclosed; a scope-specific Owner decision may still be needed. This note neither approves text nor releases anything.
+
 **Candidate:** `P2:vu_khuc:thien_di:2`, token `v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy` (VÅ© KhÃºc in ThiÃªn Di; co-host Tháº¥t SÃ¡t **or** PhÃ¡ QuÃ¢n; unfavourable).
 
 **Baseline:** `origin/main` `e225984a8cdf24267bfa3d58c8dce99cc7c482f0` (merge of #298). Every command below ran against a byte-exact export of that commit (`git archive`), not a working tree with uncommitted changes.

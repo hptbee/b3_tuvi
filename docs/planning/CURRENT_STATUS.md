@@ -6,6 +6,8 @@
 
 It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
+> **New product delivery order (2026-11-01):** M2 first *user-visible* V3 reading (Vũ Khúc / Thiên Di) → M3 Mệnh 14 major stars → 11 other palaces → M5/M6/M7. This replaces the M3-domain-adoption-first execution order, not the technical release requirements. There are still **0/4 released V3 units**; a reviewed, digest-authorized matching API/UI reading is the next real milestone. Previous figures below are scoped evidence at their recorded SHAs, not fresh runs on this update. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
+
 **Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
 
 **Evidence:** [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md) gives the evidence for each claim and the commands run on this baseline.
