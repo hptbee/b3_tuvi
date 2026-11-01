@@ -68,11 +68,14 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
   'docs/knowledge/research/contextual-stars-v2/SPECS.json',
   // Pha Quan x Menh wave records: editorial candidates plus the Wave1 sources/conventions the executor loads.
+  'docs/knowledge/research/v3-m3-menh-cu-mon-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thien-tuong-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-vu-khuc-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json',
+  'docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md',
   'docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json',
   'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDU",
+  "reviewedDigest": "afbd6af1fc2863f8cd6be938cd04a3e97357592a739e9dd46738893e39d173e6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:01:47Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[0]",
+          "text": "The reading renders J2-292 子午宮安命，丙戊生人孤寡夭折 accurately: Mệnh at Tý or Ngọ, Bính or Mậu births, 孤寡 as cô quả (lẻ loi, góa bụa), 夭折 as yểu chiết (mất sớm). The only verbatim material is that one short clause in Hán-Việt transliteration; nothing is copied at length."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "Some peer summaries leave out minor parts of the source: 不宜逢 in the male verse (此星化暗不宜逢); 相貌清奇多近寵 and the 娼 element of 淫娼 in the female verse, which becomes only 'chủ dâm'; and 簾卷珍珠坐繡房. None of these changes the polarity or the conditions. The female hãm-địa verse does not apply at Tý/Ngọ, which the table calls 旺地."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi / exclusionVi",
+          "text": "conditionVi states the three conjunctive conditions exactly: Cự Môn in Mệnh, Mệnh at Tý or Ngọ, and birth stem Bính or Mậu. These match the encoded condition (star_present, branch [1,7], birth_stem). The source clause names the star only through its section (J2-291 heading), and sourceExplanationVi says so. exclusionVi correctly says the clause sets no exclusion and no condition on sex, brightness or Tứ Hóa. The reading is not generalised beyond these conditions, and no condition is invented."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[0] / cautionVi",
+          "text": "The unfavourable polarity is kept at full strength: the text says yểu chiết (mất sớm) plainly, with no euphemism. The caution frames the reading as traditional symbolism under Rule G but does not weaken it."
+        },
+        {
+          "severity": "LOW",
+          "locator": "paragraphs[0]",
+          "text": "'đây là lời rất bất lợi' adds an editorial intensity word ('rất'). The source wording 孤寡夭折 is severe enough that this is not an amplification beyond the source, but it is the editor's characterisation rather than the source's."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "attributionVi",
+          "text": "'bản chép điện tử (iztro)' exposes a technical project/source label that ordinary readers will not recognise. It is accurate attribution, but it is slightly technical vocabulary."
+        },
+        {
+          "severity": "INFO",
+          "locator": "relationNoticeVi",
+          "text": "The Vietnamese is natural and correctly toned, and it keeps the classical terms (cô quả, yểu chiết, thạch trung ẩn ngọc, vượng địa, hãm địa, nhập miếu). The notice is long but readable. 身命居子午宮 is rendered as 'Thân và Mệnh cùng ở đó'. That is an acceptable reading of a slightly ambiguous phrase."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "relationNoticeVi",
+          "text": "Readings in the section that bear on the same charts are acknowledged, both favourable and unfavourable: the table row (丙戊生人主困, same direction), 石中隱玉格 with 科權祿 (opposite direction, 'no precedence stated'), the 羊陀火鈴化忌 aggravation, the male and female verses, the female prose and the general temperament. No conflict is presented as settled."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The male verse's favourable reading at Tý/Ngọ (巨門子午二宮逢…官高極品) can apply to male Bính/Mậu charts. Unlike the 石中隱玉 and female-verse items, it is not explicitly marked as running opposite to this reading with no stated precedence. The content is shown, so it is not omitted, but the disclosure is less explicit for this item."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "No certain prediction is made about the reader. The text gives no age at death and no medical claim, and the caution says the book gives no degree or timing. This complies with Rule G and the policy's short-life example."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "attributionVi / sourceDisclosureVi",
+          "text": "Attribution to Toàn Thư, quyển 2, Cự Môn section opening prose matches citation J2-292. sourceDisclosureVi discloses in one sentence that the transcription has not been collated against the original woodblock edition. Source authentication and rights stay UNRESOLVED and are not claimed. No no-reproduction constraint is documented in the bundle, and quotation is limited to one short clause."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text renders J2-292 子午宮安命，丙戊生人孤寡夭折 faithfully at full unfavourable strength. It keeps the three source conditions exactly and claims no exclusion, sex, brightness or Tứ Hóa condition. It acknowledges the same-chart readings in the section, favourable and unfavourable, without settling the conflicts, and it stays within Rule G. Only LOW/INFO findings remain: minor omissions in the peer summaries, the editorial 'rất', the technical label 'iztro' in the attribution, and a less explicit opposite-direction marker for the favourable male verse.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) with no access to the authoring conversation. Files read: (1) bundle.json, sha256 d1832ab18632018b72da63dca48446697df5480fa17dc5a314dff258ba73cb96; (2) policy.md, sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624. Both are in the review directory. Nothing else was opened, listed or searched (no repository files, no git, no web); the only other tool call was a shell command to read the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

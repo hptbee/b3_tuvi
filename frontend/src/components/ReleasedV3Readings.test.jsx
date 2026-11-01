@@ -45,6 +45,18 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
   });
 
+  it.each([
+    ['cu_mon', 'Cự Môn', 'kinh_duong', 'Sao nêu trong điều kiện: Kình Dương.'],
+    ['thien_tuong', 'Thiên Tướng', 'liem_trinh', 'Sao nêu trong điều kiện: Liêm Trinh.']
+  ])('renders the real committed released %s x Mệnh item with its named co-host under its star / Mệnh', (starId, starName, cohost, line) => {
+    const real = committedReleased.find(c => c.publicContent.starId === starId && c.publicContent.palace === 'menh' && c.publicContent.cohostStarIds.includes(cohost));
+    expect(real).toBeDefined();
+    render(<ReleasedV3Readings interpretations={[{ ...real.publicContent, applicability: 'APPLIES', provenance: real.provenance }]} starName={starName} palaceName="Mệnh" />);
+    const panel = screen.getByRole('region', { name: new RegExp(`${starName} tại cung Mệnh.*diễn giải đã phát hành`) });
+    expect(within(panel).getByText(line)).toBeVisible();
+    expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
+  });
+
   it('renders nothing, not even the note, without a released item', () => {
     const view = render(<ReleasedV3Readings interpretations={[]} starName="Phá Quân" palaceName="Mệnh" undetermined />);
     expect(view.container).toBeEmptyDOMElement();
