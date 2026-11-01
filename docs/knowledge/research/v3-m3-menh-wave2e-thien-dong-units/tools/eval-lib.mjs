@@ -153,7 +153,7 @@ export function evaluateAll(doc, chart, hourBranch, only = null, treeFor = profi
             if (!a.dropsRelations) continue;
             const k = `${a.convention}/${a.alternative.split(' ')[0]}@${a.side}:${a.path}`;
             alternativeCores[k] = { core: alternativeCores[k], peers: livePeers.filter((p) => !a.dropsRelations.includes(p)) };
-            if (toResult(alternativeCores[k].core, alternativeCores[k].peers) !== toResult(baseCore)) decisive.add(a.convention);
+            if (toResult(alternativeCores[k].core, alternativeCores[k].peers) !== toResult(baseCore) && !a.convention.startsWith('SCH.')) decisive.add(a.convention);
         }
         let result = baseCore;
         if (baseCore === 'MATCH') result = livePeers.length ? 'CONTESTED' : decisive.size ? 'APPLIES_UNDER_CONVENTION' : 'APPLIES';

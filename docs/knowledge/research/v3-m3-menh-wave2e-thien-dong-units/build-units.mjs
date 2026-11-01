@@ -382,6 +382,8 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (!unitIds.has(left)) errors.push(`relation: unknown unit ${left}`);
         if (right && !unitIds.has(right)) errors.push(`relation: unknown unit ${right}`);
         if (!['LIVE_PEER', 'SHOWN_TOGETHER', 'NONE', 'REPLACES_RIGHT'].includes(r.peerEffect)) errors.push(`relation ${left}: peerEffect ${r.peerEffect}`);
+        // wave 2a guard: a relation convention must be registered and only on an internal LIVE_PEER.
+        if (r.convention && (!reg.has(r.convention) || r.peerEffect !== 'LIVE_PEER' || !r.right)) errors.push(`relation ${left}: convention ${r.convention} must be registered and on an internal LIVE_PEER`);
         let external = null;
         if (r.external) {
             const t = L[r.external.line - 1] || '';

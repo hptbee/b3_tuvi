@@ -1,5 +1,5 @@
 // Cross-registry (Wave 1 + Wave 2 + legacy context) Rule E evaluation. Expectations come from the existing per-registry path and the
-// existing ENGINE_CAST witnesses (386 Wave 1, 1,051 Wave 2); nothing here defines a new interpretation outcome.
+// existing ENGINE_CAST witnesses (386 Wave 1, 1,190 Wave 2); nothing here defines a new interpretation outcome.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,7 @@ for(const c of wave2.sources.contexts)for(const u of c.packet.units)for(const w 
 const sortedCasts=[...witnessCasts.keys()].sort().map(k=>witnessCasts.get(k));
 const registries=[wave1.registry,wave2.registry];
 const resultsOf=evidence=>Object.fromEntries(Object.entries(evidence.units).map(([id,u])=>[id,[u.result,u.intrinsicResult,u.errors,u.peers]]));
-// Existing per-registry path: exactly what the 386/1,051 witness verifications run.
+// Existing per-registry path: exactly what the 386/1,190 witness verifications run.
 const baseline=chart=>{
     const out={};
     for(const h of [wave1.registry,wave2.registry])for(const row of evaluateV3Batch(p2RegistryMembers(h).handles,chart).results)out[row.unitId]=[row.result,row.intrinsicResult,row.errors.map(e=>e.code),row.peers.map(p=>({relationId:p.relationId,unitId:p.unitId,result:p.result,availability:p.availability,live:p.live,peerEffect:p.peerEffect}))];

@@ -43,6 +43,19 @@ const tampers = {
 };
 for (const [name, f] of Object.entries(tampers)) test(`tamper: ${name}`, () => { const d = fresh(); f(d); assert.ok(run(d).length > 0); });
 
+// Targeted tampers: the named check itself fires (not only a side effect such as a changed count).
+const fires = (f, re) => { const d = fresh(); f(d); const e = run(d); assert.ok(e.some((m) => re.test(m)), e.join(' | ')); };
+test('targeted: READY with blockers', () => fires((d) => { unit(d, '06').encodeStatus = 'READY'; }, /READY with blockers/));
+test('targeted: migration', () => fires((d) => { unit(d, '07').encodeStatus = 'MIGRATION_PENDING'; }, /is a migration/));
+test('targeted: plan row coverage', () => fires((d) => { d.units = d.units.filter((u) => !u.unitId.endsWith(':12')); }, /plan row M3B1-thien_dong-12 not covered/));
+test('targeted: relation convention dropped from its blocker', () => fires((d) => { unit(d, '17').blockers = []; }, /relation blocker missing/));
+test('targeted: ENTAILED_AS_ARM removed', () => fires((d) => { const u = unit(d, '06'); u.alternatives = u.alternatives.filter((a) => a.convention !== 'M3W2A-EX-DOMAIN'); }, /ENTAILED_AS_ARM/));
+test('targeted: a failing verification row', () => {
+    const rows = verification.rows.map((r, i) => (i ? r : { ...r, ok: false }));
+    const e = run(fresh(), { verification: { ...verification, rows } });
+    assert.ok(e.some((m) => /failing row/.test(m)));
+});
+
 test('tamper: verification bound to other bytes', () => {
     assert.ok(run(fresh(), { verification: { ...verification, summary: { ...verification.summary, unitsSha256: 'f'.repeat(64) } } }).length > 0);
 });

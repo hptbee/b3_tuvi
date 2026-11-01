@@ -19,7 +19,7 @@
 | [witness-inputs.json](witness-inputs.json) | fixtures | 139 ENGINE_CAST witnesses |
 | [tools/eval-lib.mjs](tools/eval-lib.mjs), [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs), [witness-verification.json](witness-verification.json) | evidence | Re-casts every witness on the production engine: 139 of 139 match. Every LIVE_PEER is reachable. |
 | [corpus-evaluation.json](corpus-evaluation.json) | evidence | Every unit evaluated on the 496 distinct witness charts of the existing waves |
-| [validate-wave2e.mjs](validate-wave2e.mjs), [validate-wave2e.test.mjs](validate-wave2e.test.mjs) | research CI | Static validator and 18 node:test checks, including tamper tests |
+| [validate-wave2e.mjs](validate-wave2e.mjs), [validate-wave2e.test.mjs](validate-wave2e.test.mjs) | research CI | Static validator and 24 node:test checks, including tamper tests and targeted checks |
 
 ```sh
 node docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/build-units.mjs --check
@@ -126,6 +126,7 @@ An independent Opus domain review (given the sources and the units, not these co
 - **M1:** DSP-66 is applied as chosen (LIVE_PEERs with 03a, 09, 16a, 16b, and DSP-66 in their disputes); the 05a pairing is re-attributed as packet-authored.
 - **M2:** ENTAILED_AS_ARM is computed on both 06 and 17.
 - **M3:** M3W2E-210-SEX is a registered D-8 convention; it blocks 14a–14c, and LINE_UNGATED is computed.
+- **Code review (Opus, independent):** 0 CRITICAL, 0 HIGH, 2 MEDIUM (stale counts in `m3DomainContractMetrics.mjs` and `benchmarkM6Successor.mjs`) and 4 LOW (relation-convention guard, validator relation/row checks and targeted tamper tests, the SCH.* guard on relation drops, stale comments), all fixed. Kept as reported: relation-derived DSP-66 blockers are labelled `DSP-66 (LIVE_PEER …)`, not `D-8`, because DSP-66 is a P1 ruling.
 - **L1–L9:** SHOWN_TOGETHER conflicts, the DSP-41 mismatch inside SPECS, the SPECS exclusion differences, the IDLE_ALONE reading, the 沖合 zone note, the 16b WEALTH note, the glosses of 05b, 12, 14c and 17, the legacy policy class, and this README.
 
 ## Engineering handoff

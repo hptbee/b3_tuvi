@@ -2,7 +2,7 @@
 // Static research-CI validator for wave2e-units.json (M3 Mệnh wave 2e, Thiên Đồng). No engine, no network.
 // Re-hashes every source-bound field with plain fs/crypto, checks plan coverage of menh:thien_dong, the status rules,
 // the legacy-successor bindings against SPECS, the W2 brightness projection, witness shape and the binding of
-// witness-verification.json (and corpus-evaluation.json) to the exact units file.
+// witness-verification.json to the exact units file (corpus-evaluation.json is checked for coverage only: it is evidence, not a binding).
 //   node validate-wave2e.mjs
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -100,9 +100,22 @@ export function validate(doc, { verification, corpus, unitsText } = {}) {
     const ready = doc.units.filter((u) => u.encodeStatus === 'READY').map((u) => u.unitId);
     if (JSON.stringify(ready) !== JSON.stringify(EXPECTED.ready)) err(`READY units ${ready}`);
     if (doc.relations.length !== EXPECTED.relations || doc.relations.filter((r) => r.peerEffect === 'LIVE_PEER').length !== EXPECTED.livePeers) err('relation counts');
+    // wave 2a relation consistency: a clause (c) LIVE_PEER carries ENTAILED_AS_ARM (dropsRelations) and the D-8 blocker on both units
+    for (const r of doc.relations.filter((x) => x.convention)) {
+        if (r.peerEffect !== 'LIVE_PEER' || !r.right) err(`relation ${r.left}: convention only on an internal LIVE_PEER`);
+        for (const [x, y] of [[r.left, r.right], [r.right, r.left]]) {
+            const u = doc.units.find((v) => v.unitId === x);
+            if (!u) { err(`relation ${x}: unknown unit`); continue; }
+            const short = y.replace('M3:menh:', '');
+            const want = r.convention === 'M3W2A-EX-DOMAIN' ? `D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER ${short})` : `${r.convention} (LIVE_PEER ${short})`;
+            if (!u.blockers.includes(want)) err(`relation blocker missing on ${x}: ${want}`);
+            if (r.convention === 'M3W2A-EX-DOMAIN' && !u.alternatives.some((a) => a.convention === 'M3W2A-EX-DOMAIN' && a.alternative.startsWith('ENTAILED_AS_ARM') && (a.dropsRelations || []).includes(y))) err(`relation ${x}~${y}: ENTAILED_AS_ARM alternative with dropsRelations missing`);
+        }
+    }
     // binding of the generated evidence to these exact units bytes
     if (verification) {
         if (verification.summary.failures !== 0) err('witness verification has failures');
+        if (verification.rows.some((r) => !r.ok || r.witnesses.some((w) => !w.ok))) err('witness verification has a failing row');
         if (unitsText && verification.summary.unitsSha256 !== sha(unitsText)) err('witness-verification.json is not bound to wave2e-units.json');
         if (verification.summary.witnesses !== doc.units.reduce((n, u) => n + u.witnesses.length, 0)) err('verification witness count');
         const rels = doc.relations.filter((r) => r.peerEffect === 'LIVE_PEER');
