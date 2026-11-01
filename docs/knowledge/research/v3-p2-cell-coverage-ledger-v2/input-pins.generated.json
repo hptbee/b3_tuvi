@@ -1,0 +1,18 @@
+{
+ "previousLedger": {
+  "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger/cell-ledger.generated.json",
+  "lfSha256": "221ccde434c76fe30d2b1b505f4c9c93aadc2482788aef3d60afe806536a9455"
+ },
+ "menhCoverageObservation": {
+  "path": "docs/planning/MENH_14_STAR_COVERAGE_2026-11.json",
+  "lfSha256": "2dff1c3497f2d2897e1bfe36c29eb710931eb822c186de817cacdc1d6bde283a"
+ },
+ "v3Release": {
+  "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+  "lfSha256": "ee2835848643ede54ca363b402440d0d4e9b9eb1f2d3f610286eda40d75335a0"
+ },
+ "contextualRelease": {
+  "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+  "lfSha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58"
+ }
+}
