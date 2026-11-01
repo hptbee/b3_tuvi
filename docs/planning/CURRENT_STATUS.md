@@ -8,7 +8,7 @@ It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md),
 
 > **Post-merge product baseline (2026-11-01):** `main` `77d177701838a17403b82dc969936e7708c8481b`, including #342–#345. V3 is **1/4 RELEASED**: Vũ Khúc / Thiên Di, digest `c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95`; the other three remain WITHHELD. The committed artifact, registered review and runtime agree. General knowledge remains 1/14; legacy contextual 0/161; supporting 0/12. The chart collection and selected-star inspector share released P2 data; formation/synthesis prose stays withheld and computed-period context is explicitly natal, not temporal interpretation. Mệnh waves remain private with 0/14 stars publicly released at Mệnh. #344 adds private arbitrary-chart cross-registry cell evaluation, not a public wave release. Historical measurements below retain their original SHA and are superseded where this current statement differs. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
 
-**Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
+**Historical rebaseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at that time. The current post-merge baseline is recorded above.
 
 **Evidence:** [STATUS_REBASELINE_2026-11](../engineering/audits/STATUS_REBASELINE_2026-11.md) gives the evidence for each claim and the commands run on this baseline.
 
@@ -25,6 +25,17 @@ It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md),
 - Simulated authority is not adoption.
 
 ## Status codes
+
+### Post-merge local QA, 2026-11-01
+
+Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config corrections at `a69ca5fbe78fcbf81a8ad8472371a46a9b6a3d87`; production bytes unchanged. Node 22.23.2, Windows. [Draft #346](https://github.com/hptbee/b3_tuvi/pull/346).
+
+- Backend: `npm run test:ci --prefix backend`, `TEST_JOBS=4`, **284/284 registered files PASS**, coverage floors hold (lines 96.08%, branches 91.05%). Synthetic Git fixtures use a process-scoped unsigned test configuration; actual repository/global settings unchanged. The reported domain-decision failures were not reproduced: focused **25/25 PASS**, also passed in the full run.
+- Frontend: `npm run test:ci --prefix frontend` with two workers: **1,166 PASS / 2 FAIL** across 68 files. Both failures were internal preview waits during simultaneous backend work; unchanged focused reruns pass (**4/4** temporal, **1/1** whole-chart). This is **not a clean full-suite PASS**. Initial unbounded run: 27 failures, 7 skipped. No assertions or deadlines relaxed.
+- Canonical committed release → real chart/API → Workspace/shared inspector passes; both co-host alternatives, negative and uncertain-calendar cases pass the existing M2 presentation/gateway checks. All three release builders `--check`, frontend lint/build, targeted bundle-isolation markers, doc-link tests/check and diff check PASS. Browser E2E not run: no demonstrated browser-only change.
+- Fresh independent engineering/security review: stale zero-release assertions fixed (R001); no confirmed runtime HIGH/MEDIUM finding. Formation/synthesis outputs remain withheld; period context remains explicitly natal.
+- **Remaining MEDIUM R002 / overall QA INCOMPLETE:** research validation fails for eight unpinned files introduced by #343 under `v3-p2-cell-coverage-ledger-v2`. Read-only freezer check: `wouldAdd:8`, `changedExisting:0`, pin mismatches and unauthorized overrides 0. Automatic approval review denied the hash-only manifest repair as outside authorization; no manifest/research bytes changed. Preserve the packet's historical pre-#345 release snapshot rather than regenerating it.
+- Issue #332 closed: #334's correction is in main, readiness reports `APPLIED` with no problems, and **26/26** focused EOL tests pass. This is separate from R002.
 
 | Code | Meaning |
 | --- | --- |

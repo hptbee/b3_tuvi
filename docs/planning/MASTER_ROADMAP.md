@@ -24,7 +24,7 @@
 | Domain decisions adopted | 0 (D-8, D-8a, D-1/D-6, D-3) | #341 made no-signing adoption technically possible, **not** adopted |
 | M5/M6 and Unified V2 | private/unwired | No public synthesis delivery |
 
-These are separate denominators and evidence snapshots, not an additive project-completion percentage. Any future report must state the exact SHA and measurement cohort. The latest #341 QA covered 282 registered backend files across documented local runs; **it was not one clean canonical run**.
+These are separate denominators and evidence snapshots, not an additive project-completion percentage. Any future report must state the exact SHA and measurement cohort. Historical #341 QA covered 282 registered backend files across documented local runs; **it was not one clean canonical run**. Current integrated QA is recorded in [CURRENT_STATUS](CURRENT_STATUS.md).
 
 ## 2. Priority classes
 
