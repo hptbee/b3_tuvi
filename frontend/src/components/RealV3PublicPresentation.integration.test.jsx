@@ -12,7 +12,7 @@ beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host startup deadline'));},30000);child.once('message',data=>{clearTimeout(timer);resolve(data);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Public fixture host exited ${code}`));});});
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it('server-approved fixture is rendered from real selected star with full adverse conditions/source; the actual pilot release remains withheld',async()=>{
+it('synthetic cohort is rendered from real selected star with full adverse conditions/source, separately from the committed release',async()=>{
  expect(host.realReleased).toBe(7);expect(host.fixtureReleased).toBe(10);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
