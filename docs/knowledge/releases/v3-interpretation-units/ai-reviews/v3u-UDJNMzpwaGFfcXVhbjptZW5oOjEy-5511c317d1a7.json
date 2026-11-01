@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+  "reviewedDigest": "5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:39:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:369 子午宮入廟…丙戊生人主困 correctly: Tý/Ngọ is miếu địa, Bính/Mậu births 主困 (khốn khó, vất vả). The gloss 'vất vả' is a fair rendering of 困 and adds no domain. The relation notice's description of J2:367 若丙戊寅生人命坐子午宮，則孤單殘疾… as same-direction and harsher is accurate, and the sourceExplanation's description of the section (appearance, temperament, birth-year and seat patterns for Phá Quân in Mệnh) matches J2:366-386.",
+          "locator": "publicContent.paragraphs[0]; J2:369; J2:367"
+        },
+        {
+          "severity": "INFO",
+          "text": "The sentence 'Cùng dòng, trước lời trên, sách ghi người sinh năm Đinh, Kỷ, Quý thì phúc dày' accurately reports the first half of J2:369 (丁己癸生人福厚) and is labelled as applying to other birth years, so it is not presented as part of this reading.",
+          "locator": "publicContent.sourceExplanationVi; J2:369"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi states exactly the three source-supported conditions (Phá Quân in Mệnh; Mệnh at Tý or Ngọ; birth-year stem Bính or Mậu), matching the encoded definition (star_present, branch [1,7], birth_stem [Bính, Mậu]) with no added sex, brightness, Tứ Hóa or co-star condition; exclusionVi truthfully says the row states none.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        },
+        {
+          "severity": "INFO",
+          "text": "入廟 is treated as a label of the Tý/Ngọ seat (seat-label precedent CSI-v1-tu_vi-menh-03), not as a separate brightness condition; the frozen notes record that D-1 could turn it into a brightness leaf. Since Phá Quân's own table grades exactly this seat 入廟, the served 'Phá Quân ở Tý hoặc Ngọ là miếu địa' does not misstate the condition under either reading.",
+          "locator": "definition.lineage.unit.notes; J2:368-369"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable verdict 主困 is kept at its source strength, explicitly marked as unfavourable despite the miếu seat, and neither softened nor amplified. The harsher same-direction J2:367 clause is disclosed as harsher and as not weakened by this reading; the existence of favourable readings for the seat is disclosed without inverting or diluting this one.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural; classical terms miếu địa, chủ khốn, thủ Mệnh, thiên can and phúc dày are kept and glossed where needed. Branch spelling 'Tý' is used consistently in the served text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open W1A-YEAR-PILLAR question (D-8, alternative STEMS_ONLY) is shown neutrally: 'Dần' may restrict the year to Bính Dần/Mậu Dần or may not restrict it, the reading is stated as not settled, and the consequence (the harsher clause may concern other Bính/Mậu natives) is disclosed. This matches m3w1a-conventions.json.",
+          "locator": "publicContent.relationNoticeVi; m3w1a-conventions.json W1A-YEAR-PILLAR"
+        },
+        {
+          "severity": "INFO",
+          "text": "The other readings of the same section for this seat (e.g. the male verses J2:376-377 and the female verse J2:381, some favourable, and unfavourable ones such as J2:382) are acknowledged neutrally as separate readings with their own conditions, which this reading does not replace or invalidate, without paraphrasing any withheld peer. This closes the gap recorded in the previous rejection.",
+          "locator": "publicContent.relationNoticeVi; J2:375-382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The parenthetical '(giới tính, các sao gặp cùng)' lists examples of the other readings' conditions and does not mention Tứ Hóa (J2:378 化祿科權). Under the standard Tứ Hóa table neither a Bính nor a Mậu year transforms Phá Quân, so this hides no reading that could apply alongside this one; noted for completeness only.",
+          "locator": "publicContent.relationNoticeVi; J2:378"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the source. cautionVi states that the book does not specify the area, degree or timing of the hardship, frames the statement as traditional, and states that it is not a prediction about the native's life, health or fate. No reader address, certainty word or scientific claim appears.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi serves a short paraphrase ('phúc dày') of the same-line favourable clause for Đinh/Kỷ/Quý births, which is a separate, unreleased unit (P2M3:pha_quan:menh:11). It is accurate, minimal and labelled as concerning other birth years, and the serving rule against quoting an unreleased peer is stated for the relation disclosure; it is therefore not a violation, but is recorded so the practice is applied deliberately.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, juan 2, Phá Quân section, seat table, Tý Ngọ row) is correct against the citations. The disclosure says the transcription has not been collated with the original woodblock edition; nothing claims authentication or rights clearance. Only short terms are quoted (chủ khốn, Dần); no source text is reproduced at length.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The current content of P2M3:pha_quan:menh:12 faithfully renders J2:369 丙戊生人主困 for Phá Quân in Mệnh at Tý/Ngọ with Bính/Mậu birth stems: conditions match the encoded definition exactly, the unfavourable polarity is kept at source strength, and the caution avoids any personal prediction. The relation notice neutrally discloses both the unsettled reading of 'Dần' in the harsher J2:367 clause (W1A-YEAR-PILLAR, unruled) and the existence of other readings for this seat with their own conditions, some favourable, without paraphrasing withheld peers, which resolves the gaps behind the two earlier rejections. One LOW note: the source explanation mentions the same-line Đinh/Kỷ/Quý clause in a short labelled paraphrase. Source authentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent review by a fresh Claude Code subagent with no authoring context, running as model claude-opus-5-5 under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit 328b3793 (read-only worktree D:/Project/b3_tuvi/.claude/worktrees/agent-a09680f19b9e6b41b). Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy.json (sha256 04ea6479f501d8e22a7845c9b2ac10988a596b6088daed0504d137a8060ace31, verified by the reviewer with sha256sum); derived-juan2.txt lines 366-386; menh-wave1a-units.json (Phá Quân units and relations); m3w1a-conventions.json (W1A-YEAR-PILLAR); the wave-1a README; the two earlier review reports for this record (context only); INTERPRETATION_EDITORIAL_POLICY.md; RELEASE_GOVERNANCE_V2.md sections 1-3 and 9.2-9.4. No API request id is visible to the reviewer, so none is given. The reviewer modified no repository file.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
