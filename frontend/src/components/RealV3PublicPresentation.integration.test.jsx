@@ -12,8 +12,8 @@ beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host startup deadline'));},30000);child.once('message',data=>{clearTimeout(timer);resolve(data);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Public fixture host exited ${code}`));});});
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it('server-approved fixture is rendered from real selected star with full adverse conditions/source; actual release remains withheld',async()=>{
- expect(host.realReleased).toBe(0);expect(host.fixtureReleased).toBe(4);const calls=[];
+it('server-approved fixture is rendered from real selected star with full adverse conditions/source; the actual pilot release remains withheld',async()=>{
+ expect(host.realReleased).toBe(1);expect(host.fixtureReleased).toBe(4);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));
@@ -38,10 +38,10 @@ it('server-approved fixture is rendered from real selected star with full advers
 it('cohort panels render real HTTP synthetic approvals and clear stale selections',async()=>{
  vi.stubGlobal('fetch',(url,options={})=>new Promise((resolve,reject)=>{const request=http.request(host.url+'/api/released-interpretations/v3',{method:'POST',headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);}));
  const cases=[
-  [0,'vu_khuc','Vũ Khúc',/Hung/,/Thất Sát hoặc với Phá Quân/],
+  [0,'vu_khuc','Vũ Khúc',/Hung/,/Chỉ cần một trong hai sao/],
   [1,'thien_luong','Thiên Lương',/Hung/,/Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc/],
   [2,'thien_tuong','Thiên Tướng',/Cát hung lẫn lộn/,/Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc/],
-  [3,'vu_khuc','Vũ Khúc',/Hung/,/Thất Sát hoặc với Phá Quân/]
+  [3,'vu_khuc','Vũ Khúc',/Hung/,/Chỉ cần một trong hai sao/]
  ];
  for(const [i,key,name,polarity,condition] of cases){
   const view=render(<TuViChart {...host.charts[i]} userInfo={host.inputs[i]}/>);

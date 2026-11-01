@@ -9,6 +9,7 @@ import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../sr
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID} from '../src/knowledge/v3Release/v3Content.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),input={day:10,month:3,year:1993,hour:12,gender:1},selection={starId:'tham_lang',palaceId:'phuc_duc'};
 const real=readV3Inputs(V3_LIBRARY,root),NOW=Date.parse('2026-10-27T00:00:00Z');
@@ -16,12 +17,16 @@ const approved=()=>aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[PILOT_TOKEN]}
 const runtimeOf=inputs=>createV3ReleaseRuntime(inputs,JSON.stringify(deriveV3Release(inputs,{now:NOW}).artifact),{root,now:NOW});
 async function host(t,runtime){const app=createApp({v3Release:runtime,publicRateLimit:{maxRequests:1000}}),server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));const url=`http://127.0.0.1:${server.address().port}`;return {url,post:(body={input,selection},path='/api/released-interpretations/v3')=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};}
 const privatePattern=/H-MC-|H-HOUR-|NATAL_RELATION|P2:|v3u-|CSI-v|REL-R|docs\/|reviewer|profileId|aiVerification|contentDigest|sourceRevision|editorialVersion|reportPath|rights|QING_IZTRO|勞心不安/u;
-test('default public endpoint stays none_released under every client/query flag; errors/private paths disclose no source',async t=>{
- const h=await host(t,defaultV3Release);assert.equal(defaultV3Release.releasedCount(),0);
+test('default public endpoint serves only the committed release under every client/query flag; errors/private paths disclose no source',async t=>{
+ const h=await host(t,defaultV3Release);assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
+ // The withheld pilot (Tham Lang / Phuc Duc) stays unavailable whatever the client asks for.
  for(const query of ['','?preview=1','?released=true&unit=P2%3Atham_lang%3Aphuc_duc%3A2','?internal=1&debug=true']){
-  const res=await h.post({input,selection},'/api/released-interpretations/v3'+query);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const body=await res.json();assert.equal(body.availability,'none_released');assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
+  const res=await h.post({input,selection},'/api/released-interpretations/v3'+query);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const body=await res.json();assert.equal(body.availability,'no_applicable');assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
  }
- for(const sel of [{starId:'vu_khuc',palaceId:'thien_di'},{starId:'thien_luong',palaceId:'no_boc'},{starId:'thien_tuong',palaceId:'quan_loc'}]){const d=await (await h.post({input,selection:sel})).json();assert.equal(d.availability,'none_released');assert.deepEqual(d.interpretations,[]);}
+ // Matching real charts of the three other candidates: only Vu Khuc / Thien Di is served.
+ const cases=[[{day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'},'released'],[{day:28,month:2,year:1993,hour:8,gender:1},{starId:'thien_luong',palaceId:'no_boc'},'no_applicable'],[{day:2,month:3,year:1993,hour:10,gender:1},{starId:'thien_tuong',palaceId:'quan_loc'},'no_applicable']];
+ for(const [birth,sel,availability] of cases){const d=await (await h.post({input:birth,selection:sel})).json();assert.equal(d.availability,availability,sel.starId);assert.equal(d.interpretations.length,availability==='released'?1:0);assert.doesNotMatch(JSON.stringify(d),privatePattern);
+  if(availability==='released'){const c=d.interpretations[0];assert.equal(c.starId,'vu_khuc');assert.equal(c.palace,'thien_di');assert.equal(c.polarity,'unfavourable');assert.equal(c.applicability,'APPLIES');assert.deepEqual(c.provenance,{sourceAuthentication:'unverified',noteVi:c.sourceDisclosureVi});}}
  for(const body of [{input,selection,unitId:'H-MC-03'},{input,selection,sourceProfile:'T1_TANBIEN'},{input,selection,boxes:[]},{input:{...input,boxes:[]},selection},{input,selection:{...selection,unitId:PILOT_UNIT_ID}},{input,selection:{starId:'tu_vi',palaceId:'made_up'}},{input:{...input,year:null},selection}]){const r=await h.post(body);assert.equal(r.status,400);assert.doesNotMatch(await r.text(),privatePattern);}
  for(const p of ['/api/released-interpretations/v3/H-MC-03','/docs/knowledge/research/v3-p5-domain-completeness/units.authored.json','/__internal/v3-preview','/api/v3-preview','/docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json','/api/released-interpretations/v3/unknown']){const r=await fetch(h.url+p);assert.equal(r.status,404);assert.doesNotMatch(await r.text(),privatePattern);}
 });
@@ -47,7 +52,7 @@ test('real existing V3 path, source-defined negative and unsupported contested/m
   const x=approved(),a=deriveV3Release(x,{now:NOW}).artifact,r=createV3ReleaseRuntime(x,JSON.stringify(a),{root,now:NOW,executorFactory:()=>()=>({unitId:PILOT_UNIT_ID,result:status,conventions:[]})});assert.deepEqual(r.interpret(input,selection).interpretations,[]);
  }
  const broken=structuredClone(chart);delete broken.input.hour;assert.equal(execute(broken),null);
- assert.equal(defaultV3Release.releasedCount(),0);
+ assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
 });
 
 test('declared production image data supports canonical checks and real released-fixture execution; missing input withholds',async t=>{
@@ -68,6 +73,14 @@ test('declared production image data supports canonical checks and real released
   assert.ok(copies.some(src=>src===file||file.startsWith(src+'/')),`image must explicitly include ${file}`);
   const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);
  }
+ // The committed revisions and review reports ship in the image (Dockerfile copies the V3 release directory), so the
+ // image derives the same effective packet and serves the committed release.
+ const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports)];assert.ok(shipped.length>=2);
+ for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
+ fs.mkdirSync(path.join(dir,'backend/src/knowledge/v3Release'),{recursive:true});fs.copyFileSync(path.join(root,V3_LIBRARY.paths.artifact),path.join(dir,V3_LIBRARY.paths.artifact));
+ const imageInputs=readV3Inputs(V3_LIBRARY,dir);assert.equal(imageInputs.revisionProblem,null);assert.equal(imageInputs.packet,real.packet);
+ const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length);
+ assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
  const data=readV3Inputs(V3_LIBRARY,dir);assert.equal(data.revisionProblem,null);
  const x=aiFixtureTexts(V3_LIBRARY,data.packet,{approve:[PILOT_TOKEN]}),a=deriveV3Release(x,{now:NOW}).artifact;
  const r=createV3ReleaseRuntime(x,JSON.stringify(a),{root:dir,now:NOW});assert.equal(r.interpret(input,selection).availability,'released');

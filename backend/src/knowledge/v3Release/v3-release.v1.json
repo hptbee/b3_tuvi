@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "abf487403d4d9be26c8da6ca0cbc2ee845522a31e1f9762b0be3d81ed4728ccc",
-    "aiLedgerSha256": "1805602bfdf376945e8f8cd67c4866becd09b34f263880a62770cbcdf1e8cd24",
+    "aiLedgerSha256": "7e0a78f3ffc6c3ed3ac87e59d31a017615b5a8f8efbaf06b71fad9f65e5aa800",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "reportsSha256": "16a59c1e40474289b34ae08e470e81df32ddbd7f4088b8cceb4c3e48a36aab39"
   },
   "candidates": [
     {
@@ -17,7 +17,31 @@
     },
     {
       "candidateId": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "thien_di",
+        "cohostStarIds": [
+          "that_sat",
+          "pha_quan"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép: Vũ Khúc ở cung Thiên Di mà đồng cung với Thất Sát hoặc với Phá Quân thì “thân tâm bất đắc tĩnh thủ”, tức thân và tâm không thể yên, khó giữ mình ở yên một chỗ. Theo cách hiểu truyền thống, lời này mang ý không thuận lợi."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi Vũ Khúc nằm trong cung Thiên Di và cùng cung đó có Thất Sát, hoặc cùng cung đó có Phá Quân. Chỉ cần một trong hai sao. Chữ “đồng” trong sách là cùng cung; ở đây không tính trường hợp Thất Sát hay Phá Quân chỉ xung chiếu hay tam hợp từ cung khác.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào. Sách cũng không kèm điều kiện về độ sáng (miếu, hãm), Tứ Hóa, năm sinh, tuổi hay giới tính cho lời này.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi. Sách không nói rõ nguyên nhân, mức độ hay thời điểm. Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+        "sourceExplanationVi": "Dòng Vũ Khúc trong mục Thiên Di gồm bốn vế: lời chung về Vũ Khúc, vế đồng cung Tham Lang, vế đồng cung Thất Sát hoặc Phá Quân, và vế cuối về Kình Dương, Đà La, Hỏa Tinh, Linh Tinh. Lời trên chỉ dựa vào vế thứ ba; ý làm nhà buôn lớn của vế Tham Lang không thuộc trường hợp này. Sách không nói rõ lời chung về Vũ Khúc ở đầu dòng có áp dụng thêm cho trường hợp đồng cung này hay không; lời luận ở đây không dựa vào lời chung ấy. Vế cuối nói gặp thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi; đó là một lời bất lợi riêng, không làm lời trên nhẹ đi hay đổi chiều, cũng không phải điều kiện để lời trên áp dụng.",
+        "relationNoticeVi": "Mục Thất Sát ở cung Thiên Di có một câu riêng cho trường hợp Thất Sát đồng cung Vũ Khúc; câu ấy không nói về trường hợp Phá Quân. Hai câu không phủ định nhau, và không câu nào là điều kiện hay ngoại lệ của câu kia; khi Vũ Khúc đồng cung Thất Sát ở Thiên Di, cả hai câu cùng áp dụng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",

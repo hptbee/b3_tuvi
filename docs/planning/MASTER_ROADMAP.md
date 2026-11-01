@@ -44,7 +44,7 @@ These are separate denominators and evidence snapshots, not an additive project-
 | --- | --- | --- |
 | M0 | **DEFERRED** | None |
 | M1 | **DEFERRED** | None |
-| **M2** | **P0 FIRST**; 0/4 V3 released | One governed V3 star-in-palace reading on the UI |
+| **M2** | **P0 FIRST**; 0/4 V3 released on main; 1/4 in the open P0 release PR (publishes on merge) | One governed V3 star-in-palace reading on the UI |
 | **M3** | **P1**; private Mệnh waves exist | 14 major stars at Mệnh, then 11 other palaces, each with truthful applicability and release state |
 | M4 | DONE (engineering scope) | Reuse existing calendar-certainty guard |
 | M5 | LATER | Formations only when backed by released source-bound P2 results |

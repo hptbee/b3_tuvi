@@ -16,6 +16,7 @@ import {recordReview} from '../../scripts/release/record-ai-review.mjs';
 import {compareAiLedgers,compareRevisionFiles,headRegistries} from '../../scripts/release/check-star-ledger.mjs';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {aiFixtureTexts,fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGEST} from './fixtures/v3CommittedRelease.mjs';
 const NOW=Date.parse('2026-10-27T00:00:00Z');
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const real=readV3Inputs(V3_LIBRARY,root),record=JSON.parse(real.packet).records[0];
@@ -30,7 +31,10 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.match(V3_LIBRARY.aiPolicy,/record-ai-review\.mjs --library v3/);
  assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
- assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);assert.deepEqual(artifact.candidates,V3_RECORD_IDS.map(candidateId=>({candidateId,publication:'withheld'})));assert.ok(evaluation.records.every(r=>r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // Exactly the committed release is released; every other record is withheld with no decision.
+ assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);
+ assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGEST]:{candidateId,publication:'withheld'}));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));

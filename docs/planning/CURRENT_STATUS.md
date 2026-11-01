@@ -6,7 +6,7 @@
 
 It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
-> **New product delivery order (2026-11-01):** M2 first *user-visible* V3 reading (Vũ Khúc / Thiên Di) → M3 Mệnh 14 major stars → 11 other palaces → M5/M6/M7. This replaces the M3-domain-adoption-first execution order, not the technical release requirements. There are still **0/4 released V3 units**; a reviewed, digest-authorized matching API/UI reading is the next real milestone. Previous figures below are scoped evidence at their recorded SHAs, not fresh runs on this update. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
+> **New product delivery order (2026-11-01):** M2 first *user-visible* V3 reading (Vũ Khúc / Thiên Di) → M3 Mệnh 14 major stars → 11 other palaces → M5/M6/M7. This replaces the M3-domain-adoption-first execution order, not the technical release requirements. On `main` there are still **0/4 released V3 units**. PR `claude/p0-first-v3-release` records a genuine registered AI approval of the corrected Vũ Khúc / Thiên Di digest `c9dfb285…` and makes it **1/4 released on merge** (the other 3 stay withheld); merging that PR is the publication act. Previous figures below are scoped evidence at their recorded SHAs, not fresh runs on this update. [Active product roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-01).
 
 **Baseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at the time.
 
@@ -168,7 +168,7 @@ These documents keep their wording; this file wins.
 | The same under **simulated** decisions (test-only, never adoption) | 303 | 46 (53 with simulated R6 profile approval) |
 | Owner decisions adopted since the 2026-10-29 baseline | pending M1, research and domain decisions | **1**: R-1, research CI, `OWNER_IDENTITY_UNVERIFIABLE` until OA-0/OA-1. Domain decisions: **0**. Earlier standing decisions (OD-IR-01, OD-REL-01..04, OD-P2-01..04, OD-P7-T01-SCOPE-01) are unchanged. |
 | Digests with a recorded registered review | candidates per library | 1/14 general; 0 elsewhere |
-| Released records | per artifact | 1/14, 0/12, 0/161, 0/4 |
+| Released records | per artifact | 1/14, 0/12, 0/161, 0/4 (V3 becomes 1/4 when the P0 release PR merges) |
 | User value: share of random charts with ≥ 1 released applicable Mệnh reading | N sampled charts | ≈ 0 (no harness yet) |
 | Operations: hosted CI PASS on the `main` head | — | none since 2026-10-25 |
 | Production readiness | — | Not ready (no hosted CI, no staging, OD-CHART open) |
