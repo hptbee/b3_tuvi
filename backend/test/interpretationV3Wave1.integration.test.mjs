@@ -10,7 +10,7 @@ import {prepareV3Chart,evaluateV3Batch} from '../src/knowledge/semantics/interpr
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {V3_COMMITTED_RELEASED,releasedIdsOf} from './fixtures/v3CommittedRelease.mjs';
-import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 
 const wave=loadP2Wave1(fileURLToPath(new URL('../../',import.meta.url)));
 test('Wave1 private positive and negative real charts never authorize public release or expose source data',async t=>{
@@ -44,5 +44,5 @@ test('Wave1 private positive and negative real charts never authorize public rel
         assert.equal((await post({...request,unitId:source.unitId,registry:{kind:'p2-integration-registry'}})).status,400);
     }
     assert.equal((await fetch(url.replace('/released-interpretations/v3','/wave1-source-units'))).status,404);
-    assert.equal(artifact.candidates.length,10);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
+    assert.equal(artifact.candidates.length,V3_RECORD_IDS.length);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
 });

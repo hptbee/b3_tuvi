@@ -13,7 +13,7 @@ beforeAll(async()=>{
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it('synthetic cohort is rendered from real selected star with full adverse conditions/source, separately from the committed release',async()=>{
- expect(host.realReleased).toBe(7);expect(host.fixtureReleased).toBe(10);const calls=[];
+ expect(host.realReleased).toBe(9);expect(host.fixtureReleased).toBe(12);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));

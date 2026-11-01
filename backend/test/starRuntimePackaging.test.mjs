@@ -64,6 +64,7 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
         // Pha Quan x Menh wave units: editorial candidates plus the Wave1 source packets/conventions the executor loads.
         'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-vu-khuc-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json',

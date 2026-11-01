@@ -69,6 +69,7 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/contextual-stars-v2/SPECS.json',
   // Pha Quan x Menh wave records: editorial candidates plus the Wave1 sources/conventions the executor loads.
   'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-vu-khuc-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json',
   'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json',

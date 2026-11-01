@@ -82,6 +82,27 @@ test('contract /2: several canonical authorized matches are each evaluated and e
  emptyShape(run({[ids[0]]:{unitId:'x',result:'APPLIES',conventions:[]}}),'not_evaluable');
 });
 
+test('a negative carrying a decisive convention is undetermined, never a settled negative; convention-free negatives stay no_applicable',()=>{
+ const first=pilotRecord(),second=structuredClone(first);
+ second.candidateId=tokenOf('P2:tham_lang:phuc_duc:9');second.publicContent.paragraphs=['SYNTHETIC SECOND RECORD'];
+ const ids=[unitIdOf(first.candidateId),unitIdOf(second.candidateId)];
+ const run=(results,records=[first,second])=>createV3Interpreter(records,{root,executorFactory:()=>(chart,unitId)=>{const r=results[unitId];return r?{unitId,...r}:null;}}).interpret(input,selection);
+ const applies_={result:'APPLIES',conventions:[]};
+ for(const negative of [{result:'EXCLUDED',conventions:['EX-1']},{result:'DOES_NOT_APPLY',conventions:['X']}]){
+  // Nothing served: not_evaluable, not no_applicable.
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:negative}),'not_evaluable');
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:{result:'DOES_NOT_APPLY',conventions:[]}}),'not_evaluable');
+  // Next to a served APPLIES: released, but undetermined.
+  const out=run({[ids[0]]:applies_,[ids[1]]:negative});
+  assert.equal(out.availability,'released');assert.equal(out.undetermined,true);assert.equal(out.interpretations.length,1);
+ }
+ for(const negative of [{result:'EXCLUDED',conventions:[]},{result:'DOES_NOT_APPLY',conventions:[]}]){
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:negative}),'no_applicable');
+  const out=run({[ids[0]]:applies_,[ids[1]]:negative});
+  assert.equal(out.availability,'released');assert.equal(out.undetermined,false);assert.equal(out.interpretations.length,1);
+ }
+});
+
 test('ambiguity is per selection: another star with exactly one match still releases',()=>{
  const all=approvedArtifact(V3_RECORD_IDS).candidates.filter(c=>c.publication==='released');
  const pilot=all.find(c=>c.publicContent.starId==='tham_lang'),vu=all.find(c=>c.publicContent.starId==='vu_khuc');assert.ok(pilot&&vu);

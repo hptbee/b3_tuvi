@@ -8,6 +8,7 @@ import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpret
 import {prepareV3Chart,evaluateV3Batch} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {V3_COMMITTED_RELEASED,releasedIdsOf} from './fixtures/v3CommittedRelease.mjs';
 
 const wave=loadP2Wave2(fileURLToPath(new URL('../../',import.meta.url)));
@@ -34,5 +35,5 @@ test('Wave2 private positive and negative real charts never authorize public rel
     }
     assert.equal((await fetch(url.replace('/released-interpretations/v3','/wave2-source-units'))).status,404);
     const {artifact}=deriveV3Release(readV3Inputs());
-    assert.equal(artifact.candidates.length,10);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
+    assert.equal(artifact.candidates.length,V3_RECORD_IDS.length);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
 });

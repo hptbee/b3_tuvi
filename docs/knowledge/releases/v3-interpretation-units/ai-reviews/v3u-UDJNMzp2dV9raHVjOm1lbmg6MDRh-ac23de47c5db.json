@@ -1,0 +1,110 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDRh",
+  "reviewedDigest": "ac23de47c5db3028e19bd99c93ce999f9dce7e4de6b0e7d9702f5d68a1e181f5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T14:32:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The quoted clause 'hội Tham ngộ Hỏa hóa cát vi thượng cách' is an exact Hán-Việt rendering of J2-183 會貪遇火化吉為上格, and the gloss (Vũ Khúc thủ Mệnh hội Tham Lang, gặp Hỏa Tinh, chuyển thành tốt, thượng cách) matches it. The quotation is short; nothing is copied at length."
+        },
+        {
+          "severity": "INFO",
+          "text": "The renderings of the related lines in relationNoticeVi check out against the cited spans: J2-189 丑未宮入廟，與貪狼同度，戊辛生人大貴財官格; J2-192 若加耗殺來沖破，任是財多畢竟空; the J2-183 陷地…更遇廉貞破軍羊忌空劫沖破下局，破家敗祖; and J2-195 將星一宿最剛強…衣祿滔滔終有破，不然壽夭或兇亡."
+        },
+        {
+          "severity": "LOW",
+          "text": "The rendering of the J2-183 hãm-địa line leaves out its first part, 巧藝之人及僧道 (artisans, monks or Taoists). This does not affect the charts this record is served for: Vũ Khúc and Tham Lang share a palace only at Sửu/Mùi, which the J2-189 seat table lists as miếu."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text keeps every source condition: Vũ Khúc in Mệnh, and both co-stars required (會貪 and 遇火). The six-stem tail 丙丁庚辛壬癸中格斷 is kept as an exclusion, and the remaining stems (Giáp, Ất, Mậu, Kỷ) are correctly the complement of the ten stems. The note 'theo âm lịch' is right."
+        },
+        {
+          "severity": "INFO",
+          "text": "The text serves the reading only when the stars share Mệnh. That is the intersection of the encoded zone readings (tam phương tứ chính, tam hợp, same palace), and the narrower cases are disclosed as unresolved. The remark that Vũ Khúc and Tham Lang share a palace only at Sửu/Mùi agrees with J2-189. The text also says the reading is not given as a conclusion on female charts, which matches the live-peer relation with :17. No condition is invented or generalised."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable verdict 上格 is rendered at its stated strength ('thượng cách'), with no amplification such as đại phú đại quý. The adverse readings in the same section (男命 耗殺沖破 財多畢竟空; 陷地 下局 破家敗祖; 女命 衣祿終有破，不然壽夭或兇亡) are kept at full strength without euphemism, and the text says this reading does not lighten or replace them."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. The text keeps the meaningful classical terms (thủ Mệnh, hội, đồng cung, miếu địa, tam hợp, thượng cách, trung cách, hạ cục, tướng tinh, yểu thọ, hung vong) and contains no internal codes or technical vocabulary."
+        },
+        {
+          "severity": "LOW",
+          "text": "The attribution names 'iztro', a software project, as the transcription source. That is accurate, but it is a technical name that ordinary readers will not recognise."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Three disagreements are shown neutrally, without picking a side: the zone ambiguity of 會/遇; the conflict for Tân-year charts between the J2-189 seat table (大貴財官格) and the 中格 tail; and the opposite-polarity female verse J2-195. The text also says that 化吉 is read by context and is not a Tứ Hóa."
+        },
+        {
+          "severity": "LOW",
+          "text": "The text states as settled that the 中格 tail attaches to this pattern ('Câu ấy nói về cùng cách…'). The record lists alternative tail scopes (NO_TAIL, pair level, entry level). Presenting the tail this way is the conservative choice, because these readings are withheld for the six stems either way, so it does not mislead about what the reader receives."
+        },
+        {
+          "severity": "LOW",
+          "text": "Some related readings in the same section that bear on the same charts are not acknowledged. All of them are favourable or consistent with this record, so leaving them out does not soften any adverse reading. They are: J2-183 最喜甲己生人福厚; 入廟與昌曲同行，則出將入相 (Sửu/Mùi is miếu); 女命入廟權貴; and the qualifier in J2-192 吉星守照始榮昌. The relation notice also does not point out that Hỏa Tinh is conventionally counted among the 殺 stars of the male verse. The record's own reading of 化吉 ('chuyển thành tốt') does address that tension implicitly."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The paragraph says 'Theo sách, đây là lời tốt về cách cục, địa vị và phúc phận'. The source says only 上格 and names no domain, and cautionVi itself says 'sách không nói rõ về mặt nào'. 'Địa vị và phúc phận' is a conventional reading of a pattern grade, but it is attributed to the book. The strength and polarity are unchanged."
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi says explicitly that 'thượng cách' is a traditional, symbolic grade and not a prediction about the reader. The longevity wording (yểu thọ, hung vong) is presented as the book's verse, not as a certain prediction about a living person."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Toàn Thư, iztro transcription, quyển 2, Vũ Khúc section, opening prose) matches the J2-183 citation. sourceDisclosureVi discloses that the transcription has not been checked against an original woodblock edition, and it claims no authentication. Rights are not claimed anywhere in the public text. The classical text is quoted only in a short transliterated clause; everything else is paraphrase."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text renders 會貪遇火化吉為上格 faithfully. It keeps both co-star requirements and the six-stem 中格 exclusion with the correct complement of stems. It limits serving to the same-palace zone on which all readings agree and discloses the zone ambiguity, the Tân-year conflict with the seat table and the opposite-polarity female verse. The adverse readings in the same section are reproduced at full strength. Only LOW and INFO findings remain: the domain wording 'địa vị và phúc phận' in tension with cautionVi; the tail scope presented as settled, though conservatively; favourable related lines not acknowledged; a partial rendering of the hãm-địa line; and the technical name 'iztro' in the attribution.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) with no access to the authoring conversation. It read exactly two files: bundle.json (sha256 b9e8a8aaa325373bbbc0477cf4c98628e5cdc8b020ddaedd9531c6d96196027a) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory. Nothing else was read: no repository files, no git and no web. The only shell command run obtained the UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+  "reviewedDigest": "303b091724deb4f0aa64ee9570a92ab062d6ad6dd47106fca756b70aef580687",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T14:31:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2-183 clause 最喜甲己生人福厚 faithfully (Sino-Vietnamese reading 'tối hỉ Giáp, Kỷ sinh nhân phúc hậu'; gloss 'hợp nhất với người sinh năm Giáp hoặc năm Kỷ, người ấy phúc dày'). The quoted clause is eight characters, not copied at length. The detail paragraph's paraphrase of 入廟與昌曲同行，則出將入相，武職最旺，文人多學多能 and the relation notice's paraphrases of J2-192 (若加耗殺來沖破，任是財多畢竟空), J2-183 (陷地…更遇廉貞破軍羊忌空劫沖破下局，破家敗祖) and J2-195 (將星一宿最剛強…不然壽夭或兇亡) match the source spans."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition (Vũ Khúc in Mệnh AND birth stem Giáp or Kỷ) matches the clause. The text correctly says no seat, brightness, co-host or Tứ Hóa condition is attached, and correctly separates the following 入廟與昌曲同行 clause as a distinct reading rather than a condition of this one."
+        },
+        {
+          "severity": "LOW",
+          "text": "The Mệnh scope is not stated in the J2-183 prose itself; it rests on the section convention (the J2-190-192 and J2-193-195 verses say 守命 / 命中逢). The detail paragraph presents this as how the section is read ('lời trên được đọc theo nghĩa ấy'), which is an acceptable disclosure, but the bundle contains no section-level evidence beyond the verses (W1A-EVIDENCE is cited but not included)."
+        },
+        {
+          "severity": "INFO",
+          "text": "The encoded condition has no sex gate; the female-chart handling comes only from the relation to P2M3:vu_khuc:menh:17 (LIVE_PEER on female charts). The reader-facing condition text states that on female charts the line is not given as a conclusion, which is consistent with that relation."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (福厚, 'phúc dày', under 最喜) are kept without amplification; the caution notes that the source does not say in what respect or to what degree. The adverse readings it quotes keep their strength: 'dù tiền nhiều rốt cuộc cũng thành không', 'hạ cục, phá nhà bại tổ', 'yểu thọ hoặc gặp hung vong'."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Sách không kèm điều kiện về vị trí cung Mệnh' is slightly ambiguous for readers (it means the branch seat of Mệnh, not whether the star is in Mệnh); 'cung an Mệnh' or 'cung (địa chi) an Mệnh' would be clearer. The rest is natural, correctly toned Vietnamese and keeps classical terms (thủ Mệnh, nhập miếu, hãm địa, hạ cục, hao tinh, sát tinh, hung vong)."
+        },
+        {
+          "severity": "INFO",
+          "text": "The label 'iztro' in the attribution is a transcription/edition name rather than internal vocabulary; it is acceptable as edition identification."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The relation notice lists the section's adverse readings for Vũ Khúc thủ Mệnh, including the female verse (J2-195), but omits the female-chart prose in the same J2-183 span: 陷地值殺孤單，刑夫克子兼且不正 (at hãm địa meeting sát: solitary, harms husband and children, and improper). It also omits the favourable counterpart 女命入廟權貴. These bear on the same charts (female, Giáp/Kỷ-born, Vũ Khúc in Mệnh), and leaving out the one kin/family reading while listing the others is a selective omission that OD-INTERP-02 and Rule E forbid. The notice should acknowledge these lines with their conditions, as it does for the others."
+        },
+        {
+          "severity": "LOW",
+          "text": "Other readings in J2-183 that bear on the same charts are not acknowledged: 陷地巧藝之人及僧道 (hãm địa alone: artisan, monk or Taoist; the notice keeps only the stronger hãm-địa-plus-malefics clause), 會貪遇火化吉為上格，丙丁庚辛壬癸中格斷, and 與府相梁月祿馬會主貴，西北生人為福，東南生人平常. The male verse condition 吉星守照始榮昌 (glory only when auspicious stars shine) is also not mentioned. The notice's closing sentence covers only the seat table."
+        },
+        {
+          "severity": "INFO",
+          "text": "The female-verse conflict is shown neutrally ('Sách không nói lời nào được ưu tiên') and not settled; the undefined membership of 耗殺 is acknowledged ('sách không nói rõ các sao ấy gồm những sao nào')."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the sources. The caution says 'phúc dày' is traditional and symbolic and is not a prediction about the reader's life, health or fate. The longevity wording (yểu thọ, hung vong) is attributed to the female verse and not framed as a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Vũ Khúc section, opening prose) matches the J2-183 citation. The source disclosure states that the transcription has not been checked against the original woodblock edition, and claims neither authentication nor rights clearance. Both statuses stay UNRESOLVED; the bundle documents no other rights constraint, and quotation is limited to one short clause."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The paragraph, its stem condition and its favourable polarity follow J2-183 faithfully, and the female-verse conflict and caution are handled correctly. However, the relation notice omits the female-chart prose clause in the same span (陷地值殺孤單，刑夫克子兼且不正, plus 女命入廟權貴) while listing the other adverse readings, a selective omission of a kin reading under OD-INTERP-02 and Rule E (MEDIUM, disputes_and_gaps). Lesser omissions (陷地巧藝之人及僧道, the 會貪遇火 and 府相梁月祿馬 grades, 吉星守照始榮昌) and one slightly ambiguous phrase are LOW.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) with no access to the authoring conversation. Files read: bundle.json (sha256 b0efb774606c47211b22ee344490615e517c83d7b477ee4cc23e9fb72f53bd60) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory; nothing else was opened, listed or searched, apart from a shell call to read the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

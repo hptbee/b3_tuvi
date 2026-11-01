@@ -43,7 +43,7 @@ const clickVuKhuc = async view => userEvent.click(view.container.querySelector('
 const panelName = /Vũ Khúc tại cung.*diễn giải đã phát hành/;
 
 it.each(['positive-that-sat','positive-pha-quan'])('%s renders the RELEASED Vũ Khúc / Thiên Di reading with its OR condition, cautions and provenance', async id => {
-    expect(host.realReleased).toBe(7);
+    expect(host.realReleased).toBe(9);
     const requests = transport(), view = render(<TuViChart {...props(id)}/>);
     await clickVuKhuc(view);
     const panel = await screen.findByRole('region', {name: panelName});

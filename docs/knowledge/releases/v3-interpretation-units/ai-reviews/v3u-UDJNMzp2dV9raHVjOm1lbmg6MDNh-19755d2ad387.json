@@ -1,0 +1,106 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+  "reviewedDigest": "19755d2ad3872ac23509fe0d6717c61e19476e0f7820b7723b30ffba3f316785",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T14:37:29Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph renders J2-183 最喜甲己生人福厚 correctly (Sino-Vietnamese reading 'tối hỉ Giáp, Kỷ sinh nhân phúc hậu'; 'hợp nhất' keeps 最喜, 'phúc dày' keeps 福厚). Only that eight-character clause is quoted; nothing is reproduced at length."
+        },
+        {
+          "severity": "INFO",
+          "text": "The reading of the opening prose as describing a person with Vũ Khúc in Mệnh is an editorial interpretation of section scope; sourceExplanationVi flags it as such ('lời trên được đọc theo nghĩa ấy'), which is acceptable."
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi summarises J2-191 without its last phrase 超凡入聖向人前, and J2-194 without 美無窮. The polarity and conditions are unaffected; these are condensations, not distortions."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition (vu_khuc present in Mệnh AND birth stem Giáp or Kỷ) matches the clause exactly. conditionVi correctly says the source gives no branch, brightness, co-star or Tứ Hóa condition, and correctly keeps the following 入廟與昌曲同行 clause as a separate statement rather than folding it into this condition."
+        },
+        {
+          "severity": "INFO",
+          "text": "The sex restriction (not given as a conclusion on female charts) is not part of the source clause. It comes from the recorded 'contradicts' relation with J2-195 and is disclosed as such, so no condition is invented."
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi says 'năm sinh (theo âm lịch)'. The source does not specify the year boundary (lunar New Year or Lập Xuân), and the record lists no convention for it. This is a common default, not a source condition; it would be stated more precisely as a convention."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity and its strength (最, 福厚) are kept without amplification. The unfavourable readings in the same section are kept at full strength and attributed: 破家敗祖, 下局, 孤單/刑夫克子/不正, 財多畢竟空 and 壽夭或兇亡 are rendered as 'phá nhà bại tổ', 'hạ cục', 'cô đơn, hình chồng khắc con, lại thêm không chính đính', 'tiền nhiều rốt cuộc cũng thành không' and 'yểu thọ hoặc gặp hung vong'. None is softened."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. The classical terms thủ Mệnh, nhập miếu, hãm địa, thượng cách, trung cách, hạ cục, xung phá, hình chồng khắc con and yểu thọ are kept. Translating 祿 as the ambiguous 'sao Lộc' and 耗殺 as 'hao tinh, sát tinh' (sets left undefined) is faithful."
+        },
+        {
+          "severity": "LOW",
+          "text": "'iztro' in attributionVi is a software or edition identifier that general readers will not recognise. It is accurate as an edition label but slightly technical."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "relationNoticeVi presents the J2-195 female-chart contradiction neutrally: it states that the source gives no precedence and withholds the reading as a conclusion on female charts instead of settling the conflict. It acknowledges the favourable and unfavourable readings conditioned on stars and brightness, the J2-192 male-verse adverse line (with its undefined star set) and the J2-184-189 seat table, and says this reading does not replace or soften any of them."
+        },
+        {
+          "severity": "INFO",
+          "text": "The seat table J2-184-189 grades no Vũ Khúc seat as 陷, while the prose has 陷地 readings. This is an open gap for the peer units only; this record does not depend on brightness and presents nothing about it as settled."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames 'phúc dày' as traditional, symbolic and unspecified in domain and degree, and says explicitly that it is not a prediction about the reader's life, health or fate. The longevity wording in the relation notice (yểu thọ, hung vong) is attributed to the verse and is not a certain mortality prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Toàn Thư, iztro transcription, quyển 2, Vũ Khúc section, opening prose) matches the cited J2-183 span. sourceDisclosureVi discloses in one short sentence that the source is not authenticated. Neither authentication nor rights clearance is claimed, and both remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text faithfully renders 最喜甲己生人福厚 as a favourable fortune reading for Vũ Khúc in Mệnh with a Giáp or Kỷ birth stem. It keeps exactly the source's conditions and invents none. On female charts it correctly does not present the reading as a conclusion, because of the attributed, unresolved contradiction in the female verse. It acknowledges the other favourable and unfavourable readings in the section at full strength and without euphemism, and makes no certain prediction. Only LOW and INFO findings remain: a minor verse condensation, the 'theo âm lịch' year-boundary wording, and the technical 'iztro' label.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation or the author's revision rationale, which the bundle redacts. It read exactly two files: bundle.json (sha256 b54f467499fabcd54a8f4f61ed3614c15185553d62a832572896d53021b5581a) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory for v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh-19755d2ad387. It read nothing else: no repository files, no git and no web. The only shell command run obtained the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

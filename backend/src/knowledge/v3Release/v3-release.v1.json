@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "17859aa483f99f29280a81ccd9fd1266ec6875608990671de2b73d5b5e71b39d",
-    "aiLedgerSha256": "ca39d777d356ed26fe25500c0587fcb57849132abc6c8ac9591ad4a95c227020",
+    "packetSha256": "72340a9147a09c8351630247178ef1f48163b92ecabca499a1c0fe0c34fb13e3",
+    "aiLedgerSha256": "0bf172c87b69fbfef54110c5903e71b0210ffc6a23e5a3092cb55909071ed961",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "f465caebee003439c6c27a5131aa2ef94c5b2284512ce4f01af0e38f1a524375"
+    "reportsSha256": "b24d3d069735f4997f34c61030286188751c901e71f3f1f47d253719b28087e3"
   },
   "candidates": [
     {
@@ -200,6 +200,59 @@
         "sourceExplanationVi": "Dòng này thuộc bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, trước lời trên, sách ghi người sinh năm Ất, Tân, Quý thì có lợi; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp, Canh, Bính.",
         "relationNoticeVi": "Ở các dòng khác của mục, sách còn có những lời bất lợi riêng cho Phá Quân ở hãm địa: thêm sát tinh thì tàn tật, hạ tiện, dâm dục; gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Đó là những lời khác với điều kiện riêng; chúng không làm lời trên nhẹ đi hay đổi chiều, và chưa được đưa ra ở đây.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng Mão Dậu.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+      "publication": "released",
+      "contentDigest": "19755d2ad3872ac23509fe0d6717c61e19476e0f7820b7723b30ffba3f316785",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Vũ Khúc: “tối hỉ Giáp, Kỷ sinh nhân phúc hậu”, nghĩa là Vũ Khúc thủ Mệnh hợp nhất với người sinh năm Giáp hoặc năm Kỷ, người ấy phúc dày. Theo sách, đây là lời tốt về phúc phận."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Vũ Khúc ở cung Mệnh; và năm sinh (theo âm lịch) có thiên can Giáp hoặc Kỷ. Sách không kèm điều kiện về cung Mệnh đóng ở địa chi nào, về độ sáng hay sao đồng cung cho lời này. Ở lá số nữ, lời này không được đưa ra như một kết luận, vì cùng mục có lời ngược chiều dành cho nữ mệnh (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về Tứ Hóa.",
+        "cautionVi": "“Phúc dày” là cách nói truyền thống về phúc phận, mang tính biểu tượng; sách không nói rõ về mặt nào hay mức độ. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Vũ Khúc, quyển 2. Mục này tả người có Vũ Khúc thủ Mệnh: tính tình, hình dáng, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau đó sách viết: nhập miếu mà đi cùng Văn Xương, Văn Khúc thì ra ngoài làm tướng, vào triều làm tể tướng, võ chức thịnh nhất, người theo nghiệp văn thì học rộng tài nhiều; đó là một lời riêng với điều kiện riêng, không phải điều kiện của lời trên. Lời luận ở đây chỉ dựa vào vế “Giáp, Kỷ sinh nhân phúc hậu”.",
+        "relationNoticeVi": "Cùng mục còn có nhiều lời khác cho Vũ Khúc thủ Mệnh, mỗi lời với điều kiện riêng. Lời tốt: hội Tham Lang, gặp Hỏa Tinh thì hóa cát, là thượng cách, riêng người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì chỉ đoán là trung cách; hội Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, sao Lộc, Thiên Mã thì chủ quý, người sinh ở phương Tây Bắc thì được phúc, ở phương Đông Nam thì bình thường. Bài phú cho nam mệnh viết Vũ Khúc thủ Mệnh hóa Quyền, có cát tinh đến thì phúc thọ vẹn toàn, chí khí cao vượt, xuất chúng; và có cát tinh thủ chiếu mới vinh hiển. Lời bất lợi: cũng bài phú ấy viết nếu thêm hao tinh, sát tinh đến xung phá thì dù tiền nhiều rốt cuộc cũng thành không, mà sách không nói rõ các sao ấy gồm những sao nào; đoạn văn xuôi viết ở hãm địa là người khéo tay nghề hoặc người tu hành, lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ. Cho nữ mệnh, đoạn văn xuôi viết nhập miếu thì có quyền quý, còn ở hãm địa gặp sát tinh thì cô đơn, hình chồng khắc con, lại thêm không chính đính. Bài phú cho nữ mệnh có cả lời tốt và lời ngược chiều: đàn bà có Vũ Khúc ở Mệnh, thêm Thiên Phủ thì chí khí hùng mạnh, lại có Tả Phù, Hữu Bật, Lộc Tồn hội tụ thì giàu sang vẹn cả hai; nhưng câu kế tiếp viết Vũ Khúc là tướng tinh cứng mạnh nhất, nữ mệnh gặp thì tính khác thường, áo cơm dồi dào nhưng rốt cuộc có hao phá, nếu không thì yểu thọ hoặc gặp hung vong. Câu sau ngược chiều với lời trên, và sách không nói lời nào được ưu tiên, nên ở lá số nữ lời trên không được đưa ra như một kết luận. Bảng các cung cũng có những lời tốt riêng cho từng vị trí của Vũ Khúc, mỗi lời với các năm sinh khác nhau. Những lời ấy được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDRh",
+      "publication": "released",
+      "contentDigest": "ac23de47c5db3028e19bd99c93ce999f9dce7e4de6b0e7d9702f5d68a1e181f5",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "menh",
+        "cohostStarIds": [
+          "tham_lang",
+          "hoa_tinh"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Vũ Khúc: “hội Tham ngộ Hỏa hóa cát vi thượng cách”, nghĩa là Vũ Khúc thủ Mệnh mà hội Tham Lang, lại gặp Hỏa Tinh, thì chuyển thành tốt, là thượng cách. Theo sách, đây là lời tốt về cách cục, địa vị và phúc phận."
+        ],
+        "conditionVi": "Lời này nói về Vũ Khúc ở cung Mệnh có hội Tham Lang và gặp Hỏa Tinh; sách đòi cả hai sao. Sách không nói rõ “hội”, “gặp” là cùng cung, ở cung đối diện hay ở tam hợp. Ở đây lời này chỉ được đưa ra khi cả Tham Lang và Hỏa Tinh cùng ở cung Mệnh với Vũ Khúc (Vũ Khúc và Tham Lang chỉ đồng cung khi Mệnh ở Sửu hoặc Mùi), vì đó là trường hợp mọi cách hiểu đều đồng ý. Khi một trong hai sao chỉ ở cung đối diện hay ở tam hợp, cách hiểu chưa thống nhất nên lời này không được đưa ra như một kết luận. Ở lá số nữ, lời này cũng không được đưa ra như một kết luận (xem phần dưới).",
+        "exclusionVi": "Ngay sau câu này sách viết: người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì đoán là trung cách. Câu ấy nói về cùng cách Vũ Khúc hội Tham Lang, gặp Hỏa Tinh, nên với người sinh các năm ấy, lời “thượng cách” không được đưa ra. Lời trên vì vậy chỉ dành cho người sinh năm (theo âm lịch) có thiên can Giáp, Ất, Mậu hoặc Kỷ.",
+        "cautionVi": "“Thượng cách” là cách nói truyền thống xếp hạng cách cục, mang tính biểu tượng; sách không nói rõ về mặt nào hay mức độ. Đây không phải lời dự đoán về địa vị, tài sản hay số phận của người có lá số.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Vũ Khúc, quyển 2. Mục này tả người có Vũ Khúc thủ Mệnh: tính tình, hình dáng, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Lời luận ở đây hiểu “hóa cát” là chuyển thành tốt, theo mạch câu; câu này không nhắc đến sao Tứ Hóa nào. “Hỏa” ở đây là sao Hỏa Tinh.",
+        "relationNoticeVi": "Bảng các cung trong mục ghi: Vũ Khúc ở Sửu, Mùi đồng cung Tham Lang là miếu địa, người sinh năm Mậu, Tân là cách tài quan đại quý; lời ấy không cần Hỏa Tinh. Với người sinh năm Tân, bảng ấy và câu “trung cách” nêu trên đánh giá khác nhau, và sách không nói lời nào được ưu tiên. Cùng mục còn có những lời bất lợi riêng cho Vũ Khúc thủ Mệnh. Bài phú cho nam mệnh viết: nếu thêm hao tinh, sát tinh đến xung phá thì dù tiền nhiều rốt cuộc cũng thành không; sách không nói rõ các sao ấy gồm những sao nào. Đoạn văn xuôi viết: ở hãm địa mà lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ. Bài phú cho nữ mệnh có lời ngược chiều: Vũ Khúc là tướng tinh cứng mạnh nhất, nữ mệnh gặp thì tính khác thường, áo cơm dồi dào nhưng rốt cuộc có hao phá, nếu không thì yểu thọ hoặc gặp hung vong. Sách không nói lời nào được ưu tiên, nên ở lá số nữ lời trên không được đưa ra như một kết luận. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

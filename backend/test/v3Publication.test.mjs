@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {REF001_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -82,7 +82,7 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
  // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
- for(const ref of JSON.parse(read(V3_SOURCE_PATHS.waveCohort)).sources)put(ref.path,read(ref.path));
+ for(const c of V3_WAVE_COHORTS){put(c.cohort,read(c.cohort));put(c.units,read(c.units));for(const ref of JSON.parse(read(c.cohort)).sources)put(ref.path,read(ref.path));}
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
@@ -133,7 +133,7 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
   }
  }
  // Wave records: every span cited by the wave cohort must still verify byte for byte, or derivation fails closed.
- const waveSources=JSON.parse(read(V3_SOURCE_PATHS.waveCohort)).sources;
+ const waveSources=V3_WAVE_COHORTS.flatMap(c=>JSON.parse(read(c.cohort)).sources);
  for(const ref of waveSources){
   for(const replacement of [undefined,read(ref.path)+'tampered']){
    let called=false;const result=deriveV3Packet(p=>{if(p===ref.path){called=true;return replacement;}return read(p);});

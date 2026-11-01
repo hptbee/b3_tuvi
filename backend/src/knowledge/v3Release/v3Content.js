@@ -18,11 +18,13 @@ export function unitIdOf(token){
 }
 export const PILOT_TOKEN=tokenOf(PILOT_UNIT_ID);
 export const REF001_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2','P2:thien_luong:no_boc:2','P2:thien_tuong:quan_loc:5']);
-// Verified, gate-closed M3 Mệnh Wave 1a units with authored editorial content (menh-pha-quan-1). P2M3:pha_quan:menh:20 is
+// Verified, gate-closed M3 Mệnh wave units with authored editorial content, one editorial cohort per star, in cohort order
+// (v3Inputs.js V3_WAVE_COHORTS): menh-pha-quan-1, then menh-vu-khuc-1. P2M3:pha_quan:menh:20 is
 // deliberately absent: it can never evaluate to an unconditional APPLIES (Tả Phù and Hữu Bật share a palace only at
 // Sửu/Mùi, so the host-zone reading of 會 never holds at Tý/Ngọ), and presenting APPLIES_UNDER_CONVENTION would rule on
 // DSP-64 / OQ-ML1 (D-8), which is not adopted.
-export const WAVE_UNIT_IDS=Object.freeze(['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`));
+export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`),
+ ...['03a','04a'].map(n=>`P2M3:vu_khuc:menh:${n}`)]);
 export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
@@ -31,7 +33,8 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
  'P2M3:pha_quan:menh:04a':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:05':['pha_quan','menh',[],'favourable'],
  'P2M3:pha_quan:menh:07':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:10a':['pha_quan','menh',[],'neutral'],
- 'P2M3:pha_quan:menh:12':['pha_quan','menh',[],'unfavourable'],'P2M3:pha_quan:menh:14':['pha_quan','menh',['liem_trinh'],'unfavourable']});
+ 'P2M3:pha_quan:menh:12':['pha_quan','menh',[],'unfavourable'],'P2M3:pha_quan:menh:14':['pha_quan','menh',['liem_trinh'],'unfavourable'],
+ 'P2M3:vu_khuc:menh:03a':['vu_khuc','menh',[],'favourable'],'P2M3:vu_khuc:menh:04a':['vu_khuc','menh',['tham_lang','hoa_tinh'],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));

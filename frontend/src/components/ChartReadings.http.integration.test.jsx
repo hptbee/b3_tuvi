@@ -30,7 +30,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
    });request.on('error',reject);request.end(options.body);
   });
  });
- expect(host.realReleased).toBe(7);
+ expect(host.realReleased).toBe(9);
  const input=host.cases.find(c=>c.id==='positive-that-sat').input;
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});

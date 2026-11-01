@@ -1,0 +1,273 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+      "baseDigest": "303b091724deb4f0aa64ee9570a92ab062d6ad6dd47106fca756b70aef580687",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh-303b091724de.json",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Vũ Khúc: “tối hỉ Giáp, Kỷ sinh nhân phúc hậu”, nghĩa là Vũ Khúc thủ Mệnh hợp nhất với người sinh năm Giáp hoặc năm Kỷ, người ấy phúc dày. Theo sách, đây là lời tốt về phúc phận."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Vũ Khúc ở cung Mệnh; và năm sinh (theo âm lịch) có thiên can Giáp hoặc Kỷ. Sách không kèm điều kiện về cung Mệnh đóng ở địa chi nào, về độ sáng hay sao đồng cung cho lời này. Ở lá số nữ, lời này không được đưa ra như một kết luận, vì cùng mục có lời ngược chiều dành cho nữ mệnh (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về Tứ Hóa.",
+        "cautionVi": "“Phúc dày” là cách nói truyền thống về phúc phận, mang tính biểu tượng; sách không nói rõ về mặt nào hay mức độ. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Vũ Khúc, quyển 2. Mục này tả người có Vũ Khúc thủ Mệnh: tính tình, hình dáng, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau đó sách viết: nhập miếu mà đi cùng Văn Xương, Văn Khúc thì ra ngoài làm tướng, vào triều làm tể tướng, võ chức thịnh nhất, người theo nghiệp văn thì học rộng tài nhiều; đó là một lời riêng với điều kiện riêng, không phải điều kiện của lời trên. Lời luận ở đây chỉ dựa vào vế “Giáp, Kỷ sinh nhân phúc hậu”.",
+        "relationNoticeVi": "Cùng mục còn có nhiều lời khác cho Vũ Khúc thủ Mệnh, mỗi lời với điều kiện riêng. Lời tốt: hội Tham Lang, gặp Hỏa Tinh thì là thượng cách, riêng người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì chỉ là trung cách; hội Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, sao Lộc, Thiên Mã thì chủ quý, người sinh ở phương Tây Bắc thì được phúc, ở phương Đông Nam thì bình thường; bài phú cho nam mệnh viết Vũ Khúc thủ Mệnh có cát tinh thủ chiếu mới vinh hiển. Lời bất lợi: bài phú cho nam mệnh viết nếu thêm hao tinh, sát tinh đến xung phá thì dù tiền nhiều rốt cuộc cũng thành không, mà sách không nói rõ các sao ấy gồm những sao nào; đoạn văn xuôi viết ở hãm địa là người khéo tay nghề hoặc người tu hành, lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ. Cho nữ mệnh, đoạn văn xuôi viết nhập miếu thì có quyền quý, còn ở hãm địa gặp sát tinh thì cô đơn, hình chồng khắc con, lại thêm không chính đính. Bài phú cho nữ mệnh có lời ngược chiều với lời trên: Vũ Khúc là tướng tinh cứng mạnh nhất, nữ mệnh gặp thì tính khác thường, áo cơm dồi dào nhưng rốt cuộc có hao phá, nếu không thì yểu thọ hoặc gặp hung vong. Sách không nói lời nào được ưu tiên, nên ở lá số nữ lời trên không được đưa ra như một kết luận. Bảng các cung cũng có những lời tốt riêng cho từng vị trí của Vũ Khúc, mỗi lời với các năm sinh khác nhau. Những lời ấy được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9323a15fd5f1e7d978055fb4dd58d846b64e02b56ce8713f67e33a6432163a59",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7e537b43700129c06094c9a91f9f605b8a9cc73f452c72270fddf27e2f3b3f6e",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d5bc17c0f827a3cf9f99279022f8c3a8b165736b1eede70f3aa4fbbc16c9dd9b",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "66cca96d3c6a4949cafeea60cfef35b2680381eeaf81b278336df5721636b330",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f61af9dd25c8efc29f32b0b94453528c0b48cbe990f622bd16b70b355a60289e",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "863b1987a77670eaaae72312970f5b7970ab199ed2720d5306cc20e22254b233",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "767c0a9af9b69e391c79757d49f41cd16e547e9e852807b04d254d453d062fd9",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejected (disputes_and_gaps): the relation notice omitted the female-chart clauses of the same J2:183 prose (女命入廟權貴; 陷地值殺孤單，刑夫克子兼且不正) and listed only part of the other same-section readings. The notice now names every other Vũ Khúc × Mệnh reading of J2:183 and J2:191–195 with its own condition, keeps the kin reading verbatim in meaning, and the condition sentence no longer says \"vị trí cung Mệnh\"."
+    },
+    {
+      "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+      "baseDigest": "720885aaafdaeca87d4a83ed50d2248f4446772f8cc997ab28de85bba7ae6950",
+      "revision": 2,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh-720885aaafda.json",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Vũ Khúc: “tối hỉ Giáp, Kỷ sinh nhân phúc hậu”, nghĩa là Vũ Khúc thủ Mệnh hợp nhất với người sinh năm Giáp hoặc năm Kỷ, người ấy phúc dày. Theo sách, đây là lời tốt về phúc phận."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Vũ Khúc ở cung Mệnh; và năm sinh (theo âm lịch) có thiên can Giáp hoặc Kỷ. Sách không kèm điều kiện về cung Mệnh đóng ở địa chi nào, về độ sáng hay sao đồng cung cho lời này. Ở lá số nữ, lời này không được đưa ra như một kết luận, vì cùng mục có lời ngược chiều dành cho nữ mệnh (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về Tứ Hóa.",
+        "cautionVi": "“Phúc dày” là cách nói truyền thống về phúc phận, mang tính biểu tượng; sách không nói rõ về mặt nào hay mức độ. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Vũ Khúc, quyển 2. Mục này tả người có Vũ Khúc thủ Mệnh: tính tình, hình dáng, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau đó sách viết: nhập miếu mà đi cùng Văn Xương, Văn Khúc thì ra ngoài làm tướng, vào triều làm tể tướng, võ chức thịnh nhất, người theo nghiệp văn thì học rộng tài nhiều; đó là một lời riêng với điều kiện riêng, không phải điều kiện của lời trên. Lời luận ở đây chỉ dựa vào vế “Giáp, Kỷ sinh nhân phúc hậu”.",
+        "relationNoticeVi": "Cùng mục còn có nhiều lời khác cho Vũ Khúc thủ Mệnh, mỗi lời với điều kiện riêng. Lời tốt: hội Tham Lang, gặp Hỏa Tinh thì hóa cát, là thượng cách, riêng người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì chỉ đoán là trung cách; hội Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, sao Lộc, Thiên Mã thì chủ quý, người sinh ở phương Tây Bắc thì được phúc, ở phương Đông Nam thì bình thường. Bài phú cho nam mệnh viết Vũ Khúc thủ Mệnh hóa Quyền, có cát tinh đến thì phúc thọ vẹn toàn, chí khí cao vượt, xuất chúng; và có cát tinh thủ chiếu mới vinh hiển. Lời bất lợi: cũng bài phú ấy viết nếu thêm hao tinh, sát tinh đến xung phá thì dù tiền nhiều rốt cuộc cũng thành không, mà sách không nói rõ các sao ấy gồm những sao nào; đoạn văn xuôi viết ở hãm địa là người khéo tay nghề hoặc người tu hành, lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ. Cho nữ mệnh, đoạn văn xuôi viết nhập miếu thì có quyền quý, còn ở hãm địa gặp sát tinh thì cô đơn, hình chồng khắc con, lại thêm không chính đính. Bài phú cho nữ mệnh có cả lời tốt và lời ngược chiều: đàn bà có Vũ Khúc ở Mệnh, thêm Thiên Phủ thì chí khí hùng mạnh, lại có Tả Phù, Hữu Bật, Lộc Tồn hội tụ thì giàu sang vẹn cả hai; nhưng câu kế tiếp viết Vũ Khúc là tướng tinh cứng mạnh nhất, nữ mệnh gặp thì tính khác thường, áo cơm dồi dào nhưng rốt cuộc có hao phá, nếu không thì yểu thọ hoặc gặp hung vong. Câu sau ngược chiều với lời trên, và sách không nói lời nào được ưu tiên, nên ở lá số nữ lời trên không được đưa ra như một kết luận. Bảng các cung cũng có những lời tốt riêng cho từng vị trí của Vũ Khúc, mỗi lời với các năm sinh khác nhau. Những lời ấy được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9323a15fd5f1e7d978055fb4dd58d846b64e02b56ce8713f67e33a6432163a59",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7e537b43700129c06094c9a91f9f605b8a9cc73f452c72270fddf27e2f3b3f6e",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d5bc17c0f827a3cf9f99279022f8c3a8b165736b1eede70f3aa4fbbc16c9dd9b",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "66cca96d3c6a4949cafeea60cfef35b2680381eeaf81b278336df5721636b330",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f61af9dd25c8efc29f32b0b94453528c0b48cbe990f622bd16b70b355a60289e",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "f285d21d1b45a78ae4ace3b54e5c162bda2e0675c073ae4bb48dfb671307cfab",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "767c0a9af9b69e391c79757d49f41cd16e547e9e852807b04d254d453d062fd9",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-182",
+            "J2-183",
+            "J2-184-189",
+            "J2-190-192",
+            "J2-193-195",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejected (disputes_and_gaps): the list of other readings named both unfavourable verse lines but left out the favourable male verse (J2:191) and female verse (J2:194). Both are now named with their conditions, and the Tham Lang / Hỏa Tinh line keeps 化吉."
+    }
+  ]
+}

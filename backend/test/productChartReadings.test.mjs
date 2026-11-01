@@ -7,6 +7,7 @@ import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
 import {normalizeChartReadings} from '../../frontend/src/tuvi/chartReadings.js';
 import {loadM5P3Adapter,prepareM5P3Chart,evaluateM5ForP3,projectM5P3Evidence} from '../src/knowledge/semantics/m5P3Adapter/index.js';
 import {committed} from './helpers/m6Fixtures.mjs';
@@ -23,7 +24,7 @@ async function host(t,release=defaultV3Release){
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
 test('actual artifact returns only released Vu Khuc at Thien Di (Pha Quan not in Menh here) across twelve palace groups',async t=>{
- assert.equal(defaultV3Release.releasedCount(),7);
+ assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
@@ -43,7 +44,7 @@ test('actual artifact returns only released Vu Khuc at Thien Di (Pha Quan not in
  assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
- assert.equal(runtime.releasedCount(),10);const h=await host(t,runtime);
+ assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
