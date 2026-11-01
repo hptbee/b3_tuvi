@@ -54,6 +54,7 @@ test('source, clause, identity, relation and nested definition corruption fails 
   const d=deriveV3Packet(p=>p===target?(target.endsWith('.txt')?read(p).split('\n').map((line,i)=>i===799?line+'改':line).join('\n'):read(p)+'\n'):read(p));assert.equal(d.packet,null,target);
  }
  const privateTexts=["backend/src/private.js", "scripts/release/private.json", "frontend/src/private.js", "src/private.json", ".b3/review.json", "../private/review.json", "/workspace/review.json", "/etc/private.json", "/private", "C:\\private\\review.json", "C:/private/review.json", "\\\\server\\private\\review.json", "\\private\\review.json", "file:///workspace/review.json", "P3-I-011", "LuậnP3-I-011", "P3-F-PRIVATE", "P5-C-HOUR-PARITY", "P5-G-PRIVATE", "P1:private", "P7:private", "REL-R-03", "CSI-v1-private", "v3u-private"];
+ privateTexts.push('P2M3:pha_quan:menh:04a','p2m3:pha_quan:menh:04a','LuậnP2M3:pha_quan:menh:04a','M3:menh:thien_dong:02','m3:menh:thien_dong:02','LuậnM3:menh:thien_dong:02');
  for(const privateText of privateTexts){
   for(const field of EDITORIAL_FIELDS){const e=clone(record.editorialDefinition.editorial),text=`Tham khảo ${privateText} trong hồ sơ.`;e[field]=field==='paragraphs'?[text]:text;
    assert.equal(validEditorial(e),false,`${field}: ${privateText}`);assert.throws(()=>recordOf(record.definition,{...record.editorialDefinition,editorial:e}),/V3_EDITORIAL_SHAPE/);}
