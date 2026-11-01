@@ -1,25 +1,26 @@
 // node:test for the 168-cell ledger v6. Positive: independent recomputation from the raw inputs. Negative: tampered state,
-// count, pin, observation and vocabulary are rejected.
+// count, pin, observation and vocabulary are rejected. Inputs are the pinned Git blobs (a point-in-time snapshot).
+// The pins name committed blobs, so these tests run against a committed packet.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check, build, loadInputs, readJson, lfText, LEDGER, SUMMARY, METHOD, PINS } from './build-ledger.mjs';
+import { check, build, pinnedInputs, gitBlobText, readJson, lfText, sha256, LEDGER, SUMMARY, METHOD, PINS } from './build-ledger.mjs';
 import { validateLedger, validateObservation } from './validate-ledger.mjs';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
-const method = readJson(METHOD), ledger = readJson(LEDGER), summary = readJson(SUMMARY);
+const method = readJson(METHOD), ledger = readJson(LEDGER), summary = readJson(SUMMARY), pins = readJson(PINS);
+const pinned = () => { const r = pinnedInputs(); assert.deepEqual(r.problems, []); return r.inputs; };
 
 test('committed ledger regenerates exactly and validates', () => {
     assert.deepEqual(check(), []);
     assert.deepEqual(validateLedger(ledger, summary, method), []);
-    assert.deepEqual(validateObservation(readJson(method.inputs.menhCoverageObservation)), []);
+    assert.deepEqual(validateObservation(pinned().menh), []);
 });
 
 test('independent recomputation of the headline counts from the raw observation', () => {
-    const menh = readJson(method.inputs.menhCoverageObservation);
+    const { menh, v3 } = pinned();
     const verifiedCells = new Set(menh.units.filter((u) => u.closed.verified).map((u) => `${u.palaceId}:${u.starId}`));
     assert.equal(menh.units.filter((u) => u.closed.verified).length, 17);
     // RELEASED is data-driven from the committed release artifact, recomputed here independently of the builder.
-    const v3 = readJson(method.inputs.v3Release);
     const releasedCells = new Set(v3.candidates.filter((c) => c.publication === 'released').map((c) => {
         // P2:<star>:<palace>:n and P2M3:<star>:<palace>:nn; M3:<palace>:<star>:nn puts the palace first.
         const parts = Buffer.from(c.candidateId.slice(4), 'base64url').toString('utf8').split(':');
@@ -51,15 +52,42 @@ test('tampered state, counts and vocabulary are rejected', () => {
 });
 
 test('a changed input or observation fails the pin and hash checks', () => {
-    const text = (p) => (p === method.inputs.v3Release ? lfText(p).replace('withheld', 'released') : lfText(p));
-    assert.ok(check(readJson, text).some((p) => p.startsWith('input pin changed: v3Release')));
-    const menh = clone(readJson(method.inputs.menhCoverageObservation)); menh.totals.verifiedGateClosed = 99;
+    const v3Blob = pins.v3Release.gitBlob;
+    const blobText = (oid) => (oid === v3Blob ? gitBlobText(oid).replace('withheld', 'released') : gitBlobText(oid));
+    assert.ok(check({ blobText }).some((p) => p.startsWith('input pin changed: v3Release')));
+    const menh = clone(pinned().menh); menh.totals.verifiedGateClosed = 99;
     assert.ok(validateObservation(menh).some((p) => p.includes('hash')));
-    assert.ok(readJson(PINS).menhCoverageObservation.lfSha256.match(/^[0-9a-f]{64}$/));
+    for (const k of Object.keys(method.inputs)) {
+        assert.equal(pins[k].path, method.inputs[k]);
+        assert.match(pins[k].gitBlob, /^[0-9a-f]{40}([0-9a-f]{24})?$/);
+        assert.equal(sha256(gitBlobText(pins[k].gitBlob)), pins[k].lfSha256, k);
+    }
+});
+
+test('a pin naming a blob that is missing, uncommitted at its path, or at another path is rejected', () => {
+    const missing = (oid) => { if (oid === pins.v3Release.gitBlob) throw new Error('missing'); return gitBlobText(oid); };
+    assert.ok(check({ blobText: missing }).some((p) => p.startsWith('pinned input blob is not in the repository: v3Release')));
+    const never = (oid, p) => p !== method.inputs.contextualRelease;
+    assert.ok(check({ committed: never }).some((p) => p.startsWith('pinned input blob was never committed at its path in HEAD history: contextualRelease')));
+    // The real history check: the v3 release blob was never stored at the Mệnh observation's path.
+    const swapped = clone(pins); swapped.menhCoverageObservation = { ...pins.v3Release, path: pins.menhCoverageObservation.path };
+    const read = (p) => (p === PINS ? swapped : readJson(p));
+    assert.ok(check({ read }).some((p) => p.startsWith('pinned input blob was never committed at its path in HEAD history: menhCoverageObservation')));
+    const dropped = clone(pins); delete dropped.contextualRelease.gitBlob;
+    assert.ok(check({ read: (p) => (p === PINS ? dropped : readJson(p)) }).some((p) => p.startsWith('input pin malformed: contextualRelease')));
+});
+
+test('the snapshot is point-in-time: a later change to a live input does not change the check', () => {
+    // check() never reads the live input paths; only the method, pins and generated files are read from the working tree.
+    const touched = new Set();
+    const read = (p) => { touched.add(p); return readJson(p); };
+    const text = (p) => { touched.add(p); return lfText(p); };
+    assert.deepEqual(check({ read, text }), []);
+    for (const p of Object.values(method.inputs)) assert.ok(!touched.has(p), p);
 });
 
 test('a released candidate would surface as RELEASED in the cell (build is data-driven)', () => {
-    const inputs = loadInputs(), v3 = clone(inputs.v3);
+    const inputs = pinned(), v3 = clone(inputs.v3);
     const target = 'P2:vu_khuc:thien_di:2';
     const id = `v3u-${Buffer.from(target).toString('base64url')}`;
     v3.candidates = v3.candidates.map((c) => (c.candidateId === id ? { ...c, publication: 'released' } : c));

@@ -1,6 +1,6 @@
 # 168-cell P2 coverage ledger, version 5
 
-Research only, at baseline `e55e0d5b` plus the Vũ Khúc, Cự Môn and Thiên Tướng × Mệnh releases. This is a **new versioned packet** with the version 4 builder and test unchanged except for the packet path and the released cells the test names. [Version 4](../v3-p2-cell-coverage-ledger-v4/README.md), [version 3](../v3-p2-cell-coverage-ledger-v3/README.md) and [version 2](../v3-p2-cell-coverage-ledger-v2/README.md) are left as committed: research CI treats a packet on `main` as immutable, so they are not regenerated in place. Their own release-artifact pins are stale (the artifact changed with each V3 release). The [version 1 ledger](../v3-p2-cell-coverage-ledger/README.md) stays the frozen source of `SOURCE_LOCATED` and `DISPUTED`.
+Research only, at baseline `e55e0d5b` plus the Vũ Khúc, Cự Môn and Thiên Tướng × Mệnh releases. This is a **new versioned packet** with the version 4 builder and test unchanged except for the packet path and the released cells the test names. [Version 4](../v3-p2-cell-coverage-ledger-v4/README.md), [version 3](../v3-p2-cell-coverage-ledger-v3/README.md) and [version 2](../v3-p2-cell-coverage-ledger-v2/README.md) are left as committed: research CI treats a packet on `main` as immutable, so they are not regenerated in place. The live-hash release-artifact pins of versions 2 and 3 are stale (the artifact changed with each V3 release); version 4 pins its inputs by Git blob and remains valid as a snapshot. The [version 1 ledger](../v3-p2-cell-coverage-ledger/README.md) stays the frozen source of `SOURCE_LOCATED` and `DISPUTED`.
 
 - `method: NONE`, `releaseAuthority: NONE`, `scope: RESEARCH_ONLY`, `meaningAuthored: false`.
 - No meaning is written or inferred. No runtime, release artifact, reviewer registry, owner decision or frozen packet is changed.
@@ -11,8 +11,8 @@ Research only, at baseline `e55e0d5b` plus the Vũ Khúc, Cự Môn and Thiên T
 | File | Role |
 | --- | --- |
 | [method.authored.json](method.authored.json) | State vocabulary, counting rules and input paths |
-| [build-ledger.mjs](build-ledger.mjs) | Deterministic generator. `--check` fails on a changed input or a stale generated file. It needs no `npm ci`. |
-| [input-pins.generated.json](input-pins.generated.json) | LF SHA-256 of every input |
+| [build-ledger.mjs](build-ledger.mjs) | Deterministic generator. `--check` rebuilds from the pinned Git blobs and fails on a missing, altered or never-committed pinned input, or a stale generated file. It needs no `npm ci` (it needs `git`). |
+| [input-pins.generated.json](input-pins.generated.json) | Git blob id and LF SHA-256 of every input |
 | [cell-ledger.generated.json](cell-ledger.generated.json) | One entry per cell in canonical order (palace order × catalog star order), with its counted units |
 | [summary.generated.json](summary.generated.json) | Counts per state, cumulative counts, unit totals and per palace |
 | [validate-ledger.mjs](validate-ledger.mjs) | Validator: pins, regeneration, identity, vocabulary, per-cell count and state consistency, observation content hash |
@@ -21,9 +21,9 @@ Research only, at baseline `e55e0d5b` plus the Vũ Khúc, Cự Môn and Thiên T
 Reproduce from the repository root:
 
 ```sh
-node docs/knowledge/research/v3-p2-cell-coverage-ledger-v3/build-ledger.mjs --check
-node docs/knowledge/research/v3-p2-cell-coverage-ledger-v3/validate-ledger.mjs
-node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v3/validate-ledger.test.mjs
+node docs/knowledge/research/v3-p2-cell-coverage-ledger-v5/build-ledger.mjs --check
+node docs/knowledge/research/v3-p2-cell-coverage-ledger-v5/validate-ledger.mjs
+node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v5/validate-ledger.test.mjs
 ```
 
 ## Inputs
@@ -31,6 +31,8 @@ node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v3/validate-ledge
 - **Runtime observation.** [`docs/planning/MENH_14_STAR_COVERAGE_2026-11.json`](../../../planning/MENH_14_STAR_COVERAGE_2026-11.json) is produced by `backend/scripts/menhCoverageAudit.mjs`, which runs the real loaders and `verifyP2Wave1`/`verifyP2Wave2`. It needs `npm ci`, so research CI consumes the committed output under its pin and content hash.
 - **Version 1 ledger.** `SOURCE_LOCATED` and `DISPUTED` are copied from it; they are not re-derived.
 - **Release artifacts.** `v3-release.v1.json` and `contextual-release.v1.json`.
+
+**Point-in-time pins.** Each input pin records the Git blob id of the input as committed with this packet, as well as its LF SHA-256. The validator and tests read the inputs from those Git objects, never from the live files, and require that each blob hashes to its pin and was committed at its recorded path in a commit reachable from `HEAD`. A later release that changes the live `v3-release.v1.json` therefore leaves this snapshot valid. A pin cannot name content that was never committed at that path. The blobs only exist once the inputs are committed, so build the packet from committed inputs (or commit before running `--check`). Versions 2 and 3 pin only the live file's hash, so their own `--check` reports a changed input once a later release changes the artifact; research CI does not re-run them because they are unchanged on `main`. They are frozen and are not changed. Version 4 uses the same Git blob pins.
 
 ## States (one primary state per cell; the highest reached)
 
