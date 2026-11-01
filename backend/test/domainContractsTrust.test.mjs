@@ -1,5 +1,5 @@
 // Activation-readiness tests of the M3 domain-contract gate: one adoption-record schema shared by the decision spec, the proposals and
-// the runtime; trusted-base activation (QA #325 MEDIUM); the OA-1 verifier hook; chart-fact guards (Tu Hoa runtime casting); a STATIC
+// the runtime; trusted-base activation (QA #325 MEDIUM); accepted decision history; chart-fact guards (Tu Hoa runtime casting); a STATIC
 // scan of all 313 M3 units for mixed computed/uncomputable shapes; production reachability. Nothing here adopts anything: every record
 // built below exists only in memory and the frozen TRUSTED_ADOPTION_RECORD_SHA256 stays empty.
 import test from 'node:test';
@@ -10,7 +10,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     CONTRACTS, DECISION_SPEC, ADOPTION_KEYS, adoptionRecordProblems, adoptionPathFor, resolveDomainContractAuthority, loadDomainContractAuthority,
-    trustedBaseProblems, pinnedRecordShasInSource, AUTHORITY_SOURCE_PATH, OA1_VERIFIER_INTERFACE, activeDecisions, loadM3Units, classifyUnitConventions,
+    trustedBaseProblems, parseAdoptionPins, ADOPTION_PINS_PATH, activeDecisions, loadM3Units, classifyUnitConventions,
     agreementOverInputs, nodeAt, TRUSTED_ADOPTION_RECORD_SHA256, ALL_DECISION_KEYS,
 } from '../src/knowledge/semantics/domainContracts/index.js';
 import { DECISION_REF_KEYS, STATEMENT_KINDS } from '../src/knowledge/semantics/domainContracts/authority.js';
@@ -47,16 +47,12 @@ test('one schema: the spec adoptionRecordContract, the four proposals and the ru
     const rc = SPEC.adoptionRecordContract;
     assert.deepEqual(rc.keys, [...ADOPTION_KEYS]);
     assert.deepEqual(rc.decisionRefKeys, [...DECISION_REF_KEYS]);
-    assert.deepEqual(rc.ownerStatementKinds, [...STATEMENT_KINDS]);
+    assert.ok(rc.ownerStatementKinds.every(k => STATEMENT_KINDS.includes(k)), 'legacy GitHub forms remain accepted; #340 adds issue/written evidence');
     assert.equal(rc.schema, 'b3.owner-adoption/1');
     assert.equal(rc.status, 'ADOPTED');
     assert.deepEqual(rc.recordPaths, CONTRACTS.map((c) => adoptionPathFor(c.id)));
     assert.deepEqual(SPEC.adoptionProposals, CONTRACTS.map(proposalPath));
-    // the OA-1 interface ids named by the spec are exactly the runtime's; the residual (E-2 base-side activation) is stated
-    const trust = rc.trustedBase.join('\n');
-    assert.ok(trust.includes(OA1_VERIFIER_INTERFACE.evidence) && trust.includes(OA1_VERIFIER_INTERFACE.verification));
-    assert.ok(!/b3\.oa1-verifier\//.test(trust));
-    assert.ok(/base-revision code \(OD_M1 E-2/.test(trust));
+    // The pinned historical spec retains its original transport notes; #340 supersedes signing, not its domain statements.
     assert.match(rc.pinFormat, /single-quoted lowercase 64-hex/);
     assert.equal(SPEC.adoptionRecords, undefined, 'the proposals are no longer called adoption records');
     // no activation gate tells the owner to complete a proposal (QA #322 MEDIUM)
@@ -100,27 +96,25 @@ const record = () => JSON.stringify({
     decision: 'ADOPT', statementsAdopted: ['S1', 'S2'], owner: { kind: 'owner', login: BOOTSTRAP_OWNER }, adoptedAt: '2026-10-01T00:00:00.000Z',
     reviewedCommit: 'd'.repeat(40), ownerStatement: { kind: 'github-pull-request', url: 'https://github.com/hptbee/b3_tuvi/pull/400' }, answers: {},
 });
-const AUTH_TEXT = readRepo(AUTHORITY_SOURCE_PATH);
-const withPin = (text, pins) => lf(text).replace('export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze([]);', `export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze([${pins.map((p) => `'${p}'`).join(', ')}]);`);
+const AUTH_TEXT = readRepo(ADOPTION_PINS_PATH);
+const withPin = (_text, pins) => JSON.stringify(pins);
 function goodBase(rec, over = {}) {
-    const files = { [adoptionPathFor(D8.id)]: rec, [DECISION_SPEC.path]: SPEC_TEXT, [D8.docPath]: readRepo(D8.docPath), [AUTHORITY_SOURCE_PATH]: withPin(AUTH_TEXT, [sha(rec)]), ...(over.files ?? {}) };
+    const files = { [adoptionPathFor(D8.id)]: rec, [DECISION_SPEC.path]: SPEC_TEXT, [D8.docPath]: readRepo(D8.docPath), [ADOPTION_PINS_PATH]: withPin(AUTH_TEXT, [sha(rec)]), ...(over.files ?? {}) };
     return {
         revision: REV, readText: (p) => files[p] ?? null, isAncestor: (c) => c === 'd'.repeat(40),
-        oa1: (e) => ({ schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision: e.trustedBaseRevision, recordSha256: e.recordSha256 }), ...over.base,
+        readTextAt: (_rev, p) => ({[D8.docPath]: readRepo(D8.docPath), [DECISION_SPEC.path]: SPEC_TEXT})[p] ?? null,
+        recordHistoryProblems: () => [], ...over.base,
     };
 }
 const codesOf = (list) => list.map((p) => p.code).sort();
 
-test('trusted base: pin parsing of a copy of authority.js (fail closed on anything unusual)', () => {
-    assert.deepEqual(pinnedRecordShasInSource(AUTH_TEXT), []);
+test('trusted base: strict JSON pins reject JS/comment/string decoys, duplicates and expressions', () => {
+    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), []);
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
-    assert.deepEqual(pinnedRecordShasInSource(withPin(AUTH_TEXT, [a, b])), [a, b]);
-    assert.deepEqual(pinnedRecordShasInSource(withPin(AUTH_TEXT, [a]).replace(`'${a}'`, `\n    '${a}', // owner-signed pin\n`)), [a]);
-    assert.equal(pinnedRecordShasInSource(`${AUTH_TEXT}\n${AUTH_TEXT}`), null, 'two lists');
-    assert.equal(pinnedRecordShasInSource(AUTH_TEXT.replace('Object.freeze([])', 'Object.freeze([...extra])')), null);
-    assert.equal(pinnedRecordShasInSource(withPin(AUTH_TEXT, ['A'.repeat(64)])), null, 'upper-case is not a pin');
-    assert.equal(pinnedRecordShasInSource(null), null);
-    assert.equal(pinnedRecordShasInSource('no list here'), null);
+    assert.deepEqual(parseAdoptionPins(JSON.stringify([a,b])), [a,b]);
+    for (const text of [null,'{}','[1]',JSON.stringify([a,a]),JSON.stringify(['A'.repeat(64)]),
+        `export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze( [] );\n// export const TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze(['${a}']);`,
+        `/* ['${a}'] */ []`, `"['${a}']"`, `["${a}",]`, '[...extra]']) assert.equal(parseAdoptionPins(text), null);
 });
 
 test('trusted base: a complete base passes; every missing conjunct is its own problem', () => {
@@ -133,29 +127,27 @@ test('trusted base: a complete base passes; every missing conjunct is its own pr
         [goodBase(rec, { files: { [adoptionPathFor(D8.id)]: `${rec} ` } }), ['ADOPTION_BASE_HEAD_DIFFER']],
         [goodBase(rec, { files: { [DECISION_SPEC.path]: `${SPEC_TEXT}\n` } }), ['TRUSTED_BASE_SPEC_CHANGED']],
         [goodBase(rec, { files: { [D8.docPath]: undefined } }), ['TRUSTED_BASE_CONTRACT_CHANGED']],
-        [goodBase(rec, { files: { [AUTHORITY_SOURCE_PATH]: AUTH_TEXT } }), ['ADOPTION_PIN_NOT_ON_TRUSTED_BASE']], // head pinned it, base did not
-        [goodBase(rec, { files: { [AUTHORITY_SOURCE_PATH]: 'garbage' } }), ['TRUSTED_BASE_PIN_UNPARSEABLE']],
-        [goodBase(rec, { base: { isAncestor: () => false } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE']],
-        [goodBase(rec, { base: { isAncestor: undefined } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE']],
-        [goodBase(rec, { base: { isAncestor: () => { throw new Error('x'); } } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE']],
-        [goodBase(rec, { base: { oa1: undefined } }), ['OA1_VERIFIER_ABSENT']],
-        [goodBase(rec, { base: { oa1: () => ({ schema: 'b3.oa1-verification/1', verified: 'true', trustedBaseRevision: REV, recordSha256: sha(rec) }) } }), ['OA1_NOT_VERIFIED']],
-        [goodBase(rec, { base: { oa1: () => ({ schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision: REV, recordSha256: '0'.repeat(64) }) } }), ['OA1_NOT_VERIFIED']],
-        [goodBase(rec, { base: { oa1: () => ({ schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision: REV, recordSha256: sha(rec), note: 'extra' }) } }), ['OA1_NOT_VERIFIED']],
-        [goodBase(rec, { base: { oa1: () => { throw new Error('x'); } } }), ['OA1_NOT_VERIFIED']],
+        [goodBase(rec, { files: { [ADOPTION_PINS_PATH]: AUTH_TEXT } }), ['ADOPTION_PIN_NOT_ON_TRUSTED_BASE']], // head pinned it, base did not
+        [goodBase(rec, { files: { [ADOPTION_PINS_PATH]: 'garbage' } }), ['TRUSTED_BASE_PIN_UNPARSEABLE']],
+        [goodBase(rec, { base: { isAncestor: () => false } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED']],
+        [goodBase(rec, { base: { isAncestor: undefined } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED']],
+        [goodBase(rec, { base: { isAncestor: () => { throw new Error('x'); } } }), ['REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED']],
+        [goodBase(rec, { base: { readTextAt: undefined } }), ['REVIEWED_CONTENT_CHANGED']],
+        [goodBase(rec, { base: { readTextAt: () => 'modified' } }), ['REVIEWED_CONTENT_CHANGED']],
+        [goodBase(rec, { base: { recordHistoryProblems: undefined } }), ['ADOPTION_HISTORY_INVALID']],
+        [goodBase(rec, { base: { recordHistoryProblems: () => ['changed'] } }), ['ADOPTION_HISTORY_INVALID']],
+        [goodBase(rec, { base: { recordHistoryProblems: () => { throw new Error('bad history'); } } }), ['ADOPTION_HISTORY_INVALID']],
     ];
     for (const [base, expected] of cases) assert.deepEqual(codesOf(trustedBaseProblems(D8, rec, base)), expected, JSON.stringify(expected));
-    // the verifier receives exactly the documented evidence
-    let seen = null;
-    trustedBaseProblems(D8, rec, goodBase(rec, { base: { oa1: (e) => { seen = e; return null; } } }));
-    assert.deepEqual(seen, { schema: OA1_VERIFIER_INTERFACE.evidence, contractId: 'MDC-D8/1', trustedBaseRevision: REV, recordPath: adoptionPathFor(D8.id), recordSha256: sha(rec), authorityPath: AUTHORITY_SOURCE_PATH });
-    assert.ok(Object.isFrozen(seen));
+    // A legacy always-yes signature hook is ignored and cannot replace history checks.
+    assert.ok(codesOf(trustedBaseProblems(D8, rec, goodBase(rec, {base: {recordHistoryProblems: undefined, oa1: () => ({verified: true})}}))).includes('ADOPTION_HISTORY_INVALID'));
+
 });
 
 test('trusted base: a head-only record and a perfect injected base still cannot activate (empty frozen head pin); the real repository stays closed', () => {
     const rec = record();
     const head = { [adoptionPathFor(D8.id)]: rec, [DECISION_SPEC.path]: SPEC_TEXT, [D8.docPath]: readRepo(D8.docPath) };
-    // a perfect trusted base and an always-yes verifier are still not enough: the head pin list is the frozen empty constant
+    // a perfect trusted base and an accepted immutable history are still not enough: the head pin list is the frozen empty constant
     const r = resolveDomainContractAuthority({ readText: (p) => head[p] ?? null, now: NOW, trustedBase: goodBase(rec) });
     assert.deepEqual(r.report.contracts['MDC-D8/1'].problems.map((p) => p.code), ['ADOPTION_RECORD_NOT_TRUSTED']);
     assert.equal(r.report.adopted, false);

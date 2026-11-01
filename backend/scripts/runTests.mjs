@@ -259,6 +259,7 @@ export const integrationTests = [
     'test/interpretationV3Wave1.integration.test.mjs',
     'test/interpretationV3Wave2.integration.test.mjs',
     'test/domainContracts.integration.test.mjs',
+    'test/domainDecisionRecords.integration.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

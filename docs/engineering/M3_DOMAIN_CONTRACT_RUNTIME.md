@@ -1,6 +1,6 @@
 # M3 domain-contract runtime (authority-gated, not adopted)
 
-> **Policy update (2026-11-01):** The Owner retired mandatory cryptographic signatures, Owner keys, fingerprints and `allowed-signers` for future approvals. The OA-1 hook and signer-dependent adapter documented below are **legacy implementation**, not a renewed request for credentials. They have **not yet been migrated**: keep the domain gate closed until a reviewed, tested no-signature trusted-base/decision-record implementation replaces them. No domain contracts are adopted by this note. Current workflow: [AGENTS.md](../../AGENTS.md#owner-decisions--simplified-workflow-effective-2026-11-01).
+> **Active mechanism (#340 Owner directive):** explicit GitHub/written decision records, pinned LF SHA-256, accepted main-base ancestry and immutable Git history. No Owner signing, OA-0/OA-1 or M0/M1 prerequisite. No decision is adopted by this implementation; all canonical adoption pins remain empty. Historical spec/proposal transport and pin-format notes are superseded by this authority workflow; their domain statements are unchanged.
 
 
 Base: `main` at `ecad6c3f` (activation-readiness revision; first built on `e30e0987`). This is private engineering support for the four M3 decision contracts
@@ -18,30 +18,20 @@ publication, release or chart-output change. Every record stays WITHHELD.
 - Code: `backend/src/knowledge/semantics/domainContracts/authority.js` (pure) and `loadAuthority.js` (fs reader).
 - An active decision needs a future owner record `docs/planning/adoption/<M3-D8|M3-D1-D6|M3-D3|M3-D8A>.adoption.json`
   (schema `b3.owner-adoption/1`, `decision: "ADOPT"`, the statement set that maps to the decision, owner login, `adoptedAt`
-  not in the future, `reviewedCommit`, owner statement URL) **and**:
+  not in the future, `reviewedCommit`, explicit Owner decision evidence) **and**:
   - the decision spec present with the pinned hash (otherwise `DECISION_SPEC_MISSING` / `DECISION_SPEC_CHANGED`);
   - the reviewed contract text unchanged against its pin;
-  - the record's LF sha256 listed in `TRUSTED_ADOPTION_RECORD_SHA256`, which is an empty frozen array. Adding a pin must be an
-    owner-signed commit (OA-1). The runtime cannot verify signatures, so the code pin is the trust anchor;
-  - **trusted base (QA #325 MEDIUM).** A record, pin or spec in the evaluated tree alone never activates. The caller passes
-    `trustedBase = { revision, readText, isAncestor, oa1 }` read from the trusted base revision, never from the working tree. A present
-    record is refused unless the base shows the same record bytes (`ADOPTION_NOT_ON_TRUSTED_BASE`, `ADOPTION_BASE_HEAD_DIFFER`), the pinned
-    spec and contract (`TRUSTED_BASE_SPEC_CHANGED`, `TRUSTED_BASE_CONTRACT_CHANGED`), the same pin in the base copy of `authority.js`
-    (`ADOPTION_PIN_NOT_ON_TRUSTED_BASE`, `TRUSTED_BASE_PIN_UNPARSEABLE`) and `reviewedCommit` as an ancestor
-    (`REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE`). An OA-1 verifier must also confirm the commits (`OA1_VERIFIER_ABSENT`, `OA1_NOT_VERIFIED`). Its
-    interface is `OA1_VERIFIER_INTERFACE`: evidence `b3.oa1-evidence/1` in, exactly
-    `{ schema: 'b3.oa1-verification/1', verified: true, trustedBaseRevision, recordSha256 }` out. The verifier itself is built by the attestation
-    lead under `scripts/trust/`; this layer only consumes it. No trusted base or no verifier keeps the gate closed
-    (`TRUSTED_BASE_UNAVAILABLE`). **Residual risk (review MEDIUM):** the whole `trustedBase` (reader, ancestry check and verifier) is
-    injected and cannot be authenticated here. A caller inside the change under review could pass the head tree as "base". The guarantee
-    therefore holds only when activation is evaluated by base-revision code (OD_M1 E-2, base-side activation), which is not built. Until it
-    is, no record can be shown to be authentic. Today the frozen head pin list is empty, so nothing activates whatever a caller passes. The
-    base pin must use the documented `pinFormat`: single-quoted lowercase hex inside the one `Object.freeze([...])`. Any other form fails
-    closed.
+  - the record's LF SHA-256 in `TRUSTED_ADOPTION_RECORD_SHA256` at **both head and accepted base**; the canonical list remains empty. Pins are stored in strict JSON at `backend/src/knowledge/semantics/domainContracts/adoptionPins.json`, imported and frozen by the runtime; JavaScript/comment/string declarations are never parsed as permission;
+  - a maintainer-selected accepted Git base constructed by `makeTrustedBase` from `scripts/trust/oa1-adapter.mjs` (legacy filename only). No signing option or signature verifier is consumed. The base must be reachable from `refs/remotes/origin/main` and an ancestor of the evaluated commit;
+  - the same canonical LF record bytes, pinned spec and contract at head/base; `reviewedCommit` must be a base ancestor containing exactly the pinned spec/contract (`REVIEWED_CONTENT_CHANGED` closes stale reviews);
+  - immutable record history: one introduction, no edits/deletions/re-adds or independent duplicate introductions. Ordinary merge commits are supported. The active pin history must remain append-only; duplicate or rewritten pins fail closed (`ADOPTION_HISTORY_INVALID`). No missing history check can be replaced by `verified:true`;
+  - no replaced, grafted or shallow Git history. Readers use regular committed blobs, never working edits or symlinks. Missing/unaccepted bases stay closed.
+
+    The pure authority resolver trusts the supplied Git reader as an internal dependency. Production callers must construct it through the adapter in trusted repository code and select the accepted main base themselves. Never accept a reader, ref, pin or revision from an HTTP client. Local repository/ref control is the procedural acceptance boundary; GitHub attribution and hashes do **not** independently authenticate a human. This is the accepted #340 model, without an E-2/M1 prerequisite.
   - Allowlisted READY units keep their unchanged result under an open gate. Only D8-REG not-computable flags are added. The chart-fact
     guards below do not apply to them. Calendar certainty is a caller input, not bound to the chart handle (known gap).
 - One record schema. The spec's `adoptionRecordContract`, each proposal's `ownerSection.recordTemplate` and the runtime
-  `ADOPTION_KEYS` / `DECISION_REF_KEYS` / `STATEMENT_KINDS` are pinned equal by `backend/test/domainContractsTrust.test.mjs`. A template
+  `ADOPTION_KEYS` / `DECISION_REF_KEYS` remain compatible. The three historical GitHub statement kinds remain supported; the runtime additionally accepts `github-issue` and `owner-written-decision` as described below. `backend/test/domainContractsTrust.test.mjs` verifies compatibility. A template
   filled as instructed fails only on the empty pin list. Only `ADOPT` activates; `ADOPT_WITH_CHANGES` and `DECLINE` are recorded and never activate.
 - `*.adoption.proposed.json` files and the `b3.owner-adoption-proposal/1` schema are refused (`ADOPTION_PROPOSAL_NOT_RECORD`).
   `ADOPT_WITH_CHANGES`, partial statement sets, placeholders and non-owner logins are refused.
@@ -181,7 +171,41 @@ Documented conservative differences from the spec oracles:
 
 - `condition.js` `hostStars()` itself has no inventory-completeness check. This layer guards it, and `prepareV3Chart` refuses incomplete
   casts. Calendar certainty is a caller input, not a chart fact.
-- The OA-1 verifier and the trusted-base reader are not built here. Until they are, every present record stays closed.
+- The Git adapter is available for explicit internal use; default loading still supplies no accepted base, so a caller must deliberately wire the accepted base after actual decision adoption. No public route is wired by this change.
 - D8-L-AGREE/2 joint composition across nodes is not computable. It fails closed, which costs many determinate
   negatives under simulation.
 - D-6 display, AM-DAY-NIGHT and the R6 profile approval are owner-gated and not wired.
+
+
+## Future D-8 / D-8a adoption (no signing)
+
+1. Obtain an explicit Owner decision naming the exact contract version, reviewed commit and statements. A recommendation or `*.proposed.json` is never an adoption. D-8 and D-8a remain independent; adopting one does not grant the other.
+2. Use the existing `b3.owner-adoption/1` template at `adoptionPathFor(contract.id)` (the final `.adoption.json`, not the proposal). Fill exact spec/decision/contract identities, `ADOPT`, statement IDs, owner login, actual timestamp, reviewed commit and answers. Keep the currently pinned spec SHA `077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a` and contract hashes; a different contract needs its own reviewed version.
+3. Attach real evidence in `ownerStatement`: `{kind: "github-pull-request", url}` for an exact repository PR, `{kind: "github-issue", url}` for an issue, `{kind: "github-issue-comment", url}` with an `#issuecomment-N` permalink, or `{kind: "github-pull-request-review", url}` with `#pullrequestreview-N`. For an Owner-provided written decision use `{kind: "owner-written-decision", text}` whose text is exactly `ADOPT <decisionId> at <full-reviewedCommit>: <sorted statement IDs joined by comma-space>.` (for example, the suffix `: S1, S2.`). Negated prose, added qualifiers, another contract/commit or a different statement set are rejected rather than guessed. The actual Owner must supply this exact written instruction; do not rewrite a refusal into it. The exact text is included in the record pin. This field records evidence; the runtime does not fetch GitHub or certify its author/content. A maintainer must inspect the actual instruction and conflicts before accepting its pin.
+4. In a reviewable PR add the immutable record and append its canonical LF SHA-256 as a lowercase 64-hex JSON string to `backend/src/knowledge/semantics/domainContracts/adoptionPins.json` (strict array, no duplicates). Preserve all earlier records/pins. Prepare the final record before committing; unmerged draft edits must be squashed before acceptance, never by rewriting accepted main history. Run unit/Git-history tests, relevant engine regressions and independent review. Before acceptance, checking against the old base **must refuse** the new head-only record/pin. Do not manufacture a positive production decision for tests.
+5. After maintainer merge, fetch main and select that accepted commit as the base. The base must already contain the record and pin. Use trusted repository code to construct and pass the base explicitly:
+
+   ```js
+   import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
+   // loadDomainContractAuthority is the existing private backend loader.
+   const trustedBase = makeTrustedBase({repoRoot, revision: acceptedMainSha});
+   const result = loadDomainContractAuthority(repoRoot, Date.now(), {trustedBase});
+   ```
+
+   Check the exact resulting decisions; missing dependencies remain closed. Do not use a feature branch as an accepted ref. Default callers that omit this dependency remain closed.
+6. Domain applicability is separate from source/editorial review and publication. All four V3 records remain WITHHELD. No decision record or domain capability grants release permission. New/refined contract versions require a separately reviewed identity; never overwrite an accepted record to change its meaning.
+
+The historical signed EOL correction #334 and historical QA reports are unchanged. M0/M1 remain deferred and hosted Actions are not required by this workflow.
+
+
+## Migration verification
+
+Executable source: `d252672eb219627ccea2cca0a02df13861a9d1c0`; fixture-classification/documentation fix: `8ce81bd1991e89670b6a43b9047beb8af199f8d9`. `git diff --exit-code d252672e 8ce81bd1 -- backend scripts/trust scripts/verification` confirms identical executables.
+
+- Focused authority/Git-history tests: 72/72, exit 0. Fresh independent security review found and rechecked two MEDIUM fixes: contradictory written scope now fails exact canonical matching; JavaScript/comment pin decoys now fail strict JSON parsing. No unresolved HIGH/MEDIUM finding.
+- The canonical `B3_CROSS_WAVE_FULL=1 npm run test:ci --prefix backend` attempt exited **1**, after 186 passing files, because the new suite lacked a fixture-class entry. The entry was added to `TEST_FIXTURES.md`; the assertion was retained and passes. This is not reported as a clean full-run PASS.
+- After that documentation-only fix, the failed/pending 37 unit files were resumed from the registered inventory (exit 0), followed by canonical `node scripts/runTests.mjs integration` with `TEST_JOBS=2` (59/59 files, exit 0). c8 `--clean=false` retained the initial raw coverage. The isolated temporary resumption helper is ignored, not a new test framework or production runner mode. Combined inventories account for **all 282 unique registered files** with passing results and **2,096 reported Node cases**, zero failed/skipped/todo/cancelled cases; the earlier classification assertion failure remains recorded separately.
+- Final cumulative coverage floor check exits 0: statements/lines 96.06%, functions 97.99%, branches 91.05%, with unchanged floors. M3 cross-wave and closed gates, M5/M6, Unified V2, public HTTP/privacy and the new unsigned decision-record integration all executed.
+- Research validator/freeze, three release builders in check mode, ledger consistency, 18 trust-root/attestation compatibility cases, head-only conformance and documentation links/checker exit 0. A separate temporary D-8a fixture grants only `D8A-SOLO`; actual repository adoption stays false for all four contracts and all four V3 records remain WITHHELD.
+
+No browser E2E or hosted Actions were run. Detailed local inventories/logs remain ignored under `.b3/verification/domain-decision-record/`; the initial incomplete run is retained. M0/M1 are deferred and are not prerequisites. No canonical Owner decision, key, signature, registered editorial review report or publication grant was created.

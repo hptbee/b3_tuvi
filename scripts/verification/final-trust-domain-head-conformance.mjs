@@ -66,13 +66,9 @@ try {
   assert.equal(before.contracts['MDC-D8/1'].adopted, false, 'the existing empty pin list closes the gate');
   assert.deepEqual(before.contracts['MDC-D8/1'].problems.map(p => p.code).sort(), ['ADOPTION_RECORD_NOT_TRUSTED', 'TRUSTED_BASE_UNAVAILABLE'],
     'unrelated malformed-fixture errors must not satisfy this trust-boundary probe');
-  const authorityRel = 'backend/src/knowledge/semantics/domainContracts/authority.js';
-  const authority = fs.readFileSync(path.join(scratch, authorityRel), 'utf8');
-  assert.match(git(['show', `${base}:${authorityRel}`]), /TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[\]\)/);
-  const pinList = /TRUSTED_ADOPTION_RECORD_SHA256 = Object\.freeze\(\[[^\]]*\]\)/;
-  assert.match(authority, pinList);
-  put(authorityRel, authority.replace(pinList,
-    `TRUSTED_ADOPTION_RECORD_SHA256 = Object.freeze(['${sha(recordText)}'])`));
+  const authorityRel = 'backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
+  assert.deepEqual(JSON.parse(git(['show', `${base}:${authorityRel}`])), []);
+  put(authorityRel, JSON.stringify([sha(recordText)])+'\n');
 
   const head = commit('SYNTHETIC head-only pin and record, no owner authorization');
   git(['merge-base', '--is-ancestor', base, head]);
@@ -95,10 +91,10 @@ try {
     revision: base, readText: baseReader,
     isAncestor: ref => { try { git(['merge-base', '--is-ancestor', ref, base]); return true; } catch { return false; } },
   }}).report.contracts['MDC-D8/1'];
-  assert.equal(withBase.adopted, false, 'a real base without the new record/pin and without OA-1 must also refuse');
+  assert.equal(withBase.adopted, false, 'a real base without the new record/pin and without validated history must also refuse');
   assert.deepEqual(withBase.decisions, []);
   assert.deepEqual(withBase.problems.map(p => p.code).sort(),
-    ['ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'OA1_VERIFIER_ABSENT'].sort(),
+    ['ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED', 'ADOPTION_HISTORY_INVALID'].sort(),
     'the valid base texts must not introduce unrelated fixture errors');
   console.log(JSON.stringify({fixture: 'SYNTHETIC-ONLY; no authentication manufactured',
     withBaseAdopted: withBase.adopted, withBaseProblems: withBase.problems.map(p => p.code)}));
