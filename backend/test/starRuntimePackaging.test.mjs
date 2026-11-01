@@ -133,6 +133,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
         'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md'
     ]) assert(included(target), `missing from build context: ${target}`);
+    // Every exact research input the V3 COPY lines name (wave cohorts and pinned wave sources) must survive .dockerignore,
+    // while sibling builders/validators in those packets stay excluded.
+    for (const target of v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-'))) assert(included(target), `missing from build context: ${target}`);
+    for (const dir of [...new Set(v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-')).map(p => p.slice(0, p.lastIndexOf('/'))))])
+        for (const sibling of ['build-units.mjs', 'validate-editorial-cohort.mjs', 'README.md']) if (!v3Inputs.includes(`${dir}/${sibling}`)) assert(!included(`${dir}/${sibling}`), `unexpected build-context input: ${dir}/${sibling}`);
     for (const target of [
         ...['build.mjs','observe.mjs','witnesses.authored.json','image.png'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}`),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
