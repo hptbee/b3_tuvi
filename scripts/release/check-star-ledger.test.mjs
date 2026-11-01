@@ -518,20 +518,22 @@ function revisionFixture(indices) {
         head[rejection.path] = rejection.text;
         const editorial = structuredClone(record.editorialDefinition.editorial);
         editorial.cautionVi += ' Lời luận cần được đọc cùng nguồn.';
+        // Chains onto any committed revision of the record (its effective digest and next revision number).
         return {
-            starId: record.starId, baseDigest: record.contentDigest, revision: 1, motivatedBy: rejection.path, editorial,
+            starId: record.starId, baseDigest: record.contentDigest, revision: (record.editorialDefinition.revision?.revision ?? 0) + 1, motivatedBy: rejection.path, editorial,
             sentenceMap: EDITORIAL_FIELDS.map(field => ({field, sha256: digestOf(editorial[field]), sourceIds: []})),
             rationale: 'SYNTHETIC: verify record-scoped superseded digests, not a real editorial revision.'
         };
     });
-    const revisionPath = `${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;
+    // The synthetic file appends after the committed revision files, which stay immutable.
+    const revisionPath = `${V3_LIBRARY.revisionsDir}/REVISIONS-${Object.keys(real.revisions).length + 1}.json`;
     head[revisionPath] = serialize({schema: 'b3.v3-editorial-revisions/1', libraryId: V3_LIBRARY.libraryId,
         policy: 'b3-release-policy/3', revisions});
     head[V3_PATHS.aiLedger] = serialize(ledger);
     const inputs = readV3Inputs(V3_LIBRARY, process.cwd(), {
         read: p => (head[p] ?? disk(p))?.replaceAll('\r\n', '\n') ?? null,
-        reports: Object.fromEntries(Object.entries(head).filter(([p]) => p.includes('/ai-reviews/'))),
-        revisions: {[revisionPath]: head[revisionPath]}
+        reports: {...real.reports, ...Object.fromEntries(Object.entries(head).filter(([p]) => p.includes('/ai-reviews/')))},
+        revisions: {...real.revisions, [revisionPath]: head[revisionPath]}
     });
     assert.equal(inputs.revisionProblem, null, 'fixture chain must pass the actual registered-motivation verifier');
     head[V3_PATHS.aiLedger] = serialize(syncAiLedger(V3_LIBRARY, inputs.packet, head[V3_PATHS.aiLedger]));

@@ -77,7 +77,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
- const initial=aiFixtureTexts(V3_LIBRARY,real.packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ // The scratch repository carries no committed revision file, so its packet is the unrevised one.
+ const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
@@ -101,7 +102,8 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
  for(const r of records.slice(1)){
   assert.equal(unitIdOf(r.starId),r.definition.unitId);assert.equal(r.definition.exclusion,null);
   assert.equal(buildBundle('v3',r.starId,{root}).contentDigest,r.contentDigest);
-  assert.equal(r.editorialDefinition.sentenceMap.fields.length,8);
+  // A cohort record carries the authored statement map; a revised record carries its per-field revision map.
+  const map=r.editorialDefinition.revision?r.editorialDefinition.sentenceMap:r.editorialDefinition.sentenceMap.fields;assert.equal(map.length,8);
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
   assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
   for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong']){

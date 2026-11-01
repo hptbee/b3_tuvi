@@ -42,7 +42,8 @@ test('M2 candidate: real charts exercise both OR arms, host-present negative and
         if (f.availability === 'released') {
             assert.deepEqual(dto.interpretations[0], {...item.publicContent, applicability: 'APPLIES', provenance: item.provenance});
             assert.equal(dto.interpretations[0].polarity, 'unfavourable');
-            assert.match(dto.interpretations[0].conditionVi, /Thất Sát hoặc với Phá Quân/u);
+            assert.match(dto.interpretations[0].conditionVi, /có Thất Sát, hoặc cùng cung đó có Phá Quân/u);
+            assert.match(dto.interpretations[0].conditionVi, /Chỉ cần một trong hai sao/u);
             assert.match(dto.interpretations[0].cautionVi, /bất lợi/u);
             assert.equal(dto.interpretations[0].provenance.sourceAuthentication, 'unverified');
         }

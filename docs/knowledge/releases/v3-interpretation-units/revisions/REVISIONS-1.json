@@ -1,0 +1,104 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+      "baseDigest": "8eb8605e1f5c60d61f2319ef2d59843fd557dd63281a641c34c82fde27e9f538",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "pre_publication_correction",
+        "correctionId": "V3-CORR-01"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép: Vũ Khúc ở cung Thiên Di mà đồng cung với Thất Sát hoặc với Phá Quân thì “thân tâm bất đắc tĩnh thủ”, tức thân và tâm không thể yên, khó giữ mình ở yên một chỗ. Theo cách hiểu truyền thống, lời này mang ý không thuận lợi."
+        ],
+        "conditionVi": "Lời này chỉ áp dụng khi Vũ Khúc nằm trong cung Thiên Di và cùng cung đó có Thất Sát, hoặc cùng cung đó có Phá Quân. Chỉ cần một trong hai sao. Chữ “đồng” trong sách là cùng cung; ở đây không tính trường hợp Thất Sát hay Phá Quân chỉ xung chiếu hay tam hợp từ cung khác.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào. Sách cũng không kèm điều kiện về độ sáng (miếu, hãm), Tứ Hóa, năm sinh, tuổi hay giới tính cho lời này.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi. Sách không nói rõ nguyên nhân, mức độ hay thời điểm. Đây không phải khẳng định chắc chắn về sức khỏe, tính cách hay số phận của người có lá số.",
+        "detailVi": "Dòng Vũ Khúc trong mục Thiên Di gồm bốn vế: lời chung về Vũ Khúc, vế đồng cung Tham Lang, vế đồng cung Thất Sát hoặc Phá Quân, và vế cuối về Kình Dương, Đà La, Hỏa Tinh, Linh Tinh. Lời trên chỉ dựa vào vế thứ ba; ý làm nhà buôn lớn của vế Tham Lang không thuộc trường hợp này. Sách không nói rõ lời chung về Vũ Khúc ở đầu dòng có áp dụng thêm cho trường hợp đồng cung này hay không; lời luận ở đây không dựa vào lời chung ấy. Vế cuối nói gặp thêm Kình, Đà, Hỏa, Linh thì ra ngoài chuốc thị phi; đó là một lời bất lợi riêng, không làm lời trên nhẹ đi hay đổi chiều, cũng không phải điều kiện để lời trên áp dụng.",
+        "relationNoticeVi": "Mục Thất Sát ở cung Thiên Di có một câu riêng cho trường hợp Thất Sát đồng cung Vũ Khúc; câu ấy không nói về trường hợp Phá Quân. Hai câu không phủ định nhau, và không câu nào là điều kiện hay ngoại lệ của câu kia; khi Vũ Khúc đồng cung Thất Sát ở Thiên Di, cả hai câu cùng áp dụng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Thiên Di, dòng Vũ Khúc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6e1b04a321410421ad51aa0dee1814f20b1077f4b1c7b43611d300ca30e15d9a",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "eb433623cc86fa59eb19cca8ff39d4d9201d7cc13856bfedd90fba56537ae51b",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b0f9ed1922102e3b9938d2f71242cc39245d0bff65cd9e549094d72b744e6f44",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI-CONTEXT",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "438dd8c13adfe6ec3572ecf99252f2afa8d2cb8c15b4e56e5be9a58bd44145a6",
+          "sourceIds": [
+            "J2-691",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "91e939da35fccf82d61ccffe597e28cbd350139ac91542524a956f224a7df580",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI-CONTEXT",
+            "P2-UNITS",
+            "P1-SCOPE-RULINGS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8fb630d9d32e3b2ae3b879d10c38e2b57a5729e420d1ed66f87092d6e9292f9c",
+          "sourceIds": [
+            "J2-700",
+            "P1-RELATIONS",
+            "P1-RELATION-RULINGS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2c4ca82559560a1513319de630faa32b2880a4600f72ba346948a92629821531",
+          "sourceIds": [
+            "J2-691",
+            "J2-THIEN-DI",
+            "J2-IDENTITY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-IDENTITY",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Pre-publication editorial correction V3-CORR-01: render 靜守 (không thể yên, khó giữ mình ở yên một chỗ), attribute the adverse polarity to the traditional reading, replace editor-directive and internal wording with reader statements, drop the narrowing to being away from home, disclose the open scope of the opening clause without selecting a reading, and restate the REL-R-02 compatibility with the Thất Sát entry without quoting it. Condition, disjunction, polarity, adverse tail and disclosure unchanged."
+    }
+  ]
+}

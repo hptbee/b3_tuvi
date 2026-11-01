@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {RELEASE_POLICY,publicProvenance,sha256Hex} from '../src/knowledge/stars/starContent.js';
-import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,decisionProblem} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,aiReportPath,decisionProblem} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
 import {revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
@@ -26,7 +26,10 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
   const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),d=entry?.aiVerification.find(d=>d.reportPath===reportPath);return Boolean(d)&&!registries.reason&&!decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId,contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
-  const applied=applyV3Revisions(packet,Object.values(revisions),reports,verify);packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;}catch(e){revisionProblem=e.message;packet=null;}
+  // A recorded pre-publication correction is valid only while the ledger holds no decision of any kind for its base
+  // digest (a readable ledger is required; an unreadable one refuses the correction).
+  const verifyCorrection=(digest,starId)=>{if(ledger.reason||!ledger.value)return false;const entry=ledger.value.get(starId);const basePath=aiReportPath(V3_LIBRARY_ID,starId,digest);return Boolean(entry)&&entry.aiVerification.every(d=>d?.reviewedDigest!==digest&&d?.reportPath!==basePath)&&!Object.hasOwn(reports,basePath);};
+  const applied=applyV3Revisions(packet,Object.values(revisions),reports,verify,verifyCorrection);packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,supersededByRecord,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};
 }
