@@ -1,6 +1,6 @@
 # Product P3/P4 integration — 2026-11-01
 
-Baseline: `45f2d5578abfad6a8b29b4168b8212ea96e161c0`. Branch: `codex/product-p3-p4`. This is **partial product delivery**, not completed formation, synthesis or temporal interpretation. At this baseline, all four V3 candidates remain withheld. No source/editorial record, research packet, review report, release ledger, artifact, domain decision, formula or signing policy is changed.
+Baseline: `45f2d5578abfad6a8b29b4168b8212ea96e161c0`. Production implementation: `85714a5a682083eb303eb59c6e162250abfb92a4`; test portability fix: `ab067056e219154965cdc51052dddb8cd87ca5f5`. Branch: `codex/product-p3-p4`; [Draft PR #342](https://github.com/hptbee/b3_tuvi/pull/342). This is **partial product delivery**, not completed formation, synthesis or temporal interpretation. At this baseline, all four V3 candidates remain withheld. No source/editorial record, research packet, review report, release ledger, artifact, domain decision, formula or signing policy is changed.
 
 ## What works
 
@@ -42,7 +42,20 @@ React tests cover complete adverse content and cautions, palace/period switching
 
 One independent read-only reviewer identified three MEDIUM defects, all fixed with regressions: lost per-selection UNKNOWN when another star released; uncertainty presented as ordinary emptiness in the inspector; and temporal loading/error presented as no released content. Fresh review found no remaining confirmed HIGH/MEDIUM issue or proven redundant implementation. This is code review, not editorial approval or source authentication.
 
-Frontend: **68 files / 1,168 tests PASS** with coverage (`npm run test:ci -- --maxWorkers=2 --minWorkers=1`). Lint and production build pass. Production bundle checks find no test-fixture/private-framework markers. Documentation checker self-tests and links pass (1,337 Markdown files). Backend product integration: **6/6 PASS**, including actual mounted HTTP and private-to-public separation. Final full-backend results, exact implementation SHA and PR URL are recorded after verification; that suite is running. No hosted Actions, Owner keys/signatures or OA-0/OA-1 work is requested.
+Frontend: **68 files / 1,168 tests PASS** with coverage (`npm run test:ci -- --maxWorkers=2 --minWorkers=1`). Lint and production build pass. Production bundle checks find no tested fixture/private-framework markers. Documentation checker self-tests and links pass (1,337 Markdown files). Backend product integration: **6/6 PASS**, including actual mounted HTTP and private-to-public separation. Final full backend: **283 registered files PASS**, exit **0**, including isolated timing-sensitive tests and the unchanged coverage-floor check. Coverage: **96.07% lines/statements, 97.99% functions, 91.05% branches**. Production code is unchanged after `85714a5a`; the subsequent portability commit changes only a test and this report. No hosted Actions, Owner keys/signatures or OA-0/OA-1 work is requested.
+
+Commands from the repository root (backend run: `TEST_JOBS=4`, optional execution-report export unset, run-scoped Git-global config as described below):
+
+```sh
+node --test backend/test/productChartReadings.test.mjs
+npm run test:ci --prefix backend
+npm run test:ci --prefix frontend -- --maxWorkers=2 --minWorkers=1
+npm run lint --prefix frontend
+npm run build --prefix frontend
+node scripts/check-doc-links.test.mjs
+node scripts/check-doc-links.mjs
+git diff --check
+```
 
 An initial backend run stopped because a synthetic temporary Git repository inherited the machine's signing default. Its focused regression passes with a run-scoped Git-global config that includes the existing config then disables **default** commit signing. Repository-local fixture settings retain normal precedence; actual global/product Git settings and authority records are unchanged. The frontend's initial failures were addressed with scoped transport mocks and exact new request counts; a guidance traversal timeout passes at bounded two-worker test concurrency, without raising any assertion/timeout or changing coverage floors.
 
@@ -52,7 +65,7 @@ A later full-backend attempt reached 269 files before an existing immutable-read
 
 ## Claude handoff / next product-visible delivery
 
-1. Genuine P0/P1/P2 release artifacts: applicable readings will appear in the palace collection, inspector and explicitly natal period context through the existing interpreter, without frontend permission changes.
+1. Genuine P0/P1/P2 release artifacts: applicable readings will appear in the palace collection, inspector and explicitly natal period context through the existing interpreter, without frontend permission changes. The existing server release runtime is a load-time snapshot; normal runtime reload/deployment is required, not a new artifact watcher or automatic publication mechanism.
 2. Formation interpretation: accepted D-2 scope, source-complete formation clauses, relevant validated/released P2 dependencies and real release records.
 3. Palace/whole-chart synthesis: accepted D-4 method and source-supported, reviewed/released synthesis content with traceability. D-5 borrowing remains inactive absent its own accepted scope; no numeric netting is introduced.
 4. Temporal interpretation: adopted executable source/calculation profiles and legitimately released temporal clauses. T01 readiness is not authorization. No natal text may be relabeled as a period outcome.
