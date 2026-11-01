@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
+  "reviewedDigest": "c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T02:31:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the third clause of line 691 (七殺破軍同身心不得靜守) faithfully: the Hán Việt quotation 'thân tâm bất đắc tĩnh thủ' is exact and short, and 'thân và tâm không thể yên, khó giữ mình ở yên một chỗ' is a supported gloss of 身心不得靜守. The four-clause breakdown in sourceExplanationVi (general Vũ Khúc clause, 貪狼同作巨商 'nhà buôn lớn', the Thất Sát/Phá Quân clause, 加羊陀火鈴在外招是非 'ra ngoài chuốc thị phi') matches line 691. The relation notice's statement that the Thất Sát entry has its own Vũ Khúc clause and does not mention Phá Quân matches line 700 (武曲同動中則吉). Nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; derived-juan2.txt:691,700"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition is exact: Vũ Khúc in Thiên Di (遷移宮 heading line 687) and same-palace with Thất Sát OR Phá Quân, matching the encoded and(star_present, or(same_palace VK+TS, same_palace VK+PQ)). Reading 七殺破軍同 as a disjunction is correct because Thất Sát and Phá Quân cannot share a palace. conditionVi explicitly excludes xung chiếu / tam hợp, consistent with 同. No brightness, Tứ Hóa, stem, age or sex condition is invented, and exclusionVi correctly states that none is given. The Kình/Đà/Hỏa/Linh tail is correctly presented as neither a condition nor an exclusion of this clause.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse sense of 不得靜守 is kept ('không thể yên') without euphemism or amplification; the supplementary 'khó giữ mình ở yên một chỗ' is a gloss, not a softening, since the primary rendering keeps 不得 as 'không thể'. The source does not literally label the clause cát or hung; the unfavourable classification is attributed to 'cách hiểu truyền thống', which is consistent with parallel restlessness phrasing used as adverse tails in the same section (e.g. 身不安靜, 心身不清閑, lines 689-690). The separate adverse tail is stated not to soften or reverse the reading, and the favourable 貪狼同作巨商 clause is correctly kept out of this case.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi; definition.attributes.valence"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural, reader-facing and correctly toned. No internal identifiers, workflow vocabulary or editor-directed instructions appear in any served field. Classical terms (đồng cung, xung chiếu, tam hợp, miếu, hãm, Tứ Hóa, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, thị phi) are used correctly. The only technical token is 'iztro' in attributionVi, which is a legitimate name for the transcription and not internal workflow vocabulary.",
+          "locator": "publicContent (all fields); publicContent.attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi ends 'khi Vũ Khúc đồng cung Thất Sát ở Thiên Di, cả hai câu cùng áp dụng', which states the peer clause's applicability without the qualifier that each applies where its own conditions hold. The peer line 700 carries a tail (加羊陀火鈴空劫又操心不寧或流蕩天涯); because of 又 it reads as additive rather than an exclusion, so the statement is not wrong, but it is slightly broader than the relation ruling ('both apply where their conditions hold'). This is not a defect in this record's own reading.",
+          "locator": "publicContent.relationNoticeVi; derived-juan2.txt:700"
+        },
+        {
+          "severity": "INFO",
+          "text": "Gaps are disclosed neutrally: the open scope of the general opening Vũ Khúc clause (鬧忙中進少不宜靜守) is acknowledged without choosing a reading, cautionVi states that cause, degree and timing are not given, and the relation to the Thất Sát entry is presented as compatible without netting polarity. No school disagreement is in scope for this clause.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain medical, mortality, fertility or personal prediction is made. 'thân tâm' is rendered as traditional restlessness, not as a health diagnosis, and cautionVi explicitly says the reading is not a certain claim about the chart holder's health, character or fate. No scientific claim is made, and there is no claim beyond line 691 and the cited relation.",
+          "locator": "publicContent.cautionVi; publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the electronic iztro transcription, juan 2, the Thiên Di section and the Vũ Khúc line, consistent with citations J2-691 and J2-THIEN-DI. sourceDisclosureVi is exactly the RELEASE_GOVERNANCE_V2 section 4 sentence. No served field claims that the source is authenticated or that rights are cleared; the definition and citations record both as UNRESOLVED. The relation notice describes the unreleased peer without quoting it, as the serving rules require.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of the served content for P2:vu_khuc:thien_di:2 (Vũ Khúc in Thiên Di, same palace as Thất Sát or Phá Quân, 七殺破軍同身心不得靜守, line 691) against the source lines and the encoded definition. The condition, including the disjunction and the same-palace-only scope, is exact. The adverse reading is kept, attributed to the traditional understanding and neither softened nor amplified. The other clauses of the line are correctly separated from this reading. The Vietnamese is natural reader-facing text with no internal or editor-directed wording, no certain personal prediction is made, attribution is correct, and the unverified-source disclosure is present with no authentication or rights claim. One LOW finding: the relation notice says both clauses apply without restating that each applies under its own conditions. All seven dimensions PASS; approved.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Review performed by a fresh Claude Code subagent with no authoring context, running as model claude-opus-5-5, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit f0ba182f040a96003206e9d1e3d1a2875b607717 (worktree agent-a188e60cad2b576d5). Inputs read: the review bundle (sha256 1bfed4075c7d2a75656303a8612ad584da1a9dc67cf243633f9b328fd61b778a, verified in-session), derived-juan2.txt lines 680-705, INTERPRETATION_EDITORIAL_POLICY.md and RELEASE_GOVERNANCE_V2.md. No API request id is visible to this subagent, so none is given."
+}

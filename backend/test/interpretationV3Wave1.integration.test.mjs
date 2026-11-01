@@ -8,6 +8,7 @@ import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpret
 import {prepareV3Chart,evaluateV3Batch} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {V3_COMMITTED_RELEASED,releasedIdsOf} from './fixtures/v3CommittedRelease.mjs';
 
 const wave=loadP2Wave1(fileURLToPath(new URL('../../',import.meta.url)));
 test('Wave1 private positive and negative real charts never authorize public release or expose source data',async t=>{
@@ -25,12 +26,13 @@ test('Wave1 private positive and negative real charts never authorize public rel
         const post=body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
         const res=await post(request),dto=await res.json();
         assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
-        assert.equal(dto.availability,'none_released');assert.deepEqual(dto.interpretations,[]);
+        // The only committed release is a different star/palace, so a Menh selection has no applicable record.
+        assert.equal(dto.availability,'no_applicable');assert.deepEqual(dto.interpretations,[]);
         assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection']);
         assert.doesNotMatch(JSON.stringify(dto),/P2M3:|M3:menh:|WAVE1_PRIVATE_NAME|reviewer|condition|sourceRevision|斗|軍|NO_MATCH/);
         assert.equal((await post({...request,unitId:source.unitId,registry:{kind:'p2-integration-registry'}})).status,400);
     }
     assert.equal((await fetch(url.replace('/released-interpretations/v3','/wave1-source-units'))).status,404);
     const {artifact}=deriveV3Release(readV3Inputs());
-    assert.equal(artifact.candidates.length,4);assert.ok(artifact.candidates.every(c=>c.publication==='withheld'));
+    assert.equal(artifact.candidates.length,4);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
 });

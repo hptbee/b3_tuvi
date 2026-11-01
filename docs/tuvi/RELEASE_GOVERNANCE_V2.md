@@ -90,6 +90,16 @@ A rejected record is revised without reassembling its frozen packet. The packet 
   - **A rejection can land with its revision.** In the base-anchored check, an appended rejection may be bound to a digest that a head revision of that record names as its verified `base.contentDigest`. A revision must cite the rejection of its base, so the two may arrive in one change. An approval still binds only the effective digest.
   - **One review per digest.** This still applies, so a new review always follows new content.
 
+#### V3 pre-publication correction (narrow compatibility fix, 2026-11-01)
+
+V3 text revisions (`b3.v3-editorial-revisions/1`, `backend/src/knowledge/v3Release/v3Revisions.js`) are normally motivated by a recorded **rejection** of the base digest. The Owner directive of 2026-11-01 ([MASTER_ROADMAP](../planning/MASTER_ROADMAP.md) §M2 step 2) asks for the minimal source-faithful revision of the first V3 unit under a new digest with a genuine fresh review, and defers M1, including the former owner correction-path option (OD-3). The only review of that unit's base digest is an unrecorded approval, so no rejection exists and none may be created.
+
+- **Mechanism.** A revision may instead cite `motivatedBy: { kind: "pre_publication_correction", correctionId }`, where `correctionId` is a key of `RECORDED_V3_CORRECTIONS` in code (a change under CODEOWNERS, like `RECORDED_DELEGATIONS`). Today the only entry is `V3-CORR-01`: Vũ Khúc / Thiên Di, base digest `8eb8605e…f538`, its defect list, the cited sha256 of the unrecorded Sprint AB approval (history only, never recorded) and the registering AI agent (never a human).
+- **Limits.** A correction binds one record and one base digest, motivates exactly one revision, and is refused (`V3_REVISION_CORRECTION_BASE_REVIEWED`, which withholds the library) while the AI ledger holds any decision, or the repository any report, for that base digest. A corrected base is not offered as a superseded digest, so no chained rejection can be appended to it.
+- **Status of this entry.** `V3-CORR-01` is an engineering reading of the M2 directive by an AI agent, not an owner decision; the Owner's review and merge of the change that adds it is the act that accepts it. It settles nothing else: the owner questions OD-3 (correction path) and OD-5 (record as is or polish first) of [OD_M1_GOVERNANCE_CLOSURE](../planning/OD_M1_GOVERNANCE_CLOSURE.md) stay open for every other unit, and no further entry may be added without its own reviewed change.
+- **Trade-off (stated plainly).** This is the K1b shape of that document: the genuine earlier approval is cited only by sha256 and stays outside the append-only ledger. That weakens the review-shopping control (§7 "Known limits") for this one unit; the K1a shape would have kept it in the ledger as non-publishing history, but needs checker changes for a chained approval.
+- **Unchanged.** The corrected digest is withheld until its own independent review is recorded. One review per digest, the rubric, digest binding, regression validation and automatic publication (OD-REL-02) apply as before. The correction carries no review and grants nothing.
+
 **Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
 
 **Owner decisions (2026-10-24, recorded from the owner's instruction in the governance sprint):**

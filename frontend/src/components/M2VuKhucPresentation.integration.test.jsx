@@ -1,5 +1,5 @@
 /* global Buffer */
-// Actual HTTP -> strict public adapter -> chart-selected star. No fabricated DTOs.
+// Actual HTTP from the CANONICAL committed release -> strict public adapter -> chart-selected star. No fabricated DTOs.
 import {beforeAll, afterAll, afterEach, it, expect, vi} from 'vitest';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -42,16 +42,20 @@ const props = id => ({...host.charts[id], userInfo: {...fixture(id).input, name:
 const clickVuKhuc = async view => userEvent.click(view.container.querySelector('[data-star-key*=":vu_khuc:"]'));
 const panelName = /Vũ Khúc tại cung.*diễn giải đã phát hành/;
 
-it.each(['positive-that-sat','positive-pha-quan'])('%s renders adverse OR conditions, exclusions and provenance from the real gateway', async id => {
-    expect(host.realReleased).toBe(0); expect(host.fixtureReleased).toBe(1);
+it.each(['positive-that-sat','positive-pha-quan'])('%s renders the RELEASED Vũ Khúc / Thiên Di reading with its OR condition, cautions and provenance', async id => {
+    expect(host.realReleased).toBe(1);
     const requests = transport(), view = render(<TuViChart {...props(id)}/>);
     await clickVuKhuc(view);
     const panel = await screen.findByRole('region', {name: panelName});
     expect(within(panel).getByText('Hung')).toBeVisible();
-    expect(within(panel).getByText(/Thất Sát hoặc với Phá Quân/)).toBeVisible();
+    expect(within(panel).getByText('Sao nêu trong điều kiện: Thất Sát, Phá Quân.')).toBeVisible();
+    expect(within(panel).getByText(/thân tâm bất đắc tĩnh thủ/)).toBeVisible();
+    expect(within(panel).getByText(/có Thất Sát, hoặc cùng cung đó có Phá Quân\. Chỉ cần một trong hai sao/)).toBeVisible();
     for (const label of ['Điều kiện:', 'Loại trừ:', 'Lưu ý:']) expect(within(panel).getByText(label)).toBeVisible();
+    expect(within(panel).getByText(/không phải khẳng định chắc chắn về sức khỏe/)).toBeVisible();
+    expect(within(panel).getByText(/Mục Thất Sát ở cung Thiên Di có một câu riêng/)).toBeVisible();
     expect(within(panel).getByText(/bản chép nguồn chưa được đối chiếu/)).toBeVisible();
-    expect(panel.textContent).not.toMatch(/MIXED|hồ sơ|đơn vị nguồn|P2:|v3u-|CSI-v|docs\/|reviewer|七殺破軍同身心不得靜守/u);
+    expect(panel.textContent).not.toMatch(/MIXED|hồ sơ|đơn vị|danh tính|sao chủ quản|P2:|v3u-|CSI-v|docs\/|reviewer|claude|七殺破軍同身心不得靜守/u);
     expect(requests[0]).toEqual({input: fixture(id).input, selection: {starId: 'vu_khuc', palaceId: 'thien_di'}});
     expect(screen.getByRole('button', {name: /Kiến thức chung về sao/})).toHaveAttribute('aria-expanded', 'false');
     view.unmount();
@@ -66,25 +70,26 @@ it('a newly committed host-present negative chart clears old prose and cannot in
     await waitFor(() => expect(requests.some(r => r.input.day === 1 && r.selection.starId === 'vu_khuc')).toBe(true));
     await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
     expect(screen.queryByRole('region', {name: panelName})).not.toBeInTheDocument();
+    expect(view.container.textContent).not.toContain('thân tâm bất đắc tĩnh thủ');
     view.unmount();
 });
 
-it('an uncertain real nominal-positive chart never displays candidate prose', async () => {
+it('an uncertain real nominal-positive chart never displays the released prose', async () => {
     const requests = transport(), view = render(<TuViChart {...props('unknown-natal-calendar')}/>);
     await clickVuKhuc(view);
     await waitFor(() => expect(requests).toHaveLength(1));
     await screen.findByText('Chưa tải được diễn giải theo sách cổ cho lá số này.');
     expect(screen.queryByRole('region', {name: panelName})).not.toBeInTheDocument();
-    expect(view.container.textContent).not.toContain('thân tâm không được yên tĩnh');
+    expect(view.container.textContent).not.toContain('thân tâm bất đắc tĩnh thủ');
     view.unmount();
 });
 
-it('the canonical withheld server shows no candidate reading even for the positive chart', async () => {
-    transport(host.withheldUrl);
+it('another star of the matching chart does not borrow the Vũ Khúc reading', async () => {
+    transport();
     const view = render(<TuViChart {...props('positive-that-sat')}/>);
-    await clickVuKhuc(view);
+    await userEvent.click(view.container.querySelector('[data-star-key*=":that_sat:"]'));
     await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
-    expect(screen.queryByRole('region', {name: panelName})).not.toBeInTheDocument();
-    expect(view.container.textContent).not.toContain('thân tâm không được yên tĩnh');
+    expect(screen.queryByRole('region', {name: /diễn giải đã phát hành/})).not.toBeInTheDocument();
+    expect(view.container.textContent).not.toContain('thân tâm bất đắc tĩnh thủ');
     view.unmount();
 });

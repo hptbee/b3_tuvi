@@ -252,8 +252,10 @@ async function runSmoke(baseInput) {
         checkApiHeaders('V3', normal);
         checkNoEcho('V3', normal);
         checkPublicProjection('V3', normal);
-        const uncertain = await request(base, path, { method: 'POST', body: { ...body, input: { ...birth, day: 20, month: 7, year: 1967 } } });
-        record('V3 uncertain calendar withholds interpretations', uncertain.status === 200 && ['none_released', 'not_evaluable'].includes(uncertain.json?.availability) && Array.isArray(uncertain.json?.interpretations) && uncertain.json.interpretations.length === 0);
+        // Select the released V3 star/palace (Vũ Khúc / Thiên Di) so the calendar gate itself is exercised; an
+        // unrelated selection would short-circuit to no_applicable before the calendar is read.
+        const uncertain = await request(base, path, { method: 'POST', body: { selection: { starId: 'vu_khuc', palaceId: 'thien_di' }, input: { ...birth, day: 20, month: 7, year: 1967 } } });
+        record('V3 uncertain calendar withholds interpretations', uncertain.status === 200 && uncertain.json?.availability === 'not_evaluable' && Array.isArray(uncertain.json?.interpretations) && uncertain.json.interpretations.length === 0);
         checkPublicProjection('V3 uncertain calendar', uncertain);
         const forged = await request(base, path + '?preview=1&includeWithheld=1', { method: 'POST', body, headers: { authorization: 'Bearer forged', 'x-role': 'admin' } });
         record('V3 preview flags do not change response', forged.status === normal.status && forged.text === normal.text);

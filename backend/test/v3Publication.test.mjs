@@ -16,6 +16,7 @@ import {recordReview} from '../../scripts/release/record-ai-review.mjs';
 import {compareAiLedgers,compareRevisionFiles,headRegistries} from '../../scripts/release/check-star-ledger.mjs';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {aiFixtureTexts,fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGEST} from './fixtures/v3CommittedRelease.mjs';
 const NOW=Date.parse('2026-10-27T00:00:00Z');
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const real=readV3Inputs(V3_LIBRARY,root),record=JSON.parse(real.packet).records[0];
@@ -30,7 +31,10 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.match(V3_LIBRARY.aiPolicy,/record-ai-review\.mjs --library v3/);
  assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
- assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);assert.deepEqual(artifact.candidates,V3_RECORD_IDS.map(candidateId=>({candidateId,publication:'withheld'})));assert.ok(evaluation.records.every(r=>r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // Exactly the committed release is released; every other record is withheld with no decision.
+ assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);
+ assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGEST]:{candidateId,publication:'withheld'}));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));
@@ -77,7 +81,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
- const initial=aiFixtureTexts(V3_LIBRARY,real.packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ // The scratch repository carries no committed revision file, so its packet is the unrevised one.
+ const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
@@ -101,7 +106,8 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
  for(const r of records.slice(1)){
   assert.equal(unitIdOf(r.starId),r.definition.unitId);assert.equal(r.definition.exclusion,null);
   assert.equal(buildBundle('v3',r.starId,{root}).contentDigest,r.contentDigest);
-  assert.equal(r.editorialDefinition.sentenceMap.fields.length,8);
+  // A cohort record carries the authored statement map; a revised record carries its per-field revision map.
+  const map=r.editorialDefinition.revision?r.editorialDefinition.sentenceMap:r.editorialDefinition.sentenceMap.fields;assert.equal(map.length,8);
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
   assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
   for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong']){

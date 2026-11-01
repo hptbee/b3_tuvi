@@ -4,6 +4,8 @@ import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {M2_ROOT, M2_SELECTION, m2VuKhucCases} from './fixtures/m2VuKhucFixtures.mjs';
 import {m2SyntheticRelease} from './fixtures/m2VuKhucRuntime.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGEST} from './fixtures/v3CommittedRelease.mjs';
+import {readV3Text, V3_PATHS} from '../scripts/buildV3Release.mjs';
 
 async function host(t, runtime) {
     const server = createApp({v3Release: runtime, publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
@@ -42,7 +44,8 @@ test('M2 candidate: real charts exercise both OR arms, host-present negative and
         if (f.availability === 'released') {
             assert.deepEqual(dto.interpretations[0], {...item.publicContent, applicability: 'APPLIES', provenance: item.provenance});
             assert.equal(dto.interpretations[0].polarity, 'unfavourable');
-            assert.match(dto.interpretations[0].conditionVi, /Thất Sát hoặc với Phá Quân/u);
+            assert.match(dto.interpretations[0].conditionVi, /có Thất Sát, hoặc cùng cung đó có Phá Quân/u);
+            assert.match(dto.interpretations[0].conditionVi, /Chỉ cần một trong hai sao/u);
             assert.match(dto.interpretations[0].cautionVi, /bất lợi/u);
             assert.equal(dto.interpretations[0].provenance.sourceAuthentication, 'unverified');
         }
@@ -55,12 +58,32 @@ test('M2 candidate: real charts exercise both OR arms, host-present negative and
     }
 });
 
-test('canonical withheld endpoint discloses no candidate prose for matching, negative or uncertain charts', async t => {
-    assert.equal(defaultV3Release.releasedCount(), 0);
+test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only on matching certain charts', async t => {
+    // Real default runtime: committed artifact, AI ledger, report and revision; no synthetic authorization.
+    assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
+    const artifact = JSON.parse(readV3Text(M2_ROOT, V3_PATHS.artifact));
+    assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest]),
+        [[V3_COMMITTED_RELEASED[0], V3_COMMITTED_RELEASED_DIGEST]]);
+    const released = artifact.candidates.find(c => c.publication === 'released');
     const post = await host(t, defaultV3Release);
     for (const f of m2VuKhucCases) {
-        const {dto} = await post(f.input);
-        assert.equal(dto.availability, 'none_released'); assert.deepEqual(dto.interpretations, []); publicOnly(dto);
+        const {res, dto} = await post({...f.input, name: 'M2_PRIVATE_NAME_SENTINEL'});
+        assert.equal(res.status, 200); assert.equal(dto.availability, f.availability, f.id);
+        assert.equal(dto.interpretations.length, f.availability === 'released' ? 1 : 0, f.id);
+        publicOnly(dto);
+        if (f.availability === 'released') {
+            assert.deepEqual(dto.interpretations[0], {...released.publicContent, applicability: 'APPLIES', provenance: released.provenance});
+            assert.equal(dto.interpretations[0].polarity, 'unfavourable');
+            assert.deepEqual(dto.interpretations[0].cohostStarIds, ['that_sat', 'pha_quan']);
+            assert.match(dto.interpretations[0].paragraphs[0], /thân tâm bất đắc tĩnh thủ/u);
+            assert.match(dto.interpretations[0].cautionVi, /không phải khẳng định chắc chắn/u);
+            assert.doesNotMatch(JSON.stringify(dto), /đơn vị|danh tính|sao chủ quản/u);
+        }
+    }
+    // Other function palaces / stars of the same chart never borrow the reading.
+    for (const selection of [{starId: 'vu_khuc', palaceId: 'menh'}, {starId: 'that_sat', palaceId: 'thien_di'}, {starId: 'pha_quan', palaceId: 'thien_di'}]) {
+        const {dto} = await post(m2VuKhucCases[0].input, selection);
+        assert.equal(dto.availability, 'no_applicable', JSON.stringify(selection)); assert.deepEqual(dto.interpretations, []); publicOnly(dto);
     }
 });
 
