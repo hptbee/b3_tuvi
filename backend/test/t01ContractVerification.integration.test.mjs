@@ -18,7 +18,7 @@ test('test-only T01 contract evidence cannot enter public responses or authorize
     const request={input:{...input,name:'CONSTRUCTED_T01_PRIVACY_SENTINEL'},selection:{starId:'vu_khuc',palaceId:'thien_di'}};
     const response=await post(request),dto=await response.json();
     assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
-    assert.equal(dto.schema,'b3.v3-public-interpretations/1');assert.equal(dto.availability,'none_released');assert.deepEqual(dto.interpretations,[]);
+    assert.equal(dto.schema,'b3.v3-public-interpretations/1');assert.equal(dto.availability,'no_applicable');assert.deepEqual(dto.interpretations,[]); // the committed V3 release does not apply to this chart
     assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection']);
     assert.doesNotMatch(JSON.stringify(dto),/P7-T01|sourceSpans|bindingDigest|operands|reviewer|CONSTRUCTED_T01|禍福|PROPOSED_CONTRACT/);
     for(const injection of [{binding:probe},{contractProbe:probe},{executionAuthorization:'APPROVED'},
