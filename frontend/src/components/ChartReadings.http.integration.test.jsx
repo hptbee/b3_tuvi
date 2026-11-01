@@ -8,6 +8,7 @@ import {fork} from 'node:child_process';
 import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import TuViWorkspace from './TuViWorkspace';
+import {committedReleasedCount} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
 import {TIME_TEXT} from '../tuvi/vocabulary';
 let child,host;
@@ -30,7 +31,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
    });request.on('error',reject);request.end(options.body);
   });
  });
- expect(host.realReleased).toBe(9);
+ expect(host.realReleased).toBe(committedReleasedCount);
  const input=host.cases.find(c=>c.id==='positive-that-sat').input;
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});

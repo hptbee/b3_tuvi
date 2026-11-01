@@ -201,3 +201,19 @@ test('the wave executor refuses anything but a COMPUTED calendar certainty', () 
     assert.equal(execute(chart, WAVE_UNIT_IDS[0], 'COMPUTED').result, 'APPLIES');
     for (const certainty of [undefined, null, 'BOUNDARY_UNCERTAIN']) assert.equal(execute(chart, WAVE_UNIT_IDS[0], certainty), null, String(certainty));
 });
+
+test('the female contradicting peer (J2:195, unit 17) alone contests 04a: Vu Khuc, Tham Lang and Hoa Tinh in Menh, birth stem Ky, no convention', () => {
+    // Female chart 11/11/1969 hour 8 (Ky Dau): Vu Khuc, Tham Lang and Hoa Tinh share Menh and the stem is not excluded.
+    const execute = createPublishedP2Executor(root), id = vuUnit('04a');
+    const female = execute(normalizedChartOf({...input(11, 11, 1969, 8, -1), name: ''}), id, 'COMPUTED');
+    assert.equal(female.result, 'CONTESTED');
+    assert.deepEqual(female.conventions, []);
+    const peer = female.peers.find(p => p.unitId === vuUnit('17'));
+    assert.ok(peer, 'unit 17 is a peer of 04a');
+    assert.equal(peer.live, true);
+    assert.equal(peer.result, 'UNRESOLVED');
+    assert.ok(female.peers.filter(p => p.live).every(p => p.unitId === vuUnit('17')), 'unit 17 is the only live peer');
+    // The same chart read as male is not CONTESTED by that female-only peer.
+    const male = execute(normalizedChartOf({...input(11, 11, 1969, 8, 1), name: ''}), id, 'COMPUTED');
+    assert.notEqual(male.result, 'CONTESTED');
+});

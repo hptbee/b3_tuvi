@@ -25,6 +25,8 @@ The brief named those two files and their sha256, the rubric rules and the repor
 
 Rejections stay in history. `03a` was rejected first (disputes_and_gaps, MEDIUM) for omitting the female-chart clauses of the same J2:183 prose (女命入廟權貴; 陷地值殺孤單，刑夫克子兼且不正), then (disputes_and_gaps, MEDIUM) for naming both unfavourable verse lines but not the favourable male (J2:191) and female (J2:194) verses. Each revision is a new digest reviewed by a new reviewer.
 
+**Known gap in `04a` (independent code/domain review, MEDIUM, recorded here rather than hidden).** The approved `04a` text names the J2:183 fallen-seat clause, the male verse J2:192 and the female verse J2:195, but not the female J2:183 clauses (女命入廟權貴; 陷地值殺孤單，刑夫克子兼且不正) or the favourable verses J2:191 and J2:194, which `03a` was revised to name. `04a` is never served on a female chart (the J2:195 peer contests it; a test pins a female chart where that peer alone blocks it), so no reader who sees `04a` is on a chart those female clauses address; J2:191/J2:194 are favourable lines. The approval cannot be revised in place: a revision needs a recorded rejection of its base, and none exists or may be created. A later reviewed successor (a new review rejecting `04a` on this ground, then a revision) is the path if the Owner wants parity with `03a`.
+
 ## Provenance (host-recorded claims, not confirmed with the provider)
 
 Parent session `7fdb6650-b369-44a2-b154-7f054e713775`. Request ids are not visible inside a reviewer session (each report's `provenanceEvidence` says so); the ids below are read from the host transcripts (`subagents/agent-<id>.jsonl`), host-recorded model `claude-opus-5-5`. The Owner should check them before merging.

@@ -23,7 +23,7 @@ function verifySpan(read,ref){
  else throw Error();return ref;
 }
 const namedStars=(n,out=new Set())=>{if(Array.isArray(n))n.forEach(x=>namedStars(x,out));else if(n&&typeof n==='object'){if(typeof n.starId==='string')out.add(n.starId);if(Array.isArray(n.starIds))n.starIds.forEach(s=>out.add(s));Object.values(n).forEach(v=>{if(v&&typeof v==='object')namedStars(v,out);});}return out;};
-/** Records for released-candidate M3 Má»‡nh wave units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
+/** Records for released-candidate M3 Mệnh wave units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
 export function deriveWaveRecords(read){
  if(V3_WAVE_COHORTS.flatMap(c=>c.unitIds).join('\n')!==WAVE_UNIT_IDS.join('\n'))throw Error();
  return V3_WAVE_COHORTS.flatMap(pin=>cohortRecords(read,pin));

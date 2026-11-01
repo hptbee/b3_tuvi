@@ -6,6 +6,7 @@ import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
 import { normalizeChartReadings } from '../tuvi/chartReadings';
 import { PALACE_LABELS } from './structuredAnalysisContract';
 import { item } from '../test/v3PublicFixtures';
+import { committedReleased } from '../test/v3CommittedArtifact';
 
 // SYNTHETIC contract /2 fixtures only: two distinct released readings of Pha Quan in Menh.
 const first = () => ({ ...item(), starId: 'pha_quan', palace: 'menh', cohostStarIds: [], paragraphs: ['SYN_FIRST_RELEASED_PARAGRAPH'], conditionVi: 'SYN điều kiện thứ nhất.' });
@@ -33,6 +34,15 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(within(screen.getByRole('region', { name: /Phá Quân tại cung Mệnh/ })).getAllByText(/SYN_(?:FIRST|SECOND)_RELEASED_PARAGRAPH/)).toHaveLength(2);
     view.rerender(<ReleasedV3Readings interpretations={[first()]} starName="Phá Quân" palaceName="Mệnh" />);
     expect(screen.queryByText(UNDETERMINED_NOTE)).not.toBeInTheDocument();
+  });
+
+  it('renders the real committed released Vũ Khúc x Mệnh item with its named co-hosts under Vũ Khúc / Mệnh', () => {
+    const real = committedReleased.find(c => c.publicContent.starId === 'vu_khuc' && c.publicContent.palace === 'menh' && c.publicContent.cohostStarIds.includes('hoa_tinh'));
+    expect(real).toBeDefined();
+    render(<ReleasedV3Readings interpretations={[{ ...real.publicContent, applicability: 'APPLIES', provenance: real.provenance }]} starName="Vũ Khúc" palaceName="Mệnh" />);
+    const panel = screen.getByRole('region', { name: /Vũ Khúc tại cung Mệnh.*diễn giải đã phát hành/ });
+    expect(within(panel).getByText('Sao nêu trong điều kiện: Tham Lang, Hỏa Tinh.')).toBeVisible();
+    expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
   });
 
   it('renders nothing, not even the note, without a released item', () => {
