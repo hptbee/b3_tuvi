@@ -30,7 +30,13 @@ const apply=(targets)=>{
 };
 const flat=map=>[...map.values()].flatMap(set=>[...set]).sort();
 
-test('the committed packet has several records to separate',()=>{assert.ok(records.length>=3);assert.equal(real.supersededByRecord.size,0);assert.equal(real.revisionProblem,null);});
+test('the committed packet has several records to separate',()=>{
+ assert.ok(records.length>=3);assert.equal(real.revisionProblem,null);
+ // Committed revisions (REVISIONS-2/3) supersede digests of exactly two Pha Quan x Menh records, each under its own record.
+ assert.deepEqual([...real.supersededByRecord].map(([id,set])=>[id,set.size]).sort(),
+  [['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ',1],['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy',2]]);
+ for(const [id,set] of real.supersededByRecord)assert.ok(!set.has(records.find(r=>r.starId===id).contentDigest),'the current digest is never superseded');
+});
 
 test('a revision of the first record puts its digest only under that record',()=>{
  const {applied}=apply([records[0]]);

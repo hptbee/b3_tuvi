@@ -40,19 +40,44 @@ research packet, other batch unit or unreleased peer text. The source-bound
 SCOPE-1 relation notice is covered by the exact approved content digest and does
 not quote the unpublished opening clause or choose a scope winner.
 
-Version 1 registers only the pilot's convention-free APPLIES presentation.
-CONTESTED and convention-dependent results remain unavailable until an explicit
-source-faithful, independently approved typed disclosure is implemented. They are
-never promoted to APPLIES or filled with peer text. DOES_NOT_APPLY/EXCLUDED yield
-no applicable content; missing/unknown execution yields not_evaluable.
-Version 1 carries at most one item per selection: if more than one released
-record matches the selected star and function palace, the gateway fails closed
-with the ordinary empty not_evaluable response (no item, count or identity is
-disclosed). Serving several items requires a new, explicitly versioned contract.
+Only convention-free APPLIES is presented. CONTESTED, UNRESOLVED and
+convention-dependent (APPLIES_UNDER_CONVENTION) results remain unavailable until an
+explicit source-faithful, independently approved typed disclosure is implemented.
+They are never promoted to APPLIES or filled with peer text. DOES_NOT_APPLY/EXCLUDED
+yield no applicable content; missing/unknown execution is undetermined.
 
-The canonical candidate remains WITHHELD / AI_NO_DECISION. The real default
-endpoint returns none_released. Positive HTTP cases use synthetic isolated
-registered-review fixtures only. General Tử Vi and all legacy contextual release
+**Version 2 (`b3.v3-public-interpretations/2`, 2026-11-01).** Version 1 carried at
+most one item and failed closed when several released records matched one
+selection. Several released Phá Quân × Mệnh records share one cell, so version 2
+adds exactly one key, `undetermined` (boolean):
+
+- Every released record of the selected star and function palace is evaluated on the
+  server-cast chart (calendar COMPUTED and star occupancy checked first, as before).
+- Each record with a convention-free APPLIES is served, in release-artifact order.
+- `undetermined` is `true` only with `released`, when at least one other released
+  record of the selection could not be determined on this chart. The UI then shows one
+  neutral sentence; no count, identity or reason is disclosed.
+- No APPLIES item: `not_evaluable` if any record is undetermined, else `no_applicable`.
+
+The chart envelope is `b3.v3-public-chart-readings/2`; its readings are /2 items.
+Version 1 is no longer served or accepted.
+
+**Wave-unit execution (reviewed decision, 2026-11-01).** Wave-unit records (`P2M3:*`)
+are executed from the pinned Wave 1 sources (same file hashes as the private Wave 1
+registry) with their full relation closure, through `evaluateP2CrossWaveCells`. This
+is the one sanctioned public caller of the cross-wave evaluator: it runs only for
+records the policy/3 runtime has already authorized, only after a COMPUTED calendar,
+and the runtime passes that certainty through. A closure id that is neither a Wave 1
+unit nor an external guard fails startup. `backend/test/v3WaveRelease.integration.test.mjs`
+proves row equality with the full Wave 1 + Wave 2 cross-registry evaluation on every
+witness cast of the released units. The cross-wave evaluator itself still grants no
+publication authority.
+
+Released records are exactly those whose registered AI review is recorded for their
+current digest (7 of 10 after the Phá Quân × Mệnh cohort: Vũ Khúc/Thiên Di and six
+Phá Quân/Mệnh records); every other candidate stays WITHHELD. Synthetic positive
+HTTP cases use isolated registered-review fixtures; real-release cases are pinned in
+`v3WaveRelease.integration.test.mjs`. General Tử Vi and all legacy contextual release
 states are unaffected. The authenticated local preview remains a different,
 unmounted public route; no URL/query/client toggle enables it.
 

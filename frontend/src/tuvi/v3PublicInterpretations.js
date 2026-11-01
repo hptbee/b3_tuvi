@@ -26,7 +26,9 @@ function snapshot(input){
 export function normalizeV3PublicInterpretations(payload,selection){
  try{
   const d=snapshot(payload);
-  if(!exact(d,['schema','availability','selection','interpretations'])||d.schema!=='b3.v3-public-interpretations/1'
+  // /2: one or more released items; `undetermined` (only with `released`) says another released reading of this selection could not be determined on this chart.
+  if(!exact(d,['schema','availability','selection','interpretations','undetermined'])||d.schema!=='b3.v3-public-interpretations/2'
+   ||typeof d.undetermined!=='boolean'||(d.undetermined&&d.availability!=='released')
    ||!exact(d.selection,['starId','palaceId'])||d.selection.starId!==selection.starId||d.selection.palaceId!==selection.palaceId
    ||!Object.hasOwn(CONTEXT_STAR_NAMES,selection.starId)||!Object.hasOwn(PALACE_LABELS,selection.palaceId)
    ||!['none_released','no_applicable','not_evaluable','released'].includes(d.availability)||!Array.isArray(d.interpretations)

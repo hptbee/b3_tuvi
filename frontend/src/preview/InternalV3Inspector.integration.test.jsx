@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.stubEnv('MODE', 'internal-preview');
   vi.stubGlobal('fetch', vi.fn((url, options) => {
     if (url.endsWith('/api/released-interpretations/v3')) return Promise.resolve(new Response(JSON.stringify({
-      schema: 'b3.v3-public-interpretations/1', availability: 'none_released',
+      schema: 'b3.v3-public-interpretations/2', availability: 'none_released', undetermined: false,
       selection: JSON.parse(options.body).selection, interpretations: []
     })));
     return Promise.reject(new Error('unexpected request'));

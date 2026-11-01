@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+  "reviewedDigest": "9d61cbf569e6235782bbb47b70a6e2a37cfe0711febbcb465859212087e29f40",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:33:37Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] faithfully renders J2:369 子午宮入廟…丙戊生人主困: seat Tý/Ngọ graded miếu, Bính/Mậu births 主困, rendered as “chủ khốn”, khốn khó, vất vả. sourceExplanationVi correctly reports the same-line favourable counterpart 丁己癸生人福厚 (phúc dày) as a reading for other stems. relationNoticeVi accurately describes J2:367 若丙戊寅生人命坐子午宮 (stems written with 寅) as same-direction and heavier, without quoting it. Nothing is copied at length."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi states the row carries no brightness condition, although the row writes 入廟. This follows the documented seat-label precedent (CSI-v1-tu_vi-menh-03: the grade is a label of the seat, encoded as a branch leaf) and the paragraph states the miếu grade as the seat's label, so no condition is dropped in practice; the statement remains an editorial reading that D-1 could turn into a brightness leaf.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Mệnh palace is not written in J2:369 itself; it is read from the Phá Quân entry's Mệnh framing (J2:367 命坐子午宮, 命坐辰戌丑未), which sourceExplanationVi discloses. conditionVi (Phá Quân in Mệnh; Mệnh at Tý or Ngọ; lunar birth-year stem Bính or Mậu) matches the encoded condition tree exactly; no sex, brightness, co-host or Tứ Hóa condition is added."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable verdict 主困 is kept at its strength and explicitly contrasted with the favourable miếu seat grade; cautionVi frames it as traditional without softening it. The omission of opposite-polarity readings for the same seat is recorded under disputes_and_gaps."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The revised wording “dù Phá Quân ở miếu địa” removes the earlier ambiguity. The Vietnamese is natural and keeps the classical terms miếu địa, chủ khốn, thủ Mệnh and thiên can. “vất vả” is a mild gloss of 困 alongside khốn khó and does not change its sense."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The same Phá Quân section (bounded source J2:366-386) gives favourable readings for this very seat with no birth-stem restriction, and the served content neither shows nor acknowledges them. J2:381 破軍子午為入廟，女命逢之福壽昌…旺夫益子 is a favourable reading for every female native with Phá Quân in Mệnh at Tý/Ngọ (unit P2M3:pha_quan:menh:23, READY: female, Mệnh at Tý/Ngọ). The positive witness of this very unit (female, Bính Thân, Mệnh at Ngọ) satisfies that condition, so a female Bính or Mậu reader is shown 主困 alone while the source also grades her seat 福壽昌. For male natives J2:376 入廟英雄不可當 (unit :19, miếu, D-1 dependent) and J2:377 破軍子午會文昌… (unit :20) are favourable readings for this seat under their own conditions. No relation between :12 and these units is recorded in the packet, and relationNoticeVi mentions only the same-direction J2:367 clause, which leaves the reader with the impression that the section's other readings for this seat run the same way. Rule E and Rule H require opposite-polarity outcomes for the same placement to stay visible with their deciding conditions. As in the revised notice of sibling record v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ, the record should state neutrally, without paraphrasing any withheld reading, that the section gives further readings for Phá Quân in Mệnh at Tý/Ngọ under their own conditions (sex, accompanying stars) and that some are favourable; the research packet should also record the :12/:23 (and :12/:19, :12/:20) relations.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The earlier MEDIUM finding is resolved: relationNoticeVi now states that 丙戊寅 may be read as the Bính Dần/Mậu Dần years or as not narrowing the year, that this reading is unsettled (W1A-YEAR-PILLAR, D-8, alternative STEMS_ONLY), and that the harsher clause may therefore concern other Bính or Mậu years. The heavier unreleased clause is described without being quoted, and the notice says this reading neither replaces nor softens it."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical or certain personal prediction. cautionVi states that the source does not say in what respect, to what degree or when, and that the reading is not a prediction about the chart holder's life, health or fate."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the iztro electronic transcription, Juan 2, the Phá Quân entry, seat table, Tý/Ngọ row. sourceDisclosureVi discloses that the transcription has not been collated with an original woodblock edition. No authentication or rights clearance is claimed; both remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of digest 9d61cbf5…9f40 (revision 1 of P2M3:pha_quan:menh:12). The served reading of J2:369 丙戊生人主困 is faithful, keeps its unfavourable polarity, its conditions (Phá Quân in Mệnh at Tý/Ngọ, Bính/Mậu lunar year stem) and its attribution, and makes no personal prediction. The earlier MEDIUM finding on the 丙戊寅 year-pillar reading is resolved. The record is rejected on one new MEDIUM finding under disputes_and_gaps: the same section gives favourable readings for Phá Quân in Mệnh at Tý/Ngọ without a stem restriction (J2:381 女命 福壽昌, which matches this unit's own positive witness, and the male verses J2:376 and J2:377 under their conditions), yet the served content mentions only the same-direction J2:367 clause and does not acknowledge any opposite-polarity reading for this seat. One LOW: the no-brightness statement rests on the seat-label precedent. Source authentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent AI editorial review performed by a fresh Claude Code subagent (model claude-opus-5-5, profile claude-opus-editorial) with no authoring context, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit 494dca5c in worktree D:\\Project\\b3_tuvi\\.claude\\worktrees\\agent-a09680f19b9e6b41b. Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy.json (sha256 verified by the reviewer as 5bbe4a473a2ec6904f1d19126a113313713bd9b236fbd98518c26ed6e91ef6fb); docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt lines 366-386; the Phá Quân Mệnh units (including :12, :06, :19, :20, :23), their witnesses and the packet relations in docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json; that packet's README.md (excerpts) and m3w1a-conventions.json (W1A-YEAR-PILLAR); docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-2.json; the earlier report ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy-0b3fcc077a04.json; docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md; docs/tuvi/RELEASE_GOVERNANCE_V2.md sections 2, 3, 9.2, 9.3 and 9.4. No repository file was modified. No API request id is visible to the reviewer, so none is recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

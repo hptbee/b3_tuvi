@@ -4,7 +4,7 @@ import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 import {defaultV3Release} from './v3Runtime.js';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
-export const CHART_READINGS_SCHEMA='b3.v3-public-chart-readings/1';
+export const CHART_READINGS_SCHEMA='b3.v3-public-chart-readings/2';
 const withheld=()=>({availability:'withheld',interpretation:null,method:'NONE'});
 const response=(availability,palaces=PALACE_FUNCTION_ORDER.map(palaceId=>({palaceId,readings:[]})))=>freeze({
  schema:CHART_READINGS_SCHEMA,availability,palaces,formations:withheld(),synthesis:withheld()

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+  "reviewedDigest": "7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:28:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph and conditionVi render J2:367 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小 faithfully: stems Bính/Mậu, the four seats, the source-stated OR (同垣或對居) and the verdict 富貴不小. Only short Sino-Vietnamese phrases are quoted (“phú quý bất tiểu”, “đồng viên hoặc đối cư”); nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "sourceExplanationVi paraphrases the following sentences of J2:367 (遇廉貞羊陀火鈴於陷宮，爭鬥疾病。僧道宜之) accurately and treats them as a separate statement. That reading is defensible: the clause names 陷宮, and the entry's own table labels Phá Quân 旺 at Thìn/Tuất (J2:371) and Sửu/Mùi (J2:372), so it does not bear on these seats.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition (Phá Quân in Mệnh; branch Thìn/Tuất/Sửu/Mùi; birth stem Bính/Mậu; Tử Vi in the same palace OR opposite) matches the clause exactly, with no sex, brightness or Tứ Hóa condition invented, as exclusionVi correctly states. The B3 note that Tử Vi shares the seat only at Sửu/Mùi and faces it only at Thìn/Tuất is a correct chart-placement fact (consistent with the frozen engine-cast witnesses pos_same and pos_opposite) and is labelled as such (“Theo cách an sao”).",
+          "locator": "definition.condition; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength are kept: 富貴不小 is rendered as “giàu sang không nhỏ”, neither softened nor amplified; cautionVi notes the source gives only the degree “không nhỏ”. The adverse Văn Khúc peer (一生貧士) is disclosed in relationNoticeVi, so the unfavourable side is not omitted.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural; classical terms are kept with correct Sino-Vietnamese readings (phú quý bất tiểu, đồng viên, đối cư, thiên can, Tứ Hóa). 僧道 rendered as “người tu hành” is acceptable.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi covers the two recorded relations: the DSP-61 Văn Khúc contradiction, shown neutrally with no precedence claimed and the reading withheld as a conclusion when it is live; and the same-direction table row J2:372. It does not mention the entry's general, trigger-less counter-verses (J2:378 破軍一曜最難當 for men, J2:382 破軍女命不宜逢 for women), which the packet relates only to their own verse peers. These verses concern other domains (character, spouse) and are separate readings, so this is not a polarity conflict the notice must carry; noted for completeness.",
+          "locator": "publicContent.relationNoticeVi; menh-wave1a-units.json relations"
+        },
+        {
+          "severity": "INFO",
+          "text": "The prose (Bính/Mậu at all four seats) and the table (J2:371 Giáp/Quý at Thìn/Tuất; J2:372 Bính/Mậu/Ất at Sửu/Mùi) list different stems, but the table is silent on Bính/Mậu at Thìn/Tuất rather than contradicting it, so there is no dispute to surface. The single witness family (QING_IZTRO) is acknowledged through the source disclosure.",
+          "locator": "J2:371-372"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the source; cautionVi frames the reading as traditional and symbolic and explicitly denies a certain prediction about wealth, status or fate. The mention of 疾病 in sourceExplanationVi paraphrases a separate clause and does not address the reader.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, juan 2, Phá Quân section, opening prose) matches the cited J2:366-367 lines. sourceDisclosureVi states the transcription has not been collated with an original print and claims no authentication. Source authentication and rights remain UNRESOLVED; this review neither authenticates the source nor clears rights.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The served Vietnamese content of unit P2M3:pha_quan:menh:07 faithfully renders J2:367 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小: the stems, the four seats, the source-stated OR of Tử Vi in the same palace or opposite, and the favourable wealth/status verdict at its stated strength. The encoded definition matches the clause without invented conditions, the adverse Văn Khúc peer is disclosed neutrally, and the caution and disclosure avoid any certain prediction or authentication claim. One LOW note: the relation notice does not mention the entry's general male/female counter-verses, which are separate readings in other domains. All seven dimensions PASS.",
+  "provenanceEvidence": "Independent AI editorial review by a fresh Claude Code subagent with no authoring context, running as model claude-opus-5-5 under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit c7f15298 (worktree agent-a09680f19b9e6b41b, read-only). Inputs actually read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3.json (sha256 verified by the reviewer as 92915c247dbc31e0d4c85641b2d2fde622702747925f178bd4ad2693aa0f7965); derived-juan2.txt lines 366-386; the unit P2M3:pha_quan:menh:07 in menh-wave1a-units.json (notes, witnesses, relations, findings) and its README.md; INTERPRETATION_EDITORIAL_POLICY.md; RELEASE_GOVERNANCE_V2.md (revision 3, sections 1-3 and 9.2-9.4). No API request id is visible to the reviewer, so none is recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

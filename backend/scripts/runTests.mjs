@@ -257,6 +257,7 @@ export const integrationTests = [
     'test/temporalPreview.integration.test.mjs',
     'test/v3PublicGateway.test.mjs',
     'test/m2VuKhucPrerequisites.integration.test.mjs',
+    'test/v3WaveRelease.integration.test.mjs',
     'test/interpretationV3P2Integration.integration.test.mjs',
     'test/interpretationV3Wave1.integration.test.mjs',
     'test/interpretationV3Wave2.integration.test.mjs',

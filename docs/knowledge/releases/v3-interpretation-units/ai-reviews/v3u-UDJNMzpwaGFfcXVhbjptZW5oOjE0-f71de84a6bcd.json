@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+  "reviewedDigest": "f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:27:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:370 卯酉宮陷地與廉貞同度…甲庚丙生人不耐久 faithfully: seat Mão/Dậu, the 陷地 label, co-location with Liêm Trinh, stems Giáp/Canh/Bính and the verdict 不耐久 ('bất nại cửu', 'không bền lâu'). The same-row arm 乙辛癸生人利 is reported in sourceExplanationVi as a reading for other stems. The description of the section (appearance, temperament, patterns by birth year and Mệnh seat) is supported by J2:367. Only the three-character verdict is quoted; nothing is copied at length.",
+          "locator": "J2:367, J2:370"
+        },
+        {
+          "severity": "INFO",
+          "text": "The closing sentence 'Theo sách, đây là lời không thuận lợi' is a B3 classification of the verdict 不耐久 rather than a label the book writes; it is consistent with the verdict word and adds no content.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches the encoded condition exactly (Phá Quân in Mệnh; Mệnh at Mão or Dậu; Liêm Trinh in the same palace; birth-year stem Giáp, Canh or Bính). Exclusion is null and exclusionVi correctly says the row states no exclusion and no sex or Tứ Hóa condition. The structural note that Liêm Trinh is always co-located with Phá Quân at Mão/Dậu is correct and is confirmed by the unit's engine-cast witnesses. The 陷地 grade is taken as a label of the seat (seat-label precedent), and this is disclosed in conditionVi; no brightness condition is invented. The Mệnh scope follows the section's 命坐 framing and is disclosed in sourceExplanationVi.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Polarity is unfavourable, matching SOURCE_VERDICT 不耐久. 'không bền lâu' keeps the strength of the source without softening or amplifying it. The caution does not weaken the reading and leaves open what does not last, as the source does. The favourable arm for Ất/Tân/Quý is shown, not dropped (Rule E).",
+          "locator": "publicContent.polarity; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural. 'bất nại cửu' is the correct Sino-Vietnamese reading of 不耐久, and 'hãm địa', 'đồng cung' and 'thiên can' keep the classical terms. The relation notice renders 殘疾下賤淫欲 as 'tàn tật, hạ tiện, dâm dục' and 爭鬥疾病 as 'tranh đấu, bệnh tật', both accurate.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi accurately reports the J2:367 line 遇廉貞羊陀火鈴於陷宮，爭鬥疾病 as a separate reading with its own conditions, but does not point out that Liêm Trinh, named in that line, is always present at this seat, so that line's condition overlaps substantially with this unit's charts. The notice is not wrong (it states the line neither softens nor reverses this reading), but a reader could underestimate how often the two co-occur.",
+          "locator": "publicContent.relationNoticeVi; J2:367"
+        },
+        {
+          "severity": "INFO",
+          "text": "The list of other adverse fallen-seat lines is non-exhaustive (it says 'còn có những lời'); J2:378 若還陷地仍加殺 and J2:379 破軍不喜在身宮，廉貞火羊陀會兇 are not mentioned. The co-host entry also has a same-direction line, J2:218 六丙生人命坐子午卯酉…不耐久 (Bính only), which the packet's externalPeers does not record; it is same-family and not corroboration. No source or school disagreement applies to this row, and the gap of what does not last is acknowledged in cautionVi.",
+          "locator": "J2:218, J2:378, J2:379"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every statement is framed as the book's reading. cautionVi explicitly says the line is a traditional judgement, not a prediction about health, longevity or fate. No sentence addresses the reader or makes a certain prediction. The health and morality terms in relationNoticeVi are attributed to the source.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the iztro electronic transcription, quyển 2, the Phá Quân section, the seat table and the Mão Dậu row (J2:370). sourceDisclosureVi says the transcription has not been collated with the original woodblock print, so no authentication is claimed. The definition and citations record sourceAuthentication and rights as UNRESOLVED; this review neither authenticates the source nor clears rights. Quotation is limited to one three-character verdict.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of unit P2M3:pha_quan:menh:14 (Phá Quân in Mệnh at Mão/Dậu with Liêm Trinh, birth stems Giáp/Canh/Bính, verdict 不耐久). The served Vietnamese is faithful to J2:370, keeps the unfavourable polarity and strength, states every source condition exactly and invents none, shows the opposite-polarity arm for Ất/Tân/Quý, attributes the reading to the source, makes no certain prediction, and claims neither source authentication nor rights clearance. One LOW finding: the relation notice does not mention that Liêm Trinh, named in the separate J2:367 fallen-seat line, is always present at this seat. All seven dimensions PASS; decision approved.",
+  "provenanceEvidence": "Review performed by a fresh Claude Code subagent with no authoring context, running as model claude-opus-5-5 under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit c7f15298 (worktree agent-a09680f19b9e6b41b). Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0.json (sha256 verified by this reviewer as 70b01a39c148afdcf833f0b3500fb4d71529688d950959c165d034f9432b1fc5); derived-juan2.txt lines 360-390 (Phá Quân section) and 215-225 (Liêm Trinh entry, for co-host context); the P2M3:pha_quan:menh:14 entry of menh-wave1a-units.json with its witnesses and the Phá Quân relations, externalPeers and findings; the wave-1a README; INTERPRETATION_EDITORIAL_POLICY.md; RELEASE_GOVERNANCE_V2.md (revision 3 and sections 1-3, 9.2-9.4). No repository file was modified. No API request id is visible to this reviewer, so none is recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+      "baseDigest": "9d61cbf569e6235782bbb47b70a6e2a37cfe0711febbcb465859212087e29f40",
+      "revision": 2,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy-9d61cbf569e6.json",
+      "editorial": {
+        "paragraphs": [
+          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Tý hoặc Ngọ là miếu địa; người sinh năm Bính hoặc năm Mậu thì “chủ khốn”, tức chủ về khốn khó, vất vả. Theo sách, đây là lời không thuận lợi, dù Phá Quân ở miếu địa."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Tý hoặc Ngọ; và năm sinh (theo âm lịch) có thiên can Bính hoặc Mậu.",
+        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói khốn khó về mặt nào, mức độ hay thời điểm. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
+        "detailVi": "Dòng này thuộc bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, trước lời trên, sách ghi người sinh năm Đinh, Kỷ, Quý thì phúc dày; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Bính, Mậu.",
+        "relationNoticeVi": "Trong đoạn văn xuôi đầu mục, sách có một câu riêng cho người sinh năm Bính, Mậu có Phá Quân thủ Mệnh ở Tý, Ngọ, trong đó năm sinh được ghi kèm chữ “Dần”. Câu ấy cùng chiều bất lợi và nặng hơn lời trên. Chữ “Dần” có thể được hiểu là chỉ các năm Bính Dần, Mậu Dần, hoặc không giới hạn thêm năm sinh; cách hiểu này chưa thống nhất, nên câu ấy có thể cũng liên quan đến người sinh các năm Bính, Mậu khác. Câu ấy chưa được đưa ra ở đây; lời trên không thay thế và không làm nhẹ câu ấy. Ngoài ra, trong mục này sách còn có những lời khác cho Phá Quân thủ Mệnh ở Tý, Ngọ, mỗi lời với điều kiện riêng (giới tính, các sao gặp cùng), trong đó có lời tốt. Những lời ấy được xét riêng và không được đưa ra ở đây; lời trên không thay thế và không làm mất hiệu lực lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng Tý Ngọ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a1c640d2d3a2c153fd8e2002eb7902eb477a1a017d5b2b8cb83dec82520034e8",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a4b14078952f2c4cc4721ab672e236adc6dfd1fcdcbc150911b92378575acbd2",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "192bc322b2efce64956b4c136c1b480c5cdbfdfe3f5539a9f7a67e0aed5362f6",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4e20f882ebab656b7880ef71fe1da5a3098ad948a9c4b7192d585bd28256b37d",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a0778f6f5e3b3c097182a3cf2a0cfad2baeba63520951fe49ca2c9abe69b9db3",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "88443f89cd6adb492b5dad68da0a6f98bf08f66ca960d1faa9f358568f0f50f9",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "22e919973925fa58f114ad8ffe3bc76f59a50f7a44b65992f6b9dd0fcace33d5",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-366",
+            "J2-367",
+            "J2-369",
+            "J2-368-374",
+            "W1A-UNITS",
+            "W1A-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejection of the revised digest (disputes_and_gaps FAIL): the same Phá Quân section gives readings for this seat that are not tied to the birth stem, some favourable (female and co-star verses), and the served content mentioned only the same-direction J2:367 clause. The relation notice now adds, neutrally and without paraphrasing any withheld reading, that the section has further readings for this seat under their own conditions, some favourable, which this reading does not replace."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Baseline: `45f2d5578abfad6a8b29b4168b8212ea96e161c0`. Production implementation:
 
 **P4:** users can compare released natal readings at the function palace selected by an existing calculated Đại hạn/Tiểu hạn pointer. Existing `b3.time-overlay/2`, explicit profile/nominal-age controls, calendar checks and chart highlighting are reused. The panel states that these are **birth-chart readings, not temporal predictions**. A changed/cleared/draft/uncertain period removes stale context. Temporal prose remains withheld; no period arithmetic or classical meaning is invented.
 
-The actual published-content count is still **0/4**. Synthetic approvals prove the path in isolated tests; they are not actual reviews or release grants. The P3/P4 interpretation DoDs are unmet where real source/release authority is absent.
+The actual published-content count is **7/10** V3 records (Vũ Khúc/Thiên Di and six Phá Quân/Mệnh, 2026-11-01). Synthetic approvals prove the path in isolated tests; they are not actual reviews or release grants. The P3/P4 interpretation DoDs are unmet where real source/release authority is absent.
 
 ## Public contract
 
@@ -20,7 +20,7 @@ The actual published-content count is still **0/4**. Synthetic approvals prove t
 
 It refuses client charts, names, selection overrides, profiles and approval flags. Shared rate limiting, no-store/security headers, JSON errors and sanitized request logging apply. The current zero-release path avoids unnecessary evaluation.
 
-Response `b3.v3-public-chart-readings/1` has `availability` (`none_released`, `no_applicable`, `not_evaluable`, `released`) and twelve canonical function-palace groups. Each `readings` item is an existing `b3.v3-public-interpretations/1` selection DTO. Released content and empty UNKNOWN selections remain separate, including mixed outcomes on one chart. No private candidate cardinality, reason, packet, AST, evaluator trace or claim/source identifier is disclosed. Formation/synthesis sections carry only `{availability:'withheld',interpretation:null,method:'NONE'}`.
+Response `b3.v3-public-chart-readings/2` (was `/1`; bumped with the selection DTO on 2026-11-01) has `availability` (`none_released`, `no_applicable`, `not_evaluable`, `released`) and twelve canonical function-palace groups. Each `readings` item is an existing `b3.v3-public-interpretations/2` selection DTO. Released content and empty UNKNOWN selections remain separate, including mixed outcomes on one chart. No private candidate cardinality, reason, packet, AST, evaluator trace or claim/source identifier is disclosed. Formation/synthesis sections carry only `{availability:'withheld',interpretation:null,method:'NONE'}`.
 
 The consumer selects actual server-cast major-star placements and calls the existing server-owned P2 release interpreter. It does not create an evaluator, release permission or frontend allowlist. Whole output is capped at 256 KiB; content is never truncated to fit. The React client validates every selection using the existing strict P2 presentation validator. Its chart-scoped memory resource deduplicates Strict Mode, aborts on replacement/unmount, and has an eight-second deadline and explicit retry. It retains the five-field request key in memory for deduplication/staleness checks; it does not persist birth inputs or put them in URLs.
 

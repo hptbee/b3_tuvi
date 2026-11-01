@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+  "reviewedDigest": "0b3fcc077a0447bf87a23a3f2d7b166350dcecca8db57d3e88bc521f012e5d7d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:27:44Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph faithfully renders J2:369 子午宮入廟…丙戊生人主困 (seat Tý/Ngọ graded miếu; Bính/Mậu births 主困). The gloss 'khốn khó, vất vả' is a fair rendering of 困. sourceExplanationVi correctly reports the same-line favourable counterpart 丁己癸生人福厚 ('phúc dày') and the Mệnh framing of the section (J2:367 命坐子午宮, 命坐辰戌丑未). Nothing is copied at length."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the row carries no brightness condition, although the row itself writes 入廟. This follows the documented seat-label precedent (CSI-v1-tu_vi-menh-03; the grade is a label of the seat, encoded as a branch leaf) and the served paragraph does state the miếu grade as the seat's label, so no condition is dropped or invented in practice; but the statement is an editorial reading that D-1 could revise into a brightness leaf.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Mệnh palace is not written in J2:369 itself; it is inferred from the Juan 2 Phá Quân entry, which describes Phá Quân seated in Mệnh. conditionVi (Phá Quân in Mệnh; Mệnh at Tý or Ngọ; lunar birth-year stem Bính or Mậu) matches the encoded condition tree exactly, with no sex, brightness, co-host or Tứ Hóa condition added."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable verdict 主困 is kept at its strength and explicitly contrasted with the favourable miếu seat grade; cautionVi frames it as traditional without softening it."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'dù sao ở miếu địa' is intended as 'although the star is at a miếu seat', but reads like the idiom 'dù sao' (anyway, after all). A clearer wording would be 'dù Phá Quân ở miếu địa'.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi states as settled that the J2:367 clause 若丙戊寅生人命坐子午宮 is 'hẹp hơn, vì chỉ dành cho các năm Bính Dần, Mậu Dần'. The frozen research records this year-pillar reading as an unruled packet convention (W1A-YEAR-PILLAR, owner decision D-8 open) with a recorded alternative STEMS_ONLY, under which 寅 does not restrict the year and the harsher clause (a kin/health/longevity reading) has exactly the same seat and stems as this unit. The notice thereby tells a reader born in a non-Dần Bính or Mậu year that the harsher unreleased reading does not concern them, which presents an open reading as fact and can understate a longevity/health reading (OD-INTERP-02). The notice should say that 丙戊寅 is read here as Bính Dần/Mậu Dần and that this reading is not yet settled, so the harsher clause may also concern other Bính or Mậu years.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical or certain personal prediction; cautionVi explicitly states that the reading is not a prediction about the chart holder and that the source does not specify domain, degree or timing."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the iztro electronic transcription, Juan 2, Phá Quân entry, seat table, Tý/Ngọ row. sourceDisclosureVi discloses that the transcription has not been collated with an original woodblock edition; no authentication or rights clearance is claimed. Both statuses remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of digest 0b3fcc07…5d7d. The served reading of J2:369 丙戊生人主困 is faithful, keeps its unfavourable polarity, its conditions (Phá Quân in Mệnh at Tý/Ngọ, Bính/Mậu year stem) and its attribution, and makes no personal prediction. It is rejected on one MEDIUM finding: relationNoticeVi presents the unruled W1A-YEAR-PILLAR reading of 丙戊寅 (Bính Dần/Mậu Dần) as settled, although the research records a STEMS_ONLY alternative under which the harsher unreleased clause covers the same charts as this unit. Minor wording issues: 'dù sao ở miếu địa' is ambiguous, and the 'no brightness condition' statement rests on the seat-label precedent. Source authentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent AI editorial review performed by a fresh Claude Code subagent (model claude-opus-5-5, profile claude-opus-editorial) with no authoring context, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit c7f15298 in worktree D:\\Project\\b3_tuvi\\.claude\\worktrees\\agent-a09680f19b9e6b41b. Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy.json (sha256 verified by the reviewer as 16d5949ef1270b1d1d941fe90b318daa256ebf953c89e88eb2478fa050b82df6); docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt lines 360-389; the unit P2M3:pha_quan:menh:12 and its relations in docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json; that packet's README.md and m3w1a-conventions.json; docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md; docs/tuvi/RELEASE_GOVERNANCE_V2.md sections 1-3, 9.2 and 9.4. No repository file was modified. No API request id is visible to the reviewer, so none is recorded.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

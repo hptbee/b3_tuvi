@@ -6,7 +6,7 @@ import {createV3Interpreter,createV3ReleaseRuntime,PUBLIC_V3_SCHEMA} from '../sr
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,tokenOf,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),NOW=Date.parse('2026-10-27T00:00:00Z');
 const input={day:10,month:3,year:1993,hour:12,gender:1},selection={starId:'tham_lang',palaceId:'phuc_duc'};
@@ -14,7 +14,7 @@ const real=readV3Inputs(V3_LIBRARY,root);
 const approvedArtifact=approve=>deriveV3Release(aiFixtureTexts(V3_LIBRARY,real.packet,{approve}),{now:NOW}).artifact;
 const pilotRecord=()=>structuredClone(approvedArtifact([PILOT_TOKEN]).candidates.find(c=>c.publication==='released'&&c.publicContent.starId==='tham_lang'));
 const applies=()=>()=>({unitId:PILOT_UNIT_ID,result:'APPLIES',conventions:[]});
-const emptyShape=(out,availability,sel=selection)=>{assert.deepEqual(Object.keys(out).sort(),['availability','interpretations','schema','selection']);assert.equal(out.schema,PUBLIC_V3_SCHEMA);assert.equal(out.availability,availability);assert.deepEqual(out.selection,sel);assert.deepEqual(out.interpretations,[]);};
+const emptyShape=(out,availability,sel=selection)=>{assert.deepEqual(Object.keys(out).sort(),['availability','interpretations','schema','selection','undetermined']);assert.equal(out.schema,PUBLIC_V3_SCHEMA);assert.equal(out.schema,'b3.v3-public-interpretations/2');assert.equal(out.availability,availability);assert.deepEqual(out.selection,sel);assert.deepEqual(out.interpretations,[]);assert.equal(out.undetermined,false);};
 
 test('0 authorized records: none_released; executor never prepared',()=>{
  let calls=0;const r=createV3Interpreter([],{root,executorFactory:()=>{calls++;return applies();}});
@@ -32,17 +32,54 @@ test('1 authorized match is unchanged: served through the real compiler; a non-m
  assert.deepEqual(createV3ReleaseRuntime(x,JSON.stringify(a),{root,now:NOW}).interpret(input,selection),out);
 });
 
-test('2 authorized matches for one selection fail closed as not_evaluable without executing or disclosing either record',()=>{
+test('a noncanonical duplicate record fails closed as not_evaluable in either order without disclosing either record',()=>{
  const first=pilotRecord(),second={...structuredClone(first),candidateId:first.candidateId+'-dup'};
  second.publicContent.paragraphs=['SYNTHETIC SECOND RECORD'];
- let calls=0;const r=createV3Interpreter([first,second],{root,executorFactory:()=>{calls++;return applies();}});
- const out=r.interpret(input,selection);emptyShape(out,'not_evaluable');assert.equal(calls,0);
- const text=JSON.stringify(out);
- for(const leak of [first.candidateId,'SYNTHETIC SECOND RECORD','-dup',first.publicContent.paragraphs[0],'"2"','count'])assert.ok(!text.includes(leak),`leaked ${leak}`);
- // Identical bytes to any other not_evaluable for this selection: nothing reveals the cardinality.
- assert.equal(text,JSON.stringify(createV3Interpreter([first],{root,executorFactory:()=>()=>null}).interpret(input,selection)));
- // Zero-match selection (this interpreter holds only tham_lang/phuc_duc records) stays no_applicable.
- {const sel={starId:'vu_khuc',palaceId:'thien_di'};emptyShape(r.interpret(input,sel),'no_applicable',sel);}
+ for(const records of [[first,second],[second,first]]){
+  const r=createV3Interpreter(records,{root,executorFactory:()=>applies()});
+  const out=r.interpret(input,selection);emptyShape(out,'not_evaluable');
+  const text=JSON.stringify(out);
+  for(const leak of [first.candidateId,'SYNTHETIC SECOND RECORD','-dup',first.publicContent.paragraphs[0],'"2"','count'])assert.ok(!text.includes(leak),`leaked ${leak}`);
+  // Identical bytes to any other not_evaluable for this selection: nothing reveals the cardinality.
+  assert.equal(text,JSON.stringify(createV3Interpreter([first],{root,executorFactory:()=>()=>null}).interpret(input,selection)));
+  // Zero-match selection (this interpreter holds only tham_lang/phuc_duc records) stays no_applicable.
+  {const sel={starId:'vu_khuc',palaceId:'thien_di'};emptyShape(r.interpret(input,sel),'no_applicable',sel);}
+ }
+});
+
+test('contract /2: several canonical authorized matches are each evaluated and every unconditional APPLIES is served in artifact order',()=>{
+ const first=pilotRecord(),second=structuredClone(first);
+ second.candidateId=tokenOf('P2:tham_lang:phuc_duc:9');second.publicContent.paragraphs=['SYNTHETIC SECOND RECORD'];
+ const ids=[unitIdOf(first.candidateId),unitIdOf(second.candidateId)];
+ const executions=[];
+ const run=(results,records=[first,second])=>createV3Interpreter(records,{root,executorFactory:()=>(chart,unitId)=>{executions.push(unitId);const r=results[unitId];return r?{unitId,...r}:null;}}).interpret(input,selection);
+ const applies_={result:'APPLIES',conventions:[]},no={result:'DOES_NOT_APPLY',conventions:[]},excluded={result:'EXCLUDED',conventions:[]};
+ const paragraphs=out=>out.interpretations.map(i=>i.paragraphs[0]);
+ // Both apply: both served, artifact order, nothing undetermined; both records were evaluated.
+ let out=run({[ids[0]]:applies_,[ids[1]]:applies_});
+ assert.equal(out.availability,'released');assert.equal(out.undetermined,false);assert.equal(out.interpretations.length,2);
+ assert.deepEqual(paragraphs(out),[first.publicContent.paragraphs[0],'SYNTHETIC SECOND RECORD']);assert.deepEqual(executions.splice(0),ids);
+ assert.deepEqual(paragraphs(run({[ids[0]]:applies_,[ids[1]]:applies_},[second,first])),['SYNTHETIC SECOND RECORD',first.publicContent.paragraphs[0]]);
+ for(const item of out.interpretations)assert.equal(item.applicability,'APPLIES');
+ // One does not apply (or is excluded): served alone and NOT undetermined.
+ for(const negative of [no,excluded]){out=run({[ids[0]]:applies_,[ids[1]]:negative});assert.equal(out.availability,'released');assert.equal(out.undetermined,false);assert.equal(out.interpretations.length,1);}
+ // One cannot be determined (CONTESTED, convention-dependent APPLIES, unknown unit, failed execution): the other is served, undetermined is true.
+ const throwing=()=>{throw Error('boom');};
+ for(const unknown of [{result:'CONTESTED',conventions:[]},{result:'APPLIES',conventions:['X']},{result:'UNRESOLVED',conventions:[]},{result:'NOT_EVALUABLE',conventions:[]},null]){
+  out=run({[ids[0]]:applies_,...(unknown?{[ids[1]]:unknown}:{})});
+  assert.equal(out.availability,'released');assert.equal(out.undetermined,true);assert.deepEqual(paragraphs(out),[first.publicContent.paragraphs[0]]);
+  assert.ok(!JSON.stringify(out).includes('SYNTHETIC SECOND RECORD'));
+ }
+ out=createV3Interpreter([first,second],{root,executorFactory:()=>(chart,unitId)=>{if(unitId===ids[1])throwing();return {unitId,...applies_};}}).interpret(input,selection);
+ assert.equal(out.availability,'released');assert.equal(out.undetermined,true);assert.equal(out.interpretations.length,1);
+ // A convention-dependent APPLIES is never served as unconditional.
+ // No APPLIES item: any undetermined record makes the selection not_evaluable, otherwise no_applicable; undetermined is never true without released.
+ emptyShape(run({[ids[0]]:no,[ids[1]]:{result:'CONTESTED',conventions:[]}}),'not_evaluable');
+ emptyShape(run({[ids[0]]:{result:'APPLIES',conventions:['X']},[ids[1]]:no}),'not_evaluable');
+ emptyShape(run({}),'not_evaluable');
+ emptyShape(run({[ids[0]]:no,[ids[1]]:excluded}),'no_applicable');
+ // A wrong unit id in a result never counts as an answer for the record.
+ emptyShape(run({[ids[0]]:{unitId:'x',result:'APPLIES',conventions:[]}}),'not_evaluable');
 });
 
 test('ambiguity is per selection: another star with exactly one match still releases',()=>{

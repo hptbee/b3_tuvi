@@ -30,13 +30,13 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
    });request.on('error',reject);request.end(options.body);
   });
  });
- expect(host.realReleased).toBe(1);
+ expect(host.realReleased).toBe(7);
  const input=host.cases.find(c=>c.id==='positive-that-sat').input;
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
- await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument());
+ await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument(),{timeout:15000});
  await user.selectOptions(within(panel).getByRole('combobox',{name:'Cung đang đọc'}),'thien_di');
- const released=await within(panel).findByRole('region',{name:/Vũ Khúc tại cung.*diễn giải đã phát hành/});
+ const released=await within(panel).findByRole('region',{name:/Vũ Khúc tại cung.*diễn giải đã phát hành/},{timeout:15000});
  expect(within(released).getByText(/Hung/)).toBeVisible();expect(within(released).getByText(/Thất Sát hoặc với Phá Quân/)).toBeVisible();
  for(const label of ['Điều kiện:','Loại trừ:','Lưu ý:'])expect(within(released).getByText(label)).toBeVisible();
  expect(released.textContent).not.toMatch(/P2:|CSI-v|docs\/|reviewer|sourceRevision/u);

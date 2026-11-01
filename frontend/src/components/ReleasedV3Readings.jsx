@@ -2,7 +2,8 @@ import {CONTEXT_POLARITIES} from '../tuvi/contextualInterpretations.js';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import PublicProvenanceNote from './PublicProvenanceNote';
 // All text here comes from the strict released-only public DTO. No private payload/fallback rendering.
-export default function ReleasedV3Readings({interpretations,starName,palaceName}){
+export const UNDETERMINED_NOTE='Sách cổ còn có diễn giải khác cho sao này tại cung này, nhưng với lá số này chưa xác định được có áp dụng hay không, nên chưa đưa ra ở đây.';
+export default function ReleasedV3Readings({interpretations,starName,palaceName,undetermined=false}){
  if(!interpretations?.length)return null;
  return <section aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
   <h3>{starName} tại cung {palaceName}</h3>
@@ -19,5 +20,6 @@ export default function ReleasedV3Readings({interpretations,starName,palaceName}
    {c.sourceDisclosureVi!==c.provenance.noteVi&&<p>{c.sourceDisclosureVi}</p>}
    <details><summary>Chi tiết và nguồn</summary><p>{c.sourceExplanationVi}</p><p>{c.attributionVi}</p><p>Đây là diễn giải cho sao tại cung này; không phải kết luận cho toàn cung hay toàn lá số.</p></details>
   </article>)}
+  {undetermined&&<p role="note">{UNDETERMINED_NOTE}</p>}
  </section>;
 }

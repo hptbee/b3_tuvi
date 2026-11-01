@@ -22,8 +22,8 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns only released Vu Khuc at Thien Di across twelve palace groups',async t=>{
- assert.equal(defaultV3Release.releasedCount(),1);
+test('actual artifact returns only released Vu Khuc at Thien Di (Pha Quan not in Menh here) across twelve palace groups',async t=>{
+ assert.equal(defaultV3Release.releasedCount(),7);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
@@ -34,11 +34,16 @@ test('actual artifact returns only released Vu Khuc at Thien Di across twelve pa
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
+ // With nothing released the same route still returns twelve unavailable palace groups and no structural claims.
+ const none=await host(t,createV3Interpreter([])),empty=await (await none.post({input})).json();
+ assert.equal(empty.availability,'none_released');assert.deepEqual(empty.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
+ assert.ok(empty.palaces.every(p=>!p.readings.length));assert.equal(normalizeChartReadings(empty).status,'available');
+ assert.equal(empty.synthesis.interpretation,null);assert.equal(empty.formations.interpretation,null);
  for(const bad of [{input,approved:true},{input,chart:{palaces:[]}},{input:{...input,name:'PRIVATE'}},{input:{...input,gender:0}},{input:{...input,year:1959}}])assert.equal((await h.post(bad)).status,400);
  assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
- assert.equal(runtime.releasedCount(),4);const h=await host(t,runtime);
+ assert.equal(runtime.releasedCount(),10);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
@@ -96,7 +101,7 @@ test('existing Unified V2/M6 positives remain evidence, never a substitute for p
  assert.equal(body.availability,'released');assert.equal(body.synthesis.availability,'withheld');
  assert.deepEqual(body.formations,{availability:'withheld',interpretation:null,method:'NONE'});
  assert.deepEqual(body.synthesis,{availability:'withheld',interpretation:null,method:'NONE'});
- assert.doesNotMatch(JSON.stringify(body),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_/);
+ assert.doesNotMatch(JSON.stringify(body).replaceAll('"applicability":"APPLIES"',''),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_|APPLIES/);
 });
 test('real temporal API uses the pinned period boundary, preserves unknown/profile isolation and never promotes natal prose',async t=>{
  const h=await host(t,runtime),url=new URL('/api/interpretations/analyze',h.url);

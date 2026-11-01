@@ -10,7 +10,8 @@ import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
-import {PILOT_TOKEN,PILOT_UNIT_ID} from '../src/knowledge/v3Release/v3Content.js';
+import {PILOT_TOKEN,PILOT_UNIT_ID,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
+import {isDeepStrictEqual} from 'node:util';
 const root=fileURLToPath(new URL('../../',import.meta.url)),input={day:10,month:3,year:1993,hour:12,gender:1},selection={starId:'tham_lang',palaceId:'phuc_duc'};
 const real=readV3Inputs(V3_LIBRARY,root),NOW=Date.parse('2026-10-27T00:00:00Z');
 const approved=()=>aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[PILOT_TOKEN]});
@@ -66,6 +67,13 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
   'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
   'docs/knowledge/research/contextual-stars-v2/SPECS.json',
+  // Pha Quan x Menh wave records: editorial candidates plus the Wave1 sources/conventions the executor loads.
+  'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md',
+  'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json',
+  'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json',
+  'docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json',
+  'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));
@@ -90,7 +98,7 @@ test('declared production image data supports canonical checks and real released
 });
 test('three synthetic approvals serve only exact source-derived positive matches through HTTP',async t=>{
  const {V3_RECORD_IDS,V3_UNIT_IDS}=await import('../src/knowledge/v3Release/v3Content.js');
- const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:V3_RECORD_IDS.slice(1)}),runtime=runtimeOf(x),h=await host(t,runtime);
+ const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:V3_RECORD_IDS.slice(1,4)}),runtime=runtimeOf(x),h=await host(t,runtime);
  const cases=[
   [{day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}],
   [{day:28,month:2,year:1993,hour:8,gender:1},{starId:'thien_luong',palaceId:'no_boc'}],
@@ -130,8 +138,8 @@ test('each cohort approval is isolated and exact positive/negative inputs use HT
  const d=await (await h.post({input:{day:25,month:3,year:1960,hour:8,gender:1},selection:cases[0][2]})).json();assert.equal(d.availability,'released');
 });
 
-// Contract /1 has one item per selection; duplicate authorized matches must fail closed over HTTP.
-test('two synthetic authorized records for one selection fail closed as not_evaluable over HTTP; one still releases',async t=>{
+// A duplicate record with a noncanonical identity cannot be evaluated and must fail closed over HTTP (contract /2).
+test('a noncanonical duplicate authorized record for one selection fails closed as not_evaluable over HTTP; one still releases',async t=>{
  const pilot=deriveV3Release(approved(),{now:NOW}).artifact.candidates.find(c=>c.publication==='released'&&c.publicContent.starId==='tham_lang');assert.ok(pilot);
  const dup={...structuredClone(pilot),candidateId:pilot.candidateId+'-dup'};dup.publicContent.paragraphs=['SYNTHETIC DUPLICATE'];
  const single=await host(t,createV3Interpreter([pilot],{root}));
@@ -139,15 +147,15 @@ test('two synthetic authorized records for one selection fail closed as not_eval
  const h=await host(t,createV3Interpreter([pilot,dup],{root}));
  const res=await h.post();assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
  const text=await res.text(),body=JSON.parse(text);
- assert.deepEqual(body,{schema:'b3.v3-public-interpretations/1',availability:'not_evaluable',selection,interpretations:[]});
+ assert.deepEqual(body,{schema:'b3.v3-public-interpretations/2',availability:'not_evaluable',selection,interpretations:[],undetermined:false});
  assert.doesNotMatch(text,privatePattern);for(const leak of ['SYNTHETIC DUPLICATE',pilot.candidateId,pilot.publicContent.paragraphs[0]])assert.ok(!text.includes(leak));
  const other=await (await h.post({input,selection:{starId:'vu_khuc',palaceId:'thien_di'}})).json();assert.equal(other.availability,'no_applicable');
 });
 
-// Synthetic engineering regression: the current registry has unique selections. Project
-// separately approved identities onto one selection after canonical derivation, in an
-// isolated module, to exercise a future ambiguous state without granting permission.
-test('multiple authorized matches fail closed without execution over HTTP (checked after chart and occupancy)',async t=>{
+// Synthetic engineering regression: project separately approved identities onto one selection after
+// canonical derivation, in an isolated module, to exercise the contract /2 multi-item state
+// (every authorized match evaluated, each unconditional APPLIES served in order) without granting permission.
+test('multiple authorized matches are all evaluated and served in order over HTTP; undetermined only with a served item (checked after chart and occupancy)',async t=>{
  const runtimeUrl=new URL('../src/knowledge/v3Release/v3Runtime.js',import.meta.url);
  const builderUrl=new URL('../scripts/buildV3Release.mjs',import.meta.url).href;
  const contentUrl=new URL('../src/knowledge/v3Release/v3Content.js',import.meta.url).href;
@@ -175,13 +183,29 @@ test('multiple authorized matches fail closed without execution over HTTP (check
   });
   const {createV3ReleaseRuntime:makeRuntime}=await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'));
   const {deriveV3Release:derive}=await import(facadeUrl),artifact=derive(x,{now:NOW}).artifact;
-  let calls=0;const runtime=makeRuntime(x,JSON.stringify(artifact),{root,now:NOW,executorFactory:()=>{calls++;return (chart,unitId)=>({unitId,result:'APPLIES',conventions:[]});}});
+  let calls=0,executed=[];let results=Object.fromEntries(ids.map(id=>[unitIdOf(id),{result:'APPLIES',conventions:[]}]));
+  const runtime=makeRuntime(x,JSON.stringify(artifact),{root,now:NOW,executorFactory:()=>{calls++;return (chart,unitId)=>{executed.push(unitId);return {unitId,...results[unitId]};};}});
   assert.equal(runtime.releasedCount(),count);
-  const expected={schema:'b3.v3-public-interpretations/1',availability:'not_evaluable',selection,interpretations:[]};
-  assert.deepEqual(runtime.interpret(input,selection),expected);
-  assert.deepEqual(runtime.interpret({...input,year:null},selection),expected);
+  // Invalid birth input is decided before any record is evaluated; the executor is never prepared.
+  const notEvaluable={schema:'b3.v3-public-interpretations/2',availability:'not_evaluable',selection,interpretations:[],undetermined:false};
+  assert.deepEqual(runtime.interpret({...input,year:null},selection),notEvaluable);assert.equal(calls,0);
+  // Every authorized record is evaluated and every unconditional APPLIES is served, in release order (here the facade's iteration order).
+  const order=reverse?[...ids].reverse():ids;
+  const servedOf=out=>out.interpretations.map(item=>order.find(id=>isDeepStrictEqual({...artifact.candidates.find(c=>c.candidateId===id).publicContent,applicability:'APPLIES',provenance:artifact.candidates.find(c=>c.candidateId===id).provenance},item)));
+  const expected=runtime.interpret(input,selection);
+  assert.equal(expected.availability,'released');assert.equal(expected.undetermined,false);assert.deepEqual(servedOf(expected),order);
+  assert.equal(calls,1);assert.deepEqual(executed.splice(0),order.map(unitIdOf));
   const h=await host(t,runtime),res=await h.post();assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
-  const dto=await res.json();assert.deepEqual(dto,expected);assert.doesNotMatch(JSON.stringify(dto),privatePattern);assert.equal(calls,0);
+  const dto=await res.json();assert.deepEqual(dto,expected);assert.doesNotMatch(JSON.stringify(dto),privatePattern);
+  // One record that cannot be determined: the others are still served and `undetermined` is set.
+  results={...results,[unitIdOf(order[0])]:{result:'CONTESTED',conventions:[]}};
+  const partial=await (await h.post()).json();
+  assert.equal(partial.availability,'released');assert.equal(partial.undetermined,true);assert.deepEqual(servedOf(partial),order.slice(1));
+  // Nothing served and one undetermined: not_evaluable, never `undetermined: true`.
+  results=Object.fromEntries(order.map((id,i)=>[unitIdOf(id),{result:i?'DOES_NOT_APPLY':'CONTESTED',conventions:[]}]));
+  assert.deepEqual(await (await h.post()).json(),{...notEvaluable});
+  results=Object.fromEntries(order.map(id=>[unitIdOf(id),{result:'DOES_NOT_APPLY',conventions:[]}]));
+  assert.deepEqual(await (await h.post()).json(),{...notEvaluable,availability:'no_applicable'});
   const single=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[ids[0]]});
   const singleRuntime=makeRuntime(single,JSON.stringify(derive(single,{now:NOW}).artifact),{root,now:NOW});
   assert.equal(singleRuntime.releasedCount(),1);assert.equal(singleRuntime.interpret(input,selection).availability,'released');

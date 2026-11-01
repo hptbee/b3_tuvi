@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+  "reviewedDigest": "8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:23:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders 喜紫微有威權 (J2:367) faithfully: Hán-Việt reading 'hỉ Tử Vi hữu uy quyền' and gloss 'Phá Quân ưa gặp Tử Vi, gặp thì có uy quyền'. The quotation is a six-character clause, not lengthy copying. The neighbouring clauses paraphrased in sourceExplanationVi (天梁天府能製其惡; 與文曲同度一生貧士) and relationNoticeVi (丙戊生人…與紫微同垣或對居，富貴不小; J2:372 丑未宮旺地與紫微同度，丙戊乙生人財官格) match the source lines.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "sourceExplanationVi reads the opening prose as describing Phá Quân holding Mệnh ('lời trên được đọc theo nghĩa ấy'). The source line itself does not name the palace, but the text discloses this as a reading, and the section (appearance, temperament, Mệnh-seat cases) supports it.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi correctly states that 喜 names no zone and that the reading is presented only when Tử Vi shares Mệnh with Phá Quân (possible only at Sửu/Mùi). This is the case where the encoded DSP-64 condition (tam phương tứ chính) and both alternatives (ZONE_HOST, ZONE_TAM_HOP) all give APPLIES (witness pos_cohost). In the opposite and trine cases the result is APPLIES_UNDER_CONVENTION, which the release content module excludes from presentation; the text accurately says the reading is not given as a conclusion there. exclusionVi correctly reports that the clause carries no stem, sex, brightness or Tứ Hóa condition and no exclusion. No condition is invented and none is widened.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.alternatives"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity matches the source verdict 有威權; the strength is kept at 'uy thế và quyền hành' without amplification into wealth or high rank. The adjacent unfavourable clause (與文曲同度一生貧士) is mentioned in sourceExplanationVi as a separate reading rather than omitted.",
+          "locator": "publicContent.polarity; paragraphs[0]; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi says the co-host case is where 'mọi cách hiểu đều đồng ý'. Strictly this refers to the three zone readings the project records under DSP-64 (tam phương tứ chính, tam hợp, host), not to every traditional school. The statement is true within that scope and the remaining zone dispute is disclosed neutrally, so the wording is acceptable but slightly broad.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The same J2:367 passage, in a separate clause, names 同垣或對居 (same seat or opposite) for the Bính/Mậu reading, which shows the text treats opposite contact as meaningful elsewhere. The record keeps the zone of 喜 open (OQ-ML1/D-8) instead of borrowing that clause's zone. That is consistent with Rule C.",
+          "locator": "publicContent.conditionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional and symbolic, not a certain statement about status, career or fate. There is no reader-addressed prediction and no scientific claim.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the iztro electronic transcription, juan 2, Phá Quân section, opening prose. sourceDisclosureVi says the transcription has not been collated against an original woodblock edition, so it claims no authentication. relationNoticeVi paraphrases the peer lines and does not quote them. Source authentication and rights remain UNRESOLVED; this review clears neither.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi; relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of unit P2M3:pha_quan:menh:04a (J2:367 喜紫微有威權). The served Vietnamese is faithful to the clause and keeps its favourable polarity at the source's strength. It discloses that the clause names no zone and limits presentation to the Sửu/Mùi co-host case, where the encoded DSP-64 condition and both alternatives agree. The neighbouring readings are paraphrased accurately and kept separate, and attribution and the unverified-transcription disclosure are correct. One LOW wording note: 'mọi cách hiểu' refers to the recorded zone readings. Every dimension passes, so the record is approved. Source authentication and rights stay UNRESOLVED.",
+  "provenanceEvidence": "Review performed by a fresh Claude Code subagent with no authoring context, model claude-opus-5-5, under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit c7f15298 (worktree agent-a09680f19b9e6b41b, read-only). Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ.json (sha256 a2529bf4bcddf60a66a6a53dcc7a451d39df0283ee903baf47d97d26eca8d335, verified by this reviewer with sha256sum); derived-juan2.txt lines 366-386; the unit P2M3:pha_quan:menh:04a with its notes, witnesses and packet relations in menh-wave1a-units.json; grep excerpts of the wave README; convention DSP-64 in v3-domain-rulings-p1/conventions.json; INTERPRETATION_EDITORIAL_POLICY.md sections 1-7; RELEASE_GOVERNANCE_V2.md sections 2, 3, 9.2-9.4; and backend/src/knowledge/v3Release/v3Content.js lines 1-60, read to confirm the serving scope. No API request id is visible to this reviewer.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

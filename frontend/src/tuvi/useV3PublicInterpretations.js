@@ -19,5 +19,5 @@ export default function useV3PublicInterpretations(chart,birth,selection,loader=
  if(snapshot?.chart!==chart||snapshot?.request!==request)return LOADING;
  const result=snapshot.result;
  if(result.status!=='available'||result.availability==='not_evaluable')return FAILED;
- return {status:'ready',interpretations:result.interpretations};
+ return {status:'ready',interpretations:result.interpretations,undetermined:result.undetermined===true};
 }

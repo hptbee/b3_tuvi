@@ -5,8 +5,10 @@ export const V3_PACKET_SCHEMA='b3.v3-publication-packet/1';
 export const V3_CONTENT_SCHEMA='b3.v3-publication-content/1';
 export const V3_ARTIFACT_SCHEMA='b3.v3-release/1';
 export const PILOT_UNIT_ID='P2:tham_lang:phuc_duc:2';
+// Ref001 packet ids (P2:<star>:<palace>:<n>) and M3 Mệnh Wave 1 ids (P2M3:<star>:<palace>:<nn>[a-z]).
+const UNIT_ID=/^(?:P2:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[1-9][0-9]*|P2M3:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[0-9]{2}[a-z]?)$/;
 export function tokenOf(unitId){
- if(typeof unitId!=='string'||!/^P2:[a-z][a-z0-9_]*:[a-z][a-z0-9_]*:[1-9][0-9]*$/.test(unitId)||Buffer.byteLength(unitId)>128)throw Error('V3_INVALID_UNIT_ID');
+ if(typeof unitId!=='string'||!UNIT_ID.test(unitId)||Buffer.byteLength(unitId)>128)throw Error('V3_INVALID_UNIT_ID');
  return 'v3u-'+Buffer.from(unitId,'utf8').toString('base64url');
 }
 export function unitIdOf(token){
@@ -15,9 +17,21 @@ export function unitIdOf(token){
  if(tokenOf(id)!==token)throw Error('V3_NONCANONICAL_TOKEN');return id;
 }
 export const PILOT_TOKEN=tokenOf(PILOT_UNIT_ID);
-export const V3_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2','P2:thien_luong:no_boc:2','P2:thien_tuong:quan_loc:5']);
+export const REF001_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2','P2:thien_luong:no_boc:2','P2:thien_tuong:quan_loc:5']);
+// Verified, gate-closed M3 Mệnh Wave 1a units with authored editorial content (menh-pha-quan-1). P2M3:pha_quan:menh:20 is
+// deliberately absent: it can never evaluate to an unconditional APPLIES (Tả Phù and Hữu Bật share a palace only at
+// Sửu/Mùi, so the host-zone reading of 會 never holds at Tý/Ngọ), and presenting APPLIES_UNDER_CONVENTION would rule on
+// DSP-64 / OQ-ML1 (D-8), which is not adopted.
+export const WAVE_UNIT_IDS=Object.freeze(['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`));
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
-const PUBLIC_IDENTITIES=Object.freeze([['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],['thien_luong','no_boc',['thien_co'],'unfavourable'],['thien_tuong','quan_loc',['vu_khuc'],'mixed']]);
+// Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
+const PUBLIC_IDENTITIES=Object.freeze({
+ [PILOT_UNIT_ID]:['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],'P2:vu_khuc:thien_di:2':['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],
+ 'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
+ 'P2M3:pha_quan:menh:04a':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:05':['pha_quan','menh',[],'favourable'],
+ 'P2M3:pha_quan:menh:07':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:10a':['pha_quan','menh',[],'neutral'],
+ 'P2M3:pha_quan:menh:12':['pha_quan','menh',[],'unfavourable'],'P2M3:pha_quan:menh:14':['pha_quan','menh',['liem_trinh'],'unfavourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -34,8 +48,10 @@ export function publicContentOf(definition,editorialDefinition){
   paragraphs:e.paragraphs,conditionVi:e.conditionVi,exclusionVi:e.exclusionVi,cautionVi:e.cautionVi,sourceExplanationVi:e.detailVi,
   relationNoticeVi:e.relationNoticeVi,attributionVi:e.attributionVi,sourceDisclosureVi:e.sourceDisclosureVi};
 }
-export function validPublicContent(c){
- return exact(c,PUBLIC_FIELDS)&&PUBLIC_IDENTITIES.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
+/** With a unitId the identity must be that record's exact identity; without one (legacy callers), any registered identity. */
+export function validPublicContent(c,unitId){
+ const ids=unitId===undefined?Object.values(PUBLIC_IDENTITIES):Object.hasOwn(PUBLIC_IDENTITIES,unitId)?[PUBLIC_IDENTITIES[unitId]]:[];
+ return exact(c,PUBLIC_FIELDS)&&ids.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
   &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(text)
   &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>text(c[k]));
 }
