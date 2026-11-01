@@ -57,6 +57,16 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
   });
 
+  it.each([['04', 'MDQ'], ['05', 'MDU']])('renders the real committed released cu_mon x Mệnh unit %s (no co-host) with its first paragraph and no co-host line', (suffix, tokenTail) => {
+    // candidateId is the opaque token of `M3:menh:cu_mon:<unit>`; its base64 tail identifies the unit.
+    const real = committedReleased.find(c => c.publicContent.starId === 'cu_mon' && c.publicContent.palace === 'menh' && c.publicContent.cohostStarIds.length === 0 && c.candidateId.endsWith(tokenTail));
+    expect(real).toBeDefined();
+    render(<ReleasedV3Readings interpretations={[{ ...real.publicContent, applicability: 'APPLIES', provenance: real.provenance }]} starName="Cự Môn" palaceName="Mệnh" />);
+    const panel = screen.getByRole('region', { name: /Cự Môn tại cung Mệnh.*diễn giải đã phát hành/ });
+    expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
+    expect(within(panel).queryByText(/Sao nêu trong điều kiện/)).not.toBeInTheDocument();
+  });
+
   it('renders nothing, not even the note, without a released item', () => {
     const view = render(<ReleasedV3Readings interpretations={[]} starName="Phá Quân" palaceName="Mệnh" undetermined />);
     expect(view.container).toBeEmptyDOMElement();

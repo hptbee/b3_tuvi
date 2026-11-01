@@ -36,11 +36,19 @@ Each brief:
 - included the rubric rules and the report template;
 - did not include the author's verdict, any rationale, or any earlier verdict or findings.
 
-From the fourth brief on, the brief also stated the finding key shape (`severity`, `text`, optional `locator`).
+The briefs of the three later sessions (`a0db6bedcbb0e35d6`, `a6f72d6add4c8b257`, `aa08e0730512f48a0`) also stated the finding key shape (`severity`, `text`, optional `locator`).
 
-The host transcripts confirm that each reviewer read only the files in its directory and ran only the UTC-time command and hashing/validation commands on those files.
+The host transcripts confirm that each reviewer read only the files in its directory. Besides reading and writing its report, each ran the UTC-time command and, in some sessions, hashing or JSON-validation commands on those files. The two sessions below also rewrote their own report once.
 
-**Format-only fix, disclosed.** The first `cu_mon:05` and `cu_mon:06` reports used other key names for findings, and `record-ai-review.mjs` refused them (`AI_REPORT_MALFORMED`). The same reviewer sessions were resumed with one instruction: rename the finding keys and change nothing else. Each renamed its own keys with a text substitution. Verdicts, severities, texts and timestamps were unchanged, and both transcripts show this.
+**Format-only fix, disclosed.** The first `cu_mon:05` and `cu_mon:06` reports used other key names for findings, and `record-ai-review.mjs` refused them (`AI_REPORT_MALFORMED`). The same reviewer sessions were resumed with one instruction: rename the finding keys and change nothing else. Each renamed its own keys with one `sed` substitution, recorded in its transcript (`location`/`description` and `field`/`note` became `locator`/`text`).
+
+The bytes each session first wrote are recoverable from its transcript's `Write` call:
+- `cu_mon:05` pre-rename sha256: `727106b82851deae51ab60ddd70261065e5da54e80959d0960b01a7fadccd1d5`.
+- `cu_mon:06` pre-rename sha256: `f750f07f61afee640420d2ffd7aa592b8110c756964a4060452ad4b56551fcdd`.
+
+Applying the same key substitution to those bytes reproduces exactly the recorded report sha256 (`6565cc95…8374` and `076bd087…75c4`), so nothing else changed. Two things in those reports are inexact as a result:
+- Their `reviewedAt` is the original review time, earlier than the rename.
+- Their `provenanceEvidence` predates the rename and does not mention it.
 
 | Unit | Decision | Reviewed digest | Report sha256 | reviewedAt |
 | --- | --- | --- | --- | --- |

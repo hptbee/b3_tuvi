@@ -44,7 +44,7 @@ export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.k
 export const EDITORIAL_FIELDS=Object.freeze(['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
 export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
 // Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording.
-const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|\bM3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v);
 export function validEditorial(e){return exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(text)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>text(e[k]));}
 export function publicContentOf(definition,editorialDefinition){

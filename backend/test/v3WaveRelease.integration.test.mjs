@@ -59,6 +59,8 @@ const CU_CASES = Object.freeze([
     ['06 (Kinh Duong co-host)', input(23, 12, 2024, 18, -1), 'released', false, ['06']],
     ['Cu Mon in Menh, conditions not met', input(24, 3, 1974, 12, 1), 'no_applicable', false, []],
     ['Cu Mon not in Menh', input(3, 2, 1978, 16, -1), 'no_applicable', false, []],
+    ['near miss: Cu Mon in Menh at Mao with a Canh (non-Giap) stem', input(15, 2, 1960, 22, 1), 'no_applicable', false, []],
+    ['near miss: Cu Mon in Menh at Ngo with a Tan stem', input(15, 6, 1961, 0, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
 const TT_CASES = Object.freeze([
@@ -69,7 +71,7 @@ const TT_CASES = Object.freeze([
 ]);
 const servedItem = id => {const c = candidate(id); return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};};
 const digests = [...Object.values(V3_COMMITTED_RELEASED_DIGESTS), ...artifact.candidates.map(c => c.contentDigest).filter(Boolean)];
-const PRIVATE = /P2M3|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
+const PRIVATE = /P2M3|\bM3:|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
 const BIRTH_FIELDS = /"(?:day|month|year|hour|gender|input|name)"\s*:/u;
 
 async function host(t) {
@@ -230,7 +232,7 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
             compared++;
         }
     }
-    assert.ok(compared >= 6 * 15, `compared ${compared} rows (skipped ${skipped} uncertain casts)`);
+    assert.ok(compared >= WAVE_UNIT_IDS.length * 10, `compared ${compared} rows (skipped ${skipped} uncertain casts)`);
     // The uncertain-calendar case is skipped here because the runtime never executes it; the cross-wave guard agrees.
     const uncertain = castLocalChart(CASES[8][1]);
     assert.notEqual(uncertain.calendar.certainty, 'COMPUTED');
