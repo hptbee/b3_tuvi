@@ -1,0 +1,505 @@
+{
+  "schema": "b3.menh-next-cohort-assessment/1",
+  "base": "e55e0d5bb675a1c6e6203bbf03d0352f6528678b",
+  "author": "Claude (claude-opus-5-5), AI domain research lead (Lead C4). Not a human, expert or owner decision.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "adopts": false,
+  "changesUnits": false,
+  "inputs": {
+    "coverage": "docs/planning/MENH_14_STAR_COVERAGE_2026-11.json",
+    "packets": {
+      "wave1a": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+      "wave1b": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+      "wave2a": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "wave2b": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "wave2c": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "wave2e": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json"
+    },
+    "dispositions": "docs/knowledge/research/evidence-integration/dispositions.json"
+  },
+  "verifiedBaseline": {
+    "verified": 17,
+    "partial": 3,
+    "newlyVerifiedByThisPacket": 0
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "unitId": "M3:menh:thien_dong:04a",
+      "packet": "wave2e",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockerClass": "SOURCE_DISPUTE",
+      "blockers": [
+        "B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED: whether the seat operand 亥 is a transcription or a layer-specific condition; needs an identified full edition or gloss)"
+      ],
+      "disposition": {
+        "id": "B19D19",
+        "expected": "STILL_UNRESOLVED"
+      },
+      "researchOnlyUnlock": false,
+      "finding": "Narrowed, not resolved. The prose layer reads 亥 in W2 and in the identified Ming print W1 (內閣文庫 子060-0001, AI readings only, all passes agree); the Q&A layer reads 酉 in both. Whether the two are one rule, two compatible rules or one corrupt reading is unproven, and no repository rule says that each layer is encoded as written. Independent Opus domain review: NOT_JUSTIFIED for READY.",
+      "cheapestUnlock": [
+        "DR-B19D19-LAYER",
+        "OR human re-read of W1 冊1 f.20 and f.95 plus an authored gloss linking the prose and Q&A layers"
+      ],
+      "engineeringAfterUnlock": "A reviewed successor of the frozen wave 2e unit with encodeStatus READY (wave 2e is frozen), then an allowlist entry in backend/scripts/registerWave2.mjs. Its committed witnesses (positive APPLIES, three DOES_NOT_APPLY) would then make it VERIFIED.",
+      "verifiedIfUnlocked": true
+    },
+    {
+      "rank": 2,
+      "unitId": "P2M3:pha_quan:menh:23",
+      "packet": "wave1a",
+      "encodeStatus": "READY",
+      "blockerClass": "RULE_E_LIVE_PEER",
+      "blockers": [],
+      "peer": {
+        "unitId": "P2M3:pha_quan:menh:24a",
+        "peerEffect": "LIVE_PEER",
+        "peerBlockers": [
+          "D-8a"
+        ]
+      },
+      "researchOnlyUnlock": false,
+      "finding": "Partial, not for lack of a witness. The peer condition (female, Phá Quân in Mệnh, solo host or unresolved formation) holds or is unresolved on every chart where the unit applies, so every positive is CONTESTED by construction. No witness successor can supply a positive literal. Every simulated decision set also leaves it unverified.",
+      "cheapestUnlock": [
+        "DR-RULE-E-23-24A together with D-8a S1+S2"
+      ],
+      "polarityRisk": "Ruling the pair SHOWN_TOGETHER without D-8a would show the favourable 23 while the unfavourable 24a stays UNRESOLVED on the same chart (OD-INTERP-02). Phá Quân is solo at Tí/Ngọ, so with D-8a both would be determinate there.",
+      "engineeringAfterUnlock": "A reviewed successor changing the relation's peerEffect to the ruled value and re-stating the frozen positive literal (pos: CONTESTED).",
+      "verifiedIfUnlocked": true
+    },
+    {
+      "rank": 3,
+      "unitId": "P2M3:vu_khuc:menh:16a",
+      "packet": "wave1a",
+      "encodeStatus": "READY",
+      "blockerClass": "RULE_E_LIVE_PEER",
+      "blockers": [],
+      "peer": {
+        "unitId": "P2M3:vu_khuc:menh:17",
+        "peerEffect": "LIVE_PEER",
+        "peerBlockers": [
+          "D-8a"
+        ]
+      },
+      "researchOnlyUnlock": false,
+      "finding": "Structurally CONTESTED, as rank 2. Vũ Khúc and Thiên Phủ share Mệnh only at Tí/Ngọ, a co-hosted seat, so the peer stays UNRESOLVED even under D-8a S1+S2 (solo charts only).",
+      "cheapestUnlock": [
+        "D-8a co-host reading REPLACE or DIRECTIONAL (open in MDC-D8A/1): the host-level opening 17 would then evaluate DOES_NOT_APPLY at the co-hosted seat and 16a would stop being CONTESTED with no Rule E ruling (reviewer analysis; not simulated)",
+        "OR D-8a co-host reading ADD together with DR-RULE-E-16A-17"
+      ],
+      "polarityRisk": "A SHOWN_TOGETHER ruling while 17 (衣祿滔滔終有破，不然壽夭或兇亡) is UNRESOLVED would release the favourable 16a alone on every such chart. Not acceptable under OD-INTERP-02.",
+      "engineeringAfterUnlock": "Re-state the frozen positive literal (pos: CONTESTED) in a reviewed successor once the decision is adopted (fidelity note D-F1 class); under a ruling, also the relation's peerEffect.",
+      "verifiedIfUnlocked": true
+    },
+    {
+      "rank": 4,
+      "unitId": "M3:menh:liem_trinh:15b",
+      "packet": "wave2b",
+      "encodeStatus": "READY",
+      "blockerClass": "RULE_E_LIVE_PEER",
+      "blockers": [],
+      "peer": {
+        "unitId": "M3:menh:liem_trinh:02",
+        "peerEffect": "LIVE_PEER",
+        "peerBlockers": [
+          "D-8a (SCOPE-1)"
+        ]
+      },
+      "researchOnlyUnlock": false,
+      "finding": "Structurally CONTESTED. Liêm Trinh and Thiên Tướng share Mệnh only at Tí/Ngọ (co-hosted), so the generic opening 02 stays UNRESOLVED there under D-8a S1+S2. 15b (此星最喜天相同宮能化其惡) names no clause: the packet records it as a mitigation of unstated scope (relation basis 'a mitigation that names no clause'). The scope of 其惡 (02, 05, 09, 13 ...) is open and is not ruled here.",
+      "cheapestUnlock": [
+        "D-8a co-host reading REPLACE or DIRECTIONAL: 02 would evaluate DOES_NOT_APPLY at Tí/Ngọ (reviewer analysis; not simulated)",
+        "OR D-8a co-host reading ADD together with DR-RULE-E-15B-02"
+      ],
+      "polarityRisk": "The favourable mitigation must not be released while an adverse reading it may mitigate is UNRESOLVED on the same chart.",
+      "engineeringAfterUnlock": "Re-state the frozen positive literal (CONTESTED) in a reviewed successor; under a ruling, also the relation's peerEffect.",
+      "verifiedIfUnlocked": true
+    },
+    {
+      "rank": 5,
+      "unitId": "M3:menh:liem_trinh:05",
+      "packet": "wave2b",
+      "encodeStatus": "READY",
+      "blockerClass": "INTEGRATION_REVIEW_WITHHELD",
+      "blockers": [],
+      "withheldReason": "J2:219 此星最喜天相同宮能化其惡 (15b) is unrelated to this adverse clause although it is live on the same charts; scope of 其惡 is a research ruling",
+      "researchOnlyUnlock": false,
+      "finding": "The cheapest research-class candidate, but not a single-relation fix. An independent Opus domain review prefers a research successor relation 15b~05 (type qualifies, LIVE_PEER, relationStatus UNRESOLVED: the scope of 其惡 is unstated, neither exclusion nor mitigation ruled). 05's positive witness (Mùi, Liêm Trinh + Thất Sát + Kình Dương, no Thiên Tướng) would keep APPLIES. The same review found the defect class still open on the same entry: 15b~09 (09 is already on the positive allowlist and shares 15b's positive cast at Tí/Bính), 15b~13, 14b (雖惡殺沖破不為下局, unscoped mitigation, live on every female 05 chart) and the cross-entry thien_tuong:04c (天相又能化廉貞之惡). Clearing the withheld reason honestly needs the whole J2:219 sweep, not one pair.",
+      "cheapestUnlock": [
+        "Research successor relation sweep for J2:219 (15b~05, 15b~09, 15b~13, 14b~05/06/13, external 04c~05 with a literal absence guard), independently reviewed",
+        "AND an engineering relation-successor mechanism for frozen Wave 2 packets (none exists; wave2-overlay-successors covers reconciliation overlays only)"
+      ],
+      "engineeringAfterUnlock": "Re-pin wave2-registry-pins.v1.json; move 05 from WITHHELD_READY to POSITIVE in registerWave2.mjs; add a CONTESTED witness (Liêm Trinh + Thiên Tướng + Kình Dương at Tí/Ngọ).",
+      "verifiedIfUnlocked": true
+    },
+    {
+      "rank": 6,
+      "unitId": "M3:menh:thien_luong:06b",
+      "packet": "wave2a",
+      "encodeStatus": "READY",
+      "blockerClass": "INTEGRATION_REVIEW_WITHHELD",
+      "blockers": [],
+      "withheldReason": "J2:332 also states 要入廟方富貴 and 陷地…破局 (units 05a/05b, D-1 open); Hợi is a 陷 seat in J2 and no relation records the conflict; attachment to 逢天機耗殺清閑 open (D-8)",
+      "researchOnlyUnlock": false,
+      "finding": "Withheld for a D-1 brightness conflict and a D-8 attachment question; a relation successor alone would leave it CONTESTED or UNRESOLVED at Hợi.",
+      "cheapestUnlock": [
+        "D-1 (M3-DFR-D1D6/1) with a real R6 profile approval, plus a relation successor recording 06b~05a/05b"
+      ],
+      "verifiedIfUnlocked": false
+    }
+  ],
+  "researchOpenNotCheap": [
+    {
+      "unitId": "M3:menh:thai_duong:05a",
+      "packet": "wave2c",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "birth_year_branch predicate (engineering) + reviewed successor encoding; the 申 hour reading is a recorded open alternative, so choosing the year reading is a ruling, not a transcription",
+      "blockers": [
+        "H-P2-1 birth_year_branch"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_am:03a",
+      "packet": "wave2c",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "body_palace predicate + a ruling on 身若逢之 (in, or met by)",
+      "blockers": [
+        "H-P2-1 body_palace"
+      ]
+    },
+    {
+      "unitId": "P2M3:vu_khuc:menh:05b",
+      "packet": "wave1a",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "birthplace_region: no chart fact exists; stays UNRESOLVED without a new input",
+      "blockers": [
+        "H-P2-1 predicate birthplace_region"
+      ]
+    },
+    {
+      "unitId": "P2M3:vu_khuc:menh:05c",
+      "packet": "wave1a",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "birthplace_region, as 05b",
+      "blockers": [
+        "H-P2-1 predicate birthplace_region"
+      ]
+    },
+    {
+      "unitId": "P2M3:vu_khuc:menh:15a",
+      "packet": "wave1a",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (吉星守照): a set definition is a convention (D-8 class)",
+      "blockers": [
+        "research RU.UNDEFINED_SET (吉星守照)"
+      ]
+    },
+    {
+      "unitId": "P2M3:vu_khuc:menh:15b",
+      "packet": "wave1a",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (耗殺)",
+      "blockers": [
+        "research RU.UNDEFINED_SET (耗殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:cu_mon:08c",
+      "packet": "wave1b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (遇: what is met)",
+      "blockers": [
+        "RU.READING_OPEN (遇: what is met)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_tuong:04a",
+      "packet": "wave1b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (同行: zone and quorum)",
+      "blockers": [
+        "RU.READING_OPEN (同行: zone and quorum)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_tuong:04b",
+      "packet": "wave1b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (同行, inherited)",
+      "blockers": [
+        "RU.READING_OPEN (同行, inherited)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:03",
+      "packet": "wave2a",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (同行 zone)",
+      "blockers": [
+        "RU.READING_OPEN (同行 zone)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:liem_trinh:14a",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (吉)",
+      "blockers": [
+        "RU.UNDEFINED_SET (吉)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:liem_trinh:14b",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (惡殺)",
+      "blockers": [
+        "RU.UNDEFINED_SET (惡殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:liem_trinh:15a",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (吉)",
+      "blockers": [
+        "RU.UNDEFINED_SET (吉)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:05",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.MARKER (空亡)",
+      "blockers": [
+        "RU.MARKER (空亡)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:06a",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (生鄉) + RU.UNDEFINED_SET (兇曜)",
+      "blockers": [
+        "RU.READING_OPEN (生鄉)",
+        "RU.UNDEFINED_SET (兇曜)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:06b",
+      "packet": "wave2b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (刑囚)",
+      "blockers": [
+        "RU.READING_OPEN (刑囚)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:24",
+      "packet": "wave2c",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.READING_OPEN (反照)",
+      "blockers": [
+        "RU.READING_OPEN (反照)"
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:04b",
+      "packet": "wave1a",
+      "encodeStatus": "BLOCKED_RESEARCH",
+      "need": "RU.READING_OPEN (relation of 天梁天府 to Phá Quân), research blocker RB-W1A-01",
+      "blockers": [
+        "research RU.READING_OPEN (relation of 天梁天府 to Phá Quân)",
+        "research blocker RB-W1A-01"
+      ]
+    },
+    {
+      "unitId": "P2M3:pha_quan:menh:04c",
+      "packet": "wave1a",
+      "encodeStatus": "MIGRATION_PENDING",
+      "need": "migration of SPECS CSI-v2-tu_vi-menh-01 (SAME_LOCATOR_NARROWER); an engineering migration, not a reading",
+      "blockers": [
+        "existing SPECS candidate CSI-v2-tu_vi-menh-01 (SAME_LOCATOR_NARROWER): migrate, do not encode twice"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_dong:05a",
+      "packet": "wave2e",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "need": "RU.UNDEFINED_SET (吉星) + packet-authored LIVE_PEER thien_dong:05b",
+      "blockers": [
+        "LIVE_PEER thien_dong:05b (packet-authored)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_dong:05b",
+      "packet": "wave2e",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "need": "DSP-66 (P1 ruling REPORT_BOTH, deferred by D-8): LIVE_PEERs with 03a, 09, 16a, 16b and 05a",
+      "blockers": [
+        "DSP-66",
+        "DSP-66 (LIVE_PEER thien_dong:03a)",
+        "DSP-66 (LIVE_PEER thien_dong:09)",
+        "DSP-66 (LIVE_PEER thien_dong:16a)",
+        "DSP-66 (LIVE_PEER thien_dong:16b)",
+        "LIVE_PEER thien_dong:05a (packet-authored)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04a",
+      "packet": "wave2c",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "body_palace predicate + RU.UNDEFINED_SET (吉聚)",
+      "blockers": [
+        "H-P2-1 body_palace",
+        "RU.UNDEFINED_SET (吉聚)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04b",
+      "packet": "wave2c",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "body_palace predicate + RU.UNDEFINED_SET (否則 / 吉)",
+      "blockers": [
+        "H-P2-1 body_palace",
+        "RU.UNDEFINED_SET (否則 / 吉)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:05b",
+      "packet": "wave2c",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "need": "birth_year_branch predicate + RU.READING_OPEN (否則); 夭壽 is a traditional image, never a prediction",
+      "blockers": [
+        "H-P2-1 birth_year_branch",
+        "RU.READING_OPEN (否則)"
+      ]
+    }
+  ],
+  "decisionUnlocks": {
+    "source": "coverage SIMULATED_ALL (SIMULATED_ADOPTION_TEST_ONLY; hypothetical, never adoption). Units listed are closed-not-verified and simulated-verified with exactly these lifting decisions.",
+    "D8A-SOLO (M3-DFR-D8A/1 S1+S2)": [
+      "P2M3:pha_quan:menh:02",
+      "P2M3:pha_quan:menh:03",
+      "P2M3:pha_quan:menh:24a",
+      "P2M3:vu_khuc:menh:02",
+      "M3:menh:cu_mon:08d",
+      "M3:menh:thien_tuong:02",
+      "M3:menh:thien_luong:02",
+      "M3:menh:thien_luong:07a",
+      "M3:menh:that_sat:19",
+      "M3:menh:thai_am:02",
+      "M3:menh:tham_lang:05a"
+    ],
+    "D8-REG (M3-DFR-D8/1 S1+S2)": [
+      "M3:menh:cu_mon:20",
+      "M3:menh:thien_tuong:03",
+      "M3:menh:thien_tuong:15a",
+      "M3:menh:thien_tuong:15b",
+      "M3:menh:thien_tuong:17",
+      "M3:menh:thien_co:03a",
+      "M3:menh:thien_co:03c",
+      "M3:menh:thien_luong:04",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:that_sat:04",
+      "M3:menh:thai_am:13a"
+    ],
+    "D8-L-AGREE/2 (M3-DFR-D8/1 S3)": [
+      "M3:menh:liem_trinh:08b",
+      "M3:menh:thai_am:05c",
+      "M3:menh:thai_am:05d"
+    ],
+    "D8-REG + D8-L-AGREE/2": [
+      "P2M3:vu_khuc:menh:04b"
+    ],
+    "L-10 (M3-DFR-D3/1 S1+S2+S4) + D8-REG": [
+      "M3:menh:liem_trinh:11b",
+      "M3:menh:liem_trinh:13"
+    ],
+    "DN-COMBINED (M3-DFR-D1D6/1 S2) + D8-L-AGREE/2": [
+      "M3:menh:thai_duong:04d"
+    ]
+  },
+  "thienDongDecisionNote": "The 25 wave 2e units are not in domainContracts/m3Units.js, so no simulation covers them. Their wave-local conventions (M3W2A-EX-DOMAIN, M3W2B-IDLE-DEF, M3W2C-SEAT-PAIR, M3W2E-210-SEX) are not among the 11 registry ids of D8-REG, so adopting D-8 as packaged would lift none of them. thien_dong:11 is blocked only by D-1 (seat label) and thien_dong:17 only by M3W2A-EX-DOMAIN (clause c).",
+  "decisionRequests": [
+    {
+      "id": "DR-B19D19-LAYER",
+      "adopted": false,
+      "kind": "OWNER_DOMAIN_RULING",
+      "unlocks": [
+        "M3:menh:thien_dong:04a"
+      ],
+      "statement": "For B19D19, each layer of the Quanshu is encoded exactly as written and attributed to its own layer: the J2:201 star prose 若在亥地庚生人下局 as a Hợi/Canh condition, the 星垣問答 layer 不宜六庚生人居酉地，終身不守 as a separate Dậu/Canh statement. Neither is corrected, merged or preferred; B19D19 stays open and is disclosed with every displayed reading of either layer.",
+      "obligations": {
+        "research": [
+          "keep disputes [B19D19] and the Dậu/Canh negative witness on 04a",
+          "state the prose-layer scope in the successor unit",
+          "claim nothing about Dậu in 04a",
+          "the legacy candidate CSI-v2-thien_dong-menh-05 stays SOURCE_DISPUTED"
+        ],
+        "editorialRelease": [
+          "a 'Các nguồn ghi khác nhau' disclosure naming the Q&A 酉 reading, noting that one blind AI pass read 巳 on a cropped leaf, that V1 (p.28) omits the 六庚 condition, and that T1 (p.62) states a separate Tỵ/Hợi + Đinh, Canh rule (a different profile)",
+          "04a's clause continues into thien_dong:04b (更遇羊陀火鈴…, READY_PENDING_DECISION, not verified): where 04b is UNRESOLVED the display must not imply that the adverse continuation does not apply",
+          "the SHOWN_TOGETHER peer thien_dong:13b (favourable, ENCODABLE_PENDING_RESEARCH) is disclosed as not yet determinable, not as absent",
+          "the source-authentication notice (OD-REL-04)",
+          "the Q&A 酉 statement is not encoded, so a Dậu/Canh chart must not be presented as having no traditional reading"
+        ]
+      },
+      "alternative": "A human reading of W1 冊1 f.20 (酉) and f.95 (嘉/星魁), plus an authored gloss that links the prose and Q&A layers. Neither exists in the repository. An AI reading is not a substitute."
+    },
+    {
+      "id": "DR-RULE-E-23-24A",
+      "adopted": false,
+      "kind": "OWNER_DOMAIN_RULING",
+      "unlocks": [
+        "P2M3:pha_quan:menh:23"
+      ],
+      "requires": [
+        "D8A-SOLO"
+      ],
+      "statement": "Rule E for J2:381 (破軍子午為入廟，女命逢之福壽昌…) against J2:382 (破軍女命不宜逢). Options: (a) keep LIVE_PEER (status quo: always CONTESTED, both shown as a disputed pair); (b) the seat-specific Tí/Ngọ verse governs at Tí/Ngọ and the host-level opening is SHOWN_TOGETHER there, only together with D-8a S1+S2 so that 24a is determinate on the same charts.",
+      "note": "Wave practice differs. Wave 2e's README describes generic openings as non-peers of specific stem/seat clauses (its 'wave 1b/2c practice'); wave 1a recorded this pair as a PROPOSED_W1A LIVE_PEER, and wave 2b also records generic openings as LIVE_PEERs (15b~02, 24~02). The inconsistency is reported for the owner to rule on; research does not resolve it."
+    },
+    {
+      "id": "DR-RULE-E-16A-17",
+      "adopted": false,
+      "kind": "OWNER_DOMAIN_RULING",
+      "unlocks": [
+        "P2M3:vu_khuc:menh:16a"
+      ],
+      "requires": [
+        "Only if the D-8a co-host reading adopted is ADD (open in MDC-D8A/1); under REPLACE or DIRECTIONAL no Rule E ruling is needed"
+      ],
+      "statement": "Rule E for J2:194 (女人武曲命中逢，天府加之誌氣雄) against J2:195 (將星一宿最剛強，女命逢之性異常，衣祿滔滔終有破，不然壽夭或兇亡) on a female Vũ Khúc + Thiên Phủ Mệnh (Tí/Ngọ). Options: (a) LIVE_PEER (status quo, CONTESTED); (b) 16a governs and 17 is SHOWN_TOGETHER, only where 17 is determinate.",
+      "obligations": {
+        "editorialRelease": [
+          "壽夭或兇亡 is a traditional symbolic image (healthStatus TRADITIONAL_SYMBOLIC_NOT_MEDICAL), never a certain mortality prediction; kept whole, never softened (OD-INTERP-02)"
+        ]
+      }
+    },
+    {
+      "id": "DR-RULE-E-15B-02",
+      "adopted": false,
+      "kind": "OWNER_DOMAIN_RULING",
+      "unlocks": [
+        "M3:menh:liem_trinh:15b"
+      ],
+      "requires": [
+        "Only if the D-8a co-host reading adopted is ADD; under REPLACE or DIRECTIONAL no Rule E ruling is needed"
+      ],
+      "statement": "Rule E for J2:219 此星最喜天相同宮能化其惡 against the Liêm Trinh opening (為人身長體壯，眼露神光，眉毛中大克骨亦露，性硬浮蕩，好忿爭). The scope of 其惡 is not stated by the source and is part of the question (02, 05, 09, 13 are candidates). Options: (a) LIVE_PEER of unstated scope (status quo); (b) 15b qualifies 02 with both shown, only where 02 is determinate at the co-hosted Tí/Ngọ seat."
+    }
+  ],
+  "notesForReleaseLead": [
+    "M3:menh:liem_trinh:09 (already on the Wave 2 positive allowlist, in the verified set) shares 15b's positive witness cast (1966-02-12 h3, Tí, Bính). 15b (能化其惡, unstated scope) is live with 09 on every Tí/Ngọ Bính chart, and no relation records it. Independent domain review rated this HIGH. Before 09 is released, its editorial review should decide whether this unrecorded co-live mitigation must be disclosed; research recommends a reviewed relation successor (LIVE_PEER, UNRESOLVED) in the J2:219 sweep (rank 5)."
+  ],
+  "recommendedNextCohort": {
+    "withoutDecision": "None. After C3 releases the remaining 10 verified units, no further Mệnh unit can legitimately reach VERIFIED by research alone on this base. The nearest research-class step is the J2:219 relation sweep (rank 5), which also needs a new engineering mechanism.",
+    "withDecision": "D-8a (M3-DFR-D8A/1, S1+S2): 11 newly verified units in 8 cells (pha_quan x3, vu_khuc, cu_mon, thien_tuong, thien_luong x2, that_sat, thai_am, tham_lang), with 3 new stars. Release them cell by cell together with each cell's other verified units, never as a polarity selection.",
+    "smallestSingleUnit": "DR-B19D19-LAYER: one ruling, then a reviewed successor unit, an allowlist entry and the editorial disclosures above, would add thien_dong:04a (unfavourable) and give Thiên Đồng its first verified Mệnh unit."
+  }
+}
