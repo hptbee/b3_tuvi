@@ -78,12 +78,13 @@ test('a pin naming a blob that is missing, not committed with these pins, or at 
     assert.ok(check({ read: (p) => (p === PINS ? dropped : readJson(p)) }).some((p) => p.startsWith('input pin malformed: contextualRelease')));
 });
 
-test('an older or reverted version of an input, committed at its path but never with these pins, is rejected', () => {
-    // A real earlier v3 release artifact from history: it was committed at the same path, but not together with these pins.
+test('another version of an input (older, later or reverted), committed at its path but not by the commit that wrote these pins, is rejected', () => {
+    // A real other v3 release artifact from history: committed at the same path, but not by the commit that authored these pins
+    // (on a later branch it can be a newer artifact that only meets these pins in a merge commit).
     const path = method.inputs.v3Release, git = (a) => execFileSync('git', a, { encoding: 'utf8' });
     const older = git(['rev-list', 'HEAD', '--', path]).split('\n').filter(Boolean)
         .map((c) => git(['ls-tree', c, '--', path]).split(/\s+/)[2]).find((b) => b && b !== pins.v3Release.gitBlob);
-    assert.ok(older, 'history holds an earlier release artifact');
+    assert.ok(older, 'history holds another release artifact');
     const forged = clone(pins); forged.v3Release = { path, gitBlob: older, lfSha256: sha256(gitBlobText(older)) };
     const problems = check({ read: (p) => (p === PINS ? forged : readJson(p)) });
     assert.ok(problems.some((p) => p.startsWith('pinned input blob is not stored with these pins in any commit reachable from HEAD: v3Release')), problems.join('\n'));

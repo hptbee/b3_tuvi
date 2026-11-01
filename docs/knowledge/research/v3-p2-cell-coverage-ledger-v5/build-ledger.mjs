@@ -5,7 +5,7 @@
 //   (no flag)  build from the working-tree inputs, regenerate cell-ledger.generated.json and summary.generated.json and refresh
 //              input pins (the Git blob id and LF SHA-256 of each input)
 //   --check    rebuild from the pinned Git blobs, not the live inputs, and exit 1 when a pinned blob is missing, does not match
-//              its LF SHA-256, is not stored at its path in a commit reachable from HEAD that also stores these committed pins,
+//              its LF SHA-256, is not stored at its path by the commit reachable from HEAD that wrote these pins,
 //              or a committed generated file differs from the fresh build. The packet is a point-in-time snapshot: a later
 //              change to a live input (a later release) does not make it stale, and a pin can only name the input as it was
 //              committed together with the pins (commit the inputs with, or before, the pins).
@@ -42,12 +42,18 @@ export const gitBlobOf = (p) => git(['hash-object', `--path=${p}`, '--', p]).toS
 export const gitBlobText = (oid) => git(['cat-file', 'blob', oid]).toString('utf8').replace(/\r\n/g, '\n');
 const treeBlobs = (commit, paths) => new Map(git(['ls-tree', '-z', commit, '--', ...paths]).toString('utf8').split('\0').filter(Boolean)
     .map((line) => { const tab = line.indexOf('\t'); return [line.slice(tab + 1), line.slice(0, tab).split(' ')[2]]; }));
-// True when one commit reachable from HEAD stores both the committed pins file (exactly as in the working tree) and exactly
-// this blob at this path: the pin names the input as it was when these pins were committed, never an older or reverted version.
+// True when a commit reachable from HEAD that authored the committed pins file (it stores the pins exactly as in the working
+// tree and none of its parents does) also stores exactly this blob at this path. The pin therefore names the input as it was
+// when these pins were written, never an older, newer or reverted version, and never one that only met the pins in a merge.
 export function committedWithPins(oid, p) {
     const pinsBlob = gitBlobOf(PINS);
     const commits = git(['rev-list', '--full-history', 'HEAD', '--', PINS]).toString('utf8').split('\n').filter(Boolean);
-    return commits.some((c) => { const t = treeBlobs(c, [PINS, p]); return t.get(PINS) === pinsBlob && t.get(p) === oid; });
+    // Real parents (rev-parse <c>^@), not the path-simplified parents rev-list would rewrite.
+    const parentsOf = (c) => git(['rev-parse', `${c}^@`]).toString('utf8').split('\n').filter(Boolean);
+    return commits.some((c) => {
+        const t = treeBlobs(c, [PINS, p]);
+        return t.get(PINS) === pinsBlob && t.get(p) === oid && parentsOf(c).every((q) => treeBlobs(q, [PINS]).get(PINS) !== pinsBlob);
+    });
 }
 
 const fromTexts = (method, t) => ({ method, previous: JSON.parse(t.previousLedger), menh: JSON.parse(t.menhCoverageObservation),
