@@ -41,6 +41,20 @@ node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v2/validate-ledge
 - **Counted units:** Ref001 P2 packet units with a major-star `starId` (86), and the 313 M3 Mệnh wave units.
 - **Not counted:** legacy migrated contextual candidates (`CSI-*` evaluation context, 203 major-star rows in 24 cells). They are listed per cell as `legacyMigratedCandidates` and never change a state.
 
+**Mapping to the MASTER_ROADMAP M3 vocabulary.** The roadmap names seven states: `SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED`.
+
+| Roadmap state | Where it appears in this ledger |
+| --- | --- |
+| `SOURCE_LOCATED` | the `sourceLocated` field. `SOURCE_LIMITED` is the no-unit, not-located case. |
+| `UNIT_AUTHORED` | `AUTHORED` or better |
+| `EXECUTABLE` | `COMPILED`: a handle, and for Ref001 an `EXECUTABLE*` disposition. Units with unresolved operands count. |
+| `VERIFIED` | `VERIFIED` |
+| `RELEASED` | `RELEASED` |
+| `DISPUTED` | the `disputed` field, copied from version 1 |
+| `UNRESOLVED` | not a separate axis here. Per-unit open items are the unit `disposition` (encodeStatus or corpus disposition); blocker groups per unit are in the Mệnh observation. |
+
+**Checkpoint binding of the observation.** `--check` pins the committed observation JSON, not the backend runtime. A later runtime change can make the observation stale without failing this packet. Regenerate the observation with `backend/scripts/menhCoverageAudit.mjs`, and the ledger as a new packet, whenever P2 runtime or wave registrations change.
+
 ## Results at this checkpoint
 
 | State | Cells (of 168) |
