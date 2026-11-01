@@ -1,12 +1,12 @@
 # Tử Vi master roadmap
 
-**Status:** canonical product execution roadmap. **Product-first rebaseline:** 2026-11-01, based on \`main\` \`6b286d24017a20eb80329173845ef3ab52e706d4\` (#341).
+**Status:** canonical product execution roadmap. **Product-first rebaseline:** 2026-11-01, based on `main` `6b286d24017a20eb80329173845ef3ab52e706d4` (#341).
 **Owner direction:** Deliver source-grounded **V3 readings that users can actually see on real charts**, then expand coverage. Do not optimize PR counts, evidence documents, internal adapters or governance ceremonies as substitutes for product delivery.
 
 - **M0 and M1:** DEFERRED; never prerequisites for active M2/M3 work. No Owner keys, signed commits, OA-0/OA-1, or hosted Actions requirements. The original engineering/governance history remains in [CURRENT_STATUS](CURRENT_STATUS.md) and [status rebaseline audit](../engineering/audits/STATUS_REBASELINE_2026-11.md); deferred does not mean passed.
 - **Interpretation phase requirements:** [TUVI_INTERPRETATION_ROADMAP_V3](TUVI_INTERPRETATION_ROADMAP_V3.md) remains the hash-pinned source for P0–P7 definitions/acceptance; do **not** edit or re-hash it just to change execution priority. This plan controls the active delivery order, not classical/source facts or release authorization.
 - **Other sources of truth:** [current evidence/status](CURRENT_STATUS.md), [release governance](../tuvi/RELEASE_GOVERNANCE_V2.md), [editorial policy](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md), [M3 domain runtime](../engineering/M3_DOMAIN_CONTRACT_RUNTIME.md), [test strategy](../engineering/quality/TEST_STRATEGY.md).
-- A merged PR, PASS test, authored unit, engine-cast match, accepted domain decision and public \`RELEASED\` reading are distinct states. Never promote one to another without evidence.
+- A merged PR, PASS test, authored unit, engine-cast match, accepted domain decision and public `RELEASED` reading are distinct states. Never promote one to another without evidence.
 
 ## 1. Where the product stands
 
@@ -14,7 +14,7 @@
 
 | Product metric | Verified starting point | Important interpretation |
 | --- | ---: | --- |
-| General main-star knowledge released | 1/14 (\`tu_vi\`) | Different from V3 star-in-palace reading |
+| General main-star knowledge released | 1/14 (`tu_vi`) | Different from V3 star-in-palace reading |
 | Contextual and supporting readings released | 0/161 contextual; 0/12 supporting | Not user-visible contextual coverage |
 | V3 candidates released | **0/4** | The first V3 release is still to be delivered |
 | Cells with authored interpretation units | **27/168** | 141 of 168 cells have no authored units; ledger predates Mệnh waves |
@@ -30,7 +30,7 @@ These are separate denominators and evidence snapshots, not an additive project-
 
 | Priority | Outcome, not architecture |
 | --- | --- |
-| **P0 — V3 vertical slice** | A user with an eligible real chart selects a star and sees one genuinely \`RELEASED\`, source-grounded contextual reading; nonmatching/uncertain charts are safely handled |
+| **P0 — V3 vertical slice** | A user with an eligible real chart selects a star and sees one genuinely `RELEASED`, source-grounded contextual reading; nonmatching/uncertain charts are safely handled |
 | **P1 — Mệnh 14 stars** | Source-reviewed, executable and incrementally releasable star-in-Mệnh coverage on arbitrary server-cast charts |
 | **P2 — 11 remaining palaces** | Reuse the same P2 engine and authored per-cell rules; extend actual user-visible coverage |
 | **P3 — Synthesis and temporal** | Integrate relevant M5/M6/M7 functionality after corresponding P2 evidence, no premature new adapters |
@@ -62,17 +62,17 @@ These are separate denominators and evidence snapshots, not an additive project-
 
 ### M2 — One governed V3 release (PRI-1)
 
-**First vertical slice: \`P2:vu_khuc:thien_di:2\` — Vũ Khúc / Thiên Di.** The existing source clause is qualified by **Thất Sát OR Phá Quân** as a co-host and has an adverse meaning. Preserve the disjunction, polarity and every actual source condition. This is one *unit*, never a complete Thiên Di reading.
+**First vertical slice: `P2:vu_khuc:thien_di:2` — Vũ Khúc / Thiên Di.** The existing source clause is qualified by **Thất Sát OR Phá Quân** as a co-host and has an adverse meaning. Preserve the disjunction, polarity and every actual source condition. This is one *unit*, never a complete Thiên Di reading.
 
 **Work backwards from the observable user journey:**
-1. **Chart and UI contract:** use a real server-cast eligible chart and a nonmatching/uncertain fixture. Trace chart → V3 matcher → release state → API DTO → star selection UI. Identify the smallest actual code gap. UI must show only \`RELEASED\` content for the **function palace**, not an unrelated general-star fallback. No private packet, AST, reviewer transcript, internal scores or birth information in URLs.
+1. **Chart and UI contract:** use a real server-cast eligible chart and a nonmatching/uncertain fixture. Trace chart → V3 matcher → release state → API DTO → star selection UI. Identify the smallest actual code gap. UI must show only `RELEASED` content for the **function palace**, not an unrelated general-star fallback. No private packet, AST, reviewer transcript, internal scores or birth information in URLs.
 2. **Content/review gap:** check the current candidate digest, source evidence, rights/source-authentication disclosure, prior rejection history and published policy. Make the minimal source-faithful Vietnamese editorial revision if necessary, register a *new digest*, and obtain a genuine fresh review from the existing registered editorial profile. Never fabricate request IDs, reviewers, rejections or approval evidence. Previous approval cannot be reused for changed bytes.
 3. **Release boundary:** obtain the exact scoped authorization and apply the existing release ledger/builder only when its requirements are legitimately met. A builder can publish as soon as an approval is recorded, so verify diffs and other candidates **before** recording. Do not bypass a failing release validator; implement a narrow, reviewed compatibility fix only for a demonstrated mismatch with the current Owner instruction. M0/M1 ceremonies are not prerequisites; *real* editorial and privacy release checks remain.
-4. **Product acceptance:** for a matching server-cast chart with certain calendar, selecting Vũ Khúc in Thiên Di visibly displays this released reading and its necessary conditions/cautions; nonmatching charts show no false match; uncertain dates return \`not_evaluable\`; the 3 other V3 candidates remain WITHHELD; UI/API leak tests pass. Capture the actual UI/API result at exact SHA and release artifact status.
+4. **Product acceptance:** for a matching server-cast chart with certain calendar, selecting Vũ Khúc in Thiên Di visibly displays this released reading and its necessary conditions/cautions; nonmatching charts show no false match; uncertain dates return `not_evaluable`; the 3 other V3 candidates remain WITHHELD; UI/API leak tests pass. Capture the actual UI/API result at exact SHA and release artifact status.
 
 **Sequencing question:** V3-P6 is incremental per layer. If the narrower one-unit publication conflicts with an unambiguous current P2 layer-wide constraint, surface that **one** concrete Owner ruling instead of silently bypassing the condition, and continue preparing the fully tested withheld vertical slice. Do not turn this into an M1 governance program.
 
-**DoD:** one *actual*, visible, correctly scoped V3 contextual reading, confirmed by API/component and engine-cast fixtures, with genuine \`RELEASED\` artifact; if authorization is missing, explicitly report the singular release blocker and \`0/4\` — a private preview does not count.
+**DoD:** one *actual*, visible, correctly scoped V3 contextual reading, confirmed by API/component and engine-cast fixtures, with genuine `RELEASED` artifact; if authorization is missing, explicitly report the singular release blocker and `0/4` — a private preview does not count.
 
 ### M3 — Per-cell P2 coverage (PRI-1; critical path for user value)
 
@@ -80,17 +80,17 @@ These are separate denominators and evidence snapshots, not an additive project-
 
 **Stage 2 — arbitrary-chart P2/P4:** remove the Ref001-only runtime path with a small tested change. Build exact engine-cast positive, negative, unknown/contested fixtures; track missing witnesses without pretending all 303 units are verified. Re-run actual witness metrics after genuinely accepted domain decisions; simulation counts remain separate.
 
-**Stage 3 — remaining 11 palaces:** regenerate the 168-cell evidence ledger and author/review/release by priority of user-visible gaps, not by batch PR count. Each cell tracks \`SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED\`. The target is eventually all 168 cells covered truthfully, **not** 168 fabricated releases. Retain explicit uncertainty and school/profile attribution.
+**Stage 3 — remaining 11 palaces:** regenerate the 168-cell evidence ledger and author/review/release by priority of user-visible gaps, not by batch PR count. Each cell tracks `SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED`. The target is eventually all 168 cells covered truthfully, **not** 168 fabricated releases. Retain explicit uncertainty and school/profile attribution.
 
 **DoD per delivered cohort:** matching and nonmatching real charts work on the supported pathway; released units are user-visible, while unreviewed/contested units are withheld or labelled per the existing policy. Report **star/Mệnh coverage, cell coverage, applicable-chart coverage and published reading coverage separately**.
 
 ### M4 — Calendar and time correctness (PRI-1; parallel with M3, prerequisite to M2 and M7)
 
-Engineering scope complete. Reuse \`b3.time-overlay/2\` and \`COMPUTED\` gating. Preserve disclosure of supported dates, historical calendar uncertainty and unplaced/ambiguous supporting stars; address a residual only if it affects the selected product slice.
+Engineering scope complete. Reuse `b3.time-overlay/2` and `COMPUTED` gating. Preserve disclosure of supported dates, historical calendar uncertainty and unplaced/ambiguous supporting stars; address a residual only if it affects the selected product slice.
 
 ### M5 — Formations and interactions (PRI-2)
 
-Existing private \`formationsV3\`/P3 adapter and source-bound witnesses remain available. Defer expansion until P2 content used by the formation is executable and reviewed. Preserve exact formation conditions and disagreements; do not silently upgrade structural applicability into interpretive prose.
+Existing private `formationsV3`/P3 adapter and source-bound witnesses remain available. Defer expansion until P2 content used by the formation is executable and reviewed. Preserve exact formation conditions and disagreements; do not silently upgrade structural applicability into interpretive prose.
 
 ### M6 — Palace and whole-chart synthesis (PRI-2)
 
@@ -110,7 +110,7 @@ F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separ
 
 ## 4. Active critical path and parallelism (2026-11-01)
 
-\`\`\`text
+```text
 P0 — first V3 user-visible vertical slice
   selected real chart → source-bound candidate/editorial revision
   → registered review + exact digest release gate
@@ -123,7 +123,7 @@ P1 — 14 Mệnh major stars → per-cell arbitrary-chart runtime
                    |
                    v
 P2/P3 — formations → palace & whole-chart synthesis → temporal
-\`\`\`
+```
 
 Parallel work: Claude domain/editorial research on the first candidate and Mệnh; Codex engineering trace/UI-contract checks and narrow release regressions. Serialize only when the exact same release ledger/pin is being changed. Scope each PR to one deliverable or closely related fix.
 
@@ -134,7 +134,7 @@ Parallel work: Claude domain/editorial research on the first candidate and Mện
 | Order | Deliverable | Suggested lead | Stop condition / acceptance |
 | --- | --- | --- | --- |
 | 1 | **First V3 user journey (Vũ Khúc / Thiên Di)**: identify smallest source/review/runtime/UI gap; revise only necessary content, build safe integration and release-evidence handoff | Claude (domain/editorial), Codex (engineering) | Actual eligible/noneligible/uncertain chart behavior demonstrated; release status truthful |
-| 2 | **First legitimate V3 release**: fresh registered review + exact digest ledger/builder + final UI verification | Claude review, Codex verify | \`1/4\` released when permitted; other 3 withheld. If blocked, one actionable reason, not a new governance wave |
+| 2 | **First legitimate V3 release**: fresh registered review + exact digest ledger/builder + final UI verification | Claude review, Codex verify | `1/4` released when permitted; other 3 withheld. If blocked, one actionable reason, not a new governance wave |
 | 3 | **Mệnh delivery batch**: first relevant D-8/D-8a scoped adoption, 496-chart re-evaluation and 168-cell ledger update | Claude domain, Codex engineering | Genuine accepted decision if needed; actual verified/released counts increase; simulation separately labelled |
 | 4 | **Mệnh arbitrary-chart integration** and progressively 14-star coverage | Codex engineering, Claude authoring | No Ref001 hard-wire; each delivered cohort has source, witnesses and UI result |
 | 5 | **11 other palaces** in small cohorts | Claude + Codex | Measurable cell/released applicable coverage, not raw PR count |
@@ -146,7 +146,7 @@ Parallel work: Claude domain/editorial research on the first candidate and Mện
 
 Use [TEST_STRATEGY](../engineering/quality/TEST_STRATEGY.md): unit → focused integration/HTTP + component → final integrated backend/release suite. Browser E2E only for a demonstrated browser-only issue. Avoid expensive full-suite repetition for doc-only edits. For a release candidate include engine-cast positive/negative/UNKNOWN, calendar uncertainty, privacy, released/nonreleased identity, source/digest and ledger checks, and actual UI behavior evidence.
 
-**Exact claim discipline:** \`tests PASS\` ≠ \`editorially reviewed\` ≠ \`authorized\` ≠ \`RELEASED\`. The existing \`b3-release-policy/3\` and release checker remain executable constraints until changed through a separate narrow reviewed implementation decision. Never edit a ledger to bypass the validator. No hosted CI/signing/OA-0/OA-1/M1 attestation prerequisite. If a release remains blocked by a legitimate source/editorial/rights requirement, report that specific reason, not an overall V3-ready claim.
+**Exact claim discipline:** `tests PASS` ≠ `editorially reviewed` ≠ `authorized` ≠ `RELEASED`. The existing `b3-release-policy/3` and release checker remain executable constraints until changed through a separate narrow reviewed implementation decision. Never edit a ledger to bypass the validator. No hosted CI/signing/OA-0/OA-1/M1 attestation prerequisite. If a release remains blocked by a legitimate source/editorial/rights requirement, report that specific reason, not an overall V3-ready claim.
 
 ## 7. Owner decisions currently relevant
 
@@ -160,7 +160,7 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 
 | Metric | Starting point | Target / reporting convention |
 | --- | --- | --- |
-| Visible released V3 contextual readings | **0/4 candidates** | First **1/4**; only count actual \`RELEASED\` artifact + matching UI |
+| Visible released V3 contextual readings | **0/4 candidates** | First **1/4**; only count actual `RELEASED` artifact + matching UI |
 | Mệnh major-star coverage | 14 stars with private wave units; public V3 Mệnh coverage not established | Report # stars with ≥1 released applicable Mệnh reading **out of 14** |
 | Authored major-star × palace cells | **27/168** | Grow the numerator by source-authored units, never equate located passage with coverage |
 | Compiled / verified M3 wave units | 303/313 compiled; 17/303 verified closed | Report verified under real accepted domain decisions; do not blend simulations |
@@ -171,7 +171,7 @@ The first KPI is a **working reading visible to a real user**, not 100% tests/co
 
 ## 9. Maintenance
 
-- Check current \`main\` and \`CURRENT_STATUS\` before starting; older dated technical reports do not override this execution priority.
+- Check current `main` and `CURRENT_STATUS` before starting; older dated technical reports do not override this execution priority.
 - Deliver the smallest tested end-to-end outcome each sprint, preferably one or two focused PRs. Report the user-visible change, source/release scope, test evidence, exact SHA, and a single next blocker if applicable.
 - Stop speculative framework growth, duplicate review ceremonies, new private adapter versions, broad doc sweeps and repeated full backend runs with no behavior change.
 - Keep historical research, immutable release artifacts and the hash-pinned interpretation-phase roadmap unchanged except through their own existing rules.
