@@ -4,7 +4,11 @@ import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts} from './v3Content.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
-const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e"]);
+const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
+ // M3 Mệnh Wave 1a, Phá Quân (menh-pha-quan-1), in WAVE_UNIT_IDS order: 04a, 05, 07, 10a, 12, 14.
+ "f06046b3f735316c40f6eb44d1c0b9a1751290c0330789c8d19ef0d06a471904","ee503fb6d6bbdab299c1d1409db50e177fb95a9f36800a46745b3e98d06ffdf8",
+ "8540095e97b092b63145e54ec9ad4aedcb3829c931a9f3a6b35b0780d72d6fe2","a0d41e1621afa7db3258cf67477256b290cbb78fdbd9991114a69d9a235f973d",
+ "0aaaba6531476d46cbde241c8c69b096ff0f5a93fe5515baeb208c0df109600b","055ff78425b447d7898bdfa4a14b7ed45863a71b2c5e4b33f957c82b400c07fb"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -19,7 +23,7 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
   try{
    if(!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
     ||!V3_RECORD_IDS.includes(r.starId)||r.definition.unitId!==V3_UNIT_IDS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.schema!=='b3.v3-publication-definition/1'
-    ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent))return REASONS.RECORD_MALFORMED;
+    ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }

@@ -1,10 +1,52 @@
 // Build/tool-only source derivation; never imported by a browser/public asset.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex} from '../stars/starContent.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,V3_UNIT_IDS,recordOf,equal} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
- units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
+ units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
+ waveCohort:'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+ waveUnits:'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json'});
+// Exact LF bytes. The wave units file hash is the same pin the private Wave 1 registry verifies (wave1-registry-pins.v1.json),
+// so the published definition and the executed unit are read from one byte-identical source.
+export const V3_WAVE_PINS=Object.freeze({cohort:'700c6b5a34ef19025e1da147e9964bcfee927eb2e81b1c4a64731cd3456c5f79',units:'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda'});
 const semanticUnit=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
+const lfRead=(read,p)=>{const t=read(p);return typeof t==='string'?t.replaceAll('\r\n','\n'):null;};
+function verifySpan(read,ref){
+ const raw=read(ref.path);if(typeof raw!=='string')throw Error();
+ if(ref.hashMethod==='FULL_FILE_BYTES'){if(!exact(ref,['id','path','sha256','hashMethod','role'])||sha256Hex(raw)!==ref.sha256)throw Error();}
+ else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){const t=raw.replaceAll('\r\n','\n'),lines=t.split('\n');if(!Number.isInteger(ref.startLine)||!Number.isInteger(ref.endLine)||ref.startLine<1||ref.endLine<ref.startLine||ref.endLine>lines.length||sha256Hex(t)!==ref.fullFileSha256||lines.slice(ref.startLine-1,ref.endLine).join('\n')!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')throw Error();}
+ else throw Error();return ref;
+}
+const namedStars=(n,out=new Set())=>{if(Array.isArray(n))n.forEach(x=>namedStars(x,out));else if(n&&typeof n==='object'){if(typeof n.starId==='string')out.add(n.starId);if(Array.isArray(n.starIds))n.starIds.forEach(s=>out.add(s));Object.values(n).forEach(v=>{if(v&&typeof v==='object')namedStars(v,out);});}return out;};
+/** Records for released-candidate M3 Wave 1a units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
+export function deriveWaveRecords(read){
+ const cohortText=lfRead(read,V3_SOURCE_PATHS.waveCohort),unitsText=lfRead(read,V3_SOURCE_PATHS.waveUnits);
+ if(sha256Hex(cohortText)!==V3_WAVE_PINS.cohort||sha256Hex(unitsText)!==V3_WAVE_PINS.units)throw Error();
+ const cohort=parseStrictJson(cohortText),units=parseStrictJson(unitsText);
+ if(!exact(cohort,['schema','cohortId','about','author','unitsRef','sources','candidates'])||cohort.schema!=='b3.v3-wave-editorial-candidates/1'
+  ||cohort.unitsRef?.path!==V3_SOURCE_PATHS.waveUnits||cohort.unitsRef?.sha256!==V3_WAVE_PINS.units||!Array.isArray(cohort.candidates)||cohort.candidates.length!==WAVE_UNIT_IDS.length
+  ||!Array.isArray(cohort.sources)||new Set(cohort.sources.map(s=>s?.id)).size!==cohort.sources.length)throw Error();
+ const sources=new Map(cohort.sources.map(s=>[s.id,verifySpan(read,s)]));
+ return WAVE_UNIT_IDS.map((id,i)=>{
+  const c=cohort.candidates[i],found=units.units.filter(u=>u.unitId===id);if(found.length!==1)throw Error();const u=found[0];
+  if(!exact(c,['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
+   ||u.encodeStatus!=='READY'||u.blockers.length||u.status?.sourceAuthentication!=='UNRESOLVED'||u.status?.rights!=='UNRESOLVED'
+   ||!exact(c.anchors,['hostStarId','functionPalaceId','cohostStarIds','cohostMode'])||c.anchors.hostStarId!==u.starId||c.anchors.functionPalaceId!==u.palace
+   ||!Array.isArray(c.anchors.cohostStarIds)||new Set(c.anchors.cohostStarIds).size!==c.anchors.cohostStarIds.length
+   ||c.anchors.cohostStarIds.some(s=>s===u.starId||!namedStars([u.condition,u.exclusion]).has(s))
+   ||!Array.isArray(c.sentenceMap)||c.sentenceMap.length!==EDITORIAL_FIELDS.length||new Set(c.sentenceMap.map(m=>m?.field)).size!==EDITORIAL_FIELDS.length
+   ||!c.sentenceMap.every(m=>exact(m,['field','sha256','sourceIds'])&&EDITORIAL_FIELDS.includes(m.field)&&m.sha256===digestOf(c.editorial?.[m.field])&&Array.isArray(m.sourceIds)&&m.sourceIds.length&&m.sourceIds.every(s=>sources.has(s))))throw Error();
+  const refs=[...new Set(c.sentenceMap.flatMap(m=>m.sourceIds))].sort().map(s=>sources.get(s));
+  // The clause's own line must be cited exactly, and the frozen units file itself.
+  if(!refs.some(r=>r.path===u.locator.path&&r.startLine===u.locator.line&&r.endLine===u.locator.line&&r.sha256===u.locator.lfLineSha256&&r.original.includes(u.clause))
+   ||!refs.some(r=>r.path===V3_SOURCE_PATHS.waveUnits&&r.sha256===V3_WAVE_PINS.units))throw Error();
+  const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:u.clause,clauseSha256:sha256Hex(u.clause),anchors:c.anchors,
+   condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
+   attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,nature:u.nature},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
+   lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:units.relations.filter(r=>r.left===id||r.right===id)}};
+  return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap});
+ });
+}
 const ownPointer=(v,p)=>{if(typeof p!=='string'||!p.startsWith('/'))throw Error();for(const raw of p.slice(1).split('/')){const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(/~(?![01])/u.test(raw)||['__proto__','constructor','prototype'].includes(k)||!v||!Object.hasOwn(v,k))throw Error();v=v[k];}return v;};
 /** All readers, including append-only CI, derive exactly the same current packet. Missing/tampered input fails closed. */
 export function deriveV3Packet(read){
@@ -40,7 +82,7 @@ export function deriveV3Packet(read){
    if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)throw Error();}
    else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){const t=raw.replaceAll('\r\n','\n'),lines=t.split('\n');if(!Number.isInteger(ref.startLine)||!Number.isInteger(ref.endLine)||ref.startLine<1||ref.endLine<ref.startLine||ref.endLine>lines.length||sha256Hex(t)!==ref.fullFileSha256||lines.slice(ref.startLine-1,ref.endLine).join('\n')!==ref.original||sha256Hex(ref.original)!==ref.sha256)throw Error();}
    else throw Error();return ref;};
-  const added=V3_UNIT_IDS.slice(1).map((id,i)=>{
+  const added=REF001_UNIT_IDS.slice(1).map((id,i)=>{
    const c=candidates[i],proposal=proposals[i],map=maps[i],u=ownPointer(p2,proposal.sourceUnitRef.pointer);
    if(c.unitId!==id||proposal.unitId!==id||map.unitId!==id||u.unitId!==id||sha256Hex(JSON.stringify(u))!==proposal.sourceUnitRef.sha256||c.clause!==u.clause||c.clauseSha256!==sha256Hex(u.clause)||!equal(c.condition,u.condition)||!equal(c.exclusion,u.exclusion)||!equal(c.conventions,u.conventions)||!equal(c.alternatives,u.alternatives)||c.attributes.valence!==u.valence||!equal(c.attributes.domains,u.domains)||c.attributes.sourceTiming!==u.timing||c.anchors.hostStarId!==u.starId||c.anchors.functionPalaceId!==u.palace)throw Error();
    const ids=new Set([...map.fields.flatMap(f=>[...f.sourceIds,...f.sentences.flatMap(s=>s.sourceIds)]),...map.schoolLimitationsSourceIds]);
@@ -53,7 +95,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }
