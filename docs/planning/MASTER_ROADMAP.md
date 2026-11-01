@@ -10,21 +10,21 @@
 
 ## 1. Where the product stands
 
-**Engineering foundation is mature; public V3 value is not.** The next success metric is a visible, correct, narrowly scoped V3 reading for a matching server-cast chart.
+**Integrated baseline:** `77d177701838a17403b82dc969936e7708c8481b` (2026-11-01), after #342–#345. The first narrow V3 release is present; next expand genuinely released Mệnh coverage. Historical private-unit measurements below retain their stated cohorts.
 
 | Product metric | Verified starting point | Important interpretation |
 | --- | ---: | --- |
 | General main-star knowledge released | 1/14 (`tu_vi`) | Different from V3 star-in-palace reading |
 | Contextual and supporting readings released | 0/161 contextual; 0/12 supporting | Not user-visible contextual coverage |
-| V3 candidates released | **0/4** | The first V3 release is still to be delivered |
-| Cells with authored interpretation units | **27/168** | 141 of 168 cells have no authored units; ledger predates Mệnh waves |
+| V3 candidates released | **1/4** | Vũ Khúc / Thiên Di; other three WITHHELD |
+| Cells with counted authored interpretation units | **26/168** | #343 version 2 snapshot: 26 authored-or-better, 1 source-limited, 141 no-unit; release snapshot predates #345 |
 | M3 registered / compiled private units | 313 / 303 | Focused on 14 Mệnh stars; compilation is not applicability or publication |
 | M3 verified in actual gate-closed tests | 17/303 compiled (3 partial) | Simulated adoption is not actual verification |
 | Source passages located | 167/168 | Passage location is not authored/released coverage |
 | Domain decisions adopted | 0 (D-8, D-8a, D-1/D-6, D-3) | #341 made no-signing adoption technically possible, **not** adopted |
 | M5/M6 and Unified V2 | private/unwired | No public synthesis delivery |
 
-These are separate denominators and evidence snapshots, not an additive project-completion percentage. Any future report must state the exact SHA and measurement cohort. The latest #341 QA covered 282 registered backend files across documented local runs; **it was not one clean canonical run**.
+These are separate denominators and evidence snapshots, not an additive project-completion percentage. Any future report must state the exact SHA and measurement cohort. Historical #341 QA covered 282 registered backend files across documented local runs; **it was not one clean canonical run**. Current integrated QA is recorded in [CURRENT_STATUS](CURRENT_STATUS.md).
 
 ## 2. Priority classes
 
@@ -44,7 +44,7 @@ These are separate denominators and evidence snapshots, not an additive project-
 | --- | --- | --- |
 | M0 | **DEFERRED** | None |
 | M1 | **DEFERRED** | None |
-| **M2** | **P0 FIRST**; 0/4 V3 released on main; 1/4 in the open P0 release PR (publishes on merge) | One governed V3 star-in-palace reading on the UI |
+| **M2** | First release merged (#345), **1/4** V3 released | Preserve the governed Vũ Khúc / Thiên Di API/UI flow |
 | **M3** | **P1**; private Mệnh waves exist | 14 major stars at Mệnh, then 11 other palaces, each with truthful applicability and release state |
 | M4 | DONE (engineering scope) | Reuse existing calendar-certainty guard |
 | M5 | LATER | Formations only when backed by released source-bound P2 results |
@@ -78,7 +78,7 @@ These are separate denominators and evidence snapshots, not an additive project-
 
 **Stage 1 — Mệnh (14 major stars):** reuse the 313 authored/303 compiled private units, classify disputed or non-executable items, and resolve only domain choices required by the next independently verified reading (D-8/D-8a first when relevant; D-1/D-6 brightness and D-3 Tứ Hóa only if a selected unit needs them). #341 provides unsigned, pinned decision-record runtime; its canonical adoption pins are still empty. An AI recommendation/proposed JSON never auto-adopts.
 
-**Stage 2 — arbitrary-chart P2/P4:** remove the Ref001-only runtime path with a small tested change. Build exact engine-cast positive, negative, unknown/contested fixtures; track missing witnesses without pretending all 303 units are verified. Re-run actual witness metrics after genuinely accepted domain decisions; simulation counts remain separate.
+**Stage 2 — arbitrary-chart P2/P4:** #344 merged private cross-registry cell evaluation on arbitrary prepared charts. The public executor still compiles only its four candidate scopes from the Ref001 packet; it is not restricted to the Ref001 birth input. Waves remain private. Track missing witnesses without pretending all 303 units are verified. Re-run actual witness metrics after genuinely accepted domain decisions; simulation counts remain separate.
 
 **Stage 3 — remaining 11 palaces:** regenerate the 168-cell evidence ledger and author/review/release by priority of user-visible gaps, not by batch PR count. Each cell tracks `SOURCE_LOCATED / UNIT_AUTHORED / EXECUTABLE / VERIFIED / RELEASED / DISPUTED / UNRESOLVED`. The target is eventually all 168 cells covered truthfully, **not** 168 fabricated releases. Retain explicit uncertainty and school/profile attribution.
 
@@ -160,9 +160,9 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 
 | Metric | Starting point | Target / reporting convention |
 | --- | --- | --- |
-| Visible released V3 contextual readings | **0/4 candidates** | First **1/4**; only count actual `RELEASED` artifact + matching UI |
+| Visible released V3 contextual readings | **1/4 candidates** | Preserve exact released artifact + matching UI; expand source-reviewed coverage |
 | Mệnh major-star coverage | 14 stars with private wave units; public V3 Mệnh coverage not established | Report # stars with ≥1 released applicable Mệnh reading **out of 14** |
-| Authored major-star × palace cells | **27/168** | Grow the numerator by source-authored units, never equate located passage with coverage |
+| Authored major-star × palace cells | **26/168** (version 2 snapshot) | Grow by counted source-authored units; source-limited cells are separate |
 | Compiled / verified M3 wave units | 303/313 compiled; 17/303 verified closed | Report verified under real accepted domain decisions; do not blend simulations |
 | Chart-level useful reading rate | No representative release harness | Test an explicitly defined supported chart sample; share eligible charts with ≥1 released contextual reading |
 | Production readiness | Not ready | Independent of development and public V3 release count |
