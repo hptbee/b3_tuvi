@@ -17,10 +17,13 @@
 //   - A relation component larger than the 512-handle batch bound, more than 8 registries or 2048 units: refused, never truncated.
 //   - Per-chart caching or a public/route surface: results are recomputed per call and carry publication WITHHELD.
 import {inspectPreparedP2Unit, inspectV3Chart, evaluateV3Batch} from './applicability.js';
-import {p2RegistryMembers} from './p2Integration.js';
+import {p2RegistryMembers, p2IntegrationUnits} from './p2Integration.js';
+import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';
+import {getStarById} from '../../../engine/starCatalog.js';
 import {reviewedDigest} from './reviewedPacket.js';
 
 export const CROSS_WAVE_SCHEMA = 'b3.p2-cross-wave-evidence/1';
+export const CROSS_WAVE_CELL_SCHEMA = 'b3.p2-cross-wave-cell/1';
 export const CROSS_WAVE_LIMITS = Object.freeze({registries: 8, units: 2048, batch: 512, edges: 8192});
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const freeze = value => {if (value && typeof value === 'object' && !Object.isFrozen(value)) {Object.values(value).forEach(freeze); Object.freeze(value);} return value;};
@@ -147,6 +150,37 @@ export function evaluateP2CrossWave(registryHandles, chartHandle, {expectedRevis
     }
     return freeze({...head, units, batches: run.batches,
         plan: {stats: plan.stats, crossRegistryEdges: plan.crossRegistryEdges, missingPeers: plan.missingPeers, multiRegistryUnits: plan.multiRegistryUnits, externalCrossWave}});
+}
+/**
+ * One (function palace, star) cell evaluated against the full cross-registry peer context (never a per-cell unit subset).
+ * Units are the registry records anchored to the cell, deduplicated by unitId. calendarCertainty is a caller input (the prepared chart
+ * does not carry it): anything other than exactly 'COMPUTED' yields NOT_EVALUABLE for every unit, never an evaluated result.
+ */
+export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, starId, {calendarCertainty, expectedRevision} = {}) {
+    if (!PALACE_FUNCTION_ORDER.includes(palaceId) || (starId !== null && (typeof starId !== 'string' || !getStarById(starId)))) fail('P2_INVALID_CELL');
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision);
+    const {context} = run;
+    const head = {schemaVersion: CROSS_WAVE_CELL_SCHEMA, valid: run.valid, errors: run.errors,
+        registryIds: run.registries.map(r => r.registryId).sort(), calculationRevision: context.contextId, chartRef: context.chartRef, palaceId, starId};
+    const tail = {method: 'NONE', publication: 'WITHHELD'};
+    if (!run.valid) return freeze({...head, state: 'not_evaluable', units: [], ...tail});
+    const records = new Map(), conflicts = [];
+    for (const handle of registryHandles) {
+        for (const record of p2IntegrationUnits(handle)) {
+            if (record.palaceId !== palaceId || record.starId !== starId) continue;
+            const known = records.get(record.unitId);
+            if (!known) records.set(record.unitId, record);
+            else if (reviewedDigest(known) !== reviewedDigest(record)) conflicts.push({code: 'CROSS_WAVE_CONFLICTING_UNIT_ID', unitId: record.unitId});
+        }
+    }
+    if (conflicts.length) return freeze({...head, valid: false, errors: conflicts, state: 'not_evaluable', units: [], ...tail});
+    const computed = calendarCertainty === 'COMPUTED';
+    const guard = calendarCertainty === undefined ? 'CALENDAR_CERTAINTY_UNKNOWN' : 'CALENDAR_CERTAINTY_NOT_COMPUTED';
+    const units = [...records.values()].sort((a, b) => compare(a.unitId, b.unitId)).map(record => ({...record,
+        applicability: !computed ? {unitId: record.unitId, result: 'NOT_EVALUABLE', errors: [{code: guard}]}
+            : run.results.get(record.unitId) ?? {unitId: record.unitId, result: 'NOT_EVALUABLE', errors: record.executionBlockers.map(code => ({code}))},
+        publication: 'WITHHELD'}));
+    return freeze({...head, state: computed ? 'evaluated' : 'not_evaluable', units, ...tail});
 }
 const byRegistry = (plan, id) => plan.units.find(u => u.unitId === id)?.registryIds ?? [];
 
