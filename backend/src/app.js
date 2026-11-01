@@ -8,6 +8,7 @@ import numerologyRoutes, { numerologyNoStore, numerologyErrorHandler } from './r
 import { createStarRoutes, createSupportingStarRoutes } from './routes/starRoutes.js';
 import { createContextualRoutes } from './routes/contextualRoutes.js';
 import { createV3ReleaseRoutes } from './routes/v3ReleaseRoutes.js';
+import { createV3ChartReadingRoutes } from './routes/v3ChartReadingRoutes.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
@@ -56,6 +57,7 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     app.use('/api/supporting-stars', createSupportingStarRoutes(supportingStarRelease));
     // Contextual publication V1: released contextual candidates that MATCH a server-cast chart (release policy V2).
     app.use('/api/contextual-interpretations', createContextualRoutes(contextualRelease));
+    app.use('/api/released-interpretations/v3/chart', createV3ChartReadingRoutes(v3Release));
     app.use('/api/released-interpretations/v3', createV3ReleaseRoutes(v3Release));
     app.use('/api/interpretations', interpretationRoutes);
     app.use('/api/numerology', numerologyRoutes);

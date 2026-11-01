@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import TuViWorkspace from './TuViWorkspace';
 import { birthFixture, contextualItem, contextualPayload } from '../test/contextualFixtures';
+import {emptyChartReadings} from '../test/chartReadingFixtures';
 
 const chartData = { lunarInfo: null, tuviInfo: { menh: 5, boxes: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, {
   cungName: i === 4 ? 'MỆNH' : i === 0 ? 'TÀI BẠCH' : `CUNG ${i + 1}`, chiName: 'Tí',
@@ -13,6 +14,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 function transport(contextual) {
   vi.stubGlobal('fetch', vi.fn(async (url, options) => {
+    if (url.endsWith('/api/released-interpretations/v3/chart')) return response(emptyChartReadings());
     if (url.endsWith('/api/released-interpretations/v3')) return response({ schema: 'b3.v3-public-interpretations/1', availability: 'none_released', selection: JSON.parse(options.body).selection, interpretations: [] });
     if (url.endsWith('/api/contextual-interpretations')) return response(contextual);
     if (url.endsWith('/api/combinations/match')) return response({ combinations: [] });
@@ -100,6 +102,7 @@ it('never presents a pending or failed contextual request as "nothing exists" fo
   const user = userEvent.setup();
   let finish;
   vi.stubGlobal('fetch', vi.fn((url, options) => {
+    if (url.endsWith('/api/released-interpretations/v3/chart')) return Promise.resolve(response(emptyChartReadings()));
     if (url.endsWith('/api/released-interpretations/v3')) return Promise.resolve(response({ schema: 'b3.v3-public-interpretations/1', availability: 'none_released', selection: JSON.parse(options.body).selection, interpretations: [] }));
     if (url.endsWith('/api/contextual-interpretations')) return new Promise(resolve => { finish = resolve; });
     if (url.endsWith('/api/combinations/match')) return Promise.resolve(response({ combinations: [] }));

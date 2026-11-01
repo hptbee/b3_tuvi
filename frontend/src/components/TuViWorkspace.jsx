@@ -9,11 +9,14 @@ import StructuredAnalysis from './StructuredAnalysis';
 import ChartActions from './ChartActions';
 import { mapAnalysis } from '../tuvi/chartModel';
 import useContextualInterpretations from '../tuvi/useContextualInterpretations';
+import useChartReadings from '../tuvi/useChartReadings';
+import ChartReadings from './ChartReadings';
 
 // Owns cross-panel state so the chart can show formation and time-position data
 // that the side panels fetch. Each panel stays independently usable.
 function TuViWorkspace({ chartData, userInfo }) {
   const contextualByPalace = useContextualInterpretations(chartData, userInfo);
+  const chartReadings = useChartReadings(chartData, userInfo);
   // Analysis depends on the birth input only; the panels re-report when it changes.
   const birth = [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
   const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
@@ -34,6 +37,7 @@ function TuViWorkspace({ chartData, userInfo }) {
   const onTimeFocus = useCallback(id => setTimeSelection(id ? { birth, body: current.body, id } : null), [birth, current.body]);
   const timeFocus = current.status === 'ready' && timeSelection?.birth === birth && timeSelection?.body === current.body
     ? analysis.overlays.find(item => item.id === timeSelection.id) || null : null;
+  const temporalPalace = timeFocus && current.body?.statements.find(item => !item.thanOverlay && String(item.palaceId) === String(timeFocus.palaceId));
   const highlightedId = highlight.chart === chartData ? highlight.id : null;
   const formation = formations.find(item => item.id === highlightedId) || null;
   const onSelectionChange = useCallback(selection => setSelectionContext(previous => {
@@ -49,9 +53,10 @@ function TuViWorkspace({ chartData, userInfo }) {
     <div className="chart-view">
       <ChartActions chartData={chartData} />
       <CalendarNotice calendar={chartData.calendar} />
+      <ChartReadings resource={chartReadings} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} />
       <ChartScroll skipTargetId="chart-more-tools">
         <TuViChart internalPreviewContext={__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' ? { chartData, userInfo } : undefined} lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
-          contextualByPalace={contextualByPalace} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
+          contextualByPalace={contextualByPalace} releasedChartResource={chartReadings} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>

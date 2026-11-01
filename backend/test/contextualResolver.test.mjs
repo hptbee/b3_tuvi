@@ -475,7 +475,10 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     ]);
     assert.ok(reachableFiles(path.join(BACKEND, 'server.js')).has(V3_RUNTIME), 'the actual server reaches the governed V3 gateway');
     const importers = scan(path.join(BACKEND, 'src')).filter(f => /\.m?js$/.test(f) && /\b(?:from|import\s*\()\s*['"][^'"]*v3Runtime\.js['"]/.test(readFileSync(f, 'utf8')));
-    assert.deepEqual(importers.map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), ['src/routes/v3ReleaseRoutes.js'], 'no alternate route or public consumer can import the gateway');
+    // The chart-wide product consumer delegates to the same governed interpreter.
+    // Both routes remain covered by the complete reachable-file checks above.
+    assert.deepEqual(importers.map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), ['src/knowledge/v3Release/v3ChartReadings.js', 'src/routes/v3ReleaseRoutes.js'], 'only the two exact governed public consumers can import the gateway');
+    assert.ok(reachableFiles(path.join(BACKEND, 'src', 'routes', 'v3ChartReadingRoutes.js')).has(V3_RUNTIME), 'chart readings reach the same governed release gateway');
     // Mutation controls use scratch module declarations, not live executable copies or production decisions.
     // The same walk must ignore the reviewed gateway and still detect a direct evaluator import beside it.
     const scratch = mkdtempSync(path.join(BACKEND, '.v3-boundary-'));

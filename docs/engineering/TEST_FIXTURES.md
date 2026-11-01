@@ -1,5 +1,7 @@
 # Phân loại test backend
 
+`productChartReadings.test.mjs`: real engine-cast/public HTTP integration over the existing P2 release contract, with isolated synthetic review approvals only. Existing source-comparative M2 eligible/missing-cohost/calendar-uncertain cases, FD-02 empty/occupied-Mệnh witnesses, pinned modern-decadal age boundary and T01 lunar-year boundary retain their prior evidence classes. Existing M6/Unified V2 positive private evidence cannot authorize public text. These tests create no real review, adoption or release; see [product P3/P4 handoff](PRODUCT_P3_P4_INTEGRATION.md).
+
 `finalUnifiedSecurity.test.mjs`: synthetic adversarial mutations of a real engine-cast private unified DTO. Coherently rehashed source, passage, identity, peer and publication forgeries must still fail capability-bound validation; hostile getters, proxies, cycles, pollution keys and aggregate oversized inputs fail closed. Literal boundary expectations are independent of applicability results. Not a source-authentication, natal golden, owner-adoption or publication test.
 
 `m5P3Security.test.mjs`: synthetic adversarial inputs, coherent digest forgeries, source/peer/profile/qualification mutations, missing/duplicate/cross-chart contexts and static whole-source import isolation against a private capability-based adapter. Real chart inputs are engine casts, not independent natal goldens. No HTTP duplication or source-authority/release adoption.

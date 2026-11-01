@@ -1,7 +1,7 @@
 // Isolated unsigned Git histories only. No actual Owner decision or canonical pin is created.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -131,7 +131,13 @@ test('immutable readers reject paths, symlinks, working edits and unrelated revi
     f.put(recordPath,'working tamper');assert.equal(b.readText(recordPath),f.text);
     for(const p of ['../outside','/etc/passwd','backend\\src','docs//x','docs/./x','docs/../x','']) assert.equal(b.readText(p),null);
     assert.equal(b.readTextAt('f'.repeat(40),D8.docPath),null);
-    symlinkSync('outside',join(f.dir,'link'));f.commit();const rev=f.git('rev-parse','HEAD');f.git('update-ref','refs/remotes/origin/main',rev);assert.equal(f.base(rev).readText('link'),null);
+    // The immutable reader checks Git object modes, not working-tree symlink privileges.
+    // Same portable fixture pattern as scripts/trust/run-at-base.test.mjs.
+    const linkHash=execFileSync('git',['hash-object','-w','--stdin'],{cwd:f.dir,encoding:'utf8',input:'outside'}).trim();
+    f.git('add','.');f.git('update-index','--add','--cacheinfo',`120000,${linkHash},link`);
+    f.git('-c','commit.gpgsign=false','-c','user.name=Synthetic Fixture','-c','user.email=fixture@example.invalid','commit','-qm','SYNTHETIC decision test only');
+    const rev=f.git('rev-parse','HEAD');assert.match(f.git('ls-tree',rev,'link'),/^120000 blob /);
+    f.git('update-ref','refs/remotes/origin/main',rev);assert.equal(f.base(rev).readText('link'),null);
 });
 
 test('replaced or shallow history and invalid base inputs fail closed',t=>{

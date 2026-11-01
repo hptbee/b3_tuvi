@@ -11,6 +11,7 @@ vi.mock('./components/ChartActions', () => ({ default: () => null }));
 // Birth-form transport is isolated here; contextual lifecycle and payload joins
 // are exercised by the dedicated hook/workspace and browser integration tests.
 vi.mock('./tuvi/useContextualInterpretations', () => ({ default: () => ({}) }));
+vi.mock('./tuvi/useChartReadings', () => ({ default: () => ({status:'available',availability:'none_released',palaces:[]}) }));
 
 function start(path = '/la-so') {
   return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
