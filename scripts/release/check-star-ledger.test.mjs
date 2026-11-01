@@ -566,7 +566,8 @@ for (const [index, record] of records.entries()) {
             const ledger = JSON.parse(real.aiLedger);
             ledger.entries.find(e => e.starId === record.starId).aiVerification.push(review.decision);
             const problems = harness({})({[V3_PATHS.aiLedger]: serialize(ledger), [review.path]: review.text}).join('\n');
-            assert.match(problems, /AI review reports are immutable|AI_DECISION_ORDER_INVALID|AI_DUPLICATE_REVIEW/);
+            // One report path per digest: the released record's committed report cannot be replaced by a second review.
+            assert.ok(problems.includes(`${review.path}: modified (AI review reports are immutable)`), problems);
         });
         continue;
     }
