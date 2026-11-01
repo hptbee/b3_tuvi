@@ -23,19 +23,25 @@ async function host(t,release=defaultV3Release){
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
 test('actual artifact returns twelve unavailable palace groups and no private structural claims',async t=>{
- assert.equal(defaultV3Release.releasedCount(),0);
+ assert.equal(defaultV3Release.releasedCount(),7);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
- assert.equal(body.availability,'none_released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
- assert.ok(body.palaces.every(p=>!p.readings.length));
+ // The committed release serves Vu Khuc / Thien Di for this chart and nothing else (Pha Quan is not in Menh here).
+ assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
+ assert.deepEqual(body.palaces.flatMap(p=>p.readings.map(r=>[p.palaceId,r.selection.starId])),[['thien_di','vu_khuc']]);
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
+ // With nothing released the same route still returns twelve unavailable palace groups and no structural claims.
+ const none=await host(t,createV3Interpreter([])),empty=await (await none.post({input})).json();
+ assert.equal(empty.availability,'none_released');assert.deepEqual(empty.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
+ assert.ok(empty.palaces.every(p=>!p.readings.length));assert.equal(normalizeChartReadings(empty).status,'available');
+ assert.equal(empty.synthesis.interpretation,null);assert.equal(empty.formations.interpretation,null);
  for(const bad of [{input,approved:true},{input,chart:{palaces:[]}},{input:{...input,name:'PRIVATE'}},{input:{...input,gender:0}},{input:{...input,year:1959}}])assert.equal((await h.post(bad)).status,400);
  assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
- assert.equal(runtime.releasedCount(),4);const h=await host(t,runtime);
+ assert.equal(runtime.releasedCount(),10);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
@@ -90,8 +96,10 @@ test('existing Unified V2/M6 positives remain evidence, never a substitute for p
  assert.ok(dto.claims.some(c=>c.structural.status==='APPLIES'));
  assert.ok(dto.claims.every(c=>c.axes.releasePermission==='NOT_AUTHORIZED'&&c.interpretation===null));
  const h=await host(t),body=await (await h.post({input})).json();
- assert.equal(body.availability,'none_released');assert.equal(body.synthesis.availability,'withheld');
- assert.doesNotMatch(JSON.stringify(body),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_|APPLIES/);
+ // The committed release publishes only the P2 readings below; Unified claims add nothing to the response.
+ assert.equal(body.availability,'released');assert.equal(body.synthesis.availability,'withheld');
+ assert.deepEqual(body.palaces.flatMap(p=>p.readings.map(r=>[p.palaceId,r.selection.starId])),[['thien_di','vu_khuc']]);
+ assert.doesNotMatch(JSON.stringify(body).replaceAll('"applicability":"APPLIES"',''),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_|APPLIES/);
 });
 test('real temporal API uses the pinned period boundary, preserves unknown/profile isolation and never promotes natal prose',async t=>{
  const h=await host(t,runtime),url=new URL('/api/interpretations/analyze',h.url);

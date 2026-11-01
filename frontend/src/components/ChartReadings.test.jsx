@@ -10,12 +10,12 @@ import {UNVERIFIED_SOURCE_NOTE} from '../tuvi/publicProvenance.js';
 import {normalizeChartReadings} from '../tuvi/chartReadings.js';
 import useChartReadings,{loadChartReadings} from '../tuvi/useChartReadings.js';
 const hold={availability:'withheld',interpretation:null,method:'NONE'};
-const reading=(starId,palace,text)=>({schema:'b3.v3-public-interpretations/1',availability:'released',selection:{starId,palaceId:palace},interpretations:[{
+const reading=(starId,palace,text)=>({schema:'b3.v3-public-interpretations/2',availability:'released',undetermined:false,selection:{starId,palaceId:palace},interpretations:[{
  starId,palace,cohostStarIds:[],polarity:'unfavourable',paragraphs:[text],conditionVi:'SYNTHETIC đầy đủ điều kiện.',exclusionVi:'SYNTHETIC đầy đủ loại trừ.',
  cautionVi:'SYNTHETIC đầy đủ bất lợi và lưu ý.',sourceExplanationVi:'SYNTHETIC diễn giải nguồn.',relationNoticeVi:'SYNTHETIC còn điểm chưa thống nhất.',
  attributionVi:'SYNTHETIC nguồn riêng.',sourceDisclosureVi:UNVERIFIED_SOURCE_NOTE,applicability:'APPLIES',provenance:{sourceAuthentication:'unverified',noteVi:UNVERIFIED_SOURCE_NOTE}
 }]});
-const body=()=>({schema:'b3.v3-public-chart-readings/1',availability:'released',formations:{...hold},synthesis:{...hold},palaces:Object.keys(PALACE_LABELS).map(palaceId=>({palaceId,readings:
+const body=()=>({schema:'b3.v3-public-chart-readings/2',availability:'released',formations:{...hold},synthesis:{...hold},palaces:Object.keys(PALACE_LABELS).map(palaceId=>({palaceId,readings:
  palaceId==='quan_loc'?[reading('tu_vi',palaceId,'SYNTHETIC Quan Lộc adverse paragraph.')]:palaceId==='menh'?[reading('thien_co',palaceId,'SYNTHETIC Mệnh-only paragraph.')]:[]}))});
 const birth={day:10,month:3,year:1993,hour:12,gender:1,name:'NEVER SENT'};
 afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.useRealTimers();});

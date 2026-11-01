@@ -30,7 +30,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
    });request.on('error',reject);request.end(options.body);
   });
  });
- expect(host.realReleased).toBe(0);expect(host.fixtureReleased).toBe(4);
+ expect(host.realReleased).toBe(7);expect(host.fixtureReleased).toBe(10);
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.chart} userInfo={{...host.input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument());

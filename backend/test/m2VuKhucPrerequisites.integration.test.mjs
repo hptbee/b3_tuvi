@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {tokenOf, unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 import {M2_ROOT, M2_SELECTION, m2VuKhucCases} from './fixtures/m2VuKhucFixtures.mjs';
 import {m2SyntheticRelease} from './fixtures/m2VuKhucRuntime.mjs';
-import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGEST} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGEST, V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {readV3Text, V3_PATHS} from '../scripts/buildV3Release.mjs';
 
 async function host(t, runtime) {
@@ -19,11 +20,14 @@ async function host(t, runtime) {
     };
 }
 const privateText = /P2:|v3u-|CSI-v|REL-R-|SCOPE-1|D-8a|MIXED|hồ sơ|đơn vị nguồn|docs[\\/]|ai-reviews|reviewer|reportPath|provenanceEvidence|sourceRevision|contentDigest|QING_IZTRO|七殺破軍同身心不得靜守/u;
-// Literal public /1 contract: do not inherit a producer allowlist expansion.
+// Literal public item contract: do not inherit a producer allowlist expansion.
 const publicFields = ['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi',
     'sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi','applicability','provenance'];
 function publicOnly(dto) {
-    assert.deepEqual(Object.keys(dto).sort(), ['schema','availability','selection','interpretations'].sort());
+    assert.deepEqual(Object.keys(dto).sort(), ['schema','availability','selection','interpretations','undetermined'].sort());
+    assert.equal(dto.schema, 'b3.v3-public-interpretations/2');
+    assert.equal(typeof dto.undetermined, 'boolean');
+    if (dto.undetermined) assert.equal(dto.availability, 'released');
     assert.doesNotMatch(JSON.stringify(dto), privateText);
     for (const item of dto.interpretations) {
         assert.deepEqual(Object.keys(item).sort(), [...publicFields].sort());
@@ -63,8 +67,10 @@ test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only 
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     const artifact = JSON.parse(readV3Text(M2_ROOT, V3_PATHS.artifact));
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest]),
-        [[V3_COMMITTED_RELEASED[0], V3_COMMITTED_RELEASED_DIGEST]]);
-    const released = artifact.candidates.find(c => c.publication === 'released');
+        Object.entries(V3_COMMITTED_RELEASED_DIGESTS));
+    // The M2 pilot (Vu Khuc / Thien Di) is the first committed released record.
+    const released = artifact.candidates.find(c => c.candidateId === V3_COMMITTED_RELEASED[0]);
+    assert.equal(released.contentDigest, V3_COMMITTED_RELEASED_DIGEST);
     const post = await host(t, defaultV3Release);
     for (const f of m2VuKhucCases) {
         const {res, dto} = await post({...f.input, name: 'M2_PRIVATE_NAME_SENTINEL'});
@@ -87,19 +93,52 @@ test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only 
     }
 });
 
-test('M2 candidate keeps ambiguous-match fail-closed behavior with either record order and no predicate execution', async t => {
+test('M2 candidate stays fail-closed for a noncanonical duplicate record in either order (no content from it is served)', async t => {
     const {item} = m2SyntheticRelease(), duplicate = structuredClone(item);
     duplicate.candidateId += '-synthetic-duplicate';
     duplicate.publicContent.paragraphs = ['M2_PRIVATE_DUPLICATE_SENTINEL'];
     for (const items of [[item, duplicate], [duplicate, item]]) {
-        let called = false;
-        const runtime = createV3Interpreter(items, {root: M2_ROOT, executorFactory: () => {called = true; throw Error('ambiguous selection');}});
+        // A stub that would apply to anything: only the noncanonical record identity can stop the response.
+        const runtime = createV3Interpreter(items, {root: M2_ROOT, executorFactory: () => (chart, unitId) => ({unitId, result: 'APPLIES', conventions: []})});
         const post = await host(t, runtime);
         for (const f of [m2VuKhucCases[0], m2VuKhucCases[3]]) {
             const {dto} = await post(f.input);
             assert.equal(dto.availability, 'not_evaluable'); assert.deepEqual(dto.interpretations, []); publicOnly(dto);
             assert.ok(!JSON.stringify(dto).includes('M2_PRIVATE_DUPLICATE_SENTINEL'));
         }
-        assert.equal(called, false);
     }
+});
+
+test('M2 candidate: several canonical authorized records of one selection are each evaluated and served in order (contract /2)', async t => {
+    const {item} = m2SyntheticRelease(), second = structuredClone(item);
+    second.candidateId = tokenOf('P2:vu_khuc:thien_di:9');
+    second.publicContent.paragraphs = ['M2_SECOND_RECORD_SENTINEL'];
+    const idOf = candidate => unitIdOf(candidate.candidateId);
+    const run = async (results, items = [item, second]) => {
+        const runtime = createV3Interpreter(items, {root: M2_ROOT, executorFactory: () => (chart, unitId) => {
+            const result = results[unitId]; return result ? {unitId, ...result} : null;
+        }});
+        const post = await host(t, runtime);
+        return (await post(m2VuKhucCases.find(f => f.availability === 'released').input)).dto;
+    };
+    const applies = {result: 'APPLIES', conventions: []};
+    let dto = await run({[idOf(item)]: applies, [idOf(second)]: applies});
+    assert.equal(dto.availability, 'released'); assert.equal(dto.undetermined, false);
+    assert.deepEqual(dto.interpretations.map(i => i.paragraphs[0] === 'M2_SECOND_RECORD_SENTINEL'), [false, true]);
+    dto = await run({[idOf(item)]: applies, [idOf(second)]: applies}, [second, item]);
+    assert.deepEqual(dto.interpretations.map(i => i.paragraphs[0] === 'M2_SECOND_RECORD_SENTINEL'), [true, false], 'artifact order is kept');
+    dto = await run({[idOf(item)]: applies, [idOf(second)]: {result: 'DOES_NOT_APPLY', conventions: []}});
+    assert.equal(dto.availability, 'released'); assert.equal(dto.undetermined, false); assert.equal(dto.interpretations.length, 1);
+    for (const undeterminedResult of [{result: 'CONTESTED', conventions: []}, {result: 'APPLIES', conventions: ['X']}, null]) {
+        dto = await run({[idOf(item)]: applies, ...(undeterminedResult ? {[idOf(second)]: undeterminedResult} : {})});
+        assert.equal(dto.availability, 'released'); assert.equal(dto.undetermined, true); assert.equal(dto.interpretations.length, 1);
+        assert.ok(!JSON.stringify(dto).includes('M2_SECOND_RECORD_SENTINEL'));
+        dto = await run({[idOf(second)]: applies, ...(undeterminedResult ? {[idOf(item)]: undeterminedResult} : {})}, [item, second]);
+        assert.equal(dto.undetermined, true); assert.deepEqual(dto.interpretations.map(i => i.paragraphs[0]), ['M2_SECOND_RECORD_SENTINEL']);
+    }
+    dto = await run({[idOf(item)]: {result: 'CONTESTED', conventions: []}, [idOf(second)]: {result: 'DOES_NOT_APPLY', conventions: []}});
+    assert.equal(dto.availability, 'not_evaluable'); assert.equal(dto.undetermined, false); assert.deepEqual(dto.interpretations, []);
+    dto = await run({[idOf(item)]: {result: 'DOES_NOT_APPLY', conventions: []}, [idOf(second)]: {result: 'EXCLUDED', conventions: []}});
+    assert.equal(dto.availability, 'no_applicable'); assert.equal(dto.undetermined, false);
+    publicOnly(dto);
 });

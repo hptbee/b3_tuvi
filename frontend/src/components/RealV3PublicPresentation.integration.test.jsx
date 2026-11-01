@@ -13,7 +13,7 @@ beforeAll(async()=>{
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it('server-approved fixture is rendered from real selected star with full adverse conditions/source; the actual pilot release remains withheld',async()=>{
- expect(host.realReleased).toBe(1);expect(host.fixtureReleased).toBe(4);const calls=[];
+ expect(host.realReleased).toBe(7);expect(host.fixtureReleased).toBe(10);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));

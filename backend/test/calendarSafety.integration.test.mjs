@@ -38,7 +38,7 @@ test('HTTP /2 overlays and V3 publication withhold uncertain natal placements wi
         assert.doesNotMatch(JSON.stringify(data), /docs\/|reviewerId|reportPath|aiVerification|provenanceEvidence/u);
         if (f.certainty !== 'COMPUTED') {
             const dto = await post('/api/released-interpretations/v3', {input: f.input, selection: {starId: 'vu_khuc', palaceId: 'thien_di'}});
-            assert.deepEqual(dto, {schema: 'b3.v3-public-interpretations/1', availability: 'not_evaluable', selection: {starId: 'vu_khuc', palaceId: 'thien_di'}, interpretations: []});
+            assert.deepEqual(dto, {schema: 'b3.v3-public-interpretations/2', availability: 'not_evaluable', selection: {starId: 'vu_khuc', palaceId: 'thien_di'}, interpretations: [], undetermined: false});
         }
     }
     assert.equal(executed, 0);

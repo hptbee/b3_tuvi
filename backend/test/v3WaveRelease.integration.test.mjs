@@ -1,0 +1,165 @@
+// Pha Quan x Menh wave release (contract /2) against the REAL committed runtime and the real HTTP routes.
+// No synthetic approvals: every expectation is a real engine cast served through the committed artifact.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createApp} from '../src/app.js';
+import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
+import {tokenOf, WAVE_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
+import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
+import {loadP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
+import {evaluateP2CrossWaveCell} from '../src/knowledge/semantics/interpretationV3/crossWave.js';
+import {prepareV3Chart} from '../src/knowledge/semantics/interpretationV3/applicability.js';
+import {castLocalChart, LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import {hourBranchIndex} from '../src/engine/hourBranch.js';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const artifact = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
+const SELECTION = Object.freeze({starId: 'pha_quan', palaceId: 'menh'});
+const unit = n => `P2M3:pha_quan:menh:${n}`;
+const candidate = id => artifact.candidates.find(c => c.candidateId === tokenOf(unit(id)));
+const input = (day, month, year, hour, gender) => ({day, month, year, hour, gender});
+// [input, availability, undetermined, served unit suffixes in artifact order]
+const CASES = Object.freeze([
+    ['04a only', input(17, 11, 1995, 18, -1), 'released', false, ['04a']],
+    ['04a then 07', input(22, 11, 1996, 20, -1), 'released', false, ['04a', '07']],
+    ['05 then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['05', '10a']],
+    ['10a then 12', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '12']],
+    ['14 with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'released', true, ['14']],
+    ['10a with contested 05 (unreleased Van Khuc peer)', input(12, 9, 1974, 16, 1), 'released', true, ['10a']],
+    ['only convention-dependent 04a', input(21, 8, 1993, 17, 1), 'not_evaluable', false, []],
+    ['Pha Quan not in Menh', input(10, 3, 1993, 12, 1), 'no_applicable', false, []],
+    ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
+]);
+const servedItem = id => {const c = candidate(id); return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};};
+const digests = [...Object.values(V3_COMMITTED_RELEASED_DIGESTS), ...artifact.candidates.map(c => c.contentDigest).filter(Boolean)];
+const PRIVATE = /P2M3|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
+const BIRTH_FIELDS = /"(?:day|month|year|hour|gender|input|name)"\s*:/u;
+
+async function host(t) {
+    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    await new Promise((resolve, reject) => {server.once('listening', resolve); server.once('error', reject);});
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const base = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;
+    const post = async (path, body) => {
+        const res = await fetch(base + path, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+        assert.equal(res.status, 200); assert.equal(res.headers.get('cache-control'), 'no-store');
+        const text = await res.text();
+        return {text, body: JSON.parse(text)};
+    };
+    return {post};
+}
+const privacy = (text, label) => {
+    assert.doesNotMatch(text, PRIVATE, label);
+    assert.doesNotMatch(text, BIRTH_FIELDS, label);
+    for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
+};
+
+test('committed artifact: ten records, seven released (Vu Khuc / Thien Di + the six Pha Quan x Menh units), three withheld', () => {
+    assert.equal(artifact.candidates.length, 10);
+    assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
+    assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, 3);
+    assert.equal(defaultV3Release.releasedCount(), 7);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id.split(':')[3]).publication, 'released', id);
+});
+
+test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
+    const h = await host(t);
+    for (const [label, birth, availability, undetermined, served] of CASES) {
+        const {text, body} = await h.post('', {input: birth, selection: SELECTION});
+        assert.deepEqual(Object.keys(body).sort(), ['availability', 'interpretations', 'schema', 'selection', 'undetermined'], label);
+        assert.equal(body.schema, 'b3.v3-public-interpretations/2', label);
+        assert.equal(body.availability, availability, label);
+        assert.equal(body.undetermined, undetermined, label);
+        assert.deepEqual(body.selection, SELECTION, label);
+        assert.equal(body.interpretations.length, served.length, label);
+        body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(served[i]), `${label}: item ${i}`));
+        privacy(text, label);
+    }
+});
+
+test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
+    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    await new Promise(resolve => server.once('listening', resolve));
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const url = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;
+    for (const extra of [{unitId: unit('05')}, {chart: {}}, {registry: {}}, {undetermined: true}]) {
+        const res = await fetch(url, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({input: CASES[1][1], selection: SELECTION, ...extra})});
+        assert.equal(res.status, 400); privacy(await res.text(), JSON.stringify(extra));
+    }
+    // The same committed records served directly prove the executor is not entered for an uncertain calendar.
+    let prepared = 0, executed = 0;
+    const real = createPublishedP2Executor(root);
+    const spy = createV3Interpreter(artifact.candidates.filter(c => c.publication === 'released'), {
+        root, executorFactory: () => {prepared++; return (...args) => {executed++; return real(...args);};}});
+    const uncertain = spy.interpret({...CASES[8][1], name: ''}, SELECTION);
+    assert.equal(uncertain.availability, 'not_evaluable'); assert.equal(uncertain.undetermined, false); assert.deepEqual(uncertain.interpretations, []);
+    assert.deepEqual([prepared, executed], [0, 0]);
+    // Parity: the same committed records served through the spy equal the default runtime on a certain chart.
+    const certain = CASES[1][1];
+    assert.deepEqual(spy.interpret({...certain, name: ''}, SELECTION), defaultV3Release.interpret({...certain, name: ''}, SELECTION));
+    assert.ok(executed >= 1);
+});
+
+test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the same items as the single selection', async t => {
+    const h = await host(t);
+    const birth = CASES[1][1];
+    const single = (await h.post('', {input: birth, selection: SELECTION})).body;
+    const {text, body} = await h.post('/chart', {input: birth});
+    assert.equal(body.schema, 'b3.v3-public-chart-readings/2');
+    assert.equal(body.availability, 'released');
+    const menh = body.palaces.find(p => p.palaceId === 'menh');
+    const reading = menh.readings.find(r => r.selection.starId === 'pha_quan');
+    assert.ok(reading, 'Pha Quan reading under Menh');
+    assert.deepEqual(reading, single);
+    assert.equal(reading.interpretations.length, 2);
+    reading.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(['04a', '07'][i])));
+    assert.equal(reading.undetermined, false);
+    assert.equal(body.synthesis.interpretation, null); assert.equal(body.formations.interpretation, null);
+    privacy(text, 'chart readings');
+    // Every reading anywhere in the chart is the single-selection answer for that star and palace.
+    for (const palace of body.palaces) for (const r of palace.readings) {
+        assert.equal(r.selection.palaceId, palace.palaceId);
+        assert.deepEqual(r, (await h.post('', {input: birth, selection: r.selection})).body);
+    }
+});
+
+test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
+    const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
+    const units = JSON.parse(fs.readFileSync(new URL('../../docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json', import.meta.url), 'utf8')).units;
+    const casts = new Map();
+    const add = cast => casts.set(JSON.stringify([cast.day, cast.month, cast.year, cast.hour, cast.gender]), input(cast.day, cast.month, cast.year, cast.hour, cast.gender));
+    for (const id of WAVE_UNIT_IDS) for (const w of units.find(u => u.unitId === id).witnesses) add(w.cast);
+    for (const [, birth] of CASES) add(birth);
+    assert.ok(casts.size >= 20);
+    const execute = createPublishedP2Executor(root);
+    let compared = 0, skipped = 0;
+    for (const birth of casts.values()) {
+        const local = castLocalChart(birth);
+        if (local.calendar.certainty !== 'COMPUTED') {skipped++; continue;}
+        const handle = prepareV3Chart(local.normalizedChart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(birth.hour)}).handle;
+        const cell = evaluateP2CrossWaveCell(registries, handle, SELECTION.palaceId, SELECTION.starId, {calendarCertainty: 'COMPUTED'});
+        assert.equal(cell.valid, true); assert.equal(cell.state, 'evaluated');
+        const chart = normalizedChartOf({...birth, name: ''});
+        assert.ok(chart?.ok, JSON.stringify(birth));
+        for (const id of WAVE_UNIT_IDS) {
+            const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id), label = `${JSON.stringify(birth)} ${id}`;
+            assert.ok(row, label);
+            assert.equal(row.unitId, id, label);
+            assert.equal(row.result, expected.result, label);
+            assert.deepEqual(row.conventions, expected.conventions, label);
+            assert.deepEqual(row.peers, expected.peers, label);
+            assert.deepEqual(row, expected, `${label}: the full applicability row`);
+            compared++;
+        }
+    }
+    assert.ok(compared >= 6 * 15, `compared ${compared} rows (skipped ${skipped} uncertain casts)`);
+    // The uncertain-calendar case is skipped here because the runtime never executes it; the cross-wave guard agrees.
+    const uncertain = castLocalChart(CASES[8][1]);
+    assert.notEqual(uncertain.calendar.certainty, 'COMPUTED');
+    assert.ok(skipped >= 1);
+});

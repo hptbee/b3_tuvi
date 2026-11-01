@@ -27,6 +27,27 @@ it('client sends selected birth inputs as POST only with no-store/omit and enfor
  const [url,options]=fetcher.mock.calls[0];expect(url).toMatch(/\/api\/released-interpretations\/v3$/);expect(options).toMatchObject({method:'POST',cache:'no-store',credentials:'omit',redirect:'error'});expect(JSON.parse(options.body)).toEqual({input:birth,selection});
  const over=vi.fn(async()=>new Response('x'.repeat(65537)));expect((await loadV3PublicInterpretations(birth,selection,{fetcher:over})).status).toBe('unavailable');
 });
+const second=()=>({...item(),paragraphs:['SYN_F3_FIXTURE_ONLY: đoạn thứ hai, giữ nguyên sắc thái.'],conditionVi:'SYN Điều kiện của lời luận thứ hai.'});
+it('contract /2 accepts several released items in order and undetermined only beside a released item',()=>{
+ const two=normalizeV3PublicInterpretations(payload('released',[item(),second()]),selection);
+ expect(two.status).toBe('available');expect(two.undetermined).toBe(false);
+ expect(two.interpretations.map(c=>c.paragraphs[0])).toEqual([item().paragraphs[0],second().paragraphs[0]]);
+ const reversed=normalizeV3PublicInterpretations(payload('released',[second(),item()]),selection);
+ expect(reversed.interpretations.map(c=>c.paragraphs[0])).toEqual([second().paragraphs[0],item().paragraphs[0]]);
+ const open=normalizeV3PublicInterpretations(payload('released',[item()],true),selection);
+ expect(open.status).toBe('available');expect(open.undetermined).toBe(true);expect(open.interpretations).toHaveLength(1);
+ expect(normalizeV3PublicInterpretations(payload('released',[item(),second()],true),selection).undetermined).toBe(true);
+ // The same item twice is still a malformed response.
+ expect(normalizeV3PublicInterpretations(payload('released',[item(),item()]),selection).status).toBe('invalid_response');
+});
+it('contract /2 rejects undetermined without a released item, a missing or non-boolean flag and the old /1 schema',()=>{
+ for(const availability of ['none_released','no_applicable','not_evaluable'])expect(normalizeV3PublicInterpretations(payload(availability,[],true),selection).status).toBe('invalid_response');
+ const missing=payload();delete missing.undetermined;expect(normalizeV3PublicInterpretations(missing,selection).status).toBe('invalid_response');
+ for(const value of [undefined,null,0,1,'false','true',[],{}]){const d=payload();d.undetermined=value;expect(normalizeV3PublicInterpretations(d,selection).status).toBe('invalid_response');}
+ const old=payload();old.schema='b3.v3-public-interpretations/1';expect(normalizeV3PublicInterpretations(old,selection).status).toBe('invalid_response');
+ const oldShape=payload();oldShape.schema='b3.v3-public-interpretations/1';delete oldShape.undetermined;expect(normalizeV3PublicInterpretations(oldShape,selection).status).toBe('invalid_response');
+ const extra=payload();extra.reviewer='x';expect(normalizeV3PublicInterpretations(extra,selection).status).toBe('invalid_response');
+});
 it('abort and eight-second deadline terminate public reads, with no raw response fallback',async()=>{
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');
  vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(8001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}

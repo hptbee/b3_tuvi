@@ -352,12 +352,14 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 
 ## 15. Released V3 interpretations (`POST /api/released-interpretations/v3`)
 
-The additive `b3.v3-public-interpretations/1` contract accepts validated natal
+The additive `b3.v3-public-interpretations/2` contract accepts validated natal
 `input` plus canonical selected `{starId, palaceId}`. The server casts the chart,
 checks current policy/3 release permission for the exact V3 family/digest and
-executes existing source-pinned V3 applicability/Rule E independently. All real
-V3 content is currently WITHHELD; the normal response is `none_released` with
-empty `interpretations`. A general-star release grants no placement permission.
+executes existing source-pinned V3 applicability/Rule E independently. Only
+records whose AI editorial verification is recorded for their exact digest are
+served; every other record stays WITHHELD. A selection may carry several released
+items plus a boolean `undetermined` ([INTERPRETATION_F_PUBLIC_GATEWAY](INTERPRETATION_F_PUBLIC_GATEWAY.md),
+version 2). A general-star release grants no placement permission.
 
 Public payloads carry only approved Vietnamese presentation and public identities;
 no private unit/digest/path/reviewer, research batch or unpublished peer is exposed.

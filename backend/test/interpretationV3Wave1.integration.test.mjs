@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {createApp} from '../src/app.js';
 import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
 import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
@@ -9,10 +10,13 @@ import {prepareV3Chart,evaluateV3Batch} from '../src/knowledge/semantics/interpr
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {V3_COMMITTED_RELEASED,releasedIdsOf} from './fixtures/v3CommittedRelease.mjs';
+import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 
 const wave=loadP2Wave1(fileURLToPath(new URL('../../',import.meta.url)));
 test('Wave1 private positive and negative real charts never authorize public release or expose source data',async t=>{
     const source=wave.sources.contexts[0].packet.units.find(u=>u.unitId==='P2M3:pha_quan:menh:05');
+    const {artifact}=deriveV3Release(readV3Inputs());
+    const released=artifact.candidates.filter(c=>c.publication==='released');
     const server=createApp({publicRateLimit:{maxRequests:1000}}).listen(0,'127.0.0.1');
     await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
     t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -26,13 +30,19 @@ test('Wave1 private positive and negative real charts never authorize public rel
         const post=body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
         const res=await post(request),dto=await res.json();
         assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
-        // The only committed release is a different star/palace, so a Menh selection has no applicable record.
-        assert.equal(dto.availability,'no_applicable');assert.deepEqual(dto.interpretations,[]);
-        assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection']);
-        assert.doesNotMatch(JSON.stringify(dto),/P2M3:|M3:menh:|WAVE1_PRIVATE_NAME|reviewer|condition|sourceRevision|斗|軍|NO_MATCH/);
+        // Pha Quan / Menh now has committed released records (contract /2). The private witness never widens them:
+        // only committed records whose own unit applies are served, each exactly as the artifact publishes it.
+        const served=dto.interpretations.map(item=>released.find(c=>isDeepStrictEqual({...c.publicContent,applicability:'APPLIES',provenance:c.provenance},item))?.candidateId);
+        assert.ok(served.every(Boolean),'every served item is a committed released record, unchanged');
+        assert.equal(dto.availability,served.length?'released':'no_applicable');
+        assert.equal(served.includes(tokenOf(source.unitId)),w.expected==='APPLIES','the Wave1 unit is served exactly when its own predicate applies');
+        assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection','undetermined']);
+        assert.equal(dto.schema,'b3.v3-public-interpretations/2');
+        const privateBody=JSON.stringify({...dto,interpretations:[]});
+        assert.doesNotMatch(JSON.stringify(dto),/P2M3:|M3:menh:|WAVE1_PRIVATE_NAME|reviewer|sourceRevision|NO_MATCH|v3u-|contentDigest/);
+        assert.doesNotMatch(privateBody,/condition|斗|軍/);
         assert.equal((await post({...request,unitId:source.unitId,registry:{kind:'p2-integration-registry'}})).status,400);
     }
     assert.equal((await fetch(url.replace('/released-interpretations/v3','/wave1-source-units'))).status,404);
-    const {artifact}=deriveV3Release(readV3Inputs());
-    assert.equal(artifact.candidates.length,4);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
+    assert.equal(artifact.candidates.length,10);assert.deepEqual(releasedIdsOf(artifact),[...V3_COMMITTED_RELEASED]);
 });

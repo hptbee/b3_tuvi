@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
-import {PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
+import {REF001_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet,V3_SOURCE_PATHS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
@@ -16,7 +16,7 @@ import {recordReview} from '../../scripts/release/record-ai-review.mjs';
 import {compareAiLedgers,compareRevisionFiles,headRegistries} from '../../scripts/release/check-star-ledger.mjs';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {aiFixtureTexts,fixtureReview} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGEST} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED,V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 const NOW=Date.parse('2026-10-27T00:00:00Z');
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const real=readV3Inputs(V3_LIBRARY,root),record=JSON.parse(real.packet).records[0];
@@ -33,7 +33,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
  // Exactly the committed release is released; every other record is withheld with no decision.
  assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);
- assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGEST]:{candidateId,publication:'withheld'}));
+ assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
@@ -81,6 +81,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
+ // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
+ for(const ref of JSON.parse(read(V3_SOURCE_PATHS.waveCohort)).sources)put(ref.path,read(ref.path));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
@@ -103,21 +105,36 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
 test('cohort identities bind frozen source, exact clauses, editorial and independent decisions',()=>{
  const records=JSON.parse(real.packet).records;
  assert.equal(records[0].contentDigest,'f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1');
- for(const r of records.slice(1)){
-  assert.equal(unitIdOf(r.starId),r.definition.unitId);assert.equal(r.definition.exclusion,null);
+ const ref001=records.slice(1,REF001_UNIT_IDS.length),wave=records.slice(REF001_UNIT_IDS.length);
+ assert.equal(wave.length,WAVE_UNIT_IDS.length);
+ for(const r of [...ref001,...wave]){
+  assert.equal(unitIdOf(r.starId),r.definition.unitId);
+  if(ref001.includes(r))assert.equal(r.definition.exclusion,null);
   assert.equal(buildBundle('v3',r.starId,{root}).contentDigest,r.contentDigest);
-  // A cohort record carries the authored statement map; a revised record carries its per-field revision map.
-  const map=r.editorialDefinition.revision?r.editorialDefinition.sentenceMap:r.editorialDefinition.sentenceMap.fields;assert.equal(map.length,8);
+  // A P6 cohort record carries the authored statement map object; a wave record carries its field array; a revised record its per-field revision map.
+  const sm=r.editorialDefinition.sentenceMap,map=r.editorialDefinition.revision||Array.isArray(sm)?sm:sm.fields;assert.equal(map.length,8);
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
   assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
-  for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong']){
-   const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId);mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
+  let effective=0;
+  for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId='menh',d=>d.anchors.cohostStarIds=[],d=>d.attributes.valence='FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong',d=>d.clause+='X']){
+   const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId),before=item.contentDigest;mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));
+   // A mutation that leaves the exact definition unchanged (e.g. empty cohost list already empty) changes nothing and stays eligible.
+   if(item.contentDigest===before)continue;effective++;
    assert.equal(v3AiReleaseEvaluator.evaluate({...x,packet:JSON.stringify(p),now:NOW}).records.find(v=>v.starId===r.starId).eligible,false);
   }
+  assert.ok(effective>=3,`${r.starId}: effective mutations`);
  }
  const sources=JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json'));
- const cited=new Set(records.slice(1).flatMap(r=>r.definition.lineage.sourceRefs.map(ref=>ref.id)));
+ const cited=new Set(ref001.flatMap(r=>r.definition.lineage.sourceRefs.map(ref=>ref.id)));
  for(const ref of sources.filter(ref=>cited.has(ref.id))){
+  for(const replacement of [undefined,read(ref.path)+'tampered']){
+   let called=false;const result=deriveV3Packet(p=>{if(p===ref.path){called=true;return replacement;}return read(p);});
+   assert.ok(called,ref.id);assert.equal(result.problem,'V3_SOURCE_OR_DEFINITION_INVALID',ref.id);
+  }
+ }
+ // Wave records: every span cited by the wave cohort must still verify byte for byte, or derivation fails closed.
+ const waveSources=JSON.parse(read(V3_SOURCE_PATHS.waveCohort)).sources;
+ for(const ref of waveSources){
   for(const replacement of [undefined,read(ref.path)+'tampered']){
    let called=false;const result=deriveV3Packet(p=>{if(p===ref.path){called=true;return replacement;}return read(p);});
    assert.ok(called,ref.id);assert.equal(result.problem,'V3_SOURCE_OR_DEFINITION_INVALID',ref.id);
