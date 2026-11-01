@@ -2,10 +2,15 @@
 // Deterministic 168-cell coverage ledger, version 5 (same builder as versions 2 to 4) (MASTER_ROADMAP M3 Stage 3 groundwork). Research only: it copies recorded
 // states from committed artifacts and the committed runtime observation; it never writes, infers or summarises a meaning.
 //   node docs/knowledge/research/v3-p2-cell-coverage-ledger-v5/build-ledger.mjs [--check]
-//   (no flag)  regenerate cell-ledger.generated.json and summary.generated.json and refresh input pins
-//   --check    exit 1 when an input pin changed or a committed generated file differs from a fresh build
+//   (no flag)  build from the working-tree inputs, regenerate cell-ledger.generated.json and summary.generated.json and refresh
+//              input pins (the Git blob id and LF SHA-256 of each input)
+//   --check    rebuild from the pinned Git blobs, not the live inputs, and exit 1 when a pinned blob is missing, does not match
+//              its LF SHA-256, was never committed at its path in a commit reachable from HEAD, or a committed generated file
+//              differs from the fresh build. The packet is a point-in-time snapshot: a later change to a live input (a later
+//              release) does not make it stale, and a pin can only name content that was really committed at that path.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { listCatalogStars } from '../../../../backend/src/engine/starCatalog.js';
@@ -25,13 +30,42 @@ export const MAJOR_STARS = Object.freeze(listCatalogStars().filter((s) => s.cate
 export const PALACES = Object.freeze([...PALACE_FUNCTION_ORDER]);
 export const STATE_ORDER = Object.freeze(['RELEASED', 'VERIFIED', 'COMPILED', 'AUTHORED', 'SOURCE_LIMITED', 'NO_UNIT']);
 const bump = (m, k, n = 1) => { m[k] = (m[k] ?? 0) + n; };
+export const INPUT_KEYS = Object.freeze(['previousLedger', 'menhCoverageObservation', 'v3Release', 'contextualRelease']);
+const OID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
+const git = (args) => execFileSync('git', args, { cwd: fileURLToPath(ROOT), stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+// The id of the blob Git stores for a working-tree file (clean filters applied); no object is written.
+export const gitBlobOf = (p) => git(['hash-object', `--path=${p}`, '--', p]).toString('utf8').trim();
+export const gitBlobText = (oid) => git(['cat-file', 'blob', oid]).toString('utf8').replace(/\r\n/g, '\n');
+// True when some commit reachable from HEAD added exactly this blob at this path (merge commits are diffed per parent).
+export const committedAt = (oid, p) => git(['log', '-1', '-m', '--format=%H', `--find-object=${oid}`, 'HEAD', '--', p]).toString('utf8').trim() !== '';
 
-export function loadInputs(read = readJson) {
-    const method = read(METHOD), i = method.inputs;
-    return { method, previous: read(i.previousLedger), menh: read(i.menhCoverageObservation), v3: read(i.v3Release), ctx: read(i.contextualRelease) };
+const fromTexts = (method, t) => ({ method, previous: JSON.parse(t.previousLedger), menh: JSON.parse(t.menhCoverageObservation),
+    v3: JSON.parse(t.v3Release), ctx: JSON.parse(t.contextualRelease) });
+// Working-tree inputs: used only to build (regenerate) the packet.
+export function loadInputs(read = readJson, text = lfText) {
+    const method = read(METHOD);
+    return fromTexts(method, Object.fromEntries(INPUT_KEYS.map((k) => [k, text(method.inputs[k])])));
 }
-export function inputPins(method, text = lfText) {
-    return Object.fromEntries(Object.entries(method.inputs).map(([k, p]) => [k, { path: p, lfSha256: sha256(text(p)) }]));
+export function inputPins(method, text = lfText, blobOf = gitBlobOf) {
+    return Object.fromEntries(Object.entries(method.inputs).map(([k, p]) => [k, { path: p, gitBlob: blobOf(p), lfSha256: sha256(text(p)) }]));
+}
+// The pinned snapshot: each input read from the Git object named by its pin, checked against the pin and its commit history.
+export function pinnedInputs({ read = readJson, blobText = gitBlobText, committed = committedAt } = {}) {
+    const problems = [], method = read(METHOD), texts = {};
+    let pins; try { pins = read(PINS); } catch { pins = null; }
+    if (!pins || typeof pins !== 'object' || Array.isArray(pins)) return { problems: [`missing input pins: ${PINS}`] };
+    if (JSON.stringify(Object.keys(method.inputs).sort()) !== JSON.stringify([...INPUT_KEYS].sort())) problems.push('method inputs are not the ledger input keys');
+    if (JSON.stringify(Object.keys(pins).sort()) !== JSON.stringify(Object.keys(method.inputs).sort())) problems.push('input pins do not name exactly the method inputs');
+    for (const [k, p] of Object.entries(method.inputs)) {
+        const pin = pins[k];
+        if (pin?.path !== p || !OID.test(pin?.gitBlob ?? '') || !/^[0-9a-f]{64}$/.test(pin?.lfSha256 ?? '')) { problems.push(`input pin malformed: ${k}`); continue; }
+        let t; try { t = blobText(pin.gitBlob); } catch { problems.push(`pinned input blob is not in the repository: ${k} ${pin.gitBlob}`); continue; }
+        if (sha256(t) !== pin.lfSha256) { problems.push(`input pin changed: ${k} ${p}`); continue; }
+        let ok; try { ok = committed(pin.gitBlob, p); } catch { ok = false; }
+        if (!ok) { problems.push(`pinned input blob was never committed at its path in HEAD history: ${k} ${p}`); continue; }
+        texts[k] = t;
+    }
+    return problems.length ? { problems } : { problems, inputs: fromTexts(method, texts) };
 }
 
 export function build({ method, previous, menh, v3, ctx }) {
@@ -74,10 +108,9 @@ export function build({ method, previous, menh, v3, ctx }) {
     return { ledger, summary };
 }
 
-export function check(read = readJson, text = lfText) {
-    const problems = [], inputs = loadInputs(read), pins = inputPins(inputs.method, text);
-    let committed; try { committed = read(PINS); } catch { committed = null; }
-    for (const [k, v] of Object.entries(pins)) if (committed?.[k]?.lfSha256 !== v.lfSha256) problems.push(`input pin changed: ${k} ${v.path}`);
+export function check({ read = readJson, text = lfText, blobText = gitBlobText, committed = committedAt } = {}) {
+    const { problems, inputs } = pinnedInputs({ read, blobText, committed });
+    if (!inputs) return problems;
     const { ledger, summary } = build(inputs);
     for (const [p, v] of [[LEDGER, ledger], [SUMMARY, summary]]) { let t; try { t = text(p); } catch { t = null; } if (t !== serialize(v)) problems.push(`stale generated file: ${p}`); }
     return problems;
