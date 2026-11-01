@@ -47,7 +47,9 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    executor??=executorFactory(root);
+    // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
+    // once) instead of re-loading every pinned wave source on each request.
+    if(!executor){try{executor=executorFactory(root);}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
