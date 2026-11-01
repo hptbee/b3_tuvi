@@ -40,7 +40,7 @@ function relationRoles(relations) {
  * Natal chart grid plus structural palace details. `analysis` (mapAnalysis) and
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
-function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT }) {
+function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChart = null, userInfo, calendar = null, analysis = null, analysisStatus = 'idle', formations = [], formationsStatus = 'ready', formation = null, onClearFormation, timeFocus = null, onClearTimeFocus, onSelectionChange, onHighlightFormation, navigation = null, contextualByPalace = NO_CONTEXT, releasedChartResource = null }) {
     const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [interaction, dispatch] = useReducer(chartInteractionReducer, INITIAL_INTERACTION);
@@ -229,7 +229,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" onClick={selectWholeChart}>Về tổng quan</button>
                     {current.starKey && <button type="button" onClick={() => selectStar(current.palaceId,null)}>Về cung</button>}
                 </nav>}
-                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace} committedBirth={userInfo} committedChart={chart}
+                {current.starKey ? <StarQuickView star={selectedPalace.stars.find(star => star.key === current.starKey)} palace={selectedPalace} contextualByPalace={contextualByPalace} committedBirth={userInfo} committedChart={chart} releasedChartResource={releasedChartResource}
                     formations={formationsStatus === 'ready' ? formations : []} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
                     : <PalaceDetails key={current.palaceId} contextualByPalace={contextualByPalace} chart={chart} palaceId={current.palaceId} analysis={analysis} analysisStatus={analysisStatus}
                         formations={formations} formationsStatus={formationsStatus} onNavigate={select} onSelectStar={selectStar}

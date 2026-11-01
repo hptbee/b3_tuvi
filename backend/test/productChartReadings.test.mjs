@@ -1,0 +1,122 @@
+// Real server casts + existing source predicates. Approval records are isolated synthetic test fixtures only.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createApp} from '../src/app.js';
+import {PALACE_FUNCTION_ORDER} from '../src/engine/palaceCatalog.js';
+import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {normalizeChartReadings} from '../../frontend/src/tuvi/chartReadings.js';
+import {loadM5P3Adapter,prepareM5P3Chart,evaluateM5ForP3,projectM5P3Evidence} from '../src/knowledge/semantics/m5P3Adapter/index.js';
+import {committed} from './helpers/m6Fixtures.mjs';
+import {prepareTemporalNatal,buildTemporalContext} from '../src/knowledge/semantics/interpretationV3/temporalContext.js';
+import {buildTemporalClauseReadiness} from '../src/knowledge/semantics/interpretationV3/temporalClauseReadiness.js';
+import * as unified from '../private/unifiedEvidenceV2/index.js';
+const input={day:10,month:3,year:1993,hour:12,gender:1},now=Date.parse('2026-10-27T00:00:00Z');
+const data=readV3Inputs(),fixture=aiFixtureTexts(V3_LIBRARY,data.packet,{approve:V3_RECORD_IDS});
+const runtime=createV3ReleaseRuntime(fixture,JSON.stringify(deriveV3Release(fixture,{now}).artifact),{now});
+async function host(t,release=defaultV3Release){
+ const server=createApp({v3Release:release,publicRateLimit:{maxRequests:100}}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
+ return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
+}
+test('actual artifact returns twelve unavailable palace groups and no private structural claims',async t=>{
+ assert.equal(defaultV3Release.releasedCount(),0);
+ const h=await host(t),r=await h.post({input}),body=await r.json();
+ assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
+ assert.equal(body.availability,'none_released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
+ assert.ok(body.palaces.every(p=>!p.readings.length));
+ assert.equal(normalizeChartReadings(body).status,'available');
+ assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
+ assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
+ for(const bad of [{input,approved:true},{input,chart:{palaces:[]}},{input:{...input,name:'PRIVATE'}},{input:{...input,gender:0}},{input:{...input,year:1959}}])assert.equal((await h.post(bad)).status,400);
+ assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
+});
+test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
+ assert.equal(runtime.releasedCount(),4);const h=await host(t,runtime);
+ for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
+  const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
+  for(const p of body.palaces)for(const reading of p.readings){
+   assert.equal(reading.selection.palaceId,p.palaceId);
+   assert.deepEqual(reading,runtime.interpret(birth,reading.selection));
+   const c=reading.interpretations[0];assert.ok(c.paragraphs.length);assert.ok(c.cautionVi);assert.ok(c.conditionVi);assert.ok(c.exclusionVi);
+  }
+  assert.equal(body.synthesis.method,'NONE');assert.equal(body.synthesis.interpretation,null);
+ }
+ const body=await (await h.post({input})).json();
+ assert.ok(body.palaces.find(p=>p.palaceId==='thien_di').readings.some(r=>r.selection.starId==='vu_khuc'));
+ assert.ok(body.palaces.find(p=>p.palaceId==='phuc_duc').readings.some(r=>r.selection.starId==='tham_lang'));
+ assert.equal(body.palaces.find(p=>p.palaceId==='menh').readings.length,0);
+ // Existing source-comparative M2 uncertainty witness: placement matches but calendar does not authorize applicability.
+ const uncertain=await (await h.post({input:{day:7,month:7,year:1967,hour:18,gender:1}})).json();
+ assert.equal(uncertain.availability,'not_evaluable');assert.ok(uncertain.palaces.every(p=>!p.readings.length));
+ const negative=await (await h.post({input:{day:1,month:3,year:1993,hour:22,gender:1}})).json();
+ assert.ok(!negative.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId==='vu_khuc'));
+ const forged=structuredClone(body);forged.synthesis={availability:'released',interpretation:'SYNTHETIC FORGED CONCLUSION',method:'score'};
+ assert.equal(normalizeChartReadings(forged).status,'invalid_response');
+ const misplaced=structuredClone(body);misplaced.palaces[0].readings=misplaced.palaces.find(p=>p.palaceId==='thien_di').readings;
+ assert.equal(normalizeChartReadings(misplaced).status,'invalid_response');
+});
+test('literal FD-02 real-cast witnesses stay private even for structural positives; no D2/D4/D5 grant is inferred',async t=>{
+ const adapter=loadM5P3Adapter(),h=await host(t,runtime);
+ for(const [month,hour,status] of [[5,12,'APPLIES'],[1,0,'DOES_NOT_APPLY']]){
+  const birth={day:15,month,year:1984,hour,gender:1},f=committed(birth),chart=prepareM5P3Chart(f.request);
+  const menh=f.cast.normalizedChart.palaces.find(p=>p.functionId==='menh');
+  assert.equal(menh.stars.some(s=>s.category==='chinh_tinh'),status!=='APPLIES');
+  const record=projectM5P3Evidence(evaluateM5ForP3(adapter,chart.handle)).records.find(r=>r.definitionId==='FD-02');
+  assert.equal(record.structural.applicability,status);
+  const body=await (await h.post({input:birth})).json();assert.equal(body.formations.availability,'withheld');assert.equal(body.synthesis.availability,'withheld');
+  assert.doesNotMatch(JSON.stringify(body),/FD-02|sourceIdentity|breakingConditions|definitionDigest/);
+ }
+});
+test('a released star never masks another selection that the existing interpreter cannot evaluate',async t=>{
+ const records=deriveV3Release(fixture,{now}).artifact.candidates.filter(r=>r.publication==='released');
+ const pilot=records.find(r=>r.publicContent.starId==='tham_lang');
+ const ambiguous=createV3Interpreter([...records,{...structuredClone(pilot),candidateId:pilot.candidateId+'-synthetic-duplicate'}]);
+ const h=await host(t,ambiguous),body=await (await h.post({input})).json();
+ assert.equal(body.availability,'released');
+ const unknown=body.palaces.find(p=>p.palaceId==='phuc_duc').readings.find(r=>r.selection.starId==='tham_lang');
+ assert.equal(unknown.availability,'not_evaluable');assert.deepEqual(unknown.interpretations,[]);
+ assert.equal(normalizeChartReadings(body).status,'available');
+ assert.ok(body.palaces.find(p=>p.palaceId==='thien_di').readings.some(r=>r.availability==='released'));
+});
+test('existing Unified V2/M6 positives remain evidence, never a substitute for published P2 or synthesis',async t=>{
+ const source=unified.loadUnifiedEvidenceV2(),chart=unified.prepareUnifiedChartV2(committed(input).request);
+ assert.equal(chart.valid,true);
+ const evaluation=unified.evaluateUnifiedEvidenceV2(source,chart.handle),dto=unified.projectUnifiedEvidenceV2(evaluation);
+ assert.equal(unified.validateUnifiedEvidenceV2(dto,evaluation,source,chart.handle).valid,true);
+ assert.ok(dto.claims.some(c=>c.structural.status==='APPLIES'));
+ assert.ok(dto.claims.every(c=>c.axes.releasePermission==='NOT_AUTHORIZED'&&c.interpretation===null));
+ const h=await host(t),body=await (await h.post({input})).json();
+ assert.equal(body.availability,'none_released');assert.equal(body.synthesis.availability,'withheld');
+ assert.doesNotMatch(JSON.stringify(body),/successorClaimId|claimId|MIGRATION|UNIFIED|D4_|APPLIES/);
+});
+test('real temporal API uses the pinned period boundary, preserves unknown/profile isolation and never promotes natal prose',async t=>{
+ const h=await host(t,runtime),url=new URL('/api/interpretations/analyze',h.url);
+ const post=body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ const birth={day:15,month:1,year:1980,hour:0,gender:1},profile='iztro-pinned-menh-cuc-decadal';
+ // Existing source-comparative modern-decadal fixture: Mệnh ages2..11, Huynh Đệ12..21.
+ for(const [age,id,start,end] of [[2,'menh',2,11],[11,'menh',2,11],[12,'huynh_de',12,21]]){
+  const response=await post({...birth,majorPeriod:{profile,nominalAge:age}});assert.equal(response.status,200);
+  const b=await response.json(),cap=b.time.capabilities.dai_han_modern;
+  assert.equal(b.time.schemaVersion,'b3.time-overlay/2');assert.equal(cap.functionId,id);
+  assert.equal(cap.decadeStartAge,start);assert.equal(cap.decadeEndAge,end);
+  assert.equal(cap.publicFortune,false);assert.equal(cap.interpretation,null);
+ }
+ const before=await (await post({...birth,majorPeriod:{profile,nominalAge:1}})).json();assert.equal(before.time.capabilities.dai_han_modern.reason,'before_first_period');
+ assert.equal((await post({...birth,majorPeriod:{profile:'P7-C-CLASSICAL',nominalAge:12}})).status,400);
+ const uncertain=await (await post({day:20,month:7,year:1967,hour:12,gender:1,majorPeriod:{profile,nominalAge:12}})).json();
+ assert.equal(uncertain.time.capabilities.dai_han_modern.reason,'natal_calendar_uncertain');
+ assert.equal(uncertain.time.capabilities.dai_han_modern.functionId,null);
+ // T01 lunar-year boundary, existing source contract. Readiness is not permission to execute/release.
+ const natal=prepareTemporalNatal(committed(input).request);
+ for(const [day,index] of [[9,3],[10,4]]){
+  const request={schemaVersion:'b3.temporal-context-request/1',periodKind:'luu_thai_tue',calculationProfileId:'quanshu-ming-qing-year-branch-palace-v1',sourceProfileId:'P7-C-TAISUI',
+   view:{timezone:'Asia/Ho_Chi_Minh',date:{year:2024,month:2,day}},conventions:{ageConvention:'caller_supplied_nominal_age',yearBoundary:'lunar_new_year',leapMonth:'not_applied'}};
+  const context=buildTemporalContext(natal.handle,request);assert.equal(context.physicalBranch.index,index);
+  const readiness=buildTemporalClauseReadiness(natal.handle,request,'P7-T01');
+  assert.equal(readiness.executionReadiness,'DENIED');assert.equal(readiness.publicRelease,'WITHHELD');assert.equal(readiness.interpretation,null);
+ }
+});

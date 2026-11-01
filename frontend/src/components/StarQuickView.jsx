@@ -28,6 +28,7 @@ const RETRYABLE = ['server_error', 'rate_limited', 'network_failure'];
 const CONTEXT_MESSAGES = Object.freeze({
   loading: 'Đang tải diễn giải theo sách cổ…',
   error: 'Chưa tải được diễn giải theo sách cổ cho lá số này.',
+  uncertain: 'Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.',
   ready: 'Chưa có diễn giải theo sách cổ cho sao này tại cung này.'
 });
 
@@ -36,7 +37,7 @@ const CONTEXT_MESSAGES = Object.freeze({
  * contextual knowledge says about this star in this palace. General star knowledge is an optional reference,
  * loaded only on request. Selection/focus belongs to ChartInspector.
  */
-export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null, contextualByPalace = {}, committedBirth = null, committedChart = null }) {
+export default function StarQuickView({ star, palace, client, formations = [], onHighlightFormation, highlightedFormationId = null, contextualByPalace = {}, committedBirth = null, committedChart = null, releasedChartResource = null }) {
   const id = useId();
   const toggle = useRef(null);
   const heading = useRef(null);
@@ -45,13 +46,18 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   if (!sameSelection) setDisclosure({ starKey: star?.key, palaceId: palace?.id, open: false });
   const generalOpen = sameSelection && disclosure.open;
   const setGeneralOpen = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
-  const v3=useV3PublicInterpretations(committedChart,committedBirth,{starId:contextualStarId(star),palaceId:functionPalaceId(palace)});
+  const selected={starId:contextualStarId(star),palaceId:functionPalaceId(palace)};
+  const single=useV3PublicInterpretations(releasedChartResource?null:committedChart,committedBirth,selected);
+  const released=releasedChartResource?.palaces?.find(p=>p.palaceId===selected.palaceId)?.readings.find(r=>r.selection.starId===selected.starId);
+  const batchStatus=releasedChartResource?.status==='loading'?'loading':releasedChartResource?.status!=='available'?'error'
+    :releasedChartResource.availability==='not_evaluable'||released?.availability==='not_evaluable'?'uncertain':'ready';
+  const v3=releasedChartResource?{status:batchStatus,interpretations:released?.interpretations??[]}:single;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
   const readings = contextualForStar(contextualByPalace, palace, star);
   const legacyContextState=contextualStatus(contextualByPalace);
-  const contextState=v3.status==='error'?'error':legacyContextState==='loading'||v3.status==='loading'?'loading':legacyContextState;
+  const contextState=v3.status==='uncertain'?'uncertain':v3.status==='error'?'error':legacyContextState==='loading'||v3.status==='loading'?'loading':legacyContextState;
   const hasGeneralLibrary = Boolean(mapStarKnowledgeIdentity(star));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Sao trên lá số');
   const retryable = RETRYABLE.includes(status);
