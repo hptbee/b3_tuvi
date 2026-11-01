@@ -4,7 +4,7 @@ import {sha256Hex} from '../stars/starContent.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
-const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`;
+const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
 // One frozen editorial cohort per star, in WAVE_UNIT_IDS order. Exact LF bytes. Each units file hash is the same pin the
 // private wave registry verifies (wave1-registry-pins.v1.json), so the published definition and the executed unit are read
 // from one byte-identical source. A cohort file is never edited: later wording is a revisions/REVISIONS-<n>.json successor.
@@ -13,7 +13,15 @@ export const V3_WAVE_COHORTS=Object.freeze([
  cohortOf(`${R}v3-m3-menh-pha-quan-editorial/candidates.authored.json`,'700c6b5a34ef19025e1da147e9964bcfee927eb2e81b1c4a64731cd3456c5f79',
   W1A,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(0,6)),
  cohortOf(`${R}v3-m3-menh-vu-khuc-editorial/candidates.authored.json`,'1debf6097a3ec8af62e3e6bdf5e88d708a844a60827dc324d22a556575ec082c',
-  W1A,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(6,8))]);
+  W1A,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(6,8)),
+ cohortOf(`${R}v3-m3-menh-cu-mon-editorial/candidates.authored.json`,'986f80f457c68da929df4cb671b64de843ba0de79f3c2ef194277a80a38f3bb7',
+  W1B,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(8,11)),
+ cohortOf(`${R}v3-m3-menh-thien-tuong-editorial/candidates.authored.json`,'131563a3a3dccbeac119b59a61e6cee2397d18cb7c1e277b2c2efee9b25fa364',
+  W1B,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(11,12)),
+ cohortOf(`${R}v3-m3-menh-liem-trinh-editorial/candidates.authored.json`,'223e7018fd7cc07b932886fb77f14d7a0f4acd70143f291ce41b12010bfc6193',
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(12,13)),
+ cohortOf(`${R}v3-m3-menh-thai-am-editorial/candidates.authored.json`,'8f5c07c2df4d329614c2029e1ec13be987e4da702def156faec3a80b72f37233',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(13,15))]);
 const semanticUnit=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 const lfRead=(read,p)=>{const t=read(p);return typeof t==='string'?t.replaceAll('\r\n','\n'):null;};
 function verifySpan(read,ref){

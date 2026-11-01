@@ -10,7 +10,13 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "8540095e97b092b63145e54ec9ad4aedcb3829c931a9f3a6b35b0780d72d6fe2","a0d41e1621afa7db3258cf67477256b290cbb78fdbd9991114a69d9a235f973d",
  "0aaaba6531476d46cbde241c8c69b096ff0f5a93fe5515baeb208c0df109600b","055ff78425b447d7898bdfa4a14b7ed45863a71b2c5e4b33f957c82b400c07fb",
  // M3 Mệnh Wave 1a, Vũ Khúc (menh-vu-khuc-1): 03a, 04a.
- "be5b5d0402f9b7da265c6803fbcad62a62e7e7484352f1d0a6123b63ee5ec5d0","820d5d0526b1837f752465ceb22e661da9398baf06b84c92497a3845cad83bd6"]);
+ "be5b5d0402f9b7da265c6803fbcad62a62e7e7484352f1d0a6123b63ee5ec5d0","820d5d0526b1837f752465ceb22e661da9398baf06b84c92497a3845cad83bd6",
+ // M3 Mệnh Wave 1b, Cự Môn (menh-cu-mon-1): 04, 05, 06; Thiên Tướng (menh-thien-tuong-1): 04c.
+ "d670f6f58e8b1d4c3376e59e124023a795d4cd0868c9efee8978b096b3084f33","179c4e10dafcef26dd7dc2758e373c96539cb9f783a86db79eeb5d31e53c4c5f",
+ "2ac8aa0a6e374d987cba741d24df56b5ddcbffbd630abcf4f813099daf871d6e","56621b1c6ae48fae0e95bb1380162860ffd9d90fa699970496dd2e2a1c874a9e",
+ // M3 Mệnh Wave 2b, Liêm Trinh (menh-liem-trinh-1): 08a; Wave 2c, Thái Âm (menh-thai-am-1): 05a, 05b.
+ "9e39e086cd3e4ea1409e036bb5185b566dd341db35f1bf94e23fa0348302a56d",
+ "81366997d539f0f6896744d9c6abfcce3ba9bbdbd92fb92231b06e7fd2f51cc7","d07cf18aedba43255da068ef4f183bafabd4b1b37da8515db89814a4e845cd74"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

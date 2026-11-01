@@ -1,0 +1,354 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "menh-thien-tuong-1",
+  "about": "Authored Vietnamese editorial content for the verified Thiên Tướng × Mệnh unit. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+    "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b"
+  },
+  "sources": [
+    {
+      "id": "J2-218-219",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 218,
+      "endLine": 219,
+      "original": "廉貞\n廉貞屬火，北鬥化次桃花殺、囚星，為官祿主。為人身長體壯，眼露神光，眉毛中大克骨亦露，性硬浮蕩，好忿爭。 入廟武職貴，遇府相左右有科權祿存同宮富貴。逢昌曲七殺立武功。與擎羊同是非日有。破軍火鈴同，狗悻狼心。 巳亥陷宮棄祖孤單，巧藝僧道軍旅之流。 六甲生人命坐寅申者上格，丁己生人次之。 六丙生人命坐子午卯酉，橫發橫破不耐久。 六甲生人命坐四墓宮，財官格，若丙戊生人招非有成敗。 若與昌曲忌星同在巳亥宮，六丙生人有禍，六甲生人亦不宜也。 未申生人命居未申宮，化祿逢吉富貴必矣。若在諸宮逢羊陀火鈴化忌沖破，主殘疾。 女命三合吉拱主封贈，雖惡殺沖破不為下局， 若入廟逢化祿剛烈機巧，清秀，旺夫益子。僧道加吉拱，有師號，此星最喜天相同宮能化其惡。",
+      "sha256": "dca3944f463824e1e8c063cb8ec9b20066dc9c86689288ed14be85e276a4c738",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Liêm Trinh section heading and opening prose (same-palace condition, co-host readings)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-220-225",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 220,
+      "endLine": 225,
+      "original": "子午宮和平，與天相同度，丁己甲生人財官格。\n卯酉宮和平，與破軍同度，乙辛癸生人吉。\n寅宮和平，甲庚己生人貴格。申宮入廟甲庚戊生人貴格，丙生人次之。\n巳亥宮陷地，甲己丙戊生人福不耐久。\n辰戌宮利益，與天府同度，甲庚生人財官格。\n丑未宮利益，與七殺同度，加吉星財官格。",
+      "sha256": "4d7cad49d0691bbdfbe9fb6562a421febcab2e3612a85a3d011b6d3a539841a0",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Liêm Trinh seat table; bounded context, no borrowing",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-226-232",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 226,
+      "endLine": 232,
+      "original": "廉貞入男命吉兇訣\n廉貞守命亦非常，賦性巍巍誌氣強，格故鼎新官大貴，為官清顯姓名香。\n廉貞坐命落閑宮，貪破羊火忌相逢，縱有財官也不美，平生何以得從容。\n廉貞落陷入閑宮，吉曜相逢也有兇，腰足災殘難脫厄，更加惡殺命該終。\n廉貞入女命吉兇訣\n女人身命值廉貞，內政清廉格局新，諸吉拱照無殺破，定教封贈在青春。\n廉貞貪破曲相逢，陀火交加極賤庸，定主刑夫並克子，只好偏房娼婢容。",
+      "sha256": "ddff79b89a132300b0b61f54475bf449537776b91358566072fc126bf5d0c43b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Liêm Trinh male- and female-chart verses",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-311",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 311,
+      "endLine": 311,
+      "original": "天相",
+      "sha256": "5f907468d536fcccdfe65188ebf84dc7af63c5dce607d621263888490e638f90",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "star-section heading (Thiên Tướng)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-312",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 312,
+      "endLine": 312,
+      "original": "天相水，南鬥化印，為官祿主。為人相貌敦厚持重，清白好酒食，衣祿豐足。 紫府左右昌曲日月嘉會，財官雙美，位至三公。 與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終，天相又能化廉貞之惡。",
+      "sha256": "373dac2a770e106205894ef6381d7d457911e2dece852133f981294947ef514c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete opening prose of the Thiên Tướng section",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-313",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 313,
+      "endLine": 313,
+      "original": "女命入廟性溫和，衣祿遂心，僧道屯吉。",
+      "sha256": "89fb6b6a1e36a4f81e3930cc764433ae5d9f507113aa3d37db213321ade01ae6",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female-chart prose of the Thiên Tướng section",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-314-319",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 314,
+      "endLine": 319,
+      "original": "子午宮入廟，與廉貞同度，丁己癸甲生人財官格。\n卯酉宮陷地，乙辛生人吉。甲庚生人主困。\n辰戌宮得地，與紫微同度，財官格。\n丑宮入廟未宮得地，加吉星財官格。\n寅申宮入廟，與武曲同度，丁甲庚生人財官格。\n巳亥宮得地，丙戊壬生人為福。",
+      "sha256": "5510a8d9592459b4c684e853dd0a1e23736a8f306df5e9eaba4cfda5cb3dc60b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete seat table; bounded context, no borrowing",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-320-323",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 320,
+      "endLine": 323,
+      "original": "天相入男命吉兇訣\n天相星辰貴等倫，照守身命喜無垠，為官必主居元宰，三合相逢福不輕。\n天相吉星為命主，必定斯人多克己，財官祿主旺家資，權壓當時誰不美。\n天相之星武破同，羊陀火鈴更為兇，或作技術經商輩，若在空門享福隆。",
+      "sha256": "84267f2ec4f382d301458c02048249da939fe8ff1e8091e5c69d1921bc8f57fa",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male-chart verse (heading and three verses)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-324-326",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 324,
+      "endLine": 326,
+      "original": "天相入女命吉兇訣\n女人之命天相星，性格聰明百事寧，衣祿豐盈財帛足，旺夫貴子顯門庭。\n破軍七殺來相會，羊陀火鈴最所忌，孤刑克害六親無，只可偏房與侍婢。",
+      "sha256": "bad0bfde7df9ed4dd4f709458ef7e824393ee83f677fe882a97399049ccfcde4",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female-chart verse (heading and two verses)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "W1B-UNITS",
+      "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+      "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen unit encoding and witnesses"
+    },
+    {
+      "id": "W1B-EVIDENCE",
+      "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md",
+      "sha256": "68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen source evidence"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product policy"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "M3:menh:thien_tuong:04c",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_tuong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-thien-tuong-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Tướng: “Thiên Tướng hựu năng hóa Liêm Trinh chi ác”, nghĩa là Thiên Tướng lại có thể hóa giải cái ác của Liêm Trinh. Mục sao Liêm Trinh cũng viết: Liêm Trinh ưa nhất là Thiên Tướng cùng cung, hóa được cái ác của nó. Theo sách, đây là lời tốt, nói về sự hóa giải."
+        ],
+        "conditionVi": "Lời này áp dụng khi Thiên Tướng và Liêm Trinh cùng ở cung Mệnh. Câu trong mục Thiên Tướng không nói hai sao gặp nhau thế nào; ở đây lời này được hiểu theo câu của mục Liêm Trinh, là cùng cung. Theo cách an sao, hai sao chỉ đồng cung khi Mệnh ở Tý hoặc Ngọ.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Sách không nói “cái ác” của Liêm Trinh là gì, hóa giải đến mức nào, cũng không nói các lời bất lợi riêng về Liêm Trinh vì thế mà không còn áp dụng. Đây là nhận định truyền thống mang tính biểu tượng, không phải lời dự đoán về tính cách hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Thiên Tướng, quyển 2. Mục này tả người có Thiên Tướng thủ Mệnh: hình dáng, tính tình, các cách theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay trước câu này sách viết: Thiên Tướng đi cùng Vũ Khúc, Phá Quân, Kình Dương, Đà La thì là người làm nghề khéo tay; lại thêm Hỏa Tinh, Linh Tinh, Cự Môn, Thiên Cơ thì bị thương tật, hình phạt, không được chết yên lành. Chữ “hựu” (lại) nối câu trên với các lời ấy, nhưng các lời ấy có điều kiện riêng, không phải điều kiện của lời trên.",
+        "relationNoticeVi": "Ở Tý, Ngọ, nơi Thiên Tướng đồng cung Liêm Trinh, bảng các cung trong mục Thiên Tướng ghi đây là miếu địa, người sinh năm Đinh, Kỷ, Quý, Giáp là cách tài quan; bảng trong mục Liêm Trinh ghi đây là bình hòa, người sinh năm Đinh, Kỷ, Giáp là cách tài quan. Mục Liêm Trinh còn có những lời bất lợi riêng cũng có thể áp dụng cho Mệnh ở Tý, Ngọ: người sinh năm Bính thì phát nhanh, phá nhanh, không bền lâu; cùng cung Kình Dương thì thị phi ngày nào cũng có; ở bất cứ cung nào gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung phá thì chủ tàn tật; bài phú cho nam mệnh viết Liêm Trinh ở cung nhàn mà gặp Tham Lang, Phá Quân, Kình Dương, Hỏa Tinh, Hóa Kỵ thì dù có tài quan cũng không đẹp; bài phú cho nữ mệnh viết Liêm Trinh gặp Tham Lang, Phá Quân, Văn Khúc, lại thêm Đà La, Hỏa Tinh thì cực hèn, hình chồng khắc con. Mục ấy cũng có lời tốt: nhập miếu thì võ chức quý; gặp Thiên Phủ, Thiên Tướng, Tả Phù, Hữu Bật có Hóa Khoa, Hóa Quyền, Lộc Tồn cùng cung thì giàu sang; nữ mệnh có cát tinh tam hợp củng chiếu thì được phong tặng. Sách không nói các lời bất lợi ấy được Thiên Tướng hóa giải hay không; chúng không bị lời trên thay thế hay làm nhẹ. Mục Thiên Tướng còn có những lời khác cho Thiên Tướng thủ Mệnh. Đoạn văn xuôi viết người tướng mạo đôn hậu, trầm tĩnh, trong sạch, thích ăn uống, áo cơm đầy đủ; hội Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thái Dương, Thái Âm thì tài quan đều đẹp, chức tới Tam công; nữ mệnh nhập miếu thì tính ôn hòa, áo cơm vừa ý. Bài phú cho nam mệnh viết Thiên Tướng là sao quý, làm quan thì ở hàng tể tướng, nhưng cùng Vũ Khúc, Phá Quân lại thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì càng hung, hoặc làm nghề kỹ thuật, buôn bán, nếu ở cửa chùa thì hưởng phúc. Bài phú cho nữ mệnh viết có Thiên Tướng thì thông minh, áo cơm đầy đủ, vượng phu ích tử, nhưng gặp Phá Quân, Thất Sát và Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì cô độc, hình khắc, không có người thân, chỉ làm thiếp hay hầu. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Tướng, đoạn văn xuôi đầu mục; câu tương ứng trong mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "79519904c3b6aa2ec6cbe8512c69ef072283463c34116680e8c4bf6c081c8c32",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "25c6178a536025a0d02980a3d41f698ff1295df5f730e4b838e74955b9dbfe04",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "cbd9c7413d3853eb7bf445b6e9d02d0e6b5daf2d4d7491e117587a2159955aa2",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1d7efd7b75a9df86d0634d2b1f8ec1c061b6dab5bb5dbc49a75cd0920abd701a",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "09a5a3f40c2b83f15ac04007e2b07aa2994573a6df4cf8b45a635d3409f121cf",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ec6632318de1dd019dc8eab62f2516be7b0d6f13412a6402c719f156bfc9f375",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5b96c6d43b22ffe6fd1f190c253a220422365453678286a44205934e36710143",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-218-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-311",
+            "J2-312",
+            "J2-313",
+            "J2-314-319",
+            "J2-320-323",
+            "J2-324-326",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

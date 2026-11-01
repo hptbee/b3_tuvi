@@ -1,0 +1,572 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "menh-cu-mon-1",
+  "about": "Authored Vietnamese editorial content for verified Cự Môn × Mệnh units. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+    "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b"
+  },
+  "sources": [
+    {
+      "id": "J2-291",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 291,
+      "endLine": 291,
+      "original": "巨門",
+      "sha256": "babdde5e699cc4fe416997edc3c4dea2769d2bb22c46e38bea2709e1143b34f9",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "star-section heading (Cự Môn)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-292",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 292,
+      "endLine": 292,
+      "original": "巨門水，北鬥化暗，主是非。入廟身長肥胖敦厚清秀，不入廟五短瘦小，作事進退，多疑且多學少精，與人寡合，多是多非，奔波勞碌。 喜左右祿存六癸六辛生人，命坐子卯合局。六庚六丁生人，辰戌安命卻不富貴。 子午宮安命，丙戊生人孤寡夭折。六甲生人居卯宮雖入廟，與擎羊同度破局平常論。 身命居子午宮為石中隱玉格，更會科權祿，終身福厚，會羊陀火鈴化忌，若不夭折，男盜女娼。",
+      "sha256": "5986a3a4e413484d355c41e277ca6d4c7ef32149e73b4a9edbfbd538a45be4b7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete opening prose of the Cự Môn section",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-293",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 293,
+      "endLine": 293,
+      "original": "女命入廟，六癸六辛生人享福，陷地傷夫克子，丁人遇極淫，此星在女命多有瑕玷。",
+      "sha256": "4cab2bfd4d5ddcf693224707f0da07a6b83fc651e5c8dbc7d202cdf167208e08",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female-chart prose of the Cự Môn section",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-294-299",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 294,
+      "endLine": 299,
+      "original": "子午宮旺地，丁己癸辛生人福厚，丙戊生人主困。\n卯酉宮入廟，與天機同度，乙辛己丙生人財官格，丁戊生人有成敗。\n寅申宮入廟，與太陽同度，庚癸辛生人財官格。\n巳亥旺宮單守，癸辛丙生人財官格。\n辰戌宮和平，癸辛生人主貴，丁生人困。\n丑未宮不得地，癸辛丙生人財官格。",
+      "sha256": "95af4d30ea4c4f5c84bd836049c02b5e1ef1643c63225fa828b163220ef28e62",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete seat table; bounded context, no borrowing",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-300-303",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 300,
+      "endLine": 303,
+      "original": "巨門入男命吉兇訣\n巨門子午二宮逢，局中得遇以為榮，三合化吉科權祿，官高極品衣紫袍。\n此星化暗不宜逢，更會殺星愈肆兇，唇齒有傷兼性猛，若然入廟可和平。\n巨門守命遇擎羊，火鈴逢之事不祥，為人性急多顛倒，百事茫茫亂主張。",
+      "sha256": "8220d4d9d743574ae0d8001f722d89c4e98f6f485642a7b0f93a66314667ed75",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male-chart verse (heading and three verses)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-304-306",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 304,
+      "endLine": 306,
+      "original": "巨門入女命吉兇訣\n巨門旺地多生吉，左右加臨壽更長，女人得此誠為貴，簾卷珍珠坐繡房。\n巨門命陷主淫娼，侍女偏房免災殃，相貌清奇多近寵，不然壽夭或兇亡。",
+      "sha256": "b7f3f9323ba98e32c7d6d20a0c6fb777c75450bdd32ecf26a690ad4f8f0cacac",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "female-chart verse (heading and two verses)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "W1B-UNITS",
+      "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+      "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen unit encoding and witnesses"
+    },
+    {
+      "id": "W1B-EVIDENCE",
+      "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md",
+      "sha256": "68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen source evidence"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product policy"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "M3:menh:cu_mon:04",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-cu-mon-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Cự Môn: “lục Canh lục Đinh sinh nhân, Thìn Tuất an Mệnh khước bất phú quý”, nghĩa là người sinh năm Canh hoặc năm Đinh, có Cự Môn thủ Mệnh ở Thìn hoặc Tuất, thì lại không giàu sang. Theo sách, đây là lời không thuận lợi về của cải và địa vị."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Cự Môn ở cung Mệnh; cung Mệnh ở Thìn hoặc Tuất; và năm sinh (theo âm lịch) có thiên can Canh hoặc Đinh. Chữ “lục Canh, lục Đinh” chỉ các năm Canh và các năm Đinh của vòng sáu mươi năm.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói mức độ hay thời điểm. Đây không phải lời dự đoán về tài sản, địa vị hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Cự Môn, quyển 2. Mục này tả người có Cự Môn thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Câu này đứng ngay sau lời Cự Môn ưa Tả Phù, Hữu Bật, Lộc Tồn, người sinh năm Quý, Tân có Mệnh ở Tý hoặc Mão là hợp cách; chữ “khước” (lại) đặt hai lời tương phản nhau. Lời luận ở đây chỉ dựa vào vế dành cho năm Canh, Đinh ở Thìn, Tuất.",
+        "relationNoticeVi": "Bảng các cung ghi Cự Môn ở Thìn, Tuất là bình hòa: người sinh năm Quý, Tân thì chủ quý, người sinh năm Đinh thì khốn; với người sinh năm Đinh, lời sau cùng chiều bất lợi với lời trên. Cùng mục còn có nhiều lời khác cho Cự Môn thủ Mệnh, mỗi lời với điều kiện riêng. Đoạn văn xuôi tả chung tính cách: làm việc lúc tiến lúc lùi, đa nghi, học nhiều mà ít tinh, ít hợp với người, nhiều chuyện thị phi, bôn ba vất vả. Thân và Mệnh cùng ở Tý, Ngọ là cách “thạch trung ẩn ngọc” (ngọc ẩn trong đá), lại hội Hóa Khoa, Hóa Quyền, Hóa Lộc thì suốt đời phúc dày; nhưng cũng cách ấy mà hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì nếu không yểu chiết, đàn ông làm trộm, đàn bà làm kỹ nữ. Bài phú cho nam mệnh có lời tốt: Cự Môn ở Tý, Ngọ được cách thì vinh hiển, tam hợp có Khoa, Quyền, Lộc thì quan cao tột phẩm. Cũng bài phú ấy có lời bất lợi: sao này hóa ám, không nên gặp, gặp thêm sát tinh càng hung, môi răng có thương tích, tính nóng nảy, nếu nhập miếu thì có thể bình hòa. Bài phú cho nam mệnh còn viết: Cự Môn thủ Mệnh gặp Kình Dương, hoặc gặp Hỏa Tinh, Linh Tinh, thì việc không lành, người nóng vội, hay đảo điên, việc gì cũng rối. Cho nữ mệnh, đoạn văn xuôi viết: nhập miếu, người sinh năm Quý, Tân thì hưởng phúc; ở hãm địa thì hại chồng khắc con; người tuổi Đinh gặp thì cực dâm; sao này ở nữ mệnh nhiều tì vết. Bài phú cho nữ mệnh viết: ở vượng địa thì nhiều điều tốt, có Tả Phù, Hữu Bật thì thọ càng dài, đàn bà được cách này là quý; ở hãm địa thì chủ dâm, làm hầu thiếp mới tránh được tai ương, nếu không thì thọ yểu hoặc gặp hung vong. Bảng các cung còn ghi lời riêng cho từng vị trí khác của Cự Môn theo năm sinh. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Cự Môn, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "b282230d35d938dc1977c22cdc8e414651a8d2cbd2efd7eeb27687475be787fc",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1994bc632394affdc426e387686128cc09c2cd9d8c773c60674c8fd59f775569",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f2cc490d497243183a863cf271b31d4169f6dc098ecd1326238080c329697c43",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "daec3be27962f5a333c8fb73dfff91baaca4487e462c8c8c985665f0e0e53057",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ea04a469f39336327f0fe6d2f8c2024b721b624f45969c239b532f8bcaeb7a70",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fe5f06099e8e42d20b5b5f4f4b6f2c8e4520a2aaeacad5422af711faad8ade53",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:cu_mon:05",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-cu-mon-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Cự Môn: “Tý Ngọ cung an Mệnh, Bính Mậu sinh nhân cô quả yểu chiết”, nghĩa là Cự Môn thủ Mệnh ở Tý hoặc Ngọ, người sinh năm Bính hoặc năm Mậu thì cô quả (lẻ loi, góa bụa) và yểu chiết (mất sớm). Theo sách, đây là lời rất bất lợi về gia đạo và tuổi thọ."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Cự Môn ở cung Mệnh; cung Mệnh ở Tý hoặc Ngọ; và năm sinh (theo âm lịch) có thiên can Bính hoặc Mậu.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Cô quả” và “yểu chiết” là hình ảnh truyền thống của sách về sự lẻ loi, góa bụa và thọ không dài; sách không nói rõ mức độ hay thời điểm. Đây không phải lời dự đoán về gia đình, sức khỏe hay tuổi thọ của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Cự Môn, quyển 2. Mục này tả người có Cự Môn thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Lời luận ở đây chỉ dựa vào vế dành cho năm Bính, Mậu ở Tý, Ngọ; câu kế tiếp nói về người sinh năm Giáp ở Mão, là một lời riêng.",
+        "relationNoticeVi": "Bảng các cung ghi Cự Môn ở Tý, Ngọ là vượng địa: người sinh năm Đinh, Kỷ, Quý, Tân thì phúc dày, người sinh năm Bính, Mậu thì chủ khốn; lời sau cùng chiều bất lợi với lời trên. Cũng ở Tý, Ngọ, đoạn văn xuôi viết: nếu Thân và Mệnh cùng ở đó thì là cách “thạch trung ẩn ngọc” (ngọc ẩn trong đá), lại hội Hóa Khoa, Hóa Quyền, Hóa Lộc thì suốt đời phúc dày; lời ấy ngược chiều với lời trên, và sách không nói lời nào được ưu tiên với người sinh năm Bính, Mậu. Cũng cách ấy mà hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì nếu không yểu chiết, đàn ông làm trộm, đàn bà làm kỹ nữ. Bài phú cho nam mệnh viết Cự Môn ở Tý, Ngọ được cách thì vinh hiển, tam hợp có Khoa, Quyền, Lộc thì quan cao tột phẩm; cũng bài phú ấy viết sao này hóa ám, gặp thêm sát tinh càng hung, môi răng có thương tích, tính nóng nảy, nếu nhập miếu thì có thể bình hòa. Bài phú cho nam mệnh còn viết: Cự Môn thủ Mệnh gặp Kình Dương, hoặc gặp Hỏa Tinh, Linh Tinh, thì việc không lành, người nóng vội, hay đảo điên, việc gì cũng rối. Bài phú cho nữ mệnh viết Cự Môn ở vượng địa thì nhiều điều tốt, có Tả Phù, Hữu Bật thì thọ càng dài, đàn bà được cách này là quý; với lá số nữ có Tả Phù hoặc Hữu Bật, lời ấy ngược chiều với vế “yểu chiết” ở trên, và sách cũng không nói lời nào được ưu tiên. Bài phú ấy cũng viết ở hãm địa thì chủ dâm, nếu không làm hầu thiếp thì thọ yểu hoặc gặp hung vong. Đoạn văn xuôi cho nữ mệnh viết: nhập miếu, người sinh năm Quý, Tân thì hưởng phúc; ở hãm địa thì hại chồng khắc con; người tuổi Đinh gặp thì cực dâm; sao này ở nữ mệnh nhiều tì vết. Đoạn văn xuôi tả chung tính cách: làm việc lúc tiến lúc lùi, đa nghi, học nhiều mà ít tinh, ít hợp với người, nhiều chuyện thị phi, bôn ba vất vả. Lời tốt trong đoạn văn xuôi: Cự Môn ưa Tả Phù, Hữu Bật, Lộc Tồn, người sinh năm Quý, Tân có Mệnh ở Tý hoặc Mão là hợp cách. Bảng các cung còn ghi lời riêng cho từng vị trí khác của Cự Môn theo năm sinh. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Cự Môn, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d63e3780504b7d9bca3fb4741654a3c20886c468098c07aa94a57ab630f71168",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8e9eabf3c02e96eb36eff8e71c81e298fb518777450a30a2806dc93cf8cf6070",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "07e9e14b9024c37f4f86c8af6789dfb137c59e97e9b2d4a7232eee15954b287d",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8e6da4c6112f3705ba28bcdb13de1a81d498ad05f75a07a82fb27eb3a782c61e",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "cfedc88268d6cd27cf83b6839c9d047b0ac353653ccb624551b21922bed5912b",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fe5f06099e8e42d20b5b5f4f4b6f2c8e4520a2aaeacad5422af711faad8ade53",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:cu_mon:06",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "kinh_duong"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-cu-mon-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Cự Môn: “lục Giáp sinh nhân cư Mão cung tuy nhập miếu, dữ Kình Dương đồng độ phá cục bình thường luận”, nghĩa là người sinh năm Giáp có Cự Môn thủ Mệnh ở Mão, tuy sao ở miếu địa, nhưng cùng cung với Kình Dương nên cách bị phá, chỉ luận là bình thường. Theo sách, đây là lời không thuận lợi: cái tốt của miếu địa bị kéo xuống mức bình thường."
+        ],
+        "conditionVi": "Lời này áp dụng khi tất cả các điều sau cùng đúng: Cự Môn ở cung Mệnh; cung Mệnh ở Mão; năm sinh (theo âm lịch) có thiên can Giáp; và Kình Dương cùng ở cung Mệnh. Theo cách an sao, với người sinh năm Giáp, Kình Dương luôn ở Mão, và ở Mão Cự Môn luôn đồng cung với Thiên Cơ. Chữ “tuy nhập miếu” chỉ nhắc hạng miếu địa của vị trí Mão, không phải một điều kiện thêm.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Phá cục, luận bình thường” là cách nói truyền thống: cách tốt bị phá, chỉ được xếp ở mức thường; sách không nói về mặt nào hay mức độ. Đây không phải lời dự đoán về đời sống hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Cự Môn, quyển 2. Mục này tả người có Cự Môn thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp ở Mão.",
+        "relationNoticeVi": "Bảng các cung ghi Cự Môn ở Mão, Dậu là miếu địa, đồng cung Thiên Cơ: người sinh năm Ất, Tân, Kỷ, Bính là cách tài quan, người sinh năm Đinh, Mậu thì có thành có bại; các lời ấy dành cho năm sinh khác. Vì Kình Dương luôn cùng cung trong trường hợp này, bài phú cho nam mệnh cũng áp dụng cho cùng lá số: Cự Môn thủ Mệnh gặp Kình Dương thì việc không lành, người nóng vội, hay đảo điên, việc gì cũng rối; lời ấy cùng chiều bất lợi và nặng hơn lời trên. Cùng mục còn có nhiều lời khác cho Cự Môn thủ Mệnh, mỗi lời với điều kiện riêng. Đoạn văn xuôi tả chung tính cách: làm việc lúc tiến lúc lùi, đa nghi, học nhiều mà ít tinh, ít hợp với người, nhiều chuyện thị phi, bôn ba vất vả. Lời tốt trong đoạn văn xuôi: Cự Môn ưa Tả Phù, Hữu Bật, Lộc Tồn, người sinh năm Quý, Tân có Mệnh ở Tý hoặc Mão là hợp cách. Thân và Mệnh cùng ở Tý, Ngọ là cách “thạch trung ẩn ngọc” (ngọc ẩn trong đá), lại hội Hóa Khoa, Hóa Quyền, Hóa Lộc thì suốt đời phúc dày; nhưng cũng cách ấy mà hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì nếu không yểu chiết, đàn ông làm trộm, đàn bà làm kỹ nữ. Bài phú cho nam mệnh có lời tốt: Cự Môn ở Tý, Ngọ được cách thì vinh hiển, tam hợp có Khoa, Quyền, Lộc thì quan cao tột phẩm. Cũng bài phú ấy có lời bất lợi: sao này hóa ám, không nên gặp, gặp thêm sát tinh càng hung, môi răng có thương tích, tính nóng nảy, nếu nhập miếu thì có thể bình hòa. Cho nữ mệnh, đoạn văn xuôi viết: nhập miếu, người sinh năm Quý, Tân thì hưởng phúc; ở hãm địa thì hại chồng khắc con; người tuổi Đinh gặp thì cực dâm; sao này ở nữ mệnh nhiều tì vết. Bài phú cho nữ mệnh viết: ở vượng địa thì nhiều điều tốt, có Tả Phù, Hữu Bật thì thọ càng dài, đàn bà được cách này là quý; ở hãm địa thì chủ dâm, làm hầu thiếp mới tránh được tai ương, nếu không thì thọ yểu hoặc gặp hung vong. Bảng các cung còn ghi lời riêng cho từng vị trí khác của Cự Môn theo năm sinh. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Cự Môn, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4f25ab802930c6d21c17c16cef07bf6c7d8d12fbe4c1446f0a81ccb4fc32102a",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "be1c7b54195a31a33015c1f32afcf702743e23961559e5cab2ac577b7d52186b",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c0f38837e0839bc97ea2dd4ede121820d5bf68b7511ccbf31d54786961f195b3",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "99ea9eee3e41e1789fef80543f111788158090f760c627201aee15278446b1f2",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4ebe2fcc48e632792f99646326199950e8d2cd960c78c43cf4fbe06c89d2f6ef",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fe5f06099e8e42d20b5b5f4f4b6f2c8e4520a2aaeacad5422af711faad8ade53",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-291",
+            "J2-292",
+            "J2-293",
+            "J2-294-299",
+            "J2-300-303",
+            "J2-304-306",
+            "W1B-UNITS",
+            "W1B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

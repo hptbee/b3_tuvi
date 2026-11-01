@@ -1,0 +1,31 @@
+{
+ "schema": "b3.p2-cell-coverage-ledger-method/2",
+ "scope": "RESEARCH_ONLY",
+ "releaseAuthority": "NONE",
+ "method": "NONE",
+ "meaningAuthored": false,
+ "supersedesForReporting": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v4 (unchanged; its release-artifact pin predates the Cu Mon and Thien Tuong x Menh releases). Version 1 (docs/knowledge/research/v3-p2-cell-coverage-ledger, frozen) remains the SOURCE_LOCATED/DISPUTED input",
+ "baselineCommit": "e55e0d5b",
+ "inputs": {
+  "previousLedger": "docs/knowledge/research/v3-p2-cell-coverage-ledger/cell-ledger.generated.json",
+  "menhCoverageObservation": "docs/planning/MENH_14_STAR_COVERAGE_2026-11.json",
+  "v3Release": "backend/src/knowledge/v3Release/v3-release.v1.json",
+  "contextualRelease": "backend/src/knowledge/contextualRelease/contextual-release.v1.json"
+ },
+ "states": {
+  "RELEASED": "at least one counted unit in the cell has publication released in a committed release artifact",
+  "VERIFIED": "at least one counted unit is positive-eligible with the gate closed (allowlisted READY) and has a premise-clean ENGINE_CAST witness whose literal and actual results are both positive AND one whose literal and actual results are both DOES_NOT_APPLY",
+  "COMPILED": "at least one counted unit has an evaluation handle in the private P2 runtime (evaluable on any prepared engine-cast chart); compiled is not applicable, verified or released",
+  "AUTHORED": "at least one counted unit is authored but none is compiled",
+  "SOURCE_LIMITED": "no counted unit and the previous ledger records SOURCE_LOCATED NOT_LOCATED",
+  "NO_UNIT": "no counted unit"
+ },
+ "rules": [
+  "Counted units are the Ref001 P2 packet units with a major-star starId and the M3 Mệnh wave units (313 in waves 1-2d, 338 with wave 2e), mapped mechanically by recorded starId and palace.",
+  "Legacy migrated contextual candidates (CSI-*) that are evaluation context in the P2 corpus but not registered P2 packet units are reported per cell as legacyMigratedCandidates and never change the state.",
+  "The primary state is the highest reached in the order RELEASED > VERIFIED > COMPILED > AUTHORED > SOURCE_LIMITED > NO_UNIT. The per-cell counts must be read with it.",
+  "Ref001 packet units have no engine-cast positive and negative witness oracle in the observation, so they never reach VERIFIED here.",
+  "SOURCE_LOCATED and DISPUTED are copied from the previous frozen ledger; they are not re-derived.",
+  "Simulated decision results are never used for any state."
+ ]
+}
