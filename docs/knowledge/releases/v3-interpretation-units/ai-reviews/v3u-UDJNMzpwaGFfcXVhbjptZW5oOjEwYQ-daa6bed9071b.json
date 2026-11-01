@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ",
+  "reviewedDigest": "daa6bed9071b54ad5dd4efb9c96fa1993ded00ecfcbb2c8a9ce152315828d578",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T11:34:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The core statement (Phá Quân at Tý or Ngọ is 入廟, rendered 'nhập miếu', 'miếu địa') matches J2:368 子午入廟 and agrees with J2:369 子午宮入廟. The same-line hãm-địa tail (陷地加殺則殘疾下賤淫欲) is rendered accurately as 'ở hãm địa mà thêm sát tinh thì tàn tật, hạ tiện, dâm dục'. Nothing is copied at length.",
+          "locator": "J2:368-369; publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "'vị trí sao được xem là đắc thế nhất' is an explanatory gloss, not text of the clause; it is hedged ('được xem là') and consistent with 入廟 being the top grade in the table's own scale (入廟 / 旺地 / 得地 / 陷地, J2:368-374).",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The statements about other readings for this seat (stem, sex and co-star conditions; some very favourable, some very adverse) are supported by J2:367 (六癸甲生人…位至三公; 丙戊寅生人…孤單殘疾…夭折), J2:369, J2:377 and J2:381.",
+          "locator": "publicContent.relationNoticeVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi (Phá Quân in Mệnh, Mệnh at Tý or Ngọ) matches the encoded condition (star_present pha_quan in menh AND branch 1/7) and the clause. exclusionVi correctly says the clause carries no exclusion and no stem, sex or Tứ Hóa condition. cautionVi now names the kinds of conditions the section uses for verdicts at this seat (birth year, sex, co-stars), which matches J2:367, J2:369, J2:377 and J2:381; the revision fixes the earlier incomplete 'tùy năm sinh'.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        },
+        {
+          "severity": "INFO",
+          "text": "The open D-1 question (seat label vs brightness leaf) is handled by stating the grade is taken from the Tý/Ngọ seat as the table writes it; for this clause both readings coincide.",
+          "locator": "publicContent.conditionVi; definition.lineage.unit.notes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record's own reading is a seat-grade label with NEUTRAL valence (B3_ENCODING), and the text says plainly that the grade alone is not a good or bad verdict. The relation notice no longer paraphrases only the milder J2:369 stem verdicts; it says neutrally that the section has further readings for this seat, 'có lời rất tốt, có lời rất bất lợi', and that the grade neither replaces, softens nor aggravates them. This removes the earlier understatement of adverse strength. The hãm-địa adverse tail is kept at full strength (tàn tật, hạ tiện, dâm dục) and correctly scoped away from Tý/Ngọ.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural; classical terms (nhập miếu, miếu địa, hãm địa, sát tinh, thủ Mệnh, hạ tiện) are kept. 'Tý' in the served text versus 'Tí' in the research gloss are both accepted spellings.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The relation notice acknowledges that other readings for this seat exist under their own conditions and at differing strength, which is sufficient for a neutral seat-grade record that serves none of them. It does not specifically name the overlap between J2:367 (丙戊寅生人 at Tý/Ngọ: 孤單殘疾、富貴不久、夭折) and J2:369 (丙戊生人主困), which differ greatly in strength; that tension belongs to the records of those units and should be surfaced there when they are released.",
+          "locator": "publicContent.relationNoticeVi; J2:367; J2:369"
+        },
+        {
+          "severity": "INFO",
+          "text": "The source's own lines agree on the grade (J2:368, J2:369, J2:381 all say Tý/Ngọ 入廟), so no source disagreement about this reading needs to be shown. 殺 is rendered with the conventional 'sát tinh'; the undefined-set issue only affects the withheld hãm-địa unit.",
+          "locator": "J2:368; J2:369; J2:381"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no certain personal prediction, no diagnosis and no scientific claim. The adverse hãm-địa reading is framed as what the book writes and is scoped away from this seat; the caution states that the grade is not a prediction about the chart holder.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi paraphrases the hãm-địa tail of the same source line, which is a separate withheld unit (P2M3:pha_quan:menh:10b). It is not a quotation, it is explicitly scoped away from Tý/Ngọ, and it is context for the cited line rather than a served reading, so it is consistent with the serving rule against quoting an unreleased peer; noted for awareness. The relation notice itself no longer paraphrases any withheld reading.",
+          "locator": "publicContent.sourceExplanationVi; bundle servingRules[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, juan 2, Phá Quân section, seat table, first line) is correct for J2:368. sourceDisclosureVi says the transcription has not been collated against the original woodblock edition. Source authentication and rights stay UNRESOLVED and are not claimed.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The revised record faithfully presents J2:368 子午入廟 as a seat-grade label for Phá Quân in Mệnh at Tý or Ngọ, with the encoded condition (Phá Quân in Mệnh, branch Tý/Ngọ, no exclusion) stated exactly and neutral valence explained. The revision fixes both defects found in the earlier digest: cautionVi now names birth year, sex and co-stars as the conditions on which the section decides good or bad at this seat, and relationNoticeVi says neutrally that other readings for this seat exist, some very favourable and some very adverse, without paraphrasing any withheld reading and without the seat grade softening or replacing them. The same-line hãm-địa adverse tail is kept at full strength and correctly scoped. Two LOW notes: the J2:367/J2:369 strength overlap for Bính/Mậu births is not named (it belongs to those units' records), and sourceExplanationVi paraphrases the withheld same-line hãm-địa unit as scoped context. No dimension fails. Source authentication and rights remain UNRESOLVED; this review claims neither.",
+  "provenanceEvidence": "Independent editorial review by a fresh Claude Code subagent with no authoring context, running as model claude-opus-5-5 under profile claude-opus-editorial, spawned from parent Claude Code session 7fdb6650-b369-44a2-b154-7f054e713775 at repository commit 494dca5c (worktree .claude/worktrees/agent-a09680f19b9e6b41b, read-only). Inputs read: the review bundle .b3/ai-review/v3/v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ.json (sha256 verified by the reviewer as 1b0913d8910d110b53a0edc6dbffa48c542a989061383e43f2596cbc9dadfba4); docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt lines 366-386; the unit P2M3:pha_quan:menh:10a entry, its notes and witnesses, the list of Phá Quân Mệnh peer units and the packet relations (none reference this unit) in docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json; relevant parts of docs/knowledge/research/v3-m3-menh-wave1a-units/README.md; the earlier rejected report under docs/knowledge/releases/v3-interpretation-units/ai-reviews/; docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md; docs/tuvi/RELEASE_GOVERNANCE_V2.md (sections 2, 3, 9.2, 9.4). No API request id is visible to the reviewer, so none is given.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
