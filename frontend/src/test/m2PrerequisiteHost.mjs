@@ -21,5 +21,7 @@ try {
         if (!res.ok) throw Error('M2 fixture chart cast failed');
         charts[fixture.id] = await res.json();
     }
+    // The first interpretation lazily loads and compiles every pinned wave source (about 2.6 s); do it before any test request.
+    defaultV3Release.interpret({...m2VuKhucCases[0].input, name: ''}, {starId: 'vu_khuc', palaceId: 'thien_di'});
     process.send({url, charts, cases: m2VuKhucCases, realReleased: defaultV3Release.releasedCount()});
 } catch (error) {console.error(error); await close();}

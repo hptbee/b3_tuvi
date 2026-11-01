@@ -1,6 +1,6 @@
 // The V3 records the COMMITTED artifact is expected to release (governed by the AI ledger, never by this file).
 // Tests compare the committed state against it so any new release, or a lost one, is a visible test change.
-// Order is the committed artifact order: Vu Khuc / Thien Di first, then the six Pha Quan x Menh wave units, then the two Vu Khuc x Menh units (03a, 04a), then Cu Mon x Menh 04/05/06 and Thien Tuong x Menh 04c.
+// Order is the committed artifact order: Vu Khuc / Thien Di first, then the six Pha Quan x Menh wave units, then the two Vu Khuc x Menh units (03a, 04a), then Cu Mon x Menh 04/05/06 and Thien Tuong x Menh 04c, then Liem Trinh x Menh 08a/09 and Thai Am x Menh 05a/05b.
 export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy': 'c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ': '8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e',
@@ -14,7 +14,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-TTM6bWVuaDpjdV9tb246MDQ': 'a7323a3fff85e1c48bac0f24064d35c481b4c248e6b25e99920491f7c24eeac4',
     'v3u-TTM6bWVuaDpjdV9tb246MDU': 'afbd6af1fc2863f8cd6be938cd04a3e97357592a739e9dd46738893e39d173e6',
     'v3u-TTM6bWVuaDpjdV9tb246MDY': '723710776b0994cc96a361b1b5e1bce24410202f671a350e9d296fa7d6427fa3',
-    'v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM': '95db07a828f5e4122c03866859be125500d7bcb44b1ac668d229fefe2f211b1d'
+    'v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM': '95db07a828f5e4122c03866859be125500d7bcb44b1ac668d229fefe2f211b1d',
+    'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA4YQ': '384751e9ee74d712eb522406e1ba543977cca8128bd64b948b83c85f0e761a48',
+    'v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5': '792a04043ea3cf59afd818dd092f414ce9314a3b957fe0412daa3c368a89d890',
+    'v3u-TTM6bWVuaDp0aGFpX2FtOjA1YQ': '672855511358e0bc01f33021f5ada3b75e1888d3a7ace039030852e8704b411a',
+    'v3u-TTM6bWVuaDp0aGFpX2FtOjA1Yg': '10078ba5e4c703cc97c2d8c43627fed924593f2ca8106f579ae7d2ab545eb922'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.

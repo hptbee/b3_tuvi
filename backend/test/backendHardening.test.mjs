@@ -272,9 +272,10 @@ try {
             "import {prepareV3P2Unit} from '../semantics/interpretationV3/p2Preparation.js';",
             "import {prepareV3Chart,evaluateV3Batch} from '../semantics/interpretationV3/applicability.js';",
             "import {loadWave1Sources,wave1Blocked} from '../semantics/interpretationV3/wave1Sources.js';",
+            "import {loadWave2Sources} from '../semantics/interpretationV3/wave2Sources.js';",
             "import {createP2Integration} from '../semantics/interpretationV3/p2Integration.js';",
             "import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';"
-        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation and the pinned Wave 1 cross-wave cell evaluation of the released wave units');
+        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation and the pinned Wave 1 and Wave 2 cross-wave cell evaluation of the released wave units');
         assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();

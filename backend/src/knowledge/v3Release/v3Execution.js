@@ -6,6 +6,7 @@ import {loadP2EncodingInputs,compileP2Placement} from '../semantics/interpretati
 import {prepareV3P2Unit} from '../semantics/interpretationV3/p2Preparation.js';
 import {prepareV3Chart,evaluateV3Batch} from '../semantics/interpretationV3/applicability.js';
 import {loadWave1Sources,wave1Blocked} from '../semantics/interpretationV3/wave1Sources.js';
+import {loadWave2Sources} from '../semantics/interpretationV3/wave2Sources.js';
 import {createP2Integration} from '../semantics/interpretationV3/p2Integration.js';
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
@@ -25,21 +26,18 @@ function ref001Handles(root){
  });
 }
 /**
- * Released M3 Mệnh wave units: the pinned Wave 1 sources (the same files and hashes the private Wave 1 registry verifies),
- * compiled for the released units plus their full relation closure, so every Rule E peer (including literal absence
- * guards for blocked peers) is evaluated with the unit. Evaluated with evaluateP2CrossWaveCells, never a per-cell subset.
+ * One pinned wave family (the same files and hashes the private Wave 1 / Wave 2 registries verify), compiled for the
+ * released units it holds plus their full relation closure, so every Rule E peer (including literal absence guards for
+ * blocked peers and external clauses) is evaluated with the unit. Wave 1 and Wave 2 relations never name a unit of the
+ * other family (Wave 2 externals stay literal absence guards), so each family's closure is complete on its own.
  */
-function waveRegistry(root){
- for(const pin of V3_WAVE_COHORTS){
-  const unitsText=fs.readFileSync(path.join(root,pin.units),'utf8').replaceAll('\r\n','\n');
-  if(createHash('sha256').update(unitsText).digest('hex')!==pin.unitsSha256)throw Error('V3_WAVE_UNITS_PIN_MISMATCH');
- }
- const sources=loadWave1Sources(root),relations=sources.relations.relations;
- const ids=closure(WAVE_UNIT_IDS,relations),handles=[];
- // Every closure id must be a Wave 1 unit (compiled, or blocked and evaluated by its literal absence guard) or an
+function familyRegistry(sources,externalPrefix){
+ const units=sources.contexts.flatMap(c=>c.packet.units),known=new Set(units.map(u=>u.unitId));
+ const seed=WAVE_UNIT_IDS.filter(id=>known.has(id));if(!seed.length)return null;
+ const ids=closure(seed,sources.relations.relations),handles=[];
+ // Every closure id must be a unit of this family (compiled, or blocked and evaluated by its literal absence guard) or an
  // external guard: otherwise a Rule E peer would silently be missing.
- const known=new Set(sources.contexts.flatMap(c=>c.packet.units.map(u=>u.unitId)));
- for(const id of ids)if(!known.has(id)&&!id.startsWith('W1-EXTERNAL-'))throw Error('V3_WAVE_CLOSURE_INCOMPLETE');
+ for(const id of ids)if(!known.has(id)&&!id.startsWith(externalPrefix))throw Error('V3_WAVE_CLOSURE_INCOMPLETE');
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
   if(!ids.has(raw.unitId)||wave1Blocked(raw))continue;
   const input={...context,raw},compiled=compileP2Placement(input);if(!compiled.valid)throw Error('V3_UNIT_NOT_EXECUTABLE');
@@ -48,12 +46,24 @@ function waveRegistry(root){
  }
  // The cell of each released unit is read from its own source unit (never parsed from the id).
  const cells=new Map();
- for(const id of WAVE_UNIT_IDS){
-  const raw=sources.contexts.flatMap(c=>c.packet.units).filter(u=>u.unitId===id&&!wave1Blocked(u));
+ for(const id of seed){
+  const raw=units.filter(u=>u.unitId===id&&!wave1Blocked(u));
   if(raw.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:raw[0].palace,starId:raw[0].starId}));
  }
  return {registry:createP2Integration(handles),cells};
+}
+/** Released M3 Mệnh wave units from both pinned families, evaluated together with evaluateP2CrossWaveCells, never a per-cell subset. */
+function waveRegistry(root){
+ for(const pin of V3_WAVE_COHORTS){
+  const unitsText=fs.readFileSync(path.join(root,pin.units),'utf8').replaceAll('\r\n','\n');
+  if(createHash('sha256').update(unitsText).digest('hex')!==pin.unitsSha256)throw Error('V3_WAVE_UNITS_PIN_MISMATCH');
+ }
+ const families=[familyRegistry(loadWave1Sources(root),'W1-EXTERNAL-'),familyRegistry(loadWave2Sources(root),'W2-EXTERNAL-')].filter(Boolean);
+ const cells=new Map();
+ for(const f of families)for(const [id,cell] of f.cells){if(cells.has(id))throw Error('V3_WAVE_DUPLICATE_UNIT');cells.set(id,cell);}
+ for(const id of WAVE_UNIT_IDS)if(!cells.has(id))throw Error('V3_MISSING_SOURCE_UNIT');
+ return {registries:families.map(f=>f.registry),cells};
 }
 /**
  * executor(chart, unitId, calendarCertainty) -> applicability row for one released unit, or null. The runtime passes the
@@ -69,7 +79,7 @@ export function createPublishedP2Executor(root){
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
   if(WAVE_UNIT_IDS.includes(unitId)){
-   const out=evaluateP2CrossWaveCells([wave.registry],prepared.handle,[wave.cells.get(unitId)],{calendarCertainty});
+   const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

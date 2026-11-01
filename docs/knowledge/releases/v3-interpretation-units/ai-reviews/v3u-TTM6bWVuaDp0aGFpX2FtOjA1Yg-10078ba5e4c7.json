@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2FtOjA1Yg",
+  "reviewedDigest": "10078ba5e4c703cc97c2d8c43627fed924593f2ca8106f579ae7d2ab545eb922",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T18:08:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph quotes the clause 乙庚戊生人居亥宮立命上格 in Hán-Việt and renders it correctly: births in Ất, Canh or Mậu years with Thái Âm in Mệnh at Hợi are a superior pattern (thượng cách). Reading 立命 as Thái Âm holding Mệnh is supported by the section context (J2-253 heading, J2-254 opening 太陰居命). The quotation is short; nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; J2-254"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the relation notice, 博學橫立功名 is rendered 'học rộng, lập công danh'; the nuance of 橫 (attaining fame suddenly or unconventionally) is dropped. Also the male verse line 稟性溫良恭儉讓 and the star-nature opening 太陰水，南北鬥化富，為母宿，又為妻星，為田宅主 are not mentioned. These are favourable or descriptive context items, not readings that compete with this unit; the omission does not change any polarity.",
+          "locator": "publicContent.relationNoticeVi; J2-254, J2-259-263"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi states exactly the three source conditions encoded in definition.condition (Thái Âm in Mệnh, Mệnh at Hợi = branch 12, birth stem Ất/Canh/Mậu) as a conjunction. exclusionVi correctly states the clause gives no exclusion and no sex, brightness or Tứ Hóa condition; no condition is invented and nothing is generalised to other branches or stems. The detail explicitly limits the reading to the Ất/Canh/Mậu-at-Hợi clause.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition"
+        },
+        {
+          "severity": "INFO",
+          "text": "The record notes record that Ất year makes Thái Âm Hóa Kỵ in every registered profile while the clause is silent on it. The public text does not mention this. Since the source sets no Hóa Kỵ condition, not encoding it is correct under Rule C; a reader-facing note could be considered in future but is not required by the source.",
+          "locator": "definition.lineage.unit.notes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (上格, a top grade) are kept without amplification; the caution frames it as traditional symbolic ranking. The unfavourable readings in the same section are reproduced at full strength without euphemism: 隨娘繼拜 (theo mẹ về nhà khác hoặc làm con nuôi), 陷地化吉反以兇論, 羊陀火鈴 酒色邪淫下賤夭折 (rượu chè, dâm tà, hèn kém, yểu chiết), female 傷夫克子 妾妓之流, male verse 男為仆從女為妓 到老窮 and 定困窮 只宜僧道, female verse 克害夫君又夭壽 更虛血氣少精神. The 定 certainty marker is kept in quotation.",
+          "locator": "publicContent.relationNoticeVi; J2-254, J2-259-263, J2-264-266"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Thái Âm là tinh của nước' for 太陰原是水之精 is slightly ambiguous in Vietnamese because 'tinh' can be read as 'star' rather than 'essence'; 'tinh hoa của nước' would be clearer. 'sách viết “định” khốn cùng' is a little stiff but faithfully keeps the certainty word. Otherwise the Vietnamese is natural, correctly toned, keeps classical terms (thượng cách, hợp cách, miếu địa, hãm địa, củng chiếu, tam phương, yểu chiết) and contains no internal or technical vocabulary.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi says the book does not specify 'về mặt nào hay mức độ'; since 上格 itself is a grade, 'mức độ' could be read as contradicting the paragraph. The intended meaning (the source does not say in which life domain or to what concrete extent) is still recoverable and is not misleading.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The internal tension in the same sentence for Ất births at Hợi (上格 here vs 六乙生人合格) is disclosed neutrally: both grades are stated, both favourable, and the text says the book does not say which is right. This matches the recorded relation (COMPATIBLE_NO_RELATION, same polarity, different degree). The overlap with 最喜六壬戊…亥卯未合局 for Mậu at Hợi is noted as same-direction. Readings with other conditions are acknowledged and explicitly stated to be neither softened nor replaced. The peer is referenced only by the source's own term 'hợp cách', not by quoting any unreleased peer content.",
+          "locator": "publicContent.sourceExplanationVi; definition.lineage.relations"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the cited spans. Longevity and health wording (yểu chiết, yểu thọ, khí huyết hư) appears only as attributed classical statements under their own conditions, and cautionVi states this is not a prediction about the reader's status, wealth or fate. No scientific or medical claim and no certain personal prediction.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Toàn Thư, iztro electronic transcription, juan 2, Thái Âm section, opening prose) matches the cited source ids and roles. sourceDisclosureVi discloses in one short sentence that the transcription has not been collated with the original woodblock edition, consistent with sourceAuthentication UNRESOLVED; no authentication or rights clearance is claimed. Only a short clause is quoted. Rights remain UNRESOLVED and internal; no documented no-reproduction constraint is present in the bundle.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text faithfully renders the Thái Âm x Mệnh clause 乙庚戊生人居亥宮立命上格 with exactly its three source conditions (Thái Âm in Mệnh, Hợi, Ất/Canh/Mậu birth stem), keeps the favourable grade without amplification, discloses the same-sentence 上格 vs 合格 difference for Ất births neutrally, and acknowledges the unfavourable family, morality, poverty and longevity readings of the same section at full strength under their own conditions. Only LOW wording points (橫 nuance dropped, 'tinh của nước' ambiguity, 'mức độ' phrasing in the caution) were found.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) with no access to the authoring conversation. Files read: bundle.json (sha256 83647127ca57db6b3eb8cfea6bdf34d11b93d1d0d2a4c2206b04253f80e06d27) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624) in the review directory; nothing else was opened, listed or searched (one shell call was made only to obtain the current UTC time). API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

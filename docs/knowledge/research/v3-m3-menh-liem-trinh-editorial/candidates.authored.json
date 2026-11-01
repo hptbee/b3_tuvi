@@ -1,0 +1,489 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "menh-liem-trinh-1",
+  "about": "Authored Vietnamese editorial content for verified Liêm Trinh × Mệnh units. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+    "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+  },
+  "sources": [
+    {
+      "id": "J2-218",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 218,
+      "endLine": 218,
+      "original": "廉貞",
+      "sha256": "0a4e3a33743179c9e38123a5b1728576cdfe512165f1e3202f55e1e92ff7d6af",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "star-section heading (Liêm Trinh)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-219",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 219,
+      "endLine": 219,
+      "original": "廉貞屬火，北鬥化次桃花殺、囚星，為官祿主。為人身長體壯，眼露神光，眉毛中大克骨亦露，性硬浮蕩，好忿爭。 入廟武職貴，遇府相左右有科權祿存同宮富貴。逢昌曲七殺立武功。與擎羊同是非日有。破軍火鈴同，狗悻狼心。 巳亥陷宮棄祖孤單，巧藝僧道軍旅之流。 六甲生人命坐寅申者上格，丁己生人次之。 六丙生人命坐子午卯酉，橫發橫破不耐久。 六甲生人命坐四墓宮，財官格，若丙戊生人招非有成敗。 若與昌曲忌星同在巳亥宮，六丙生人有禍，六甲生人亦不宜也。 未申生人命居未申宮，化祿逢吉富貴必矣。若在諸宮逢羊陀火鈴化忌沖破，主殘疾。 女命三合吉拱主封贈，雖惡殺沖破不為下局， 若入廟逢化祿剛烈機巧，清秀，旺夫益子。僧道加吉拱，有師號，此星最喜天相同宮能化其惡。",
+      "sha256": "85c192f7b7ce6c6fd4ff713362c3891c02f701e8e4cfd381c6968b796e0731d5",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete opening prose of the Liêm Trinh section",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-220-225",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 220,
+      "endLine": 225,
+      "original": "子午宮和平，與天相同度，丁己甲生人財官格。\n卯酉宮和平，與破軍同度，乙辛癸生人吉。\n寅宮和平，甲庚己生人貴格。申宮入廟甲庚戊生人貴格，丙生人次之。\n巳亥宮陷地，甲己丙戊生人福不耐久。\n辰戌宮利益，與天府同度，甲庚生人財官格。\n丑未宮利益，與七殺同度，加吉星財官格。",
+      "sha256": "4d7cad49d0691bbdfbe9fb6562a421febcab2e3612a85a3d011b6d3a539841a0",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete seat table; bounded context, no borrowing",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-226-232",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 226,
+      "endLine": 232,
+      "original": "廉貞入男命吉兇訣\n廉貞守命亦非常，賦性巍巍誌氣強，格故鼎新官大貴，為官清顯姓名香。\n廉貞坐命落閑宮，貪破羊火忌相逢，縱有財官也不美，平生何以得從容。\n廉貞落陷入閑宮，吉曜相逢也有兇，腰足災殘難脫厄，更加惡殺命該終。\n廉貞入女命吉兇訣\n女人身命值廉貞，內政清廉格局新，諸吉拱照無殺破，定教封贈在青春。\n廉貞貪破曲相逢，陀火交加極賤庸，定主刑夫並克子，只好偏房娼婢容。",
+      "sha256": "ddff79b89a132300b0b61f54475bf449537776b91358566072fc126bf5d0c43b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "male- and female-chart verses",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-312",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 312,
+      "endLine": 312,
+      "original": "天相水，南鬥化印，為官祿主。為人相貌敦厚持重，清白好酒食，衣祿豐足。 紫府左右昌曲日月嘉會，財官雙美，位至三公。 與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終，天相又能化廉貞之惡。",
+      "sha256": "373dac2a770e106205894ef6381d7d457911e2dece852133f981294947ef514c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Thiên Tướng opening prose (co-host at Tý/Ngọ; 化廉貞之惡)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-314",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 314,
+      "endLine": 314,
+      "original": "子午宮入廟，與廉貞同度，丁己癸甲生人財官格。",
+      "sha256": "85f9d8ba76e9b7d6cd2191cb5f63ada201848a637f03e7f2877d3553f263c14a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Thiên Tướng table row Tý/Ngọ with Liêm Trinh",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-367",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 367,
+      "endLine": 367,
+      "original": "破軍水，北鬥化耗星，主妻子、奴仆。體型五短背厚眉寬腰斜，性剛寡合，好爭強。棄祖發福，好博禽捕獵。 喜紫微有威權，天梁天府能製其惡，與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折。 六癸甲生人，坐子午宮者位至三公。若丙戊寅生人命坐子午宮，則孤單殘疾，雖富貴不久、夭折。 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小。遇廉貞羊陀火鈴於陷宮，爭鬥疾病。僧道宜之",
+      "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Phá Quân opening prose (co-host at Mão/Dậu)",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-370",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 370,
+      "endLine": 370,
+      "original": "卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。",
+      "sha256": "678595162fca497b8d46a6013dfa74bc18b6caaee5b0bfbed3226922ae73cb2b",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Phá Quân table row Mão/Dậu with Liêm Trinh",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "W2B-UNITS",
+      "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen unit encoding and witnesses"
+    },
+    {
+      "id": "W2B-EVIDENCE",
+      "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/SOURCE_EVIDENCE.md",
+      "sha256": "25b44f3e3e91ccbb9d2ee076e7d8432a06af5ca07769ed2df5843cc328796b5f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen source evidence"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product policy"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "M3:menh:liem_trinh:08a",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-liem-trinh-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Liêm Trinh: “lục Giáp sinh nhân Mệnh tọa Dần Thân giả thượng cách”, nghĩa là người sinh năm Giáp có Liêm Trinh thủ Mệnh ở Dần hoặc Thân là thượng cách. Theo sách, đây là lời tốt về cách cục."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Liêm Trinh ở cung Mệnh; cung Mệnh ở Dần hoặc Thân; và năm sinh (theo âm lịch) có thiên can Giáp. Theo cách an sao, ở Dần, Thân Liêm Trinh không có chính tinh nào đồng cung.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Thượng cách” là cách nói truyền thống xếp hạng cách cục, mang tính biểu tượng; sách không nói rõ về mặt nào hay mức độ. Đây không phải lời dự đoán về địa vị, tài sản hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Liêm Trinh, quyển 2. Mục này tả người có Liêm Trinh thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau đó sách viết người sinh năm Đinh, Kỷ thì kém hơn một bậc; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp ở Dần, Thân.",
+        "relationNoticeVi": "Bảng các cung ghi Liêm Trinh ở Dần là bình hòa, người sinh năm Giáp, Canh, Kỷ là quý cách; ở Thân là miếu địa, người sinh năm Giáp, Canh, Mậu là quý cách, người sinh năm Bính kém hơn; với người sinh năm Giáp, các lời ấy cùng chiều tốt với lời trên. Ở Thân, vì là miếu địa, lời “nhập miếu thì võ chức quý” cũng có thể áp dụng. Mục Liêm Trinh có những lời chung, không kèm điều kiện vị trí: đoạn văn xuôi tả người cao lớn, mắt sáng, lông mày rậm, xương lộ, tính cứng rắn, phóng túng, hay giận dữ, tranh cãi; bài phú cho nam mệnh viết Liêm Trinh thủ Mệnh cũng là phi thường, bẩm tính cao lớn, chí khí mạnh, cách cục đổi mới thì làm quan lớn, quan thanh liêm, tiếng thơm. Hai lời ấy ngược chiều nhau về tính cách, và sách không nói lời nào được ưu tiên. Lời tốt có điều kiện riêng: nhập miếu thì võ chức quý; gặp Thiên Phủ, Thiên Tướng, Tả Phù, Hữu Bật có Hóa Khoa, Hóa Quyền, Lộc Tồn cùng cung thì giàu sang; gặp Văn Xương, Văn Khúc, Thất Sát thì lập võ công; người tuổi Mùi, Thân có Mệnh ở Mùi, Thân, có Hóa Lộc lại gặp sao tốt thì ắt giàu sang; người tu hành có sao tốt củng chiếu thì có danh hiệu thầy. Lời bất lợi có điều kiện riêng: cùng cung Kình Dương thì ngày nào cũng có thị phi; cùng cung Phá Quân, Hỏa Tinh, Linh Tinh thì lòng dạ hung ác như chó sói; ở Tị, Hợi là hãm địa thì bỏ quê, cô đơn, làm nghề khéo tay, tu hành hay quân ngũ; ở bất cứ cung nào gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung phá thì chủ tàn tật; bài phú cho nam mệnh viết Liêm Trinh ở cung nhàn mà gặp Tham Lang, Phá Quân, Kình Dương, Hỏa Tinh, Hóa Kỵ thì dù có tài quan cũng không đẹp, cả đời khó được thong dong; ở hãm địa, cung nhàn thì dù gặp sao tốt cũng có hung, eo chân có tai nạn, thêm ác sát thì mệnh tới lúc tận. Cho nữ mệnh, đoạn văn xuôi viết: có cát tinh tam hợp củng chiếu thì được phong tặng, dù gặp ác sát xung phá cũng không thành hạ cục; nhập miếu gặp Hóa Lộc thì cương liệt, khéo léo, thanh tú, vượng phu ích tử. Bài phú cho nữ mệnh viết đàn bà có Liêm Trinh ở Thân, Mệnh thì việc nhà thanh liêm, có cát tinh củng chiếu mà không có sát tinh phá thì sớm được phong tặng; nhưng gặp Tham Lang, Phá Quân, Văn Khúc, lại thêm Đà La, Hỏa Tinh thì cực hèn, sách viết “định chủ” hình chồng khắc con, chỉ có thể làm thiếp, kỹ nữ hay tì nữ. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Liêm Trinh, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7e81761556e51db351ffa24665cd513d616215f9de6fc91f938ca7d6cc9d5d7b",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a341350272bc6a2a6479fd9de646ee041435e293815c82031eea9b0172f9d102",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "1756bde747f2f946642d8c1bb2ac5892805bdf000edfa2b97f585e5dc5dedc00",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "59bdc700c827e81533d0badebcef8edb7d0d716030a41b162381ea322874f2b7",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bc73986421b557e418de4d5135b8555cf5a46a2f5ac81f3e8e8745f15e76505b",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c5d1bca3e1b9ddff3012741ce1c7c55606a912184d36b4a3ed54837549b287b8",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:liem_trinh:09",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-liem-trinh-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Liêm Trinh: “lục Bính sinh nhân Mệnh tọa Tý Ngọ Mão Dậu, hoạnh phát hoạnh phá bất nại cửu”, nghĩa là người sinh năm Bính có Liêm Trinh thủ Mệnh ở Tý, Ngọ, Mão hoặc Dậu thì phát lên bất ngờ, phá đi cũng bất ngờ, không bền lâu. Theo sách, lời này có cả hai mặt: có lúc phát đạt nhanh, nhưng tan vỡ cũng nhanh và không giữ được lâu."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Liêm Trinh ở cung Mệnh; cung Mệnh ở Tý, Ngọ, Mão hoặc Dậu; và năm sinh (theo âm lịch) có thiên can Bính. Theo cách an sao, ở Tý, Ngọ Liêm Trinh luôn đồng cung với Thiên Tướng; ở Mão, Dậu luôn đồng cung với Phá Quân.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Sách không nói rõ điều gì phát rồi phá (của cải, công danh hay điều khác), cũng không nói mức độ hay thời điểm. Đây là nhận định truyền thống, không phải lời dự đoán về tài sản hay số phận của người có lá số.",
+        "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Liêm Trinh, quyển 2. Mục này tả người có Liêm Trinh thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh, theo sao hội và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Lời luận ở đây chỉ dựa vào vế dành cho năm Bính ở Tý, Ngọ, Mão, Dậu.",
+        "relationNoticeVi": "Ở Tý, Ngọ, nơi Liêm Trinh luôn đồng cung Thiên Tướng, cuối đoạn văn xuôi sách viết Liêm Trinh ưa nhất là Thiên Tướng cùng cung, hóa được cái ác của nó; mục Thiên Tướng cũng viết Thiên Tướng có thể hóa giải cái ác của Liêm Trinh. Sách không nói “cái ác” ấy gồm những gì, và không nói lời “phát nhanh, phá nhanh, không bền” ở trên có được hóa giải hay không; câu về Thiên Tướng lại đứng ngay sau lời về người tu hành nên cũng có thể chỉ nói về trường hợp ấy. Cách hiểu này chưa thống nhất; lời trên được đưa ra như sách chép, không kèm kết luận rằng nó đã được hay chưa được hóa giải. Ở Mão, Dậu, nơi Liêm Trinh luôn đồng cung Phá Quân, bảng các cung trong mục Phá Quân ghi đây là hãm địa của Phá Quân, người sinh năm Giáp, Canh, Bính thì không bền lâu, cùng chiều bất lợi với lời trên; đoạn văn xuôi mục Phá Quân viết gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Bảng các cung trong mục Liêm Trinh ghi ở Tý, Ngọ là bình hòa, người sinh năm Đinh, Kỷ, Giáp là cách tài quan; ở Mão, Dậu là bình hòa, người sinh năm Ất, Tân, Quý thì tốt; bảng trong mục Thiên Tướng ghi ở Tý, Ngọ người sinh năm Đinh, Kỷ, Quý, Giáp là cách tài quan. Các lời ấy dành cho năm sinh khác. Mục Liêm Trinh có những lời chung, không kèm điều kiện vị trí: đoạn văn xuôi tả người cao lớn, mắt sáng, lông mày rậm, xương lộ, tính cứng rắn, phóng túng, hay giận dữ, tranh cãi; bài phú cho nam mệnh viết Liêm Trinh thủ Mệnh cũng là phi thường, bẩm tính cao lớn, chí khí mạnh, cách cục đổi mới thì làm quan lớn, quan thanh liêm, tiếng thơm. Hai lời ấy ngược chiều nhau về tính cách, và sách không nói lời nào được ưu tiên. Lời tốt có điều kiện riêng: nhập miếu thì võ chức quý; gặp Thiên Phủ, Thiên Tướng, Tả Phù, Hữu Bật có Hóa Khoa, Hóa Quyền, Lộc Tồn cùng cung thì giàu sang; gặp Văn Xương, Văn Khúc, Thất Sát thì lập võ công; người tuổi Mùi, Thân có Mệnh ở Mùi, Thân, có Hóa Lộc lại gặp sao tốt thì ắt giàu sang; người tu hành có sao tốt củng chiếu thì có danh hiệu thầy. Lời bất lợi có điều kiện riêng: cùng cung Kình Dương thì ngày nào cũng có thị phi; cùng cung Phá Quân, Hỏa Tinh, Linh Tinh thì lòng dạ hung ác như chó sói; ở Tị, Hợi là hãm địa thì bỏ quê, cô đơn, làm nghề khéo tay, tu hành hay quân ngũ; ở bất cứ cung nào gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung phá thì chủ tàn tật; bài phú cho nam mệnh viết Liêm Trinh ở cung nhàn mà gặp Tham Lang, Phá Quân, Kình Dương, Hỏa Tinh, Hóa Kỵ thì dù có tài quan cũng không đẹp, cả đời khó được thong dong; ở hãm địa, cung nhàn thì dù gặp sao tốt cũng có hung, eo chân có tai nạn, thêm ác sát thì mệnh tới lúc tận. Cho nữ mệnh, đoạn văn xuôi viết: có cát tinh tam hợp củng chiếu thì được phong tặng, dù gặp ác sát xung phá cũng không thành hạ cục; nhập miếu gặp Hóa Lộc thì cương liệt, khéo léo, thanh tú, vượng phu ích tử. Bài phú cho nữ mệnh viết đàn bà có Liêm Trinh ở Thân, Mệnh thì việc nhà thanh liêm, có cát tinh củng chiếu mà không có sát tinh phá thì sớm được phong tặng; nhưng gặp Tham Lang, Phá Quân, Văn Khúc, lại thêm Đà La, Hỏa Tinh thì cực hèn, sách viết “định chủ” hình chồng khắc con, chỉ có thể làm thiếp, kỹ nữ hay tì nữ. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Liêm Trinh, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1bad636e89f15be7d08e69c0588bf794094d8a233aa22a696b5f7d0982f2d373",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "c7c40782285737967e0ef445e9d7b082407ab69014da2a41e53b6703dff431c7",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b0256d36b88fb4506afd78ef7b2af0fce43f226923a118654954d86617af73b4",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9c9e292e444c498f80560b726e730d5d26964cb565398126814355f493b03df1",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "786e7512b0ba8a8826bdd5e4a65a047af35024799a3033a6b033608856061ce9",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c5d1bca3e1b9ddff3012741ce1c7c55606a912184d36b4a3ed54837549b287b8",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-218",
+            "J2-219",
+            "J2-220-225",
+            "J2-226-232",
+            "J2-312",
+            "J2-314",
+            "J2-367",
+            "J2-370",
+            "W2B-UNITS",
+            "W2B-EVIDENCE",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2FtOjA1YQ",
+  "reviewedDigest": "672855511358e0bc01f33021f5ada3b75e1888d3a7ace039030852e8704b411a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T18:09:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "The description of the sentence structure in J2-254 is slightly out of order. In the source the clause 乙庚戊生人居亥宮立命上格 comes directly after 合局, before 六丁生人次之, 六乙生人合格 and 六丁六戊生人化科權祿吉, and all of these sit in one sentence that ends at 吉。. The text calls the Đinh/Ất/Hóa clauses the continuation of the same sentence and the Hợi 上格 clause the next sentence ('Câu kế tiếp'). This affects only the structural description: the content and polarity of each clause are rendered correctly, and none of it changes the reading for Nhâm/Mậu births. Because of the order, the reference point of 次之 (second to the Hợi 上格 grade, or to the 合局 clause) is ambiguous in the source; 'kém hơn một bậc' is an acceptable neutral rendering."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "Some minor nuances in the summarised peer readings are lost. 博學橫立功名 becomes 'học rộng, lập công danh', dropping 橫 (unexpected or forceful rise). 為官清顯 becomes 'làm quan thanh liêm hiển đạt'; 清 here means clear or pure eminence, and 'thanh liêm' (incorruptible) narrows it a little. 酒色 becomes 'rượu chè' and then 'dâm tà', so the 色 element is carried by the next term. None of these changes polarity or strength."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi",
+          "text": "The three source-stated conditions are kept exactly and match the encoding: Thái Âm in Mệnh, Mệnh at Hợi/Mão/Mùi, and birth stem Nhâm or Mậu. The exclusion statement is accurate: the clause has no exclusion and no sex, brightness or Tứ Hóa condition. Nothing is generalised to other stems or branches. The Mùi co-host fact (Thái Dương always present) is stated as chart geometry, not as an added condition. '(theo âm lịch)' is a standard convention for the birth-year stem; it is not in the clause and no convention node records it, but it does not narrow or widen the source."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0] / conditionVi",
+          "text": "The paragraph lists Mão among the branches, while conditionVi and relationNoticeVi say that at Mão the reading is not given as a conclusion. This is a faithful rendering of the source plus a fail-closed qualification, and the two are consistent. Whether the server actually withholds the unit for Mão charts (relation LIVE_PEER / UNRESOLVED) cannot be verified from this bundle."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]",
+          "text": "最喜 … 合局 is rendered as 'hợp nhất … hợp cách … lời tốt': favourable, neither amplified (no 上格/大貴 language) nor weakened. The unfavourable readings in the same section are rendered at full strength and not euphemised: 下賤夭折, 孤寡不耐久, 傷夫克子 / 妾妓之流, 男為仆從女為妓, 到老窮, 定困窮, 克害夫君又夭壽. Minor LOW: 合局 (hợp cục) and 合格 (六乙生人合格) are both rendered 'hợp cách'. The original 合局 wording is kept in the quotation, so polarity is unaffected."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms are kept and glossed where needed (hợp cách, thượng cách, hãm địa, miếu địa, cô quả with a gloss, yểu chiết, Hóa Khoa/Quyền/Lộc). No internal or technical vocabulary (unit ids, rule codes, encoding terms) appears in reader-facing text. The Hán-Việt transliteration of the clause is accurate. 'iztro' in the attribution is an edition identifier and acceptable."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "The live internal conflict at Mão (J2:254 合局 vs J2:256 乙壬戊生人孤寡不耐久, both naming Nhâm/Mậu) is disclosed neutrally. The text says the book gives no precedence and does not present either side as settled. Other readings that can bear on the same charts are acknowledged with their conditions and not resolved away. These include: the favourable Hợi 上格 for Mậu; the favourable 六丁六戊化科權祿吉 (Mậu always gives Thái Âm Hóa Quyền); 陷地化吉反以兇論 (relevant to Mậu at Mão); the Thân 隨娘繼拜 reading; the 羊陀火鈴 → 夭折 reading; the female 會太陽 readings (relevant at Mùi, where Thái Dương co-hosts); the female verse 月會同陽在命宮 and its 陷 counterpart; and the male verse 入廟化權 (relevant to Mậu at Hợi miếu). It is also stated that the other seat-table grades (Mùi 利益 for Đinh/Canh/Giáp; Hợi miếu for Bính/Đinh) concern other stems."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi / relationNoticeVi",
+          "text": "No claim beyond the sources and no scientific framing. cautionVi states that 'hợp cách' is traditional and symbolic, says the book does not specify the area or degree, and says it is not a prediction about the reader's life. The longevity and health wording (yểu chiết, yểu thọ, khí huyết hư) is always attributed ('sách viết', 'bài phú … viết') and conditional, never a certain prediction about the reader."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi / sourceDisclosureVi",
+          "text": "The attribution (Toàn Thư, iztro transcription, quyển 2, Thái Âm section, opening prose) matches the cited span J2-254. sourceDisclosureVi discloses in one sentence that the transcription has not been checked against the original woodblock edition, so source authentication is not claimed. Rights stay UNRESOLVED and are not mentioned publicly, which matches the policy. Only a short clause is quoted (in transliteration); nothing is reproduced at length. The bundle documents no specific no-reproduction constraint."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reader-facing text faithfully renders 最喜六壬戊生人，在亥卯未宮立命合局 as a favourable, symbolic reading under exactly the source conditions (Thái Âm in Mệnh, Hợi/Mão/Mùi, Nhâm/Mậu stem), with no invented exclusions or conditions. It discloses the unresolved opposite-polarity seat-table reading at Mão and withholds a conclusion there. It acknowledges every other favourable and unfavourable reading in the section that bears on the same charts, at full strength and without euphemism. Attribution and the unauthenticated-source disclosure are correct. Only LOW/INFO findings remain: the description of sentence order in sourceExplanationVi, small nuance losses in summarised peer readings, and 合局/合格 both rendered 'hợp cách'.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation or authoring materials. Files read: (1) bundle.json, sha256 78a399d64ab0debdd9257b54094ee395a3bb664bbc9f502d2c9813d69119ddec as stated by the caller; (2) policy.md, sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624 as stated by the caller. Both are in the review directory v3u-TTM6bWVuaDp0aGFpX2FtOjA1YQ-672855511358 under the session scratchpad. No other file, directory, repository path, git history or web resource was opened or searched; the only other command run was a shell call to read the current UTC time. API request ids are not visible inside this session; the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
