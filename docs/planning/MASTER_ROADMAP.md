@@ -63,6 +63,8 @@ These are separate denominators and evidence snapshots, not an additive project-
 
 ### M2 — One governed V3 release (PRI-1)
 
+**Delivered:** #345 established the first visible reading; #347 expands the artifact to 7/10 records. The checklist below remains an acceptance safeguard, not an instruction to repeat completed authoring/review/publication. Active delivery now continues with M3 and the next-PR queue.
+
 **First vertical slice: `P2:vu_khuc:thien_di:2` — Vũ Khúc / Thiên Di.** The existing source clause is qualified by **Thất Sát OR Phá Quân** as a co-host and has an adverse meaning. Preserve the disjunction, polarity and every actual source condition. This is one *unit*, never a complete Thiên Di reading.
 
 **Work backwards from the observable user journey:**
