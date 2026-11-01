@@ -2,32 +2,37 @@
 
 **Status:** release record for branch `claude/menh-v3-cohort-liem-trinh-thai-am`, stacked on the Cự Môn / Thiên Tướng release (merge after it).
 
-**Merging the pull request publishes** the four records below. This is the automatic release of OD-REL-02. The record is not an owner decision, adopts no domain decision (D-8 / D-8a stay open) and claims no source authentication or rights clearance.
+**Merging the pull request publishes** the three records below (`liem_trinh:09` is held; see below). This is the automatic release of OD-REL-02. The record is not an owner decision, adopts no domain decision (D-8 / D-8a stay open) and claims no source authentication or rights clearance.
 
 The two stars share one change because both come from Wave 2, and the executor gained Wave 2 loading for them. Each star has its own editorial packet.
 
 ## Released records (after merge)
 
-These are the whole verified, gate-closed sets of both cells ([MENH_14_STAR_COVERAGE_2026-11](../planning/MENH_14_STAR_COVERAGE_2026-11.md) §3).
+The verified, gate-closed sets of both cells ([MENH_14_STAR_COVERAGE_2026-11](../planning/MENH_14_STAR_COVERAGE_2026-11.md) §3), less one held unit:
 
-| Unit | J2 | Clause | Polarity |
-| --- | ---: | --- | --- |
-| `M3:menh:liem_trinh:08a` | 219 | 六甲生人命坐寅申者上格 | favourable |
-| `M3:menh:liem_trinh:09` | 219 | 六丙生人命坐子午卯酉，橫發橫破不耐久 | mixed |
-| `M3:menh:thai_am:05a` | 254 | 最喜六壬戊生人，在亥卯未宮立命合局 | favourable |
-| `M3:menh:thai_am:05b` | 254 | 乙庚戊生人居亥宮立命上格 | favourable |
+| Unit | J2 | Clause | Polarity | Publication |
+| --- | ---: | --- | --- | --- |
+| `M3:menh:liem_trinh:08a` | 219 | 六甲生人命坐寅申者上格 | favourable | released |
+| `M3:menh:liem_trinh:09` | 219 | 六丙生人命坐子午卯酉，橫發橫破不耐久 | mixed | **held** |
+| `M3:menh:thai_am:05a` | 254 | 最喜六壬戊生人，在亥卯未宮立命合局 | favourable | released |
+| `M3:menh:thai_am:05b` | 254 | 乙庚戊生人居亥宮立命上格 | favourable | released |
 
-**`liem_trinh:09` and the co-live 能化其惡 (PR #350 research note, rated HIGH by its reviewer).** At Tý/Ngọ, Thiên Tướng always shares the palace with Liêm Trinh. So `liem_trinh:15b` (此星最喜天相同宮能化其惡) is live on every Tý/Ngọ Bính chart where `09` applies, and no relation records this. The unit encoding is not changed (it is frozen research).
+### Why `liem_trinh:09` is held (exact blocker)
 
-The served `relationNoticeVi` of `09` discloses the conflict in reader terms:
-- the book says Thiên Tướng in the same palace transforms Liêm Trinh's "ác";
-- it does not say whether 橫發橫破不耐久 is covered;
-- the sentence may be limited to the preceding 僧道 clause;
-- the question is therefore unsettled, and the reading is shown as the book records it, without a conclusion either way.
+**The unrecorded peer.** At Tý/Ngọ, Thiên Tướng always shares the palace with Liêm Trinh. So `liem_trinh:15b` (此星最喜天相同宮能化其惡, scope unstated) is live on every Tý/Ngọ Bính chart where `09` applies. No relation records this. The same packet does record `15b` as an UNRESOLVED live peer of `liem_trinh:02`, on the same grounds: the mitigation names no clause, and the domains overlap. The research lead flagged this in PR #350, and its reviewer rated it HIGH.
 
-The reviewer of `09` saw this text in the bundle. Before release, its own review found no HIGH or MEDIUM issue on this point.
+**What happened in this branch.** I drafted a reader-facing disclosure for `09` saying the mitigation's scope is unsettled. A fresh editorial reviewer approved the digest `792a04043ea3cf59afd818dd092f414ce9314a3b957fe0412daa3c368a89d890` at 18:09:18Z:
+- agent `a5281807bf3c8a81d`;
+- transcript sha256 `d76e6bae…1beb`;
+- report sha256 `157959eb2b4f40b3f14f2c28877b1c8dfb946454083a0df09c973969208a5c3c`;
+- request ids are in the provenance list below.
 
-The reviewed relation successor that research recommends (LIVE_PEER, UNRESOLVED, in the J2:219 sweep) is still the way to make it machine-visible. If such a relation is adopted later, `09` would evaluate CONTESTED at Tý/Ngọ and stop being served there, which fails closed.
+**Why it was held anyway.** The independent code and domain review of this PR rated serving `09` HIGH. The runtime authorises only unconditional APPLIES (`v3Runtime.js`). Covering a known contest in prose, while serving `applicability: "APPLIES"`, would settle an open reading that the method must evaluate as UNRESOLVED. I accepted that finding and held `09`:
+- `09` was removed from `WAVE_UNIT_IDS`, the identities and the definitions;
+- the cohort now holds `08a` only, and its digest is unchanged;
+- the unmerged ledger entry and report were removed before this PR merges, so nothing is recorded or published for `09`. The report file is kept outside the repository.
+
+**Blocker.** A reviewed research successor must record `M3:menh:liem_trinh:09 ↔ M3:menh:liem_trinh:15b` as LIVE_PEER / UNRESOLVED, with the updated Wave 2 relation digest in `wave2-registry-pins.v1.json`. After that, `09` can be released: it is served at Mão/Dậu and fails closed (CONTESTED) at Tý/Ngọ. Its text then needs a new digest and a new review.
 
 Texts:
 - [liem-trinh](../knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json)
@@ -49,7 +54,7 @@ The host transcripts confirm that each reviewer did only the following:
 | Unit | Decision | Reviewed digest | Report sha256 | reviewedAt |
 | --- | --- | --- | --- | --- |
 | `liem_trinh:08a` | approved | `384751e9ee74d712eb522406e1ba543977cca8128bd64b948b83c85f0e761a48` | `20602d7c6b197b19db321e69626a8d9d1107cf12e29722ab986969b772324ada` | 2026-11-01T18:09:28Z |
-| `liem_trinh:09` | approved | `792a04043ea3cf59afd818dd092f414ce9314a3b957fe0412daa3c368a89d890` | `157959eb2b4f40b3f14f2c28877b1c8dfb946454083a0df09c973969208a5c3c` | 2026-11-01T18:09:18Z |
+| `liem_trinh:09` | approved, then held (not recorded; see above) | `792a04043ea3cf59afd818dd092f414ce9314a3b957fe0412daa3c368a89d890` | `157959eb2b4f40b3f14f2c28877b1c8dfb946454083a0df09c973969208a5c3c` | 2026-11-01T18:09:18Z |
 | `thai_am:05a` | approved | `672855511358e0bc01f33021f5ada3b75e1888d3a7ace039030852e8704b411a` | `525cf2de9273ff89c2e1513b69b2fc53957ba1dce73867b5a1e0ad7030452795` | 2026-11-01T18:09:13Z |
 | `thai_am:05b` | approved | `10078ba5e4c703cc97c2d8c43627fed924593f2ca8106f579ae7d2ab545eb922` | `f0925edfa8a695681e471f393b12d5394d8356b3151f7875f8c84c6a35e042c1` | 2026-11-01T18:08:57Z |
 
@@ -67,7 +72,7 @@ Independence: each reviewer is a fresh subagent of the authoring session. Whethe
 ## Builder
 
 - Dry run before any review was recorded: 20 candidates, 13 released, and the 4 new records `WITHHELD` / `AI_NO_DECISION`.
-- After recording: 17 released and 3 withheld (the remaining Ref001 records).
+- After recording and holding `09`: 19 candidates, 16 released and 3 withheld (the remaining Ref001 records).
 - `buildV3Release.mjs --check` and `check-star-ledger.mjs` pass.
 
 ## Engineering
@@ -85,7 +90,7 @@ Independence: each reviewer is a fresh subagent of the authoring session. Whethe
 | Selection | Birth input | Result |
 | --- | --- | --- |
 | Liêm Trinh / Mệnh | 1964-09-12 h14 male | released: `08a` |
-| Liêm Trinh / Mệnh | 1966-02-12 h3 male (Tý, Bính) | released: `09`, with the 能化其惡 disclosure |
+| Liêm Trinh / Mệnh | 1966-02-12 h3 male (Tý, Bính) | no_applicable (`09` held; `08a` does not apply) |
 | Liêm Trinh / Mệnh | 1986-12-04 h8 male | no_applicable |
 | Thái Âm / Mệnh | 1992-12-12 h10 female | released: `05a` |
 | Thái Âm / Mệnh | 2005-05-08 h12 female | released: `05b` |
@@ -97,5 +102,5 @@ Independence: each reviewer is a fresh subagent of the authoring session. Whethe
 ## Research packets
 
 - Two new cohort packets, each with its own validator and tests.
-- [Ledger v6](../knowledge/research/v3-p2-cell-coverage-ledger-v6/README.md) records 7 released cells and 0 VERIFIED-only.
+- [Ledger v6](../knowledge/research/v3-p2-cell-coverage-ledger-v6/README.md) records 7 released cells (16 released units) and 0 VERIFIED-only.
 - Additive freeze entries only.

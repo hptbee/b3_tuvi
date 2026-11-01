@@ -1,21 +1,22 @@
-# Liêm Trinh × Mệnh editorial candidates (cohort `menh-liem-trinh-1`)
+# Liêm Trinh × Mệnh editorial candidate (cohort `menh-liem-trinh-1`)
 
-**Status:** release content input. Not a review, not a release and not an owner decision. Every record derived from this file stays `WITHHELD` until its own digest-bound review by a registered AI profile is recorded under [RELEASE_GOVERNANCE_V2](../../../tuvi/RELEASE_GOVERNANCE_V2.md).
+**Status:** release content input. Not a review, not a release and not an owner decision. The record derived from this file stays `WITHHELD` until its own digest-bound review by a registered AI profile is recorded under [RELEASE_GOVERNANCE_V2](../../../tuvi/RELEASE_GOVERNANCE_V2.md).
 
 **Author:** an AI agent (Claude Code, `claude-opus-5-5`). Source authentication and rights stay `UNRESOLVED`.
 
 ## What it holds
 
-[`candidates.authored.json`](candidates.authored.json) (`b3.v3-wave-editorial-candidates/1`) carries the reader-facing Vietnamese text for the two verified, gate-closed M3 Mệnh Wave 2b units of Liêm Trinh ([MENH_14_STAR_COVERAGE_2026-11](../../../planning/MENH_14_STAR_COVERAGE_2026-11.md) §3):
+[`candidates.authored.json`](candidates.authored.json) (`b3.v3-wave-editorial-candidates/1`) carries the reader-facing Vietnamese text for `M3:menh:liem_trinh:08a` (J2:219 六甲生人命坐寅申者上格, favourable), a verified, gate-closed M3 Mệnh Wave 2b unit ([MENH_14_STAR_COVERAGE_2026-11](../../../planning/MENH_14_STAR_COVERAGE_2026-11.md) §3). The other Liêm Trinh × Mệnh readings of J2:219–232 are named with their own conditions and are not served.
 
-| Unit | J2 | Clause | Polarity |
-| --- | ---: | --- | --- |
-| `M3:menh:liem_trinh:08a` | 219 | 六甲生人命坐寅申者上格 | favourable |
-| `M3:menh:liem_trinh:09` | 219 | 六丙生人命坐子午卯酉，橫發橫破不耐久 | mixed |
+## Held: `M3:menh:liem_trinh:09`
 
-**The co-live mitigation (research note on PR #350).** At Tý/Ngọ Liêm Trinh always shares the palace with Thiên Tướng, so `15b` (此星最喜天相同宮能化其惡) is live with `09` on every Tý/Ngọ Bính chart, and no relation records it. `09`'s text discloses this: the book says Thiên Tướng transforms Liêm Trinh's 惡, it does not say whether 橫發橫破不耐久 is covered, and the sentence may be limited to the 僧道 clause before it. The reading is served as the book records it, with no conclusion either way. A reviewed relation successor (LIVE_PEER, UNRESOLVED) remains the research recommendation; this packet does not encode one.
+The other verified unit of the cell (J2:219 六丙生人命坐子午卯酉，橫發橫破不耐久, mixed) is **not** in this cohort.
 
-The other Liêm Trinh × Mệnh readings of J2:219–232 and the co-host lines (J2:312/314, J2:367/370) are named with their own conditions and are not served. The encoding is read unchanged from the frozen [Wave 2b units](../v3-m3-menh-wave2b-units/wave2b-units.json), pinned by the same sha256 as the private Wave 2 registry.
+**Blocker.** At Tý/Ngọ Liêm Trinh always shares the palace with Thiên Tướng. So `liem_trinh:15b` (此星最喜天相同宮能化其惡, scope unstated) is live on every Tý/Ngọ Bính chart where `09` applies. No relation records this, while the same packet records `15b` as an UNRESOLVED live peer of `liem_trinh:02` on the same grounds. Serving `09` there as an unconditional APPLIES would settle an open reading. A text disclosure was drafted and approved by an editorial reviewer, but the independent code and domain review rated that HIGH: the runtime authorises only unconditional APPLIES, and a known contest needs to be machine-visible.
+
+**Path to release.** First, a reviewed research successor needs to add the relation `M3:menh:liem_trinh:09 ↔ M3:menh:liem_trinh:15b` (LIVE_PEER, UNRESOLVED), together with its Wave 2 relation-digest pin. After that, `09` can be released for Mão/Dậu, and it fails closed at Tý/Ngọ.
+
+The encoding is read unchanged from the frozen [Wave 2b units](../v3-m3-menh-wave2b-units/wave2b-units.json), pinned by the same sha256 as the private Wave 2 registry.
 
 ## Validation
 

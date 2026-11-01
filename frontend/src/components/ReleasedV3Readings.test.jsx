@@ -68,7 +68,7 @@ describe('ReleasedV3Readings (contract /2)', () => {
   });
 
   it.each([
-    ['liem_trinh', 'Liêm Trinh', 'OjA5', 'mixed'],
+    ['liem_trinh', 'Liêm Trinh', 'OjA4YQ', 'favourable'],
     ['thai_am', 'Thái Âm', 'OjA1YQ', undefined]
   ])('renders the real committed released %s x Mệnh item ending %s (no co-host) with its first paragraph', (starId, starName, tokenTail, polarity) => {
     const real = committedReleased.find(c => c.publicContent.starId === starId && c.publicContent.palace === 'menh' && c.publicContent.cohostStarIds.length === 0 && c.candidateId.endsWith(tokenTail));

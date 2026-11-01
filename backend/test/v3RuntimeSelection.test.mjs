@@ -21,6 +21,13 @@ test('0 authorized records: none_released; executor never prepared',()=>{
  assert.equal(r.releasedCount(),0);emptyShape(r.interpret(input,selection),'none_released');assert.equal(calls,0);
 });
 
+test('a failing executor build is attempted once per interpreter and fails closed as not_evaluable',t=>{
+ const record=pilotRecord();let calls=0;const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const r=createV3Interpreter([record],{root,executorFactory:()=>{calls++;throw Error('SYNTHETIC_BUILD_FAILURE');}});
+ for(let i=0;i<3;i++)emptyShape(r.interpret(input,selection),'not_evaluable');
+ assert.equal(calls,1);assert.equal(errors.length,1);assert.match(errors[0],/SYNTHETIC_BUILD_FAILURE/);
+});
+
 test('1 authorized match is unchanged: served through the real compiler; a non-matching selection is no_applicable',()=>{
  const record=pilotRecord();assert.ok(record,'synthetic approval must release the pilot');
  const r=createV3Interpreter([record],{root});assert.equal(r.releasedCount(),1);

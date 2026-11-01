@@ -57,7 +57,7 @@ node --test docs/knowledge/research/v3-p2-cell-coverage-ledger-v3/validate-ledge
 
 ## Results at this checkpoint
 
-Built 2026-11-01 on the Liêm Trinh / Thái Âm × Mệnh release branch (stacked on the Cự Môn / Thiên Tướng and Vũ Khúc releases), so the release artifact pinned here contains every gate-closed verified Mệnh unit except `P2M3:pha_quan:menh:20`. The Mệnh observation is unchanged from version 3. Version 5 read 5 released, 2 verified.
+Built 2026-11-01 on the Liêm Trinh / Thái Âm × Mệnh release branch (stacked on the Cự Môn / Thiên Tướng and Vũ Khúc releases), so the release artifact pinned here contains every gate-closed verified Mệnh unit except `P2M3:pha_quan:menh:20` and `M3:menh:liem_trinh:09` (both held). The Mệnh observation is unchanged from version 3. Version 5 read 5 released, 2 verified.
 
 | State | Cells (of 168) |
 | --- | ---: |
@@ -77,7 +77,7 @@ The units:
 - 424 counted (86 Ref001, 104 Wave 1, 234 Wave 2 including 25 wave 2e);
 - 401 compiled;
 - 17 verified;
-- 17 released.
+- 16 released.
 
 `menh:thien_dong` is `COMPILED`: 25 units, all compiled, none verified (no unit is allowlisted READY; see the wave 2e README). Its 33 legacy candidates are still reported apart.
 
