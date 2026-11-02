@@ -1,0 +1,584 @@
+{
+  "schema": "b3.ai-review-bundle/1",
+  "notice": "INTERNAL REVIEW MATERIAL - NOT PUBLICLY RELEASED. Preparation only; no review was executed and no decision recorded.",
+  "policy": "b3-release-policy/3",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "contentDigest": "7d4d34009ec99429941d1b7986b36c6fe511cb71ca430f3d5ecab5c7ba3a19f6",
+  "sourceRevision": "57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
+  "editorialVersion": "a983a8c7f7ae14d3183807e054fab57aae3448a21294d9930b3b1e12904c3d02",
+  "currentEvaluation": {
+    "reasons": [
+      "AI_NO_DECISION"
+    ],
+    "checks": {
+      "integrity": true,
+      "regression": true,
+      "aiVerification": false
+    }
+  },
+  "publicContent": {
+    "starId": "thien_tuong",
+    "palace": "quan_loc",
+    "cohostStarIds": [
+      "vu_khuc"
+    ],
+    "polarity": "mixed",
+    "paragraphs": [
+      "Trong mục Quan Lộc, Toàn Thư luận rằng Thiên Tướng đồng cung Vũ Khúc ứng với chức vụ nơi “biên di”, tức vùng biên viễn theo cách gọi lịch sử của sách. Câu này nói về loại chức vụ, không hứa hẹn đại phú, đại quý hay một nghề nghiệp chắc chắn."
+    ],
+    "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Lời này không dành cho Thiên Tướng ở cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+    "exclusionVi": "Câu về Vũ Khúc không nêu điều kiện loại trừ riêng, độ sáng, Tứ Hóa, tuổi hay giới tính. Lời về “nhập miếu” thuộc câu mở đầu mục Thiên Tướng; câu về Vũ Khúc ở đây không lấy điều kiện ấy làm căn cứ.",
+    "cautionVi": "Đây là lời luận truyền thống về loại chức vụ, không bảo đảm một nghề hay nơi làm việc cụ thể. “Biên di” là cách gọi trong văn bản cổ, không phải nhận xét về con người hay cộng đồng ngày nay.",
+    "sourceExplanationVi": "Câu về Vũ Khúc nằm trong phần tiếp của mục Thiên Tướng ở Quan Lộc. Các câu về Tử Vi, Xương Khúc, Tả Hữu và Liêm Trinh luận những tổ hợp khác. Phần cuối còn có lời bất lợi về việc bị giáng chức hoặc đày đi khi thêm các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không/Kiếp; lời ấy không được chuyển thành lời thuận lợi của câu về Vũ Khúc.",
+    "relationNoticeVi": "Lời về chức vụ vùng biên không phủ định những nhận định khác trong cùng mục. Câu cuối nói về việc bị giáng chức, đày đi là một lời riêng, không phải ngoại lệ dùng để bỏ câu về Vũ Khúc. Cách gọi Không/Kiếp của bản chép còn chưa được thống nhất về cách xác định sao tương ứng.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+  },
+  "definition": {
+    "schema": "b3.v3-publication-definition/1",
+    "unitId": "P2:thien_tuong:quan_loc:5",
+    "scope": "STAR_PLACEMENT",
+    "clause": "武曲同邊夷之職",
+    "clauseSha256": "1208d46ba0e5fce680c4166db639f9880800efcf52c4394e05a5f7e2a064f4b8",
+    "anchors": {
+      "hostStarId": "thien_tuong",
+      "functionPalaceId": "quan_loc",
+      "cohostStarIds": [
+        "vu_khuc"
+      ],
+      "cohostMode": "REQUIRED"
+    },
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "star_present",
+          "target": "quan_loc",
+          "starId": "thien_tuong"
+        },
+        {
+          "op": "same_palace",
+          "target": "quan_loc",
+          "starIds": [
+            "thien_tuong",
+            "vu_khuc"
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "conventions": [],
+    "alternatives": [],
+    "attributes": {
+      "valence": "MIXED",
+      "domains": [
+        "OFFICE"
+      ],
+      "sourceTiming": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC"
+    },
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "lineage": {
+      "unit": {
+        "unitId": "P2:thien_tuong:quan_loc:5",
+        "source": "P2_AUTHORED",
+        "starId": "thien_tuong",
+        "palace": "quan_loc",
+        "supporting": false,
+        "kind": "CO_HOST_VARIANT",
+        "locator": {
+          "source": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 751,
+          "lfLineSha256": "c78d91e28fdeebeb5b1068befdb3b2288b3873892bb21d3be9f9cca6dd5c8f88"
+        },
+        "clause": "武曲同邊夷之職",
+        "gloss": "With Vũ Khúc, a post on the frontier.",
+        "valence": "MIXED",
+        "domains": [
+          "OFFICE"
+        ],
+        "timing": "NATAL",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "thien_tuong"
+            },
+            {
+              "op": "same_palace",
+              "target": "quan_loc",
+              "starIds": [
+                "thien_tuong",
+                "vu_khuc"
+              ]
+            }
+          ]
+        },
+        "exclusion": null,
+        "conventions": [],
+        "alternatives": [],
+        "notComputable": [],
+        "nodes": [
+          {
+            "side": "condition",
+            "path": "$",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[0]",
+            "op": "star_present",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[1]",
+            "op": "same_palace",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          }
+        ],
+        "notes": null,
+        "encodeStatus": "READY",
+        "blockers": []
+      },
+      "sourceRefs": [
+        {
+          "id": "J2-750-751",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 750,
+          "endLine": 751,
+          "original": "天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。",
+          "sha256": "ad0285384438ca8b98002afb521022990d97ba46625bdf4045522057b78a172e",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "role": "complete two-line host entry including adverse tail",
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "witnessFamily": "QING_IZTRO",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+        },
+        {
+          "id": "J2-QUAN-LOC",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 737,
+          "endLine": 737,
+          "original": "官祿宮 ​",
+          "sha256": "bf93dae9559060048963e8ee3936dad0346625ad2e9142a5a07749817a7847f0",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "role": "function-palace heading",
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "witnessFamily": "QING_IZTRO",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+        },
+        {
+          "id": "P2-UNITS",
+          "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+          "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "frozen reference"
+        },
+        {
+          "id": "EDITORIAL-POLICY",
+          "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+          "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "current product policy"
+        },
+        {
+          "id": "J2-QUAN-LOC-CONTEXT",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 748,
+          "endLine": 753,
+          "original": "巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，\n陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。\n天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。\n天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。\n七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。",
+          "sha256": "4d2c61846b3c9c889cf1dfa12e393d38bc6208d97f15bb3d0f336f7d09a2a7e8",
+          "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+          "role": "bounded surrounding entries; no borrowing",
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "witnessFamily": "QING_IZTRO",
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+        },
+        {
+          "id": "P1-RELATIONS",
+          "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+          "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "frozen reference"
+        },
+        {
+          "id": "P1-RELATION-RULINGS",
+          "path": "docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json",
+          "sha256": "82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "frozen reference"
+        },
+        {
+          "id": "P1-SCOPE-RULINGS",
+          "path": "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+          "sha256": "fd2354d44657a88001625dd10caae5de98ac97493d0c9082739e9cfb7f552b96",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "frozen reference"
+        },
+        {
+          "id": "J2-IDENTITY",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/review-bundle.json",
+          "sha256": "8c5282edcb8c41bc1591ce44e79568687ae299cfdeb861521bd0f4dd1aedae0d",
+          "hashMethod": "FULL_FILE_BYTES",
+          "role": "frozen reference"
+        }
+      ],
+      "relations": [],
+      "rulings": [
+        {
+          "id": "REL-R-07",
+          "left": "P2:thien_tuong:quan_loc:2",
+          "right": "P2:thien_tuong:quan_loc:1",
+          "type": "qualifies",
+          "status": "DOMAIN_OWNER_RULED",
+          "peerEffect": "NONE",
+          "anchors": {
+            "functionPalace": "quan_loc",
+            "stars": [
+              "thien_tuong"
+            ]
+          },
+          "scope": "The tail is the exception of the opening (SOURCE_TAIL_EXCLUSION); it is encoded as the opening's exclusion and as its own unfavourable unit.",
+          "evidence": [
+            {
+              "source": "J2",
+              "startLine": 750,
+              "endLine": 750,
+              "quote": "天相入廟文武皆宜食祿千鐘，陷地成敗"
+            },
+            {
+              "source": "J2",
+              "startLine": 751,
+              "endLine": 751,
+              "quote": "加羊陀火鈴空劫有貶謫"
+            }
+          ],
+          "packetRefs": [
+            "SPECS rules precedence (SOURCE_TAIL_EXCLUSION), EX-1"
+          ],
+          "rationale": "A same-entry tail written as the exception of its opening is disjoint by construction: the tail trigger is the opening's exclusion. Attachment (entry level vs after 廉貞同) is R-P1-1-ATT-01.",
+          "verdict": "qualifies (exception); peerEffect NONE because it is encoded as an exclusion.",
+          "ownerDecision": null,
+          "rulingRef": null
+        }
+      ],
+      "relationships": {
+        "policy": "NO_UNAPPROVED_PEER_OVERRIDE",
+        "disclosureVi": "Không có quan hệ tranh chấp đang được chọn để phân xử cho câu riêng này. Các biến thể cùng mục và câu về biếm trích giữ danh tính, điều kiện và chính sách công bố riêng; chúng không được tự động công bố cùng đề xuất này."
+      }
+    }
+  },
+  "editorialDefinition": {
+    "candidateVersion": "cohort-vi/1+r1",
+    "editorial": {
+      "paragraphs": [
+        "Trong mục Quan Lộc, Toàn Thư luận rằng Thiên Tướng đồng cung Vũ Khúc ứng với chức vụ nơi “biên di”, tức vùng biên viễn theo cách gọi lịch sử của sách. Câu này nói về loại chức vụ, không hứa hẹn đại phú, đại quý hay một nghề nghiệp chắc chắn."
+      ],
+      "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Lời này không dành cho Thiên Tướng ở cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+      "exclusionVi": "Câu về Vũ Khúc không nêu điều kiện loại trừ riêng, độ sáng, Tứ Hóa, tuổi hay giới tính. Lời về “nhập miếu” thuộc câu mở đầu mục Thiên Tướng; câu về Vũ Khúc ở đây không lấy điều kiện ấy làm căn cứ.",
+      "cautionVi": "Đây là lời luận truyền thống về loại chức vụ, không bảo đảm một nghề hay nơi làm việc cụ thể. “Biên di” là cách gọi trong văn bản cổ, không phải nhận xét về con người hay cộng đồng ngày nay.",
+      "detailVi": "Câu về Vũ Khúc nằm trong phần tiếp của mục Thiên Tướng ở Quan Lộc. Các câu về Tử Vi, Xương Khúc, Tả Hữu và Liêm Trinh luận những tổ hợp khác. Phần cuối còn có lời bất lợi về việc bị giáng chức hoặc đày đi khi thêm các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không/Kiếp; lời ấy không được chuyển thành lời thuận lợi của câu về Vũ Khúc.",
+      "relationNoticeVi": "Lời về chức vụ vùng biên không phủ định những nhận định khác trong cùng mục. Câu cuối nói về việc bị giáng chức, đày đi là một lời riêng, không phải ngoại lệ dùng để bỏ câu về Vũ Khúc. Cách gọi Không/Kiếp của bản chép còn chưa được thống nhất về cách xác định sao tương ứng.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+      "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    },
+    "sentenceMap": [
+      {
+        "field": "paragraphs",
+        "sha256": "f4b2d21ddbb2d78a8438caa9e37329fb90fe5e6d78fde62cda26f63a0a60ef3e",
+        "sourceIds": [
+          "J2-750-751",
+          "J2-QUAN-LOC",
+          "P2-UNITS"
+        ]
+      },
+      {
+        "field": "conditionVi",
+        "sha256": "24f7dbba45ea25b7fe5628a07b7e9b22fac0b90e5ef9df744e43c02009675aae",
+        "sourceIds": [
+          "J2-750-751",
+          "P2-UNITS"
+        ]
+      },
+      {
+        "field": "exclusionVi",
+        "sha256": "daa9fde4dfa6fbc16afb19f82239d39ac2c2fcbb226ee2ef682f90e1f32ff7ef",
+        "sourceIds": [
+          "J2-750-751",
+          "P2-UNITS",
+          "P1-RELATION-RULINGS"
+        ]
+      },
+      {
+        "field": "cautionVi",
+        "sha256": "b69956d530c8dab6e2500ebbf08478a9469f162607391d6896d53b8dac76f2de",
+        "sourceIds": [
+          "J2-750-751",
+          "EDITORIAL-POLICY"
+        ]
+      },
+      {
+        "field": "detailVi",
+        "sha256": "e27e9fa6cc837cbaf24a8c625db02c488612f312ed5e9677a65765e64a1c25f8",
+        "sourceIds": [
+          "J2-750-751",
+          "J2-QUAN-LOC-CONTEXT",
+          "P2-UNITS"
+        ]
+      },
+      {
+        "field": "relationNoticeVi",
+        "sha256": "71c8afde559345ce39515b5fed6dd4ab8a9269b8dddeb15712b0ea69f5245231",
+        "sourceIds": [
+          "J2-750-751",
+          "P1-RELATION-RULINGS",
+          "P1-SCOPE-RULINGS"
+        ]
+      },
+      {
+        "field": "attributionVi",
+        "sha256": "8434ec8876c035459eee3b2e4cb5c4a30a414221dc3e4fd2c1e5a950ce618901",
+        "sourceIds": [
+          "J2-IDENTITY",
+          "J2-QUAN-LOC"
+        ]
+      },
+      {
+        "field": "sourceDisclosureVi",
+        "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+        "sourceIds": [
+          "J2-IDENTITY"
+        ]
+      }
+    ],
+    "revision": {
+      "revision": 1,
+      "baseDigest": "0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812",
+      "motivatedBy": {
+        "kind": "pre_publication_correction",
+        "correctionId": "V3-CORR-02"
+      },
+      "rationale": "Remove internal polarity/research vocabulary and editorial directives from reader text, retaining the exact cohost/function-palace scope, historical frontier-post meaning, separate adverse tail and unresolved source disclosures. No source condition, exclusion, relation, school decision or approval changes."
+    }
+  },
+  "citations": [
+    {
+      "id": "J2-750-751",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 750,
+      "endLine": 751,
+      "original": "天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。",
+      "sha256": "ad0285384438ca8b98002afb521022990d97ba46625bdf4045522057b78a172e",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete two-line host entry including adverse tail",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-QUAN-LOC",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 737,
+      "original": "官祿宮 ​",
+      "sha256": "bf93dae9559060048963e8ee3936dad0346625ad2e9142a5a07749817a7847f0",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "function-palace heading",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "P2-UNITS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen reference"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product policy"
+    },
+    {
+      "id": "J2-QUAN-LOC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 748,
+      "endLine": 753,
+      "original": "巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，\n陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。\n天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。\n天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。\n七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。",
+      "sha256": "4d2c61846b3c9c889cf1dfa12e393d38bc6208d97f15bb3d0f336f7d09a2a7e8",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "bounded surrounding entries; no borrowing",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen reference"
+    },
+    {
+      "id": "P1-RELATION-RULINGS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json",
+      "sha256": "82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen reference"
+    },
+    {
+      "id": "P1-SCOPE-RULINGS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md",
+      "sha256": "fd2354d44657a88001625dd10caae5de98ac97493d0c9082739e9cfb7f552b96",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen reference"
+    },
+    {
+      "id": "J2-IDENTITY",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/review-bundle.json",
+      "sha256": "8c5282edcb8c41bc1591ce44e79568687ae299cfdeb861521bd0f4dd1aedae0d",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen reference"
+    }
+  ],
+  "rubric": {
+    "version": "b3-ai-editorial-rubric/1",
+    "dimensions": [
+      {
+        "key": "source_fidelity",
+        "passMeans": "Every statement is supported by the cited source lines. Nothing is invented, and nothing is copied at length."
+      },
+      {
+        "key": "conditional_applicability",
+        "passMeans": "The conditions the source states (star, palace, branch, stem, co-host, sex, brightness, Tứ Hóa, zone) are kept exactly. Nothing is generalised beyond them, and no condition is invented."
+      },
+      {
+        "key": "polarity_preservation",
+        "passMeans": "Favourable and unfavourable readings keep the source's polarity and strength. Nothing is softened, euphemised, omitted or amplified."
+      },
+      {
+        "key": "vietnamese_accuracy",
+        "passMeans": "The Vietnamese is accurate, natural and correctly toned, with meaningful classical terms kept."
+      },
+      {
+        "key": "disputes_and_gaps",
+        "passMeans": "Source and school disagreements are shown neutrally, and missing evidence is acknowledged."
+      },
+      {
+        "key": "unsupported_assertions",
+        "passMeans": "There is no claim beyond the sources. Nothing is presented as scientific fact or diagnosis, and there is no certain prediction about the reader."
+      },
+      {
+        "key": "provenance_and_rights_constraints",
+        "passMeans": "Attribution is correct. Every documented rights or provenance constraint is respected; for example, a no-reproduction constraint means paraphrase only. The open rights and authentication statuses are recorded as unresolved, not claimed."
+      }
+    ],
+    "verdicts": [
+      "PASS",
+      "FAIL",
+      "NOT_APPLICABLE"
+    ],
+    "severities": [
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "INFO"
+    ],
+    "rules": [
+      "Evaluate each dimension independently; record a verdict and the findings for each.",
+      "A dimension marked PASS or NOT_APPLICABLE may not keep a HIGH or MEDIUM finding; such a finding means FAIL.",
+      "decision is \"approved\" only when every dimension is PASS or NOT_APPLICABLE; otherwise \"rejected\".",
+      "unresolved.sourceAuthentication and unresolved.rights are always \"UNRESOLVED\": an AI review never authenticates a source or clears rights.",
+      "Review only this bundle, in a session separate from the authoring of the content. Do not rewrite the content.",
+      "Reviewer choice (revision 3, OD-P2-03): the default-tier profile reviews every record. Use an escalation-tier profile only on a documented criterion: ambiguous classical Chinese, conflicting traditions, important missing conditions, severe mistranslation, unresolved cát/hung polarity, a high-impact fidelity dispute, or an ordinary review that cannot reach a verdict. One targeted call per case, on the disputed spans where possible.",
+      "The template is for the default tier and has no escalationReason key. Only an escalation-tier review (profile tier escalation, model claude-fable-5-1) adds escalationReason: the criterion above and the disputed spans; without it the review is refused (AI_ESCALATION_REASON_MISSING)."
+    ]
+  },
+  "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ-7d4d34009ec9.json",
+  "servingRules": [
+    "Publication and chart applicability are independent; neither general-star nor CSI approval transfers.",
+    "Only this exact current unit and digest may be served, with complete conditions, exclusions, adverse polarity and all disclosures.",
+    "The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer. No P3 duplicate or private dossier is public.",
+    "The server adds the canonical unverified-source disclosure; rights and reviewer provenance remain internal."
+  ],
+  "reportTemplate": {
+    "schema": "b3.ai-review-report/1",
+    "libraryId": "v3-interpretation-units",
+    "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+    "reviewedDigest": "7d4d34009ec99429941d1b7986b36c6fe511cb71ca430f3d5ecab5c7ba3a19f6",
+    "profileId": "<registered default-tier profileId>",
+    "model": "<exact registered model id>",
+    "rubricVersion": "b3-ai-editorial-rubric/1",
+    "reviewedAt": "<actual UTC review time>",
+    "decision": "<approved|rejected>",
+    "dimensions": {
+      "source_fidelity": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "conditional_applicability": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "polarity_preservation": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "vietnamese_accuracy": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "disputes_and_gaps": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "unsupported_assertions": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      },
+      "provenance_and_rights_constraints": {
+        "verdict": "<PASS|FAIL|NOT_APPLICABLE>",
+        "findings": []
+      }
+    },
+    "summary": "<actual independent review outcome>",
+    "provenanceEvidence": "<actual separate review session and request reference>",
+    "unresolved": {
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "next": "Obtain a separately authorized independent registered review; do not treat this bundle or the research assessment as a review."
+}

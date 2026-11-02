@@ -1,0 +1,98 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+      "baseDigest": "0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "pre_publication_correction",
+        "correctionId": "V3-CORR-02"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Trong mục Quan Lộc, Toàn Thư luận rằng Thiên Tướng đồng cung Vũ Khúc ứng với chức vụ nơi “biên di”, tức vùng biên viễn theo cách gọi lịch sử của sách. Câu này nói về loại chức vụ, không hứa hẹn đại phú, đại quý hay một nghề nghiệp chắc chắn."
+        ],
+        "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Lời này không dành cho Thiên Tướng ở cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+        "exclusionVi": "Câu về Vũ Khúc không nêu điều kiện loại trừ riêng, độ sáng, Tứ Hóa, tuổi hay giới tính. Lời về “nhập miếu” thuộc câu mở đầu mục Thiên Tướng; câu về Vũ Khúc ở đây không lấy điều kiện ấy làm căn cứ.",
+        "cautionVi": "Đây là lời luận truyền thống về loại chức vụ, không bảo đảm một nghề hay nơi làm việc cụ thể. “Biên di” là cách gọi trong văn bản cổ, không phải nhận xét về con người hay cộng đồng ngày nay.",
+        "detailVi": "Câu về Vũ Khúc nằm trong phần tiếp của mục Thiên Tướng ở Quan Lộc. Các câu về Tử Vi, Xương Khúc, Tả Hữu và Liêm Trinh luận những tổ hợp khác. Phần cuối còn có lời bất lợi về việc bị giáng chức hoặc đày đi khi thêm các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không/Kiếp; lời ấy không được chuyển thành lời thuận lợi của câu về Vũ Khúc.",
+        "relationNoticeVi": "Lời về chức vụ vùng biên không phủ định những nhận định khác trong cùng mục. Câu cuối nói về việc bị giáng chức, đày đi là một lời riêng, không phải ngoại lệ dùng để bỏ câu về Vũ Khúc. Cách gọi Không/Kiếp của bản chép còn chưa được thống nhất về cách xác định sao tương ứng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f4b2d21ddbb2d78a8438caa9e37329fb90fe5e6d78fde62cda26f63a0a60ef3e",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "24f7dbba45ea25b7fe5628a07b7e9b22fac0b90e5ef9df744e43c02009675aae",
+          "sourceIds": [
+            "J2-750-751",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "daa9fde4dfa6fbc16afb19f82239d39ac2c2fcbb226ee2ef682f90e1f32ff7ef",
+          "sourceIds": [
+            "J2-750-751",
+            "P2-UNITS",
+            "P1-RELATION-RULINGS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b69956d530c8dab6e2500ebbf08478a9469f162607391d6896d53b8dac76f2de",
+          "sourceIds": [
+            "J2-750-751",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e27e9fa6cc837cbaf24a8c625db02c488612f312ed5e9677a65765e64a1c25f8",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC-CONTEXT",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "71c8afde559345ce39515b5fed6dd4ab8a9269b8dddeb15712b0ea69f5245231",
+          "sourceIds": [
+            "J2-750-751",
+            "P1-RELATION-RULINGS",
+            "P1-SCOPE-RULINGS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8434ec8876c035459eee3b2e4cb5c4a30a414221dc3e4fd2c1e5a950ce618901",
+          "sourceIds": [
+            "J2-IDENTITY",
+            "J2-QUAN-LOC"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-IDENTITY"
+          ]
+        }
+      ],
+      "rationale": "Remove internal polarity/research vocabulary and editorial directives from reader text, retaining the exact cohost/function-palace scope, historical frontier-post meaning, separate adverse tail and unresolved source disclosures. No source condition, exclusion, relation, school decision or approval changes."
+    }
+  ]
+}

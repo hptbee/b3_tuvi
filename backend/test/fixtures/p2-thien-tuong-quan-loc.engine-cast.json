@@ -1,0 +1,113 @@
+{
+  "schema": "b3.p2-palace-engine-cast-evidence/1",
+  "unitId": "P2:thien_tuong:quan_loc:5",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "publicationAuthority": "NONE",
+  "limits": "Constructed civil inputs, not observed births. Only the first two named geometries have the bounded hand oracle; the uncertainty fixture is an engine observation. No natural CONTESTED TT5 witness exists: there is no registered peer. Missing-input and injected-peer controls are synthetic.",
+  "pins": {
+    "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+    "docs/knowledge/research/v3-p6-editorial-cohort/INDEPENDENT_WITNESSES.md": "2f44721a3c65394ec2e771ffc29eaa1258f0a5c4022ad373cbf2ff78646f6c71",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+    "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+    "backend/src/knowledge/v3Release/v3Execution.js": "da532c83c96c13033a482eb573a939d26ec8d1931c15433d86207a9069ca723d"
+  },
+  "witnesses": [
+    {
+      "id": "positive-cohost",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 3,
+        "day": 2,
+        "hour": 10,
+        "gender": 1
+      },
+      "expected": {
+        "branchId": 3,
+        "stars": [
+          "thien_tuong",
+          "vu_khuc"
+        ],
+        "certainty": "COMPUTED",
+        "result": "APPLIES"
+      },
+      "observed": {
+        "branchId": 3,
+        "stars": [
+          "thien_tuong",
+          "vu_khuc"
+        ],
+        "certainty": "COMPUTED",
+        "result": "APPLIES"
+      },
+      "geometryOracle": "P6_INDEPENDENT_WITNESSES_LITERAL_HAND_GEOMETRY_0_BASED_PLUS_ONE",
+      "availabilityWithCommittedWithheldCandidate": "no_applicable",
+      "availabilityUnderSyntheticAuthorizationOnly": "released"
+    },
+    {
+      "id": "negative-host-alone",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 3,
+        "day": 10,
+        "hour": 12,
+        "gender": 1
+      },
+      "expected": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong"
+        ],
+        "certainty": "COMPUTED",
+        "result": "DOES_NOT_APPLY"
+      },
+      "observed": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong"
+        ],
+        "certainty": "COMPUTED",
+        "result": "DOES_NOT_APPLY"
+      },
+      "geometryOracle": "P6_INDEPENDENT_WITNESSES_LITERAL_HAND_GEOMETRY_0_BASED_PLUS_ONE",
+      "availabilityWithCommittedWithheldCandidate": "no_applicable",
+      "availabilityUnderSyntheticAuthorizationOnly": "no_applicable"
+    },
+    {
+      "id": "unknown-calendar",
+      "evidenceClass": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 16,
+        "hour": 6,
+        "gender": 1
+      },
+      "expected": {
+        "branchId": 9,
+        "stars": [
+          "thien_tuong",
+          "vu_khuc"
+        ],
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "result": "APPLIES"
+      },
+      "observed": {
+        "branchId": 9,
+        "stars": [
+          "thien_tuong",
+          "vu_khuc"
+        ],
+        "certainty": "BOUNDARY_UNCERTAIN",
+        "result": "APPLIES"
+      },
+      "geometryOracle": "ENGINE_OBSERVATION_ONLY_NOT_INDEPENDENT_NATAL_VERIFICATION",
+      "availabilityWithCommittedWithheldCandidate": "no_applicable",
+      "availabilityUnderSyntheticAuthorizationOnly": "not_evaluable"
+    }
+  ]
+}
