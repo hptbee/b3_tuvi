@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T06:50:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; citations J2-750-751 line 751",
+          "text": "The paragraph renders 武曲同邊夷之職 faithfully as 'chức vụ nơi biên di' with the gloss 'vùng biên viễn'; the tail 加羊陀火鈴空劫有貶謫 is paraphrased accurately as 'biếm trích (giáng chức, đày đi)'. No long verbatim copying; nothing invented."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi; definition.condition",
+          "text": "exclusionVi asserts the opening's 入廟 condition does not carry over to the Vũ Khúc variant. This is an editorial scoping reading of the entry structure (brightness contrast 入廟/陷地 followed by independent 同 variants) rather than an explicit source statement; it matches the encoded condition (no brightness operand) and is not a fabricated predicate, so it is acceptable, but it is an interpretive choice."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; definition.anchors",
+          "text": "conditionVi correctly requires same-palace co-location in Quan Lộc and explicitly excludes mere chiếu, consistent with the same_palace node (SOURCE_STATED) and cohostMode REQUIRED."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "The MIXED valence is preserved and not amplified (explicitly no đại phú/đại quý), but the paragraph leaves the mixed nature implicit (an office obtained, yet in a remote frontier post) rather than naming both sides. Not a softening; the adverse tail remains visible via relationNoticeVi and sourceExplanationVi."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "Terminology is accurate and natural: biên di, biên viễn, biếm trích, Kình/Đà/Hỏa/Linh; 空劫 is kept as Không/Kiếp without asserting Địa Không/Địa Kiếp identity."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.rulings[0]; editorialDefinition.revision",
+          "text": "The r1 revision resolves the prior rejection: relationNoticeVi now states neutrally that the tail's attachment (per-variant vs whole entry, R-P1-1-ATT-01) is unresolved and directs reading the biếm trích reading as an open alternative when those stars are present. This is consistent with REL-R-07 (tail encoded as the opening's exclusion only) and does not quote an unreleased peer's editorial text."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.rights",
+          "text": "Attribution (Toàn Thư, iztro transcription, quyển 2, Quan Lộc, Thiên Tướng line) matches the citations; sourceDisclosureVi discloses the unverified transcription; sourceAuthentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Vũ Khúc co-host variant of Thiên Tướng in Quan Lộc is a faithful, correctly conditioned paraphrase of 武曲同邊夷之職 with MIXED polarity kept and no amplification. Revision r1 cures the earlier conditional_applicability/disputes defect by disclosing the unresolved attachment of the 貶謫 tail neutrally. Only LOW/INFO findings remain (interpretive 入廟 scoping note; mixed nature left implicit).",
+  "provenanceEvidence": "Independent review run in a separate delegated subagent session (profile claude-opus-editorial, model claude-opus-5-5) that did not author the content; it read only the review bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, on request from the parent session 78beed57-7570-4cae-8365-07e247ee5616 (report rev-ttuong-ql5-r2).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

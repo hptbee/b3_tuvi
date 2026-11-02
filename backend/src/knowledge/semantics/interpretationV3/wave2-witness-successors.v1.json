@@ -1,0 +1,183 @@
+{
+  "schema": "b3.wave2-witness-successors/1",
+  "about": "Reviewed witness successors for the frozen Wave 2B packet after the J2:219 relation successors. Frozen packets are never edited; verification and the coverage audit read the effective witnesses. Expectations come from the packet research evaluator, never the V3 evaluator.",
+  "reviewState": "PROPOSED_NOT_REVIEWED",
+  "successors": [
+    {
+      "op": "supersede",
+      "unitId": "M3:menh:liem_trinh:05",
+      "witnessId": "negative_vary_star_present",
+      "sourceExpected": "DOES_NOT_APPLY",
+      "expected": "DOES_NOT_APPLY",
+      "livePeers": [
+        "M3:menh:liem_trinh:14b",
+        "M3:menh:liem_trinh:15b"
+      ],
+      "why": "J2:219 relation successors (wave2-relation-successors.v1.json): live peers now [\"M3:menh:liem_trinh:14b\",\"M3:menh:liem_trinh:15b\"]; derived by the packet research evaluator (eval-lib.mjs), not by the V3 evaluator."
+    },
+    {
+      "op": "supersede",
+      "unitId": "M3:menh:liem_trinh:09",
+      "witnessId": "positive",
+      "sourceExpected": "APPLIES",
+      "expected": "CONTESTED",
+      "livePeers": [
+        "M3:menh:liem_trinh:15b"
+      ],
+      "why": "J2:219 relation successors (wave2-relation-successors.v1.json): live peers now [\"M3:menh:liem_trinh:15b\"]; derived by the packet research evaluator (eval-lib.mjs), not by the V3 evaluator."
+    },
+    {
+      "op": "supersede",
+      "unitId": "M3:menh:liem_trinh:15b",
+      "witnessId": "positive",
+      "sourceExpected": "CONTESTED",
+      "expected": "CONTESTED",
+      "livePeers": [
+        "M3:menh:liem_trinh:02",
+        "M3:menh:liem_trinh:09",
+        "M3:menh:liem_trinh:10b",
+        "M3:menh:liem_trinh:13",
+        "M3:menh:liem_trinh:25",
+        "M3:menh:liem_trinh:26a",
+        "M3:menh:liem_trinh:26b"
+      ],
+      "why": "J2:219 relation successors (wave2-relation-successors.v1.json): live peers now [\"M3:menh:liem_trinh:02\",\"M3:menh:liem_trinh:09\",\"M3:menh:liem_trinh:10b\",\"M3:menh:liem_trinh:13\",\"M3:menh:liem_trinh:25\",\"M3:menh:liem_trinh:26a\",\"M3:menh:liem_trinh:26b\"]; derived by the packet research evaluator (eval-lib.mjs), not by the V3 evaluator."
+    },
+    {
+      "op": "supersede",
+      "unitId": "M3:menh:liem_trinh:15b",
+      "witnessId": "negative_vary_star_present",
+      "sourceExpected": "DOES_NOT_APPLY",
+      "expected": "DOES_NOT_APPLY",
+      "livePeers": [
+        "M3:menh:liem_trinh:02",
+        "M3:menh:liem_trinh:05",
+        "M3:menh:liem_trinh:13",
+        "M3:menh:liem_trinh:25",
+        "M3:menh:liem_trinh:26a",
+        "M3:menh:liem_trinh:26b"
+      ],
+      "why": "J2:219 relation successors (wave2-relation-successors.v1.json): live peers now [\"M3:menh:liem_trinh:02\",\"M3:menh:liem_trinh:05\",\"M3:menh:liem_trinh:13\",\"M3:menh:liem_trinh:25\",\"M3:menh:liem_trinh:26a\",\"M3:menh:liem_trinh:26b\"]; derived by the packet research evaluator (eval-lib.mjs), not by the V3 evaluator."
+    },
+    {
+      "op": "add",
+      "unitId": "M3:menh:liem_trinh:09",
+      "witness": {
+        "kind": "ENGINE_CAST",
+        "id": "positive_mao_dau_successor",
+        "role": "POSITIVE",
+        "cast": {
+          "year": 1966,
+          "month": 9,
+          "day": 8,
+          "hour": 21,
+          "gender": 1
+        },
+        "requiredFacts": {
+          "palaces": [
+            {
+              "palace": "menh",
+              "branch": "Dậu",
+              "main": [
+                "liem_trinh",
+                "pha_quan"
+              ],
+              "has": [],
+              "lacks": []
+            }
+          ],
+          "birthStem": "Bính",
+          "sex": "male"
+        },
+        "observed": {
+          "birthStem": "Bính",
+          "yearBranch": "Ngọ",
+          "sex": "male",
+          "menhBranch": "Dậu",
+          "menhMain": [
+            "liem_trinh",
+            "pha_quan"
+          ],
+          "menhOther": [
+            "an_quang",
+            "hoa_ky",
+            "hong_loan",
+            "tam_thai",
+            "thien_viet",
+            "thieu_am",
+            "tuong_quan"
+          ],
+          "thanPalace": "phu_the",
+          "thanBranch": "Mùi",
+          "menhZone": [
+            {
+              "functionId": "menh",
+              "branch": "Dậu",
+              "stars": [
+                "an_quang",
+                "hoa_ky",
+                "hong_loan",
+                "liem_trinh",
+                "pha_quan",
+                "tam_thai",
+                "thien_viet",
+                "thieu_am",
+                "tuong_quan"
+              ]
+            },
+            {
+              "functionId": "quan_loc",
+              "branch": "Sửu",
+              "stars": [
+                "benh_phu",
+                "dia_giai",
+                "long_duc",
+                "phong_cao",
+                "quoc_an",
+                "tham_lang",
+                "thien_tho",
+                "vu_khuc"
+              ]
+            },
+            {
+              "functionId": "tai_bach",
+              "branch": "Tị",
+              "stars": [
+                "bac_si",
+                "bat_toa",
+                "loc_ton",
+                "pha_toai",
+                "thai_phu",
+                "that_sat",
+                "thien_quan",
+                "thien_quy",
+                "truc_phu",
+                "tu_vi"
+              ]
+            },
+            {
+              "functionId": "thien_di",
+              "branch": "Mão",
+              "stars": [
+                "dao_hoa",
+                "phuc_binh",
+                "phuc_duc",
+                "thien_duc",
+                "thien_hinh",
+                "thien_hy",
+                "thien_tai",
+                "thien_tuong",
+                "van_khuc"
+              ]
+            }
+          ]
+        },
+        "expected": "APPLIES",
+        "decisive": [],
+        "alternativeResults": {},
+        "livePeers": [],
+        "why": "Mão/Dậu with Phá Quân: 天相 cannot share the palace, so the J2:219 mitigation 15b does not hold; Bính and the seat hold. Derived by the packet research evaluator after the J2:219 relation successors."
+      }
+    }
+  ]
+}

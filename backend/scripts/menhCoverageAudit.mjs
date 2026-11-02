@@ -31,7 +31,7 @@ async function loadWaves() {
 function witnessList(wave1, wave2) {
     const out = [];
     for (const { packet } of wave1.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) out.push({ wave: 'w1', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast });
-    for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) if (w.kind === 'ENGINE_CAST') out.push({ wave: 'w2', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast });
+    for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of wave2.sources.effectiveWitnesses.get(u.unitId)) if (w.kind === 'ENGINE_CAST') out.push({ wave: 'w2', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast });
     return out;
 }
 

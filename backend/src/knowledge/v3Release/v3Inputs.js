@@ -1,7 +1,7 @@
 // Build/tool-only source derivation; never imported by a browser/public asset.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex} from '../stars/starContent.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
@@ -20,8 +20,17 @@ export const V3_WAVE_COHORTS=Object.freeze([
   W1B,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(11,12)),
  cohortOf(`${R}v3-m3-menh-liem-trinh-editorial/candidates.authored.json`,'223e7018fd7cc07b932886fb77f14d7a0f4acd70143f291ce41b12010bfc6193',
   `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(12,13)),
+ cohortOf(`${R}v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json`,'172a4cf1528d1353ba3b8f1f38111c505262bc04180b28fb182b573493a86275',
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(13,14)),
  cohortOf(`${R}v3-m3-menh-thai-am-editorial/candidates.authored.json`,'8f5c07c2df4d329614c2029e1ec13be987e4da702def156faec3a80b72f37233',
-  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(13,15))]);
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(14,16))]);
+// Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
+const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
+const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};
+// Ref001 co-host cohort: the same wave-style cohort file, read against the frozen Ref001 star-specs units (not a wave packet).
+export const V3_REF001_COHORTS=Object.freeze([
+ cohortOf(`${R}v3-ref001-cohost-editorial-1/candidates.authored.json`,'d214ba9b15c30c0c4b566925fdeea46b629b29c253d804d64b2c326223aebd7e',
+  `${R}v3-p2-ref001-star-specs/star-specs.json`,'8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb',REF001_COHORT_UNIT_IDS)]);
 const semanticUnit=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 const lfRead=(read,p)=>{const t=read(p);return typeof t==='string'?t.replaceAll('\r\n','\n'):null;};
 function verifySpan(read,ref){
@@ -36,6 +45,13 @@ export function deriveWaveRecords(read){
  if(V3_WAVE_COHORTS.flatMap(c=>c.unitIds).join('\n')!==WAVE_UNIT_IDS.join('\n'))throw Error();
  return V3_WAVE_COHORTS.flatMap(pin=>cohortRecords(read,pin));
 }
+// Frozen Ref001 star-specs units carry no status block or relation list: authentication and rights are UNRESOLVED, relations come from the P1 rulings.
+const REF001_STATUS=Object.freeze({sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'});
+const ref001Relations=read=>{const t=lfRead(read,V3_SOURCE_PATHS.relations);if(t===null)throw Error();return parseStrictJson(t).relations;};
+export function deriveRef001CohortRecords(read){
+ if(V3_REF001_COHORTS.flatMap(c=>c.unitIds).join('|')!==REF001_COHORT_UNIT_IDS.join('|'))throw Error();
+ return V3_REF001_COHORTS.flatMap(pin=>cohortRecords(read,pin));
+}
 function cohortRecords(read,pin){
  const cohortText=lfRead(read,pin.cohort),unitsText=lfRead(read,pin.units);
  if(sha256Hex(cohortText)!==pin.cohortSha256||sha256Hex(unitsText)!==pin.unitsSha256)throw Error();
@@ -47,7 +63,7 @@ function cohortRecords(read,pin){
  return pin.unitIds.map((id,i)=>{
   const c=cohort.candidates[i],found=units.units.filter(u=>u.unitId===id);if(found.length!==1)throw Error();const u=found[0];
   if(!exact(c,['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
-   ||u.encodeStatus!=='READY'||u.blockers.length||u.status?.sourceAuthentication!=='UNRESOLVED'||u.status?.rights!=='UNRESOLVED'
+   ||u.encodeStatus!=='READY'||u.blockers.length||(u.status??REF001_STATUS).sourceAuthentication!=='UNRESOLVED'||(u.status??REF001_STATUS).rights!=='UNRESOLVED'
    ||!exact(c.anchors,['hostStarId','functionPalaceId','cohostStarIds','cohostMode'])||c.anchors.hostStarId!==u.starId||c.anchors.functionPalaceId!==u.palace
    ||!Array.isArray(c.anchors.cohostStarIds)||new Set(c.anchors.cohostStarIds).size!==c.anchors.cohostStarIds.length
    ||c.anchors.cohostStarIds.some(s=>s===u.starId||!namedStars([u.condition,u.exclusion]).has(s))
@@ -59,8 +75,8 @@ function cohortRecords(read,pin){
    ||!refs.some(r=>r.path===pin.units&&r.sha256===pin.unitsSha256))throw Error();
   const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:u.clause,clauseSha256:sha256Hex(u.clause),anchors:c.anchors,
    condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
-   attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,nature:u.nature},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
-   lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:units.relations.filter(r=>r.left===id||r.right===id)}};
+   attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,nature:u.nature??null},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
+   lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:(units.relations??ref001Relations(read)).filter(r=>r.left===id||r.right===id),...successorLineage(read,id)}};
   return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap});
  });
 }
@@ -112,7 +128,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read)]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }

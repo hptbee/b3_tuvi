@@ -1,0 +1,104 @@
+{
+  "schema": "b3.wave2-relation-successors/1",
+  "about": "Reviewed-successor mechanism for the frozen Wave 2 Rule E relation registry. Frozen research packets are never edited; a successor replaces or appends one unordered pair in the in-memory registry only. Every record is research (AI domain analysis), is not an Owner decision, and is subject to independent review before any release depends on it.",
+  "reviewState": "PROPOSED_NOT_REVIEWED",
+  "source": {
+    "source": "J2",
+    "startLine": 219,
+    "endLine": 219,
+    "lfSha256": "85c192f7b7ce6c6fd4ff713362c3891c02f701e8e4cfd381c6968b796e0731d5"
+  },
+  "successors": [
+    {
+      "id": "W2B-S1-001",
+      "op": "replace",
+      "supersedes": "M3:menh:liem_trinh:05|M3:menh:liem_trinh:15b",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:05",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 是非日有 (WELLBEING) is stated nowhere. The base record COMPATIBLE_NO_RELATION/SHOWN_TOGETHER asserted disjoint domains, which is itself a scope ruling; 其惡 is not limited to CHARACTER. Replaced by an unresolved qualifying peer; no exclusion or mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-002",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:09",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 橫發橫破不耐久 (FORTUNE, Tí/Ngọ Bính seats) is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-003",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:10b",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 丙戊生人招非有成敗 (FORTUNE/WELLBEING) is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-004",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:13",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 羊陀火鈴化忌沖破主殘疾 (HEALTH) is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-005",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:25",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 落閑宮 adverse wealth/status verdict is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-006",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:26a",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 落陷入閑宮 adverse health/fortune verdict is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-007",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:15b",
+      "right": "M3:menh:liem_trinh:26b",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "此星最喜天相同宮能化其惡 (J2:219, Tí/Ngọ) names no clause. Whether 其惡 reaches 惡殺命該終 (symbolic longevity image, never a certain prediction) is unstated. Both clauses can hold on the same chart; neither an exclusion nor a mitigation is ruled."
+    },
+    {
+      "id": "W2B-S1-008",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:14b",
+      "right": "M3:menh:liem_trinh:05",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "雖惡殺沖破不為下局 (J2:219, female) is an unscoped mitigation of 惡殺沖破. Whether it reaches 與擎羊同是非日有 is unstated; the clauses share the 殺/沖破 vocabulary and can hold together on a female chart. Unresolved qualifying peer; no exclusion ruled."
+    },
+    {
+      "id": "W2B-S1-009",
+      "op": "add",
+      "left": "M3:menh:liem_trinh:14b",
+      "right": "M3:menh:liem_trinh:13",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "雖惡殺沖破不為下局 (J2:219, female) is an unscoped mitigation of 惡殺沖破. Whether it reaches 羊陀火鈴化忌沖破主殘疾 is unstated; the clauses share the 殺/沖破 vocabulary and can hold together on a female chart. Unresolved qualifying peer; no exclusion ruled."
+    }
+  ]
+}

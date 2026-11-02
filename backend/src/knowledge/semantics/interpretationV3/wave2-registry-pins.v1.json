@@ -380,5 +380,14 @@
       "withheldReady": {}
     }
   ],
-  "relations": "ae5fb927f14911168b97e8d94829f62e623c83c5acdb7f633c5f507227c163d7"
+  "relations": "ae5fb927f14911168b97e8d94829f62e623c83c5acdb7f633c5f507227c163d7",
+  "witnessSuccessors": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json",
+    "fileSha256": "6ec262980d1311b4d87a845ef26cb729c5d60edf46971c535bdbf05d3e8eeeff"
+  },
+  "relationSuccessors": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json",
+    "fileSha256": "c9a4583c61740cfd0da6d0485cbbcc9510d44353345a68176c9d258fe9b99332",
+    "relations": "bfebbb683134020df83082e57d8654cb6622ce2536f99d21a365ef6dc9bcd77b"
+  }
 }

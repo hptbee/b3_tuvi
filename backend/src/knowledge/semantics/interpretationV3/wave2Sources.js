@@ -77,6 +77,50 @@ export function wave2Relations(packets,{wave1Packets,specs}){
     }));
     return {schema:'b3.wave2-peer-context/1',cellDisputes:[],relations};
 }
+const SUCCESSOR_PATH=new URL('./wave2-relation-successors.v1.json',import.meta.url);
+const pairKey=(a,b)=>[a,b].sort().join('|');
+/**
+ * Reviewed relation successors. The frozen registry above keeps its own digest; a successor may only replace or
+ * append one unordered pair between two known Wave 2 units, as an unresolved LIVE_PEER, never as an exclusion.
+ */
+export function applyWave2RelationSuccessors(base,successors,unitIds){
+    if(successors.schema!=='b3.wave2-relation-successors/1')fail('WAVE2_SUCCESSOR_SCHEMA');
+    const relations=base.relations.map(r=>({...r})),seen=new Set();
+    for(const s of successors.successors){
+        if(seen.has(s.id))fail('WAVE2_SUCCESSOR_DUPLICATE_ID');seen.add(s.id);
+        if(!unitIds.has(s.left)||!unitIds.has(s.right)||s.left===s.right)fail('WAVE2_SUCCESSOR_UNKNOWN_UNIT');
+        if(s.peerEffect!=='LIVE_PEER'||s.relationStatus!=='UNRESOLVED'||s.type!=='qualifies')fail('WAVE2_SUCCESSOR_NOT_UNRESOLVED_PEER');
+        if(typeof s.basis!=='string'||!s.basis)fail('WAVE2_SUCCESSOR_BASIS');
+        const key=pairKey(s.left,s.right),at=relations.findIndex(r=>pairKey(r.left,r.right)===key);
+        const record={...(at>=0?relations[at]:{}),left:s.left,right:s.right,type:s.type,relationStatus:s.relationStatus,status:s.relationStatus,
+            peerEffect:s.peerEffect,basis:s.basis,id:s.id,anchors:{functionPalace:'menh'},contextOnly:true};
+        if(s.op==='replace'){if(at<0||s.supersedes!==key)fail('WAVE2_SUCCESSOR_REPLACE_TARGET');if(relations[at].externalIdentity||relations[at].absenceGuards)fail('WAVE2_SUCCESSOR_EXTERNAL');relations[at]=record;}
+        else if(s.op==='add'){if(at>=0)fail('WAVE2_SUCCESSOR_PAIR_EXISTS');relations.push(record);}
+        else fail('WAVE2_SUCCESSOR_OP');
+    }
+    return {...base,relations};
+}
+const WITNESS_SUCCESSOR_PATH=new URL('./wave2-witness-successors.v1.json',import.meta.url);
+/**
+ * Effective ENGINE_CAST witnesses after the reviewed witness successors. The frozen packet is never edited: a successor
+ * overrides the expectation of one existing witness, or appends one new witness, for a unit that gained a relation.
+ */
+export function applyWave2WitnessSuccessors(packets,successors){
+    if(successors.schema!=='b3.wave2-witness-successors/1')fail('WAVE2_WITNESS_SUCCESSOR_SCHEMA');
+    const effective=new Map(packets.flatMap(p=>p.units).map(u=>[u.unitId,u.witnesses.map(w=>({...w}))]));
+    for(const s of successors.successors){
+        const list=effective.get(s.unitId);if(!list)fail('WAVE2_WITNESS_SUCCESSOR_UNKNOWN_UNIT');
+        if(s.op==='supersede'){
+            const at=list.findIndex(w=>w.id===s.witnessId&&w.kind==='ENGINE_CAST');
+            if(at<0||list[at].expected!==s.sourceExpected)fail('WAVE2_WITNESS_SUCCESSOR_TARGET');
+            list[at]={...list[at],expected:s.expected,livePeers:[...s.livePeers],successorOf:s.witnessId};
+        }else if(s.op==='add'){
+            if(list.some(w=>w.id===s.witness.id)||s.witness.kind!=='ENGINE_CAST')fail('WAVE2_WITNESS_SUCCESSOR_ADD');
+            list.push({...s.witness});
+        }else fail('WAVE2_WITNESS_SUCCESSOR_OP');
+    }
+    return effective;
+}
 function readPinned(root){
     const data={};
     for(const [path,digest] of Object.entries(pins.files)){
@@ -92,8 +136,12 @@ export function loadWave2Sources(root){
     const packets=pins.families.map(f=>json(f.packetRef));
     const p1Conventions=json(pins.p1Ref),specs=json(pins.specsRef),source=specs.sources.J2;
     const wave1Packets=pins.wave1Refs.map(json),inventory=json(pins.inventoryRef);
-    const relations=wave2Relations(packets,{wave1Packets,specs});
-    if(reviewedDigest(relations)!==pins.relations)fail('WAVE2_RELATION_BINDING_MISMATCH');
+    const frozenRelations=wave2Relations(packets,{wave1Packets,specs});
+    if(reviewedDigest(frozenRelations)!==pins.relations)fail('WAVE2_RELATION_BINDING_MISMATCH');
+    const successorText=readFileSync(SUCCESSOR_PATH,"utf8").replaceAll('\r\n','\n');
+    if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('WAVE2_SUCCESSOR_FILE_HASH_MISMATCH');
+    const relations=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),new Set(packets.flatMap(p=>p.units.map(u=>u.unitId))));
+    if(reviewedDigest(relations)!==pins.relationSuccessors.relations)fail('WAVE2_RELATION_SUCCESSOR_BINDING_MISMATCH');
     const contexts=packets.map((packet,index)=>{
         const family=pins.families[index];
         const p2Conventions=wave2Conventions(json(pins.p2Ref),family.conventionRefs.map(json));
@@ -101,6 +149,9 @@ export function loadWave2Sources(root){
         if(packet.units.some(u=>u.palace!=='menh'||!family.stars.includes(u.starId)))fail('WAVE2_INVALID_ANCHOR');
         return {family:family.id,packet,context:{source,sourceText:data[source.path],p1Conventions,p2Conventions}};
     });
-    return freeze({contexts,relations,specs,inventory,wave1Packets});
+    const witnessText=readFileSync(WITNESS_SUCCESSOR_PATH,'utf8').replaceAll('\r\n','\n');
+    if(sha(witnessText)!==pins.witnessSuccessors.fileSha256)fail('WAVE2_WITNESS_SUCCESSOR_FILE_HASH_MISMATCH');
+    const effectiveWitnesses=applyWave2WitnessSuccessors(packets,JSON.parse(witnessText));
+    return freeze({contexts,relations,specs,inventory,wave1Packets,effectiveWitnesses});
 }
 export function wave2Pins(){return pins;}

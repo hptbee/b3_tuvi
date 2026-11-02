@@ -16,7 +16,7 @@ const chartFor=input=>prepareV3Chart(castLocalChart(input).normalizedChart,{...L
 const witnessCasts=new Map();
 let w1Witnesses=0,w2Witnesses=0;
 for(const c of wave1.sources.contexts)for(const u of c.packet.units)for(const w of u.witnesses){w1Witnesses++;witnessCasts.set(JSON.stringify(w.cast),w.cast);}
-for(const c of wave2.sources.contexts)for(const u of c.packet.units)for(const w of u.witnesses){w2Witnesses++;witnessCasts.set(JSON.stringify(w.cast),w.cast);}
+for(const c of wave2.sources.contexts)for(const u of c.packet.units)for(const w of wave2.sources.effectiveWitnesses.get(u.unitId)){w2Witnesses++;witnessCasts.set(JSON.stringify(w.cast),w.cast);}
 const sortedCasts=[...witnessCasts.keys()].sort().map(k=>witnessCasts.get(k));
 const registries=[wave1.registry,wave2.registry];
 const resultsOf=evidence=>Object.fromEntries(Object.entries(evidence.units).map(([id,u])=>[id,[u.result,u.intrinsicResult,u.errors,u.peers]]));
@@ -48,7 +48,7 @@ test('635 handles (406 + 229) exceed the 512 batch bound yet evaluate as bounded
 });
 
 test('engine-cast witnesses: cross-wave results equal the existing per-registry results for every unit',()=>{
-    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1190);
+    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1191);
     // Full cohort: B3_CROSS_WAVE_FULL=1 (about 1 s per distinct cast). Default is a deterministic stratified sample.
     const step=process.env.B3_CROSS_WAVE_FULL==='1'?1:Math.ceil(sortedCasts.length/24);
     let compared=0;

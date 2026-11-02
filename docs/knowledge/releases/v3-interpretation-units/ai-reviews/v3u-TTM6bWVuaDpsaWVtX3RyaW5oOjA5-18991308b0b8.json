@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+  "reviewedDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T06:06:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi: \"quan thanh liêm, tiếng thơm\"",
+          "text": "J2-227 為官清顯 means 'clear and eminent in office'; 'thanh liêm' (incorruptible) is slightly more specific than the source. Same-direction, does not alter polarity."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi: \"lông mày rậm\"",
+          "text": "J2-219 眉毛中大 is rendered loosely; acceptable paraphrase of a physiognomic description."
+        },
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[0]",
+          "text": "Main clause 六丙生人命坐子午卯酉，橫發橫破不耐久 (J2-219) is rendered accurately; Hán-Việt reading and both halves (橫發 / 橫破不耐久) are correct. All cross-references checked against J2-220-225, J2-226-232, J2-312, J2-314, J2-367, J2-370 and found supported."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi",
+          "text": "Definition condition (star_present liem_trinh at menh AND branch {1,7,4,10} AND birth_stem Bính) matches the source exactly; no sex, brightness or Tứ Hóa predicate is invented, and exclusionVi truthfully states none is given. Co-host statements (Thiên Tướng at Tý/Ngọ, Phá Quân at Mão/Dậu) agree with J2-220/221 and J2-314/370."
+        },
+        {
+          "severity": "LOW",
+          "locator": "conditionVi / relationNoticeVi: display only at Mão/Dậu",
+          "text": "The Tý/Ngọ withholding is backed by lineage.relationSuccessors W2B-S1-002 (15b qualifies 09, UNRESOLVED, LIVE_PEER, basis naming Tí/Ngọ) plus the fixed Liêm Trinh-Thiên Tướng co-location; the bundle does not include unit 15b's own condition, so the seat limit is inferred from that relation rather than from a seat predicate in this definition. Consistent and truthful as encoded; runtime behaviour not verifiable from the bundle."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs[0], cautionVi",
+          "text": "MIXED valence is justified by the two source halves and is labelled a B3 classification. The ruin half (橫破不耐久) is stated at full strength and the notice records that the Phá Quân row (甲庚丙生人不耐久) runs in the same unfavourable direction. Severe related readings (殘疾, 腰足災殘, 命該終, 刑夫克子, 極賤) are reported unsoftened and attributed; no certain medical or mortality prediction is made about the reader."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "whole record",
+          "text": "Vietnamese is accurate and natural; classical terms (hoạnh phát hoạnh phá, bình hòa, hãm địa, củng chiếu, tài quan, vượng phu ích tử, định chủ) are kept. 身命 is correctly disambiguated from the branch Thân."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "relationNoticeVi",
+          "text": "The unresolved scope of 此星最喜天相同宮能化其惡 is shown neutrally, including the alternative that it qualifies only the 僧道 clause; the apparent tension between the temperament prose and the male verse is attributed to B3's reading with no precedence claimed. Gaps (what rises/falls, degree, timing) are acknowledged in cautionVi."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The general star characterisation 北鬥化次桃花殺、囚星 (J2-219) and the favourable half of J2-370 (乙辛癸生人利) are not mentioned; both are outside the Bính/Mão-Dậu reading (other stems or non-reading classification), so the omission does not hide a reading that applies here."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "No claim beyond the sources; reading is framed as traditional, not as a prediction about the reader. The definition attribute domains [WEALTH, FORTUNE] are an internal B3 classification while the public text correctly says the source does not specify the domain."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "conditionVi: lời “Thiên Tướng cùng cung hóa được cái ác”",
+          "text": "Serving rule says the relation disclosure must not quote an unreleased peer. The quoted text is a Vietnamese gloss of the classical clause J2-219, not peer 15b's editorial prose, so it is treated as source paraphrase; noted for the release owner."
+        },
+        {
+          "severity": "INFO",
+          "locator": "attributionVi, sourceDisclosureVi",
+          "text": "Attribution (Toàn Thư, iztro transcription, quyển 2, Liêm Trinh opening prose) is correct; only short Chinese spans are quoted; source authentication and rights are disclosed/kept UNRESOLVED and not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders J2-219 六丙生人命坐子午卯酉，橫發橫破不耐久 with its exact star, palace, seat and stem conditions; the Tý/Ngọ withholding is truthfully explained and backed by the recorded UNRESOLVED LIVE_PEER relation W2B-S1-002; unfavourable and severe related readings are preserved and attributed without certain predictions. Only LOW/INFO findings (slight over-specific glosses, an un-included peer condition, a source-gloss quotation in the relation disclosure).",
+  "provenanceEvidence": "Independent review executed in a separate Claude Code subagent session (not the authoring session), reading only the review bundle .b3/ai-review/v3/v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md; request reference review09-report-r2, reviewed at 2026-11-02T06:06:01Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

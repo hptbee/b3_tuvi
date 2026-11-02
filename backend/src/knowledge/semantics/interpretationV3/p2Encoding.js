@@ -17,7 +17,8 @@ export function wave1Family(unitId){return wave1Pins.families.find(f=>Object.has
 const wave2Pins = JSON.parse(readFileSync(new URL('./wave2-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(wave2Pins);
 export function wave2Family(unitId){return wave2Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
-export function wave2RelationDigest(){return wave2Pins.relations;}
+// The final registry digest: the frozen relations plus the reviewed successors (wave2-relation-successors.v1.json).
+export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relations;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });

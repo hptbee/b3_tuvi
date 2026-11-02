@@ -21,7 +21,7 @@ const premise=(family,chart,w)=>{
 const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
 export function verifyP2Wave2(wave){
     const inventory=new Map(wave.inventory.map(r=>[r.unitId,r]));
-    const cases=wave.sources.contexts.flatMap(({family,packet})=>packet.units.flatMap(unit=>unit.witnesses.filter(w=>w.kind==='ENGINE_CAST').map(witness=>({family,unit,witness}))));
+    const cases=wave.sources.contexts.flatMap(({family,packet})=>packet.units.flatMap(unit=>wave.sources.effectiveWitnesses.get(unit.unitId).filter(w=>w.kind==='ENGINE_CAST').map(witness=>({family,unit,witness}))));
     const groups=new Map();
     for(const c of cases){const key=JSON.stringify(Object.entries(c.witness.cast).sort());if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}
     const observations=[];

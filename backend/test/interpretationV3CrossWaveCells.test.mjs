@@ -87,7 +87,7 @@ test('allowlisted READY units: cell result equals the literal research witness e
     for(const [id,posId,negId] of picked.slice(0,5)){
         const unit=packets.find(u=>u.unitId===id);
         for(const wid of [posId,negId]){
-            const w=unit.witnesses.find(x=>x.id===wid);
+            const w=(wave2.sources.effectiveWitnesses.get(id)??unit.witnesses).find(x=>x.id===wid);
             const palace=unit.palace??'menh';
             assert.equal(certaintyOf(w.cast),'COMPUTED');
             const out=cell(chartFor(w.cast),palace,unit.starId,{calendarCertainty:certaintyOf(w.cast)});

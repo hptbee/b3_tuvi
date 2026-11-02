@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM",
+  "reviewedDigest": "18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T07:14:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; citations J2-800",
+          "text": "Paragraph renders 紫微同晚年快樂 (J2-800) faithfully as Tham Lang dong cung Tu Vi, 'van nien khoai lac', ve gia vui ve. Only the four-character phrase is quoted; no lengthy reproduction."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition",
+          "text": "conditionVi (Tham Lang and Tu Vi in the same Phuc Duc palace) matches the digest-bound and/star_present/same_palace definition and lineage nodes, all SOURCE_STATED. exclusionVi truthfully states that no brightness, age, sex or Hoa condition is given; none is invented."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi; citations J2-800.original",
+          "text": "The same-line opening clause 貪狼勞心不安 is unfavourable and its condition (Tham Lang in Phuc Duc) is also met here. The record discloses that it exists and that its relation is open, but does not say it is adverse. That is acceptable under the serving rule that an unreleased peer is not quoted. The favourable reading itself is neither amplified nor softened."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "'thu thai' slightly extends 快樂 (joyful) toward 'at ease'. It is a natural gloss, not a material amplification. Also, sourceExplanationVi says the other clauses 'co dieu kien rieng'. That is loosely worded for the general opening clause, whose condition is a superset, but the relationNoticeVi makes the open status clear."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceDisclosureVi",
+          "text": "The open SCOPE-1 question (whether the line's opening clause still applies when Tu Vi is a co-host) is shown neutrally, without B3 deciding it. The unverified transcription is disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi; definition.lineage.unit.notes",
+          "text": "cautionVi frames the reading as traditional, not a guarantee about old age or happiness, and gives no specific age or time. This is consistent with the PERIOD_BOUND timing note. There is no certain prediction and no scientific claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; definition.sourceAuthentication; definition.rights",
+          "text": "Attribution to Toan Thu, iztro transcription, quyen 2, muc Phuc Duc, dong Tham Lang matches J2-800. sourceAuthentication and rights remain UNRESOLVED, and neither is claimed. Quotation is limited to the short clause."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of digest 18b697ac. The favourable co-host reading 紫微同晚年快樂 is faithful, correctly conditioned on Tham Lang and Tu Vi in the same Phuc Duc palace, appropriately cautioned, attributed and disclosed. Two LOW notes: the adverse opening clause of the line is disclosed but not characterised, and the wording is minor. Approved.",
+  "provenanceEvidence": "Separate isolated reviewer subagent session (not the authoring session), launched by the parent agent with a review-only request (rev-r2). It read only the review bundle .b3/ai-review/v3/v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

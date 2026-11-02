@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1",
+  "reviewedDigest": "cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T07:18:02Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-797",
+          "text": "The paragraph renders 破軍同不守靜，勞心費力 faithfully as 'bất thủ tĩnh, lao tâm phí lực' with an accurate gloss. The quoted Chinese is six characters, so it is not reproduction at length. The sibling clauses (獨守, 天相同, 天府同) are named only by their conditions and their readings are not quoted."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.lineage.unit.nodes",
+          "text": "conditionVi (Liêm Trinh and Phá Quân in the same Phúc Đức palace) matches the digest-bound condition: star_present plus same_palace on phuc_duc, all nodes SOURCE_STATED. exclusionVi correctly says the clause states no exclusion, brightness, age, sex or Hóa condition, which matches exclusion null and empty conventions and alternatives."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.relationNoticeVi",
+          "text": "The unfavourable reading keeps its source strength and is labelled 'lời luận bất lợi theo truyền thống'. The tail's harsher 勞苦終身 and its favourable 末年如意 are both kept, so neither is omitted. The relation notice states that the tail does not lighten the main reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi",
+          "text": "再加 ('further add') is rendered as 'khi có'. This drops the additive sense ('if, in addition, ... are met'), but the meaning is still understandable. Kình Dương, Đà La, Hỏa Tinh and Linh Tinh are the standard renderings of 羊陀火鈴."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.relationNoticeVi; citations J2-797 '再加羊陀火鈴勞苦終身，末年如意'",
+          "text": "The unscoped tail is disclosed neutrally. The notice says the book does not specify whether the tail attaches to the Phá Quân clause or to the whole Liêm Trinh line, and B3 does not decide. However, 'nếu cung Phúc Đức còn có các sao ấy' implies an in-palace reading of 加, and the source does not specify in-palace versus meeting (gặp). Because the notice frames the tail as an open reading and the tail is not encoded or served as its own reading, this is LOW."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "The record makes no certain prediction, medical claim or scientific claim. cautionVi frames the reading as traditional reference, not prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights",
+          "text": "The attribution to Toàn Thư (iztro transcription, juan 2, Phúc Đức, Liêm Trinh line) matches citation J2-797. sourceDisclosureVi discloses that the source is unverified. sourceAuthentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of digest cc7f68a9...c2: approved. The co-host clause 破軍同不守靜，勞心費力 is rendered faithfully, with unfavourable polarity, exact source-stated conditions and correct attribution. The unscoped 羊陀火鈴 tail is disclosed neutrally as open and does not soften the main reading. There are two LOW notes: 再加 rendered as 'khi có', and the notice's implied in-palace reading of 加.",
+  "provenanceEvidence": "Separate reviewer subagent session (profile claude-opus-editorial, model claude-opus-5-5), not involved in authoring. It read only the review bundle .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, at the parent agent's review request rev-r3b on 2026-11-02.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
