@@ -1,0 +1,914 @@
+{
+ "schema": "b3.v3-m3-wave2f-witness-verification/1",
+ "about": "Engine verification of the ENGINE_CAST witnesses of wave2f-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
+ "summary": {
+  "units": 5,
+  "witnesses": 38,
+  "witnessesByRole": {
+   "POSITIVE": 10,
+   "CONTESTED": 13,
+   "NEGATIVE": 15
+  },
+  "failures": 0,
+  "livePeerReachability": [
+   {
+    "left": "M3:menh:tu_vi:09",
+    "right": "menh:tu_vi@CSI-v1-tu_vi-menh-10",
+    "reachable": true,
+    "cast": {
+     "day": 16,
+     "month": 1,
+     "year": 1994,
+     "hour": 2,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:tu_vi:09",
+    "right": "M3W2:menh:tu_vi:17a",
+    "reachable": true,
+    "cast": {
+     "day": 3,
+     "month": 8,
+     "year": 2002,
+     "hour": 14,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:tu_vi:09",
+    "right": "M3W2:menh:tu_vi:17b",
+    "reachable": true,
+    "cast": {
+     "day": 3,
+     "month": 8,
+     "year": 2002,
+     "hour": 14,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+    "reachable": true,
+    "cast": {
+     "day": 12,
+     "month": 2,
+     "year": 1979,
+     "hour": 8,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+    "reachable": true,
+    "cast": {
+     "day": 20,
+     "month": 10,
+     "year": 1989,
+     "hour": 16,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+    "reachable": true,
+    "cast": {
+     "day": 9,
+     "month": 11,
+     "year": 1999,
+     "hour": 2,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:thien_phu@CSI-v2-thien_phu-menh-04",
+    "reachable": true,
+    "cast": {
+     "day": 12,
+     "month": 2,
+     "year": 1979,
+     "hour": 8,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06a",
+    "right": "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+    "reachable": true,
+    "cast": {
+     "day": 20,
+     "month": 6,
+     "year": 1961,
+     "hour": 18,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06a",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+    "reachable": true,
+    "cast": {
+     "day": 23,
+     "month": 8,
+     "year": 2016,
+     "hour": 6,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06a",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+    "reachable": true,
+    "cast": {
+     "day": 4,
+     "month": 12,
+     "year": 1995,
+     "hour": 4,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06a",
+    "right": "menh:thien_phu@CSI-v2-thien_phu-menh-04",
+    "reachable": true,
+    "cast": {
+     "day": 20,
+     "month": 6,
+     "year": 1961,
+     "hour": 18,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "menh:thien_phu@CSI-v2-thien_phu-menh-02",
+    "reachable": true,
+    "cast": {
+     "day": 27,
+     "month": 10,
+     "year": 2004,
+     "hour": 2,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3W2:menh:thien_phu:16b",
+    "reachable": true,
+    "cast": {
+     "year": 2014,
+     "month": 7,
+     "day": 21,
+     "hour": 5,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "menh:thien_phu@CSI-v1-thien_phu-menh-09",
+    "reachable": true,
+    "cast": {
+     "day": 11,
+     "month": 9,
+     "year": 2020,
+     "hour": 2,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   }
+  ],
+  "unitsSha256": "3f37d09577f7ef7e61f485550d85e820fd1a56218e33367b9686bfd9e44d946b",
+  "evaluatedWith": "evaluateContextualEntry per tree + D-3 guard (carrier and marker operands) + per-profile D-3 results (L-10) + day/night per-set results + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
+ },
+ "rows": [
+  {
+   "unitId": "M3:menh:tu_vi:09",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_quy",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:tu_vi@CSI-v1-tu_vi-menh-10"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_male",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3W2:menh:tu_vi:17a",
+      "M3W2:menh:tu_vi:17b"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_stem",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:tu_vi:19b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_dau",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_female",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_phu:05",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_male",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_zone",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_zone_male",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_kongkie",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_seat",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_stem",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_phu:06a",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_female",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_zone",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_zone_male",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_kongkie",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_stem",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "unitId": "M3:menh:thien_phu:06b",
+   "witnesses": [
+    {
+     "id": "positive",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_mao",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "positive_dau",
+     "role": "POSITIVE",
+     "expected": "APPLIES",
+     "expectedDecisive": [],
+     "observed": "APPLIES",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_thin",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_female",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_female_other",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_mui",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@CSI-v1-thien_phu-menh-09"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_stem",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_seat",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "negative_absent",
+     "role": "NEGATIVE",
+     "expected": "DOES_NOT_APPLY",
+     "expectedDecisive": [],
+     "observed": "DOES_NOT_APPLY",
+     "decisive": [],
+     "livePeers": [],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

@@ -107,7 +107,7 @@ if (args.get('witnesses')) {
         if (!t.value.valid || !t.value.equal) differences.push({cast, valid: t.value.valid, differences: t.value.differences.slice(0, 3)});
     }
     report.measured.witnessPartitionIndependence = {distinctCasts: sorted.length, equalOnAll: differences.length === 0, differences, verifyPerCast: stats(times),
-        note: 'every distinct ENGINE_CAST cast of the 386 Wave 1 + 1,190 Wave 2 witnesses; each cast evaluated per registry and cross-registry over 635 units'};
+        note: 'every distinct ENGINE_CAST cast of the 386 Wave 1 + 1,229 Wave 2 witnesses; each cast evaluated per registry and cross-registry over 640 units'};
 }
 report.measured.cache = {implemented: false, note: 'no result cache exists (nothing is unbounded); each call re-plans the relation components and re-evaluates. Effectiveness is therefore observable only as the cold first-chart versus warm median in perChart[].coldFirstChartMs vs crossWaveEvaluate.p50Ms (JIT warm-up), not as hit rate'};
 await tick();

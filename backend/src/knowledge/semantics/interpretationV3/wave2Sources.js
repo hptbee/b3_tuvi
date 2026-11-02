@@ -28,6 +28,10 @@ export const WAVE2_REFS=freeze({
         {id:'wave2e',packetRef:`${R}v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json`,stars:['thien_dong'],
             conventionRefs:[`${R}v3-m3-menh-wave1a-units/m3w1a-conventions.json`,`${R}v3-m3-menh-wave1b-units/conventions.local.json`,`${R}v3-m3-menh-wave2a-units/conventions.local.json`,
                 `${R}v3-m3-menh-wave2b-units/conventions.local.json`,`${R}v3-m3-menh-wave2c-units/conventions.local.json`,`${R}v3-m3-menh-wave2e-thien-dong-units/conventions.local.json`]},
+        // Tử Vi × Mệnh and Thiên Phủ × Mệnh successor encodings of five fully source-stated legacy SPECS candidates (the legacy
+        // candidates stay evaluation context only, unchanged). No unit uses a convention; the family reuses the wave 2d local registry.
+        {id:'wave2f',packetRef:`${R}v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json`,stars:['tu_vi','thien_phu'],
+            conventionRefs:[`${R}v3-m3-menh-wave2-existing-reconciliation/conventions.local.json`]},
     ],
 });
 /** Combined P2 registry for one family: Ref001 base plus the exact imported/local registries, no duplicate ids. */

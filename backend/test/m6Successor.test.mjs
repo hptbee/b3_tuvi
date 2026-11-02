@@ -12,12 +12,12 @@ assert.equal(prepared.valid,true);
 const evaluation=m.aggregateM6Successor(runtime,prepared.handle),dto=m.projectM6Successor(evaluation);
 const claim=(id,ns='LEGACY_P2_V1')=>dto.claims.find(c=>c.identity.canonicalId===id&&c.identity.namespace===ns);
 
-test('three actual providers preserve 799 identities, 12 function palaces and VCD without borrowing',()=>{
-    // 132 legacy + 635 compiled cross-wave (610 + 25 wave 2e Thiên Đồng) + 15 original blocked + 10 wave archives + 7 M5.
-    assert.equal(dto.claims.length,799);
+test('three actual providers preserve 804 identities, 12 function palaces and VCD without borrowing',()=>{
+    // 132 legacy + 640 compiled cross-wave (610 + 25 wave 2e Thiên Đồng + 5 wave 2f Tử Vi/Thiên Phủ) + 15 original blocked + 10 wave archives + 7 M5.
+    assert.equal(dto.claims.length,804);
     assert.deepEqual(dto.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
     assert.deepEqual(dto.statistics.registeredSourceKinds,['LEGACY_V1','M3_CROSS_WAVE_V1','M5_P3_V1']);
-    assert.equal(dto.claims.filter(c=>c.identity.namespace==='M3_P2_V1').length,635);
+    assert.equal(dto.claims.filter(c=>c.identity.namespace==='M3_P2_V1').length,640);
     assert.equal(dto.claims.filter(c=>c.identity.namespace==='M3_ARCHIVE_V1').length,25);
     for(const p of dto.palaces){
         const raw=f.cast.normalizedChart.palaces.find(r=>r.functionId===p.palaceId);
@@ -73,8 +73,8 @@ test('every compiled Wave2 convention reference matches the independently read p
             assert.deepEqual(c.conventionDependencies,raw.conventions??[],raw.unitId);
         }
     }
-    // Direct packet inventory: wave2a 38 + wave2b 52 + wave2c 85 + wave2d 4 + wave2e 19 with conventions (229 compiled).
-    assert.equal(compiled,229);assert.equal(withConventions,198);
+    // Direct packet inventory: wave2a 38 + wave2b 52 + wave2c 85 + wave2d 4 + wave2e 19 + wave2f 0 with conventions (234 compiled).
+    assert.equal(compiled,234);assert.equal(withConventions,198);
 });
 
 test('migration, archives and peer boundaries remain unresolved; no authority can be inferred from structural truth',()=>{

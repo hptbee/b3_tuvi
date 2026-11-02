@@ -2,11 +2,12 @@
 // Oracles: gate closed => byte-identical to evaluateV3Batch; simulated regression cases are LITERALS from the final decision spec
 // (M3-DFR/1 regressionCases) with every knowing deviation pinned below as a documented, conservative policy difference.
 // Simulated adoption (SIMULATED_ADOPTION_TEST_ONLY) lives only here and in backend/scripts/m3DomainContractMetrics.mjs.
-// Scope/time: closed-gate byte equivalence covers EVERY distinct witness cast of both waves (124 + 433; Wave 2 includes the 60 wave 2e Thiên Đồng casts). The simulated invariants
+// Scope/time: closed-gate byte equivalence covers EVERY distinct witness cast of both waves (124 + 461; Wave 2 includes the 60 wave 2e Thiên Đồng casts and the 28 new casts of the 38 wave 2f Tử Vi/Thiên Phủ witnesses). The simulated invariants
 // cover every Wave 1 cast and a deterministic stride-3 sample of Wave 2 (the metrics script covers all casts in every mode).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { resolveRuleE } from '../src/knowledge/semantics/interpretationV3/peers.js';
 import { loadP2Wave1 } from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
 import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import { prepareV3Chart, evaluateV3Batch, inspectV3Chart } from '../src/knowledge/semantics/interpretationV3/applicability.js';
@@ -58,11 +59,11 @@ const witness = (unitId, id) => { const w = witnesses.find((x) => x.unitId === u
 const row = (unitId, id, label = 'SIM', cap = SIM) => { const w = witness(unitId, id); return batchAt(w.wave, w.cast, label, cap).results.find((r) => r.unitId === unitId); };
 const closedRow = (unitId, id) => { const w = witness(unitId, id); return batchAt(w.wave, w.cast, 'CLOSED', CLOSED).results.find((r) => r.unitId === unitId); };
 
-test('witness inventory: 386 Wave 1 + 1191 Wave 2 ENGINE_CAST witnesses over 124 + 433 canonical charts', () => {
+test('witness inventory: 386 Wave 1 + 1229 Wave 2 ENGINE_CAST witnesses over 124 + 461 canonical charts', () => {
     assert.equal(witnesses.filter((w) => w.wave === 'w1').length, 386);
-    assert.equal(witnesses.filter((w) => w.wave === 'w2').length, 1191);
+    assert.equal(witnesses.filter((w) => w.wave === 'w2').length, 1229);
     assert.equal(CASTS.w1.length, 124);
-    assert.equal(CASTS.w2.length, 433);
+    assert.equal(CASTS.w2.length, 461);
     // The 25 wave 2e units are not M3 domain-contract units: the open gate leaves them at their evaluateV3Batch result.
     assert.equal(m3.units.size, 313);
 });
@@ -81,7 +82,7 @@ test('gate closed (real adoption authority): byte-identical to evaluateV3Batch o
             compared += 1;
         }
     }
-    assert.equal(compared, 124 + 433);
+    assert.equal(compared, 124 + 461);
     // a simulated capability with no active decision is the same closed gate
     const none = createSimulatedAdoption({ decisions: [] });
     const cast = CASTS.w1[0], chart = chartFor(cast);
@@ -196,7 +197,7 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
     assert.ok([...wave1.inventory, ...wave2.inventory].every((r) => r.publication === 'WITHHELD'));
     const sample = [...CASTS.w1.map((c) => ['w1', c]), ...CASTS.w2.filter((_, i) => i % 3 === 0).map((c) => ['w2', c])];
     const hasOp = (t, op) => !!t && (t.op === op || (t.items ?? []).some((n) => hasOp(n, op)) || (t.item ? hasOp(t.item, op) : false));
-    let rows = 0, lifted = 0, legacy = 0, tallyWithheld = 0, negativesFromHooks = 0, exclusionChecked = 0, unresolvedToExcluded = 0, exclusionRefused = 0;
+    let legacyWithM3Peers = 0, rows = 0, lifted = 0, legacy = 0, tallyWithheld = 0, negativesFromHooks = 0, exclusionChecked = 0, unresolvedToExcluded = 0, exclusionRefused = 0;
     for (const [label, cap] of [['SIM', SIM], ['APPR', SIM_APPROVED]]) {
         for (const [wave, cast] of sample) {
             const closed = batchAt(wave, cast, 'CLOSED', CLOSED), open = batchAt(wave, cast, label, cap);
@@ -209,7 +210,21 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
                 const view = m3.units.get(o.unitId);
                 if (!view) { // legacy (non-M3) unit: identical row, no contract field
                     legacy += 1;
-                    assert.equal(JSON.stringify(o), JSON.stringify(c), o.unitId);
+                    const m3Peer = (peer) => m3.units.has(peer.unitId);
+                    if (!(o.peers ?? []).some(m3Peer)) {
+                        assert.equal(JSON.stringify(o), JSON.stringify(c), o.unitId);
+                        continue;
+                    }
+                    // A wave 2f unit is not a domain-contract unit but has wave 2d domain-contract units as LIVE_PEERs: it is untouched
+                    // except through those peers, whose open-gate results (and so Rule E) may differ. Everything else must be identical.
+                    legacyWithM3Peers += 1;
+                    assert.equal(o.intrinsicResult, c.intrinsicResult, o.unitId);
+                    assert.deepEqual(o.peers.map((x) => [x.relationId, x.unitId]), c.peers.map((x) => [x.relationId, x.unitId]), o.unitId);
+                    o.peers.forEach((x, k) => { if (!m3Peer(x)) assert.equal(JSON.stringify(x), JSON.stringify(c.peers[k]), o.unitId); else assert.equal(JSON.stringify(x.relation), JSON.stringify(c.peers[k].relation), o.unitId); });
+                    assert.equal(o.result, resolveRuleE(o.intrinsicResult, o.peers), o.unitId);
+                    assert.equal(c.result, resolveRuleE(c.intrinsicResult, c.peers), o.unitId);
+                    const rest = ({ peers, result, ...others }) => JSON.stringify(others);
+                    assert.equal(rest(o), rest(c), o.unitId);
                     continue;
                 }
                 const meta = o.domainContracts;
@@ -270,7 +285,7 @@ test('simulated invariants over real charts: no plain APPLIES lift, labelled SIM
             }
         }
     }
-    assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
+    assert.ok(rows > 10000 && lifted > 0 && legacy > 0 && legacyWithM3Peers > 0 && tallyWithheld > 0 && negativesFromHooks > 0 && exclusionRefused > 0, JSON.stringify({ rows, lifted, legacy, tallyWithheld, negativesFromHooks, exclusionChecked, unresolvedToExcluded, exclusionRefused }));
 });
 
 test('wrong-profile / source mismatch: a tampered chartRef is refused by prepareV3Chart (PROFILE_MISMATCH) and never evaluated', () => {

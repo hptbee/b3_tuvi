@@ -1,0 +1,2567 @@
+{
+ "schema": "b3.v3-m3-wave2f-witness-inputs/1",
+ "about": "ENGINE_CAST witness fixtures found by tools/search-witnesses.mjs (committed; deterministic: the wave witness corpus first, then a seeded pool of birth inputs; calendar certainty COMPUTED only). Charts are real production-engine casts, never relocated. Placements come from the production engine (not independently audited; F-01 open). The expected result and live peers of each witness are authored in the search requirements from the trees and relations (contract 7.1), not read back from the evaluator.",
+ "corpus": {
+  "files": [
+   "v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+   "v3-m3-menh-wave1b-units/wave1b-units.json",
+   "v3-m3-menh-wave2a-units/wave2a-units.json",
+   "v3-m3-menh-wave2b-units/wave2b-units.json",
+   "v3-m3-menh-wave2c-units/wave2c-units.json",
+   "v3-m3-menh-wave2-existing-reconciliation/gap-units.json",
+   "v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json"
+  ],
+  "castsSearched": 539,
+  "witnessesFromCorpus": 15
+ },
+ "pool": {
+  "birthInputs": 400000,
+  "years": [
+   1940,
+   2024
+  ],
+  "hours": "even hours 0-22",
+  "seed": 20261102,
+  "castsDrawn": 31683
+ },
+ "witnessesByRole": {
+  "POSITIVE": 10,
+  "CONTESTED": 13,
+  "NEGATIVE": 15
+ },
+ "witnesses": {
+  "M3:menh:tu_vi:09": [
+   {
+    "id": "positive",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 5,
+     "month": 2,
+     "year": 2013,
+     "hour": 2,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": [
+        "loc_ton"
+       ]
+      }
+     ],
+     "birthStem": "Nhâm",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Nhâm",
+     "yearBranch": "Thìn",
+     "hour": 2,
+     "hourBranch": "Sửu",
+     "sex": "female",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "tu_vi"
+     ],
+     "menhOther": [
+      "bach_ho",
+      "dia_kiep",
+      "hoa_quyen",
+      "kinh_duong",
+      "quan_phu_1ee7",
+      "thien_dieu",
+      "thien_y"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Dần",
+     "menhZone": [
+      "menh@Tí:bach_ho+dia_kiep+hoa_quyen+kinh_duong+quan_phu_1ee7+thien_dieu+thien_y+tu_vi",
+      "quan_loc@Thìn:duong_phu+hi_than+hoa_cai+liem_trinh+thai_tue+thien_la+thien_phu+thien_tai",
+      "tai_bach@Thân:an_quang+hoa_ky+long_tri+quan_phu_f9+thien_hinh+thien_tuong+tieu_hao+vu_khuc",
+      "thien_di@Ngọ:dau_quan+dia_giai+giai_than+phuong_cac+tang_mon+tau_thu+tham_lang+thien_phuc+thien_quy+thien_tho"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Tử Vi in Mệnh at Tí, female, Nhâm year: host, seat and stem hold. Lộc Tồn is at Hợi in a Nhâm year, so the CSI-v1-tu_vi-menh-10 guard fails, and the male-only wave 2d peers 17a/17b fail on the sex operand: no live peer."
+   },
+   {
+    "id": "contested_quy",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 16,
+     "month": 1,
+     "year": 1994,
+     "hour": 2,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "tu_vi"
+       ],
+       "has": [
+        "loc_ton"
+       ],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Quý",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Quý",
+     "yearBranch": "Dậu",
+     "hour": 2,
+     "hourBranch": "Sửu",
+     "sex": "female",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "tu_vi"
+     ],
+     "menhOther": [
+      "an_quang",
+      "bac_si",
+      "dia_kiep",
+      "loc_ton",
+      "thien_dieu",
+      "thien_hy",
+      "thien_y",
+      "thieu_am"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Dần",
+     "menhZone": [
+      "menh@Tí:an_quang+bac_si+dia_kiep+loc_ton+thien_dieu+thien_hy+thien_y+thieu_am+tu_vi",
+      "quan_loc@Thìn:hoa_tinh+liem_trinh+long_duc+thien_la+thien_phu+tuong_quan",
+      "tai_bach@Thân:benh_phu+quoc_an+thien_hinh+thien_tuong+truc_phu+vu_khuc",
+      "thien_di@Ngọ:dao_hoa+dia_giai+hoa_ky+hong_loan+phi_liem+phuc_duc+tham_lang+thien_duc+thien_quan"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:tu_vi@CSI-v1-tu_vi-menh-10"
+    ],
+    "why": "Tử Vi in Mệnh at Tí, female, Quý year: the unit holds. Lộc Tồn is at Tí in a Quý year, so the literal condition of CSI-v1-tu_vi-menh-10 (與祿存同奇特, SPECS conflict, R1) is MATCH: a live peer, so Rule E gives CONTESTED. Female: the male-only 17a/17b are not live."
+   },
+   {
+    "id": "contested_male",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 3,
+     "month": 8,
+     "year": 2002,
+     "hour": 14,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": [
+        "loc_ton"
+       ]
+      }
+     ],
+     "birthStem": "Nhâm",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Nhâm",
+     "yearBranch": "Ngọ",
+     "hour": 14,
+     "hourBranch": "Mùi",
+     "sex": "male",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dia_giai",
+      "hoa_quyen",
+      "kinh_duong",
+      "luc_si",
+      "thien_hu",
+      "thien_khoc",
+      "thien_quy",
+      "tue_pha"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Dần",
+     "menhZone": [
+      "menh@Tí:dia_giai+hoa_quyen+kinh_duong+luc_si+thien_hu+thien_khoc+thien_quy+tu_vi+tue_pha",
+      "quan_loc@Thìn:dia_khong+dieu_khach+duong_phu+giai_than+liem_trinh+phuong_cac+qua_tu+tau_thu+thien_la+thien_phu",
+      "tai_bach@Thân:co_than+dai_hao+dau_quan+hoa_ky+hoa_tinh+linh_tinh+tang_mon+thien_ma+thien_tho+thien_tuong+vu_khuc",
+      "thien_di@Ngọ:dia_kiep+hi_than+thai_tue+tham_lang+thien_dieu+thien_phuc+thien_tai+thien_y"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "M3W2:menh:tu_vi:17a",
+     "M3W2:menh:tu_vi:17b"
+    ],
+    "why": "Tử Vi in Mệnh at Tí, male, Nhâm year: the unit holds. The male verse peers carried from wave 2d (17a, 17b, R1) are evaluated on a male chart with Tử Vi in Mệnh and both stay UNRESOLVED (unresolved formation operand): live peers, so CONTESTED. Lộc Tồn is at Hợi, so CSI-v1-tu_vi-menh-10 is not live."
+   },
+   {
+    "id": "negative_stem",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 24,
+     "month": 3,
+     "year": 2000,
+     "hour": 6,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Thìn",
+     "hour": 6,
+     "hourBranch": "Mão",
+     "sex": "female",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "tu_vi"
+     ],
+     "menhOther": [
+      "an_quang",
+      "bach_ho",
+      "benh_phu"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Ngọ",
+     "menhZone": [
+      "menh@Tí:an_quang+bach_ho+benh_phu+tu_vi",
+      "quan_loc@Thìn:hoa_cai+liem_trinh+quoc_an+thai_tue+thien_la+thien_phu+thien_tai+tuong_quan",
+      "tai_bach@Thân:bac_si+dia_giai+dia_khong+hoa_quyen+loc_ton+long_tri+luu_ha+quan_phu_f9+thien_tuong+vu_khuc",
+      "thien_di@Ngọ:dau_quan+giai_than+phuong_cac+tang_mon+tham_lang+thanh_long+thien_phuc"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Tử Vi in Mệnh at Tí, but the birth stem is not Nhâm or Quý: the stem operand fails."
+   },
+   {
+    "id": "negative_seat",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 14,
+     "month": 2,
+     "year": 1992,
+     "hour": 16,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Ngọ",
+       "main": [
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Nhâm",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Nhâm",
+     "yearBranch": "Thân",
+     "hour": 16,
+     "hourBranch": "Thân",
+     "sex": "female",
+     "menhBranch": "Ngọ",
+     "menhMain": [
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dieu_khach",
+      "hoa_quyen",
+      "hoa_tinh",
+      "linh_tinh",
+      "tau_thu",
+      "thien_phuc",
+      "thien_tho"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Ngọ:dieu_khach+hoa_quyen+hoa_tinh+linh_tinh+tau_thu+thien_phuc+thien_tho+tu_vi",
+      "quan_loc@Tuất:da_la+dia_vong+huu_bat+liem_trinh+luc_si+phong_cao+tang_mon+thien_khoc+thien_phu+thien_quan",
+      "tai_bach@Dần:dai_hao+giai_than+hoa_ky+phuong_cac+tam_thai+thai_phu+thien_hu+thien_ma+thien_tai+thien_tuong+tue_pha+van_tinh+van_xuong+vu_khuc",
+      "thien_di@Tí:bat_toa+kinh_duong+long_tri+quan_phu_1ee7+quan_phu_f9+tham_lang+van_khuc"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Tử Vi in Mệnh at Ngọ (not Tí) in a Nhâm or Quý year: the seat operand fails."
+   },
+   {
+    "id": "negative_absent",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 17,
+     "month": 11,
+     "year": 1993,
+     "hour": 22,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tí",
+       "main": [
+        "pha_quan"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Quý",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Quý",
+     "yearBranch": "Dậu",
+     "hour": 22,
+     "hourBranch": "Hợi",
+     "sex": "female",
+     "menhBranch": "Tí",
+     "menhMain": [
+      "pha_quan"
+     ],
+     "menhOther": [
+      "bac_si",
+      "dia_khong",
+      "hoa_loc",
+      "loc_ton",
+      "thien_hy",
+      "thieu_am"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Tí:bac_si+dia_khong+hoa_loc+loc_ton+pha_quan+thien_hy+thieu_am",
+      "quan_loc@Thìn:dia_giai+hoa_ky+long_duc+tam_thai+tham_lang+thien_la+tuong_quan",
+      "tai_bach@Thân:benh_phu+quoc_an+that_sat+truc_phu",
+      "thien_di@Ngọ:dao_hoa+hong_loan+liem_trinh+phi_liem+phuc_duc+thien_duc+thien_hinh+thien_quan+thien_tuong"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Mệnh at Tí in a Nhâm or Quý year, but Tử Vi is not in Mệnh: the host operand fails."
+   }
+  ],
+  "M3:menh:tu_vi:19b": [
+   {
+    "id": "positive",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 3,
+     "month": 3,
+     "year": 1973,
+     "hour": 22,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "tham_lang",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Quý",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Quý",
+     "yearBranch": "Sửu",
+     "hour": 22,
+     "hourBranch": "Hợi",
+     "sex": "male",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "tham_lang",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dai_hao",
+      "hoa_ky",
+      "tang_mon",
+      "thien_khoi",
+      "van_khuc",
+      "van_tinh"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Mão:dai_hao+hoa_ky+tang_mon+tham_lang+thien_khoi+tu_vi+van_khuc+van_tinh",
+      "quan_loc@Mùi:dia_giai+liem_trinh+tau_thu+that_sat+thien_hu+tue_pha",
+      "tai_bach@Hợi:da_la+dieu_khach+hoa_loc+luc_si+pha_quan+thien_ma+van_xuong+vu_khuc",
+      "thien_di@Dậu:bach_ho+giai_than+linh_tinh+phuong_cac+thien_hinh+tieu_hao"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Male, Tử Vi and Tham Lang share Mệnh at Mão: sex, same-palace pair and seat hold. The unit has no LIVE_PEER (the pairs with CSI-v1-tu_vi-menh-10/-21/-22/-05 and wave 2d 17a/17b/18a are SHOWN_TOGETHER, R1/R4): APPLIES."
+   },
+   {
+    "id": "positive_dau",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 14,
+     "month": 12,
+     "year": 1998,
+     "hour": 4,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "tham_lang",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Mậu",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Mậu",
+     "yearBranch": "Dần",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "male",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "tham_lang",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dia_khong",
+      "hoa_loc",
+      "long_duc",
+      "pha_toai",
+      "tuong_quan"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Dậu:dia_khong+hoa_loc+long_duc+pha_toai+tham_lang+tu_vi+tuong_quan",
+      "quan_loc@Sửu:benh_phu+dia_kiep+hoa_khoa+hong_loan+huu_bat+liem_trinh+linh_tinh+qua_tu+quoc_an+ta_phu+that_sat+thien_khoi+truc_phu",
+      "tai_bach@Tị:bac_si+co_than+loc_ton+luu_ha+pha_quan+thien_giai+thieu_am+vu_khuc",
+      "thien_di@Mão:dao_hoa+hoa_tinh+phuc_binh+thien_khong+thien_phuc+thien_quan+thien_tho+thieu_duong"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Male, Tử Vi and Tham Lang share Mệnh at Dậu: sex, same-palace pair and seat hold; no LIVE_PEER: APPLIES."
+   },
+   {
+    "id": "negative_female",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 16,
+     "month": 5,
+     "year": 1990,
+     "hour": 4,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "tham_lang",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Ngọ",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "female",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "tham_lang",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dao_hoa",
+      "phuc_duc",
+      "tau_thu",
+      "thien_duc",
+      "thien_hy"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Mùi",
+     "menhZone": [
+      "menh@Mão:dao_hoa+phuc_duc+tau_thu+tham_lang+thien_duc+thien_hy+tu_vi",
+      "quan_loc@Mùi:da_la+huu_bat+liem_trinh+luc_si+ta_phu+that_sat+thien_khong+thien_viet+thieu_duong",
+      "tai_bach@Hợi:dai_hao+hoa_quyen+hoa_tinh+kiep_sat+nguyet_duc+pha_quan+thien_giai+thien_quan+tu_phu+van_tinh+vu_khuc",
+      "thien_di@Dậu:dia_khong+hong_loan+kinh_duong+quan_phu_1ee7+thien_tai+thieu_am"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Female chart with Tử Vi and Tham Lang in Mệnh at Mão: the 男命 header gate (native_sex male) fails."
+   },
+   {
+    "id": "negative_seat",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 3,
+     "month": 3,
+     "year": 1996,
+     "hour": 14,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mùi",
+       "main": [
+        "pha_quan",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Bính",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Bính",
+     "yearBranch": "Tí",
+     "hour": 14,
+     "hourBranch": "Mùi",
+     "sex": "male",
+     "menhBranch": "Mùi",
+     "menhMain": [
+      "pha_quan",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "dau_quan",
+      "dia_giai",
+      "long_duc",
+      "luu_ha",
+      "thanh_long",
+      "thien_tai"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Mùi:dau_quan+dia_giai+long_duc+luu_ha+pha_quan+thanh_long+thien_tai+tu_vi",
+      "quan_loc@Hợi:hoa_ky+liem_trinh+phi_liem+tham_lang+thien_khoi+thien_quy+truc_phu+van_khuc",
+      "tai_bach@Mão:an_quang+hoa_khoa+hong_loan+linh_tinh+phuc_binh+that_sat+thieu_am+van_xuong+vu_khuc",
+      "thien_di@Sửu:benh_phu+quoc_an+thai_phu+thien_dieu+thien_khong+thien_tuong+thien_y+thieu_duong"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Male chart with Tử Vi in Mệnh at a seat other than Mão or Dậu, so Tham Lang does not share the palace: the pair and seat operands fail."
+   },
+   {
+    "id": "negative_absent",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 17,
+     "month": 2,
+     "year": 1971,
+     "hour": 22,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "liem_trinh",
+        "pha_quan"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Tân",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Tân",
+     "yearBranch": "Hợi",
+     "hour": 22,
+     "hourBranch": "Hợi",
+     "sex": "male",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "liem_trinh",
+      "pha_quan"
+     ],
+     "menhOther": [
+      "hoa_khoa",
+      "long_tri",
+      "luu_ha",
+      "phi_liem",
+      "quan_phu_f9",
+      "van_khuc"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Mão:hoa_khoa+liem_trinh+long_tri+luu_ha+pha_quan+phi_liem+quan_phu_f9+van_khuc",
+      "quan_loc@Mùi:an_quang+bach_ho+dia_giai+hoa_cai+tham_lang+thanh_long+thien_khoc+thien_quy+vu_khuc",
+      "tai_bach@Hợi:giai_than+hoa_ky+phuc_binh+phuong_cac+thai_tue+that_sat+tu_vi+van_xuong",
+      "thien_di@Dậu:bac_si+dieu_khach+linh_tinh+loc_ton+pha_toai+thien_hinh+thien_quan+thien_tuong"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Male chart with Mệnh at Mão but Tử Vi not in Mệnh: the host operand fails."
+   }
+  ],
+  "M3:menh:thien_phu:05": [
+   {
+    "id": "positive",
+    "role": "POSITIVE",
+    "cast": {
+     "year": 1999,
+     "month": 12,
+     "day": 23,
+     "hour": 4,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tuất",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Dần",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Ngọ",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Thìn",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Mão",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "female",
+     "menhBranch": "Tuất",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "dia_vong",
+      "long_duc",
+      "tuong_quan"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Dần",
+     "menhZone": [
+      "menh@Tuất:an_quang+dia_vong+liem_trinh+long_duc+thien_phu+tuong_quan",
+      "quan_loc@Dần:benh_phu+hoa_loc+quoc_an+ta_phu+thien_phuc+thien_tuong+truc_phu+vu_khuc",
+      "tai_bach@Ngọ:bac_si+hoa_ky+loc_ton+luu_ha+thien_giai+thien_hy+thieu_am+tu_vi+van_khuc",
+      "thien_di@Thìn:phong_cao+phuc_binh+that_sat+thien_khong+thien_la+thien_quy+thieu_duong"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính: host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES."
+   },
+   {
+    "id": "positive_male",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 11,
+     "month": 12,
+     "year": 2019,
+     "hour": 4,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tuất",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
+       ]
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Dần",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Ngọ",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Thìn",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "male",
+     "menhBranch": "Tuất",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "benh_phu",
+      "dia_vong",
+      "qua_tu",
+      "thien_hy",
+      "truc_phu"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Dần",
+     "menhZone": [
+      "menh@Tuất:an_quang+benh_phu+dia_vong+liem_trinh+qua_tu+thien_hy+thien_phu+truc_phu",
+      "quan_loc@Dần:co_than+hoa_loc+quoc_an+ta_phu+thien_phuc+thien_tuong+thieu_am+tuong_quan+vu_khuc",
+      "tai_bach@Ngọ:bac_si+hoa_ky+loc_ton+long_duc+luu_ha+thien_giai+tu_vi+van_khuc",
+      "thien_di@Thìn:hong_loan+nguyet_duc+phong_cao+thanh_long+that_sat+thien_la+thien_quy+tu_phu"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone and neither Địa Không nor Địa Kiếp in Mệnh: the unit holds and CSI-v2-thien_phu-menh-01, -12 and -13 (R2) are all not live: APPLIES."
+   },
+   {
+    "id": "contested_zone",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 12,
+     "month": 2,
+     "year": 1979,
+     "hour": 8,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tuất",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Ngọ",
+       "has": [
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Mùi",
+     "hour": 8,
+     "hourBranch": "Thìn",
+     "sex": "female",
+     "menhBranch": "Tuất",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dia_vong",
+      "huu_bat",
+      "thai_phu",
+      "thieu_am",
+      "tuong_quan"
+     ],
+     "thanPalace": "tai_bach",
+     "thanBranch": "Ngọ",
+     "menhZone": [
+      "menh@Tuất:dia_vong+huu_bat+liem_trinh+thai_phu+thien_phu+thieu_am+tuong_quan",
+      "quan_loc@Dần:benh_phu+hoa_loc+long_duc+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+      "tai_bach@Ngọ:bac_si+linh_tinh+loc_ton+luu_ha+phong_cao+thien_quy+truc_phu+tu_vi+van_xuong",
+      "thien_di@Thìn:phuc_binh+phuc_duc+qua_tu+ta_phu+that_sat+thien_duc+thien_la"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+    ],
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with a sát star in the tam phương tứ chính: the unit holds, and the SPECS exclusion arm J2:237 (R2) is the live reading of CSI-v2-thien_phu-menh-01 (and the female counter-verse -04, R1): CONTESTED."
+   },
+   {
+    "id": "contested_zone_male",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 20,
+     "month": 10,
+     "year": 1989,
+     "hour": 16,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dần",
+       "main": [
+        "thien_phu",
+        "tu_vi"
+       ],
+       "has": [],
+       "lacks": [
+        "dia_khong",
+        "dia_kiep"
+       ]
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Ngọ",
+       "has": [
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Tị",
+     "hour": 16,
+     "hourBranch": "Thân",
+     "sex": "male",
+     "menhBranch": "Dần",
+     "menhMain": [
+      "thien_phu",
+      "tu_vi"
+     ],
+     "menhOther": [
+      "huu_bat",
+      "kiep_sat",
+      "phuc_duc",
+      "quoc_an",
+      "thai_phu",
+      "thien_duc",
+      "thien_phuc",
+      "tuong_quan",
+      "van_xuong"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Ngọ",
+     "menhZone": [
+      "menh@Dần:huu_bat+kiep_sat+phuc_duc+quoc_an+thai_phu+thien_duc+thien_phu+thien_phuc+tu_vi+tuong_quan+van_xuong",
+      "quan_loc@Ngọ:bac_si+bat_toa+dao_hoa+liem_trinh+linh_tinh+loc_ton+luu_ha+thien_khong+thien_tuong+thieu_duong",
+      "tai_bach@Tuất:benh_phu+dia_vong+hoa_loc+hong_loan+nguyet_duc+phong_cao+tu_phu+vu_khuc",
+      "thien_di@Thân:co_than+phuc_binh+tam_thai+that_sat+thien_tru+thien_viet+thieu_am"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-01"
+    ],
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, with a sát star among the tam hợp palaces: the unit holds, and CSI-v2-thien_phu-menh-01 and the male counter-verse CSI-v1-thien_phu-menh-12 (J2:246, R2) are live: CONTESTED."
+   },
+   {
+    "id": "contested_kongkie",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 9,
+     "month": 11,
+     "year": 1999,
+     "hour": 2,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tuất",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [
+        "dia_khong"
+       ],
+       "lacks": []
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Dần",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Ngọ",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Thìn",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Mão",
+     "hour": 2,
+     "hourBranch": "Sửu",
+     "sex": "male",
+     "menhBranch": "Tuất",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "benh_phu",
+      "dia_khong",
+      "dia_vong",
+      "long_duc",
+      "thien_dieu",
+      "thien_y"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Tí",
+     "menhZone": [
+      "menh@Tuất:benh_phu+dia_khong+dia_vong+liem_trinh+long_duc+thien_dieu+thien_phu+thien_y",
+      "quan_loc@Dần:hoa_loc+quoc_an+tam_thai+thien_phuc+thien_tuong+truc_phu+tuong_quan+vu_khuc",
+      "tai_bach@Ngọ:bac_si+loc_ton+luu_ha+thien_hinh+thien_hy+thieu_am+tu_vi",
+      "thien_di@Thìn:dia_giai+thanh_long+that_sat+thien_khong+thien_la+thieu_duong"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+    ],
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 (空劫同垣不為佳, J2:246, R2) is live: CONTESTED."
+   },
+   {
+    "id": "contested_seat",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 10,
+     "month": 4,
+     "year": 2009,
+     "hour": 18,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mùi",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Sửu",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "female",
+     "menhBranch": "Mùi",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "kinh_duong",
+      "luc_si",
+      "thien_hu",
+      "tue_pha"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Mùi:kinh_duong+luc_si+thien_hu+thien_phu+tue_pha",
+      "quan_loc@Hợi:dieu_khach+duong_phu+phong_cao+tau_thu+thien_hinh+thien_ma+thien_quy+thien_tuong",
+      "tai_bach@Mão:an_quang+dai_hao+tang_mon+thai_phu+thien_dieu+thien_y",
+      "thien_di@Sửu:hi_than+hoa_cai+hoa_ky+liem_trinh+linh_tinh+pha_toai+thai_tue+that_sat+van_khuc+van_xuong"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+    ],
+    "why": "Thiên Phủ in Mệnh at Hợi, Mão or Mùi in a Kỷ year (Kỷ puts Kình Dương at Mùi and Đà La at Tị, always inside the zone of these seats): the unit holds and CSI-v2-thien_phu-menh-01 and -04 are live (R2, R1): CONTESTED on every such chart."
+   },
+   {
+    "id": "negative_stem",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 10,
+     "month": 12,
+     "year": 2001,
+     "hour": 10,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Ngọ",
+       "main": [
+        "thien_phu",
+        "vu_khuc"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Tân",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Tân",
+     "yearBranch": "Tị",
+     "hour": 10,
+     "hourBranch": "Tị",
+     "sex": "female",
+     "menhBranch": "Ngọ",
+     "menhMain": [
+      "thien_phu",
+      "vu_khuc"
+     ],
+     "menhOther": [
+      "dai_hao",
+      "dao_hoa",
+      "dia_khong",
+      "thien_hinh",
+      "thien_khoi",
+      "thien_khong",
+      "thien_tru",
+      "thieu_duong"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Thìn",
+     "menhZone": [
+      "menh@Ngọ:dai_hao+dao_hoa+dia_khong+thien_hinh+thien_khoi+thien_khong+thien_phu+thien_tru+thieu_duong+vu_khuc",
+      "quan_loc@Tuất:dia_vong+hong_loan+kinh_duong+luc_si+nguyet_duc+thien_dieu+thien_tuong+thien_y+tu_phu+tu_vi",
+      "tai_bach@Dần:duong_phu+kiep_sat+liem_trinh+phuc_duc+tam_thai+tau_thu+thien_duc+thien_viet",
+      "thien_di@Tí:bat_toa+long_duc+that_sat+tieu_hao+van_tinh"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at a listed seat, but the birth stem is not Kỷ: the stem operand fails."
+   },
+   {
+    "id": "negative_seat",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 2,
+     "month": 1,
+     "year": 1960,
+     "hour": 0,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Sửu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "hour": 0,
+     "hourBranch": "Tí",
+     "sex": "female",
+     "menhBranch": "Sửu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "hi_than",
+      "tang_mon"
+     ],
+     "thanPalace": "menh",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Sửu:hi_than+tang_mon+thien_phu",
+      "quan_loc@Tị:da_la+quan_phu_1ee7+thien_hu+thien_ma+thien_tuong+tue_pha",
+      "tai_bach@Dậu:dieu_khach+hoa_tinh+pha_toai+thien_quan+tieu_hao+van_tinh",
+      "thien_di@Mùi:bach_ho+hoa_cai+kinh_duong+liem_trinh+luc_si+that_sat+thien_giai+thien_khoc"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh in a Kỷ year at a seat the clause does not list (Tị, Dậu, Sửu, Thìn, Thân, Tí): the seat operand fails."
+   },
+   {
+    "id": "negative_absent",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 7,
+     "month": 6,
+     "year": 1989,
+     "hour": 0,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Ngọ",
+       "main": [
+        "cu_mon"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Tị",
+     "hour": 0,
+     "hourBranch": "Tí",
+     "sex": "female",
+     "menhBranch": "Ngọ",
+     "menhMain": [
+      "cu_mon"
+     ],
+     "menhOther": [
+      "bac_si",
+      "dao_hoa",
+      "huu_bat",
+      "loc_ton",
+      "luu_ha",
+      "thai_phu",
+      "thien_khong",
+      "thieu_duong"
+     ],
+     "thanPalace": "menh",
+     "thanBranch": "Ngọ",
+     "menhZone": [
+      "menh@Ngọ:bac_si+cu_mon+dao_hoa+huu_bat+loc_ton+luu_ha+thai_phu+thien_khong+thieu_duong",
+      "quan_loc@Tuất:dia_vong+hong_loan+linh_tinh+nguyet_duc+thai_duong+tu_phu+tuong_quan+van_xuong",
+      "tai_bach@Dần:benh_phu+kiep_sat+phong_cao+phuc_duc+quoc_an+thien_duc+thien_phuc+thien_quy",
+      "thien_di@Tí:an_quang+long_duc+phi_liem+thien_co+thien_giai+thien_khoi"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Mệnh at a listed seat in a Kỷ year, but Thiên Phủ is not in Mệnh: the host operand fails."
+   }
+  ],
+  "M3:menh:thien_phu:06a": [
+   {
+    "id": "positive",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 17,
+     "month": 10,
+     "year": 1986,
+     "hour": 18,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Sửu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
+       ]
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Tị",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Dậu",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Mùi",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Bính",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Bính",
+     "yearBranch": "Dần",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "male",
+     "menhBranch": "Sửu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "bat_toa",
+      "benh_phu",
+      "hoa_khoa",
+      "hong_loan",
+      "qua_tu",
+      "quoc_an",
+      "tam_thai",
+      "thien_quy",
+      "truc_phu",
+      "van_khuc",
+      "van_xuong"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Mùi",
+     "menhZone": [
+      "menh@Sửu:an_quang+bat_toa+benh_phu+hoa_khoa+hong_loan+qua_tu+quoc_an+tam_thai+thien_phu+thien_quy+truc_phu+van_khuc+van_xuong",
+      "quan_loc@Tị:bac_si+co_than+loc_ton+thien_hinh+thien_quan+thien_tuong+thieu_am",
+      "tai_bach@Dậu:long_duc+pha_toai+thien_dieu+thien_tho+thien_viet+thien_y+tuong_quan",
+      "thien_di@Mùi:hoa_ky+liem_trinh+luu_ha+nguyet_duc+thanh_long+that_sat+thien_hy+tu_phu"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone and neither Địa Không nor Địa Kiếp in Mệnh: the unit holds and every SPECS exclusion-arm peer (R2) is not live: APPLIES."
+   },
+   {
+    "id": "positive_female",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 10,
+     "month": 1,
+     "year": 2007,
+     "hour": 6,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Sửu",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Tị",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Mão",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Bính",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Bính",
+     "yearBranch": "Tuất",
+     "hour": 6,
+     "hourBranch": "Mão",
+     "sex": "female",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "benh_phu",
+      "thai_phu",
+      "thien_viet",
+      "truc_phu"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Mão",
+     "menhZone": [
+      "menh@Dậu:benh_phu+thai_phu+thien_phu+thien_viet+truc_phu",
+      "quan_loc@Sửu:pha_toai+quoc_an+thien_tho+thien_tuong+thieu_am+tuong_quan",
+      "tai_bach@Tị:bac_si+dia_giai+hong_loan+loc_ton+long_duc+phong_cao+thien_quan",
+      "thien_di@Mão:an_quang+bat_toa+dao_hoa+dau_quan+nguyet_duc+thanh_long+that_sat+tu_phu+vu_khuc"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, no sát in the zone: the unit holds, CSI-v2-thien_phu-menh-01 and -04 are not live, -12/-13 are male-only: APPLIES."
+   },
+   {
+    "id": "contested_zone",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 20,
+     "month": 6,
+     "year": 1961,
+     "hour": 18,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Sửu",
+       "has": [
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Tân",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Tân",
+     "yearBranch": "Sửu",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "female",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "bac_si",
+      "bach_ho",
+      "giai_than",
+      "loc_ton",
+      "phuong_cac",
+      "thien_quan"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Mão",
+     "menhZone": [
+      "menh@Dậu:bac_si+bach_ho+giai_than+loc_ton+phuong_cac+thien_phu+thien_quan",
+      "quan_loc@Sửu:hoa_cai+hoa_khoa+hoa_ky+linh_tinh+pha_toai+thai_tue+thien_hinh+thien_tuong+tuong_quan+van_khuc+van_xuong",
+      "tai_bach@Tị:benh_phu+long_tri+quan_phu_f9+quoc_an+thien_dieu+thien_khoc+thien_phuc+thien_y",
+      "thien_di@Mão:luu_ha+phi_liem+tam_thai+tang_mon+thai_phu+that_sat+vu_khuc"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v2-thien_phu-menh-01",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+    ],
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, with a sát star (Hỏa Tinh or Linh Tinh; Kình Dương and Đà La do not reach these seats for these stems) in the zone: the unit holds and CSI-v2-thien_phu-menh-01 and -04 are live (R2, R1): CONTESTED."
+   },
+   {
+    "id": "contested_zone_male",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 23,
+     "month": 8,
+     "year": 2016,
+     "hour": 6,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tị",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": [
+        "dia_khong",
+        "dia_kiep"
+       ]
+      }
+     ],
+     "birthStem": "Bính",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Bính",
+     "yearBranch": "Thân",
+     "hour": 6,
+     "hourBranch": "Mão",
+     "sex": "male",
+     "menhBranch": "Tị",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "bac_si",
+      "dau_quan",
+      "hoa_tinh",
+      "kiep_sat",
+      "loc_ton",
+      "phong_cao",
+      "phuc_duc",
+      "thien_duc",
+      "thien_quan"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Hợi",
+     "menhZone": [
+      "menh@Tị:bac_si+dau_quan+hoa_tinh+kiep_sat+loc_ton+phong_cao+phuc_duc+thien_duc+thien_phu+thien_quan",
+      "quan_loc@Dậu:dao_hoa+pha_toai+thai_phu+thien_khong+thien_tuong+thien_viet+thieu_duong+tuong_quan",
+      "tai_bach@Sửu:benh_phu+dia_giai+nguyet_duc+quoc_an+thien_hy+thien_tai+tu_phu",
+      "thien_di@Hợi:co_than+phi_liem+that_sat+thien_khoi+thieu_am+tu_vi"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-12",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-01"
+    ],
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, with a sát star among the tam hợp palaces: the unit holds and CSI-v2-thien_phu-menh-01 and the male counter-verse -12 are live (R2): CONTESTED."
+   },
+   {
+    "id": "contested_kongkie",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 4,
+     "month": 12,
+     "year": 1995,
+     "hour": 4,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [
+        "dia_khong"
+       ],
+       "lacks": []
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Sửu",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Tị",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Mão",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Ất",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Ất",
+     "yearBranch": "Hợi",
+     "hour": 4,
+     "hourBranch": "Dần",
+     "sex": "male",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dia_khong",
+      "dieu_khach",
+      "pha_toai",
+      "phi_liem"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Dậu:dia_khong+dieu_khach+pha_toai+phi_liem+thien_phu",
+      "quan_loc@Sửu:bat_toa+dia_kiep+huu_bat+ta_phu+tam_thai+tang_mon+thanh_long+thien_tuong",
+      "tai_bach@Tị:phuc_binh+thien_giai+thien_hu+thien_ma+tue_pha",
+      "thien_di@Mão:bac_si+loc_ton+long_tri+quan_phu_f9+that_sat+vu_khuc"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+    ],
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 is live (R2): CONTESTED."
+   },
+   {
+    "id": "negative_stem",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 27,
+     "month": 10,
+     "year": 2004,
+     "hour": 2,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Thân",
+     "hour": 2,
+     "hourBranch": "Sửu",
+     "sex": "female",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "dao_hoa",
+      "luu_ha",
+      "pha_toai",
+      "tau_thu",
+      "thien_dieu",
+      "thien_khong",
+      "thien_phuc",
+      "thien_y",
+      "thieu_duong",
+      "van_xuong"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Hợi",
+     "menhZone": [
+      "menh@Dậu:an_quang+dao_hoa+luu_ha+pha_toai+tau_thu+thien_dieu+thien_khong+thien_phu+thien_phuc+thien_y+thieu_duong+van_xuong",
+      "quan_loc@Sửu:bat_toa+da_la+dau_quan+hoa_tinh+luc_si+nguyet_duc+tam_thai+thien_hy+thien_khoi+thien_tuong+tu_phu",
+      "tai_bach@Tị:dai_hao+kiep_sat+phuc_duc+thien_duc+thien_hinh+thien_quy+thien_tai+thien_tru+van_khuc+van_tinh",
+      "thien_di@Mão:dia_giai+hoa_khoa+kinh_duong+long_duc+phong_cao+quan_phu_1ee7+that_sat+vu_khuc"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Dậu in a Giáp year (the stem is outside Ất/Bính/Mậu/Tân; the sibling 06b covers Giáp/Canh): the stem operand fails."
+   },
+   {
+    "id": "negative_seat",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 9,
+     "month": 9,
+     "year": 1975,
+     "hour": 12,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Ất",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Ất",
+     "yearBranch": "Mão",
+     "hour": 12,
+     "hourBranch": "Ngọ",
+     "sex": "female",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "bac_si",
+      "hoa_tinh",
+      "huu_bat",
+      "loc_ton",
+      "thai_tue",
+      "thien_giai",
+      "thien_khoc"
+     ],
+     "thanPalace": "menh",
+     "thanBranch": "Mão",
+     "menhZone": [
+      "menh@Mão:bac_si+hoa_tinh+huu_bat+loc_ton+thai_tue+thien_giai+thien_khoc+thien_phu",
+      "quan_loc@Mùi:giai_than+hoa_cai+long_tri+phuong_cac+quan_phu_f9+thien_tuong+tuong_quan",
+      "tai_bach@Hợi:bach_ho+benh_phu+quoc_an+ta_phu",
+      "thien_di@Dậu:phi_liem+that_sat+thien_hu+tue_pha+vu_khuc"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Mão in an Ất year: the seat is outside Tị/Dậu/Sửu, so the seat operand fails."
+   },
+   {
+    "id": "negative_absent",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 3,
+     "month": 9,
+     "year": 1995,
+     "hour": 0,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "liem_trinh",
+        "pha_quan"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Ất",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Ất",
+     "yearBranch": "Hợi",
+     "hour": 0,
+     "hourBranch": "Tí",
+     "sex": "female",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "liem_trinh",
+      "pha_quan"
+     ],
+     "menhOther": [
+      "dieu_khach",
+      "hoa_tinh",
+      "pha_toai",
+      "phi_liem",
+      "thien_quy"
+     ],
+     "thanPalace": "menh",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Dậu:dieu_khach+hoa_tinh+liem_trinh+pha_quan+pha_toai+phi_liem+thien_quy",
+      "quan_loc@Sửu:phuc_binh+tang_mon+tham_lang+vu_khuc",
+      "tai_bach@Tị:an_quang+hoa_khoa+thanh_long+that_sat+thien_hu+thien_ma+tu_vi+tue_pha",
+      "thien_di@Mão:bac_si+huu_bat+loc_ton+long_tri+quan_phu_f9+thien_giai+thien_tuong"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Mệnh at a listed seat in a listed stem year, but Thiên Phủ is not in Mệnh: the host operand fails."
+   }
+  ],
+  "M3:menh:thien_phu:06b": [
+   {
+    "id": "positive",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 3,
+     "month": 9,
+     "year": 1980,
+     "hour": 18,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Hợi",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Thân",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "male",
+     "menhBranch": "Hợi",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "co_than",
+      "dau_quan",
+      "hoa_tinh",
+      "phong_cao",
+      "thien_quan",
+      "thieu_am",
+      "tieu_hao",
+      "van_tinh"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Tị",
+     "menhZone": [
+      "menh@Hợi:an_quang+co_than+dau_quan+hoa_tinh+phong_cao+thien_phu+thien_quan+thieu_am+tieu_hao+van_tinh",
+      "quan_loc@Mão:hi_than+long_duc+thai_phu+thien_hinh+thien_quy+thien_tuong",
+      "tai_bach@Mùi:da_la+hong_loan+qua_tu+quan_phu_1ee7+thien_dieu+thien_tai+thien_viet+thien_y+truc_phu",
+      "thien_di@Tị:bat_toa+dai_hao+kiep_sat+phuc_duc+that_sat+thien_duc+tu_vi"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Hợi, male, Giáp or Canh year: host, seat and stem hold. Male: the female prose CSI-v2-thien_phu-menh-02 and the female wave 2d unit 16b are not live; Hợi is neither Thìn (-08/-11) nor Mùi (-09): no live peer, APPLIES."
+   },
+   {
+    "id": "positive_mao",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 21,
+     "month": 8,
+     "year": 1994,
+     "hour": 10,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Tuất",
+     "hour": 10,
+     "hourBranch": "Tị",
+     "sex": "male",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dao_hoa",
+      "kinh_duong",
+      "luc_si",
+      "nguyet_duc",
+      "thien_hinh",
+      "tu_phu"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Mão:dao_hoa+kinh_duong+luc_si+nguyet_duc+thien_hinh+thien_phu+tu_phu",
+      "quan_loc@Mùi:duong_phu+phong_cao+phuc_duc+qua_tu+tau_thu+thien_dieu+thien_duc+thien_quan+thien_tuong+thien_viet+thien_y",
+      "tai_bach@Hợi:co_than+dai_hao+kiep_sat+thai_phu+thien_hy+thien_khong+thien_tho+thieu_duong",
+      "thien_di@Dậu:dau_quan+hi_than+hoa_khoa+luu_ha+that_sat+thien_phuc+truc_phu+van_khuc+vu_khuc"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Mão, male, Giáp or Canh year: no live peer: APPLIES."
+   },
+   {
+    "id": "positive_dau",
+    "role": "POSITIVE",
+    "cast": {
+     "day": 6,
+     "month": 4,
+     "year": 1964,
+     "hour": 12,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Thìn",
+     "hour": 12,
+     "hourBranch": "Ngọ",
+     "sex": "male",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dao_hoa",
+      "dau_quan",
+      "hi_than",
+      "huu_bat",
+      "luu_ha",
+      "nguyet_duc",
+      "thien_giai",
+      "thien_phuc",
+      "tu_phu"
+     ],
+     "thanPalace": "menh",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Dậu:dao_hoa+dau_quan+hi_than+huu_bat+luu_ha+nguyet_duc+thien_giai+thien_phu+thien_phuc+tu_phu",
+      "quan_loc@Sửu:da_la+pha_toai+phuc_duc+qua_tu+quan_phu_1ee7+thien_duc+thien_khoi+thien_tai+thien_tho+thien_tuong",
+      "tai_bach@Tị:co_than+dia_khong+dia_kiep+kiep_sat+ta_phu+thien_hy+thien_khong+thien_tru+thieu_duong+tieu_hao+van_tinh",
+      "thien_di@Mão:hoa_khoa+kinh_duong+luc_si+that_sat+truc_phu+vu_khuc"
+     ]
+    },
+    "expected": "APPLIES",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Dậu, male, Giáp or Canh year: no live peer: APPLIES."
+   },
+   {
+    "id": "contested_thin",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Thìn",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Tí",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "male",
+     "menhBranch": "Thìn",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "hoa_cai",
+      "hoa_loc",
+      "long_tri",
+      "quan_phu_f9",
+      "thanh_long",
+      "thien_la",
+      "thien_tai"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Thìn:hoa_cai+hoa_loc+liem_trinh+long_tri+quan_phu_f9+thanh_long+thien_la+thien_phu+thien_tai",
+      "quan_loc@Thân:bach_ho+dia_kiep+hoa_khoa+phi_liem+thien_hinh+thien_tuong+vu_khuc",
+      "tai_bach@Tí:an_quang+phuc_binh+thai_tue+thien_dieu+thien_y+tu_vi",
+      "thien_di@Tuất:benh_phu+dau_quan+dia_vong+dieu_khach+giai_than+phuong_cac+qua_tu+quoc_an+that_sat+thien_tho"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+     "menh:thien_phu@CSI-v1-thien_phu-menh-11"
+    ],
+    "why": "Thiên Phủ with Liêm Trinh in Mệnh at Thìn, male, Giáp or Canh year: the unit holds. The same entry grades the Thìn Liêm Phủ palace favourably for Giáp/Canh (CSI-v1-thien_phu-menh-08, J2:242, and -11, J2:224; MX-05, R1): live peers, CONTESTED."
+   },
+   {
+    "id": "contested_female",
+    "role": "CONTESTED",
+    "cast": {
+     "year": 2014,
+     "month": 7,
+     "day": 21,
+     "hour": 5,
+     "gender": -1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Thìn",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Ngọ",
+     "hour": 5,
+     "hourBranch": "Mão",
+     "sex": "female",
+     "menhBranch": "Thìn",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dau_quan",
+      "dieu_khach",
+      "giai_than",
+      "hoa_loc",
+      "phuc_binh",
+      "phuong_cac",
+      "qua_tu",
+      "thien_la",
+      "thien_tho"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Tuất",
+     "menhZone": [
+      "menh@Thìn:dau_quan+dieu_khach+giai_than+hoa_loc+liem_trinh+phuc_binh+phuong_cac+qua_tu+thien_la+thien_phu+thien_tho",
+      "quan_loc@Thân:co_than+dia_khong+hoa_khoa+phi_liem+tang_mon+thien_ma+thien_quy+thien_tuong+vu_khuc",
+      "tai_bach@Tí:dia_giai+thanh_long+thien_hu+thien_khoc+tu_vi+tue_pha",
+      "thien_di@Tuất:dia_vong+hoa_cai+hoa_tinh+long_tri+quan_phu_f9+quoc_an+that_sat+thien_tai+tuong_quan"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "M3W2:menh:thien_phu:16b",
+     "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+     "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+     "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+    ],
+    "why": "Thiên Phủ in Mệnh at Thìn, female, Giáp or Canh year, Tử Vi in the tam hợp: the unit holds. The female prose CSI-v2-thien_phu-menh-02 (R1), the Thìn rows -08/-11 (R1) and the female wave 2d unit 16b (J2:248 更得紫微三合照, R1) are live: CONTESTED."
+   },
+   {
+    "id": "contested_female_other",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 15,
+     "month": 12,
+     "year": 2024,
+     "hour": 18,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mão",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Thìn",
+     "hour": 18,
+     "hourBranch": "Dậu",
+     "sex": "female",
+     "menhBranch": "Mão",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dau_quan",
+      "kinh_duong",
+      "quan_phu_1ee7",
+      "thai_phu",
+      "truc_phu"
+     ],
+     "thanPalace": "thien_di",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Mão:dau_quan+kinh_duong+quan_phu_1ee7+thai_phu+thien_phu+truc_phu",
+      "quan_loc@Mùi:duong_phu+hi_than+linh_tinh+thien_hinh+thien_quan+thien_tai+thien_tuong+thien_viet+thieu_am",
+      "tai_bach@Hợi:hong_loan+long_duc+phong_cao+thien_dieu+thien_y+tieu_hao",
+      "thien_di@Dậu:dao_hoa+hoa_khoa+luu_ha+nguyet_duc+tau_thu+that_sat+thien_phuc+tu_phu+vu_khuc"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+    ],
+    "why": "Thiên Phủ in Mệnh at Hợi, Mão or Dậu, female, Giáp or Canh year: the unit holds and the female prose CSI-v2-thien_phu-menh-02 (SPECS conflict, R1) is live on every female chart with Thiên Phủ in Mệnh: CONTESTED."
+   },
+   {
+    "id": "contested_mui",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 11,
+     "month": 9,
+     "year": 2020,
+     "hour": 2,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Mùi",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "hour": 2,
+     "hourBranch": "Sửu",
+     "sex": "male",
+     "menhBranch": "Mùi",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "an_quang",
+      "da_la",
+      "dau_quan",
+      "long_duc",
+      "quan_phu_1ee7",
+      "thai_phu",
+      "thien_dieu",
+      "thien_quy",
+      "thien_tai",
+      "thien_viet",
+      "thien_y"
+     ],
+     "thanPalace": "phuc_duc",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Mùi:an_quang+da_la+dau_quan+long_duc+quan_phu_1ee7+thai_phu+thien_dieu+thien_phu+thien_quy+thien_tai+thien_viet+thien_y",
+      "quan_loc@Hợi:thien_quan+thien_tuong+tieu_hao+truc_phu+van_tinh",
+      "tai_bach@Mão:hi_than+hoa_tinh+hong_loan+phong_cao+thien_hinh+thieu_am",
+      "thien_di@Sửu:dia_giai+duong_phu+liem_trinh+tau_thu+that_sat+thien_khoi+thien_khong+thieu_duong"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@CSI-v1-thien_phu-menh-09"
+    ],
+    "why": "Thiên Phủ in Mệnh at Mùi, male, Giáp or Canh year: the unit holds. The same entry row J2:243 丑未宮入廟加吉星財官格 (CSI-v1-thien_phu-menh-09, 吉星 undefined, UNRESOLVED) is a LIVE_PEER at Mùi (R3, fail-closed): CONTESTED."
+   },
+   {
+    "id": "negative_stem",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 20,
+     "month": 10,
+     "year": 2015,
+     "hour": 21,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Hợi",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Ất",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Ất",
+     "yearBranch": "Mùi",
+     "hour": 21,
+     "hourBranch": "Hợi",
+     "sex": "male",
+     "menhBranch": "Hợi",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "long_tri",
+      "quan_phu_f9",
+      "quoc_an",
+      "thien_khoc",
+      "tuong_quan",
+      "van_xuong"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Dậu",
+     "menhZone": [
+      "menh@Hợi:long_tri+quan_phu_f9+quoc_an+thien_khoc+thien_phu+tuong_quan+van_xuong",
+      "quan_loc@Mão:bac_si+bach_ho+dia_giai+giai_than+loc_ton+phuong_cac+thien_tuong+van_khuc",
+      "tai_bach@Mùi:bat_toa+benh_phu+hoa_cai+tam_thai+thai_tue",
+      "thien_di@Tị:an_quang+dieu_khach+hoa_khoa+phuc_binh+thai_phu+that_sat+thien_hinh+thien_ma+tu_vi"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Hợi, Mão or Dậu, but the birth stem is not Giáp or Canh: the stem operand fails."
+   },
+   {
+    "id": "negative_seat",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 21,
+     "month": 4,
+     "year": 2014,
+     "hour": 22,
+     "gender": 1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tị",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Giáp",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Giáp",
+     "yearBranch": "Ngọ",
+     "hour": 22,
+     "hourBranch": "Hợi",
+     "sex": "male",
+     "menhBranch": "Tị",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "pha_toai",
+      "thai_phu",
+      "thien_tru",
+      "tieu_hao",
+      "truc_phu",
+      "van_tinh"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Mão",
+     "menhZone": [
+      "menh@Tị:pha_toai+thai_phu+thien_phu+thien_tru+tieu_hao+truc_phu+van_tinh",
+      "quan_loc@Dậu:dia_giai+hi_than+hong_loan+luu_ha+thien_phuc+thien_tho+thien_tuong+thieu_am",
+      "tai_bach@Sửu:da_la+long_duc+phong_cao+quan_phu_1ee7+thien_khoi",
+      "thien_di@Hợi:bat_toa+dai_hao+kiep_sat+nguyet_duc+that_sat+thien_hinh+thien_tai+tu_phu+tu_vi+van_xuong"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Thiên Phủ in Mệnh at Tị in a Giáp or Canh year: the seat is outside Hợi/Mão/Mùi/Thìn/Dậu, so the seat operand fails."
+   },
+   {
+    "id": "negative_absent",
+    "role": "NEGATIVE",
+    "cast": {
+     "day": 15,
+     "month": 5,
+     "year": 1960,
+     "hour": 16,
+     "gender": 1
+    },
+    "corpusCast": true,
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_tuong"
+       ],
+       "has": [],
+       "lacks": []
+      }
+     ],
+     "birthStem": "Canh",
+     "sex": "male"
+    },
+    "observed": {
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "hour": 16,
+     "hourBranch": "Thân",
+     "sex": "male",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_tuong"
+     ],
+     "menhOther": [
+      "dao_hoa",
+      "kinh_duong",
+      "luc_si",
+      "phuc_duc",
+      "thien_duc",
+      "thien_hy",
+      "thien_tai"
+     ],
+     "thanPalace": "quan_loc",
+     "thanBranch": "Sửu",
+     "menhZone": [
+      "menh@Dậu:dao_hoa+kinh_duong+luc_si+phuc_duc+thien_duc+thien_hy+thien_tai+thien_tuong",
+      "quan_loc@Sửu:duong_phu+tau_thu+thien_khoi+thien_khong+thien_tho+thieu_duong",
+      "tai_bach@Tị:dai_hao+dau_quan+kiep_sat+nguyet_duc+pha_toai+thien_phu+tu_phu",
+      "thien_di@Mão:dia_khong+hi_than+hong_loan+liem_trinh+pha_quan+thieu_am"
+     ]
+    },
+    "expected": "DOES_NOT_APPLY",
+    "decisive": [],
+    "alternativeResults": {},
+    "why": "Mệnh at a listed seat in a Giáp or Canh year, but Thiên Phủ is not in Mệnh: the host operand fails."
+   }
+  ]
+ }
+}

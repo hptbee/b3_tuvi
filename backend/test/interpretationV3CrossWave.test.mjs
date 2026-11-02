@@ -35,20 +35,20 @@ const partition=(handles,k,seed)=>{
     return buckets.filter(b=>b.length).map(b=>createP2Integration(b));
 };
 
-test('635 handles (406 + 229) exceed the 512 batch bound yet evaluate as bounded relation components',()=>{
-    assert.equal(p2RegistryMembers(wave1.registry).handles.length,406);assert.equal(p2RegistryMembers(wave2.registry).handles.length,229);
+test('640 handles (406 + 234) exceed the 512 batch bound yet evaluate as bounded relation components',()=>{
+    assert.equal(p2RegistryMembers(wave1.registry).handles.length,406);assert.equal(p2RegistryMembers(wave2.registry).handles.length,234);
     assert.equal(CROSS_WAVE_LIMITS.batch,512);
     assert.equal(evaluateV3Batch([...p2RegistryMembers(wave1.registry).handles,...p2RegistryMembers(wave2.registry).handles],chartFor(sortedCasts[0])).valid,false,'the batch bound is unchanged');
     const chart=chartFor(sortedCasts[0]),evidence=evaluateP2CrossWave(registries,chart);
     assert.equal(evidence.valid,true);assert.equal(evidence.schemaVersion,CROSS_WAVE_SCHEMA);
-    assert.equal(Object.keys(evidence.units).length,635);assert.equal(evidence.plan.stats.units,635);
+    assert.equal(Object.keys(evidence.units).length,640);assert.equal(evidence.plan.stats.units,640);
     assert.ok(evidence.plan.stats.largestComponent<=512);assert.ok(evidence.batches>=2);
     assert.equal(evidence.plan.stats.crossRegistryEdges,0,'today no pinned relation joins two registries');
     assert.equal(evidence.publication,'WITHHELD');assert.equal(evidence.method,'NONE');assert.ok(Object.isFrozen(evidence));
 });
 
 test('engine-cast witnesses: cross-wave results equal the existing per-registry results for every unit',()=>{
-    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1191);
+    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1229);
     // Full cohort: B3_CROSS_WAVE_FULL=1 (about 1 s per distinct cast). Default is a deterministic stratified sample.
     const step=process.env.B3_CROSS_WAVE_FULL==='1'?1:Math.ceil(sortedCasts.length/24);
     let compared=0;
@@ -56,7 +56,7 @@ test('engine-cast witnesses: cross-wave results equal the existing per-registry 
         const chart=chartFor(sortedCasts[i]),evidence=evaluateP2CrossWave(registries,chart);
         assert.equal(evidence.valid,true);assert.deepEqual(resultsOf(evidence),baseline(chart),JSON.stringify(sortedCasts[i]));
         const proof=verifyCrossWavePartitionIndependence(registries,chart);
-        assert.deepEqual([proof.valid,proof.equal,proof.outcomeEqual,proof.compared],[true,true,true,635]);compared++;
+        assert.deepEqual([proof.valid,proof.equal,proof.outcomeEqual,proof.compared],[true,true,true,640]);compared++;
     }
     assert.ok(compared>=24);
 });
