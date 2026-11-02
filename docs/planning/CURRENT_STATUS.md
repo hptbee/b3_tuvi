@@ -1,15 +1,17 @@
 # Tử Vi current status
 
-> **Latest checkpoint (2026-11-02, after PR #354 merged at `f39c21d2`):**
-> - **Release.** The V3 artifact has **23/23 RELEASED** records across **12/168** cells ([ledger v7](../knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json)), including Thiên Tướng × Quan Lộc at digest `75d23744…`. The 16/19 and 7/168 figures below are historical.
+> **Latest verified checkpoint (2026-11-02, `main` `895e2102`, after PRs [#354](https://github.com/hptbee/b3_tuvi/pull/354) and [#356](https://github.com/hptbee/b3_tuvi/pull/356) merged):**
+> - **Release.** Canonical `v3-release.v1.json` has **23/23 RELEASED records**, in **12/168 distinct major-star × function-palace cells** ([ledger v7](../knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json)): **16 Mệnh units across 6/14 stars** and **7 non-Mệnh units across 6 cells**. Another **15 cells are COMPILED-only**, **1 SOURCE_LIMITED**, **140 NO_UNIT**. These are committed artifact facts, not deployment or whole-chart coverage.
 > - **Open findings for that cell.** The released text serves internal vocabulary ("Hồ sơ giữ sắc thái MIXED của đơn vị nguồn"). The unit has no EX-1 tail exclusion while the tail attachment R-P1-1-ATT-01 is open. See the [review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md). No correction path exists until owner question OD-3 is decided.
-> - **Real-chart witnesses.** `ChartReadings.http.integration.test.jsx` now has a real-chart rendering witness for every one of the 23 released records, including the six released outside Mệnh (PR #356).
+> - **Real-chart witnesses.** PR #356 added committed engine-cast positive/negative/uncertain checks and real HTTP → React component witnesses for **all 23 released records** on the test host. Reported full frontend run: **1,222/1,222 PASS**; the full backend run still reported **one Docker-image packaging test failure**, a deferred area. No clean full-suite result has been independently reproduced on merge SHA `895e2102`.
+> - **Outstanding quality issue.** The current released Thiên Tướng × Quan Lộc `:5` content includes internal/editorial vocabulary and an unresolved EX-1 adverse-tail attachment. See [review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md); do not silently rewrite an approved digest or infer an Owner adoption.
+ > - **Documentation integrity.** Ledger v7 `summary.generated.json` is authoritative for the pinned v7 observation; its `README.md` still contains copied v6 prose and must be treated as historical/mislabeled text, not regenerated in place. The V3 interpretation-phase roadmap and earlier Mệnh/research audits are hash-pinned or point-in-time evidence.
 
-> **Canonical current product checkpoint (2026-11-02):** executable `main` `9ed2a761`, followed by Docker-defer documentation commit `7a33727e`. PRs #349–#353 are merged; the canonical V3 artifact contains **16/19 RELEASED** records (15 Mệnh units across 6 stars, 1 Vũ Khúc / Thiên Di), spanning **7/168 released cells**. The frozen [ledger v6](../knowledge/research/v3-p2-cell-coverage-ledger-v6/summary.generated.json) reports 27 authored-or-better cells, 20 compiled-only, 140 NO_UNIT and 1 SOURCE_LIMITED. Remaining specifically verified-but-withheld units: Liêm Trinh/Mệnh `09` and Phá Quân/Mệnh `20`. These facts supersede older 7/10, 2/168 and 1/14 statements below; they are not evidence of a production deployment.
+> **Historical product checkpoint (pre-#354/#356; `main` `9ed2a761` / `7a33727e`):** The artifact then contained **16/19 RELEASED** records across **7/168** cells (ledger v6). This was superseded by the latest 23/23, 12/168 checkpoint above. Retain this historical evidence without treating it as current.
 
 > **Current Owner directive (2026-11-02): Docker/container-image packaging, staging, deployment and packaging-only QA are DEFERRED, in addition to M0/M1.** Do not make Dockerfile/`.dockerignore`, image `COPY`/CI scope or deploy changes unless explicitly reactivated. Maintain genuine local backend/frontend/API/privacy and release integrity tests; do not suppress failing existing tests. No claim of a validated Docker image or production deployment. [Active rule](../../AGENTS.md#active-priority--docker-and-deployment-deferred-owner-directive-2026-11-02).
 
-> **Updated release artifact on `main` `9ed2a761` (2026-11-02, after stacked #351–#353): 16/19 V3 records RELEASED, across 7/168 distinct star×palace cells, including 6/14 major stars at Mệnh.** Ledger v6 confirms 27 authored-or-better cells, 140 NO_UNIT and 1 SOURCE_LIMITED. The earlier 7/10 and 2/168 metrics below are retained as historical snapshots, **not the present product state**. No domain decision adopted (pins still empty); Liêm Trinh/Mệnh `09` and Phá Quân/Mệnh `20` remain withheld for disputed relations/conventions. These are committed-artifact/ledger facts, not post-merge full-suite or deployed-production proof.
+> **Historical release artifact on `main` `9ed2a761` (after #351–#353, before #354/#356):** 16/19 records were RELEASED across 7/168 cells. The old 15 Mệnh units, held Liêm Trinh `09`, and 20 COMPILED-only cells were accurate at that SHA, **not at current `main`**. See the current release and ledger v7 above.
 
 **Status:** canonical current-status owner for Tử Vi.
 
@@ -17,7 +19,7 @@
 
 It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
-> **Historical product baseline (2026-11-01, `e55e0d5b`):** #342–#348 had 7/10 released records across 2/168 cells and 1/14 Mệnh stars. This is a historical checkpoint, superseded by the current 16/19 and 7/168 snapshot above. Contract `/2` remains the currently served public contract; formations/synthesis and temporal prose remain withheld. The engineering snapshot at that SHA is retained for reproduction, not treated as live coverage.
+> **Historical product baseline (2026-11-01, `e55e0d5b`):** #342–#348 had 7/10 released records across 2/168 cells and 1/14 Mệnh stars. This is a historical checkpoint, superseded by the latest 23/23 and 12/168 snapshot above. Contract `/2` remains the currently served public contract; formations/synthesis and temporal prose remain withheld. The engineering snapshot at that SHA is retained for reproduction, not treated as live coverage.
 
 **Historical rebaseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at that time. The current post-merge baseline is recorded above.
 
@@ -37,7 +39,7 @@ It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md),
 
 ## Status codes
 
-### Product integration and P3/P4 follow-up, 2026-11-02
+### Historical product integration and P3/P4 engineering checkpoint (#355/#357, before the #354 release)
 
 Tested main base `7a33727e5da801faa4c461a595303c116eedf7bf`; implementation `9222038f520271633ce1833b19f586f09a83852b`. After validation, rebased to `93e34afd9b11d0c01a0943376accca998ad153fa` on latest main `70b3d932b482ca0df4cb62f2f111773a5edbd2bf` (documentation-only update). `git diff --exit-code 9222038f 93e34afd -- backend frontend` is empty: every tested executable and test byte is identical. Windows / Node 22.23.2. The committed artifact remains **16/19 RELEASED**, across **7/168 cells / 6/14 Mệnh stars**. No content, source identity, digest, approval, release artifact or matching rule changes.
 
@@ -92,24 +94,24 @@ Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config correct
 
 ### Public interpretation
 
-**Current committed V3 artifact (code at `9ed2a761`, 2026-11-02):** 16 of 19 V3 records are `RELEASED`; three initial Ref001 candidates remain `WITHHELD`. Six Mệnh stars have released readings (Phá Quân 6, Vũ Khúc 2, Cự Môn 3, Thiên Tướng 1, Liêm Trinh 1, Thái Âm 2); one Vũ Khúc / Thiên Di record is also released. The public contract `b3.v3-public-interpretations/2` supports multiple applicable readings per selection with an `undetermined` warning for unresolved siblings. No preview/research packets or undecided meaning are allowed through the public gateway.
+**Current committed V3 artifact (`main` `895e2102`, 2026-11-02):** All **23/23 candidates are RELEASED** across **12/168** cells. **16** records are at Mệnh (Phá Quân 6, Vũ Khúc 2, Cự Môn 3, Thiên Tướng 1, Liêm Trinh 2, Thái Âm 2); **7** are outside Mệnh (Phúc Đức 3, Quan Lộc 1, Nô Bộc 1, Thiên Di 1, Phu Thê 1). The public `b3.v3-public-interpretations/2` gateway serves only applicable RELEASED content; 23 records do not imply 168 complete cells or a production deployment. Source authentication and rights remain unresolved.
 
 | Library / product unit | Current released count |
 | --- | ---: |
 | General major-star knowledge | 1/14 (`tu_vi`) |
 | Supporting-star records | 0/12 |
 | Legacy contextual records | 0/161 |
-| **V3 contextual records** | **16/19, in 7/168 distinct cells** |
+| **V3 contextual records** | **23/23, in 12/168 distinct cells** |
 | Mệnh stars with any public V3 reading | **6/14** |
 | Public formation or palace/whole-chart synthesis prose | **0** |
 | Public temporal/fortune interpretation prose | **0** |
 
-**Verification evidence:** #349 recorded clean full backend/frontend/security tests on its then-current code, but later #351–#353 changed the release/executor; focused tests are reported by those PRs and a clean full integrated run on final `main` is not yet documented. This does not assert a running production deployment. Source authentication/rights remain unresolved and disclosed, not cleared.
+**Verification evidence:** #349's full QA and PR #355's integration suite are historical checkpoints. PR #354 reported targeted V3/release checks, while PR #356 reported real-chart HTTP→React coverage for 23 records and **1,222/1,222 frontend PASS**; its full backend suite had **one inherited Docker/image-packaging failure (deferred, not PASS)**. Full integrated QA on the final merge SHA `895e2102` has not been independently confirmed. This does not imply deployed production. See the PRs' exact-SHA test reports.
 
 ### Recorded AI review decisions
 
 - General major-star `tu_vi`: two historical rejections followed by one recorded approved digest; general knowledge remains 1/14.
-- V3: current artifact carries **16 released, digest-bound records**, with editorial review evidence in the committed append-only ledger. The three remaining Ref001 candidates are withheld. Liêm Trinh/Mệnh `09` has a reported editorial approval **not recorded for release**, because the relation to `15b` is still unresolved; Phá Quân/Mệnh `20` depends on the D-8 convention.
+- V3: the current artifact carries **23 released, digest-bound records**. No candidate in the present 23-record release artifact is WITHHELD. Liêm Trinh/Mệnh `09` was released through the J2:219 successor work in PR #354; Phá Quân/Mệnh `20` remains a separate blocked/unoffered unit and must not be counted as a released candidate. The earlier 16/19 snapshot remains historical.
 - Editorial AI approval does **not** establish expert verification, authentication of the classical source or rights clearance. Do not fill missing reviews/Owner decisions by inference. Read current artifact and ledger before making publication claims.
 
 ### Reviewers
