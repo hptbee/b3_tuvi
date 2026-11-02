@@ -32,7 +32,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
  // Exactly the committed release is released; every other record is withheld with no decision.
- assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);
+ assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
@@ -41,7 +41,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
 });
 test('current bundle/dry-run is complete and grants nothing; current exact digest changes with all meaningful definition/editorial changes',()=>{
  const bundle=buildBundle('v3',PILOT_TOKEN,{root});assert.equal(bundle.schema,'b3.ai-review-bundle/1');assert.equal(bundle.contentDigest,record.contentDigest);
- assert.equal(bundle.currentEvaluation.checks.aiVerification,false);assert.equal(bundle.citations.length,3);assert.ok(bundle.reportTemplate.provenanceEvidence.includes('<actual'));
+ assert.equal(bundle.currentEvaluation.checks.aiVerification,true);assert.equal(bundle.citations.length,3);assert.ok(bundle.reportTemplate.provenanceEvidence.includes('<actual'));
  const before=read(V3_PATHS.aiLedger);const result=runPrepare(['--library','v3','--star',PILOT_TOKEN,'--dry-run'],{root});assert.equal(result.contentDigest,record.contentDigest);assert.equal(read(V3_PATHS.aiLedger),before);
  assert.throws(()=>buildBundle('contextual',PILOT_TOKEN,{root}));assert.throws(()=>buildBundle('v3','CSI-v1-tu_vi-phuc_duc-08',{root}));
  const changes=[r=>r.definition.clause+='X',r=>r.definition.anchors.cohostStarIds=[],r=>r.definition.anchors.functionPalaceId='menh',r=>r.definition.condition={op:'true'},r=>r.definition.exclusion={op:'false'},r=>r.definition.attributes.valence='FAVOURABLE',r=>r.definition.conventions.push('invented'),r=>r.definition.lineage.relations.pop(),r=>r.definition.lineage.sourceRefs[0].editionId+='x',
@@ -75,9 +75,10 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
  const rejected=aiFixtureTexts(V3_LIBRARY,real.packet,{edit({entry,reports}){const r=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'});entry(PILOT_TOKEN).aiVerification=[r.decision];reports[r.path]=r.text;}});
  assert.equal(evaluate(rejected).eligible,false);assert.ok(evaluate(rejected).reasons.includes('AI_REJECTED'));
  assert.equal(deriveV3Release(approved,{now:NOW}).artifact.candidates[0].publication,'released');
- assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'withheld');
+ assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'released');
 });
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
+ const rec0=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
@@ -88,14 +89,14 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json'])put(p,read(p));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
- const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
+ const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
- const editorial=clone(record.editorialDefinition.editorial);editorial.cautionVi+=' Lời luận cần được đọc cùng nguồn.';
- const revision={schema:'b3.v3-editorial-revisions/1',libraryId:V3_LIBRARY_ID,policy:'b3-release-policy/3',revisions:[{starId:PILOT_TOKEN,baseDigest:record.contentDigest,revision:1,motivatedBy:rejected.path,editorial,
+ const editorial=clone(rec0.editorialDefinition.editorial);editorial.cautionVi+=' Lời luận cần được đọc cùng nguồn.';
+ const revision={schema:'b3.v3-editorial-revisions/1',libraryId:V3_LIBRARY_ID,policy:'b3-release-policy/3',revisions:[{starId:PILOT_TOKEN,baseDigest:rec0.contentDigest,revision:1,motivatedBy:rejected.path,editorial,
   sentenceMap:EDITORIAL_FIELDS.map(field=>({field,sha256:digestOf(editorial[field]),sourceIds:[]})),rationale:'SYNTHETIC FIXTURE: exercise changed wording after a rejection.'}]};
  const revisionPath=`${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;put(revisionPath,serialize(revision));
- const revised=readV3Inputs(V3_LIBRARY,dir);assert.equal(revised.revisionProblem,null);const next=JSON.parse(revised.packet).records[0];assert.notEqual(next.contentDigest,record.contentDigest);
+ const revised=readV3Inputs(V3_LIBRARY,dir);assert.equal(revised.revisionProblem,null);const next=JSON.parse(revised.packet).records[0];assert.notEqual(next.contentDigest,rec0.contentDigest);
  put(V3_PATHS.aiLedger,serialize(syncAiLedger(V3_LIBRARY,revised.packet,before)));
  const current=readV3Inputs(V3_LIBRARY,dir);assert.equal(evaluate(current).eligible,false);assert.ok(evaluate(current).reasons.includes('AI_NO_DECISION'));
  assert.throws(()=>recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}));
@@ -107,7 +108,7 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
 });
 test('cohort identities bind frozen source, exact clauses, editorial and independent decisions',()=>{
  const records=JSON.parse(real.packet).records;
- assert.equal(records[0].contentDigest,'f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1');
+ assert.equal(records[0].contentDigest,'28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21');
  const ref001=records.slice(1,REF001_UNIT_IDS.length),wave=records.slice(REF001_UNIT_IDS.length);
  assert.equal(wave.length,WAVE_UNIT_IDS.length);
  for(const r of [...ref001,...wave]){

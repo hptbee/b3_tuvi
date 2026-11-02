@@ -119,7 +119,7 @@ test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Q
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 2 + WAVE_UNIT_IDS.length);
+    assert.equal(V3_COMMITTED_RELEASED.length, 4 + WAVE_UNIT_IDS.length);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 

@@ -4,16 +4,39 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "3bb58993a55e336db33e1fe1acdd0997c95b03f78ad567529112792fddc601a0",
-    "aiLedgerSha256": "6ef537cf757c4ebf6622ff4d33f5c41bb07caa7761cb29e3c1ea3d767a681703",
+    "packetSha256": "b43b84bf2f12629be6d3d636ec48188a36ac5d357765f5f9c6938edfd589b597",
+    "aiLedgerSha256": "399ecb9e5d163599b835ffbd8c828ec2d2c52be4499c76b94a8b755547d86291",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "367d542ba5fd9fa1376ced3d0b0ebe3a8efc545437c738c0b014754c2d0811ae"
+    "reportsSha256": "e203eed6a0efe7b9a6d9d6613db809daee6a7f6e1b6cce0aec251f54ab109094"
   },
   "candidates": [
     {
       "candidateId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "phuc_duc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
+        ],
+        "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+        "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+        "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+        "sourceExplanationVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+        "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của dòng Tham Lang. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy",
@@ -72,7 +95,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng tại cung Quan Lộc: khi đồng cung Vũ Khúc, sách ghi “chức vụ nơi biên di”, tức vùng biên viễn theo cách gọi cổ. Đây là lời luận về loại chức vụ; không nâng thành lời hứa đại phú, đại quý hay một nghề nghiệp chắc chắn."
+        ],
+        "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Không áp cho Thiên Tướng tại cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+        "exclusionVi": "Câu riêng không nêu điều kiện loại trừ, độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không mang điều kiện “nhập miếu” của câu mở đầu sang biến thể Vũ Khúc này.",
+        "cautionVi": "Hồ sơ giữ sắc thái MIXED của đơn vị nguồn. Từ “biên di” được dẫn như cách gọi lịch sử trong sách; không dùng để đánh giá con người hay cộng đồng hiện nay và không coi đây là dự báo chắc chắn về nơi làm việc.",
+        "sourceExplanationVi": "Biến thể Vũ Khúc nằm ở phần tiếp của mục Thiên Tướng trong Quan Lộc. Lời về Tử Vi, Xương/Khúc, Tả/Hữu hay Liêm Trinh thuộc các trường hợp khác. Đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) là lời bất lợi riêng; hồ sơ hiện có không đặt đuôi ấy làm loại trừ của câu MIXED này. Giữ nguyên cách gọi Không/Kiếp của chữ 空劫; danh tính sao tương ứng còn chưa chốt, không tự đổi thành Địa Không/Địa Kiếp. Không đổi câu riêng thành luận cát hoặc bỏ qua nghĩa bất lợi của đuôi; câu đuôi cần hồ sơ danh tính, điều kiện và công bố riêng.",
+        "relationNoticeVi": "Sách chưa nói rõ lời bất lợi ở phần đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) chỉ gắn với câu riêng của từng cặp sao hay gắn với cả mục Thiên Tướng. Vì chưa rõ, lời “chức vụ nơi biên di” ở đây không được hiểu là đã loại trừ hay đã bao gồm lời bất lợi ấy: nếu cung Quan Lộc này còn có Kình, Đà, Hỏa, Linh hoặc Không/Kiếp, cần đọc thêm lời biếm trích đó như một cách đọc còn để ngỏ. Các biến thể khác cùng mục giữ điều kiện và chính sách công bố riêng.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",

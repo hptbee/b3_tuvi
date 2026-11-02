@@ -2,8 +2,10 @@
 // Tests compare the committed state against it so any new release, or a lost one, is a visible test change.
 // Order is the committed artifact order: Vu Khuc / Thien Di first, then the six Pha Quan x Menh wave units, then the two Vu Khuc x Menh units (03a, 04a), then Cu Mon x Menh 04/05/06 and Thien Tuong x Menh 04c, then Liem Trinh x Menh 08a (09 held) and Thai Am x Menh 05a/05b.
 export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
+'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI': '28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21',
     'v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy': 'c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95',
     'v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI': '898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ': '75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ': '8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1': 'c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb',
     'v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3': '7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227',
@@ -23,5 +25,5 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
-export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS[V3_COMMITTED_RELEASED[0]];
+export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];
 export const releasedIdsOf = artifact => artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId);
