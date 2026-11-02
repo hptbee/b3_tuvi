@@ -205,6 +205,20 @@ test('real HTTP: Thien Luong / No Boc serves the released Ref001 co-host unit on
     privacy(hit.text, 'thien_luong no_boc');
 });
 
+test('real HTTP: Thien Tuong / Quan Loc serves the released Ref001 co-host unit (rev 1) only with Vu Khuc in the palace', async t => {
+    const h = await host(t);
+    const selection = {starId: 'thien_tuong', palaceId: 'quan_loc'}, id = 'P2:thien_tuong:quan_loc:5';
+    const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+    assert.equal(c.publication, 'released');
+    // 1980-01-17 h4 male: Thien Tuong and Vu Khuc share Quan Loc at Dan; 1980-04-05 h8 male: Thien Tuong alone at Mao.
+    const hit = await h.post('', {input: {day: 17, month: 1, year: 1980, hour: 4, gender: 1}, selection});
+    assert.equal(hit.body.availability, 'released');assert.equal(hit.body.undetermined, false);
+    assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}]);
+    const miss = await h.post('', {input: {day: 5, month: 4, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
+    privacy(hit.text, 'thien_tuong quan_loc');
+});
+
 test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
     const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
     await new Promise(resolve => server.once('listening', resolve));
