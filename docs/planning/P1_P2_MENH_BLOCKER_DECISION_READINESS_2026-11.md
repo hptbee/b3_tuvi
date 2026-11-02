@@ -106,3 +106,18 @@ Only `thien_di:vu_khuc` has released content outside Mệnh. 13 non-Mệnh cells
 5. **Source/editorial findings:** `15b`'s scope is unstated and must be encoded as an UNRESOLVED LIVE_PEER, not an exclusion; `09` would be CONTESTED at Tí/Ngọ and still APPLIES at Mão/Dậu; B19D19 has no new evidence.
 6. **UI/API:** unchanged; no release record changed, so no new HTTP/UI behavior to test.
 7. **Next cohort:** relation-successor mechanism + J2:219 sweep (engineering + research) for Liêm Trinh `09`/`05`/`13`; on adoption, the D-8a 11-unit cohort; otherwise `thien_di:that_sat`.
+
+## 8. Update 2026-11-02 (branch `claude/p1-menh-blockers-p2`): releases and a KNOWN DEFERRED deployment blocker
+
+This record's §1 and §7 describe the state at `7a33727e`. This branch later released 7 more records (artifact 16/19 to 23/23; ledger v7: 12 of 168 cells; Mệnh stars with a released reading still 6/14). Nothing in D-8, D-8a, Phá Quân `20` or Thiên Đồng B19D19 changed: all stay WITHHELD pending Owner rulings, and no Owner decision was made or assumed.
+
+### KNOWN DEFERRED deployment blocker: do not ship this branch to an image
+
+Owner directive 2026-11-02 defers Docker, image packaging and deployment. `deploy/backend.Dockerfile` and the image file list were **not** touched. As a result the test `declared production image data supports canonical checks and real released-fixture execution; missing input withholds` (`backend/test/v3PublicGateway.test.mjs`) **fails, unedited and unskipped** (full backend suite at `8aa5dd07`: 1890 of 1891 pass, this is the 1).
+
+Files the V3 derivation reads that the Dockerfile `COPY` set does not include (everything else, including `backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json` and `wave2-witness-successors.v1.json`, is already covered by `COPY backend/src ./src`):
+
+1. `docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json`
+2. `docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json`
+
+Without them an image fails closed (`V3_SOURCE_OR_DEFINITION_INVALID`, no V3 record served). The failing test additionally needs those two paths in its declared file list. Both changes are Docker/packaging work and wait for an explicit Owner reactivation.
