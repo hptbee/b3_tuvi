@@ -1,5 +1,7 @@
 # Tử Vi master roadmap
 
+> **ACTIVE OWNER DIRECTIVE — 2026-11-02: Docker / image packaging / staging / deployment are DEFERRED.** Do not schedule Dockerfile, `.dockerignore`, image build/CI scope, deployment script, packaging-only tests or DevOps work in the V3 critical path. Preserve existing files/tests without disabling security or release checks. A local working V3 API/UI and valid `RELEASED` artifact are the target; never claim container/production readiness. Packaging/deployment may be revisited only on explicit Owner request. This directive also updates [AGENTS.md](../../AGENTS.md#active-priority--docker-and-deployment-deferred-owner-directive-2026-11-02).
+
 **Status:** canonical product execution roadmap. **Product-first rebaseline:** 2026-11-01, based on `main` `6b286d24017a20eb80329173845ef3ab52e706d4` (#341).
 **Owner direction:** Deliver source-grounded **V3 readings that users can actually see on real charts**, then expand coverage. Do not optimize PR counts, evidence documents, internal adapters or governance ceremonies as substitutes for product delivery.
 
@@ -51,7 +53,7 @@ These are separate denominators and evidence snapshots, not an additive project-
 | M5 | LATER | Formations only when backed by released source-bound P2 results |
 | M6 | LATER | Palace/whole-chart synthesis after relevant star coverage |
 | M7 | LATER | Time-dependent interpretation after applicable prerequisites |
-| M8 | SCOPED | Production/privacy/UX fixes needed by the actual vertical slice; broad deployment roadmap later |
+| M8 | **DEFERRED (Docker/deployment)**; product privacy/UX checks remain active | No image, staging, deployment or rollback work until Owner reactivates it; keep local API/UI privacy checks |
 
 ### M0 — Evidence-producing CI (PRI-0, first)
 
@@ -105,7 +107,7 @@ Keep readiness and research separately. Public time interpretations wait for the
 
 ### M8 — Production readiness (PRI-1 ops; PRI-3 UX extras)
 
-Fix concrete UI privacy/API defects exposed by the first released vertical slice. Full staging, proxy identity, birth-data URL removal, rollback and broader usability checks become mandatory before a production deployment, **not** before local research/implementation. Do not present local tests as production readiness.
+Fix concrete local API/UI privacy and interpretation defects exposed by released readings. **Docker/image packaging, staging, deployment and operational rollout are DEFERRED by Owner (2026-11-02)**; do not schedule or repair them in current sprints. Preserve known deployment risks, and do not present local tests as production readiness.
 
 ### Standing research (PRI-2; parallel, no release authority)
 
@@ -157,6 +159,8 @@ Ask only for a concrete decision *needed by the next user-visible unit*: the lay
 Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attestation revision 3.1 are not current priorities.
 
 ## 8. Progress measures
+
+**Current product checkpoint (2026-11-02, `main` `9ed2a761`):** 16/19 V3 release records, 7/168 released star×palace cells, 6/14 Mệnh stars with at least one released reading, 27/168 authored-or-better cells; historical baseline rows below are retained as prior snapshots. Future PRs must recalculate the live canonical artifact and ledger rather than treating those figures as constant. Docker/staging/production readiness is explicitly DEFERRED, not PASS.
 
 **Report after every delivered cohort with evidence at exact SHA** (avoid one invented overall percent):
 
