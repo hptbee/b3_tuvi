@@ -1,5 +1,8 @@
 # Tử Vi current status
 
+> **Remaining-palace engineering preparation (2026-11-02, base `ac22e184`):** Source-pinned drafts and real engine-cast HTTP/React regressions are prepared for Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3. Liêm Trinh/Phúc Đức :5 was removed from this cohort after #354/#356 released it. These two unregistered proposals have no registered review or approval; **12/168 released cells and 23/23 released canonical records remain unchanged**. [Exact-digest handoff](../engineering/release-preparation/p2-palaces-cohort-1/README.md) describes bounded registration and genuine Claude review still required.
+
+
 > **Latest verified checkpoint (2026-11-02, `main` `895e2102`, after PRs [#354](https://github.com/hptbee/b3_tuvi/pull/354) and [#356](https://github.com/hptbee/b3_tuvi/pull/356) merged):**
 > - **Release.** Canonical `v3-release.v1.json` has **23/23 RELEASED records**, in **12/168 distinct major-star × function-palace cells** ([ledger v7](../knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json)): **16 Mệnh units across 6/14 stars** and **7 non-Mệnh units across 6 cells**. Another **15 cells are COMPILED-only**, **1 SOURCE_LIMITED**, **140 NO_UNIT**. These are committed artifact facts, not deployment or whole-chart coverage.
 > - **Open findings for that cell.** The released text serves internal vocabulary ("Hồ sơ giữ sắc thái MIXED của đơn vị nguồn"). The unit has no EX-1 tail exclusion while the tail attachment R-P1-1-ATT-01 is open. See the [review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md). No correction path exists until owner question OD-3 is decided.
