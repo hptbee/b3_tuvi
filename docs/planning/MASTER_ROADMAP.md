@@ -1,5 +1,7 @@
 # Tử Vi master roadmap
 
+> **B19D19 / PR #360:** original-image access and the literal two-clause AI cross-check are complete; [closed successor/witness preparation](../engineering/release-preparation/b19d19-layer/README.md) preserves all active gates. The next blocking action is explicit final DR-B19D19-LAYER adoption, followed by reviewed successor registration/editorial release; this is not a READY/VERIFIED or coverage increase.
+
 > **ACTIVE OWNER DIRECTIVE — 2026-11-02: Docker / image packaging / staging / deployment are DEFERRED.** Do not schedule Dockerfile, `.dockerignore`, image build/CI scope, deployment script, packaging-only tests or DevOps work in the V3 critical path. Preserve existing files/tests without disabling security or release checks. A local working V3 API/UI and valid `RELEASED` artifact are the target; never claim container/production readiness. Packaging/deployment may be revisited only on explicit Owner request. This directive also updates [AGENTS.md](../../AGENTS.md#active-priority--docker-and-deployment-deferred-owner-directive-2026-11-02).
 
 **Status:** canonical product execution roadmap. **Product-first rebaseline:** 2026-11-01, based on `main` `6b286d24017a20eb80329173845ef3ab52e706d4` (#341).

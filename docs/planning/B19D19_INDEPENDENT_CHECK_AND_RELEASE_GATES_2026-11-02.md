@@ -1,5 +1,7 @@
 # B19D19 — independent transcription cross-check and release gate assessment
 
+> **Current follow-up:** the original W1 images are accessible through ordinary institutional HTTP/IIIF and were reacquired with exact hashes. Two separate non-blind AI image readings now support the distinct Hợi/prose and Dậu/Q&A clauses; frame0096 contains the exact prose continuation. See [source/engineering evidence and unresolved final-adoption gate](../engineering/release-preparation/b19d19-layer/README.md). The 403/no-image statement below is historical, not the current source-access result. No human verification or final adoption is inferred.
+
 Date: 2026-11-02. Scope: `M3:menh:thien_dong:04a`.
 Status: **RESEARCH_ONLY / NOT ADOPTED / NO RELEASE**.
 

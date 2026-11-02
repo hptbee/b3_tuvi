@@ -1,5 +1,7 @@
 # DR-B19D19-LAYER — source comparison and proposed disposition (research only)
 
+> **Follow-up:** official catalog/IIIF images have now been reacquired and directly inspected by two non-blind AI reviewers. Exact source clauses are confirmed in viewer frames0019–0020 and0095–0096; these are not printed folios20/95. See the [pinned image observations, gloss, closed successor draft and real-chart tests](../engineering/release-preparation/b19d19-layer/README.md). Historical access/inspection limits below describe the earlier pass. Final adoption, human authentication and release are still not established.
+
 Date: 2026-11-02. Scope: Thiên Đồng × Mệnh, `M3:menh:thien_dong:04a`.
 Authority: **NONE**. Research note only; **no owner adoption, human W1 folio verification, READY promotion, registration, release, or public output change**.
 

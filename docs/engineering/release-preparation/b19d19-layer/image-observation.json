@@ -1,0 +1,219 @@
+{
+  "schema": "b19d19-image-observation/1",
+  "purpose": "RESEARCH_PREPARATION_ONLY",
+  "baseline": "a59f2a676ead52e736d8df5f5be37d2205168a71",
+  "observedAtUtc": "2026-11-02T15:23:51.9195261Z",
+  "method": "NON_BLIND_AI_IMAGE_INSPECTION",
+  "humanVerification": null,
+  "sourceAuthentication": "NOT_ESTABLISHED",
+  "rightsClearance": "NOT_ESTABLISHED",
+  "catalog": {
+    "url": "https://www.digital.archives.go.jp/file/1078787",
+    "ordinaryHttpStatus": 200,
+    "webToolStatus": 403,
+    "bytes": 99153,
+    "sha256": "5f49622b851dea94c64203e8612e7971ea667e18df19bdb9f2df11570df49727",
+    "observedMetadata": [
+      "子０６０－０００１",
+      "刊本:明:::",
+      "2冊",
+      "７巻",
+      "item4468520冊1",
+      "item4469314冊2"
+    ],
+    "historicalAuthentication": "NOT_ESTABLISHED",
+    "printYear": "NOT_ESTABLISHED"
+  },
+  "regions": [
+    {
+      "id": "W1-R01",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812178800/iiif/M2019050811103249305_0005.jp2/full/1575,/0/default.jpg",
+      "status": 200,
+      "bytes": 310567,
+      "sha256": "09240d9776e2c58781cac194be2f912c07f22532e75d9acc8241e11adaa7ce5e",
+      "expectedSha256": "09240d9776e2c58781cac194be2f912c07f22532e75d9acc8241e11adaa7ce5e",
+      "matches": true,
+      "frame": "0005",
+      "region": "full"
+    },
+    {
+      "id": "W1-R02",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180200/iiif/M2019050811103249305_0019.jp2/780,900,400,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 158919,
+      "sha256": "7580b8152c3d4f507c3604d219d4b4adf80469d66914077b886c717e0e499cc2",
+      "expectedSha256": "7580b8152c3d4f507c3604d219d4b4adf80469d66914077b886c717e0e499cc2",
+      "matches": true,
+      "frame": "0019",
+      "region": "780,900,400,3300"
+    },
+    {
+      "id": "W1-R03",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180200/iiif/M2019050811103249305_0019.jp2/1880,900,560,1500/full/0/default.jpg",
+      "status": 200,
+      "bytes": 121207,
+      "sha256": "907af8d719c1ac61fb2a6c41ea001864e786962dd37210adc798f0880dcba123",
+      "expectedSha256": "907af8d719c1ac61fb2a6c41ea001864e786962dd37210adc798f0880dcba123",
+      "matches": true,
+      "frame": "0019",
+      "region": "1880,900,560,1500"
+    },
+    {
+      "id": "W1-R04",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180300/iiif/M2019050811103249305_0020.jp2/5320,700,300,1300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 46437,
+      "sha256": "6e1f8b1084ee729275a6ca0ea3adf50c845512272e17e4651e888248674ba16c",
+      "expectedSha256": "6e1f8b1084ee729275a6ca0ea3adf50c845512272e17e4651e888248674ba16c",
+      "matches": true,
+      "frame": "0020",
+      "region": "5320,700,300,1300"
+    },
+    {
+      "id": "W1-R05",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187800/iiif/M2019050811103249305_0095.jp2/full/1575,/0/default.jpg",
+      "status": 200,
+      "bytes": 327242,
+      "sha256": "883053d026db5d6399489d949c0c4ddf5ce09a60b4a1648c25a1e20ddc2ec655",
+      "expectedSha256": "883053d026db5d6399489d949c0c4ddf5ce09a60b4a1648c25a1e20ddc2ec655",
+      "matches": true,
+      "frame": "0095",
+      "region": "full"
+    },
+    {
+      "id": "W1-R06",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187900/iiif/M2019050811103249305_0096.jp2/5220,780,540,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 178360,
+      "sha256": "deb0bd5626d8cc675789f82399c57f45d2b9b00f8a21364aa3d0e4eb2a40ad93",
+      "expectedSha256": "deb0bd5626d8cc675789f82399c57f45d2b9b00f8a21364aa3d0e4eb2a40ad93",
+      "matches": true,
+      "frame": "0096",
+      "region": "5220,780,540,3300"
+    },
+    {
+      "id": "W1-R07",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187900/iiif/M2019050811103249305_0096.jp2/5020,780,280,2600/full/0/default.jpg",
+      "status": 200,
+      "bytes": 91468,
+      "sha256": "0a5be9a0dc70aae937c8026b671e2bf99a14259005bea2c93f27cf4b78d1ca77",
+      "expectedSha256": "0a5be9a0dc70aae937c8026b671e2bf99a14259005bea2c93f27cf4b78d1ca77",
+      "matches": true,
+      "frame": "0096",
+      "region": "5020,780,280,2600"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "W1-QA20-context",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180300/iiif/M2019050811103249305_0020.jp2/full/3150,/0/default.jpg",
+      "status": 200,
+      "bytes": 911881,
+      "sha256": "f1018392d7ec735aee188eef2800983a1de34e98c0213341c79780f39160836e"
+    },
+    {
+      "id": "W1-prose96-context",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187900/iiif/M2019050811103249305_0096.jp2/full/3150,/0/default.jpg",
+      "status": 200,
+      "bytes": 879816,
+      "sha256": "090cbb97a4776de64896205ac5441a07559e8ce4b0b637a2ba7c2c1a592b759b"
+    },
+    {
+      "id": "W1-QA19-context",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180200/iiif/M2019050811103249305_0019.jp2/full/3150,/0/default.jpg",
+      "status": 200,
+      "bytes": 905790,
+      "sha256": "01f54f26c75a8e7175507c03d78371b1791e928281175928856007384b62854e"
+    },
+    {
+      "id": "W1-prose95-context",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187800/iiif/M2019050811103249305_0095.jp2/full/3150,/0/default.jpg",
+      "status": 200,
+      "bytes": 871585,
+      "sha256": "cd713bdbb17fcebf04c3ac1f77ab0f1774f0288c66aea894acfe7ef478ebf2be"
+    }
+  ],
+  "edges": [
+    {
+      "id": "W1-frame20-left-edge",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180300/iiif/M2019050811103249305_0020.jp2/450,700,500,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 152185,
+      "sha256": "1f96b6b9f887d86f0dcbcdec113717d8e60562aabec10347cb8ad9bfc2b2b90b"
+    },
+    {
+      "id": "W1-frame96-left-edge",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187900/iiif/M2019050811103249305_0096.jp2/450,700,500,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 135036,
+      "sha256": "8010c62159c60569fbfab27c939b52c1b67532771837df33b805c53f41ab0388"
+    },
+    {
+      "id": "W1-frame96-right-edge",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812187900/iiif/M2019050811103249305_0096.jp2/5400,700,600,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 133154,
+      "sha256": "79aa8d9a7285f0cb3e5bce6c07d514e1e143b22d5cd76109f6ed07f352523789"
+    },
+    {
+      "id": "W1-frame20-right-edge",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812180300/iiif/M2019050811103249305_0020.jp2/5400,700,600,3300/full/0/default.jpg",
+      "status": 200,
+      "bytes": 91766,
+      "sha256": "7d5e6da68768c8c2eac866025a4306dad14c214284eb49cfcde93de0f09cc4f3",
+      "note": "first attempt20s timeout; retry30s"
+    }
+  ],
+  "readings": [
+    {
+      "layer": "STAR_PROSE",
+      "regionIds": [
+        "W1-R06",
+        "W1-R07"
+      ],
+      "frames": [
+        "0095",
+        "0096"
+      ],
+      "exactText": "若在亥地庚生人下局",
+      "printedPageAiReading": "frame0096 right page 二十三; left 二十四",
+      "glossVi": "Nếu [Thiên Đồng] ở Hợi, người sinh năm Canh: hạ cục.",
+      "outcome": "下局",
+      "branch": "亥",
+      "birthStem": "庚"
+    },
+    {
+      "layer": "Q_AND_A",
+      "regionIds": [
+        "W1-R02",
+        "W1-R04"
+      ],
+      "frames": [
+        "0019",
+        "0020"
+      ],
+      "exactText": "不宜六庚生人居酉地，終身不守",
+      "printedPageAiReading": "frame0020 right page 十五; left 十六",
+      "glossVi": "Không hợp với người sinh năm Canh khi [Thiên Đồng] ở Dậu; trọn đời không giữ được [đối tượng không được văn bản nêu rõ].",
+      "outcome": "終身不守",
+      "branch": "酉",
+      "birthStem": "六庚"
+    }
+  ],
+  "limitations": [
+    "One institutional image witness, not multiple independent editions. Public transcriptions can share dependencies.",
+    "Original image availability and legible AI readings do not prove historical authentication, human verification, intentional two-rule authorship or owner adoption.",
+    "W1 adjacent prose has 羊陀鈴忌 without 火; 更使/便 remains uncertain. Do not replace or authenticate the entire J2 04b continuation from W1.",
+    "Six Canh years (六庚) are not six extra conditions. 下局 is not a brightness grade. 終身不守 has no stated object.",
+    "The Q&A following 會四殺居巳亥為陷 is not silently attached to the Dậu clause."
+  ],
+  "domainReview": {
+    "method": "INDEPENDENT_NON_BLIND_AI_REVIEW",
+    "agent": "/root/b19_domain_review",
+    "verdict": "TWO_LITERAL_STATEMENTS_SUPPORTED_NOT_ADOPTED",
+    "sourceAuthentication": false,
+    "editorialApproval": false,
+    "ownerAdoption": false,
+    "scope": "Original images, Vietnamese gloss, source-layer separation and unresolved peer obligations; not a registered editorial review."
+  }
+}
