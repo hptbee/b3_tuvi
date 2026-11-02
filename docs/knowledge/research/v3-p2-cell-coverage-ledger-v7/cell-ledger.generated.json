@@ -4857,12 +4857,12 @@
    "cellId": "no_boc:thien_luong",
    "palaceId": "no_boc",
    "starId": "thien_luong",
-   "state": "COMPILED",
+   "state": "RELEASED",
    "counts": {
     "authored": 2,
     "compiled": 2,
     "verified": 0,
-    "released": 0
+    "released": 1
    },
    "layers": {
     "REF001_PACKET": 2
@@ -4879,7 +4879,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     },
     {
