@@ -30,18 +30,48 @@ describe('chart reading product presentation',()=>{
   expect(screen.getByText(UNVERIFIED_SOURCE_NOTE)).toBeVisible();
   expect(screen.getByRole('combobox')).toHaveFocus();
  });
- it('keeps timed palace context explicitly natal and clears it when the calculated period changes or becomes unknown',()=>{
+ it('keeps timed palace context opt-in and explicitly natal, resetting disclosure when the calculated period changes',async()=>{
+  const user=userEvent.setup();
   const resource=normalizeChartReadings(body());
   const view=render(<ChartReadings resource={resource} temporalFocus={{label:'Đại hạn',detail:'tuổi mụ 12',functionPalaceId:'quan_loc'}}/>);
   const temporal=screen.getByRole('region',{name:'Diễn giải và bối cảnh vận hạn'});
+  expect(within(temporal).getByText('SYNTHETIC Quan Lộc adverse paragraph.')).not.toBeVisible();
+  await user.click(within(temporal).getByText('Đối chiếu nguyên cục tại cung Quan lộc'));
   expect(within(temporal).getByText('SYNTHETIC Quan Lộc adverse paragraph.')).toBeVisible();
   expect(within(temporal).getByText(/chỉ nói về sao trong lá số gốc/)).toBeVisible();
   expect(within(temporal).getByText(/Chưa có diễn giải vận hạn đã phát hành/)).toBeVisible();
   view.rerender(<ChartReadings resource={resource} temporalFocus={{label:'Tiểu hạn',detail:'tuổi mụ 13',functionPalaceId:'menh'}}/>);
   expect(within(temporal).queryByText('SYNTHETIC Quan Lộc adverse paragraph.')).not.toBeInTheDocument();
+  expect(within(temporal).getByText('SYNTHETIC Mệnh-only paragraph.')).not.toBeVisible();
+  await user.click(within(temporal).getByText('Đối chiếu nguyên cục tại cung Mệnh'));
   expect(within(temporal).getByText('SYNTHETIC Mệnh-only paragraph.')).toBeVisible();
   view.rerender(<ChartReadings resource={{status:'loading'}}/>);
   expect(screen.queryByText('SYNTHETIC Mệnh-only paragraph.')).not.toBeInTheDocument();
+ });
+ it('discovers released palaces from the shared response without treating counts as a synthesis or exposing unknown content',async()=>{
+  const user=userEvent.setup(),x=body();
+  const menh=x.palaces[0].readings[0];menh.availability='not_evaluable';menh.interpretations=[];
+  const resource=normalizeChartReadings(x),view=render(<ChartReadings resource={resource}/>);
+  const navigation=screen.getByRole('navigation',{name:'Cung có diễn giải đã phát hành'});
+  expect(within(navigation).queryByRole('button',{name:/Mệnh/})).not.toBeInTheDocument();
+  const button=within(navigation).getByRole('button',{name:'Quan lộc · 1 mục đã phát hành'});
+  await user.click(button);expect(button).toHaveAttribute('aria-pressed','true');expect(button).toHaveFocus();
+  expect(screen.getByRole('combobox')).toHaveValue('quan_loc');
+  expect(screen.getByText('SYNTHETIC Quan Lộc adverse paragraph.')).toBeVisible();
+  view.rerender(<ChartReadings resource={{status:'loading'}}/>);
+  expect(screen.queryByRole('navigation',{name:'Cung có diễn giải đã phát hành'})).not.toBeInTheDocument();
+  expect(screen.queryByText('SYNTHETIC Quan Lộc adverse paragraph.')).not.toBeInTheDocument();
+ });
+ it('discloses the calculation profile, clears time focus, and refuses unknown function palaces',async()=>{
+  const clear=vi.fn(),user=userEvent.setup(),resource=normalizeChartReadings(body());
+  const focus={id:'dai_han_modern',label:'Đại hạn',detail:'tuổi mụ 12',profile:'hồ sơ phần mềm iztro',functionPalaceId:'quan_loc'};
+  const view=render(<ChartReadings resource={resource} temporalFocus={focus} onClearTimeFocus={clear}/>);
+  expect(screen.getByText(/Hồ sơ tính vị trí: hồ sơ phần mềm iztro/)).toBeVisible();
+  await user.click(screen.getByRole('button',{name:'Bỏ đối chiếu vận hạn'}));expect(clear).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole('heading',{name:'Diễn giải vận hạn'})).toHaveFocus();
+  view.rerender(<ChartReadings resource={resource} temporalFocus={{...focus,functionPalaceId:'branch_9'}}/>);
+  expect(screen.queryByText(/Hồ sơ tính vị trí/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Đối chiếu nguyên cục tại cung/)).not.toBeInTheDocument();
  });
  it('rejects forged synthesis, withheld prose, duplicate identities, wrong palace and private content',()=>{
   const variants=[x=>x.synthesis.interpretation='FORGED',x=>x.palaces[0].readings[0].availability='none_released',
@@ -57,9 +87,10 @@ describe('chart reading product presentation',()=>{
   expect(screen.getByText(/Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao/)).toBeVisible();
   expect(screen.queryByText(/Chưa có diễn giải theo sách cổ cho sao này/)).not.toBeInTheDocument();expect(fetcher).not.toHaveBeenCalled();
  });
- it('never calls a pending, failed or uncertain temporal-context reading empty',()=>{
+ it('never calls a pending, failed or uncertain temporal-context reading empty',async()=>{
   const focus={label:'Đại hạn',detail:'tuổi mụ 12',functionPalaceId:'quan_loc'};
   const view=render(<ChartReadings resource={{status:'loading'}} temporalFocus={focus}/>);
+  await userEvent.click(screen.getByText('Đối chiếu nguyên cục tại cung Quan lộc'));
   const panel=()=>within(screen.getByRole('region',{name:'Diễn giải và bối cảnh vận hạn'}));
   expect(panel().getByText(/Đang tải diễn giải/)).toBeVisible();
   view.rerender(<ChartReadings resource={{status:'unavailable'}} temporalFocus={focus}/>);

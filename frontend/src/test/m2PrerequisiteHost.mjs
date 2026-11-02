@@ -6,7 +6,7 @@ import {m2VuKhucCases} from '../../../backend/test/fixtures/m2VuKhucFixtures.mjs
 
 const servers = [];
 async function serve(runtime) {
-    const server = createApp({v3Release: runtime, publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    const server = createApp({v3Release: runtime, publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     servers.push(server);
     await new Promise(resolve => server.once('listening', resolve));
     return `http://127.0.0.1:${server.address().port}`;
