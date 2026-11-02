@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "3bb58993a55e336db33e1fe1acdd0997c95b03f78ad567529112792fddc601a0",
-    "aiLedgerSha256": "4afabd15c11e7bf7e154c7fcb35fad49d62b13f1c064f26cd67ab2a41ad48df5",
+    "aiLedgerSha256": "6ef537cf757c4ebf6622ff4d33f5c41bb07caa7761cb29e3c1ea3d767a681703",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "ce6ba9235ecceb5884190707c5d7292de7748997eed862dfc5c27a3aa34c57b9"
+    "reportsSha256": "367d542ba5fd9fa1376ced3d0b0ebe3a8efc545437c738c0b014754c2d0811ae"
   },
   "candidates": [
     {
@@ -45,7 +45,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Lương tại cung Nô Bộc: khi đồng cung Thiên Cơ, người hầu hoặc kẻ dưới “không một lòng”. Câu này giữ nhận định bất lợi của nguồn về quan hệ chủ–người hầu trong cách gọi truyền thống."
+        ],
+        "conditionVi": "Thiên Lương và Thiên Cơ phải cùng ở cung Nô Bộc. Không áp cho Thiên Lương đứng riêng, đồng cung Thiên Đồng, hay chỉ được Thiên Cơ chiếu đến.",
+        "exclusionVi": "Câu riêng không nêu điều kiện loại trừ và không nêu yêu cầu độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không tự đổi đối tượng thành mọi bạn bè, đồng nghiệp hoặc mọi quan hệ xã hội.",
+        "cautionVi": "“Không một lòng” là nhận định bất lợi trong sách cổ về người hầu/kẻ dưới của cách này, không phải kết luận chắc chắn rằng một người cụ thể sẽ phản bội hay có phẩm chất xấu.",
+        "sourceExplanationVi": "Đối tượng được kế thừa từ mục Nô Bộc và câu mở đầu “Thiên Lương, nô nhiều, vượng chủ”. Sau biến thể Thiên Đồng “có người hầu giữ nhà”, câu “Thiên Cơ đồng, không một lòng” là một biến thể khác. Phải giữ tách biệt cặp Thiên Lương–Thiên Cơ với cặp Thiên Lương–Thiên Đồng; không lấy lời thuận ở câu đầu hoặc câu Thiên Đồng để làm nhẹ lời bất lợi này.",
+        "relationNoticeVi": "Câu “không một lòng” ngược chiều với câu mở đầu thuận lợi của mục Thiên Lương. Cách giữ riêng lời mở đầu khi có biến thể Thiên Cơ thuộc quy ước tạm thời DIRECTIONAL (SCOPE-1/D-8a) của hồ sơ hiện có, không phải điều kiện do nguyên văn nêu. Phạm vi câu mở đầu chưa có lựa chọn chung; đề xuất này chỉ đưa câu đồng cung Thiên Cơ ra xét và không công bố lời mở đầu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Nô Bộc, dòng Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",

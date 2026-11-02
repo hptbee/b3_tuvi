@@ -119,7 +119,7 @@ test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Q
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 1 + WAVE_UNIT_IDS.length);
+    assert.equal(V3_COMMITTED_RELEASED.length, 2 + WAVE_UNIT_IDS.length);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
@@ -189,6 +189,20 @@ test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released un
             privacy(text, label);
         }
     }
+});
+
+test('real HTTP: Thien Luong / No Boc serves the released Ref001 co-host unit only with Thien Co in the palace', async t => {
+    const h = await host(t);
+    const selection = {starId: 'thien_luong', palaceId: 'no_boc'}, id = 'P2:thien_luong:no_boc:2';
+    const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+    assert.equal(c.publication, 'released');
+    // 1980-04-05 h8 male: Thien Luong and Thien Co share No Boc at Thin; 1980-01-05 h8 male: Thien Luong alone at Suu.
+    const hit = await h.post('', {input: {day: 5, month: 4, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(hit.body.availability, 'released');assert.equal(hit.body.undetermined, false);
+    assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}]);
+    const miss = await h.post('', {input: {day: 5, month: 1, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
+    privacy(hit.text, 'thien_luong no_boc');
 });
 
 test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
