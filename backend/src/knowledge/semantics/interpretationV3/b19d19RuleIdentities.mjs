@@ -21,7 +21,10 @@ export const B19D19_RULES = Object.freeze({
 
 // Necessary operands only. A match here never implies READY, VERIFIED, APPLIES or RELEASED.
 // Strictly require the upstream chart facts; no inferred or defaulted branch/stem.
-export function matchB19D19NecessaryOperands({ hostStarId, palaceId, branchId, birthStem } = {}) {
+export function matchB19D19NecessaryOperands(input) {
+  // Fail closed for null, malformed, arrays and caller-supplied non-chart values.
+  const facts = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+  const { hostStarId, palaceId, branchId, birthStem } = facts;
   const valid = hostStarId === 'thien_dong'
     && palaceId === 'menh'
     && Number.isInteger(branchId)
