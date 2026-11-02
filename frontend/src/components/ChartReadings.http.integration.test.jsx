@@ -117,7 +117,16 @@ const otherCases=[
  ['Liêm Trinh 09',birth(3,9,1976,0,1),['09'],false,'released','liem_trinh'],
  ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
  ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
- ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am']
+ ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
+ ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
+ ['Tử Vi 19b',birth(3,3,1973,22,1),['19b'],false,'released','tu_vi'],
+ ['Tử Vi contested',birth(16,1,1994,2,-1),[],false,'not_evaluable','tu_vi'],
+ ['Tử Vi conditions absent',birth(24,3,2000,6,-1),[],false,'no_applicable','tu_vi'],
+ ['Thiên Phủ 05',birth(23,12,1999,4,-1),['05'],false,'released','thien_phu'],
+ ['Thiên Phủ 06a',birth(17,10,1986,18,1),['06a'],false,'released','thien_phu'],
+ ['Thiên Phủ 06b',birth(3,9,1980,18,1),['06b'],false,'released','thien_phu'],
+ ['Thiên Phủ contested',birth(22,9,1979,22,-1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ conditions absent',birth(10,12,2001,10,-1),[],false,'no_applicable','thien_phu']
 ];
 // Released Ref001 co-host units outside Mệnh, engine casts checked by the backend wave regression
 // (Tham Lang / Phúc Đức :2 and Liêm Trinh / Mệnh 09 above are engine casts found against the committed runtime).
@@ -133,7 +142,7 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(23);expect(committedReleasedCount).toBe(23);
+ expect(artifact.candidates).toHaveLength(28);expect(committedReleasedCount).toBe(28);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
@@ -175,7 +184,8 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
  expect(calls.filter(c=>c.pathname.endsWith('/v3/chart'))).toHaveLength(1);
  expect(calls.filter(c=>c.pathname==='/api/released-interpretations/v3')).toHaveLength(0);
  expect(calls.find(c=>c.pathname.endsWith('/v3/chart')).body.input).not.toHaveProperty('name');
- expect(panel.textContent).not.toMatch(/P2M3:|v3u-|ai-reviews|SYN_PRIVATE_NAME/);
+ expect(panel.textContent).not.toMatch(/P2M3:|M3:|CSI|v3u-|ai-reviews|docs\/|SYN_PRIVATE_NAME/);
+ expect(JSON.stringify(batch)).not.toMatch(/P2M3:|M3:|CSI|v3u-|ai-reviews|docs\/|SYN_PRIVATE_NAME/);
  if(label==='uncertain calendar'){
   const user=userEvent.setup();await openAdvancedTools(user);
   await user.selectOptions(screen.getByRole('combobox',{name:'Hồ sơ Đại hạn'}),'iztro-pinned-menh-cuc-decadal');

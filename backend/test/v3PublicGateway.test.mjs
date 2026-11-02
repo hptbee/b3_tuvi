@@ -80,6 +80,8 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
   'docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-thai-am-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-tu-vi-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thien-phu-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json',
   'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json',
   'docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json',

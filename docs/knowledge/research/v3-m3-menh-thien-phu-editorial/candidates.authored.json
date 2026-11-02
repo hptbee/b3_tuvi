@@ -1,0 +1,659 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "menh-thien-phu-1",
+ "about": "Authored Vietnamese editorial content for verified Thiên Phủ × Mệnh units (wave 2f). Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json",
+  "sha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d"
+ },
+ "sources": [
+  {
+   "id": "J2-236",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 236,
+   "endLine": 236,
+   "original": "天府",
+   "sha256": "82bb5b9ed1350eb8e1ea4aec5c37b6fe73fb0173f738a5d8bd764f7773a9f240",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Thiên Phủ)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-237",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 237,
+   "endLine": 237,
+   "original": "天府土，南鬥化令星，為財帛主。為人面方圓，容紅齒白，心性溫和，聰明俊秀，博學機變，能解一切災厄。 喜紫微昌曲左右祿存魁鉞權祿，居廟旺必中高第。羊陀火鈴會合好詐。 命坐寅午戌亥卯未，六己生人貴格。 若居巳酉丑宮，乙丙戊辛生人，文武財官格，如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終。 女命清白機巧，旺夫益子，遇紫微左右同垣極美，作命婦論。",
+   "sha256": "97272c0d484337e91dd1e134b3654584be350e3cf6cc11a278f8714de382f27a",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Thiên Phủ section (clause line of all three units)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-238-243",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 238,
+   "endLine": 243,
+   "original": "子午宮與武曲同度，丁己癸生人為福，財官格。\n卯宮入廟，酉宮旺地，乙丙辛生人財官格。\n寅宮入廟，申宮得地，與紫微同度，丁己生人財官格。\n巳亥宮得地，乙丙戊辛生人財官格。\n辰戌宮入廟，與廉貞同度，甲庚壬生人財官格。\n丑未宮入廟加吉星財官格。",
+   "sha256": "ed9b28c35219c8c1fc84e522cc8d88a2f507fdc2f32f747a39c3fd0a890e2a20",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete seat table; bounded context",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-244-246",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 244,
+   "endLine": 246,
+   "original": "天府入男命吉兇訣\n天府之星守命宮，加之權祿喜相逢，魁昌左右來相會，附鳳攀龍上九重。\n火鈴羊陀三方會，為人奸詐多勞碌，空劫同垣不為佳，只宜空門享福人。",
+   "sha256": "fc42f634e0da4b535bf56075ebf2452f23fcac02c0f8b75adcf4148044e72f30",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "male-chart verse (heading and two verses)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-247-249",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 247,
+   "endLine": 249,
+   "original": "天府入女命吉兇訣\n女人天府命身宮，性格聰明花樣容，更得紫微三合照，金冠霞佩受皇封。\n火鈴羊陀來沖會，性格庸常多蹇昧，六親相背子難招，只好空門為尼計。",
+   "sha256": "d0affe0d3c077cab3f568603a00060098ca2308e38509ecd96f9fcd5e1af4d14",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart verse (heading and two verses)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-224",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 224,
+   "endLine": 224,
+   "original": "辰戌宮利益，與天府同度，甲庚生人財官格。",
+   "sha256": "f737dde50b5b7e03a5ee51620c5a969c5f256c3cbc0d39ce866b55b7c065ff76",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "Liêm Trinh seat table row Thìn/Tuất with Thiên Phủ (cross-entry peer of thien_phu:06b)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-127",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 127,
+   "endLine": 127,
+   "original": "紫微土，南北鬥化帝座，為官祿主。紫微面紫色或白青，腰背肥滿，為人忠厚老成，謙恭耿直，其威製七殺降火鈴。 若與府相左右日月昌曲三合嘉會極急，食祿千鍾巨富大貴。 與祿存同奇特，不入廟無左右為孤君，亦清閑僧道。與破軍同為胥吏。 與羊陀火鈴沖合吉多亦發財，常庶人吉。女命會吉清秀旺夫益子。",
+   "sha256": "30acceab24f97c99f97f81a2adbd2e7100265363cbd12d9541b1fc53b2d936f7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "Tử Vi opening prose (co-host clauses at Dần)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-183",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 183,
+   "endLine": 183,
+   "original": "武曲金，北鬥化財，為財帛主。武曲性剛果決，心直無毒，形小聲高而量大，有毛發之異。 最喜甲己生人福厚，入廟與昌曲同行，則出將入相，武職最旺，文人多學多能。 會貪遇火化吉為上格，丙丁庚辛壬癸中格斷。 與府相梁月祿馬會主貴，西北生人為福，東南生人平常。 陷地巧藝之人及僧道，更遇廉貞破軍羊忌空劫沖破下局，破家敗祖。 女命入廟權貴，陷地值殺孤單，刑夫克子兼且不正。",
+   "sha256": "29353035b3cd1d0a685f4b7e920beb854dc8f4843f6923c249bd6975c5cc8a2c",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "Vũ Khúc opening prose (co-host clauses at Ngọ)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-228",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 228,
+   "endLine": 228,
+   "original": "廉貞坐命落閑宮，貪破羊火忌相逢，縱有財官也不美，平生何以得從容。",
+   "sha256": "c553ff0ad6e16fa4d8c18460f043af53e190998c75c993a8a0e1b84fb2e3c72d",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "Liêm Trinh male-chart verse line (co-host clause at Tuất/Thìn)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W2F-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json",
+   "sha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "unit encoding, relations and witnesses (wave 2f)"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:thien_phu:05",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thien-phu-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Thiên Phủ: “Mệnh tọa Dần Ngọ Tuất Hợi Mão Mùi, lục Kỷ sinh nhân quý cách”, nghĩa là Thiên Phủ thủ Mệnh, Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão hoặc Mùi, người sinh năm Kỷ là quý cách. Theo sách, đây là lời tốt."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão hoặc Mùi; và năm sinh (theo âm lịch) có thiên can Kỷ. Lời này chỉ được đưa ra như một kết luận khi không có lời ngược chiều nào của sách cho cùng lá số (xem phần dưới): trong cung Mệnh, cung xung chiếu và hai cung tam hợp không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh; trong cung Mệnh không có Địa Không, Địa Kiếp; và lời bất lợi của sao đồng cung không áp dụng. Với người sinh năm Kỷ, Kình Dương ở Mùi và Đà La ở Tị, nên khi Mệnh ở Hợi, Mão hoặc Mùi lời trên không bao giờ được đưa ra như một kết luận; khi Mệnh ở Ngọ (đồng cung Vũ Khúc) cũng vậy. Trên lá số nam, mọi trường hợp đã xét đều gặp ít nhất một lời ngược chiều, nên trên thực tế lời này chỉ được đưa ra trên lá số nữ.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Quý cách” là cách gọi truyền thống về một cách cục tốt, mang tính biểu tượng; sách không nói rõ về chức vị hay mức độ. Đây không phải lời dự đoán chắc chắn về địa vị hay đời sống của người có lá số.",
+    "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Chữ “lục Kỷ” chỉ sáu năm Kỷ trong vòng sáu mươi năm, tức mọi năm có can Kỷ. Ở Dần, Thiên Phủ đồng cung với Tử Vi; ở Ngọ, với Vũ Khúc; ở Tuất, với Liêm Trinh. Bảng các cung cũng ghi người sinh năm Kỷ là cách tài quan khi Thiên Phủ cùng Tử Vi ở Dần, Thân và khi cùng Vũ Khúc ở Tí, Ngọ; dòng Thìn, Tuất cùng Liêm Trinh không nhắc năm Kỷ. Lời luận ở đây chỉ dựa vào câu văn xuôi nói trên.",
+    "relationNoticeVi": "Cũng đoạn văn xuôi ấy viết: Thiên Phủ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì “hiếu trá” (ưa dối trá). Bài phú cho nam mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì làm người gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ hợp người hưởng phúc nơi cửa chùa. Bài phú cho nữ mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La xung hội thì tính tình tầm thường, nhiều trắc trở, lục thân trái nghịch, khó có con, chỉ hợp cửa chùa làm ni. Các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên khi có các sao ấy lời trên không được đưa ra như một kết luận. Về Địa Không, Địa Kiếp: câu ấy nằm trong phú cho nam mệnh; có thể đọc là chỉ áp cho nam hay cho mọi lá số, việc này chưa được quyết, nên trên lá số nữ có Địa Không hoặc Địa Kiếp ở Mệnh lời trên cũng không được đưa ra như một kết luận. Ở Dần, Ngọ, Tuất, Thiên Phủ luôn đồng cung với Tử Vi, Vũ Khúc, Liêm Trinh, và mục của các sao ấy có lời bất lợi cho cung Mệnh: mục Tử Vi viết không ở miếu địa, không có Tả Phù, Hữu Bật thì là “cô quân”; mục Vũ Khúc viết ở hãm địa, lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ; bài phú nam mệnh của Liêm Trinh viết Liêm Trinh tọa Mệnh ở cung nhàn, gặp Tham Lang, Phá Quân, Kình Dương, Hỏa Tinh, Hóa Kỵ thì dù có tài quan cũng không đẹp. Khi lời nào trong số đó có thể áp dụng, lời trên không được đưa ra như một kết luận. Cũng đoạn ấy viết: ở Tị, Dậu, Sửu, người sinh năm Ất, Bính, Mậu, Tân là văn võ tài quan cách; ở Hợi, Mão, Mùi, Thìn, Dậu, người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối; các lời ấy dành cho năm sinh khác. Đoạn văn xuôi còn tả người có Thiên Phủ ở Mệnh: mặt vuông tròn, tính ôn hòa, thông minh, học rộng, giải được tai ách; thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; nữ mệnh thanh bạch, khéo léo, vượng phu ích tử. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "cad70a95fb496c1575f2737dfaeebf91abfd30c87093e767b71c97033321574b",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "e3c8b9fd898e590054ee28890e468de8de3c9cf674a7959e0b6a0ee7cc8345ab",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "6d42980b5e9914b58179f1e1606e8af8d1090f06130e19d4e8065f83762641dc",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "7fd875684f7416c7156ff1b65527de2238a9f2e2ff96792773b57509209b54c8",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "030b84ed7c8ecd059930de361bccc0011e5f4c8ab72a1b5b1972042014cac7c5",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "80aaf9c88a319687baa91f3071b7b649014fee5c460e4992433e058902d74da0",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "M3:menh:thien_phu:06a",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thien-phu-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Thiên Phủ: “nhược cư Tị Dậu Sửu cung, Ất Bính Mậu Tân sinh nhân, văn võ tài quan cách”, nghĩa là Thiên Phủ thủ Mệnh ở Tị, Dậu hoặc Sửu, người sinh năm Ất, Bính, Mậu hoặc Tân là cách văn võ tài quan. Theo sách, đây là lời tốt."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Tị, Dậu hoặc Sửu; và năm sinh (theo âm lịch) có thiên can Ất, Bính, Mậu hoặc Tân. Lời này chỉ được đưa ra như một kết luận khi trong cung Mệnh, cung xung chiếu và hai cung tam hợp không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, và trong cung Mệnh không có Địa Không, Địa Kiếp, vì sách có lời bất lợi cho các trường hợp ấy (xem phần dưới).",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Văn võ tài quan cách” là cách gọi truyền thống về một cách cục tốt về tài lộc và quan chức, mang tính biểu tượng; sách không nói rõ mức độ hay thời điểm. Đây không phải lời dự đoán chắc chắn về của cải, chức vị hay đời sống của người có lá số.",
+    "detailVi": "Câu này là vế đầu của một câu trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Cùng câu, vế sau viết: Mệnh ở Hợi, Mão, Mùi, Thìn, Dậu, người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối; Dậu có trong cả hai vế nhưng hai vế dành cho năm sinh khác nhau. Bảng các cung ghi Thiên Phủ ở Dậu là vượng địa, người sinh năm Ất, Bính, Tân là cách tài quan; ở Tị là đắc địa, người sinh năm Ất, Bính, Mậu, Tân là cách tài quan; ở Sửu, Mùi là miếu địa, thêm sao tốt thì là cách tài quan. Các dòng ấy cùng chiều với lời trên. Lời luận ở đây chỉ dựa vào câu văn xuôi nói trên.",
+    "relationNoticeVi": "Cũng đoạn văn xuôi ấy viết: Thiên Phủ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì “hiếu trá” (ưa dối trá). Bài phú cho nam mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì làm người gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ hợp người hưởng phúc nơi cửa chùa. Bài phú cho nữ mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La xung hội thì tính tình tầm thường, nhiều trắc trở, lục thân trái nghịch, khó có con, chỉ hợp cửa chùa làm ni. Các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên khi có các sao ấy lời trên không được đưa ra như một kết luận. Về Địa Không, Địa Kiếp: câu ấy nằm trong phú cho nam mệnh; có thể đọc là chỉ áp cho nam hay cho mọi lá số, việc này chưa được quyết, nên trên lá số nữ có Địa Không hoặc Địa Kiếp ở Mệnh lời trên cũng không được đưa ra như một kết luận. Đoạn văn xuôi còn ghi: Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi, người sinh năm Kỷ là quý cách; và tả người có Thiên Phủ ở Mệnh: mặt vuông tròn, tính ôn hòa, thông minh, học rộng, giải được tai ách; thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; nữ mệnh thanh bạch, khéo léo, vượng phu ích tử. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "075b9d268afd510e094f8d76a6440912a5d017633884b2f1c4a283061e9ce786",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "236001eb6fd5682ed630e053f19d28ecd3ecce9a09ccac295bfe503e4d533e60",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "d13c4ad0e2ff3dab74f2618f45c0b9ac3be522376fc3a272a8161eff45a4d58b",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "3c3a161874c9a4e91acd53a2a670ab8af54ecfaa3389f49286a4f38edc46b5db",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "15cba2bbc075a3285b4f0d76d7f436b693c04f57571a19d863d1a402676d2653",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "342d7d2f20bba6d5c4c3e00b0d1eefca12eae38708de3507fb141e78759af4d5",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "80aaf9c88a319687baa91f3071b7b649014fee5c460e4992433e058902d74da0",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "M3:menh:thien_phu:06b",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thien-phu-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Thiên Phủ: “như Hợi Mão Mùi Thìn Dậu cung an mệnh giả, Giáp Canh sinh nhân bất quý, tiên đại hậu tiểu, hữu thủy vô chung”, nghĩa là Thiên Phủ thủ Mệnh, Mệnh an ở Hợi, Mão, Mùi, Thìn hoặc Dậu, người sinh năm Giáp hoặc năm Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối. Theo sách, đây là lời bất lợi."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Hợi, Mão, Mùi, Thìn hoặc Dậu; và năm sinh (theo âm lịch) có thiên can Giáp hoặc Canh. Lời này chỉ được đưa ra như một kết luận trên lá số nam có Mệnh ở Hợi, Mão hoặc Dậu: ở Thìn, ở Mùi và trên lá số nữ, sách có lời ngược chiều cho cùng trường hợp nên lời này không được đưa ra như một kết luận (xem phần dưới).",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Không quý, trước lớn sau nhỏ, có đầu không có cuối” là cách nói truyền thống, mang tính biểu tượng; sách không nói rõ về mặt nào hay vào lúc nào. Đây không phải lời dự đoán chắc chắn về địa vị, của cải hay đời sống của người có lá số.",
+    "detailVi": "Câu này là vế sau của một câu trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Cùng câu, vế trước viết: ở Tị, Dậu, Sửu, người sinh năm Ất, Bính, Mậu, Tân là văn võ tài quan cách; Dậu có trong cả hai vế nhưng hai vế dành cho năm sinh khác nhau. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp, Canh.",
+    "relationNoticeVi": "Bảng các cung của mục Thiên Phủ ghi Thiên Phủ ở Thìn, Tuất là miếu địa, cùng Liêm Trinh, người sinh năm Giáp, Canh, Nhâm là cách tài quan; bảng của mục Liêm Trinh cũng ghi Liêm Trinh ở Thìn, Tuất cùng Thiên Phủ, người sinh năm Giáp, Canh là cách tài quan. Với người sinh năm Giáp, Canh có Mệnh ở Thìn, các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên ở Thìn lời trên không được đưa ra như một kết luận. Bảng cũng ghi Thiên Phủ ở Sửu, Mùi là miếu địa, thêm sao tốt thì là cách tài quan; sách không nói rõ sao tốt là những sao nào, nên ở Mùi lời trên cũng không được đưa ra như một kết luận. Đoạn văn xuôi viết cho nữ mệnh: thanh bạch, khéo léo, vượng phu ích tử; bài phú cho nữ mệnh viết: thêm Tử Vi chiếu từ tam hợp thì được vua phong tặng. Các lời ấy ngược chiều với lời trên trên lá số nữ, nên trên lá số nữ lời trên không được đưa ra như một kết luận. Đoạn văn xuôi còn viết: Thiên Phủ thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; bài phú cho nam mệnh viết: thêm Hóa Quyền, Hóa Lộc, Thiên Khôi, Văn Xương, Tả Phù, Hữu Bật hội thì lên rất cao. Các lời ấy có điều kiện riêng chưa xác định được, được nêu cùng lời trên chứ không được tính trừ vào lời trên. Đoạn văn xuôi cũng ghi người sinh năm Kỷ có Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi là quý cách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì ưa dối trá. Bài phú cho nam mệnh viết: các sát ấy hội ở tam phương thì gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "cf7fd7ae42e027db3f7f2bb016e879859108ef3b23617bace95af073ec2f7d49",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "02068736d2ba7d59e72477e23371ee48394ee8d08079a9526e37cd7c9a7512c0",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "574983a7fd36bd769c7d98355cc2da61d855a8dcd9fa6b3db404d4630afe70c7",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "ec7baa38a37068850e65ad0dde4e65c73849df385c47ee430e2fdca07f96e614",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "02ffec7a6bd26ec1b2429e4955b5fc5f6f6c2cb5ca26804d0e4dbd7eb7b8548b",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "80aaf9c88a319687baa91f3071b7b649014fee5c460e4992433e058902d74da0",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-236",
+      "J2-237",
+      "J2-238-243",
+      "J2-244-246",
+      "J2-247-249",
+      "J2-224",
+      "J2-127",
+      "J2-183",
+      "J2-228",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    }
+   ]
+  }
+ ]
+}
