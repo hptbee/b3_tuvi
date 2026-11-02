@@ -1,0 +1,326 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "branchIndex": "NORMALIZED_BRANCH_ID_1_BASED",
+  "cases": [
+    {
+      "input": {
+        "name": "",
+        "day": 3,
+        "month": 1,
+        "year": 1960,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "phu_mau",
+        "branchId": 3,
+        "stars": [
+          "thien_co",
+          "thai_am",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ]
+      },
+      "kind": "negative",
+      "id": "thai_am-negative",
+      "starId": "thai_am",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "DOES_NOT_APPLY"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 3,
+        "month": 1,
+        "year": 1960,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "dien_trach",
+        "branchId": 5,
+        "stars": [
+          "cu_mon",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_dong",
+          "van_xuong",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "kind": "negative",
+      "id": "cu_mon-negative",
+      "starId": "cu_mon",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "DOES_NOT_APPLY"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 3,
+        "month": 4,
+        "year": 1960,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "phu_mau",
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "tuong_quan",
+          "hoa_khoa",
+          "thai_tue",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "ta_phu",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_khong",
+          "thien_khoc",
+          "thien_hu",
+          "thien_su"
+        ]
+      },
+      "kind": "positive",
+      "id": "thai_am-positive",
+      "starId": "thai_am",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "APPLIES"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 3,
+        "month": 4,
+        "year": 1960,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "dien_trach",
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "thien_ma",
+          "thien_tru",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "huu_bat",
+          "bach_ho",
+          "luu_ha"
+        ]
+      },
+      "kind": "positive",
+      "id": "cu_mon-positive",
+      "starId": "cu_mon",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "APPLIES"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 3,
+        "month": 5,
+        "year": 1960,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "dien_trach",
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "thien_ma",
+          "tam_thai",
+          "thien_tru",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "phong_cao",
+          "bach_ho",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "kind": "unknown",
+      "id": "cu_mon-unknown",
+      "starId": "cu_mon",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 18,
+        "month": 2,
+        "year": 1961,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "phu_mau",
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "van_tinh",
+          "thien_tai",
+          "dai_hao",
+          "truc_phu",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_khoi",
+          "dao_hoa",
+          "thien_tru",
+          "thien_tho",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "thien_su"
+        ]
+      },
+      "kind": "convention",
+      "id": "thai_am-convention",
+      "starId": "thai_am",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "EXCLUDED"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 18,
+        "month": 2,
+        "year": 1961,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "dien_trach",
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "hi_than",
+          "thieu_duong",
+          "thien_viet",
+          "hong_loan",
+          "duong_phu",
+          "hoa_loc",
+          "hoa_quyen",
+          "dia_kiep",
+          "co_than",
+          "thien_khong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "luc_si",
+          "long_duc",
+          "thien_hy",
+          "thien_giai",
+          "da_la",
+          "dia_khong"
+        ]
+      },
+      "kind": "convention",
+      "id": "cu_mon-convention",
+      "starId": "cu_mon",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "EXCLUDED"
+    },
+    {
+      "input": {
+        "name": "",
+        "day": 18,
+        "month": 3,
+        "year": 1962,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "palaceId": "phu_mau",
+        "branchId": 7,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "hi_than",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_phuc"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "luc_si",
+          "van_xuong",
+          "phong_cao",
+          "kinh_duong",
+          "dieu_khach",
+          "thien_su"
+        ]
+      },
+      "kind": "unknown",
+      "id": "thai_am-unknown",
+      "starId": "thai_am",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST",
+      "oracle": "Literal source-cohost and malefic facts; no independent natal-placement authentication. Expected applicability follows the existing condition/exclusion and counterfactual contract, not a stored evaluator result.",
+      "expected": "APPLIES_UNDER_CONVENTION"
+    }
+  ]
+}
