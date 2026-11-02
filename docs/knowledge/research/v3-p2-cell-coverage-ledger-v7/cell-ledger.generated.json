@@ -3650,12 +3650,12 @@
    "cellId": "phuc_duc:liem_trinh",
    "palaceId": "phuc_duc",
    "starId": "liem_trinh",
-   "state": "COMPILED",
+   "state": "RELEASED",
    "counts": {
     "authored": 5,
     "compiled": 5,
     "verified": 0,
-    "released": 0
+    "released": 1
    },
    "layers": {
     "REF001_PACKET": 5
@@ -3704,7 +3704,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     }
    ]
@@ -3738,7 +3738,7 @@
     "authored": 3,
     "compiled": 3,
     "verified": 0,
-    "released": 1
+    "released": 2
    },
    "layers": {
     "REF001_PACKET": 3
@@ -3771,7 +3771,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     }
    ]
@@ -6547,12 +6547,12 @@
    "cellId": "phu_the:pha_quan",
    "palaceId": "phu_the",
    "starId": "pha_quan",
-   "state": "COMPILED",
+   "state": "RELEASED",
    "counts": {
     "authored": 3,
     "compiled": 3,
     "verified": 0,
-    "released": 0
+    "released": 1
    },
    "layers": {
     "REF001_PACKET": 3
@@ -6577,7 +6577,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     },
     {
