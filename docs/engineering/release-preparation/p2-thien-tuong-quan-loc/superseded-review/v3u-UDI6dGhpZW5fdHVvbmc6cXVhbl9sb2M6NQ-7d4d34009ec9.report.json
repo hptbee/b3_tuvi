@@ -1,0 +1,144 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "7d4d34009ec99429941d1b7986b36c6fe511cb71ca430f3d5ecab5c7ba3a19f6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T08:10:01Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The core reading is supported: 武曲同邊夷之職 (J2:751) is rendered as Thiên Tướng with Vũ Khúc corresponding to a post in the 'biên di' (frontier) lands, inside the Quan Lộc section (J2:737). Nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; citations J2-750-751, J2-QUAN-LOC"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi says the closing sentence 加羊陀火鈴空劫有貶謫 is 'một lời riêng, không phải ngoại lệ dùng để bỏ câu về Vũ Khúc'. The source does not say this. The cited rulings do not say it either: REL-R-07 rules only that the tail is the exception of the opening (unit :1). P2_RULINGS (R-P2-4, 4.9) applies EX-1 as 'an end-of-entry tail covers the co-host sub-clauses', and R-P1-1-ATT-01 leaves attachment open between ENTRY_LEVEL and after-廉貞同. The text therefore presents one reading of the entry's structure as if it were the source's statement.",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.rulings[REL-R-07]; refs/P2_RULINGS.md R-P2-4 and 4.5 unit 2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Scope question (a): 天相入廟 does not scope over 武曲同. On J2:750 the brightness pair 入廟…食祿千鐘 / 陷地成敗 is closed before the co-host list begins, so 紫微同, 昌曲左右同, 武曲同 and 廉貞同 are new sub-clauses. The siblings :3, :4 and :6 carry no brightness node either. Not encoding brightness, and saying so in exclusionVi, is correct. Neither brightness nor any other condition is invented.",
+          "locator": "definition.condition; publicContent.exclusionVi; refs/star-specs.json P2:thien_tuong:quan_loc:1a/1b/3/6"
+        },
+        {
+          "severity": "INFO",
+          "text": "The co-host condition is kept exactly: star_present(thien_tuong, quan_loc) AND same_palace(thien_tuong, vu_khuc). Function palace Quan Lộc and the REQUIRED cohost mode are stated; conditionVi correctly excludes other palaces, the solo case and mere chiếu.",
+          "locator": "definition.condition; definition.anchors; publicContent.conditionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Scope question (b): the record encodes exclusion null, conventions [], alternatives [] and notComputable [], and marks every node SOURCE_STATED. Every sibling sub-clause of the same entry (:1a 入廟, :3 紫微同, :4 昌曲左右同, :6 廉貞同) carries the L751 tail as an EX-1 exclusion with a NO_TAIL alternative, B3-ADJ-v1-016 HOST_PLUS_OPPOSITE, and EX-1/PAIR_LEVEL and ENTRY_LEVEL as not computable. The one MIXED co-host precedent with a tail in the specs, P2:cu_mon:dien_trach:3, also takes the EX-1 exclusion. Under ENTRY_LEVEL attachment (EX-1; the reading chosen for unit :2 under R-P1-1-ATT-01) the tail reaches 武曲同; under pair-level attachment (after 廉貞同) it does not. The unit's result on a chart with Thiên Tướng and Vũ Khúc plus 羊/陀/火/鈴/空/劫 in Quan Lộc therefore depends on a convention. The encoding instead serves it as plain, source-stated APPLIES. That is contrary to the fail-closed instruction in P2_RULINGS ('new P2 units whose result differs between readings are UNRESOLVED') and to the requirement to report decisive conventions. If the author holds that 貶謫 is compatible with 邊夷之職 and co-applies (as :1b reasons for an unfavourable clause), that judgment is recorded nowhere: there is no note, no convention tag and no relation ruling.",
+          "locator": "definition.exclusion/conventions/alternatives; lineage.unit.notComputable; star-specs P2:thien_tuong:quan_loc:3/4/6/1a/2, P2:cu_mon:dien_trach:3; P2_RULINGS R-P2-1 verdict, 4.5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse tail is not softened. 有貶謫 is given as 'bị giáng chức hoặc đày đi' and the six malefics are named. The record does not delete or weaken an unfavourable reading, and it does not wrongly exclude the frontier-post reading.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "sourceExplanationVi calls the Vũ Khúc clause 'lời thuận lợi', which makes it favourable. The record's own valence (MIXED, definition.attributes.valence and publicContent.polarity) and the paragraph ('nói về loại chức vụ, không hứa hẹn đại phú, đại quý') treat it as mixed. A frontier post stands in deliberate contrast with the 權貴/榮貴 of the sibling clauses. The reader text is internally inconsistent on the polarity of the clause it serves.",
+          "locator": "publicContent.sourceExplanationVi (final sentence); definition.attributes.valence"
+        },
+        {
+          "severity": "LOW",
+          "text": "Because the tail is not tagged as a possible exclusion, then on a chart where the tail fires the frontier-post reading can be served as unconditional, beside a separately released (or unreleased) 貶謫 unit. Rule E is still met only if unit :2 is released and served with it. This record cannot guarantee that, though its text does disclose the tail.",
+          "locator": "definition.exclusion; definition.lineage.relationships.disclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The sentence 'lời ấy không được chuyển thành lời thuận lợi của câu về Vũ Khúc' is garbled. Literally it says the adverse tail must not be 'converted into' the favourable statement of the Vũ Khúc clause, which has no clear meaning for a reader. It is also a residual editorial directive ('không được…'), which revision V3-CORR-02 states was removed from reader text.",
+          "locator": "publicContent.sourceExplanationVi; editorialDefinition.revision.rationale"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi uses 'nhập miếu' without a gloss. A lay reader may not understand that it refers to the brightness condition of the opening clause.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "These renderings are accurate and keep the classical terms: 'biên di' / 'vùng biên viễn' for 邊夷, 'giáng chức hoặc đày đi' for 貶謫, and the six malefic names for 羊陀火鈴空劫. The cautionVi on the historical term 'biên di' is appropriate.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The record leaves out an open dispute that decides applicability: whether the end-of-entry tail attaches to the whole entry (EX-1 ENTRY_LEVEL) or only after 廉貞同 (R-P1-1-ATT-01 pair-level alternative). It is not settled. In the specs, EX-1/ENTRY_LEVEL is marked NOT_COMPUTABLE_YET, and the analogous L797 attachment (ATT-04) was later superseded toward pair level. Instead of disclosing this neutrally ('các cách đọc khác nhau'), the reader text resolves it in one direction.",
+          "locator": "publicContent.relationNoticeVi; refs/star-specs.json P2:thien_tuong:quan_loc:2 alternatives and P2:liem_trinh:phuc_duc:2 notes; refs/P2_RULINGS.md 4.5 unit 2"
+        },
+        {
+          "severity": "INFO",
+          "text": "The open Không/Kiếp identification (空 as a possible Tuần/Triệt alias, COVERAGE_MATRIX) is disclosed, and the single-witness transcription status is disclosed.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The record asserts that the tail is 'không phải ngoại lệ dùng để bỏ câu về Vũ Khúc', and the encoding implements that, without a supporting source statement or ruling. No REL ruling exists between P2:thien_tuong:quan_loc:5 and :2: definition.lineage.relations is empty, and the only listed ruling, REL-R-07, concerns :2 against :1.",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.relations; definition.lineage.rulings"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không hứa hẹn đại phú' introduces wealth (phú), which the clause does not mention. As a negative hedge it does not overclaim, but it goes beyond the source's subject (office).",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical or certain personal prediction is made. cautionVi frames the reading as traditional and non-guaranteeing.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư (iztro transcription, juan 2, Quan Lộc, Thiên Tướng line) matches the citations. Source authentication and rights are recorded as UNRESOLVED and are not claimed. The reader disclosure states that the transcription has not been collated with the original woodblock. The text paraphrases and quotes no long passage.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        },
+        {
+          "severity": "INFO",
+          "text": "This reviewer could not independently verify the J2 line hashes, because derived-juan2.txt is not in the review directory. The classical text was taken as given in the bundle citations.",
+          "locator": "citations J2-750-751 sha256"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served reading of 武曲同邊夷之職 (J2:751) is faithful in substance and correctly keeps the Thiên Tướng + Vũ Khúc same-palace condition in Quan Lộc without importing 入廟 from the opening (answer to scope (a): the opening's brightness pair is closed by 陷地成敗, so 入廟 does not scope over 武曲同). On scope (b), the end-of-entry tail 加羊陀火鈴空劫有貶謫 reaches 武曲同 under EX-1 entry-level attachment and does not under the R-P1-1-ATT-01 pair-level alternative. That attachment is an open convention, not a settled ruling. Every sibling sub-clause, and the MIXED precedent P2:cu_mon:dien_trach:3, encodes the tail as an EX-1 exclusion with alternatives. This unit silently encodes exclusion null with no convention, so it serves plain APPLIES where the result is convention-decisive. The reader text also asserts, without support, that the tail is not an exception to the Vũ Khúc clause. Further problems: sourceExplanationVi contains a garbled directive and calls the MIXED clause 'thuận lợi'. Correction needed: (1) tag EX-1 on this unit, either as an exclusion with NO_TAIL and B3-ADJ-v1-016 alternatives and EX-1 attachment not computable, like its siblings, or as a recorded, reasoned co-application ruling (a REL ruling between :5 and :2, SHOWN_TOGETHER) with EX-1 marked decisive, so that the result is fail-closed where readings differ; (2) rewrite relationNoticeVi to disclose neutrally that the sources' structure is read two ways (the tail covers the whole entry, or only the clause after Liêm Trinh); (3) replace the final sentence of sourceExplanationVi with a plain statement that, when those malefics are present, the book also records demotion or exile, without calling the Vũ Khúc clause favourable.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, launched as the registered default-tier editorial reviewer with no authoring context for this record. Only files inside the review directory were read, with sha256 verified by sha256sum in this session: bundle.json 3ecd4bd80819cf45fa2e1f172c2d8939a014324e4910b9d779a3e0af367daed2; policy.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/P2_RULINGS.md fd2354d44657a88001625dd10caae5de98ac97493d0c9082739e9cfb7f552b96; refs/relation-rulings.json 82abe6a3b96d958d92dbe984ee02e179034450dbfc9d61d1aa87c47b822624dd; refs/relations.json e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362 (searched); refs/star-specs.json 8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb (searched and parsed for the P2:thien_tuong:quan_loc units, MIXED units and tail units). All hashes matched the expected values. API request ids are not visible inside this session, so none can be cited."
+}

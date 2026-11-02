@@ -12,16 +12,16 @@
 
 ## 1. Where the product stands
 
-**Current verified product snapshot (2026-11-02):** executable `main` `9ed2a761` plus Docker-defer documentation at `7a33727e`. PRs #349–#353 are merged; release artifact and 168-cell ledger v6 agree on **16/19 RELEASED records across 7/168 distinct star×palace cells**. No open PRs/issues at snapshot. This is repository/local-product evidence, **not deployed production**.
+**Current verified product snapshot (2026-11-02):** `main` `f39c21d2` (PR #354 merged). Release artifact and 168-cell [ledger v7](../knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json) agree on **23/23 RELEASED records across 12/168 distinct star×palace cells**, including Thiên Tướng × Quan Lộc (`P2:thien_tuong:quan_loc:5`, digest `75d23744…`). PR #356 adds real-chart evidence for that cell and records its open findings ([review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md)). This is repository/local-product evidence, **not deployed production**.
 
 | Product metric | Current | What it means |
 | --- | ---: | --- |
 | General main-star knowledge released | 1/14 (`tu_vi`) | Separate from contextual V3 |
 | Legacy contextual / supporting records released | 0/161 / 0/12 | Not evidence of V3 coverage |
-| **V3 records released** | **16/19** | 1 Vũ Khúc / Thiên Di; 15 Mệnh units across 6 stars; 3 other candidates withheld |
-| **Released major-star×palace cells** | **7/168** | 6 distinct Mệnh cells and 1 Thiên Di cell; multiple units in a cell count once |
+| **V3 records released** | **23/23** | 16 Mệnh units across 6 stars; 7 non-Mệnh units; no candidate withheld |
+| **Released major-star×palace cells** | **12/168** | 6 Mệnh cells and 6 others (Phúc Đức ×2, Quan Lộc, Nô Bộc, Thiên Di, Phu Thê); multiple units in a cell count once |
 | **Mệnh stars with ≥1 released V3 unit** | **6/14** | 8 Mệnh stars still have no published contextual reading |
-| Cells with counted authored-or-better units | **27/168** | Other states: 20 compiled-only, 1 SOURCE_LIMITED, 140 NO_UNIT |
+| Cells with counted authored-or-better units | **27/168** | Other states: 15 compiled-only, 1 SOURCE_LIMITED, 140 NO_UNIT (ledger v7) |
 | M3 wave registered / compiled units | **338 / 328** | Thiên Đồng included; compilation is not release |
 | Recorded M3 gate-closed verified units | **17/328** | 15 published; `pha_quan:20` and `liem_trinh:09` held; 3 other units partial |
 | Source passages located | 167/168 | Not the same as authored/verified interpretation |

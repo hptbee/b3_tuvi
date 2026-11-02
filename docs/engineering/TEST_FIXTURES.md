@@ -97,6 +97,9 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `p2ThienTuongQuanLoc.test.mjs`: source-comparative TT/Quan Lộc ENGINE_CAST positive and host-present negative with bounded hand-derived geometry, plus a nominal-positive uncertain-calendar engine observation. Exact source, released-digest and decision-history checks, and a labeled synthetic missing-input control. Not an expert natal golden or editorial approval.
+- `p2ThienTuongQuanLoc.integration.test.mjs`: real engine-cast HTTP against the committed release: the positive serves the exact released content, the negative and the calendar-uncertain cast do not, and injected unknown/contested/identity outcomes never serve. No report, approval, source authentication or release is created.
+
 - `formationsV3Sources.test.mjs`: M5 evidence binding. Digests are recomputed independently over the trimmed, CRLF-normalised span and compared with the in-code pins; tampering is applied to a temporary copy of the pinned files, including a tampered span whose digests were updated everywhere. Forged, borrowed and swapped evidence stays untrusted, and the evidence table is read-only. Engineering evidence checks, not source authentication.
 
 - `formationsV3Definitions.test.mjs`: M5 formation definitions on engine-cast charts, with the star placement re-asserted on raw `tuviInfo.boxes` and a literal expected status per case, plus synthetic contradiction, convention, breaking-condition and validation cases. Structural applicability only; no interpretation is released.
@@ -491,7 +494,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 
 ## Selected P3 formation claim (FD-06)
 
-[p3-fd06-claim.json](../../backend/test/fixtures/p3-fd06-claim.json) pins the exact Tân Biên §76 passage, M5 definition and unresolved interpretation decision. Four real engine inputs cover matching geometry, nonmatching geometry, uncertain calendar with matching geometry, and an unrelated released-P2 control. Coordinates are engine-derived regression observations; the branch-set condition check is independent of M5. These are source-comparative/engineering fixtures, not expert natal goldens or approval evidence. The [claim-specific handoff](P3_FD06_CLAIM_HANDOFF.md) identifies the one source-binding ruling needed. Backend HTTP/M5/D2/M6/Unified checks and frontend HTTP/client/React checks require public withholding; no new interpretation is released.
+[p3-fd06-claim.json](../../backend/test/fixtures/p3-fd06-claim.json) pins the exact Tân Biên §76 passage, M5 definition and unresolved interpretation decision. Four real engine inputs cover matching geometry, nonmatching geometry, uncertain calendar with matching geometry, and an unrelated released-P2 control. Coordinates are engine-derived regression observations; the branch-set condition check is independent of M5. These are source-comparative/engineering fixtures, not expert natal goldens or approval evidence. The [claim-specific handoff](P3_FD06_CLAIM_HANDOFF.md) identifies the one source-binding ruling needed. Backend HTTP/M5/D2/M6/Unified checks and frontend HTTP/client/React checks require public withholding; no new interpretation is released. The backend checks are in `p3Fd06Claim.integration.test.mjs`.
 
 ## Performance equivalence (2026-11)
 
