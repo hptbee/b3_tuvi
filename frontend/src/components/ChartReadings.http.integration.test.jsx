@@ -13,6 +13,7 @@ import {committedReleasedCount} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
 import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
+import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 let child,host;
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
 const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
@@ -41,7 +42,8 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument(),{timeout:15000});
- await user.selectOptions(within(panel).getByRole('combobox',{name:'Cung đang đọc'}),'thien_di');
+ await user.click(within(panel).getByRole('button',{name:'Thiên di · 1 mục đã phát hành'}));
+ expect(within(panel).getByRole('combobox',{name:'Cung đang đọc'})).toHaveValue('thien_di');
  const released=await within(panel).findByRole('region',{name:/Vũ Khúc tại cung.*diễn giải đã phát hành/},{timeout:15000});
  expect(within(released).getByText(/Hung/)).toBeVisible();expect(within(released).getByText(/Thất Sát hoặc với Phá Quân/)).toBeVisible();
  for(const label of ['Điều kiện:','Loại trừ:','Lưu ý:'])expect(within(released).getByText(label)).toBeVisible();
@@ -59,17 +61,34 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
  await user.click(await screen.findByRole('button',{name:TIME_TEXT.focusMajor}));
  const temporal=within(panel).getByRole('region',{name:'Diễn giải và bối cảnh vận hạn'});
  expect(within(temporal).getByText(/tuổi mụ 12/)).toBeVisible();
+ expect(within(temporal).getByText(/không áp dụng thành lời luận cho thời kỳ/)).not.toBeVisible();
+ expect(within(temporal).getByText(/Hồ sơ tính vị trí: hồ sơ phần mềm iztro/)).toBeVisible();
+ await user.click(within(temporal).getByText(/Đối chiếu nguyên cục tại cung/));
  expect(within(temporal).getByText(/không áp dụng thành lời luận cho thời kỳ/)).toBeVisible();
+ expect(within(temporal).queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument();
+ // Ref001: Mộc tam cục; the sixth decade (63–72) points to physical branch 4 / Thiên Di.
+ // Observed engine regression geometry, not a classical temporal interpretation oracle.
+ await user.clear(screen.getByRole('spinbutton',{name:'Tuổi mụ cho Đại hạn'}));
+ await user.type(screen.getByRole('spinbutton',{name:'Tuổi mụ cho Đại hạn'}),'63');
+ await user.click(screen.getByRole('button',{name:'Áp dụng tuổi mụ Đại hạn'}));
+ await user.click(await screen.findByRole('button',{name:TIME_TEXT.focusMajor}));
+ expect(within(temporal).getByText(/tuổi mụ 63/)).toBeVisible();
+ const natal=within(temporal).getByText('Vũ Khúc tại cung Thiên di').closest('section');
+ expect(natal).not.toBeVisible();
+ await user.click(within(temporal).getByText('Đối chiếu nguyên cục tại cung Thiên di'));
+ expect(natal).toBeVisible();
+ expect(within(natal).getByText(/Thất Sát hoặc với Phá Quân/)).toBeVisible();
  expect(within(temporal).getByText(/Chưa có diễn giải vận hạn đã phát hành/)).toBeVisible();
  expect(calls.filter(c=>c.pathname.endsWith('/v3/chart'))).toHaveLength(1);
- await user.click(screen.getByRole('button',{name:TIME_TEXT.clearMajor}));
- await waitFor(()=>expect(within(temporal).queryByText(/tuổi mụ 12/)).not.toBeInTheDocument());
+ await user.click(within(temporal).getByRole('button',{name:'Bỏ đối chiếu vận hạn'}));
+ await waitFor(()=>expect(within(temporal).queryByText(/tuổi mụ 63/)).not.toBeInTheDocument());
+ expect(within(temporal).getByRole('heading',{name:'Diễn giải vận hạn'})).toHaveFocus();
  view.unmount();
 },25000);
 
 // Literal engine-cast witnesses shared with the backend contract regression, never synthetic approvals.
 const birth=(day,month,year,hour,gender)=>({day,month,year,hour,gender});
-it.each([
+const phaCases=[
  ['04a only',birth(17,11,1995,18,-1),['04a'],false,'released'],
  ['04a then 07',birth(22,11,1996,20,-1),['04a','07'],false,'released'],
  ['05 then 10a',birth(6,1,1974,14,1),['05','10a'],false,'released'],
@@ -79,34 +98,61 @@ it.each([
  ['only convention-dependent',birth(21,8,1993,17,1),[],false,'not_evaluable'],
  ['star outside Menh',birth(10,3,1993,12,1),[],false,'no_applicable'],
  ['uncertain calendar',birth(7,7,1967,18,1),[],false,'not_evaluable']
-])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability)=>{
+].map(row=>[...row,'pha_quan']);
+// Literal source-scoped outcomes independently checked by the backend wave regression.
+const otherCases=[
+ ['Vũ Khúc two readings',birth(19,3,1969,16,1),['03a','04a'],false,'released','vu_khuc'],
+ ['Vũ Khúc convention sibling',birth(10,1,1960,4,1),['03a'],true,'released','vu_khuc'],
+ ['Vũ Khúc contested',birth(24,5,2004,14,-1),[],false,'not_evaluable','vu_khuc'],
+ ['Vũ Khúc conditions absent',birth(17,3,1998,4,-1),[],false,'no_applicable','vu_khuc'],
+ ['Cự Môn 04',birth(14,5,1987,2,1),['04'],false,'released','cu_mon'],
+ ['Cự Môn 05 adverse',birth(13,12,1978,0,1),['05'],false,'released','cu_mon'],
+ ['Cự Môn 06 cohost',birth(23,12,2024,18,-1),['06'],false,'released','cu_mon'],
+ ['Cự Môn near miss',birth(15,2,1960,22,1),[],false,'no_applicable','cu_mon'],
+ ['Thiên Tướng 04c',birth(18,6,1987,12,-1),['04c'],false,'released','thien_tuong'],
+ ['Thiên Tướng conditions absent',birth(10,2,1997,20,-1),[],false,'no_applicable','thien_tuong'],
+ ['Liêm Trinh 08a',birth(12,9,1964,14,1),['08a'],false,'released','liem_trinh'],
+ ['Liêm Trinh held 09',birth(12,2,1966,3,1),[],false,'no_applicable','liem_trinh'],
+ ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
+ ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
+ ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am']
+];
+const unitId=(starId,id)=>['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
+it('covers every actually released record with a literal real-chart rendering witness',()=>{
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
+ expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
+ expect(artifact.candidates).toHaveLength(19);expect(committedReleasedCount).toBe(16);
+});
+it.each([...phaCases,...otherCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId)=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
  const response=await remote('/api/charts/generate',options);expect(response.status).toBe(200);
- const chart=await response.json(),calls=[];let batch;
+ const chart=await response.json(),calls=[];let batch,analysisBody;
  vi.stubGlobal('fetch',async(url,request={})=>{
   const pathname=new URL(url,'http://localhost').pathname;calls.push({pathname,body:JSON.parse(request.body??'null')});
   const result=await remote(pathname,request);
   if(pathname.endsWith('/v3/chart'))batch=await result.clone().json();
+  if(pathname==='/api/interpretations/analyze')analysisBody=await result.clone().json();
   return result;
  });
  const view=render(<TuViWorkspace chartData={chart} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(batch?.schema).toBe('b3.v3-public-chart-readings/2'),{timeout:10000});
- const selection=batch.palaces.find(p=>p.palaceId==='menh').readings.find(r=>r.selection.starId==='pha_quan');
+ const selection=batch.palaces.find(p=>p.palaceId==='menh').readings.find(r=>r.selection.starId===starId);
+ const regionName=new RegExp(`^${CONTEXT_STAR_NAMES[starId]} tại cung Mệnh — diễn giải đã phát hành$`,'iu');
  if(ids.length){
   expect(selection.availability).toBe(availability);expect(selection.undetermined).toBe(undetermined);
-  const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from('P2M3:pha_quan:menh:'+id).toString('base64url')).publicContent);
-  const released=await within(panel).findByRole('region',{name:/Phá Quân tại cung.*diễn giải đã phát hành/});
+  const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId(starId,id)).toString('base64url')).publicContent);
+  const released=await within(panel).findByRole('region',{name:regionName});
   const articles=within(released).getAllByRole('article');expect(articles).toHaveLength(expected.length);
   expected.forEach((c,i)=>{for(const text of [...c.paragraphs,c.conditionVi,c.exclusionVi,c.cautionVi,c.attributionVi,c.sourceDisclosureVi])expect(articles[i].textContent).toContain(text);});
   expect(Boolean(within(released).queryByText(UNDETERMINED_NOTE))).toBe(undetermined);
-  await userEvent.click(view.container.querySelector('[data-star-key*=":pha_quan:"]'));
-  const inspector=within(screen.getByRole('dialog')).getByRole('region',{name:/Phá Quân tại cung.*diễn giải đã phát hành/});
+  await userEvent.click(view.container.querySelector(`[data-star-key*=":${starId}:"]`));
+  const inspector=within(screen.getByRole('dialog')).getByRole('region',{name:regionName});
   expect(within(inspector).getAllByRole('article')).toHaveLength(expected.length);
   expect(Boolean(within(inspector).queryByText(UNDETERMINED_NOTE))).toBe(undetermined);
  }else{
   if(selection)expect(selection.availability).toBe('not_evaluable');
-  expect(within(panel).queryByRole('region',{name:/Phá Quân tại cung.*diễn giải đã phát hành/})).not.toBeInTheDocument();
+  expect(within(panel).queryByRole('region',{name:regionName})).not.toBeInTheDocument();
  }
  expect(batch.formations).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
  expect(batch.synthesis).toEqual({availability:'withheld',interpretation:null,method:'NONE'});
@@ -114,5 +160,18 @@ it.each([
  expect(calls.filter(c=>c.pathname==='/api/released-interpretations/v3')).toHaveLength(0);
  expect(calls.find(c=>c.pathname.endsWith('/v3/chart')).body.input).not.toHaveProperty('name');
  expect(panel.textContent).not.toMatch(/P2M3:|v3u-|ai-reviews|SYN_PRIVATE_NAME/);
+ if(label==='uncertain calendar'){
+  const user=userEvent.setup();await openAdvancedTools(user);
+  await user.selectOptions(screen.getByRole('combobox',{name:'Hồ sơ Đại hạn'}),'iztro-pinned-menh-cuc-decadal');
+  await user.type(screen.getByRole('spinbutton',{name:'Tuổi mụ cho Đại hạn'}),'63');
+  await user.click(screen.getByRole('button',{name:'Áp dụng tuổi mụ Đại hạn'}));
+  await waitFor(()=>expect(analysisBody?.time?.capabilities?.dai_han_modern?.nominalAge).toBe(63));
+  expect(analysisBody.time.capabilities.dai_han_modern.status).toBe('blocked');
+  expect(analysisBody.time.capabilities.dai_han_modern.interpretation).toBeNull();
+  expect(screen.queryByRole('button',{name:TIME_TEXT.focusMajor})).not.toBeInTheDocument();
+  const temporal=within(panel).getByRole('region',{name:'Diễn giải và bối cảnh vận hạn'});
+  expect(within(temporal).getByText(/Chưa có diễn giải vận hạn đã phát hành/)).toBeVisible();
+  expect(within(temporal).queryByText(/Đối chiếu nguyên cục tại cung/)).not.toBeInTheDocument();
+ }
  view.unmount();
 },25000);
