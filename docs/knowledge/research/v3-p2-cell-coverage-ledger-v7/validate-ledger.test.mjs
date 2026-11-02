@@ -54,7 +54,7 @@ test('tampered state, counts and vocabulary are rejected', () => {
 
 test('a changed input or observation fails the pin and hash checks', () => {
     const v3Blob = pins.v3Release.gitBlob;
-    const blobText = (oid) => (oid === v3Blob ? gitBlobText(oid).replace('withheld', 'released') : gitBlobText(oid));
+    const blobText = (oid) => (oid === v3Blob ? gitBlobText(oid).replace('released', 'withheld') : gitBlobText(oid));
     assert.ok(check({ blobText }).some((p) => p.startsWith('input pin changed: v3Release')));
     const menh = clone(pinned().menh); menh.totals.verifiedGateClosed = 99;
     assert.ok(validateObservation(menh).some((p) => p.includes('hash')));
