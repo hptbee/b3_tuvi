@@ -1,0 +1,1273 @@
+{
+ "schema": "b3.menh-cohort-a-decision-packet/1",
+ "base": "ac22e184ea212dce8f03d1e9334bdf44893b6c5e",
+ "author": "Claude (claude-opus-5-5), AI domain research lead (Lead A). Not a human, expert or owner decision.",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "scope": "RESEARCH_ONLY",
+ "adopts": false,
+ "changesUnits": false,
+ "releases": [],
+ "inputs": {
+  "j2": {
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  "packets": {
+   "wave2a": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+   "wave2b": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+   "wave2c": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+   "wave2e": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json"
+  },
+  "coverage": "docs/planning/MENH_14_STAR_COVERAGE_2026-11.json",
+  "assessment": "docs/knowledge/research/v3-m3-menh-next-cohort-assessment/assessment.json",
+  "simulation": "docs/knowledge/research/v3-m3-menh-cohort-a-decision-packet/simulation-observation.json",
+  "cellScan": "docs/knowledge/research/v3-m3-menh-cohort-a-decision-packet/cell-scan.json",
+  "contracts": {
+   "MDC-D8A/1": {
+    "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+    "lfSha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29"
+   },
+   "MDC-D8/1": {
+    "path": "docs/planning/M3_DECISION_CONTRACT_D8.md",
+    "lfSha256": "52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0"
+   },
+   "spec": {
+    "path": "docs/planning/m3-domain-decisions.v1.json",
+    "lfSha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a"
+   },
+   "MDC-D1-D6/1": {
+    "path": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md",
+    "lfSha256": "cd41401076465f8d6f295ac71723ff2f5a3d3fbdc343a97ef2449d49cb7626b6"
+   }
+  },
+  "proposals": {
+   "MDC-D8A/1": "docs/planning/adoption/M3-D8A.adoption.proposed.json",
+   "MDC-D8/1": "docs/planning/adoption/M3-D8.adoption.proposed.json"
+  }
+ },
+ "question": "Can any Mệnh unit of Thiên Đồng, Tham Lang, Thiên Lương or Thất Sát legitimately reach READY + VERIFIED and be released without an unadopted owner decision, including by encoding a source clause not yet encoded?",
+ "answer": "No, for all four stars on this base. Every natal character of the four J2 entries is already encoded in a frozen wave packet (sourceSweep). No other held source can be encoded under current rules (nonJ2Sources). Every encoded unit is blocked: by an unadopted decision (D-1, D-3, D-8, D-8a), a wave-local D-8 convention, a source dispute or a research blocker, or (thien_luong:06b, the one READY unit) by an integration-review hold whose two open questions (a restrictive same-entry statement and an attachment) the only text-supported research ruling (LIVE_PEER, UNRESOLVED) leaves CONTESTED; any unlocking reading is an owner choice. 0 of the 102 units of the four cells is gate-closed verified, and none is positive-allowlisted.",
+ "sourceSweep": {
+  "method": "Character-level coverage of each J2 entry: the union of the encoded clause strings of the entry's own Mệnh units plus its STAR_IDENTITY clause, after removing punctuation and whitespace (plan-clause segments are not used, because they span whole sentences). A natal line is covered when no character is left, except a declared row context (contextResiduals) that every named unit carries in its plan clause and condition. Headings and the 入限 lines recorded as notAuthored are the only lines left uncovered.",
+  "entries": [
+   {
+    "starId": "thien_dong",
+    "packet": "wave2e",
+    "startLine": 200,
+    "endLine": 217,
+    "headingLines": [
+     200,
+     208,
+     212,
+     215
+    ],
+    "temporalLines": [
+     216,
+     217
+    ],
+    "natalLines": [
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     209,
+     210,
+     211,
+     213,
+     214
+    ]
+   },
+   {
+    "starId": "tham_lang",
+    "packet": "wave2c",
+    "startLine": 271,
+    "endLine": 290,
+    "headingLines": [
+     271,
+     279,
+     283,
+     286
+    ],
+    "temporalLines": [
+     287,
+     288,
+     289,
+     290
+    ],
+    "natalLines": [
+     272,
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     280,
+     281,
+     282,
+     284,
+     285
+    ],
+    "contextResiduals": [
+     {
+      "line": 274,
+      "text": "卯酉宮利益，與紫微同度",
+      "carriedBy": [
+       "M3:menh:tham_lang:08a",
+       "M3:menh:tham_lang:08b"
+      ],
+      "why": "The row's seat and co-host context (Mão/Dậu, with Tử Vi), encoded as conditions of both units of the row, not a separate statement."
+     }
+    ]
+   },
+   {
+    "starId": "thien_luong",
+    "packet": "wave2a",
+    "startLine": 331,
+    "endLine": 347,
+    "headingLines": [
+     331,
+     339,
+     344
+    ],
+    "temporalLines": [
+     345,
+     346,
+     347
+    ],
+    "natalLines": [
+     332,
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     340,
+     341,
+     342,
+     343
+    ]
+   },
+   {
+    "starId": "that_sat",
+    "packet": "wave2b",
+    "startLine": 348,
+    "endLine": 365,
+    "headingLines": [
+     348,
+     356,
+     360,
+     363
+    ],
+    "temporalLines": [
+     364,
+     365
+    ],
+    "natalLines": [
+     349,
+     350,
+     351,
+     352,
+     353,
+     354,
+     355,
+     357,
+     358,
+     359,
+     361,
+     362
+    ]
+   }
+  ],
+  "crossEntryNotes": [
+   "Clauses about these stars inside other J2 entries (e.g. J2:57–58 閑宮, 130, 132, 185, 189, 225, 376, 479, 485, 493, 506) belong by wave practice to the entry star's cell (e.g. J2:338 is reserved for thien_luong:13, not thien_dong). That cell rule is wave practice, not re-examined here, and none of these lines is a clean stem/seat clause for these four Mệnh cells.",
+   "J2:546 (化忌 entry) 天同在戌化忌，丁生人遇吉 is an auxiliary-entry qualifier. Its carrier reading is a Tứ Hóa profile question (D-3 class: under the runtime table Đinh's Hóa Kỵ is Cự Môn, not Thiên Đồng), so it is not a clean source-stated condition.",
+   "J2:524 (化祿 entry) 祿主天同遇太陽 names no palace and uses 遇 (meeting zone open)."
+  ]
+ },
+ "nonJ2Sources": [
+  {
+   "source": "QA (諸星問答論), Thiên Đồng",
+   "path": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+   "lfSha256": "79c0d0694cd73316e8b9b17fc97c2c2832a23816386b05b1d87d0bc42cf4dbca",
+   "status": "UNREGISTERED_CONTEXT_ONLY",
+   "why": "Same transcription family, no registered edition. Wave 2e quotes it in notes only ('same family, not corroboration') and never encodes it. Its one stem/seat clause, 不宜六庚生人居酉地，終身不守, is the other side of B19D19 itself. 喜壬乙丙生人，巳亥得地 carries a grade word (D-1)."
+  },
+  {
+   "source": "QA (諸星問答論), Tham Lang",
+   "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+   "lfSha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+   "status": "UNREGISTERED_CONTEXT_ONLY",
+   "why": "Unregistered. Its stem clause 居廟旺遇火星武職權貴，戊己生人合局 needs brightness (D-1) and 遇 (zone); 與七殺同守身命 needs the body palace."
+  },
+  {
+   "source": "QA (諸星問答論), Thất Sát",
+   "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+   "lfSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+   "status": "UNREGISTERED_CONTEXT_ONLY",
+   "why": "Unregistered. It states no stem/seat clause; its placements are 身命, 陷地 or undefined sets (四殺, 兇曜)."
+  },
+  {
+   "source": "QA (諸星問答論), Thiên Lương",
+   "path": null,
+   "lfSha256": null,
+   "status": "NOT_IN_REPOSITORY",
+   "why": "No Thiên Lương QA excerpt is held."
+  },
+  {
+   "source": "J3 (卷三)",
+   "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/STATUS.md",
+   "lfSha256": "a60cd230ea769a250df447a391ee12665298c304a1bc0bdf8e8154e0cee8bbd2",
+   "status": "UNREGISTERED_EDITION",
+   "why": "The Juan 3 transcription is not promoted to the runtime source registry (SPECS sources.J3 registered:false). Its Thiên Đồng candidates CSI-v2-thien_dong-menh-25…32 are OPERAND_BLOCKED, EVIDENCE_INSUFFICIENT or SOURCE_DISPUTED. Promoting the edition is a source-registry step, not research encoding. The J3 text itself was not swept for Tham Lang, Thiên Lương or Thất Sát Mệnh clauses: any such clause would need the edition promoted first, so it cannot be encoded on this base either way.",
+   "alsoPinned": {
+    "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+   }
+  },
+  {
+   "source": "T1 (Thái Thứ Lang, Tân Biên)",
+   "path": null,
+   "lfSha256": null,
+   "status": "HASH_ONLY_SEPARATE_PROFILE",
+   "why": "Held only as a hash and is a separate school profile; it cannot be encoded or used as a gloss."
+  },
+  {
+   "source": "V1 (Vietnamese translation)",
+   "path": null,
+   "lfSha256": null,
+   "status": "DEPENDENT_TRANSLATION",
+   "why": "A downstream translation of the Quanshu, not an independent witness; for B19D19 it omits the 六庚 condition."
+  }
+ ],
+ "stars": [
+  {
+   "starId": "thien_dong",
+   "packet": "wave2e",
+   "status": "BLOCKED_PENDING_OWNER_RULING",
+   "unitCount": 25,
+   "verifiedGateClosed": 0,
+   "exactBlocker": "The only Thiên Đồng unit with no convention, M3:menh:thien_dong:04a (J2:201 若在亥地庚生人下局), is ENCODABLE_PENDING_RESEARCH under B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED). Wave 2e is not in domainContracts/m3Units.js, so no packaged decision (D-8, D-8a) lifts any of its 25 units, and its wave-local conventions are not among the D8-REG registry ids.",
+   "nearestUnits": [
+    {
+     "unitId": "M3:menh:thien_dong:04a",
+     "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+     "blockers": [
+      "B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED: whether the seat operand 亥 is a transcription or a layer-specific condition; needs an identified full edition or gloss)"
+     ],
+     "unlockedBy": "DR-B19D19-LAYER"
+    },
+    {
+     "unitId": "M3:menh:thien_dong:11",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+     ],
+     "unlockedBy": "D-1 (M3-DFR-D1D6/1) plus a real R6 profile approval, and a reviewed successor adding wave 2e to the domain-contract packets (M3_PACKETS), without which no D-1 adoption reaches a wave 2e unit; not simulated"
+    },
+    {
+     "unitId": "M3:menh:thien_dong:17",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_dong:06)"
+     ],
+     "unlockedBy": "DR-A-EX-DOMAIN (the wave-local M3W2A-EX-DOMAIN clause (c), not in D8-REG). Its LIVE_PEER 06 is D-1 + D-8, so 17 stays CONTESTED on female Tí charts with an Đinh, Kỷ, Quý or Tân stem; it is determinable elsewhere"
+    }
+   ],
+   "decisionRequestIds": [
+    "DR-B19D19-LAYER",
+    "DR-A-EX-DOMAIN"
+   ],
+   "alternativeNonOwnerRoute": "The assessment also names a human route: a human reading of the W1 Ming print (冊1 f.20 and f.95) plus an authored gloss linking the prose and Q&A layers. Neither exists in the repository, and an AI reading is not a substitute (B19D19 nextAction). It is recorded, not available to this lead."
+  },
+  {
+   "starId": "tham_lang",
+   "packet": "wave2c",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "unitCount": 27,
+   "verifiedGateClosed": 0,
+   "exactBlocker": "No Tham Lang Mệnh unit is READY. The cheapest unit, M3:menh:tham_lang:05a (J2:272 女命平常), is blocked only by D-8a (SCOPE-1); the next cheapest (05b, 10, 17) are blocked only by D-1, which also needs a real R6 profile approval.",
+   "nearestUnits": [
+    {
+     "unitId": "M3:menh:tham_lang:05a",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8a (SCOPE-1)"
+     ],
+     "unlockedBy": "DR-A-D8A"
+    },
+    {
+     "unitId": "M3:menh:tham_lang:05b",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-1 (SCH.BRIGHTNESS)"
+     ],
+     "unlockedBy": "D-1 plus a real R6 profile approval"
+    },
+    {
+     "unitId": "M3:menh:tham_lang:10",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+     ],
+     "unlockedBy": "D-1 plus a real R6 profile approval"
+    },
+    {
+     "unitId": "M3:menh:tham_lang:17",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-1 (SCH.BRIGHTNESS)"
+     ],
+     "unlockedBy": "D-1 plus a real R6 profile approval"
+    }
+   ],
+   "decisionRequestIds": [
+    "DR-A-D8A"
+   ],
+   "researchFollowUp": "tham_lang:13a, 13b, 15a, 15b, 16a and 16b carry RU.READING_OPEN (四墓). J2 itself restates 四墓 as 辰戌丑未 in the 擎羊/陀羅 entries (J2:453–454, 467–468), so that blocker may be removable by a reviewed research successor; every one of these units also carries an EX-DOMAIN or other D-* blocker, so doing so verifies nothing on this base. Not acted on here.",
+   "profileApprovedSimulation": "Under the committed SIMULATED_ALL_PROFILE_APPROVED observation, tham_lang:10 verifies under D-1 alone; 05b, 05c and 17 lift but do not verify. D-1 produces nothing in production until a real R6 profile approval exists."
+  },
+  {
+   "starId": "thien_luong",
+   "packet": "wave2a",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "unitCount": 23,
+   "verifiedGateClosed": 0,
+   "exactBlocker": "No Thiên Lương Mệnh unit is released or verified. The only READY unit, M3:menh:thien_luong:06b (J2:332 六壬生人，亥卯未宮安命者，富貴雙全, blockers []), is integration-review withheld in registerWave2.mjs for two within-entry questions: whether 要入廟方富貴 / 陷地遇火羊破局 (05a / 05b) qualify it, and whether it attaches to the preceding 逢天機耗殺清閑. Relation rulings are AI domain research (roadmap V3 §5.1, wave2-relation-successors precedent), but the only text-supported ruling is fail-closed: 要入廟方富貴 restricts exactly 06b's domain (富貴), so a successor must record 06b~05a as LIVE_PEER, UNRESOLVED (policy: encode only source-supported conditions; a reading is not served when a related reading of the same palace and star may apply). 05a is UNRESOLVED on every chart while D-1, D-8a and the 341 reading are open, so 06b stays CONTESTED. Exempting 06b (option 1b) is an owner choice. The cheapest decision units are 02 and 07a (D-8a only) and 04 (D8-REG only).",
+   "nearestUnits": [
+    {
+     "unitId": "M3:menh:thien_luong:02",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8a (SCOPE-1)"
+     ],
+     "unlockedBy": "DR-A-D8A"
+    },
+    {
+     "unitId": "M3:menh:thien_luong:07a",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8a (SCOPE-1)"
+     ],
+     "unlockedBy": "DR-A-D8A"
+    },
+    {
+     "unitId": "M3:menh:thien_luong:04",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "DSP-11",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "unlockedBy": "DR-A-D8-REG"
+    },
+    {
+     "unitId": "M3:menh:thien_luong:06b",
+     "encodeStatus": "READY",
+     "blockers": [],
+     "unlockedBy": "DR-A-RULE-E-06B (owner choice of option 1b with 2b). The decision-only route is longer: D-1 with a real R6 approval, D-8a S1, a disposition of the M3W2A-341-READING (all on 05a), a LIVE_PEER relation successor and the attachment ruling; even then it verifies only on solo-host Mùi charts (Mão always co-hosts Thái Dương, so SCOPE-1 keeps 05a UNRESOLVED there; Hợi is NOT_LISTED in the W2 profile)"
+    },
+    {
+     "unitId": "M3:menh:thien_luong:03",
+     "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+     "blockers": [
+      "RU.READING_OPEN (同行 zone)"
+     ],
+     "unlockedBy": "research: a reading of 同行 (zone), D-8 class; not cheap (assessment researchOpenNotCheap)"
+    }
+   ],
+   "decisionRequestIds": [
+    "DR-A-D8A",
+    "DR-A-D8-REG",
+    "DR-A-RULE-E-06B"
+   ],
+   "reviewDissent": "An independent Opus review argued 06b may be verifiable by research alone on Mão/Mùi charts (J2:335/337 grade them 入廟; 05b does not apply where 火/羊 are absent, e.g. 1962-03-25 h0 M, 1962-03-07 h16 F). This packet does not adopt that route: reading Mão/Mùi as 入廟 from the J2 table is a brightness reading (D-1: the SOURCE_BOUND_W2 projection is never decisive), and 05a's restriction and the 逢天機耗殺清閑 attachment would still be ruled away by an AI, not the owner. The dissent and both casts are recorded for the owner."
+  },
+  {
+   "starId": "that_sat",
+   "packet": "wave2b",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "unitCount": 27,
+   "verifiedGateClosed": 0,
+   "exactBlocker": "No Thất Sát Mệnh unit is READY. The two convention-free clauses 08a (J2:349 辰宮安命六庚生人吉利) and 16a (J2:357 七殺寅申子午宮，四夷拱手服英雄) are held only by the wave-local D-8 sentence-arm question M3W2B-EX-DOMAIN, which D8-REG does not decide and D8-L-AGREE cannot compute (LITERAL_EX4 is NOT_COMPUTABLE_YET). The cheapest packaged-decision units are 19 (D-8a only) and 04 (D8-REG only); 17a is D-1 only. 02 is lifted by D-8a but stays CONTESTED through its live peer 03a, which needs D-1.",
+   "nearestUnits": [
+    {
+     "unitId": "M3:menh:that_sat:19",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8a (SCOPE-1)"
+     ],
+     "unlockedBy": "DR-A-D8A"
+    },
+    {
+     "unitId": "M3:menh:that_sat:02",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8a (SCOPE-1)"
+     ],
+     "unlockedBy": "DR-A-D8A lifts it, but it stays CONTESTED (LIVE_PEER that_sat:03a, blocked by D-1 and D-8a): not verified"
+    },
+    {
+     "unitId": "M3:menh:that_sat:04",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "DSP-12",
+      "DSP-59",
+      "DSP-64"
+     ],
+     "unlockedBy": "DR-A-D8-REG"
+    },
+    {
+     "unitId": "M3:menh:that_sat:08a",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8 (M3W2B-EX-DOMAIN arm selection)"
+     ],
+     "unlockedBy": "DR-A-EX-DOMAIN"
+    },
+    {
+     "unitId": "M3:menh:that_sat:16a",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-8 (M3W2B-EX-DOMAIN arm selection)"
+     ],
+     "unlockedBy": "DR-A-EX-DOMAIN"
+    },
+    {
+     "unitId": "M3:menh:that_sat:17a",
+     "encodeStatus": "READY_PENDING_DECISION",
+     "blockers": [
+      "D-1 (SCH.BRIGHTNESS)"
+     ],
+     "unlockedBy": "D-1 plus a real R6 profile approval (lifted but not verified even under the simulated R6 approval)"
+    },
+    {
+     "unitId": "M3:menh:that_sat:05",
+     "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+     "blockers": [
+      "RU.MARKER (空亡)"
+     ],
+     "unlockedBy": "research: which chart marker 空亡 names (J2:506 地空乃空亡之神 is one candidate, not a ruling); not cheap"
+    },
+    {
+     "unitId": "M3:menh:that_sat:06b",
+     "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+     "blockers": [
+      "RU.READING_OPEN (刑囚)"
+     ],
+     "unlockedBy": "research: the reading of 刑囚; not cheap"
+    }
+   ],
+   "decisionRequestIds": [
+    "DR-A-D8A",
+    "DR-A-D8-REG",
+    "DR-A-EX-DOMAIN"
+   ]
+  }
+ ],
+ "decisionRequests": [
+  {
+   "id": "DR-A-D8A",
+   "adopted": false,
+   "kind": "EXISTING_CONTRACT_ADOPTION",
+   "contract": "MDC-D8A/1",
+   "decisionId": "M3-DFR-D8A/1",
+   "decisionKey": "MDC-D8A/1#D8A-SOLO",
+   "statementsAdopted": [
+    "S1",
+    "S2"
+   ],
+   "statement": "S1: D8a-0 is adopted with solo agreement: on a solo-host chart with a complete main-star inventory (HOST-STARS-EXACT/2) the SCOPE-1 node is non-decisive; on a co-hosted chart (listed or unlisted co-host) it is UNRESOLVED with decisive SCOPE-1. S2: No reading (REPLACE, DIRECTIONAL, ADD) is chosen; no unit is re-encoded; the DIRECTIONAL waiver is limited to D8A-AM1.",
+   "ownerInstructionForm": "ADOPT M3-DFR-D8A/1 at <full reviewedCommit>: S1, S2.",
+   "proposal": "docs/planning/adoption/M3-D8A.adoption.proposed.json",
+   "unlocks": [
+    {
+     "unitId": "M3:menh:tham_lang:05a",
+     "packet": "wave2c",
+     "valence": "NEUTRAL",
+     "clause": "女命平常",
+     "line": 272,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "day": 18,
+        "month": 9,
+        "year": 2011,
+        "hour": 22,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_sex",
+       "cast": {
+        "day": 21,
+        "month": 12,
+        "year": 1975,
+        "hour": 8,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      },
+      {
+       "witnessId": "negative_host_absent",
+       "cast": {
+        "day": 1,
+        "month": 12,
+        "year": 2022,
+        "hour": 0,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:thien_luong:02",
+     "packet": "wave2a",
+     "valence": "FAVOURABLE",
+     "clause": "厚重清秀，聰明耿直，心無私曲好濟施，有壽",
+     "line": 332,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive_0",
+       "cast": {
+        "day": 18,
+        "month": 9,
+        "year": 2020,
+        "hour": 8,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_2",
+       "cast": {
+        "day": 16,
+        "month": 12,
+        "year": 1972,
+        "hour": 20,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:thien_luong:07a",
+     "packet": "wave2a",
+     "valence": "NEUTRAL",
+     "clause": "女命有男子之誌",
+     "line": 333,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive_0",
+       "cast": {
+        "day": 18,
+        "month": 9,
+        "year": 2020,
+        "hour": 8,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_1",
+       "cast": {
+        "day": 21,
+        "month": 9,
+        "year": 2017,
+        "hour": 4,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:that_sat:19",
+     "packet": "wave2b",
+     "valence": "MIXED",
+     "clause": "女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛",
+     "line": 361,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 1978,
+        "month": 12,
+        "day": 28,
+        "hour": 16,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_vary_native_sex",
+       "cast": {
+        "year": 1982,
+        "month": 9,
+        "day": 18,
+        "hour": 9,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      },
+      {
+       "witnessId": "negative_host_absent",
+       "cast": {
+        "year": 1984,
+        "month": 1,
+        "day": 14,
+        "hour": 0,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:that_sat:02",
+     "packet": "wave2b",
+     "valence": "UNFAVOURABLE",
+     "clause": "為人目大性急，喜怒無常，作事進退沈吟",
+     "line": 349,
+     "simulatedVerified": false,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 1973,
+        "month": 6,
+        "day": 23,
+        "hour": 16,
+        "gender": -1
+       },
+       "literal": "CONTESTED",
+       "simulatedActual": "CONTESTED"
+      },
+      {
+       "witnessId": "negative_host_absent",
+       "cast": {
+        "year": 1981,
+        "month": 11,
+        "day": 23,
+        "hour": 0,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    }
+   ],
+   "risks": [
+    "Polarity (OD-INTERP-02). On every D-8a positive chart, unfavourable or mixed units of the same cell stay UNRESOLVED (cellScanTargets[].adverseNotDeterminable, from cell-scan.json): Thiên Lương 05b 陷地遇火羊破局，則下賤孤寡夭折 and 07c 陷地加殺傷夫克子又淫賤 beside favourable 02 (有壽) and neutral 07a; Tham Lang 02c, 03, 05b, 05c and 17 beside neutral 05a; Thất Sát 02, 05, 06b, 08b and 20 beside mixed 19. A release must disclose each as not determinable on that chart, never as absent, and must not be a polarity selection. Neutral units with adverse imagery (e.g. that_sat:06a 定為屠宰) are not in these lists but must be treated the same way.",
+    "Same-sentence continuation. tham_lang:05a 女命平常 is followed in the same J2:272 sentence by 若居陷地傷夫克子且不正，大多為娼婢 (05b, D-1). The display must not imply that the adverse continuation does not apply.",
+    "Longevity and kin images. thien_luong:02 有壽 and that_sat:19 不免刑夫 are traditional symbolic images, never predictions (OD-INTERP-02 and policy §6); they are kept whole.",
+    "Cross-section inference. The D-8a contract's evidence lines (J2:577, 590, 665) are all outside the Mệnh section; applying SCOPE-1 at Mệnh is a stated inference (MDC-D8A/1 §2).",
+    "Solo charts only. Co-hosted charts stay UNRESOLVED; an incomplete inventory or uncertain calendar stays UNRESOLVED or NOT_EVALUABLE."
+   ],
+   "afterAdoptionEngineering": [
+    "Owner record and pin per M3_DOMAIN_CONTRACT_RUNTIME §Future D-8 / D-8a adoption (no agent writes them).",
+    "The published executor (backend/src/knowledge/v3Release/v3Execution.js) evaluates with evaluateP2CrossWaveCells and no domain authority; domain-contract evaluation is reachable only from scripts today. A reviewed runtime PR must pass a trusted-base capability into the public path, or adoption changes no public output.",
+    "The lifted results are APPLIES_UNDER_CONVENTION. The public runtime (v3Runtime.js) serves only convention-free APPLIES; serving these needs an independently reviewed typed disclosure contract ('theo quy ước của B3').",
+    "Then whole-cell editorial cohorts, fresh registered AI editorial verification, and the release builder, as for the existing Mệnh releases."
+   ]
+  },
+  {
+   "id": "DR-A-D8-REG",
+   "adopted": false,
+   "kind": "EXISTING_CONTRACT_ADOPTION",
+   "contract": "MDC-D8/1",
+   "decisionId": "M3-DFR-D8/1",
+   "decisionKey": "MDC-D8/1#D8-REG",
+   "statementsAdopted": [
+    "S1",
+    "S2"
+   ],
+   "statement": "S1 (D8-REG): The 11 listed p1 registry entries, at the pinned registry hash, are adopted as disclosed B3 conventions. A result that depends on one is APPLIES_UNDER_CONVENTION, never APPLIES, labelled \"theo quy ước của B3\", with its alternatives, decisiveness and ALTERNATIVE_NOT_COMPUTABLE flags visible. A registry id decides only through registered content (D8-AM2). S2: This adoption does not decide SCOPE-1 (D-8a), D-2 or OQ-4, and does not adopt PVE, CO-1, R-GRADE, FDEF, DSP-60, TREE-LIMIT, SI-1, DSP-53, DSP-41, DSP-66 or DSP-55.",
+   "ownerInstructionForm": "ADOPT M3-DFR-D8/1 at <full reviewedCommit>: S1, S2.",
+   "proposal": "docs/planning/adoption/M3-D8.adoption.proposed.json",
+   "unlocks": [
+    {
+     "unitId": "M3:menh:thien_luong:04",
+     "packet": "wave2a",
+     "valence": "FAVOURABLE",
+     "clause": "左右昌曲嘉會，則出將入相",
+     "line": 332,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive_0",
+       "cast": {
+        "day": 12,
+        "month": 10,
+        "year": 1981,
+        "hour": 14,
+        "gender": -1
+       },
+       "literal": "APPLIES_UNDER_CONVENTION",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_2",
+       "cast": {
+        "day": 11,
+        "month": 2,
+        "year": 1961,
+        "hour": 6,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:that_sat:04",
+     "packet": "wave2b",
+     "valence": "FAVOURABLE",
+     "clause": "加左右昌曲魁鉞會合，位至極品",
+     "line": 349,
+     "simulatedVerified": true,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 1965,
+        "month": 11,
+        "day": 24,
+        "hour": 7,
+        "gender": 1
+       },
+       "literal": "APPLIES_UNDER_CONVENTION",
+       "simulatedActual": "APPLIES_UNDER_CONVENTION"
+      },
+      {
+       "witnessId": "negative_host_absent",
+       "cast": {
+        "year": 2027,
+        "month": 12,
+        "day": 12,
+        "hour": 2,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": "DOES_NOT_APPLY"
+      }
+     ]
+    }
+   ],
+   "risks": [
+    "Both units are favourable. On their positive charts unfavourable units of the cell stay UNRESOLVED (Thiên Lương 07c; Thất Sát 02, 05, 06b, 08b, 17a, 17b), so releasing them alone would be a polarity selection unless every such unit is disclosed as not determinable.",
+    "The 會 zone and the pair quorum are B3 conventions (DSP-59, DSP-64), disclosed as conventions, never as the source's own definition."
+   ],
+   "afterAdoptionEngineering": [
+    "As DR-A-D8A: owner record and pin, a reviewed public-path authority wiring, and a reviewed convention-disclosure contract before any public output."
+   ],
+   "statementNote": "Whether S3 (D8-L-AGREE/2) and S4 are decided in the same record is the owner's call (G-3: one record per contract version); the simulated unlocks below need S1 and S2 only."
+  },
+  {
+   "id": "DR-B19D19-LAYER",
+   "adopted": false,
+   "kind": "OWNER_DOMAIN_RULING",
+   "definedIn": "docs/knowledge/research/v3-m3-menh-next-cohort-assessment/assessment.json",
+   "statement": "As defined in the next-cohort assessment (#350), unchanged here: each layer of the Quanshu is encoded exactly as written and attributed to its own layer (J2:201 star prose 若在亥地庚生人下局 as a Hợi/Canh condition; the 星垣問答 layer 不宜六庚生人居酉地，終身不守 as a separate Dậu/Canh statement), neither corrected, merged nor preferred, with B19D19 disclosed on every displayed reading of either layer.",
+   "unlocks": [
+    {
+     "unitId": "M3:menh:thien_dong:04a",
+     "packet": "wave2e",
+     "valence": "UNFAVOURABLE",
+     "clause": "若在亥地庚生人下局",
+     "line": 201,
+     "simulatedVerified": null,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 2000,
+        "month": 2,
+        "day": 23,
+        "hour": 5,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_stem",
+       "cast": {
+        "year": 2016,
+        "month": 9,
+        "day": 11,
+        "hour": 20,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_host_absent",
+       "cast": {
+        "year": 2020,
+        "month": 7,
+        "day": 22,
+        "hour": 15,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_seat_qa_dau",
+       "cast": {
+        "year": 2020,
+        "month": 9,
+        "day": 14,
+        "hour": 21,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      }
+     ]
+    }
+   ],
+   "risks": [
+    "The cell's first reading would be unfavourable. On the positive chart (Hợi, Canh) 04b 更遇羊陀火鈴忌沖合，則孤單破相目疾, 05b 若居巳亥雖美而淫 and the favourable 02, 05a, 14c, 16a, 16b stay UNRESOLVED (cell-scan.json); each is disclosed as not determinable, and the SHOWN_TOGETHER favourable peer 13b is disclosed, not hidden.",
+    "The 酉 (Dậu) Q&A statement is not encoded, so a Dậu/Canh chart must not be presented as having no traditional reading.",
+    "The editorial obligations listed with DR-B19D19-LAYER in the assessment apply in full.",
+    "Layer status. The ruling as defined in #350 speaks of encoding the 諸星問答 (Q&A) layer as its own statement, but the Q&A excerpts are unregistered and context-only (nonJ2Sources). Until that layer is registered, only the prose unit 04a can be encoded, and the Dậu/Canh statement stays an unencoded, disclosed reading."
+   ],
+   "afterAdoptionEngineering": [
+    "A reviewed successor of 04a with encodeStatus READY in a NEW research packet (wave 2e is frozen), with its own fresh independent domain review, registered as its own Wave 2 family, an allowlist entry in backend/scripts/registerWave2.mjs and re-pinned wave2-registry-pins.v1.json.",
+    "Retire the frozen wave 2e 04a from cell projections (wave 2e consumer rule: one identity per J2 clause), so the cell never shows two readings of one clause.",
+    "No domain-authority wiring is needed: the unit has no convention, so a positive is APPLIES and the existing /2 public contract can serve it.",
+    "Then an editorial cohort file, V3_WAVE_COHORTS (v3Inputs.js) and WAVE_UNIT_IDS (v3Content.js) entries, a fresh registered AI editorial verification with the disclosures above, and the release builder, as for the existing Mệnh releases."
+   ],
+   "note": "Wave 2e is not a domain-contract packet, so the simulator never covers it; the literal witnesses above are the committed wave 2e research oracle (139/139 reproduced in production verification)."
+  },
+  {
+   "id": "DR-A-RULE-E-06B",
+   "adopted": false,
+   "kind": "PROPOSED_OWNER_RULING",
+   "statement": "Rule E and attachment for J2:332 (Thiên Lương entry). (1) Does 要入廟方富貴 (05a) or 陷地遇火羊破局 (05b) qualify the stem/seat formula 六壬生人，亥卯未宮安命者，富貴雙全 (06b)? Options: (a) LIVE_PEER, UNRESOLVED (06b is CONTESTED wherever 05a/05b are undeterminable, i.e. everywhere while D-1 is closed); (b) 06b is a self-contained formula shown together with 05a/05b, which stay disclosed as not determinable. (2) Is 06b attached to the preceding 逢天機耗殺清閑，僧道受製誥? Options: (a) attached (06b would then need Thiên Cơ and the undefined set 耗殺: UNRESOLVED, or DOES_NOT_APPLY where Thiên Cơ is absent); (a′) attached as an ATT-CONT-class B3 convention (APPLIES_UNDER_CONVENTION, which then needs the convention-disclosure contract and domain-authority wiring); (b) separate (the wave 2a note's reading, cf. the parallel J2:254 最喜六壬戊生人，在亥卯未宮立命合局, released as thai_am:05a).",
+   "unlocks": [
+    {
+     "unitId": "M3:menh:thien_luong:06b",
+     "packet": "wave2a",
+     "valence": "FAVOURABLE",
+     "clause": "六壬生人，亥卯未宮安命者，富貴雙全",
+     "line": 332,
+     "simulatedVerified": null,
+     "witnesses": [
+      {
+       "witnessId": "positive_0",
+       "cast": {
+        "day": 24,
+        "month": 10,
+        "year": 2012,
+        "hour": 14,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_1",
+       "cast": {
+        "day": 12,
+        "month": 10,
+        "year": 1981,
+        "hour": 14,
+        "gender": -1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      }
+     ]
+    }
+   ],
+   "risks": [
+    "Only options (1b) with (2b) unlock 06b; that would release a favourable wealth formula while 05b 下賤孤寡夭折 and 07c stay undeterminable on the same charts, which must be disclosed (OD-INTERP-02).",
+    "At Hợi (no J2 Thiên Lương row for Tị/Hợi) the 入廟 requirement of 05a is open; the release must not imply the formula overrides it."
+   ],
+   "afterAdoptionEngineering": [
+    "A reviewed relation successor recording the ruled relations (wave2-relation-successors mechanism), a reviewed move of 06b from WITHHELD_READY to POSITIVE in registerWave2.mjs with re-pinned pins, then the same editorial and release steps as DR-B19D19-LAYER."
+   ],
+   "note": "Not in any decision contract. An AI research ruling is possible but, on the text, only the fail-closed LIVE_PEER option is supported; the unlocking options are presented for the owner. Under options (1b)+(2b) the result is convention-free, so the existing /2 contract could serve it.",
+   "holdTextDiscrepancy": "The hold string in backend/scripts/registerWave2.mjs WITHHELD_READY (and assessment rank 6) says 'Hợi is a 陷 seat in J2'. J2:334–338 has no Thiên Lương Tị/Hợi row; the D1-D6 W2 profile marks Hợi NOT_LISTED; wave 2a's 05b note names Thân as the only (contested) 陷 seat. So no 06b seat is 陷 in J2, and 05b conflicts with 06b only through undeterminable brightness. A reviewed correction of the hold string is recommended; it is not edited here."
+  },
+  {
+   "id": "DR-A-EX-DOMAIN",
+   "adopted": false,
+   "kind": "PROPOSED_OWNER_RULING",
+   "statement": "The wave-local arm-selection conventions M3W2B-EX-DOMAIN (wave 2b) and M3W2A-EX-DOMAIN clause (c) (wave 2a, reused by wave 2e) are not among the D8-REG registry ids, and D8-L-AGREE cannot compute their LITERAL_EX4 alternative. Ruling: adopt each, as written in its packet's conventions.local.json, as a disclosed B3 convention (results APPLIES_UNDER_CONVENTION), or rule it as the reading (results APPLIES). Either needs a new versioned decision contract; the wave 2e units also need wave 2e added to the domain-contract packets.",
+   "unlocks": [
+    {
+     "unitId": "M3:menh:that_sat:08a",
+     "packet": "wave2b",
+     "valence": "FAVOURABLE",
+     "clause": "辰宮安命六庚生人吉利",
+     "line": 349,
+     "simulatedVerified": null,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 1970,
+        "month": 4,
+        "day": 25,
+        "hour": 23,
+        "gender": 1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_vary_birth_stem",
+       "cast": {
+        "year": 1982,
+        "month": 9,
+        "day": 18,
+        "hour": 9,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:that_sat:16a",
+     "packet": "wave2b",
+     "valence": "FAVOURABLE",
+     "clause": "七殺寅申子午宮，四夷拱手服英雄",
+     "line": 357,
+     "simulatedVerified": null,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "year": 1974,
+        "month": 11,
+        "day": 20,
+        "hour": 5,
+        "gender": 1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_vary_branch",
+       "cast": {
+        "year": 1994,
+        "month": 3,
+        "day": 24,
+        "hour": 8,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      }
+     ]
+    },
+    {
+     "unitId": "M3:menh:thien_dong:17",
+     "packet": "wave2e",
+     "valence": "UNFAVOURABLE",
+     "clause": "天同若與太陰同，女命逢之淫巧容，衣祿雖豐終不美，偏房侍妾與人通",
+     "line": 214,
+     "simulatedVerified": null,
+     "witnesses": [
+      {
+       "witnessId": "positive",
+       "cast": {
+        "day": 14,
+        "month": 1,
+        "year": 1996,
+        "hour": 0,
+        "gender": -1
+       },
+       "literal": "APPLIES",
+       "simulatedActual": null
+      },
+      {
+       "witnessId": "negative_sex",
+       "cast": {
+        "day": 6,
+        "month": 8,
+        "year": 1978,
+        "hour": 4,
+        "gender": 1
+       },
+       "literal": "DOES_NOT_APPLY",
+       "simulatedActual": null
+      }
+     ]
+    }
+   ],
+   "risks": [
+    "08a and 16a are favourable and 17 unfavourable; a ruling must be released cell by cell, never as a polarity selection. 08a's same sentence continues 羊陀火鈴沖會，又在陷地殘疾下局 (08b, D-1), which must be disclosed where undeterminable.",
+    "A ruling that makes EX-DOMAIN the reading (APPLIES) settles which counter-clauses exclude which; that is a domain choice the packets left open on purpose."
+   ],
+   "afterAdoptionEngineering": [
+    "A new versioned decision contract and adoption mechanism coverage for wave-local conventions, a domain-authority wiring of the public path (as DR-A-D8A) unless ruled as the reading, then editorial and release."
+   ],
+   "note": "Not simulated: the simulator does not model wave-local conventions. The literals above are the frozen packets' research oracle."
+  }
+ ],
+ "cellScanTargets": [
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:02",
+   "cast": {
+    "day": 18,
+    "month": 9,
+    "year": 2020,
+    "hour": 8,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:thien_luong:05b",
+    "M3:menh:thien_luong:07c"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:thien_luong:04",
+    "M3:menh:thien_luong:05a",
+    "M3:menh:thien_luong:07b",
+    "M3:menh:thien_luong:13"
+   ]
+  },
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:04",
+   "cast": {
+    "day": 12,
+    "month": 10,
+    "year": 1981,
+    "hour": 14,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:thien_luong:07c"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:thien_luong:02",
+    "M3:menh:thien_luong:05a",
+    "M3:menh:thien_luong:07b",
+    "M3:menh:thien_luong:09",
+    "M3:menh:thien_luong:13"
+   ]
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:19",
+   "cast": {
+    "year": 1978,
+    "month": 12,
+    "day": 28,
+    "hour": 16,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:06b",
+    "M3:menh:that_sat:08b",
+    "M3:menh:that_sat:20"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:that_sat:03a",
+    "M3:menh:that_sat:04",
+    "M3:menh:that_sat:09a",
+    "M3:menh:that_sat:12",
+    "M3:menh:that_sat:15"
+   ]
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:04",
+   "cast": {
+    "year": 1965,
+    "month": 11,
+    "day": 24,
+    "hour": 7,
+    "gender": 1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:06b",
+    "M3:menh:that_sat:08b",
+    "M3:menh:that_sat:17a",
+    "M3:menh:that_sat:17b"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:that_sat:03a",
+    "M3:menh:that_sat:03b",
+    "M3:menh:that_sat:15",
+    "M3:menh:that_sat:16a",
+    "M3:menh:that_sat:16b"
+   ]
+  },
+  {
+   "starId": "tham_lang",
+   "forUnit": "M3:menh:tham_lang:05a",
+   "cast": {
+    "day": 18,
+    "month": 9,
+    "year": 2011,
+    "hour": 22,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:tham_lang:02c",
+    "M3:menh:tham_lang:03",
+    "M3:menh:tham_lang:05b",
+    "M3:menh:tham_lang:05c",
+    "M3:menh:tham_lang:17"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:tham_lang:08a",
+    "M3:menh:tham_lang:08b",
+    "M3:menh:tham_lang:16a"
+   ]
+  },
+  {
+   "starId": "thien_dong",
+   "forUnit": "M3:menh:thien_dong:04a",
+   "cast": {
+    "year": 2000,
+    "month": 2,
+    "day": 23,
+    "hour": 5,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:thien_dong:04b",
+    "M3:menh:thien_dong:05b"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:thien_dong:02",
+    "M3:menh:thien_dong:05a",
+    "M3:menh:thien_dong:14c",
+    "M3:menh:thien_dong:16a",
+    "M3:menh:thien_dong:16b"
+   ]
+  },
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:06b",
+   "cast": {
+    "day": 24,
+    "month": 10,
+    "year": 2012,
+    "hour": 14,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:thien_luong:05b",
+    "M3:menh:thien_luong:07c"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:thien_luong:02",
+    "M3:menh:thien_luong:04",
+    "M3:menh:thien_luong:05a",
+    "M3:menh:thien_luong:07b",
+    "M3:menh:thien_luong:09",
+    "M3:menh:thien_luong:13"
+   ]
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:08a",
+   "cast": {
+    "year": 1970,
+    "month": 4,
+    "day": 25,
+    "hour": 23,
+    "gender": 1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:06b",
+    "M3:menh:that_sat:17a",
+    "M3:menh:that_sat:17b"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:that_sat:03a",
+    "M3:menh:that_sat:04",
+    "M3:menh:that_sat:12",
+    "M3:menh:that_sat:15"
+   ]
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:16a",
+   "cast": {
+    "year": 1974,
+    "month": 11,
+    "day": 20,
+    "hour": 5,
+    "gender": 1
+   },
+   "adverseNotDeterminable": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:06b",
+    "M3:menh:that_sat:08b",
+    "M3:menh:that_sat:17a",
+    "M3:menh:that_sat:17b"
+   ],
+   "favourableNotDeterminable": [
+    "M3:menh:that_sat:03a",
+    "M3:menh:that_sat:03b",
+    "M3:menh:that_sat:14",
+    "M3:menh:that_sat:15"
+   ]
+  },
+  {
+   "starId": "thien_dong",
+   "forUnit": "M3:menh:thien_dong:17",
+   "cast": {
+    "day": 14,
+    "month": 1,
+    "year": 1996,
+    "hour": 0,
+    "gender": -1
+   },
+   "adverseNotDeterminable": [],
+   "favourableNotDeterminable": [
+    "M3:menh:thien_dong:02",
+    "M3:menh:thien_dong:05a",
+    "M3:menh:thien_dong:14c",
+    "M3:menh:thien_dong:16a"
+   ]
+  }
+ ],
+ "coordination": "Lead B handles Tử Vi, Thiên Cơ, Thái Dương and Thiên Phủ; nothing of theirs is touched. D-8a and D8-REG also lift units in other cells (pha_quan, vu_khuc, cu_mon, thien_tuong, thai_am, thien_co, liem_trinh); those are listed in the assessment, not here.",
+ "cellScanNote": "Both lists are measured with the gate CLOSED on each unit's positive chart. After an adoption, units lifted by the same decision (e.g. that_sat:02 under D-8a) may become determinable; the lists are the disclosure baseline, to be re-scanned after any adoption."
+}
