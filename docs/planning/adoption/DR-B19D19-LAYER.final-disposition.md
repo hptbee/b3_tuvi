@@ -8,14 +8,24 @@ Decision classification: **FINAL_DOMAIN_DISPOSITION_APPROVED_FOR_IMPLEMENTATION*
 
 ## Decision adopted
 
-**Adopt the two-layer source interpretation** supported by PR #360's image observation and gloss, limited to the exact clauses and their separate provenance.
+**Adopt TWO DISTINCT RULES, not a choice between Hợi and Dậu.** The rules have different necessary branch operands and different conclusions. Both are preserved with their own source layers; any historical-transmission question is separate from whether the rule predicates conflict. This decision removes the artificial either/or interpretation at the domain-disposition level, but does not bypass source registration or release gates.
 
 1. Prose layer (J2:201, W1 target image, `M3:menh:thien_dong:04a`): `若在亥地庚生人下局`. **Hợi + Canh → 下局**; retain its source-specific unfavourable valence, precise predicates, and original clause. The separately attributed Q&A Dậu reading does not emend Hợi.
 2. Q&A layer (W1): `不宜六庚生人居酉地，終身不守`. **Dậu + Canh → 終身不守**; retain as a *separate context-only witness*, not a registered, executable, or published unit. Its outcome object remains unspecified.
-3. Do not combine the two clauses, substitute either branch, declare their outcomes synonymous, or attribute an editorial punctuation/subject as printed original text.
+3. **Formal predicate separation:** `R_PROSE = host(Thiên Đồng, Mệnh) AND branch(Mệnh, Hợi) AND birthStem(Canh)`; `R_QA = host(Thiên Đồng, Mệnh) AND branch(Mệnh, Dậu) AND birthStem(Canh)`. Since a single Mệnh cannot simultaneously be at Hợi and Dậu, the predicates are mutually exclusive on one chart. This resolves the *false cross-layer seat-choice blocker*; it does not authenticate new source fields or register the Q&A rule. Do not combine the two clauses, substitute either branch, declare their outcomes synonymous, or attribute editorial punctuation/subject as printed original text.
 4. `04b` and `13b` retain all independent blockers and relations; unresolved adverse/favourable content must be disclosed as **not determinable**, never absent.
 5. W1's prose adjacent continuation differs from frozen J2 `04b` (notably 火). This adoption authenticates neither `04b` nor all J2 text. No owner decision is made here on its text or attachment.
 6. This is an explicit **domain interpretation decision** on B19D19's Hợi-versus-Dậu clause identity, not a claim that manuscript transmission history has been fully settled or that human image inspection occurred.
+
+## Blocker disposition
+
+- `B19D19_SEAT_CHOICE`: **RESOLVED_BY_OWNER_DOMAIN_DIRECTION** — the two different branches describe different predicates, not competing branches for one predicate.
+- `04a_SOURCE_REGISTRATION_AND_REVIEW`: **PENDING** — engineering successor, independent review, trusted-base authority and source pins.
+- `QA_DAU_SOURCE_REGISTRATION`: **PENDING/CONTEXT_ONLY** — not an executable result.
+- `04b_13b`: **UNCHANGED** — preserve all unresolved peers.
+- `PUBLIC_RELEASE`: **WITHHELD** — no implied count increase.
+
+These labels are narrative decision-tracking labels, **not** executable schema values or modifications to the frozen unit.
 
 ## Exact evidence to be verified at implementation
 
