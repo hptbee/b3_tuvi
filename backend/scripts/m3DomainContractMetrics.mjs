@@ -42,7 +42,7 @@ const WAVES = [
 // witnesses exactly as verifyP2Wave1 (all) / verifyP2Wave2 (ENGINE_CAST) enumerate them
 const witnesses = [];
 for (const { packet } of wave1.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) witnesses.push({ wave: 'w1', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast, key: castKey(w.cast) });
-for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of u.witnesses) if (w.kind === 'ENGINE_CAST') witnesses.push({ wave: 'w2', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast, key: castKey(w.cast) });
+for (const { packet } of wave2.sources.contexts) for (const u of packet.units) for (const w of wave2.sources.effectiveWitnesses.get(u.unitId)) if (w.kind === 'ENGINE_CAST') witnesses.push({ wave: 'w2', unitId: u.unitId, id: w.id, expected: w.expected, cast: w.cast, key: castKey(w.cast) });
 const castsOf = (wave) => { const m = new Map(); for (const w of witnesses) if (w.wave === wave) m.set(w.key, w.cast); return [...m.entries()].sort(([a], [b]) => (a < b ? -1 : 1)); };
 const CASTS = { w1: castsOf('w1'), w2: castsOf('w2') };
 const inventory = new Map();
