@@ -39,3 +39,38 @@ Next: obtain all first-round bundles/verdicts plus an authentic rerun explanatio
 Full integration exposed census assertions still tied to pre-successor 635/554 source counts. Independent main `a8817dac` reproduces the existing 562-vs-554 graph mismatch. Wave2f legitimately adds five units and46relations; [source-census.py](source-census.py) independently reconstructs the graph using only pinned raw JSON, without importing V2, M6, the planner or evaluator. [source-census.json](source-census.json) records all input LF hashes and independently derived counts:640units,608relations,339components,max52,141missing-reference edges,75external identities. V1/V2 exact identity/status and unknown-provenance assertions remain intact. No unknown operand is resolved by changing a census.
 
 The old fixed-fingerprint regression checkpoints remain byte-identical. A new engineering checkpoint was generated independently from a clean detached `6cb144af` research worktree with the unchanged underlying-layer regression tool (which does not import V2). Each of its four charts differs from e55e only in the same five source-dependent M3/successor hashes; all calculation, calendar, M5 and legacy hashes stay identical. Current runtime output must equal that new checkpoint in every field. This is source-expansion engineering evidence, not an invented classical golden chart. Independent review found no HIGH/MEDIUM issue or loosened assertion; its LOW checkpoint-description inconsistency was corrected.
+
+## Final local validation
+
+Tested implementation: `ecf84c914fe1d4e88f5b2a68d7613fc37e570878` (runtime/source definitions unchanged since `69ff5873`). Final changes after that SHA contain only this evidence documentation. Local PASS is not hosted CI or publication permission.
+
+| Check / exact command | Result |
+| --- | --- |
+| `node …/v3-m3-menh-wave2f-tu-vi-thien-phu-units/build-units.mjs --check` | PASS, exit0 |
+| `node …/v3-m3-menh-wave2f-tu-vi-thien-phu-units/validate-wave2f.mjs` | PASS, exit0 |
+| `node …/v3-m3-menh-wave2f-tu-vi-thien-phu-units/tools/verify-witnesses.mjs` | PASS,51/51,9positive/27contested/15negative,all30LIVE_PEER reachable |
+| `node --test …/v3-m3-menh-wave2f-tu-vi-thien-phu-units/validate-wave2f.test.mjs` | PASS,42/42; plus both editorial validator files4/4 |
+| `node docs/knowledge/research/v3-p2-cell-coverage-ledger-v9/validate-ledger.test.mjs` | PASS,10/10,24.29s |
+| `node backend/scripts/registerWave2.mjs --check` | PASS,239registered source units,10private positive-eligible |
+| `TEST_JOBS=4 B3_TEST_EXECUTION_REPORT=/tmp/wave2f-backend-execution.json npm test --prefix backend` | Initial invocation FAIL,exit1 after217PASS; see repair history below |
+| Complete backend registry sweep after targeted repairs | PASS,288/288files across recorded runs,exact inventory/multiplicity verified; **not a single clean npm invocation** |
+| `node backend/test/unifiedEvidenceV2.test.mjs` | PASS,30/30,26.43s |
+| `node backend/test/unifiedEvidenceV2V1Compat.test.mjs` | PASS,4/4; source loading occurs before node:test duration |
+| `node backend/test/unifiedEvidenceV2Regression.test.mjs` | PASS,4/4,98.35s |
+| `npm run test --prefix frontend -- --maxWorkers=1 --minWorkers=1` | PASS,72files/1234tests,exit0,839.61s |
+| `node backend/scripts/buildV3Release.mjs --check` | PASS,exit0;23released+5WITHHELD/AI_NO_DECISION |
+| `node scripts/release/check-star-ledger.mjs` | PASS,exit0,accepted basea8817dac |
+| `node scripts/research/freeze-research.mjs --check` | PASS,exit0;0missing/changed/blob mismatches |
+| `RESEARCH_CI_BASE=a8817dac02ff61bddfecbedaacdedd09b434c88e node scripts/research/validate-research.mjs` | PASS,exit0;10packet commands,0problems,base-anchored |
+| `node scripts/verification/security-contract-probe.test.mjs` | PASS,1/1,exit0 |
+| `npm run lint --prefix frontend`; `npm run build --prefix frontend` | PASS,exit0;built JS contains none of the targeted private unit IDs,parent session or Chinese clauses |
+| `node scripts/check-doc-links.test.mjs`; `node scripts/check-doc-links.mjs`; `git diff --check` | PASS,exit0 |
+| Docker / browser E2E / hosted CI / deployment | NOT_RUN further: Docker stopped by Owner; HTTP/component coverage used, no browser-only risk; no hosted/deployment claim |
+
+Here `…/` denotes `docs/knowledge/research/`; all commands run from the repository root unless the command names backend cwd. [backend-verification.json](backend-verification.json) records inventory and actual failed/incomplete intermediate runs. An ignored driver imports the canonical `runPool`, `unitTests`, `integrationTests`, `serialTests` and execution-evidence writer, runs only unfinished/terminated files with four workers and the unchanged serial isolation, then executes the canonical migration syntax check. Passed sets are217initial +58first-resume +10final-tail +3repaired UnifiedV2 files =288, with no missing or duplicate registry occurrence. It does not exclude a registered test or change runner behavior.
+
+**Failures and corrections retained honestly:** the initial full run stopped on the strict static-input allowlist; three in-flight files were terminated, not PASSED. Exact canonical cohort paths and sibling-deny rules were repaired and static4/4passes. The first resume stopped on stale UnifiedV2 census literals; three more in-flight files were terminated. V2/V1 compatibility also had an exact +5count mismatch. All were corrected from independently pinned source counts, retaining strict claim/status comparisons. The historical hash checkpoint mismatch was resolved with a separately generated research-head checkpoint while keeping both old fixtures unchanged and comparing every field. An intermediate loopback helper had `runtime` undefined; corrected to the canonical default and retested (including the full14-test wave HTTP/differential file). Temporary dependency relocation initially caused module resolution failure before frontend discovery; the environment path was corrected without package/lockfile changes. No production/domain implementation was altered to satisfy an expected source result.
+
+**Base-vs-regression evidence:** maina8817dac and research6cb144af independently reproduce the same pre-existing V3image-input simulation failure (9/10each). Independently tested main also reproduces the pre-existing UnifiedV2 RuleEgraph mismatch (562actual versus554historical); Wave2f contributes an independently counted5units/46relations beyond it. The final branch fixes the test/source-input bookkeeping and keeps calculation/meaning/gate logic unchanged. Docker attempts before the Owner stop did not yield a successful build; no Docker success is claimed.
+
+Independent source, engineering/security, transcript and final test-oracle review found no unresolved confirmed HIGH/MEDIUM implementation defect. Publication remains BLOCKED solely by unreconciled first-round review history/rerun rationale; both research and release PRs must remain unmerged by this agent.
