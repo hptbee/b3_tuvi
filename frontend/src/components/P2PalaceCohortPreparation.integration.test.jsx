@@ -8,6 +8,7 @@ import {readFileSync} from 'node:fs';
 import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import TuViChart from './TuViChart';
+import {API_BASE} from '../apiBase.js';
 const drafts=JSON.parse(readFileSync(fileURLToPath(new NodeURL('../../../docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',import.meta.url)),'utf8'));
 let child,host;
 beforeAll(async()=>{
@@ -15,7 +16,7 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-function bridge(base){return (url,options={})=>new Promise((resolve,reject)=>{const target=new NodeURL(url,'http://localhost');expect(target.pathname+target.search).toBe('/api/released-interpretations/v3');expect(options.method).toBe('POST');const request=http.request(base+target.pathname,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);});}
+function bridge(base){return (url,options={})=>new Promise((resolve,reject)=>{expect(url).toBe(`${API_BASE}/api/released-interpretations/v3`);const target=new NodeURL(url,'http://localhost');expect(target.pathname+target.search).toBe('/api/released-interpretations/v3');expect(options.method).toBe('POST');const request=http.request(base+target.pathname,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);});}
 const positives=['thai_am-positive','cu_mon-positive'];
 function clickStar(view,star){const element=view.container.querySelector(`[data-star-key*=":${star}:"]`);expect(element).toBeTruthy();return userEvent.click(element);}
 it('canonical HTTP renders only approved content; preregistration drafts remain unavailable',async()=>{
