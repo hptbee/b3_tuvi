@@ -6,9 +6,9 @@
 
 > Dành cho developers/agents: bắt đầu tại [Documentation index](docs/README.md), rồi [AI Context](docs/engineering/AI_CONTEXT.md), [Agent Engineering](docs/engineering/AGENT_ENGINEERING.md) và [Contributing](docs/engineering/CONTRIBUTING.md). Trước khi sửa công thức Tử Vi, đọc thêm [Domain Knowledge](docs/tuvi/DOMAIN_KNOWLEDGE.md). Test phần mềm đạt không đồng nghĩa công thức hoặc lời luận đã được đối chiếu nguồn.
 
-**Bắt đầu từ đây (rebaseline 2026-10-29):** [Trạng thái hiện tại](docs/planning/CURRENT_STATUS.md) cho từng tính năng và [Roadmap tổng](docs/planning/MASTER_ROADMAP.md) cho milestone, ưu tiên và các PR tiếp theo. Hiện chỉ một bản ghi luận giải được phát hành công khai (tri thức chung về Tử Vi); CI hosted chưa chạy xong lần nào kể từ 2026-10-25. Ưu tiên luận giải theo OD-IR-01 không đổi.
+**Bắt đầu từ đây (kiểm tra `main` `895e2102`, 02/11/2026):** [Trạng thái hiện tại](docs/planning/CURRENT_STATUS.md) và [Roadmap tổng](docs/planning/MASTER_ROADMAP.md) là hai nguồn theo dõi hiện hành. **V3 đã có 23/23 bản ghi contextual RELEASED trong 12/168 ô sao × cung** (Mệnh 6/14 chính tinh), qua API/UI local cho lá số phù hợp; tri thức sao chung được phát hành riêng là **1/14**. Đây là trạng thái repository, **chưa xác nhận deploy production**. Cách cục/tổng luận/vận hạn chưa có lời luận public; hosted CI và Docker/deployment không được coi là đã PASS.
 
-**Ưu tiên lịch sử — Knowledge-First Research Strategy:** xây dựng tri thức Tử Vi đa nguồn, có xuất xứ, ngữ cảnh và khác biệt trường phái trước khi triển khai thêm tính năng. [Roadmap nghiên cứu chính thức](docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md) giữ thứ tự ưu tiên nghiên cứu, backlog, chiến lược kiểm kê nguồn và chỉ số chất lượng. Trạng thái Tử Vi hiện tại nằm ở [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md); [roadmap đang áp dụng](docs/planning/TUVI_ACTIVE_ROADMAP.md) cũ được giữ làm bản chụp ngày 2026-10-26. T030–T038 cùng chứng cứ được giữ nguyên; T034 chưa được duyệt. AutoDev dành cho yêu cầu engineering sau này; public interpretation và AI narration vẫn khóa.
+**Ưu tiên lịch sử — Knowledge-First Research Strategy:** giữ phương pháp nghiên cứu đa nguồn, xuất xứ, ngữ cảnh và khác biệt trường phái theo [roadmap nghiên cứu](docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md). Thực thi hiện tại theo [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) và [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md); [TUVI_ACTIVE_ROADMAP](docs/planning/TUVI_ACTIVE_ROADMAP.md) là snapshot 2026-10-26. T030–T038 vẫn là lịch sử engineering, T034 chưa được duyệt; không đồng nhất V3 contextual readings với legacy meanings hay AI narration.
 
 ## Trạng thái tính năng
 
@@ -17,10 +17,10 @@
 | Landing page | Hero, CTA đến form, hai lĩnh vực, hướng dẫn và FAQ | Không có tài khoản hoặc dashboard cá nhân |
 | Tử Vi | Calendar V4 (1960–2199, quy ước UTC+7), an sao, 12 cung, explorer và reading mode | Độ đúng theo nguồn phải được đánh giá riêng với test kỹ thuật |
 | Vị trí theo nguồn | Thiên Đức / Nguyệt Đức theo năm xem; [Tiểu hạn iztro](docs/tuvi/MODERN_MINOR_PROFILE.md) tuổi mụ 1–120 và [Đại hạn iztro](docs/tuvi/MODERN_MAJOR_PROFILE.md) tuổi mụ 1–125, có lựa chọn chi cung, can–chi hoặc liên kết Tứ Hóa theo bảng mặc định iztro | Chỉ đối chiếu vị trí; Đại hạn chỉ 12 chặng Cục..Cục+119, không tự suy tuổi hoặc luận vận hạn; hồ sơ cổ điển giữ khóa riêng |
-| Ý nghĩa sao/cung | Star Meaning UI và Star Explorer hiển thị định danh/ngữ cảnh, xử lý withheld | API meanings trả 403; Star Knowledge API đã mount qua #173, toàn bộ 14 sao vẫn withheld. Không có lời luận công khai đã duyệt |
+| Ý nghĩa sao/cung | Tri thức sao chung `tu_vi` 1/14 và V3 contextual readings 23/23 records tại 12/168 ô sao × cung, hiển thị qua API/UI khi điều kiện lá số phù hợp | Legacy `/api/meanings/*` vẫn withheld; V3 không phải luận giải cho mọi sao/cung, không phải P3 tổng luận hoặc P4 vận hạn |
 | Cách cục | Đối chiếu catalog JSON; hiển thị trạng thái và giới hạn | Khớp điều kiện runtime không tự chứng minh thành/phá cách theo nguồn |
-| Phân tích có cấu trúc | Cung, sao, quan hệ, rule và trạng thái chứng cứ; 14 claim nội bộ theo đúng phạm vi nguồn trên 9 cung; ghi chú sao chính bổ sung Thiên Di / Nô Bộc / Điền Trạch / Huynh Đệ / Phu Thê | Public prose vẫn khóa; ghi chú mở đoạn của sách không phải dự đoán hay tổng luận cả cung |
-| In / xuất JSON | In lá số, tải `la-so.json` | Không kèm luận giải đã duyệt |
+| Phân tích có cấu trúc | Cung, sao, quan hệ và nguồn; 14 claim nội bộ theo phạm vi riêng; V3 public đọc được theo từng sao × cung có release | Nội dung semantic legacy, lời tổng hợp cách cục/toàn lá số và lời vận hạn vẫn withheld |
+| In / xuất JSON | In lá số, tải `la-so.json` | Không đồng nhất file xuất với gói luận giải V3 được phát hành; release API/UI là luồng riêng |
 | Thần Số Học | Báo cáo nhiều chương: 7 chỉ số, lưới/tên/ghép, chu kỳ, đỉnh/thử thách, 154 bài đọc được, 5 chỉ số nâng cao (công thức), JSON import/export, in A4 | Catalog thử nghiệm; Master 33 / Challenge 0 / 5 chỉ số nâng cao: lời luận withheld; nguồn sách chưa xác minh; chưa staging/production |
 | Nội dung khác | Các route Kiến thức, Tài liệu, Luận giải, Liên hệ | Nội dung vẫn còn sơ khai/placeholder |
 
@@ -28,7 +28,7 @@
 
 1. Vào trang chủ, chọn **Khám phá lá số của bạn** hoặc **Lập lá số** trên menu.
 2. Nhập ngày sinh **dương lịch**, giờ sinh theo giờ Việt Nam và giới tính; họ tên không bắt buộc.
-3. Chọn **Lập Lá Số** để mở trang kết quả. Chạm tên sao/cung để xem định danh, ngữ cảnh và trạng thái withheld.
+3. Chọn **Lập Lá Số** để mở kết quả; có thể chọn sao/cung hoặc mục **diễn giải đã phát hành** để đọc V3 contextual reading nếu lá số phù hợp. Nếu chưa có reading cho ô đó, UI hiển thị trạng thái chưa có, không tự sinh diễn giải. Trường hợp lịch không chắc chắn không được diễn giải như chắc chắn.
 4. Có thể in, tải JSON hoặc chia sẻ đường dẫn. Trên điện thoại, vuốt ngang trong vùng lá số để xem đủ 12 cung.
 
 Form đang sửa và dữ liệu lá số đã lập được tách riêng. Thay giờ sinh trong form chưa làm thay đổi lá số cho đến khi gửi lại. Request cũ bị hủy khi chuyển input/route; lỗi API có thông báo và thao tác thử lại.
