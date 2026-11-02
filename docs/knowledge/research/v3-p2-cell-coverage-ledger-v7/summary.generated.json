@@ -2,9 +2,9 @@
  "schema": "b3.p2-cell-coverage-summary/2",
  "cells": 168,
  "byState": {
-  "RELEASED": 8,
+  "RELEASED": 10,
   "VERIFIED": 0,
-  "COMPILED": 19,
+  "COMPILED": 17,
   "AUTHORED": 0,
   "SOURCE_LIMITED": 1,
   "NO_UNIT": 140
@@ -12,14 +12,14 @@
  "cumulative": {
   "authoredOrBetter": 27,
   "compiledOrBetter": 27,
-  "verifiedOrBetter": 8,
-  "released": 8
+  "verifiedOrBetter": 10,
+  "released": 10
  },
  "units": {
   "counted": 424,
   "compiled": 401,
   "verified": 17,
-  "released": 18,
+  "released": 20,
   "byLayer": {
    "REF001_PACKET": 86,
    "M3_W1": 104,
@@ -49,9 +49,9 @@
    "NO_UNIT": 13
   },
   "phuc_duc": {
-   "RELEASED": 0,
+   "RELEASED": 1,
    "VERIFIED": 0,
-   "COMPILED": 2,
+   "COMPILED": 1,
    "AUTHORED": 0,
    "SOURCE_LIMITED": 0,
    "NO_UNIT": 12
@@ -65,9 +65,9 @@
    "NO_UNIT": 13
   },
   "quan_loc": {
-   "RELEASED": 0,
+   "RELEASED": 1,
    "VERIFIED": 0,
-   "COMPILED": 1,
+   "COMPILED": 0,
    "AUTHORED": 0,
    "SOURCE_LIMITED": 0,
    "NO_UNIT": 13

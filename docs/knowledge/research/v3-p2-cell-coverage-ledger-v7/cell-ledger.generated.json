@@ -3733,12 +3733,12 @@
    "cellId": "phuc_duc:tham_lang",
    "palaceId": "phuc_duc",
    "starId": "tham_lang",
-   "state": "COMPILED",
+   "state": "RELEASED",
    "counts": {
     "authored": 3,
     "compiled": 3,
     "verified": 0,
-    "released": 0
+    "released": 1
    },
    "layers": {
     "REF001_PACKET": 3
@@ -3763,7 +3763,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     },
     {
@@ -4395,12 +4395,12 @@
    "cellId": "quan_loc:thien_tuong",
    "palaceId": "quan_loc",
    "starId": "thien_tuong",
-   "state": "COMPILED",
+   "state": "RELEASED",
    "counts": {
     "authored": 7,
     "compiled": 7,
     "verified": 0,
-    "released": 0
+    "released": 1
    },
    "layers": {
     "REF001_PACKET": 7
@@ -4457,7 +4457,7 @@
      "layer": "REF001_PACKET",
      "compiled": true,
      "verified": false,
-     "released": false,
+     "released": true,
      "disposition": "EXECUTABLE"
     },
     {
