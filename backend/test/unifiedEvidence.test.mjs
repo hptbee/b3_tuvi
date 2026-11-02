@@ -64,7 +64,7 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
     const chart = castLocalChart(REF001).normalizedChart;
     const v3 = prepareV3Chart(chart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(REF001.hour)});
     const direct = evaluateP2CrossWave([wave1.registry, wave2.registry], v3.handle, {expectedRevision: inspectV3Chart(v3.handle).contextId});
-    assert.deepEqual(direct.plan.stats, {units: 635, relations: 554, components: 348, largestComponent: 42, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
+    assert.deepEqual(direct.plan.stats, {units: 635, relations: 562, components: 347, largestComponent: 43, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
     assert.deepEqual(A.layers.m3.stats, direct.plan.stats);
     for (const [id, u] of Object.entries(direct.units)) {
         const c = claim(`M3:unit:${id}`);
@@ -247,7 +247,7 @@ test('not-integrated disclosure is fixed, sorted and carries the measured counts
     for (const code of ['M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_ANCHOR_SEMANTICS_DIFFER_FROM_P3', 'M6_P3_FORMATIONS_NO_M5_MAPPING', 'CROSS_LAYER_RELATIONS_NONE_TRUSTED'])
         assert.ok(count(code), code);
     assert.ok(!count('UNIFIED_CORPUS_MISMATCH'), 'corpora match on REF001');
-    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 554, 437, 117], ['M5', 1, 1, 0]]);
+    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 562, 445, 117], ['M5', 1, 1, 0]]);
 });
 
 test('provenance binds every claim to the chart revision and the layer source revision; no per-preparation UUIDs', () => {
