@@ -14,6 +14,7 @@ import {openAdvancedTools} from '../test/uxControls';
 import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
+import {PALACE_LABELS} from './structuredAnalysisContract.js';
 let child,host;
 const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
 const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
@@ -112,18 +113,29 @@ const otherCases=[
  ['Thiên Tướng 04c',birth(18,6,1987,12,-1),['04c'],false,'released','thien_tuong'],
  ['Thiên Tướng conditions absent',birth(10,2,1997,20,-1),[],false,'no_applicable','thien_tuong'],
  ['Liêm Trinh 08a',birth(12,9,1964,14,1),['08a'],false,'released','liem_trinh'],
- ['Liêm Trinh held 09',birth(12,2,1966,3,1),[],false,'no_applicable','liem_trinh'],
+ ['Liêm Trinh 09 conditions absent',birth(12,2,1966,3,1),[],false,'no_applicable','liem_trinh'],
+ ['Liêm Trinh 09',birth(3,9,1976,0,1),['09'],false,'released','liem_trinh'],
  ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
  ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am']
 ];
-const unitId=(starId,id)=>['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
+// Released Ref001 co-host units outside Mệnh, engine casts checked by the backend wave regression
+// (Tham Lang / Phúc Đức :2 and Liêm Trinh / Mệnh 09 above are engine casts found against the committed runtime).
+const palaceCases=[
+ ['Tham Lang + Liêm Trinh at Phúc Đức',birth(17,5,1970,16,1),['P2:tham_lang:phuc_duc:2'],false,'released','tham_lang','phuc_duc'],
+ ['Tham Lang + Tử Vi at Phúc Đức',birth(25,5,1980,8,1),['P2:tham_lang:phuc_duc:3'],false,'released','tham_lang','phuc_duc'],
+ ['Liêm Trinh + Phá Quân at Phúc Đức',birth(25,1,1980,12,1),['P2:liem_trinh:phuc_duc:5'],false,'released','liem_trinh','phuc_duc'],
+ ['Phá Quân + Vũ Khúc at Phu Thê',birth(25,5,1980,8,1),['P2:pha_quan:phu_the:2'],false,'released','pha_quan','phu_the'],
+ ['Thiên Lương + Thiên Cơ at Nô Bộc',birth(5,4,1980,8,1),['P2:thien_luong:no_boc:2'],false,'released','thien_luong','no_boc'],
+ ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc']
+];
+const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
- const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(19);expect(committedReleasedCount).toBe(16);
+ expect(artifact.candidates).toHaveLength(23);expect(committedReleasedCount).toBe(23);
 });
-it.each([...phaCases,...otherCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId)=>{
+it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
  const response=await remote('/api/charts/generate',options);expect(response.status).toBe(200);
  const chart=await response.json(),calls=[];let batch,analysisBody;
@@ -137,8 +149,12 @@ it.each([...phaCases,...otherCases])('canonical /2 Workspace: %s',async(label,in
  const view=render(<TuViWorkspace chartData={chart} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(batch?.schema).toBe('b3.v3-public-chart-readings/2'),{timeout:10000});
- const selection=batch.palaces.find(p=>p.palaceId==='menh').readings.find(r=>r.selection.starId===starId);
- const regionName=new RegExp(`^${CONTEXT_STAR_NAMES[starId]} tại cung Mệnh — diễn giải đã phát hành$`,'iu');
+ const selection=batch.palaces.find(p=>p.palaceId===palaceId).readings.find(r=>r.selection.starId===starId);
+ const regionName=new RegExp(`^${CONTEXT_STAR_NAMES[starId]} tại cung ${PALACE_LABELS[palaceId]} — diễn giải đã phát hành$`,'iu');
+ if(palaceId!=='menh'){
+  await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument(),{timeout:15000});
+  await userEvent.click(within(panel).getByRole('button',{name:n=>n.startsWith(`${PALACE_LABELS[palaceId]} · `)&&n.endsWith(' mục đã phát hành')}));
+ }
  if(ids.length){
   expect(selection.availability).toBe(availability);expect(selection.undetermined).toBe(undetermined);
   const expected=ids.map(id=>artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId(starId,id)).toString('base64url')).publicContent);
