@@ -21,6 +21,13 @@ test('0 authorized records: none_released; executor never prepared',()=>{
  assert.equal(r.releasedCount(),0);emptyShape(r.interpret(input,selection),'none_released');assert.equal(calls,0);
 });
 
+test('a failing executor build is attempted once per interpreter and fails closed as not_evaluable',t=>{
+ const record=pilotRecord();let calls=0;const errors=[];t.mock.method(console,'error',(...a)=>errors.push(a.join(' ')));
+ const r=createV3Interpreter([record],{root,executorFactory:()=>{calls++;throw Error('SYNTHETIC_BUILD_FAILURE');}});
+ for(let i=0;i<3;i++)emptyShape(r.interpret(input,selection),'not_evaluable');
+ assert.equal(calls,1);assert.equal(errors.length,1);assert.match(errors[0],/SYNTHETIC_BUILD_FAILURE/);
+});
+
 test('1 authorized match is unchanged: served through the real compiler; a non-matching selection is no_applicable',()=>{
  const record=pilotRecord();assert.ok(record,'synthetic approval must release the pilot');
  const r=createV3Interpreter([record],{root});assert.equal(r.releasedCount(),1);
@@ -80,6 +87,27 @@ test('contract /2: several canonical authorized matches are each evaluated and e
  emptyShape(run({[ids[0]]:no,[ids[1]]:excluded}),'no_applicable');
  // A wrong unit id in a result never counts as an answer for the record.
  emptyShape(run({[ids[0]]:{unitId:'x',result:'APPLIES',conventions:[]}}),'not_evaluable');
+});
+
+test('a negative carrying a decisive convention is undetermined, never a settled negative; convention-free negatives stay no_applicable',()=>{
+ const first=pilotRecord(),second=structuredClone(first);
+ second.candidateId=tokenOf('P2:tham_lang:phuc_duc:9');second.publicContent.paragraphs=['SYNTHETIC SECOND RECORD'];
+ const ids=[unitIdOf(first.candidateId),unitIdOf(second.candidateId)];
+ const run=(results,records=[first,second])=>createV3Interpreter(records,{root,executorFactory:()=>(chart,unitId)=>{const r=results[unitId];return r?{unitId,...r}:null;}}).interpret(input,selection);
+ const applies_={result:'APPLIES',conventions:[]};
+ for(const negative of [{result:'EXCLUDED',conventions:['EX-1']},{result:'DOES_NOT_APPLY',conventions:['X']}]){
+  // Nothing served: not_evaluable, not no_applicable.
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:negative}),'not_evaluable');
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:{result:'DOES_NOT_APPLY',conventions:[]}}),'not_evaluable');
+  // Next to a served APPLIES: released, but undetermined.
+  const out=run({[ids[0]]:applies_,[ids[1]]:negative});
+  assert.equal(out.availability,'released');assert.equal(out.undetermined,true);assert.equal(out.interpretations.length,1);
+ }
+ for(const negative of [{result:'EXCLUDED',conventions:[]},{result:'DOES_NOT_APPLY',conventions:[]}]){
+  emptyShape(run({[ids[0]]:negative,[ids[1]]:negative}),'no_applicable');
+  const out=run({[ids[0]]:applies_,[ids[1]]:negative});
+  assert.equal(out.availability,'released');assert.equal(out.undetermined,false);assert.equal(out.interpretations.length,1);
+ }
 });
 
 test('ambiguity is per selection: another star with exactly one match still releases',()=>{

@@ -1,0 +1,110 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM",
+  "reviewedDigest": "6a7db96462786afb1d273bcdb7ff824d1e305da622d5ebe72c8ad85b24a38b28",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:02:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "detailVi/relationNoticeVi render 持重 (J2-312) as 'trầm tĩnh'; the sense is closer to 'điềm đạm, cẩn trọng, đứng đắn'. Acceptable approximation, no change in polarity."
+        },
+        {
+          "severity": "INFO",
+          "text": "The main paragraph quotes and glosses 天相又能化廉貞之惡 (J2-312) and 此星最喜天相同宮能化其惡 (J2-218-219) faithfully; the short transliterated quotation is within limits. The detailVi rendering of the preceding clauses (與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終) as 'nghề khéo tay ... thương tật, hình phạt, không được chết yên lành' is faithful."
+        },
+        {
+          "severity": "INFO",
+          "text": "Both seat tables are reported correctly: Thiên Tướng 子午宮入廟…丁己癸甲生人財官格 (J2-314-319) and Liêm Trinh 子午宮和平…丁己甲生人財官格 (J2-220-225)."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition (Thiên Tướng and Liêm Trinh both present in Mệnh) matches the same-palace wording of J2-219 (同宮); conditionVi openly states that the J2-312 sentence itself gives no mode of meeting and that the same-palace reading is taken from the Liêm Trinh entry. The Tý/Ngọ restriction is supported by both tables (子午…同度). No stem, sex, brightness or Tứ Hóa condition is invented; exclusionVi correctly states none is given."
+        },
+        {
+          "severity": "LOW",
+          "text": "detailVi says the Thiên Tướng section describes 'người có Thiên Tướng thủ Mệnh' and the clause is read in that sense; J2-312 itself does not say 守命 (the verses J2-320-326 do). This palace scoping is disclosed as a reading ('được đọc theo nghĩa ấy'), so it is acceptable, but it is an interpretive step rather than an explicit source condition."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi weakens the Liêm Trinh female-chart verse (J2-226-232: 廉貞貪破曲相逢，陀火交加極賤庸，定主刑夫並克子，只好偏房娼婢容) to 'cực hèn, hình chồng khắc con': it drops the closing clause 只好偏房娼婢容 (only fit to be a concubine, courtesan or maid) and the certainty marker 定主. The parallel Thiên Tướng female verse is rendered in full ('chỉ làm thiếp hay hầu'), so the omission is selective and softens an unfavourable reading contrary to Rule E / OD-INTERP-02."
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi enumerates 'những lời bất lợi riêng' of Liêm Trinh that may apply to Mệnh at Tý/Ngọ, but omits the unconditional adverse character description in the Liêm Trinh opening prose (J2-218-219: 性硬浮蕩，好忿爭, with the star's nature 次桃花、囚星). This statement has no seat condition and so bears on every chart this record matches; it is also the most natural referent of the 'ác' being mitigated. Showing the favourable mitigation while leaving out the one unconditioned unfavourable reading of the co-host is an omission under Rule E."
+        },
+        {
+          "severity": "LOW",
+          "text": "The favourable Liêm Trinh readings listed ('nhập miếu thì võ chức quý', and implicitly 入廟逢化祿…旺夫益子 not shown) are introduced right after the Tý/Ngọ-applicable adverse list without noting that Liêm Trinh is 和平, not 入廟, at Tý/Ngọ; a reader may take 'nhập miếu thì võ chức quý' as applicable to this placement."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'cung nhàn' (閑宮) is used without explanation; a general reader may not know the term. Classical term is meaningfully kept, so this is acceptable."
+        },
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned; no internal or technical vocabulary (ids, encoding terms) appears in publicContent. relationNoticeVi is long and dense but readable."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In J2-218-219 the sentence 此星最喜天相同宮能化其惡 directly follows 僧道加吉拱，有師號 at the end of the female/monastic clauses. It is most naturally read as a general statement (new subject 此星), but its scope is not entirely unambiguous; the record does not note this."
+        },
+        {
+          "severity": "INFO",
+          "text": "The differing seat-table grades (Thiên Tướng 入廟 with 丁己癸甲 vs Liêm Trinh 和平 with 丁己甲) are shown side by side neutrally. cautionVi correctly states that the source does not define the 'ác', the degree of mitigation, or whether Liêm Trinh's adverse readings cease to apply."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health and longevity wording ('thương tật', 'không được chết yên lành', 'chủ tàn tật') and kin wording ('hình chồng khắc con', 'không có người thân') are attributed to the book and framed as classical statements; cautionVi states the text is traditional symbolism and not a prediction about the reader. No certain medical, mortality or fertility prediction is made."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi names Tử Vi Đẩu Số Toàn Thư, the iztro electronic transcription, quyển 2, the Thiên Tướng opening prose and the corresponding Liêm Trinh sentence; the notice attributes each further reading to its table, prose or verse. sourceDisclosureVi discloses in one sentence that the transcription is not collated with the original woodblock edition. Source authentication and rights remain UNRESOLVED and are not claimed. Quotation is limited to one short clause; the rest is paraphrase."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The core reading (Thiên Tướng mitigates Liêm Trinh's 'ác' when they share the Mệnh palace, only at Tý/Ngọ) is faithful to J2-312 and J2-219, with correct favourable polarity, a disclosed same-palace interpretation, no invented conditions and an appropriate caution. The relation notice, however, fails polarity preservation: it truncates the Liêm Trinh female-chart verse (dropping 只好偏房娼婢容 and the certainty 定主) while rendering the parallel Thiên Tướng verse in full, and it omits the unconditional adverse Liêm Trinh character reading 性硬浮蕩，好忿爭 that applies to every matching chart. Other dimensions pass with low-severity notes.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) under profile claude-opus-editorial, with no access to the authoring conversation. Inputs read: bundle.json (sha256 d2d3c1ee1882e8dfd22d5905c7e3bf5a8f4a2d072760ace9f0f69a375e5b0a5f) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624) in the review directory; nothing else was opened, listed or searched (no repository files, no git, no web). The only other tool call was a shell command to read the current UTC time. API request ids are not visible inside this session; the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -63,12 +63,31 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-domain-rulings-p1/relation-rulings.json',
         'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
         // Pha Quan x Menh wave units: editorial candidates plus the Wave1 source packets/conventions the executor loads.
+        'docs/knowledge/research/v3-m3-menh-cu-mon-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thien-tuong-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-vu-khuc-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json',
         'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md',
         'docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json',
         'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
+        'docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thai-am-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json',
+        'docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave2b-units/conventions.local.json',
+        'docs/knowledge/research/v3-m3-menh-wave2b-units/SOURCE_EVIDENCE.md',
+        'docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave2c-units/conventions.local.json',
+        'docs/knowledge/research/v3-m3-menh-wave2c-units/SOURCE_EVIDENCE.md',
+        'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/migration-inventory.json',
+        'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json',
+        'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json',
+        'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json',
         'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
         'docs/knowledge/research/contextual-stars-v2/SPECS.json'
     ];
@@ -114,6 +133,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-domain-rulings-p1/P2_RULINGS.md',
         'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md'
     ]) assert(included(target), `missing from build context: ${target}`);
+    // Every exact research input the V3 COPY lines name (wave cohorts and pinned wave sources) must survive .dockerignore,
+    // while sibling builders/validators in those packets stay excluded.
+    for (const target of v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-'))) assert(included(target), `missing from build context: ${target}`);
+    for (const dir of [...new Set(v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-')).map(p => p.slice(0, p.lastIndexOf('/'))))])
+        for (const sibling of ['build-units.mjs', 'validate-editorial-cohort.mjs', 'README.md']) if (!v3Inputs.includes(`${dir}/${sibling}`)) assert(!included(`${dir}/${sibling}`), `unexpected build-context input: ${dir}/${sibling}`);
     for (const target of [
         ...['build.mjs','observe.mjs','witnesses.authored.json','image.png'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}`),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',

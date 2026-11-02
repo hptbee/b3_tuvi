@@ -1,0 +1,106 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
+  "reviewedDigest": "720885aaafdaeca87d4a83ed50d2248f4446772f8cc997ab28de85bba7ae6950",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T14:35:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi renders J2-183 會貪遇火化吉為上格 as 'hội Tham Lang, gặp Hỏa Tinh thì là thượng cách' and drops 化吉 ('hóa cát', the combination turning auspicious). The grade is kept, so the meaning is close, but the wording is not complete."
+        },
+        {
+          "severity": "LOW",
+          "text": "The clause 最喜甲己生人福厚 does not itself say 守命. The paragraph reads it as Vũ Khúc thủ Mệnh. sourceExplanationVi discloses this as a reading of the opening prose ('lời trên được đọc theo nghĩa ấy'), and that reading is conventional for the opening prose of a quyển 2 star section. Recorded for transparency."
+        },
+        {
+          "severity": "INFO",
+          "text": "The core gloss ('hợp nhất với người sinh năm Giáp hoặc năm Kỷ, người ấy phúc dày') is faithful to 最喜甲己生人福厚. The Hán-Việt quotation is short and is not a lengthy copy."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions are kept exactly as the source states them: Vũ Khúc in Mệnh and birth stem Giáp or Kỷ. The text says the clause carries no branch, brightness or co-host condition, and that the next clause (入廟與昌曲同行) has its own separate condition. This matches the comma structure of J2-183. No condition is invented."
+        },
+        {
+          "severity": "INFO",
+          "text": "Female charts: the reading is withheld as a conclusion because of the contradicts relation to J2-195. This matches the frozen relation (LIVE_PEER on female charts only). 'Theo âm lịch' for the year stem is a standard convention. The text does not say whether the year boundary is set by Lập Xuân or by lunar New Year, which may differ between schools."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unit is favourable (福厚, 'phúc dày') at its source strength, neither amplified nor softened. The adverse readings in the notice (phá nhà bại tổ; cô đơn, hình chồng khắc con, không chính đính; hao phá, yểu thọ hoặc hung vong) are given at full strength without euphemism, as OD-INTERP-02 requires."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "attributionVi includes 'iztro', the name of a software transcription library. Ordinary readers will not recognise it as an identifier. It is acceptable as provenance, but it is close to technical vocabulary."
+        },
+        {
+          "severity": "LOW",
+          "text": "'lời trên được đọc theo nghĩa ấy' is slightly stiff. The rest of the Vietnamese is natural and accurate, and it keeps the classical terms (thủ Mệnh, nhập miếu, hãm địa, thượng cách/trung cách, hạ cục, hình chồng khắc con)."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi lists related readings as 'Lời tốt' and 'Lời bất lợi' but leaves out two favourable verses of the same section that bear on the same charts. Male verse J2-191 (武曲守命化為權，吉曜來臨福壽全，誌氣崢嶸多出眾) is missing; only the second male verse (J2-192) is summarised. Female verse J2-194 (女人武曲命中逢，天府加之誌氣雄，左右祿存相逢聚，富貴雙全美無窮) is also missing. Both unfavourable verse lines are included, and the notice describes the female verse block only as 'có lời ngược chiều'. A reader of a female chart is therefore not told that the same verse block also gives a favourable reading, under Thiên Phủ, Tả Phù/Hữu Bật and Lộc Tồn. The list is selective in the unfavourable direction (Rule E; Rule H: preserve source disputes)."
+        },
+        {
+          "severity": "LOW",
+          "text": "Male charts: a Giáp- or Kỷ-born chart may also meet the prose condition (陷地, 更遇廉貞破軍羊忌空劫沖破 → 下局，破家敗祖) or the condition of verse J2-192 (耗殺沖破 → 財多畢竟空). The notice says each reading has its own conditions and that this reading does not override them. It states that the source gives no precedence only for female charts, not for these possible co-applicable male-chart cases."
+        },
+        {
+          "severity": "INFO",
+          "text": "The seat table (J2-184-189) contains stem-specific favourable patterns that include Giáp and Kỷ (Dần/Thân: 丁己甲庚; Tý/Ngọ: 丁己庚; Thìn/Tuất: 甲乙). The notice acknowledges them in general terms as considered separately and not yet released. That is acceptable."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi says 'phúc dày' is symbolic and traditional, that its domain and degree are not stated, and that it is not a prediction about the reader's life, health or fate. The longevity wording (yểu thọ, hung vong) is attributed to the verse and is not a prediction. No scientific or certain claims are made."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution names Tử Vi Đẩu Số Toàn Thư, quyển 2, the Vũ Khúc section and the opening prose, which matches J2-182/J2-183. sourceDisclosureVi discloses in one short sentence that the source is unauthenticated. Source authentication and rights are recorded as UNRESOLVED and not claimed. The text paraphrases and quotes only briefly."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The core reading is faithful: 最喜甲己生人福厚 is rendered with its exact conditions (Vũ Khúc in Mệnh, birth stem Giáp/Kỷ), favourable polarity and symbolic caution. The female-chart restriction matches the frozen contradicts relation. Attribution and the unauthenticated-source disclosure are correct. One MEDIUM finding fails disputes_and_gaps. The relation notice's list of favourable and unfavourable readings leaves out two favourable verses of the same section: male verse J2-191 (福壽全) and female verse J2-194 (富貴雙全). It also describes the female verse block only as contrary, so the context it gives the reader leans unfavourable. The remaining findings are LOW or INFO.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) with no access to the authoring conversation or the revision rationale. It read exactly two files: bundle.json (sha256 338692e5746b90883d27e810554cb1f0c353d80350c2ef55192591c50e65387d) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory supplied by the parent session. It opened, listed and searched no other file, repository path, git history or web resource. Its only other tool call obtained the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

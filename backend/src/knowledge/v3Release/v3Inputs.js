@@ -3,12 +3,25 @@ import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex} from '../stars/starContent.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
- units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json',
- waveCohort:'docs/knowledge/research/v3-m3-menh-pha-quan-editorial/candidates.authored.json',
- waveUnits:'docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json'});
-// Exact LF bytes. The wave units file hash is the same pin the private Wave 1 registry verifies (wave1-registry-pins.v1.json),
-// so the published definition and the executed unit are read from one byte-identical source.
-export const V3_WAVE_PINS=Object.freeze({cohort:'700c6b5a34ef19025e1da147e9964bcfee927eb2e81b1c4a64731cd3456c5f79',units:'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda'});
+ units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
+const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
+// One frozen editorial cohort per star, in WAVE_UNIT_IDS order. Exact LF bytes. Each units file hash is the same pin the
+// private wave registry verifies (wave1-registry-pins.v1.json), so the published definition and the executed unit are read
+// from one byte-identical source. A cohort file is never edited: later wording is a revisions/REVISIONS-<n>.json successor.
+const cohortOf=(cohort,cohortSha256,units,unitsSha256,unitIds)=>Object.freeze({cohort,cohortSha256,units,unitsSha256,unitIds:Object.freeze(unitIds)});
+export const V3_WAVE_COHORTS=Object.freeze([
+ cohortOf(`${R}v3-m3-menh-pha-quan-editorial/candidates.authored.json`,'700c6b5a34ef19025e1da147e9964bcfee927eb2e81b1c4a64731cd3456c5f79',
+  W1A,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(0,6)),
+ cohortOf(`${R}v3-m3-menh-vu-khuc-editorial/candidates.authored.json`,'1debf6097a3ec8af62e3e6bdf5e88d708a844a60827dc324d22a556575ec082c',
+  W1A,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(6,8)),
+ cohortOf(`${R}v3-m3-menh-cu-mon-editorial/candidates.authored.json`,'986f80f457c68da929df4cb671b64de843ba0de79f3c2ef194277a80a38f3bb7',
+  W1B,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(8,11)),
+ cohortOf(`${R}v3-m3-menh-thien-tuong-editorial/candidates.authored.json`,'131563a3a3dccbeac119b59a61e6cee2397d18cb7c1e277b2c2efee9b25fa364',
+  W1B,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(11,12)),
+ cohortOf(`${R}v3-m3-menh-liem-trinh-editorial/candidates.authored.json`,'223e7018fd7cc07b932886fb77f14d7a0f4acd70143f291ce41b12010bfc6193',
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(12,13)),
+ cohortOf(`${R}v3-m3-menh-thai-am-editorial/candidates.authored.json`,'8f5c07c2df4d329614c2029e1ec13be987e4da702def156faec3a80b72f37233',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(13,15))]);
 const semanticUnit=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 const lfRead=(read,p)=>{const t=read(p);return typeof t==='string'?t.replaceAll('\r\n','\n'):null;};
 function verifySpan(read,ref){
@@ -18,16 +31,20 @@ function verifySpan(read,ref){
  else throw Error();return ref;
 }
 const namedStars=(n,out=new Set())=>{if(Array.isArray(n))n.forEach(x=>namedStars(x,out));else if(n&&typeof n==='object'){if(typeof n.starId==='string')out.add(n.starId);if(Array.isArray(n.starIds))n.starIds.forEach(s=>out.add(s));Object.values(n).forEach(v=>{if(v&&typeof v==='object')namedStars(v,out);});}return out;};
-/** Records for released-candidate M3 Wave 1a units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
+/** Records for released-candidate M3 Mệnh wave units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
 export function deriveWaveRecords(read){
- const cohortText=lfRead(read,V3_SOURCE_PATHS.waveCohort),unitsText=lfRead(read,V3_SOURCE_PATHS.waveUnits);
- if(sha256Hex(cohortText)!==V3_WAVE_PINS.cohort||sha256Hex(unitsText)!==V3_WAVE_PINS.units)throw Error();
+ if(V3_WAVE_COHORTS.flatMap(c=>c.unitIds).join('\n')!==WAVE_UNIT_IDS.join('\n'))throw Error();
+ return V3_WAVE_COHORTS.flatMap(pin=>cohortRecords(read,pin));
+}
+function cohortRecords(read,pin){
+ const cohortText=lfRead(read,pin.cohort),unitsText=lfRead(read,pin.units);
+ if(sha256Hex(cohortText)!==pin.cohortSha256||sha256Hex(unitsText)!==pin.unitsSha256)throw Error();
  const cohort=parseStrictJson(cohortText),units=parseStrictJson(unitsText);
  if(!exact(cohort,['schema','cohortId','about','author','unitsRef','sources','candidates'])||cohort.schema!=='b3.v3-wave-editorial-candidates/1'
-  ||cohort.unitsRef?.path!==V3_SOURCE_PATHS.waveUnits||cohort.unitsRef?.sha256!==V3_WAVE_PINS.units||!Array.isArray(cohort.candidates)||cohort.candidates.length!==WAVE_UNIT_IDS.length
+  ||cohort.unitsRef?.path!==pin.units||cohort.unitsRef?.sha256!==pin.unitsSha256||!Array.isArray(cohort.candidates)||cohort.candidates.length!==pin.unitIds.length
   ||!Array.isArray(cohort.sources)||new Set(cohort.sources.map(s=>s?.id)).size!==cohort.sources.length)throw Error();
  const sources=new Map(cohort.sources.map(s=>[s.id,verifySpan(read,s)]));
- return WAVE_UNIT_IDS.map((id,i)=>{
+ return pin.unitIds.map((id,i)=>{
   const c=cohort.candidates[i],found=units.units.filter(u=>u.unitId===id);if(found.length!==1)throw Error();const u=found[0];
   if(!exact(c,['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
    ||u.encodeStatus!=='READY'||u.blockers.length||u.status?.sourceAuthentication!=='UNRESOLVED'||u.status?.rights!=='UNRESOLVED'
@@ -39,7 +56,7 @@ export function deriveWaveRecords(read){
   const refs=[...new Set(c.sentenceMap.flatMap(m=>m.sourceIds))].sort().map(s=>sources.get(s));
   // The clause's own line must be cited exactly, and the frozen units file itself.
   if(!refs.some(r=>r.path===u.locator.path&&r.startLine===u.locator.line&&r.endLine===u.locator.line&&r.sha256===u.locator.lfLineSha256&&r.original.includes(u.clause))
-   ||!refs.some(r=>r.path===V3_SOURCE_PATHS.waveUnits&&r.sha256===V3_WAVE_PINS.units))throw Error();
+   ||!refs.some(r=>r.path===pin.units&&r.sha256===pin.unitsSha256))throw Error();
   const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:u.clause,clauseSha256:sha256Hex(u.clause),anchors:c.anchors,
    condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
    attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,nature:u.nature},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',

@@ -47,16 +47,21 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    executor??=executorFactory(root);
+    // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
+    // once) instead of re-loading every pinned wave source on each request.
+    if(!executor){try{executor=executorFactory(root);}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
      try{actual=executor(chart,unitId,conversion.calendar.certainty);}catch{actual=null;}
      // CONTESTED or convention-dependent results require an independently reviewed typed
      // disclosure contract; the current records authorize only unconditional APPLIES.
-     if(actual&&actual.unitId===unitId&&actual.result==='APPLIES'&&Array.isArray(actual.conventions)&&!actual.conventions.length)
+     // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
+     // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
+     const conventionFree=actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
+     if(conventionFree&&actual.result==='APPLIES')
       items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
-     else if(!(actual&&actual.unitId===unitId&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
+     else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
     }
     if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
     const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024)return response('not_evaluable',selection);

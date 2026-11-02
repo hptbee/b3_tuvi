@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM",
+  "reviewedDigest": "95db07a828f5e4122c03866859be125500d7bcb44b1ac668d229fefe2f211b1d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:08:37Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The headline paragraph renders J2-312 天相又能化廉貞之惡 as 'Thiên Tướng lại có thể hóa giải cái ác của Liêm Trinh' and J2-219 此星最喜天相同宮能化其惡 as 'Liêm Trinh ưa nhất là Thiên Tướng cùng cung, hóa được cái ác của nó'. Both are accurate and short. The sourceExplanationVi paraphrase of the preceding J2-312 clauses (巧藝; 傷刑不善終 as 'thương tật, hình phạt, không được chết yên lành') is faithful. The seat-table facts (J2-314 子午入廟 丁己癸甲 財官格; J2-220 子午和平 丁己甲 財官格) are quoted correctly.",
+          "locator": "paragraphs[0]; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relationNoticeVi gives the Liêm Trinh opening prose (J2-219) only as temperament (性硬浮蕩，好忿爭). It leaves out the physical description in the same sentence (身長體壯，眼露神光，眉毛中大克骨亦露), and the Thiên Tướng male verse 1 summary leaves out its closing clause 三合相逢福不輕. Neither omission changes polarity: the first is neutral description, the second is a favourable clause whose core meaning is already given.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition requires Thiên Tướng and Liêm Trinh both in Mệnh, which matches the encoded and-condition. The text says openly that the same-palace reading comes from J2-219 (同宮) and not from the J2-312 sentence, which does not say how the two stars meet. It also states that the two stars share a palace only at Tý or Ngọ, which J2-314 (與廉貞同度) and J2-220 (與天相同度) support. exclusionVi says correctly that the clause has no exclusion and no stem, sex, brightness or Tứ Hóa condition. No condition is invented, and the conditions of the preceding 武破羊陀/火鈴巨機 clauses are explicitly not transferred.",
+          "locator": "conditionVi; exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text keeps the brightness scoping right. Readings for Liêm Trinh 入廟 (武職貴; female 入廟逢化祿 ... 旺夫益子) are correctly marked as not applying at Tý/Ngọ, where J2-220 grades Liêm Trinh 和平. The 六丙 子午 reading (橫發橫破不耐久) and the 擎羊同 reading are correctly marked as possibly applying.",
+          "locator": "relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Some J2-219 clauses are left out of the possibly-applicable list: 逢昌曲七殺立武功 and 破軍火鈴同，狗悻狼心. Under standard placement, when Liêm Trinh and Thiên Tướng are at Tý/Ngọ, Thất Sát is at Dần/Thân (outside the tam phương) and Phá Quân is in the opposite palace, not the same one. Leaving them out is consistent with reading 同 as same palace, as the notice does for 擎羊. It is noted only for completeness.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable valence is disclosed as B3's reading ('Sách không gọi thẳng đây là cát hay hung; ở đây lời này được đọc là lời tốt'). Its strength is not amplified: 能 is 'có thể', and the extent of the mitigation is stated as unspecified. Severe unfavourable readings are kept at full strength with no euphemism: 不善終, 主殘疾, 定主刑夫並克子, 極賤庸, 只好偏房娼婢容, 孤刑克害六親無. The text states explicitly that this clause does not replace or weaken them.",
+          "locator": "paragraphs[0]; cautionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "For the Liêm Trinh male verse 2, the notice renders 縱有財官也不美 but leaves out the closing line 平生何以得從容 ('cả đời sao được thong dong'). This slightly understates an unfavourable reading. The main adverse judgement is still present, so the polarity is not changed.",
+          "locator": "relationNoticeVi (bài phú cho nam mệnh ... cung nhàn)"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned, and no internal or technical vocabulary is exposed. Classical terms are kept where they carry meaning: miếu địa, bình hòa, cách tài quan, xung phá, củng chiếu, vượng phu ích tử, Tam công, tể tướng. Source wording is quoted where its certainty matters ('định chủ', 'truân cát'). The Sino-Vietnamese transliteration of the key clause, followed by a gloss, is appropriate.",
+          "locator": "all fields"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi is very long, a single block covering both Liêm Trinh and Thiên Tướng readings, which reduces readability. The content is accurate. This is a presentation observation only, not a fidelity defect.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open questions are disclosed neutrally and are not presented as settled: what 'cái ác' of Liêm Trinh means; how far the mitigation goes; whether the Liêm Trinh general and conditional unfavourable readings are covered by it; whether J2-219's sentence is scoped to the immediately preceding 僧道 clause ('cách hiểu này chưa thống nhất'); and the two readings of 屯吉. The relation to the J2-219 peer is described as the same source, not as corroboration, which is consistent with the definition (SAME_FAMILY).",
+          "locator": "cautionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi says the J2-219 sentence follows 'lời về người tu hành' but does not state that clause's content (僧道加吉拱，有師號: a monastic person with auspicious stars converging gains a master's title), and the relation notice does not list it either. It is a favourable conditional reading in the same section. Since its existence is acknowledged, this is a minor completeness gap, not an omission that misleads.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the sources, and nothing is presented as scientific fact. The text states the reading is 'nhận định truyền thống mang tính biểu tượng, không phải lời dự đoán về tính cách hay số phận của người có lá số'. The health, longevity and kin readings (不善終, 殘疾, 刑夫克子, 六親無) are framed as what the book writes, not as certain predictions about the reader. The only non-source statement, that the two stars share a palace only at Tý/Ngọ, is a placement fact supported by J2-314/J2-220 and is labelled 'Theo cách an sao'.",
+          "locator": "cautionVi; conditionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution is correct: Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, quyển 2, Thiên Tướng section opening prose, with the corresponding Liêm Trinh sentence. This matches J2-312 and J2-219. The disclosure 'bản chép nguồn chưa được đối chiếu với bản khắc gốc' records source authentication as unresolved without claiming it. Nothing is copied at length; quotation is limited to one short clause. Rights status stays UNRESOLVED and is not claimed in the content.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The public text renders the J2-312 mitigation clause and its J2-219 same-palace counterpart faithfully. It keeps the co-host condition (both stars in Mệnh, only at Tý/Ngọ), discloses the favourable valence as a B3 reading, and does not amplify its strength. The 僧道-scope dispute and the unknown extent of the mitigation are disclosed as open. Adjacent favourable and unfavourable readings from both star sections are acknowledged at full strength without euphemism and explicitly not weakened. Only LOW observations remain: small clause-level omissions (physical description, 三合相逢福不輕, 平生何以得從容, the 僧道有師號 content) and the length of the relation notice.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5) under profile claude-opus-editorial, with no access to the authoring conversation or the redacted revision rationale. Files read: bundle.json (sha256 2a0abd288786df57a45c18e6ecd8e3d2ac8e23b2a79aef1f44a37d2c699ed9f4) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory; nothing else was opened, listed or searched (no repository files, no git, no web). The only shell command run obtained the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

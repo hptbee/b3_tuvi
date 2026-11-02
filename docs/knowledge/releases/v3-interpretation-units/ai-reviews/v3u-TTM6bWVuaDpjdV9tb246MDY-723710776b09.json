@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDY",
+  "reviewedDigest": "723710776b0994cc96a361b1b5e1bce24410202f671a350e9d296fa7d6427fa3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:05:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph renders J2-292 clause 六甲生人居卯宮雖入廟，與擎羊同度破局平常論 accurately: Giáp births, Cự Môn holding Mệnh at Mão, in temple seat, but sharing the palace with Kình Dương, so the pattern is broken and judged ordinary. Only this one clause is transliterated; all other material is paraphrased, so nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The structural statements in conditionVi are correct: J2-295 (卯酉宮入廟，與天機同度) supports Cự Môn always co-hosting with Thiên Cơ at Mão. The claim that Kình Dương always sits at Mão for Giáp births is standard placement (Lộc Tồn at Dần, Kình Dương one palace ahead) but is not itself in the cited spans; it is framed as 'theo cách an sao', i.e. an editorial structural note, which is acceptable.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Relation notice renders 身命居子午宮 as 'Thân và Mệnh cùng ở Tý, Ngọ', choosing the same-palace reading; the source could also be read as Thân/Mệnh positioned at Tý or Ngọ without requiring the same palace. This passage does not apply to a Mão Mệnh, so the effect on this record is minor.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All four source-stated conditions are kept exactly (Cự Môn in Mệnh; Mệnh at Mão; birth stem Giáp; Kình Dương in the same palace) and match the encoded condition tree. 雖入廟 is correctly treated as concessive rather than an extra predicate. No sex, brightness or Tứ Hóa condition is invented, and exclusionVi correctly states that none is given.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Polarity is unfavourable and the strength is kept at the source level (破局平常論): the good of the temple seat is reduced to ordinary, neither amplified into calamity nor softened. Adverse readings in the relation notice (若不夭折，男盜女娼; 傷夫克子; 極淫; 多有瑕玷; 淫娼; 壽夭或兇亡; 唇齒有傷) are rendered at full strength without euphemism, alongside the favourable ones (財官格, 福厚, 官高極品, 壽更長).",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "cautionVi says the reading is placed 'ở mức thường' and then that 'sách không nói về mặt nào hay mức độ'. The intended meaning (the book does not say which aspect is broken or by how much) is recoverable, but placed directly after the statement of the ordinary grade the phrase 'mức độ' can read as self-contradictory.",
+          "locator": "publicContent.cautionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Otherwise the Vietnamese is natural and correctly toned, keeps the classical terms (miếu địa, phá cục, đồng độ, tài quan, thạch trung ẩn ngọc, hóa ám, sát tinh), and contains no internal or technical vocabulary beyond the edition name in the attribution.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open reading of the male verse 巨門守命遇擎羊，火鈴逢之事不祥 (Kình Dương alone vs. Kình Dương plus Hỏa/Linh) is shown neutrally, its male-only scope is stated, and its consequence for this chart under the first reading is spelled out. The seat-table Mão line is correctly flagged as covering other stems only.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The male verse 此星化暗不宜逢，更會殺星愈肆兇…若然入廟可和平 is listed, but the notice does not point out that it plausibly bears on this very chart for male natives (Kình Dương is a sát tinh and is always present; Mão is a temple seat, so the 可和平 mitigation may apply). Likewise the female verse 旺地多生吉 may bear on a temple seat. The material is acknowledged, so this is not an omission, only an unhighlighted applicability.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "喜左右祿存六癸六辛生人，命坐子卯合局 is paraphrased with a comma that leaves open whether Tả Phù/Hữu Bật/Lộc Tồn is a stem-independent preference (which could touch a Giáp-Mão chart through Tả/Hữu) or part of the Quý/Tân pattern. The source structure is preserved rather than resolved, but the ambiguity is not named. The prose lines for Thìn/Tuất (Canh/Đinh) and Tý/Ngọ (Bính/Mậu 孤寡夭折) are not itemised; they do not bear on a Mão Mệnh and are covered by the generic 'Cùng mục còn có nhiều lời khác' sentence.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the sources. cautionVi explicitly says this is a traditional expression and not a prediction about the reader's life or fate. Longevity, health and family wordings in the relation notice (yểu chiết, thọ yểu, hung vong, môi răng có thương tích, hại chồng khắc con) are attributed as what the book says and are not turned into a certain medical, mortality or fertility prediction.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Cự Môn section opening prose) matches citation J2-292. The source-authentication disclosure is present and does not claim the source is authenticated; no rights clearance is claimed. Both statuses are recorded as UNRESOLVED. No no-reproduction constraint is documented in the bundle; quotation is limited to the single clause under review.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders J2-292 (Giáp births, Cự Môn in Mệnh at Mão with Kình Dương: pattern broken, judged ordinary) with all four source conditions kept exactly, no invented predicate, and unfavourable polarity at the source's moderate strength. The relation notice acknowledges the favourable and unfavourable readings of the same section, including the disputed male verse on Kình Dương, at full strength without euphemism, and the caution blocks any personal prediction. Only LOW findings remain: a slightly confusing 'mức độ' phrase in cautionVi, unhighlighted applicability of the male 化暗/殺星 verse and female 旺地 verse, and unnamed parsing ambiguities in two non-applicable prose passages.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation or the redacted revision rationale. Files read: bundle.json (sha256 322efc4c9dcc5a5da087878f2279f5e1c95b2031b3de676860539b27a778413e) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory; nothing else was opened, listed or searched (no repository files, no git, no web). The only other tool call was a shell command to read the current UTC time. API request ids are not visible inside this session; the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

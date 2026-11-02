@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDQ",
+  "reviewedDigest": "a7323a3fff85e1c48bac0f24064d35c481b4c248e6b25e99920491f7c24eeac4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:02:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph quotes J2-292 clause 六庚六丁生人，辰戌安命卻不富貴 in correct Hán-Việt (lục Canh lục Đinh sinh nhân, Thìn Tuất an Mệnh khước bất phú quý) and paraphrases it accurately as 'thì lại không giàu sang'. The clause does not itself name Cự Môn; reading it as Cự Môn thủ Mệnh rests on its position in the Cự Môn section (J2-291 heading, J2-292 prose), which sourceExplanationVi states openly."
+        },
+        {
+          "severity": "INFO",
+          "text": "The relation notice's paraphrases of J2-292, J2-293, J2-294-299 (Thìn/Tuất row 辰戌宮和平，癸辛生人主貴，丁生人困), J2-300-303 and J2-304-306 check out against the originals. Nothing is invented and nothing is copied at length. The two cited research files (W1B-EVIDENCE, W1B-UNITS) are given only as hashes and are not in the bundle, so they could not be checked. The review did not depend on them."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi keeps exactly the three conditions the source states: Cự Môn in Mệnh, Mệnh at Thìn or Tuất, and lunar birth stem Canh or Đinh. It adds no sex, brightness, Tứ Hóa or companion-star condition, and exclusionVi correctly says that none is stated. The encoded condition (star_present cu_mon/menh, branch [5,11], birth_stem [Canh, Đinh], exclusion null) matches. That branch ids 5 and 11 mean Thìn and Tuất assumes 1-based indexing from Tý; the bundle does not define the convention, so this could not be verified here."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable polarity and its strength match the source: 卻不富貴 is rendered as 'lại không giàu sang' and 'không thuận lợi về của cải và địa vị'. It is neither softened nor amplified into poverty. Harsh peer readings stay at full strength: 若不夭折，男盜女娼; 傷夫克子; 丁人遇極淫; 壽夭或兇亡."
+        },
+        {
+          "severity": "LOW",
+          "text": "In the relation notice, the female verse 巨門命陷主淫娼 is rendered only as 'chủ dâm', which drops 娼 (kỹ nữ / xướng). The line 相貌清奇多近寵 is omitted. This is a slight weakening, but it sits in context for the hãm seat, not the Thìn/Tuất 和平 seat this unit covers, and the reading's harshness is otherwise kept ('hầu thiếp', 'thọ yểu hoặc gặp hung vong')."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms are kept and glossed where useful: thủ Mệnh, khước (lại), bình hòa, thạch trung ẩn ngọc, hãm địa, nhập miếu, yểu chiết, sát tinh. The gloss of 'lục Canh, lục Đinh' as the Canh and Đinh years of the 60-year cycle is correct."
+        },
+        {
+          "severity": "LOW",
+          "text": "attributionVi carries the token '(iztro)' and the relation notice uses the editorial label 'Bảng các cung'. These are mildly technical for a general reader, but they identify the source witness and are not internal workflow vocabulary."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The same-chart readings are acknowledged with their polarity and conditions. These are the Thìn/Tuất table row (Quý/Tân chủ quý; Đinh khốn, noted as running the same unfavourable direction for Đinh), the general prose temperament, the male verses on hóa ám/sát tinh and on Kình Dương/Hỏa/Linh, and the female prose and verses. The notice says these are judged separately and that this reading neither lightens nor replaces them. No source disagreement is presented as settled. The table row's silence on Canh is not a contradiction."
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice leaves out the J2-292 physical description 入廟身長肥胖敦厚清秀，不入廟五短瘦小. Thìn/Tuất is graded 和平 (not 入廟), so the 不入廟 branch bears on these charts. sourceExplanationVi only says the section describes 'hình dáng'. For non-applicable seats it also omits the J2-292 prose clauses 子午宮安命，丙戊生人孤寡夭折 and 六甲生人居卯宮…破局平常論, while listing favourable Tý/Ngọ male-verse items. These are covered only by the general statement that other readings with their own conditions exist."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every claim is framed as what the book says ('Toàn Thư chép', 'Theo sách', 'Bài phú … viết'). cautionVi says explicitly that this is not a prediction about the chart holder's assets, status or fate, and that the book gives no degree or timing. The longevity and health symbolism in the notice (yểu chiết, thọ yểu, môi răng có thương tích) is attributed and is not turned into a certain prediction about the reader."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, juan 2, Cự Môn section, opening prose matches the J2-292 locator. sourceDisclosureVi states that the transcription has not been checked against the original woodblock edition. The definition keeps sourceAuthentication and rights UNRESOLVED and claims neither. No documented rights constraint bars the short classical quotation."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reader-facing text renders J2-292 六庚六丁生人，辰戌安命卻不富貴 faithfully as an unfavourable wealth/status reading. It keeps exactly the three source conditions (Cự Môn in Mệnh, Thìn/Tuất, Canh/Đinh stem) and invents no others. The relation notice acknowledges the same-chart table row (Đinh khốn, Quý/Tân chủ quý) and the section's other favourable and unfavourable readings without euphemism, and none of them is turned into a certain prediction. Attribution and the unauthenticated-source disclosure are correct. Only LOW findings remain: a slight compression of the female hãm verse (淫娼 → 'chủ dâm'), the omitted 不入廟五短瘦小 physical description and some non-applicable-seat prose clauses, and the mildly technical labels '(iztro)' and 'Bảng các cung'.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation or the authoring files. Files read: bundle.json (sha256 fcf56f4ad422be390954753c9ee25f6f6c0369c6575b7678d6231b0fd33b6022) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory v3u-TTM6bWVuaDpjdV9tb246MDQ-a7323a3fff85 under the session scratchpad. Nothing else was opened, listed or searched: no repository files, no git, no web. The only other commands were a sha256sum and byte count of those two files and a UTC clock read. API request ids are not visible inside this session; the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

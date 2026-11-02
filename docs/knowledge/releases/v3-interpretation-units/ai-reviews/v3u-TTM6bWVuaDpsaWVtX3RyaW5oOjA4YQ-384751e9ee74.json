@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA4YQ",
+  "reviewedDigest": "384751e9ee74d712eb522406e1ba543977cca8128bd64b948b83c85f0e761a48",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T18:09:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph quotes the clause 六甲生人命坐寅申者上格 in Hán-Việt and renders it accurately (Giáp-year births, Liêm Trinh seated in Mệnh at Dần or Thân, thượng cách). The quotation is a single short clause, not a lengthy copy. The sourceExplanationVi correctly discloses the immediately following 丁己生人次之 as a different-stem reading that is not used here. The seat-table summary (Dần 和平, 甲庚己 貴格; Thân 入廟, 甲庚戊 貴格, 丙生人次之) matches J2-220-225.",
+          "locator": "paragraphs[0]; sourceExplanationVi; relationNoticeVi sentence 1"
+        },
+        {
+          "severity": "LOW",
+          "text": "In relationNoticeVi, the male verse line 腰足災殘難脫厄 is rendered only as 'eo chân có tai nạn'. That drops 殘 (maiming or disability) and 難脫厄 (the calamity is hard to escape), so this health reading comes out weaker than the source. The line belongs to a peer reading for 落陷入閑宮. Liêm Trinh is 和平 at Dần and 入廟 at Thân, so that peer does not apply to the charts this record covers, and the record's own reading is unaffected. It should still be rendered at full strength when that peer is released (OD-INTERP-02).",
+          "locator": "relationNoticeVi, 'ở hãm địa, cung nhàn ... eo chân có tai nạn'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition (liem_trinh present in Mệnh; Mệnh branch Dần(3) or Thân(9); birth stem Giáp) matches the source clause exactly. Every node is marked SOURCE_STATED, and no exclusion, sex, brightness or Tứ Hóa condition was invented. conditionVi states all three conditions with an explicit 'cả ba điều sau cùng đúng'. exclusionVi correctly says that the clause states no exclusion and no sex, brightness or Tứ Hóa condition. The added note that Liêm Trinh has no co-located main star at Dần or Thân follows from star placement and agrees with the seat table, which names a co-host for every other pair of seats but not for these two. It narrows nothing.",
+          "locator": "definition.condition; conditionVi; exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Missing-evidence note: by the standard Tứ Hóa for stem Giáp, every chart this record matches also has Hóa Lộc on Liêm Trinh. The conditional peers that need 化祿 are therefore partly satisfied by the same charts: the female-chart prose 入廟逢化祿 at Thân, and 未申生人命居未申宮，化祿逢吉 for a Giáp Thân birth. relationNoticeVi lists both peers and says they are considered separately, so nothing is hidden. It does not point out this automatic co-occurrence. That is not a defect of this record's own conditions.",
+          "locator": "relationNoticeVi (female prose; 未申生人 clause)"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The record is favourable (上格), and both its polarity and its strength are kept: 'thượng cách' is preserved as the term, and nothing amplifies it into a wealth or rank promise. relationNoticeVi keeps the unfavourable readings of the section at source strength: 是非日有, 狗悻狼心 ('lòng dạ hung ác như chó sói'), 主殘疾 ('chủ tàn tật'), 命該終 ('mệnh tới lúc tận'), and the female-verse 極賤庸 / 定主刑夫並克子 / 偏房娼婢. The 'định chủ' wording is kept, and the notice states that this record neither lightens nor replaces any of them.",
+          "locator": "paragraphs[0]; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi says the book does not state clearly 'về mặt nào hay mức độ'. 上格 is itself a rank (top grade), so 'mức độ' could be read as casting doubt on the strength the source gives. The domain is indeed unstated, and the paragraph keeps 'thượng cách', so this does not materially weaken the reading.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The female-verse rendering 'đàn bà có Liêm Trinh ở Thân, Mệnh' translates 身命, meaning the Thân (body) palace and the Mệnh palace. In a record where 'Thân' is used everywhere else as the branch 申, a reader may take it as 'at branch Thân', which narrows the peer reading. Writing 'cung Thân (thân cung) hoặc Mệnh' would remove the ambiguity. The verse phrase 格局新 is also omitted from the summary (minor).",
+          "locator": "relationNoticeVi, 'Bài phú cho nữ mệnh viết đàn bà có Liêm Trinh ở Thân, Mệnh'"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned, and keeps the meaningful classical terms (thượng cách, quý cách, miếu địa, bình hòa, hãm địa, cung nhàn, phong tặng, vượng phu ích tử, hình chồng khắc con). No internal or engine vocabulary appears in the reader-facing fields. The edition label '(iztro)' in attributionVi is a transcription identifier rather than plain language, but it serves attribution.",
+          "locator": "all publicContent fields"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The tension inside the section between the prose temperament (性硬浮蕩，好忿爭) and the male verse (賦性巍巍誌氣強 ... 為官清顯姓名香) is stated neutrally, with the explicit note that the book does not say which takes precedence. Same-entry agreement with the seat table (貴格 for Giáp at Dần and at Thân) is presented as agreement in direction, not as independent corroboration, which matches the relation basis. Whether 閑宮 in the male verses covers the 和平 seat at Dần, and whether the 貪破 meetings include the opposite-palace Tham Lang (always opposite Liêm Trinh at Dần/Thân), is not resolved in the bundle. The notice lists those verses as conditional peers and does not claim they are inapplicable, so nothing open is presented as settled.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the cited spans, and nothing is presented as scientific fact. cautionVi states that 'thượng cách' is traditional, symbolic ranking language and not a prediction about the reader's status, wealth or fate. The health and longevity peers (chủ tàn tật; mệnh tới lúc tận) are attributed to the book ('sách viết', 'bài phú ... viết') with their conditions, and are not turned into certain personal predictions.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, the iztro transcription, quyển 2, mục Liêm Trinh, opening prose, which matches citation J2-219. sourceDisclosureVi discloses in one short sentence that the transcription has not been checked against an original woodblock edition (OD-REL-04), and nothing claims authentication or cleared rights. Both statuses remain UNRESOLVED in the definition and every citation. The bundle documents no no-reproduction constraint, and the single short quotation is acceptable.",
+          "locator": "attributionVi; sourceDisclosureVi; definition.sourceAuthentication/rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The reader-facing text renders 六甲生人命坐寅申者上格 faithfully, with all three source conditions (Liêm Trinh in Mệnh, Dần or Thân, Giáp birth stem), no invented condition or exclusion, and the favourable polarity at source strength. It discloses the adjacent 丁己 clause, and its relation notice acknowledges the favourable and unfavourable conditional readings of the same section, including kin, health and longevity readings at full strength, plus the unresolved temperament tension. Only LOW and INFO findings remain: a softened peer health line that does not apply to these charts, an ambiguous 'ở Thân, Mệnh' rendering of 身命, and slightly loose 'mức độ' wording in the caution.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation or the authoring process. Files read, and nothing else: (1) bundle.json, sha256 3d5aea6280b8cb7e67a27c498adc8da06e2a0bb75dd3ad7c6340eb3bcd48a93c; (2) policy.md, sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; both in the review directory v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA4YQ-384751e9ee74. No repository file, git history, web resource or other path was opened, listed or searched. The only other tool call obtained the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

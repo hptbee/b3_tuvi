@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDY",
+  "reviewedDigest": "9d916677f808f9ed757b767d24b025d2608ca1634cf914c1e334af360ce027e3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-01T17:02:30Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The paraphrase of the third male-chart verse (J2-303, 巨門守命遇擎羊，火鈴逢之事不祥) leaves out 火鈴 (Hỏa Tinh, Linh Tinh). The consequence of that omission for applicability is recorded under conditional_applicability and disputes_and_gaps."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The summary of the J2-292 prose does not mention the 入廟 body description (身長肥胖敦厚清秀), which bears on this seat because Mão is a temple seat. It is neutral or descriptive, so leaving it out does not change polarity."
+        },
+        {
+          "severity": "INFO",
+          "locator": "paragraphs",
+          "text": "The main paragraph renders 六甲生人居卯宮雖入廟，與擎羊同度破局平常論 accurately: a concessive 雖入廟, co-location with 擎羊, and the verdict 破局平常論. The quotation is one short clause in Sino-Vietnamese reading, not a long copy."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "relationNoticeVi",
+          "text": "The notice says the male-chart verse J2-303 'cũng áp dụng cho cùng lá số' because Kình Dương is always co-located, and gives its consequence ('việc không lành, người nóng vội, hay đảo điên, việc gì cũng rối') as following from 'Cự Môn thủ Mệnh gặp Kình Dương' alone. The source line is 巨門守命遇擎羊，火鈴逢之事不祥. The most natural reading of 火鈴逢之 is an added condition: when Hỏa/Linh also meet it, matters are inauspicious. The notice drops that condition and so extends an adverse reading to every Giáp-born Cự Môn Mệnh-at-Mão chart. It also does not state that the verse is limited to male charts; it only names it 'bài phú cho nam mệnh'."
+        },
+        {
+          "severity": "INFO",
+          "locator": "conditionVi",
+          "text": "The unit's own condition (Cự Môn in Mệnh, Mệnh at Mão, Giáp stem, Kình Dương in Mệnh) matches the source and the encoded condition. Treating 雖入廟 as concessive and not as a condition is correct. The structural notes are correct: for Giáp births Kình Dương sits at Mão, and at Mão Cự Môn always shares the palace with Thiên Cơ. No sex, brightness or Tứ Hóa condition is invented."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs",
+          "text": "The polarity is unfavourable and the strength is moderate: a temple-seat pattern broken and judged ordinary (平常). Both are kept without softening or amplification. Favourable and unfavourable neighbouring readings (seat table, thạch trung ẩn ngọc with its yểu chiết / 男盜女娼 branch, the female prose and verse including 傷夫克子, 極淫 and 壽夭或兇亡) are rendered at full strength without euphemism."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "all",
+          "text": "The Vietnamese is natural and correctly toned, and keeps classical terms (miếu địa, phá cục, đồng độ, thủ Mệnh, cách tài quan, hóa ám). There is no internal or technical vocabulary in the reader-facing fields."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "relationNoticeVi",
+          "text": "Whether J2-303 needs Hỏa Tinh/Linh Tinh in addition to Kình Dương (火鈴逢之) is an open reading of the classical wording. The notice presents it as settled that the verse applies to this chart, adding 'lời ấy cùng chiều bất lợi và nặng hơn lời trên'. It does not disclose the open reading. Also, the definition's relations list is empty, so this asserted applicability has no encoded relation behind it in the bundle (missing evidence)."
+        },
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "The notice does not say how this unit relates to the second male-chart verse (J2-302): 更會殺星愈肆兇 (Kình Dương is a sát tinh) against 若然入廟可和平 (Mão is a temple seat). The verse is quoted, but its possible bearing on this exact chart is not pointed out."
+        },
+        {
+          "severity": "INFO",
+          "locator": "relationNoticeVi",
+          "text": "The notice correctly says that the Mão/Dậu seat-table grades (Ất, Tân, Kỷ, Bính tài quan; Đinh, Mậu thành bại) are for other stems. It also says other seat and stem clauses exist, are conditioned separately and are not released here, and that this unit does not soften or replace them."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "relationNoticeVi",
+          "text": "'nặng hơn lời trên' is an editorial severity comparison between two sources. It is qualitative (no numeric netting) and plausible, but the source does not state it."
+        },
+        {
+          "severity": "INFO",
+          "locator": "cautionVi",
+          "text": "The caution correctly says the phrase is traditional, that the source gives no domain or degree, and that it is not a prediction about the reader. Longevity, kin and morality wording from neighbouring clauses is attributed to the book and not turned into a certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "attributionVi",
+          "text": "The attribution matches the cited spans: Toàn Thư, iztro transcription, quyển 2, Cự Môn section, opening prose. The short disclosure states that the transcription has not been checked against the original woodblock edition. Source authentication and rights remain UNRESOLVED and are not claimed. Quotation is limited to one short clause."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The unit's own reading (Giáp-born, Cự Môn in Mệnh at Mão with Kình Dương: temple seat broken and judged ordinary) is faithful in its conditions, polarity, Vietnamese and attribution. The relation notice is the problem. It says the male-chart verse J2-303 applies to this chart because Kình Dương is always present, and it drops that verse's 火鈴逢之 clause, which most naturally reads as an added Hỏa/Linh condition. That generalises an adverse reading beyond its stated conditions and presents an open reading as settled (MEDIUM in conditional_applicability and in disputes_and_gaps). All other dimensions pass, with LOW or INFO notes only.",
+  "provenanceEvidence": "This review ran as a fresh Claude Code subagent session (model claude-opus-5-5, profile claude-opus-editorial) with no access to the authoring conversation. Files read: bundle.json (sha256 3dac6ea3b1a5234bea3e028d30b4ebcdeb4e8b9168bffeea40af53fbf7990c7e) and policy.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), both in the review directory. Nothing else was opened, listed or searched; no repository files, git or web were used. The only other tool call was a shell command to get the current UTC time. API request ids are not visible inside this session, so the parent session must cite them from the host transcript.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
