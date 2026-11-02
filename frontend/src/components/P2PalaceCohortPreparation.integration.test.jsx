@@ -15,7 +15,7 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-function bridge(base){return (url,options={})=>new Promise((resolve,reject)=>{const request=http.request(base+'/api/released-interpretations/v3',{method:'POST',headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);});}
+function bridge(base){return (url,options={})=>new Promise((resolve,reject)=>{const target=new NodeURL(url,'http://localhost');expect(target.pathname+target.search).toBe('/api/released-interpretations/v3');expect(options.method).toBe('POST');const request=http.request(base+target.pathname,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks).toString(),{status:response.statusCode})));});request.on('error',reject);request.end(options.body);});}
 const positives=['thai_am-positive','cu_mon-positive'];
 function clickStar(view,star){const element=view.container.querySelector(`[data-star-key*=":${star}:"]`);expect(element).toBeTruthy();return userEvent.click(element);}
 it('canonical HTTP renders only approved content; preregistration drafts remain unavailable',async()=>{
@@ -24,7 +24,7 @@ it('canonical HTTP renders only approved content; preregistration drafts remain 
  for(const [index,id] of positives.entries()){const f=host.cases.find(f=>f.id===id),view=render(<TuViChart {...host.charts[id]} userInfo={f.input}/>);await clickStar(view,f.starId);
   await waitFor(()=>expect(responses).toHaveLength(index+1));const allowed=host.canonicalReleased.filter(r=>r.publicContent.starId===f.starId&&r.publicContent.palace===f.facts.palaceId);
   if(!allowed.length){expect(responses[index].availability).toBe('no_applicable');expect(responses[index].interpretations).toEqual([]);await waitFor(()=>expect(screen.queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument());expect(view.container.textContent).not.toMatch(/Toàn Thư luận Liêm Trinh|cực mỹ|trước không có, về sau có/);}
-  else for(const item of responses[index].interpretations)expect(allowed.some(r=>JSON.stringify(Object.fromEntries(Object.keys(r.publicContent).map(k=>[k,item[k]])))===JSON.stringify(r.publicContent))).toBe(true);
+  else {expect(responses[index].availability).toBe('released');expect(responses[index].interpretations.length).toBeGreaterThan(0);for(const item of responses[index].interpretations)expect(allowed.some(r=>JSON.stringify(Object.fromEntries(Object.keys(r.publicContent).map(k=>[k,item[k]])))===JSON.stringify(r.publicContent))).toBe(true);}
   expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');view.unmount();
  }
  expect(calls).toHaveLength(2);for(const c of calls)expect(c.input.name).toBeUndefined();
