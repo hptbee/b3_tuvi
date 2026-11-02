@@ -1,5 +1,8 @@
 # Tử Vi current status
 
+> **Tử Vi / Thiên Phủ Mệnh verification (2026-11-02, unmerged release preparation stacked on #361):** five Wave 2f units pass source/witness verification. Second-round review transcripts match the exact current input bundles and WIP verdicts, but first-round review history/rerun rationale is unresolved. All five candidates remain WITHHELD with zero active approval decisions. Main remains **6/14 Mệnh stars, 12/168 cells, 23 released records**; this branch registers 28 total. [Audit and blockers](../engineering/release-preparation/menh-wave2f-verification/README.md), [actual-state ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/README.md). Frozen v8 is an unmerged WIP snapshot, not release proof.
+
+
 > **Remaining-palace engineering preparation (2026-11-02, base `ac22e184`):** Source-pinned drafts and real engine-cast HTTP/React regressions are prepared for Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3. Liêm Trinh/Phúc Đức :5 was removed from this cohort after #354/#356 released it. These two unregistered proposals have no registered review or approval; **12/168 released cells and 23/23 released canonical records remain unchanged**. [Exact-digest handoff](../engineering/release-preparation/p2-palaces-cohort-1/README.md) describes bounded registration and genuine Claude review still required.
 
 

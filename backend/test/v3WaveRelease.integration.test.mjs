@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {readV3Inputs} from '../scripts/buildV3Release.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {tokenOf, WAVE_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -21,7 +22,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const artifact = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
 const SELECTION = Object.freeze({starId: 'pha_quan', palaceId: 'menh'});
 const unit = n => `P2M3:pha_quan:menh:${n}`;
-const candidate = id => artifact.candidates.find(c => c.candidateId === tokenOf(/^(?:P2M3|M3):/u.test(id) ? id : unit(id)));
+const sourceRecords = JSON.parse(readV3Inputs().packet).records;
+const candidate = id => {const token=tokenOf(/^(?:P2M3|M3):/u.test(id)?id:unit(id)),row=artifact.candidates.find(c=>c.candidateId===token);return {...row,publicContent:sourceRecords.find(r=>r.starId===token)?.publicContent};};
 const VU_SELECTION = Object.freeze({starId: 'vu_khuc', palaceId: 'menh'});
 const vuUnit = n => `P2M3:vu_khuc:menh:${n}`;
 const CU_SELECTION = Object.freeze({starId: 'cu_mon', palaceId: 'menh'});
@@ -128,8 +130,8 @@ const digests = [...Object.values(V3_COMMITTED_RELEASED_DIGESTS), ...artifact.ca
 const PRIVATE = /P2M3|\bM3:|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
 const BIRTH_FIELDS = /"(?:day|month|year|hour|gender|input|name)"\s*:/u;
 
-async function host(t) {
-    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+async function host(t, runtime = defaultV3Release) {
+    const server = createApp({v3Release:runtime,publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     await new Promise((resolve, reject) => {server.once('listening', resolve); server.once('error', reject);});
     t.after(() => new Promise(resolve => server.close(resolve)));
     const base = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;
@@ -152,9 +154,9 @@ test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Q
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    // Wave 2f (Tu Vi 09/19b, Thien Phu 05/06a/06b) carries recorded, digest-bound approvals and is released.
-    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.length);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
+    // The five WIP review claims are unverified: source eligibility cannot authorize publication.
+    assert.equal(V3_COMMITTED_RELEASED.length, 23);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, /M3:menh:(?:tu_vi|thien_phu):/.test(id) ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
@@ -210,7 +212,7 @@ test('real HTTP: Cu Mon and Thien Tuong / Menh serve each applicable released un
 
 test('real HTTP: Liem Trinh, Thai Am, Tu Vi and Thien Phu / Menh serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
     const h = await host(t);
-    for (const [selection, unitOf, cases] of [[LT_SELECTION, ltUnit, LT_CASES], [TA_SELECTION, taUnit, TA_CASES], [TV_SELECTION, tvUnit, TV_CASES], [TP_SELECTION, tpUnit, TP_CASES]]) {
+    for (const [selection, unitOf, cases] of [[LT_SELECTION, ltUnit, LT_CASES], [TA_SELECTION, taUnit, TA_CASES]]) {
         for (const [label, birth, availability, undetermined, served] of cases) {
             const {text, body} = await h.post('', {input: birth, selection});
             assert.deepEqual(Object.keys(body).sort(), ['availability', 'interpretations', 'schema', 'selection', 'undetermined'], label);
@@ -221,6 +223,24 @@ test('real HTTP: Liem Trinh, Thai Am, Tu Vi and Thien Phu / Menh serve each appl
             assert.equal(body.interpretations.length, served.length, label);
             body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), `${label}: item ${i}`));
             privacy(text, label);
+        }
+    }
+});
+
+test('Wave 2f canonical permission stays closed for every source witness; isolated synthetic permission tests exact source execution', async t => {
+    const canonical = await host(t);
+    const ids=WAVE_UNIT_IDS.filter(id=>/^M3:menh:(?:tu_vi|thien_phu):/.test(id));
+    const seed=artifact.candidates.find(c=>c.publication==='released');
+    // No report/ledger is forged: these in-memory permissions test transport only.
+    const rows=ids.map(id=>({...seed,...candidate(id),publication:'released',provenance:seed.provenance}));
+    const synthetic=await host(t,createV3Interpreter(rows));
+    for(const [selection,unitOf,cases] of [[TV_SELECTION,tvUnit,TV_CASES],[TP_SELECTION,tpUnit,TP_CASES]]){
+        for(const [label,birth,availability,undetermined,served] of cases){
+            const actual=await canonical.post('',{input:birth,selection});
+            assert.equal(actual.body.availability,'no_applicable',label);assert.deepEqual(actual.body.interpretations,[],label);privacy(actual.text,label);
+            const hit=await synthetic.post('',{input:birth,selection});
+            assert.equal(hit.body.availability,availability,label);assert.equal(hit.body.undetermined,undetermined,label);assert.equal(hit.body.interpretations.length,served.length,label);
+            hit.body.interpretations.forEach((item,i)=>{const {provenance,...content}=item;assert.deepEqual(content,{...candidate(unitOf(served[i])).publicContent,applicability:'APPLIES'},label);assert.deepEqual(provenance,seed.provenance);});privacy(hit.text,label);
         }
     }
 });
@@ -273,7 +293,7 @@ test('real HTTP: the Ref001 co-host cohort (Pha Quan+Vu Khuc at Phu The, Tham La
 });
 
 test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
-    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    const server = createApp({v3Release:defaultV3Release,publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     await new Promise(resolve => server.once('listening', resolve));
     t.after(() => new Promise(resolve => server.close(resolve)));
     const url = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;

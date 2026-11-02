@@ -140,11 +140,11 @@ const palaceCases=[
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
- const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases.filter(row=>!['tu_vi','thien_phu'].includes(row[5])),...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(28);expect(committedReleasedCount).toBe(28);
+ expect(artifact.candidates).toHaveLength(28);expect(committedReleasedCount).toBe(23);
 });
-it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
+it.each([...phaCases,...otherCases.map(row=>['tu_vi','thien_phu'].includes(row[5])?[row[0],row[1],[],false,'no_applicable',row[5]]:row),...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
  const response=await remote('/api/charts/generate',options);expect(response.status).toBe(200);
  const chart=await response.json(),calls=[];let batch,analysisBody;
