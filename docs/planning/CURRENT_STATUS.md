@@ -1,5 +1,7 @@
 # Tử Vi current status
 
+> **PR #360 B19D19 preparation follow-up:** official W1 images were reacquired and byte-checked; independent non-blind AI readings support the separate Hợi/Canh prose and Dậu/Canh Q&A statements. Exact source/gloss pins, a closed successor draft and male/female real-chart/API/React regressions are [recorded here](../engineering/release-preparation/b19d19-layer/README.md). Final DR-B19D19-LAYER adoption is still absent: `04a` remains ENCODABLE_PENDING_RESEARCH, not READY/VERIFIED. 04b/13b and their unresolved disclosures remain present; no coverage/release count is promoted and no frozen ledger is regenerated.
+
 > **Remaining-palace engineering preparation (2026-11-02, base `ac22e184`):** Source-pinned drafts and real engine-cast HTTP/React regressions are prepared for Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3. Liêm Trinh/Phúc Đức :5 was removed from this cohort after #354/#356 released it. These two unregistered proposals have no registered review or approval; **12/168 released cells and 23/23 released canonical records remain unchanged**. [Exact-digest handoff](../engineering/release-preparation/p2-palaces-cohort-1/README.md) describes bounded registration and genuine Claude review still required.
 
 

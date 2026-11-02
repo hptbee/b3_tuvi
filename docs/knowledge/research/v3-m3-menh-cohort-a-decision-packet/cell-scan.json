@@ -1,0 +1,523 @@
+{
+ "schema": "b3.menh-cohort-a-cell-scan/1",
+ "gate": "CLOSED",
+ "command": "node docs/knowledge/research/v3-m3-menh-cohort-a-decision-packet/tools/cell-scan.mjs",
+ "scans": [
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:02",
+   "cast": {
+    "day": 18,
+    "month": 9,
+    "year": 2020,
+    "hour": 8,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Tị",
+   "menhMain": [
+    "thien_luong"
+   ],
+   "birthStem": "Canh",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:thien_luong:03",
+     "M3:menh:thien_luong:06a",
+     "M3:menh:thien_luong:06b",
+     "M3:menh:thien_luong:08",
+     "M3:menh:thien_luong:09",
+     "M3:menh:thien_luong:10",
+     "M3:menh:thien_luong:11",
+     "M3:menh:thien_luong:12",
+     "M3:menh:thien_luong:14a",
+     "M3:menh:thien_luong:14b",
+     "M3:menh:thien_luong:15",
+     "M3:menh:thien_luong:16",
+     "M3:menh:thien_luong:17a",
+     "M3:menh:thien_luong:17b",
+     "M3:menh:thien_luong:17c"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:thien_luong:13"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:thien_luong:02",
+     "M3:menh:thien_luong:04",
+     "M3:menh:thien_luong:05a",
+     "M3:menh:thien_luong:05b",
+     "M3:menh:thien_luong:07a",
+     "M3:menh:thien_luong:07b",
+     "M3:menh:thien_luong:07c"
+    ]
+   }
+  },
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:04",
+   "cast": {
+    "day": 12,
+    "month": 10,
+    "year": 1981,
+    "hour": 14,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Mão",
+   "menhMain": [
+    "thai_duong",
+    "thien_luong"
+   ],
+   "birthStem": "Tân",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:thien_luong:03",
+     "M3:menh:thien_luong:05b",
+     "M3:menh:thien_luong:06a",
+     "M3:menh:thien_luong:06b",
+     "M3:menh:thien_luong:08",
+     "M3:menh:thien_luong:10",
+     "M3:menh:thien_luong:11",
+     "M3:menh:thien_luong:12",
+     "M3:menh:thien_luong:14a",
+     "M3:menh:thien_luong:14b",
+     "M3:menh:thien_luong:15",
+     "M3:menh:thien_luong:16",
+     "M3:menh:thien_luong:17a",
+     "M3:menh:thien_luong:17b",
+     "M3:menh:thien_luong:17c"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:thien_luong:13"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:thien_luong:02",
+     "M3:menh:thien_luong:04",
+     "M3:menh:thien_luong:05a",
+     "M3:menh:thien_luong:07a",
+     "M3:menh:thien_luong:07b",
+     "M3:menh:thien_luong:07c",
+     "M3:menh:thien_luong:09"
+    ]
+   }
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:19",
+   "cast": {
+    "year": 1978,
+    "month": 12,
+    "day": 28,
+    "hour": 16,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Thìn",
+   "menhMain": [
+    "that_sat"
+   ],
+   "birthStem": "Mậu",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:that_sat:03b",
+     "M3:menh:that_sat:07a",
+     "M3:menh:that_sat:07b",
+     "M3:menh:that_sat:07c",
+     "M3:menh:that_sat:08a",
+     "M3:menh:that_sat:09b",
+     "M3:menh:that_sat:10",
+     "M3:menh:that_sat:11",
+     "M3:menh:that_sat:13",
+     "M3:menh:that_sat:14",
+     "M3:menh:that_sat:16a",
+     "M3:menh:that_sat:16b",
+     "M3:menh:that_sat:17a",
+     "M3:menh:that_sat:17b",
+     "M3:menh:that_sat:18"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:that_sat:15"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:that_sat:02",
+     "M3:menh:that_sat:03a",
+     "M3:menh:that_sat:04",
+     "M3:menh:that_sat:05",
+     "M3:menh:that_sat:06a",
+     "M3:menh:that_sat:06b",
+     "M3:menh:that_sat:08b",
+     "M3:menh:that_sat:09a",
+     "M3:menh:that_sat:12",
+     "M3:menh:that_sat:19",
+     "M3:menh:that_sat:20"
+    ]
+   }
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:04",
+   "cast": {
+    "year": 1965,
+    "month": 11,
+    "day": 24,
+    "hour": 7,
+    "gender": 1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Thân",
+   "menhMain": [
+    "that_sat"
+   ],
+   "birthStem": "Ất",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:that_sat:07a",
+     "M3:menh:that_sat:07b",
+     "M3:menh:that_sat:07c",
+     "M3:menh:that_sat:08a",
+     "M3:menh:that_sat:09a",
+     "M3:menh:that_sat:09b",
+     "M3:menh:that_sat:10",
+     "M3:menh:that_sat:11",
+     "M3:menh:that_sat:12",
+     "M3:menh:that_sat:13",
+     "M3:menh:that_sat:14",
+     "M3:menh:that_sat:18",
+     "M3:menh:that_sat:19",
+     "M3:menh:that_sat:20"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:that_sat:15"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:that_sat:02",
+     "M3:menh:that_sat:03a",
+     "M3:menh:that_sat:03b",
+     "M3:menh:that_sat:04",
+     "M3:menh:that_sat:05",
+     "M3:menh:that_sat:06a",
+     "M3:menh:that_sat:06b",
+     "M3:menh:that_sat:08b",
+     "M3:menh:that_sat:16a",
+     "M3:menh:that_sat:16b",
+     "M3:menh:that_sat:17a",
+     "M3:menh:that_sat:17b"
+    ]
+   }
+  },
+  {
+   "starId": "tham_lang",
+   "forUnit": "M3:menh:tham_lang:05a",
+   "cast": {
+    "day": 18,
+    "month": 9,
+    "year": 2011,
+    "hour": 22,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Tuất",
+   "menhMain": [
+    "tham_lang"
+   ],
+   "birthStem": "Tân",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:tham_lang:04b",
+     "M3:menh:tham_lang:04c",
+     "M3:menh:tham_lang:06",
+     "M3:menh:tham_lang:07",
+     "M3:menh:tham_lang:09",
+     "M3:menh:tham_lang:10",
+     "M3:menh:tham_lang:11",
+     "M3:menh:tham_lang:12",
+     "M3:menh:tham_lang:13a",
+     "M3:menh:tham_lang:13b",
+     "M3:menh:tham_lang:14a",
+     "M3:menh:tham_lang:14b",
+     "M3:menh:tham_lang:15a",
+     "M3:menh:tham_lang:15b",
+     "M3:menh:tham_lang:16b"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:tham_lang:08a",
+     "M3:menh:tham_lang:08b"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:tham_lang:02a",
+     "M3:menh:tham_lang:02b",
+     "M3:menh:tham_lang:02c",
+     "M3:menh:tham_lang:03",
+     "M3:menh:tham_lang:04a",
+     "M3:menh:tham_lang:05a",
+     "M3:menh:tham_lang:05b",
+     "M3:menh:tham_lang:05c",
+     "M3:menh:tham_lang:16a",
+     "M3:menh:tham_lang:17"
+    ]
+   }
+  },
+  {
+   "starId": "thien_dong",
+   "forUnit": "M3:menh:thien_dong:04a",
+   "cast": {
+    "year": 2000,
+    "month": 2,
+    "day": 23,
+    "hour": 5,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Hợi",
+   "menhMain": [
+    "thien_dong"
+   ],
+   "birthStem": "Canh",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:thien_dong:03a",
+     "M3:menh:thien_dong:03b",
+     "M3:menh:thien_dong:03c",
+     "M3:menh:thien_dong:06",
+     "M3:menh:thien_dong:07",
+     "M3:menh:thien_dong:08",
+     "M3:menh:thien_dong:09",
+     "M3:menh:thien_dong:10",
+     "M3:menh:thien_dong:11",
+     "M3:menh:thien_dong:12",
+     "M3:menh:thien_dong:13a",
+     "M3:menh:thien_dong:13b",
+     "M3:menh:thien_dong:14a",
+     "M3:menh:thien_dong:14b",
+     "M3:menh:thien_dong:15a",
+     "M3:menh:thien_dong:15b",
+     "M3:menh:thien_dong:17"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:thien_dong:02",
+     "M3:menh:thien_dong:04a",
+     "M3:menh:thien_dong:04b",
+     "M3:menh:thien_dong:05a",
+     "M3:menh:thien_dong:05b",
+     "M3:menh:thien_dong:14c",
+     "M3:menh:thien_dong:16a",
+     "M3:menh:thien_dong:16b"
+    ]
+   }
+  },
+  {
+   "starId": "thien_luong",
+   "forUnit": "M3:menh:thien_luong:06b",
+   "cast": {
+    "day": 24,
+    "month": 10,
+    "year": 2012,
+    "hour": 14,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Mão",
+   "menhMain": [
+    "thai_duong",
+    "thien_luong"
+   ],
+   "birthStem": "Nhâm",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:thien_luong:03",
+     "M3:menh:thien_luong:06a",
+     "M3:menh:thien_luong:08",
+     "M3:menh:thien_luong:10",
+     "M3:menh:thien_luong:11",
+     "M3:menh:thien_luong:12",
+     "M3:menh:thien_luong:14a",
+     "M3:menh:thien_luong:14b",
+     "M3:menh:thien_luong:15",
+     "M3:menh:thien_luong:16",
+     "M3:menh:thien_luong:17a",
+     "M3:menh:thien_luong:17b",
+     "M3:menh:thien_luong:17c"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:thien_luong:13"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:thien_luong:02",
+     "M3:menh:thien_luong:04",
+     "M3:menh:thien_luong:05a",
+     "M3:menh:thien_luong:05b",
+     "M3:menh:thien_luong:06b",
+     "M3:menh:thien_luong:07a",
+     "M3:menh:thien_luong:07b",
+     "M3:menh:thien_luong:07c",
+     "M3:menh:thien_luong:09"
+    ]
+   }
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:08a",
+   "cast": {
+    "year": 1970,
+    "month": 4,
+    "day": 25,
+    "hour": 23,
+    "gender": 1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Thìn",
+   "menhMain": [
+    "that_sat"
+   ],
+   "birthStem": "Canh",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:that_sat:03b",
+     "M3:menh:that_sat:07a",
+     "M3:menh:that_sat:07b",
+     "M3:menh:that_sat:07c",
+     "M3:menh:that_sat:08b",
+     "M3:menh:that_sat:09a",
+     "M3:menh:that_sat:09b",
+     "M3:menh:that_sat:10",
+     "M3:menh:that_sat:11",
+     "M3:menh:that_sat:13",
+     "M3:menh:that_sat:14",
+     "M3:menh:that_sat:16a",
+     "M3:menh:that_sat:16b",
+     "M3:menh:that_sat:18",
+     "M3:menh:that_sat:19",
+     "M3:menh:that_sat:20"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:that_sat:15"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:that_sat:02",
+     "M3:menh:that_sat:03a",
+     "M3:menh:that_sat:04",
+     "M3:menh:that_sat:05",
+     "M3:menh:that_sat:06a",
+     "M3:menh:that_sat:06b",
+     "M3:menh:that_sat:08a",
+     "M3:menh:that_sat:12",
+     "M3:menh:that_sat:17a",
+     "M3:menh:that_sat:17b"
+    ]
+   }
+  },
+  {
+   "starId": "that_sat",
+   "forUnit": "M3:menh:that_sat:16a",
+   "cast": {
+    "year": 1974,
+    "month": 11,
+    "day": 20,
+    "hour": 5,
+    "gender": 1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Thân",
+   "menhMain": [
+    "that_sat"
+   ],
+   "birthStem": "Giáp",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:that_sat:04",
+     "M3:menh:that_sat:07a",
+     "M3:menh:that_sat:07b",
+     "M3:menh:that_sat:07c",
+     "M3:menh:that_sat:08a",
+     "M3:menh:that_sat:09a",
+     "M3:menh:that_sat:09b",
+     "M3:menh:that_sat:10",
+     "M3:menh:that_sat:11",
+     "M3:menh:that_sat:12",
+     "M3:menh:that_sat:13",
+     "M3:menh:that_sat:16b",
+     "M3:menh:that_sat:18",
+     "M3:menh:that_sat:19",
+     "M3:menh:that_sat:20"
+    ],
+    "NOT_EVALUABLE": [
+     "M3:menh:that_sat:15"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:that_sat:02",
+     "M3:menh:that_sat:03a",
+     "M3:menh:that_sat:03b",
+     "M3:menh:that_sat:05",
+     "M3:menh:that_sat:06a",
+     "M3:menh:that_sat:06b",
+     "M3:menh:that_sat:08b",
+     "M3:menh:that_sat:14",
+     "M3:menh:that_sat:16a",
+     "M3:menh:that_sat:17a",
+     "M3:menh:that_sat:17b"
+    ]
+   }
+  },
+  {
+   "starId": "thien_dong",
+   "forUnit": "M3:menh:thien_dong:17",
+   "cast": {
+    "day": 14,
+    "month": 1,
+    "year": 1996,
+    "hour": 0,
+    "gender": -1
+   },
+   "calendarCertainty": "COMPUTED",
+   "state": "evaluated",
+   "menhBranch": "Tí",
+   "menhMain": [
+    "thai_am",
+    "thien_dong"
+   ],
+   "birthStem": "Ất",
+   "byResult": {
+    "DOES_NOT_APPLY": [
+     "M3:menh:thien_dong:03a",
+     "M3:menh:thien_dong:03b",
+     "M3:menh:thien_dong:03c",
+     "M3:menh:thien_dong:04a",
+     "M3:menh:thien_dong:04b",
+     "M3:menh:thien_dong:05b",
+     "M3:menh:thien_dong:06",
+     "M3:menh:thien_dong:07",
+     "M3:menh:thien_dong:08",
+     "M3:menh:thien_dong:09",
+     "M3:menh:thien_dong:10",
+     "M3:menh:thien_dong:11",
+     "M3:menh:thien_dong:12",
+     "M3:menh:thien_dong:13a",
+     "M3:menh:thien_dong:13b",
+     "M3:menh:thien_dong:14a",
+     "M3:menh:thien_dong:14b",
+     "M3:menh:thien_dong:15a",
+     "M3:menh:thien_dong:15b"
+    ],
+    "EXCLUDED": [
+     "M3:menh:thien_dong:16b"
+    ],
+    "UNRESOLVED": [
+     "M3:menh:thien_dong:02",
+     "M3:menh:thien_dong:05a",
+     "M3:menh:thien_dong:14c",
+     "M3:menh:thien_dong:16a",
+     "M3:menh:thien_dong:17"
+    ]
+   }
+  }
+ ],
+ "contentSha256": "9baf425e7cb5d561599d368a57a4ebc35fd847fc05577c0290d832f4094cb016"
+}

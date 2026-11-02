@@ -1,0 +1,44 @@
+/* global Buffer */
+// Actual mounted backend and strict public client. The preparation is not a publication grant.
+import {beforeAll,afterAll,afterEach,it,expect,vi} from 'vitest';
+import {cleanup,render,screen,within} from '@testing-library/react';
+import {fork} from 'node:child_process';
+import http from 'node:http';
+import {fileURLToPath,URL as NodeURL} from 'node:url';
+import {readFileSync} from 'node:fs';
+import ChartReadings from './ChartReadings';
+import {loadChartReadings} from '../tuvi/useChartReadings';
+import {API_BASE} from '../apiBase';
+const fixture=JSON.parse(readFileSync(new NodeURL('../../../backend/test/fixtures/b19d19-real-casts.json',import.meta.url),'utf8'));
+let child,host;
+const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
+ const request=http.request(host.url+pathname,{method:options.method??'GET',headers:options.headers,signal:options.signal},response=>{
+  const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>resolve(new Response(Buffer.concat(chunks),{status:response.statusCode,headers:response.headers})));
+ });request.on('error',reject);request.end(options.body);
+});
+beforeAll(async()=>{
+ host=await new Promise((resolve,reject)=>{
+  child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
+  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},30000);
+  child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Host exited ${code}`));});
+ });
+},35000);
+afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+it.each(fixture.cases)('B19D19 stays unpublished through HTTP/client/React: $id',async f=>{
+ const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
+ expect(response.status).toBe(200);const chart=await response.json(),menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
+ expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
+ const calls=[];let body;
+ vi.stubGlobal('fetch',async(url,options)=>{
+  calls.push(url);const result=await remote(new URL(url,'http://localhost').pathname,options);body=await result.clone().json();return result;
+ });
+ const resource=await loadChartReadings(f.input);expect(resource.status).toBe('available');
+ expect(calls).toEqual([`${API_BASE}/api/released-interpretations/v3/chart`]);
+ expect(body.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId==='thien_dong')).toBe(false);
+ render(<ChartReadings resource={resource}/>);
+ const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
+ expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+ expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
+ expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
+},15000);
