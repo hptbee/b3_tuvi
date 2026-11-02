@@ -44,6 +44,9 @@ const tampers = {
     'a relation to an unknown wave 2d unit': (d) => { d.relations.find((r) => r.right?.startsWith('M3W2:')).right = 'M3W2:menh:tu_vi:99'; },
     'a relation rule removed': (d) => { delete d.relations[0].rule; },
     'a LIVE_PEER downgraded': (d) => { const r = d.relations.find((x) => x.peerEffect === 'LIVE_PEER'); r.peerEffect = 'SHOWN_TOGETHER'; },
+    'an R5 co-host relation removed': (d) => { d.relations = d.relations.filter((r) => r.right !== 'M3:menh:liem_trinh:25'); },
+    'an R5 co-host relation to an unknown wave 2b unit': (d) => { d.relations.find((r) => r.right === 'M3:menh:liem_trinh:25').right = 'M3:menh:liem_trinh:99'; },
+    'an R5 co-host witness removed': (d) => { const u = unit(d, 'thien_phu:05'); u.witnesses = u.witnesses.filter((w) => w.id !== 'contested_r5_vu_khuc'); },
     'a CONTESTED witness without live peers': (d) => { delete unit(d, 'thien_phu:05').witnesses.find((w) => w.id === 'contested_zone').livePeers; },
 };
 for (const [name, f] of Object.entries(tampers)) test(`tamper: ${name}`, () => { const d = fresh(); f(d); assert.ok(run(d).length > 0); });
@@ -101,4 +104,20 @@ test('tamper (builder): a relation to an unknown wave 2d unit', () => {
     const rels = SRC.RELATIONS.map((r) => (r.right === 'M3W2:menh:tu_vi:17a' ? { ...r, right: 'M3W2:menh:tu_vi:98' } : r));
     const { errors } = build({ src: { ...SRC, RELATIONS: rels } });
     assert.ok(errors.some((e) => /unknown unit M3W2:menh:tu_vi:98/.test(e)));
+});
+test('tamper (builder): an unknown relation rule R6', () => {
+    const rels = SRC.RELATIONS.map((r) => (r.right === 'M3:menh:liem_trinh:25' ? { ...r, rule: 'R6' } : r));
+    const { errors } = build({ src: { ...SRC, RELATIONS: rels } });
+    assert.ok(errors.some((e) => /rule R6/.test(e)));
+});
+test('tamper (builder): an R5 relation to an unknown wave 2b unit', () => {
+    const rels = SRC.RELATIONS.map((r) => (r.right === 'M3:menh:liem_trinh:25' ? { ...r, right: 'M3:menh:liem_trinh:99' } : r));
+    const { errors } = build({ src: { ...SRC, RELATIONS: rels } });
+    assert.ok(errors.some((e) => /unknown unit M3:menh:liem_trinh:99/.test(e)));
+});
+test('R5 co-host peers are LIVE_PEERs of thien_phu:05 and thien_phu:06b only', () => {
+    const r5 = fresh().relations.filter((r) => r.rule === 'R5');
+    assert.equal(r5.length, 12);
+    assert.ok(r5.every((r) => r.peerEffect === 'LIVE_PEER' && r.relationStatus === 'UNRESOLVED' && r.type === null));
+    assert.deepEqual([...new Set(r5.map((r) => r.left))].sort(), ['M3:menh:thien_phu:05', 'M3:menh:thien_phu:06b']);
 });

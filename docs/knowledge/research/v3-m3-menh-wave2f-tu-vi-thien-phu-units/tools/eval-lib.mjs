@@ -129,7 +129,10 @@ export function core(status, u, condition, exclusion) {
 }
 const live = (r) => ['MATCH', 'UNRESOLVED'].includes(r);
 const GAP = JSON.parse(readFileSync(join(ROOT, 'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json'), 'utf8').split('\r\n').join('\n'));
-const GAP_BY_ID = new Map(GAP.units.map((u) => [u.unitId, u]));
+// A relation right of the form M3W2:... is a wave 2d unit; a right that is a full M3:menh:... id of another registered Wave 2 packet (wave 2a, 2b, 2c, 2e;
+// Rule E co-host peers, R5) is evaluated the same way: its intrinsic result is a live peer when MATCH or UNRESOLVED.
+const OTHER_WAVE2 = ['v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json'];
+const GAP_BY_ID = new Map([...GAP.units.map((u) => [u.unitId, u]), ...OTHER_WAVE2.flatMap((f) => JSON.parse(readFileSync(join(ROOT, 'docs/knowledge/research', f), 'utf8').split('\r\n').join('\n')).units.map((u) => [u.unitId, u]))]);
 export const externalLabel = (e) => `${e.cellId}@${e.candidateId ?? `J2:${e.line}`}`;
 export function inDay(set, hourBranch, hour) { return set.clock ? hour >= set.clock[0] && hour < set.clock[1] : set.day.includes(hourBranch); }
 

@@ -28,7 +28,7 @@
     "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json": "f571d23e68bdec3f2c8ef366482933a55bdfb7c344a579c827ddc9bbebdf4c08",
     "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb",
     "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json": "901b887b232bea63f87b3817b2888c5b212371197cf1b528f4c13a13461b4b8c",
-    "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json": "88669fff7219f72e5bad39815d76b82a585cdfcb28348faa9093294fc20a091e"
+    "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d"
   },
   "families": [
     {
@@ -390,16 +390,16 @@
         "tu_vi",
         "thien_phu"
       ],
-      "packet": "d22d9ad9eb0ff7c75f9e5de4e23e486d9ef5965f5394fb8a4d8b5bd30824623d",
+      "packet": "5af794d55e0621690bbe9f9306b77797f652afcd520d9647b693af0929f7493a",
       "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
       "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
       "p2Conventions": "06b4bf15a57a0f915111302c0e70d365bfa8bb3a04f7de97b475395bede2baab",
       "units": {
-        "M3:menh:tu_vi:09": "560abf9ff6105b0dc09062d3aeb9c5857653714e8b8dd13b6d38b91510f4b6fa",
-        "M3:menh:tu_vi:19b": "2c7c1d229f5746822627fa57dd86568437b55737a5d870868a3cbf88cc66a2d0",
-        "M3:menh:thien_phu:05": "9510aaaca17a2f9b2af19b9125f7b188cc568fa74f38585daf9a2245a2ca1450",
-        "M3:menh:thien_phu:06a": "f924a410d78ce006004178e53e07abf37bdc3704b534e6aafbcfb2b70e69c8c5",
-        "M3:menh:thien_phu:06b": "39fcd71ab51ec5d6bfa085d4f6ee4ea14b4ecf2710ffb92f8a2a164843a204c8"
+        "M3:menh:tu_vi:09": "76e0d6a5c6aef97fb0fc7434b5a938b16845822b251c8aa95179b3bc68b37fc4",
+        "M3:menh:tu_vi:19b": "841499a5c149d6d243d4d84f739ba51a247bbcb83214a87283b2b5b6e4fa1028",
+        "M3:menh:thien_phu:05": "d67cdbe58dc38ec9282128caf4b03aa60cdadd92f99287a36165cd349ebdee5f",
+        "M3:menh:thien_phu:06a": "fbc74dc9db6bd0021ddc59ce0c3e7db1cb0ec691897f9f70283ea9f7521cf6d5",
+        "M3:menh:thien_phu:06b": "8df5c5246e0fe39a382195d826daae8a58470e2d29cb1e7f3ee5ea142358bdbe"
       },
       "positiveUnitIds": [
         "M3:menh:tu_vi:09",
@@ -411,7 +411,7 @@
       "withheldReady": {}
     }
   ],
-  "relations": "93a14f0477e660321799a79b404891f164f39a8f0b02341170866f5a4f86fa1f",
+  "relations": "6552a2911f304996e07c4f4cefcb2e3f6a05a5bf47e0a7989e5ef3f00867747e",
   "witnessSuccessors": {
     "path": "backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json",
     "fileSha256": "6ec262980d1311b4d87a845ef26cb729c5d60edf46971c535bdbf05d3e8eeeff"
@@ -419,6 +419,6 @@
   "relationSuccessors": {
     "path": "backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json",
     "fileSha256": "c9a4583c61740cfd0da6d0485cbbcc9510d44353345a68176c9d258fe9b99332",
-    "relations": "887dc0c252743fdf32c2b1b5646615266797db40ba29579523bca454d6c3af56"
+    "relations": "d9d8e5e5a8e06a7d07037c92d4ab6727a5515e67bdd11d146c3adbe9d70375fe"
   }
 }

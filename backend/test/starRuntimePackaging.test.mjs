@@ -88,6 +88,7 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json',
         'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json',
         'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json',
+        'docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json',
         'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
         'docs/knowledge/research/contextual-stars-v2/SPECS.json'
     ];

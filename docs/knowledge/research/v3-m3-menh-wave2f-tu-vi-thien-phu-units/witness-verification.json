@@ -3,10 +3,10 @@
  "about": "Engine verification of the ENGINE_CAST witnesses of wave2f-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
  "summary": {
   "units": 5,
-  "witnesses": 40,
+  "witnesses": 51,
   "witnessesByRole": {
-   "POSITIVE": 10,
-   "CONTESTED": 15,
+   "POSITIVE": 9,
+   "CONTESTED": 27,
    "NEGATIVE": 15
   },
   "failures": 0,
@@ -244,9 +244,165 @@
      "gender": 1
     },
     "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:vu_khuc@J2:183",
+    "reachable": true,
+    "cast": {
+     "day": 13,
+     "month": 7,
+     "year": 2009,
+     "hour": 2,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "M3:menh:liem_trinh:25",
+    "reachable": true,
+    "cast": {
+     "day": 11,
+     "month": 12,
+     "year": 2019,
+     "hour": 4,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:tu_vi@CSI-v1-tu_vi-menh-12",
+    "reachable": true,
+    "cast": {
+     "day": 11,
+     "month": 8,
+     "year": 2019,
+     "hour": 12,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:03a",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:04",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:10a",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:14a",
+    "reachable": true,
+    "cast": {
+     "year": 2014,
+     "month": 7,
+     "day": 21,
+     "hour": 5,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:14b",
+    "reachable": true,
+    "cast": {
+     "year": 2014,
+     "month": 7,
+     "day": 21,
+     "hour": 5,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:15a",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:22",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:24",
+    "reachable": true,
+    "cast": {
+     "day": 15,
+     "month": 1,
+     "year": 1985,
+     "hour": 18,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06b",
+    "right": "M3:menh:liem_trinh:27",
+    "reachable": true,
+    "cast": {
+     "year": 2014,
+     "month": 7,
+     "day": 21,
+     "hour": 5,
+     "gender": -1
+    },
+    "profile": "quanshu-ming-w1-ai"
    }
   ],
-  "unitsSha256": "88669fff7219f72e5bad39815d76b82a585cdfcb28348faa9093294fc20a091e",
+  "unitsSha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d",
   "evaluatedWith": "evaluateContextualEntry per tree + D-3 guard (carrier and marker operands) + per-profile D-3 results (L-10) + day/night per-set results + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
  },
  "rows": [
@@ -463,22 +619,6 @@
      "ok": true
     },
     {
-     "id": "positive_male",
-     "role": "POSITIVE",
-     "expected": "APPLIES",
-     "expectedDecisive": [],
-     "observed": "APPLIES",
-     "decisive": [],
-     "livePeers": [],
-     "alternativeResults": {},
-     "alternativeResultsMatch": true,
-     "livePeersMatch": true,
-     "tuHoaMatch": true,
-     "dayNightMatch": true,
-     "factProblems": [],
-     "ok": true
-    },
-    {
      "id": "contested_zone",
      "role": "CONTESTED",
      "expected": "CONTESTED",
@@ -524,6 +664,7 @@
      "observed": "CONTESTED",
      "decisive": [],
      "livePeers": [
+      "M3:menh:liem_trinh:25",
       "menh:thien_phu@CSI-v1-thien_phu-menh-13",
       "menh:thien_phu@J2:246"
      ],
@@ -573,6 +714,60 @@
      "ok": true
     },
     {
+     "id": "contested_r5_vu_khuc",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:vu_khuc@J2:183"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:25"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_tu_vi",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:tu_vi@CSI-v1-tu_vi-menh-12"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
      "id": "negative_stem",
      "role": "NEGATIVE",
      "expected": "DOES_NOT_APPLY",
@@ -582,7 +777,8 @@
      "livePeers": [
       "menh:thien_phu@CSI-v2-thien_phu-menh-01",
       "menh:thien_phu@CSI-v2-thien_phu-menh-04",
-      "menh:thien_phu@J2:246"
+      "menh:thien_phu@J2:246",
+      "menh:vu_khuc@J2:183"
      ],
      "alternativeResults": {},
      "alternativeResultsMatch": true,
@@ -856,6 +1052,12 @@
      "observed": "CONTESTED",
      "decisive": [],
      "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:24",
       "menh:thien_phu@CSI-v1-thien_phu-menh-08",
       "menh:thien_phu@CSI-v1-thien_phu-menh-11"
      ],
@@ -875,6 +1077,14 @@
      "observed": "CONTESTED",
      "decisive": [],
      "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
       "M3W2:menh:thien_phu:16b",
       "menh:thien_phu@CSI-v1-thien_phu-menh-08",
       "menh:thien_phu@CSI-v1-thien_phu-menh-11",
@@ -915,6 +1125,254 @@
      "decisive": [],
      "livePeers": [
       "menh:thien_phu@CSI-v1-thien_phu-menh-09"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_03a",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_04",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_10a",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_14a",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_14b",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_15a",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:24",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_22",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_24",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:10a",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:24",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_r5_liem_trinh_27",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "M3:menh:liem_trinh:03a",
+      "M3:menh:liem_trinh:04",
+      "M3:menh:liem_trinh:14a",
+      "M3:menh:liem_trinh:14b",
+      "M3:menh:liem_trinh:15a",
+      "M3:menh:liem_trinh:22",
+      "M3:menh:liem_trinh:27",
+      "M3W2:menh:thien_phu:16b",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-08",
+      "menh:thien_phu@CSI-v1-thien_phu-menh-11",
+      "menh:thien_phu@CSI-v2-thien_phu-menh-02"
      ],
      "alternativeResults": {},
      "alternativeResultsMatch": true,

@@ -48,7 +48,7 @@ test('640 handles (406 + 234) exceed the 512 batch bound yet evaluate as bounded
 });
 
 test('engine-cast witnesses: cross-wave results equal the existing per-registry results for every unit',()=>{
-    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1231);
+    assert.equal(w1Witnesses,386);assert.equal(w2Witnesses,1242);
     // Full cohort: B3_CROSS_WAVE_FULL=1 (about 1 s per distinct cast). Default is a deterministic stratified sample.
     const step=process.env.B3_CROSS_WAVE_FULL==='1'?1:Math.ceil(sortedCasts.length/24);
     let compared=0;

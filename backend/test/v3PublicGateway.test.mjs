@@ -93,6 +93,7 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json',
   'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json',
   'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json',
+  'docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json',
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));

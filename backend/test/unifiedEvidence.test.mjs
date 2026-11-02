@@ -64,7 +64,7 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
     const chart = castLocalChart(REF001).normalizedChart;
     const v3 = prepareV3Chart(chart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(REF001.hour)});
     const direct = evaluateP2CrossWave([wave1.registry, wave2.registry], v3.handle, {expectedRevision: inspectV3Chart(v3.handle).contextId});
-    assert.deepEqual(direct.plan.stats, {units: 640, relations: 596, components: 344, largestComponent: 43, crossRegistryEdges: 0, missingPeers: 138, multiRegistryUnits: 0});
+    assert.deepEqual(direct.plan.stats, {units: 640, relations: 608, components: 339, largestComponent: 52, crossRegistryEdges: 0, missingPeers: 141, multiRegistryUnits: 0});
     assert.deepEqual(A.layers.m3.stats, direct.plan.stats);
     for (const [id, u] of Object.entries(direct.units)) {
         const c = claim(`M3:unit:${id}`);
@@ -73,12 +73,12 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
         assert.equal(c.peers.length, u.peers.length, id);
         assert.deepEqual(c.structural.errorCodes, u.errors, id);
     }
-    // 75 distinct external peer ids (64 + 11 new in wave 2f) behind the 138 missing-peer relations (117 + 21 wave 2f external peers), derived from the direct plan.
+    // 75 distinct external peer ids (64 + 11 new in wave 2f) behind the 141 missing-peer relations (117 + 24 wave 2f external peers, 3 of them R5 co-host peers; the R5 peers reuse existing external ids), derived from the direct plan.
     const externalIds = [...new Set(direct.plan.missingPeers.map(m => m.peerId))];
     assert.equal(externalIds.length, 75);
     assert.deepEqual(A.identities.filter(i => i.kind === 'EXTERNAL_PEER').map(i => i.key), externalIds.map(id => `external:${id}`).sort());
     assert.ok(A.identities.filter(i => i.kind === 'EXTERNAL_PEER').every(i => i.identityStatus === 'UNRESOLVED_EXTERNAL'));
-    assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.peerContextId.startsWith('m3-')).length, 138);
+    assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.peerContextId.startsWith('m3-')).length, 141);
     assert.ok(A.crossLayer.unresolvedPeerRelations.every(r => r.status === 'UNRESOLVED_MISSING_PEER' && r.missing.length > 0));
 });
 
@@ -238,7 +238,7 @@ test('not-integrated disclosure is fixed, sorted and carries the measured counts
     const codes = A.crossLayer.notIntegrated.map(n => n.code);
     assert.deepEqual(codes, [...codes].sort());
     const count = code => A.crossLayer.notIntegrated.find(n => n.code === code);
-    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 138);
+    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 141);
     assert.equal(count('M3_CROSS_REGISTRY_RELATIONS_NONE_PINNED').count, 0);
     assert.equal(count('M6_LEGACY_LIBRARY_119_NOT_EXTENDED').count, 15);
     assert.deepEqual(count('M6_LEGACY_LIBRARY_119_NOT_EXTENDED').detail, {m3UnitsOutsideM6: 536, m6UnitsOutsideM3: 15});
@@ -247,7 +247,7 @@ test('not-integrated disclosure is fixed, sorted and carries the measured counts
     for (const code of ['M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_ANCHOR_SEMANTICS_DIFFER_FROM_P3', 'M6_P3_FORMATIONS_NO_M5_MAPPING', 'CROSS_LAYER_RELATIONS_NONE_TRUSTED'])
         assert.ok(count(code), code);
     assert.ok(!count('UNIFIED_CORPUS_MISMATCH'), 'corpora match on REF001');
-    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 596, 458, 138], ['M5', 1, 1, 0]]);
+    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 608, 467, 141], ['M5', 1, 1, 0]]);
 });
 
 test('provenance binds every claim to the chart revision and the layer source revision; no per-preparation UUIDs', () => {

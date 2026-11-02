@@ -20,19 +20,20 @@ const J2_SHA = 'b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7
 const PLAN = 'docs/knowledge/research/v3-m3-menh-batch-1/menh-batch.authored.json';
 const SPECS = 'docs/knowledge/research/contextual-stars-v2/SPECS.json';
 const GAP = 'docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json';
+const OTHER_WAVE2 = ['v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json'].map((f) => 'docs/knowledge/research/' + f);
 export const EXPECTED = Object.freeze({
     units: 5, cells: ['menh:tu_vi', 'menh:thien_phu'],
     ready: ['M3:menh:tu_vi:09', 'M3:menh:tu_vi:19b', 'M3:menh:thien_phu:05', 'M3:menh:thien_phu:06a', 'M3:menh:thien_phu:06b'],
-    relations: 34, livePeers: 18,
+    relations: 46, livePeers: 30,
     // The SPECS candidate each unit re-encodes (V3_SUCCESSOR_ENCODING).
     legacy: { 'M3:menh:tu_vi:09': ['CSI-v1-tu_vi-menh-02'], 'M3:menh:tu_vi:19b': ['CSI-v1-tu_vi-menh-19'], 'M3:menh:thien_phu:05': ['CSI-v1-thien_phu-menh-01'], 'M3:menh:thien_phu:06a': ['CSI-v1-thien_phu-menh-02'], 'M3:menh:thien_phu:06b': ['CSI-v1-thien_phu-menh-03'] },
     // Witness ids every unit must carry (the minimum set; extra witnesses are allowed).
     witnessIds: {
         'M3:menh:tu_vi:09': ['positive', 'contested_quy', 'contested_male', 'negative_stem', 'negative_seat', 'negative_absent'],
         'M3:menh:tu_vi:19b': ['positive', 'positive_dau', 'negative_female', 'negative_seat', 'negative_absent'],
-        'M3:menh:thien_phu:05': ['positive', 'positive_male', 'contested_zone', 'contested_kongkie_female', 'contested_seat', 'negative_stem', 'negative_seat', 'negative_absent'],
+        'M3:menh:thien_phu:05': ['positive', 'contested_zone', 'contested_kongkie_female', 'contested_seat', 'contested_r5_vu_khuc', 'contested_r5_liem_trinh', 'contested_r5_tu_vi', 'negative_stem', 'negative_seat', 'negative_absent'],
         'M3:menh:thien_phu:06a': ['positive', 'contested_zone', 'contested_kongkie_female', 'negative_stem', 'negative_seat', 'negative_absent'],
-        'M3:menh:thien_phu:06b': ['positive', 'contested_thin', 'contested_female', 'contested_mui', 'negative_stem', 'negative_seat', 'negative_absent'],
+        'M3:menh:thien_phu:06b': ['positive', 'contested_thin', 'contested_female', 'contested_mui', ...['03a', '04', '10a', '14a', '14b', '15a', '22', '24', '27'].map((i) => `contested_r5_liem_trinh_${i}`), 'negative_stem', 'negative_seat', 'negative_absent'],
     },
 });
 
@@ -48,6 +49,7 @@ export function validate(doc, { verification, unitsText } = {}) {
     const plan = JSON.parse(readRoot(PLAN));
     const specs = JSON.parse(readRoot(SPECS));
     const gapIds = new Set(JSON.parse(readRoot(GAP)).units.map((u) => u.unitId));
+    const otherWave2Ids = new Set(OTHER_WAVE2.flatMap((p) => JSON.parse(readRoot(p)).units.map((u) => u.unitId)));
     const ids = new Set();
     for (const u of doc.units) {
         const e = (m) => err(`${u.unitId}: ${m}`);
@@ -113,8 +115,8 @@ export function validate(doc, { verification, unitsText } = {}) {
         const rid = `${r.left} ~ ${r.right ?? r.external?.candidateId ?? r.external?.clauseSha256}`;
         if (!ids.has(r.left)) err(`relation ${rid}: unknown left`);
         if (!!r.right === !!r.external) err(`relation ${rid}: exactly one of right and external`);
-        if (r.right && !(ids.has(r.right) || gapIds.has(r.right))) err(`relation ${rid}: unknown right`);
-        if (!/^R[1-4]$/.test(r.rule) || !r.basis) err(`relation ${rid}: rule and basis`);
+        if (r.right && !(ids.has(r.right) || gapIds.has(r.right) || otherWave2Ids.has(r.right))) err(`relation ${rid}: unknown right`);
+        if (!/^R[1-5]$/.test(r.rule) || !r.basis) err(`relation ${rid}: rule and basis`);
         if (seen.has(rid)) err(`relation ${rid}: duplicate`); seen.add(rid);
         if (r.external && !r.external.candidateId) {
             // clause-identified external with a packet-authored literal guard
@@ -126,10 +128,10 @@ export function validate(doc, { verification, unitsText } = {}) {
             if (!c || c.id !== r.external.candidateId) err(`relation ${rid}: SPECS pointer`);
             else {
                 if (!isDeepStrictEqual(c.condition, r.external.condition)) err(`relation ${rid}: external condition differs from SPECS`);
-                if (c.starId !== r.left.split(':')[2] || r.external.cellId !== `menh:${c.starId}`) err(`relation ${rid}: external candidate is not of the same cell`);
+                if ((r.rule !== 'R5' && c.starId !== r.left.split(':')[2]) || r.external.cellId !== `menh:${c.starId}`) err(`relation ${rid}: external candidate is not of the same cell`);
             }
         }
-        if (r.peerEffect === 'LIVE_PEER' && (r.relationStatus !== 'UNRESOLVED' || (r.type !== 'contradicts' && !(r.external && !r.external.candidateId && r.type === null)))) err(`relation ${rid}: a LIVE_PEER is unresolved and a contradiction (or an untyped packet-authored guard)`);
+        if (r.peerEffect === 'LIVE_PEER' && (r.relationStatus !== 'UNRESOLVED' || (r.type !== 'contradicts' && !(r.external && !r.external.candidateId && r.type === null) && !(r.rule === 'R5' && r.type === null)))) err(`relation ${rid}: a LIVE_PEER is unresolved and a contradiction (or an untyped packet-authored guard or R5 co-host peer)`);
     }
     // counts and status rules
     if (doc.units.length !== EXPECTED.units) err(`units ${doc.units.length}`);

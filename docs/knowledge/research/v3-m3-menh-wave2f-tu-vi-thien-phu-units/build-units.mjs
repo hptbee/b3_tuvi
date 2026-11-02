@@ -170,6 +170,8 @@ export function build({ src = SRC, witnessInputs } = {}) {
     const specs = json(SPECS_PATH);
     const gap = json(GAP_PATH);
     const gapIds = new Set(gap.units.map((u) => u.unitId));
+    // Other registered Wave 2 packets: a relation right may be a full M3:menh:... unit id of wave 2a, 2b, 2c or 2e (co-host peers, R5).
+    const otherWave2Ids = new Set(['v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json'].flatMap((f) => json('docs/knowledge/research/' + f).units.map((u) => u.unitId)));
     // A LIVE_PEER relation that carries a convention makes both of its units depend on that convention (wave 2a review H1).
     const relBlockers = new Map();
     for (const r of src.RELATIONS) {
@@ -396,12 +398,12 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (!unitIds.has(left)) errors.push(`relation: unknown unit ${left}`);
         if ([r.right, r.extCandidate, r.extClause].filter(Boolean).length !== 1) errors.push(`relation ${left}: exactly one of right, extCandidate and extClause`);
         if (!['LIVE_PEER', 'SHOWN_TOGETHER', 'NONE', 'REPLACES_RIGHT'].includes(r.peerEffect)) errors.push(`relation ${left}: peerEffect ${r.peerEffect}`);
-        if (!/^R[1-4]$/.test(r.rule || '')) errors.push(`relation ${left}: rule ${r.rule}`);
+        if (!/^R[1-5]$/.test(r.rule || '')) errors.push(`relation ${left}: rule ${r.rule}`);
         if (!r.basis) errors.push(`relation ${left}: basis`);
         let right = null, external = null;
         if (r.right) {
-            right = r.right.startsWith('M3W2:') ? r.right : `M3:menh:${r.right}`;
-            if (right.startsWith('M3W2:') ? !gapIds.has(right) : !unitIds.has(right)) errors.push(`relation ${left}: unknown unit ${right}`);
+            right = r.right.startsWith('M3W2:') || r.right.startsWith('M3:') ? r.right : `M3:menh:${r.right}`;
+            if (right.startsWith('M3W2:') ? !gapIds.has(right) : right.startsWith('M3:') && otherWave2Ids.has(right) ? false : !unitIds.has(right)) errors.push(`relation ${left}: unknown unit ${right}`);
         } else if (r.extClause) {
             // Clause-identified external with a packet-authored literal guard (wave2Relations: clauseSha256 + condition -> absence guard).
             const x = r.extClause, t = L[x.line - 1] || '';
@@ -413,7 +415,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
             const cand = specs.candidates[index];
             if (!cand) errors.push(`relation ${left}: unknown SPECS candidate ${r.extCandidate}`);
             else {
-                if (cand.starId !== r.left.split(':')[0]) errors.push(`relation ${left}: ${cand.id} is not a ${r.left.split(':')[0]} candidate`);
+                if (r.rule !== 'R5' && cand.starId !== r.left.split(':')[0]) errors.push(`relation ${left}: ${cand.id} is not a ${r.left.split(':')[0]} candidate`);
                 if (cand.palaceRole !== 'menh') errors.push(`relation ${left}: ${cand.id} is not a Mệnh candidate`);
                 external = { cellId: `menh:${cand.starId}`, candidateId: cand.id, line: (cand.evidence || []).find((e) => e.role === 'primary')?.startLine ?? null, specsPointer: `/candidates/${index}`, condition: cand.condition };
                 if (r.peerEffect === 'LIVE_PEER' && !cand.condition) errors.push(`relation ${left}: external live peer needs its literal condition`);
