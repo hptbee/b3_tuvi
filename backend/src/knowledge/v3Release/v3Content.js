@@ -29,7 +29,9 @@ export const REF001_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2
 export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`),
  ...['03a','04a'].map(n=>`P2M3:vu_khuc:menh:${n}`),...['04','05','06'].map(n=>`M3:menh:cu_mon:${n}`),'M3:menh:thien_tuong:04c',
  ...['08a','09'].map(n=>`M3:menh:liem_trinh:${n}`),...['05a','05b'].map(n=>`M3:menh:thai_am:${n}`)]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS]);
+// Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
+export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -42,7 +44,9 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'M3:menh:cu_mon:04':['cu_mon','menh',[],'unfavourable'],'M3:menh:cu_mon:05':['cu_mon','menh',[],'unfavourable'],
  'M3:menh:cu_mon:06':['cu_mon','menh',['kinh_duong'],'unfavourable'],'M3:menh:thien_tuong:04c':['thien_tuong','menh',['liem_trinh'],'favourable'],
  'M3:menh:liem_trinh:08a':['liem_trinh','menh',[],'favourable'],'M3:menh:liem_trinh:09':['liem_trinh','menh',[],'mixed'],
- 'M3:menh:thai_am:05a':['thai_am','menh',[],'favourable'],'M3:menh:thai_am:05b':['thai_am','menh',[],'favourable']});
+ 'M3:menh:thai_am:05a':['thai_am','menh',[],'favourable'],'M3:menh:thai_am:05b':['thai_am','menh',[],'favourable'],
+ 'P2:pha_quan:phu_the:2':['pha_quan','phu_the',['vu_khuc'],'unfavourable'],'P2:tham_lang:phuc_duc:3':['tham_lang','phuc_duc',['tu_vi'],'favourable'],
+ 'P2:liem_trinh:phuc_duc:5':['liem_trinh','phuc_duc',['pha_quan'],'unfavourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));

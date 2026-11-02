@@ -1,0 +1,377 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "ref001-cohost-1",
+  "about": "Authored Vietnamese editorial content for three convention-free Ref001 co-host units (Phá Quân + Vũ Khúc at Phu Thê; Tham Lang + Tử Vi at Phúc Đức; Liêm Trinh + Phá Quân at Phúc Đức). Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI verification is recorded.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+  },
+  "sources": [
+    {
+      "id": "J2-591",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 591,
+      "endLine": 591,
+      "original": "破軍男女俱克別聚主生離，武曲同克三，廉貞亦克且欠和，紫微同宜年長之妻。",
+      "sha256": "ea22e0c967cc93de13b97ae477c946b3a4e0b5604f3a47b81b3866b35d849e1c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Phu Thê, dòng Phá Quân",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-797",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 797,
+      "endLine": 797,
+      "original": "廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。",
+      "sha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Phúc Đức, dòng Liêm Trinh",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-800",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 800,
+      "endLine": 800,
+      "original": "貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。",
+      "sha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "Phúc Đức, dòng Tham Lang",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "P2-UNITS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen Ref001 unit encoding"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "current product policy"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:pha_quan:phu_the:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "pha_quan",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "ref001-cohost-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư ghi ở cung Phu Thê: Phá Quân đồng cung Vũ Khúc thì “khắc tam” (克三), tức theo lời sách là hình khắc đến ba lần trong đường vợ chồng. Đây là lời luận bất lợi theo truyền thống; sách không nói rõ “ba lần” cụ thể là gì."
+        ],
+        "conditionVi": "Phá Quân và Vũ Khúc cùng ở cung Phu Thê (cùng một cung).",
+        "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ, độ sáng, tuổi, giới tính hay sao Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống, không phải dự đoán chắc chắn về hôn nhân, số lần kết hôn hay hạnh phúc của người có lá số.",
+        "detailVi": "Câu nằm trong dòng Phá Quân của mục Phu Thê. Chữ “đồng” là cùng cung. Cùng dòng còn có câu mở đầu về Phá Quân nói chung và các câu khi Phá Quân đồng cung Liêm Trinh hoặc Tử Vi; những câu đó có điều kiện riêng và không được dùng ở đây.",
+        "relationNoticeVi": "Sách không nói rõ khi hai sao đồng cung thì câu mở đầu của dòng Phá Quân có còn được đọc thêm hay không. B3 không quyết định thay và không gộp hai lời thành một; lời trên được đưa ra đúng như câu riêng của sách.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phu Thê, dòng Phá Quân.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1185e0a191a5b839cd2a3730c4b427d49f17e3599cc8d475ecb9af53a33ca6af",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "360873c4d45df640dbf60e4926c4840b0df7124423f9738cd876ce1487336005",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e0f2ea2b46eb14f928a17caa554364464301e1926cdd9d6e9fbf1b63c2bd96d",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "cfc5f526d2a1b224fca3ae9c8b12bcf4250245494a1612b1577204505c766479",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "83b86aa329cc990a5a8bbb57ec38bc06b9b3ae2eb5e23acdc02081fa36882172",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "19e79f17595cbe328bd57ead5f948ac423c348c926ef04f2adc926172984925d",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5173814301446c85fdafb9b3edbc3a10992e75f74789fa7160bfb52a1bc14918",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-591",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:tham_lang:phuc_duc:3",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tham_lang",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "ref001-cohost-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư ghi ở cung Phúc Đức: Tham Lang đồng cung Tử Vi thì “vãn niên khoái lạc” (晚年快樂), tức về già được vui vẻ, thư thái. Đây là lời luận thuận lợi theo truyền thống."
+        ],
+        "conditionVi": "Tham Lang và Tử Vi cùng ở cung Phúc Đức (cùng một cung).",
+        "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ, độ sáng, tuổi, giới tính hay sao Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống, không phải bảo đảm về tuổi già hay hạnh phúc của một người. “Về già” là cách nói của sách, không xác định tuổi hay thời điểm cụ thể.",
+        "detailVi": "Câu nằm trong dòng Tham Lang của mục Phúc Đức. Chữ “đồng” là cùng cung. Cùng dòng còn có câu mở đầu về Tham Lang nói chung và câu khi Tham Lang đồng cung Liêm Trinh; những câu đó có điều kiện riêng và không được dùng ở đây.",
+        "relationNoticeVi": "Sách không nói rõ khi hai sao đồng cung thì câu mở đầu của dòng Tham Lang có còn được đọc thêm hay không. B3 không quyết định thay và không gộp hai lời thành một; lời trên được đưa ra đúng như câu riêng của sách.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "57a6094c847ae356d673ea9bbd768bc01bcce1276cab09a5c52345e6c504a426",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "812e7c475d197010faacf9f8b1746a1b7ed5e08a986473680c2ca44cb0c69368",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e0f2ea2b46eb14f928a17caa554364464301e1926cdd9d6e9fbf1b63c2bd96d",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "70726fa38d914cfcb69a971f04ccff0ce6165dd95b4099f143cb247adc3dd3cb",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "785f771c1dc81c0b6174e9d53207df0cda52df4b033f0eb3e2702c780b339efa",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "28c0df08861aa3587c52a496c3454ba5d2c9c3943de85d00b52ebd95161366e1",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "598d02d986b7e23660fa08cf6f04e516e4f6d0f38ab581ff46d173823914ccc3",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-800",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:phuc_duc:5",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "pha_quan"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "ref001-cohost-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư ghi ở cung Phúc Đức: Liêm Trinh đồng cung Phá Quân thì “bất thủ tĩnh, lao tâm phí lực” (不守靜，勞心費力), tức không giữ được sự yên tĩnh, tốn nhiều tâm trí và sức lực. Đây là lời luận bất lợi theo truyền thống."
+        ],
+        "conditionVi": "Liêm Trinh và Phá Quân cùng ở cung Phúc Đức (cùng một cung).",
+        "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ, độ sáng, tuổi, giới tính hay sao Hóa.",
+        "cautionVi": "Đây là nhận định truyền thống để tham khảo, không phải lời dự đoán.",
+        "detailVi": "Câu nằm trong dòng Liêm Trinh của mục Phúc Đức. Chữ “đồng” là cùng cung. Cùng dòng còn có các câu khi Liêm Trinh đứng một mình, hoặc đồng cung Thiên Tướng hay Thiên Phủ; những câu đó có điều kiện riêng và không được dùng ở đây.",
+        "relationNoticeVi": "Cuối dòng sách còn viết thêm: khi có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì lao khổ suốt đời, nhưng cuối đời như ý. Sách không nói rõ vế này chỉ gắn với câu về Phá Quân hay với cả dòng Liêm Trinh. B3 không quyết định thay: nếu cung Phúc Đức còn có các sao ấy, vế đó cần được đọc thêm như một cách đọc còn để ngỏ, và không làm nhẹ lời trên.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f054d2f2e45141232caff54ba7261c37454817d51b2736a2c86d42b9a11b2a81",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "092e2a81c6aba5b969ce11f95ddb81e8e131f095d5dee55d6725cf3918f797cc",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1e0f2ea2b46eb14f928a17caa554364464301e1926cdd9d6e9fbf1b63c2bd96d",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "2d0ea2951bf5c35ec67d2bd4b453341375b326a7487fd464d915b146f1c52883",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e64ff2fe8f6534d5c367ecf5c16b8751817e58ca9128fab9feb49c177f7b112b",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bcdf5e772d1549cd27a2543b43d40d5007e4b68f537b749ebb7ea6ddb2021fa0",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1bac3e41da554b8427af96b502dbd4efb521c0b8e38dd110582ba45bf06034fb",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-797",
+            "P2-UNITS",
+            "EDITORIAL-POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

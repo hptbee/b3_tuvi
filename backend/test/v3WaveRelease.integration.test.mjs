@@ -115,11 +115,11 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 20);
+    assert.equal(artifact.candidates.length, 23);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 4 + WAVE_UNIT_IDS.length);
+    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.length);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
@@ -217,6 +217,25 @@ test('real HTTP: Thien Tuong / Quan Loc serves the released Ref001 co-host unit 
     const miss = await h.post('', {input: {day: 5, month: 4, year: 1980, hour: 8, gender: 1}, selection});
     assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
     privacy(hit.text, 'thien_tuong quan_loc');
+});
+
+test('real HTTP: the Ref001 co-host cohort (Pha Quan+Vu Khuc at Phu The, Tham Lang+Tu Vi and Liem Trinh+Pha Quan at Phuc Duc) serves only with the named co-host', async t => {
+    const h = await host(t);
+    const cases = [
+        ['P2:pha_quan:phu_the:2', {starId: 'pha_quan', palaceId: 'phu_the'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
+        ['P2:tham_lang:phuc_duc:3', {starId: 'tham_lang', palaceId: 'phuc_duc'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
+        ['P2:liem_trinh:phuc_duc:5', {starId: 'liem_trinh', palaceId: 'phuc_duc'}, {day: 25, month: 1, year: 1980, hour: 12, gender: 1}, {day: 5, month: 1, year: 1980, hour: 0, gender: 1}]
+    ];
+    for (const [id, selection, hitInput, missInput] of cases) {
+        const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+        assert.equal(c.publication, 'released', id);
+        const hit = await h.post('', {input: hitInput, selection});
+        assert.equal(hit.body.availability, 'released', id);assert.equal(hit.body.undetermined, false, id);
+        assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}], id);
+        const miss = await h.post('', {input: missInput, selection});
+        assert.equal(miss.body.availability, 'no_applicable', id);assert.deepEqual(miss.body.interpretations, [], id);
+        privacy(hit.text, id);
+    }
 });
 
 test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
