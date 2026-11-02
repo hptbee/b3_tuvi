@@ -489,6 +489,10 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
   activatable.
 - `domainContracts.integration.test.mjs`: regression fixture over the existing ENGINE_CAST witness charts (386 Wave 1 + 1,051 Wave 2). Gate-closed byte equivalence with the unchanged batch on every distinct cast; simulated (SIMULATED_ADOPTION_TEST_ONLY, never an adoption) spec regression cases pinned as literals, with each knowing conservative deviation documented; lift invariants (never plain APPLIES, legacy and review-withheld units untouched, publication WITHHELD). Engineering observations, not independently certified natal charts and not an approval of any decision.
 
+## Selected P3 formation claim (FD-06)
+
+[p3-fd06-claim.json](../../backend/test/fixtures/p3-fd06-claim.json) pins the exact Tân Biên §76 passage, M5 definition and unresolved interpretation decision. Four real engine inputs cover matching geometry, nonmatching geometry, uncertain calendar with matching geometry, and an unrelated released-P2 control. Coordinates are engine-derived regression observations; the branch-set condition check is independent of M5. These are source-comparative/engineering fixtures, not expert natal goldens or approval evidence. The [claim-specific handoff](P3_FD06_CLAIM_HANDOFF.md) identifies the one source-binding ruling needed. Backend HTTP/M5/D2/M6/Unified checks and frontend HTTP/client/React checks require public withholding; no new interpretation is released.
+
 ## Performance equivalence (2026-11)
 
 - `performanceEquivalence.test.mjs`: regression fixture. Embeds the pre-optimisation `snapshotData` and `reviewedDigest` as verbatim references and requires identical results (ok, value, truncated, key order, digest) over 6,000 deterministic generated inputs under eight limit sets, structural adversaries (accessors, Proxies, symbols, holes, cycles, prototype-pollution keys), both sides of every limit boundary and the repository registry JSON. Synthetic data only; see [performance optimisation](quality/PERFORMANCE_OPTIMIZATION_2026-11.md).

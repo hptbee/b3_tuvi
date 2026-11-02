@@ -251,6 +251,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/p3Fd06Claim.integration.test.mjs',
     'test/t01ContractVerification.integration.test.mjs',
     'test/privateCalendarHelpers.integration.test.mjs',
     'test/calendarSafety.integration.test.mjs',

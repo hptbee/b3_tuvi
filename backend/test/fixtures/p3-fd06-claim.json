@@ -1,0 +1,23 @@
+{
+  "evidenceClass": "SOURCE_COMPARATIVE_ENGINE_CAST_NOT_EXPERT_GOLDEN",
+  "baseline": "3807ca249478e3be13c5e1d35369b12120b55e1d",
+  "definitionId": "FD-06",
+  "formationId": "combo_03",
+  "definitionDigest": "c9714811b304290bb480d3ca90409b366ad02749f9b28c793b0411d4a9805672",
+  "sourceId": "thai-thu-lang-tan-bien",
+  "editionId": "tan-bien-retypeset-277-cover-1956",
+  "locator": "phu-giai/76",
+  "passagePath": "docs/knowledge/passages/co-nguyet-dong-luong/span.txt",
+  "passageDigest": "2bec18168b5c9ed8f3f2ce3603711ce298986b39f79266e0123cdb5c1cda2dee",
+  "conditionLiteral": "Cung Mệnh có Cơ, Nguyệt, Đồng Lương hội hợp",
+  "outcomeLiteral": "thường là công chức.",
+  "bindingDecisionPath": "docs/knowledge/interpretation-decisions/co-nguyet-dong-luong.json",
+  "bindingDecisionLfSha256": "32c277999f7afe620f5508495df79ed31cf8a16763c07b1531594ab99619144a",
+  "starIds": ["thien_co", "thai_am", "thien_dong", "thien_luong"],
+  "cases": [
+    {"id":"positive_structure_only","input":{"day":15,"month":1,"year":1984,"hour":6,"gender":1},"menhBranch":11,"starBranches":[7,11,3,3],"bothZonesMatch":true,"calendar":"COMPUTED","structural":"APPLIES"},
+    {"id":"negative_structure","input":{"day":15,"month":1,"year":1984,"hour":0,"gender":1},"menhBranch":2,"starBranches":[2,4,10,8],"bothZonesMatch":false,"calendar":"COMPUTED","structural":"DOES_NOT_APPLY"},
+    {"id":"unknown_calendar_positive_geometry","input":{"day":7,"month":7,"year":1967,"hour":7,"gender":1},"menhBranch":3,"starBranches":[11,7,7,11],"bothZonesMatch":true,"calendar":"BOUNDARY_UNCERTAIN","structural":"APPLIES"},
+    {"id":"released_p2_control","input":{"day":10,"month":3,"year":1993,"hour":12,"gender":1},"menhBranch":10,"starBranches":[7,11,3,3],"bothZonesMatch":false,"calendar":"COMPUTED","structural":"DOES_NOT_APPLY"}
+  ]
+}
