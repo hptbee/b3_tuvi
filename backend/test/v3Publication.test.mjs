@@ -84,6 +84,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read('docs/knowledge/research/v3-p6-editorial-cohort/sources.authored.json')))put(ref.path,read(ref.path));
  // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
  for(const c of V3_WAVE_COHORTS){put(c.cohort,read(c.cohort));put(c.units,read(c.units));for(const ref of JSON.parse(read(c.cohort)).sources)put(ref.path,read(ref.path));}
+  // The digest-bound lineage of a wave record also binds the reviewed relation successors that touch it.
+ for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json'])put(p,read(p));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,record.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);

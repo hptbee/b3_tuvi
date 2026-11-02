@@ -76,7 +76,8 @@ const TT_CASES = Object.freeze([
 // Liem Trinh / Menh and Thai Am / Menh (Wave 2 families): verified real-chart outcomes.
 const LT_CASES = Object.freeze([
     ['08a', input(12, 9, 1964, 14, 1), 'released', false, ['08a']],
-    ['09 held (unrecorded co-live peer), 08a does not apply', input(12, 2, 1966, 3, 1), 'no_applicable', false, []],
+    ['09 mixed, served at Mão/Dậu (Bính, 1966-09-08 h21 male)', input(8, 9, 1966, 21, 1), 'released', false, ['09']],
+    ['09 contested at Tý/Ngọ (live peer 15b), 08a does not apply', input(12, 2, 1966, 3, 1), 'not_evaluable', false, []],
     ['Liem Trinh in Menh, conditions not met', input(4, 12, 1986, 8, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -114,9 +115,7 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 19);
-    assert.ok(!WAVE_UNIT_IDS.includes('M3:menh:liem_trinh:09'), '09 is held, not in the wave');
-    assert.ok(!artifact.candidates.some(c => c.candidateId === tokenOf('M3:menh:liem_trinh:09')), '09 is not an artifact candidate');
+    assert.equal(artifact.candidates.length, 20);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
