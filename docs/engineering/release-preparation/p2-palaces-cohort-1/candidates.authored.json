@@ -1,0 +1,360 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "p2-palaces-cohort-1",
+  "about": "DRAFT / PRE_REGISTRATION. Three existing source-bound P2 units, not canonical publication records; no editorial review or release decision. Exact source definitions are reconstructed through existing canonical recordOf; no active shared registry is edited.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex",
+    "role": "engineering-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+  },
+  "sources": [
+    {
+      "id": "J2-828",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 828,
+      "endLine": 828,
+      "sha256": "8c72e51a98a423895beefcb31e7473655a8d6910e10f9984441f71ccbc99d606",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-776",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 776,
+      "endLine": 776,
+      "sha256": "9922c3cc9d1962c3edb36d0d6f6bc3f962ecbb0907bc80601aadaf42b308c7dc",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "巨門廟旺橫發置買，陷地無分，因田產招非，太陽同先無後有，加羊陀火鈴空劫田宅全無。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-768",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 768,
+      "endLine": 768,
+      "sha256": "0e346e8297fcfbd9bdbb617aa3aa3e9855b4e26a1c0993e0d4a7f0b1fcfe1acd",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽入廟得祖業，初旺未平，太陰同加吉星田多，巨門同在寅宮旺盛，在申宮退祖，不為無田產，陷地逢羊陀火鈴空劫全無。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen source unit"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations and separate cell-dispute signals"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen P2 alternatives"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "editorialVersion": "p2-palaces-cohort-1-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép Thái Âm ở cung Phụ Mẫu, đồng cung với Thiên Đồng thì “cực mỹ”, nghĩa là rất tốt đẹp. Đây là lời đánh giá cát lợi theo truyền thống trong phạm vi cung Phụ Mẫu; câu riêng không nêu một sự kiện cụ thể về cha mẹ."
+        ],
+        "conditionVi": "Thái Âm và Thiên Đồng phải cùng ở cung Phụ Mẫu. Phần sát tinh và phạm vi gắn câu trong cùng dòng cần được xét cùng lời luận này; không mở rộng thành ý nghĩa chung của Thái Âm.",
+        "exclusionVi": "Cách đọc có điều kiện loại trừ khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh cùng ở cung Phụ Mẫu. Phạm vi gắn câu sát tinh và cách tính hội chiếu còn cách đọc khác; trường hợp các cách đọc cho kết quả khác nhau chưa được trình bày như một lời luận đã thống nhất.",
+        "cautionVi": "“Rất tốt đẹp” không bảo đảm cha mẹ còn mất, hòa thuận hay tuổi thọ. Không thêm những kết luận đó vào câu vốn chỉ đánh giá cát lợi.",
+        "detailVi": "“Thiên Đồng đồng, cực mỹ” theo sau dòng Thái Âm trong mục Phụ Mẫu. Câu không quy định tuổi, giới tính hay độ sáng. Điều kiện sát tinh nằm ở phần trước của dòng, nên việc gắn nó vào từng câu đồng cung phải được giữ như một điểm còn có cách đọc khác.",
+        "relationNoticeVi": "Có cách đọc giữ điều kiện sát tinh của cả dòng và cách đọc không gắn điều kiện ấy vào câu Thiên Đồng. Phạm vi cùng cung hay hội chiếu cũng chưa được mặc nhiên quyết định; không chọn một cách đọc chỉ để tạo ra kết quả tốt.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phụ Mẫu, dòng Thái Âm.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f013f40989d9d6a3e58435f61bf9132958d60aba04c1f18c68a11f441ed0c9c7",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7bf20f03e326f79c8512cd74d241410ac4a1b5fa102d35e37b0424d362371f13",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d1195b0054df16de754df0456db5e37761cccb72e5e77a826574c5a728ae0d27",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0d0e5a27672494c5fd48df15a372bc14568466c9c94b8132d95fda918c5f86ba",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9318615025d81e1f27b970bed62778ec92d809a93d62ac69035bbd10f451a7f2",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "d16386d9f502553c6baeab0a6e659b7f50f1c575542217826fb0996217b79931",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5b56d8db83f4791fb1ba39483ff3b487b5c0cd593e1a879147772955b607ec91",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-828",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "editorialVersion": "p2-palaces-cohort-1-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Cự Môn ở cung Điền Trạch đồng cung với Thái Dương được luận là “trước không có, về sau có” điền trạch. Lời này giữ cả hai vế trước thiếu và sau có, không phải lời bảo đảm sẽ mua được nhà đất."
+        ],
+        "conditionVi": "Cự Môn và Thái Dương phải cùng ở cung Điền Trạch. Câu này không tự đặt thêm tuổi, năm xảy ra hay độ sáng; những lời luận sáng tối ở câu khác không được nhập vào đây.",
+        "exclusionVi": "Phần sau của dòng ghi trường hợp thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì điền trạch toàn vô. Việc gắn phần này làm điều kiện loại trừ, cùng phạm vi cùng cung hay hội chiếu, còn cách đọc khác; không trình bày một trường hợp chưa thống nhất như kết luận chắc chắn.",
+        "cautionVi": "Giữ cả nghĩa thiếu trước và có sau, cùng phần bất lợi về sát tinh. Không suy ra mốc tuổi, số lượng tài sản, giao dịch cụ thể hay kết quả tài chính chắc chắn.",
+        "detailVi": "Câu “Thái Dương đồng, tiên vô hậu hữu” nằm trong mục Điền Trạch, dòng Cự Môn. “Trước” và “sau” là thứ tự tương đối của lời cổ, không xác định khoảng tuổi hay hạn vận. Phần sát tinh ngay sau được giữ để đối chiếu điều kiện.",
+        "relationNoticeVi": "Cùng bản chép còn có lời riêng ở dòng Thái Dương về bộ Cự Môn–Thái Dương với điều kiện vị trí khác. Sự khác nhau đó chưa được tự động coi là mâu thuẫn, cũng không được gộp để chọn một lời tốt hơn.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Điền Trạch, dòng Cự Môn.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "cu_mon",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [
+          "thai_duong"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "aa5bb0658fa19220917ef041b91aa533195618d4100579270836a2faeefe575a",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b7c45eb3f9905d7278352f1f2f0fd624023bd6211218f4deb1c1225c04433350",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "05c00d097f19fe9fd7b3091dd11813c37a3abd9df41aebba7fcc63e88da964a8",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "975bd5ab7af4497ca355e67a40c964d0aa80c393d9bc5b0e7f7c1c4bc7012d04",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "dad5576f5680e95c15278f2bc60e1032d043a0638518956db506ffd0b58f84de",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "9e5560dddf19f664d789a89c154675caed8367d47a9490f3a0f76e4a643c5902",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION",
+            "J2-768"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e3d77841292cdb152fb03f9df394e9a93d656116c07fc6442ebaacda16bf2a87",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-776",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    }
+  ]
+}
