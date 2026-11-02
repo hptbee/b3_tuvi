@@ -18,9 +18,10 @@ test('committed ledger regenerates exactly and validates', () => {
 });
 
 test('independent recomputation of the headline counts from the raw observation', () => {
-    const { menh, v3 } = pinned();
+    const { menh, v3, w2f } = pinned();
     const verifiedCells = new Set(menh.units.filter((u) => u.closed.verified).map((u) => `${u.palaceId}:${u.starId}`));
     assert.equal(menh.units.filter((u) => u.closed.verified).length, 17);
+    for(const u of w2f.units)if(u.encodeStatus==='READY'&&u.witnesses.some(w=>w.kind==='ENGINE_CAST'&&w.expected==='APPLIES')&&u.witnesses.some(w=>w.kind==='ENGINE_CAST'&&w.expected==='DOES_NOT_APPLY'))verifiedCells.add(`${u.palace}:${u.starId}`);
     // RELEASED is data-driven from the committed release artifact, recomputed here independently of the builder.
     const releasedCells = new Set(v3.candidates.filter((c) => c.publication === 'released').map((c) => {
         // P2:<star>:<palace>:n and P2M3:<star>:<palace>:nn; M3:<palace>:<star>:nn puts the palace first.
@@ -28,7 +29,8 @@ test('independent recomputation of the headline counts from the raw observation'
         const [star, palace] = parts[0] === 'M3' ? [parts[2], parts[1]] : [parts[1], parts[2]];
         return `${palace}:${star}`;
     }));
-    assert.ok(releasedCells.has('thien_di:vu_khuc') && releasedCells.has('menh:pha_quan') && releasedCells.has('menh:vu_khuc') && releasedCells.has('menh:cu_mon') && releasedCells.has('menh:thien_tuong') && releasedCells.has('menh:liem_trinh') && releasedCells.has('menh:thai_am') && releasedCells.has('menh:tu_vi') && releasedCells.has('menh:thien_phu'));
+    assert.ok(releasedCells.has('thien_di:vu_khuc') && releasedCells.has('menh:pha_quan') && releasedCells.has('menh:vu_khuc') && releasedCells.has('menh:cu_mon') && releasedCells.has('menh:thien_tuong') && releasedCells.has('menh:liem_trinh') && releasedCells.has('menh:thai_am'));
+    assert.ok(!releasedCells.has('menh:tu_vi') && !releasedCells.has('menh:thien_phu'));
     assert.equal(summary.byState.RELEASED, releasedCells.size);
     for (const id of releasedCells) assert.equal(ledger.cells.find((c) => c.cellId === id).state, 'RELEASED', id);
     assert.equal(summary.byState.VERIFIED, [...verifiedCells].filter((id) => !releasedCells.has(id)).length);
