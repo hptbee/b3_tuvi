@@ -31,10 +31,12 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.match(V3_LIBRARY.aiPolicy,/record-ai-review\.mjs --library v3/);
  assert.equal(JSON.parse(real.aiLedger).policy,V3_LIBRARY.aiPolicy);
  assert.equal(real.revisionProblem,null);const {artifact,evaluation}=deriveV3Release(real);
- // Exactly the committed release is released; every other record is withheld with no decision.
+ // Exactly the committed release is released; every other record is withheld with no decision,
+ // except Thiên Tướng / Quan Lộc :5, whose only decision is a recorded rejection.
+ const REJECTED=['v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ'];
  assert.deepEqual(evaluation.records[0].reasons,['AI_NO_DECISION']);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]===(REJECTED.includes(r.starId)?'AI_REJECTED':'AI_NO_DECISION')));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));

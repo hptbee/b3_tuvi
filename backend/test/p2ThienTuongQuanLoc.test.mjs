@@ -52,10 +52,12 @@ test('TT5 text-only correction cannot invent a review or alter any existing rele
     assert.equal(inputs.revisionProblem, null);
     assert.equal(record.contentDigest, '7d4d34009ec99429941d1b7986b36c6fe511cb71ca430f3d5ecab5c7ba3a19f6');
     const ledger = JSON.parse(inputs.aiLedger).entries.find(e => e.starId === TT_TOKEN);
-    assert.deepEqual(ledger.aiVerification, []);
+    // The only decision is the registered reviewer's rejection of this exact digest; it never releases.
+    assert.deepEqual(ledger.aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),
+        [['rejected', 'claude-opus-editorial', record.contentDigest]]);
     const {artifact, evaluation} = deriveV3Release(inputs);
     assert.equal(artifact.candidates.find(c => c.candidateId === TT_TOKEN).publication, 'withheld');
-    assert.deepEqual(evaluation.records.find(r => r.starId === TT_TOKEN).reasons, ['AI_NO_DECISION']);
+    assert.deepEqual(evaluation.records.find(r => r.starId === TT_TOKEN).reasons, ['AI_REJECTED']);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
     const base = inputs.derivation.packet;
     const revision = read('../docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-6.json');
