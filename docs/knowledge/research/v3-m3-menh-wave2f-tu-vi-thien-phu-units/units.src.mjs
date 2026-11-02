@@ -40,10 +40,15 @@ export const DAY_NIGHT_ALTERNATIVES = [];
  *      DIFFERENT_AXIS pairs ("no class change") stay SHOWN_TOGETHER; the wave 2d gap-unit relations keep their effect.
  *  R2. Each SPECS exclusion arm of the legacy candidate is re-expressed as a LIVE_PEER with the legacy candidate that states
  *      that clause as its own reading, never as an exclusion (fail-closed: CONTESTED wherever that clause is APPLIES or
- *      UNRESOLVED). Where the arm is robustly NO_MATCH (none of the listed stars in the widest recorded zone), every
- *      recorded alternative of the arm is also NO_MATCH, so the successor's APPLIES set equals the legacy candidate's.
+ *      UNRESOLVED). Where a recorded alternative of the arm would widen it (DSP-58 ALL_CHARTS: a 男命 counter-verse acting on
+ *      every chart), a packet-authored LIVE_PEER carries the widened trigger as a literal guard (fail-closed, no decision
+ *      taken). With that, every chart where any recorded reading of an arm can fire is CONTESTED, and the successor's APPLIES
+ *      set is contained in the legacy candidate's plain APPLIES set (equal to it except where only an unadopted alternative fires).
  *  R3. A specific seat clause of the same entry that gives the opposite verdict at an overlapping seat and stem, and that
  *      SPECS could not evaluate (BLOCKED), is a LIVE_PEER (fail-closed).
+ *  Disclosure: the conventions inside a peer's tree (DSP-59 quorum, DSP-64 zone, DSP-12 any-or-both, DSP-58) decide whether a
+ *  CONTESTED result could have been APPLIES under an alternative. The packet lists them in each unit's `disputes`; the research
+ *  evaluator reports decisive conventions on the unit's own nodes only (limitation, stated in the README).
  *  R4. No other relation is added. Generic openings and verses that SPECS and wave 2d did not relate to the legacy
  *      candidate are SHOWN_TOGETHER (wave 1b/2c/2e practice), never netted.
  */
@@ -69,7 +74,7 @@ const RAW_UNITS = [
         glossVi: 'Thơ nam mệnh: nếu [Tử Vi thủ Mệnh] gặp Tham Lang ở Mão, Dậu thì làm bề tôi mất nghĩa, không tương ứng.',
         valence: 'UNFAVOURABLE', valenceBasis: 'SOURCE_WORDING (為臣失義)', domains: ['MORALITY'],
         condition: S(and(SEX('male'), SAME('tu_vi', 'tham_lang'), BR('Mão', 'Dậu'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [], disputes: [],
+        encodeStatus: 'READY', blockers: [], disputes: ['DSP-58'],
         legacy: ['CSI-v1-tu_vi-menh-19'],
         notes: `${NO_DECISION} The verse sits under the 男命 header J2:135; the header gate on a verse used as its own reading is SOURCE_STATED (DSP-58 concerns counter-conditions only), so a female chart is DOES_NOT_APPLY. 逢 names no zone, and none is needed: Tham Lang is at Mão or Dậu exactly when Tử Vi shares its palace there (Tử Vi and Thiên Phủ mirror on the Dần–Thân axis; Tham Lang is two palaces after Thiên Phủ), so 若逢貪狼在卯酉 for Tử Vi in Mệnh is the same palace at Mão/Dậu, as the legacy candidate encodes it (RD-07). Split b of J2:138: the first couplet 紫微辰戌遇破軍，富而不貴有虛名 (CSI-v1-tu_vi-menh-18, Thìn/Tuất) is a different seat and is not encoded here. Relations carried (R1): SPECS READING_DISPUTE/DIFFERENT_AXIS pairs with -10, -21 and -22 stay SHOWN_TOGETHER ("no class change"); wave 2d 17a~-19, 17b~-19 and 18a~-19 SHOWN_TOGETHER (disjoint verdict domains). The same-seat table row J2:130 卯酉宮貪狼同度，乙辛甲庚生人貴不耐久 (MIXED) is shown together. Rule A: a traditional moral image, never a judgement of a person.`,
     },
@@ -81,9 +86,10 @@ const RAW_UNITS = [
         glossVi: 'Mệnh ngồi Dần, Ngọ, Tuất, Hợi, Mão, Mùi, người sinh sáu năm Kỷ: quý cách.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT (貴格)', domains: ['STATUS'],
         condition: S(and(HOST('thien_phu'), BR('Dần', 'Ngọ', 'Tuất', 'Hợi', 'Mão', 'Mùi'), STEM('Kỷ'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [], disputes: [],
+        encodeStatus: 'READY', blockers: [], disputes: ['DSP-58', 'DSP-59', 'DSP-64', 'DSP-12'],
         legacy: ['CSI-v1-thien_phu-menh-01'],
-        notes: `${NO_DECISION} 六己 reads as the six Kỷ years of the cycle (as 六癸甲 in pha_quan:05); any reading gives the stem set {Kỷ}. Prose, not a table row: EX-4 (table scope) does not apply. The clause names its seats, so SCOPE-1 does not arise (co-hosts Tử Vi at Dần, Vũ Khúc at Ngọ, Liêm Trinh at Tuất; the pair rows J2:240 and J2:238 also favour Kỷ at Dần and Ngọ, J2:242 is silent on Kỷ). The legacy candidate carries a SPECS exclusion (J2:237 羊陀火鈴會合; male J2:246 三方會 and 空劫同垣); here each arm is a LIVE_PEER with the legacy candidate that states it (R2): CSI-v2-thien_phu-menh-01 (好詐), CSI-v1-thien_phu-menh-12 (男命 奸詐多勞碌), CSI-v1-thien_phu-menh-13 (男命 空劫同垣不為佳); the female counter-verse CSI-v2-thien_phu-menh-04 (J2:249 來沖會) is also carried, as SPECS declared it a conflict of the legacy candidate. Geometry (Kỷ: Lộc Tồn Ngọ, Kình Dương Mùi, Đà La Tị): at Hợi, Mão and Mùi a Kình Dương or Đà La always sits in tam phương tứ chính, so the clause is CONTESTED there on every chart; it can APPLY only at Dần, Ngọ or Tuất with none of the four sát in the zone (and, on a male chart, no Địa Không or Địa Kiếp in Mệnh). ${GEN}`,
+        disputesNote: 'DSP-58, DSP-59, DSP-64 and DSP-12 act only inside the LIVE_PEER trees (they can decide whether a CONTESTED chart would APPLY under an alternative); never on an APPLIES chart.',
+        notes: `${NO_DECISION} 六己 reads as the six Kỷ years of the cycle (as 六癸甲 in pha_quan:05); any reading gives the stem set {Kỷ}. Prose, not a table row: EX-4 (table scope) does not apply. Recorded difference from SPECS: SPECS files -01/-02/-03 as sourceEntry.kind menh_branch_table and applies EX-4 (with DSP-58) to -01/-02; this packet follows the released wave practice for J2 prose (pha_quan:05, wave 2e) and keeps every SPECS arm as a LIVE_PEER instead (R2). DSP-01 (the Nhâm Hóa Khoa variant of Thiên Phủ) is not carried: Nhâm is not in the stem set. The clause names its seats, so SCOPE-1 does not arise (co-hosts Tử Vi at Dần, Vũ Khúc at Ngọ, Liêm Trinh at Tuất; the pair rows J2:240 and J2:238 also favour Kỷ at Dần and Ngọ, J2:242 is silent on Kỷ). The legacy candidate carries a SPECS exclusion (J2:237 羊陀火鈴會合; male J2:246 三方會 and 空劫同垣); here each arm is a LIVE_PEER with the legacy candidate that states it (R2): CSI-v2-thien_phu-menh-01 (好詐), CSI-v1-thien_phu-menh-12 (男命 奸詐多勞碌), CSI-v1-thien_phu-menh-13 (男命 空劫同垣不為佳); the female counter-verse CSI-v2-thien_phu-menh-04 (J2:249 來沖會) is also carried, as SPECS declared it a conflict of the legacy candidate. Geometry (Kỷ: Lộc Tồn Ngọ, Kình Dương Mùi, Đà La Tị): at Hợi, Mão and Mùi a Kình Dương or Đà La always sits in tam phương tứ chính, so the clause is CONTESTED there on every chart; it can APPLY only at Dần, Ngọ or Tuất with none of the four sát in the zone (and no Địa Không or Địa Kiếp in Mệnh: on a male chart through CSI-v1-thien_phu-menh-13, on any chart through the packet-authored DSP-58 ALL_CHARTS guard, R2). ${GEN}`,
     },
     {
         id: 'thien_phu:06a', host: 'thien_phu', line: 237, plan: 'M3B1-thien_phu-06', split: 'a', layer: 'PROSE', kind: 'STEM_SEAT',
@@ -92,9 +98,10 @@ const RAW_UNITS = [
         glossVi: 'Nếu ở cung Tị, Dậu, Sửu, người sinh năm Ất, Bính, Mậu, Tân: văn võ tài quan cách.',
         valence: 'FAVOURABLE', valenceBasis: 'SOURCE_VERDICT (文武財官格)', domains: ['STATUS', 'WEALTH'],
         condition: S(and(HOST('thien_phu'), BR('Tị', 'Dậu', 'Sửu'), STEM('Ất', 'Bính', 'Mậu', 'Tân'))), exclusion: null,
-        encodeStatus: 'READY', blockers: [], disputes: [],
+        encodeStatus: 'READY', blockers: [], disputes: ['DSP-58', 'DSP-59', 'DSP-64', 'DSP-12'],
         legacy: ['CSI-v1-thien_phu-menh-02'],
-        notes: `${NO_DECISION} Prose: EX-4 does not apply; the clause names its seats (SCOPE-1 does not arise). Same-entry rows agree or are silent: J2:239 (Dậu, 乙丙辛), J2:241 (Tị, 乙丙戊辛); J2:243 (Sửu, 加吉星財官格) is favourable. Split a of plan row thien_phu-06; split b (如亥卯未辰酉宮安命者，甲庚生人不貴…) has disjoint stems (Dậu is in both seat lists). The legacy SPECS exclusion arms are LIVE_PEERs (R2) as for thien_phu:05. Geometry: for Ất, Bính, Mậu and Tân no Kình Dương or Đà La falls in the tam phương tứ chính of Tị, Dậu or Sửu, so the clause can APPLY wherever Hỏa Tinh and Linh Tinh are also outside the zone (and, on a male chart, no Địa Không or Địa Kiếp in Mệnh). ${GEN}`,
+        disputesNote: 'DSP-58, DSP-59, DSP-64 and DSP-12 act only inside the LIVE_PEER trees (they can decide whether a CONTESTED chart would APPLY under an alternative); never on an APPLIES chart.',
+        notes: `${NO_DECISION} Prose: EX-4 does not apply (recorded difference from SPECS, as for thien_phu:05); DSP-01 is not carried (Nhâm is not in the stem set); the clause names its seats (SCOPE-1 does not arise). Same-entry rows agree or are silent: J2:239 (Dậu, 乙丙辛), J2:241 (Tị, 乙丙戊辛); J2:243 (Sửu, 加吉星財官格) is favourable. Split a of plan row thien_phu-06; split b (如亥卯未辰酉宮安命者，甲庚生人不貴…) has disjoint stems (Dậu is in both seat lists). The legacy SPECS exclusion arms are LIVE_PEERs (R2) as for thien_phu:05. Geometry: for Ất, Bính, Mậu and Tân no Kình Dương or Đà La falls in the tam phương tứ chính of Tị, Dậu or Sửu, so the clause can APPLY wherever Hỏa Tinh and Linh Tinh are also outside the zone and no Địa Không or Địa Kiếp in Mệnh (male: CSI-v1-thien_phu-menh-13; any sex: the packet-authored DSP-58 ALL_CHARTS guard, R2). ${GEN}`,
     },
     {
         id: 'thien_phu:06b', host: 'thien_phu', line: 237, plan: 'M3B1-thien_phu-06', split: 'b', layer: 'PROSE', kind: 'STEM_SEAT',
@@ -105,7 +112,7 @@ const RAW_UNITS = [
         condition: S(and(HOST('thien_phu'), BR('Hợi', 'Mão', 'Mùi', 'Thìn', 'Dậu'), STEM('Giáp', 'Canh'))), exclusion: null,
         encodeStatus: 'READY', blockers: [], disputes: [],
         legacy: ['CSI-v1-thien_phu-menh-03'],
-        notes: `${NO_DECISION} Prose. Unfavourable: no exclusion (the legacy candidate has none). MX-05 is kept visible, never resolved: at Thìn the same entry's row J2:242 (辰戌宮入廟，與廉貞同度，甲庚壬生人財官格, CSI-v1-thien_phu-menh-08) and the Liêm Trinh row J2:224 (CSI-v1-thien_phu-menh-11) grade Giáp/Canh favourably; both are LIVE_PEERs (R1: SPECS conflictDisputes), so a Thìn chart is CONTESTED. SPECS also declared the female prose 女命清白機巧，旺夫益子 (CSI-v2-thien_phu-menh-02) a conflict: LIVE_PEER (R1), so every female chart is CONTESTED. Wave 2d 16b~-03 (J2:248 更得紫微三合照) is a LIVE_PEER (R1); it is reachable only at Thìn here. At Mùi the same entry's row J2:243 丑未宮入廟加吉星財官格 (CSI-v1-thien_phu-menh-09, BLOCKED: 吉星 undefined) is a LIVE_PEER (R3). The clause can therefore APPLY only on a male chart at Hợi, Mão or Dậu. ${GEN}`,
+        notes: `${NO_DECISION} Prose. Unfavourable: no exclusion (the legacy candidate has none). DSP-01 is not carried (Nhâm is not in the stem set). MX-05 is kept visible, never resolved: at Thìn the same entry's row J2:242 (辰戌宮入廟，與廉貞同度，甲庚壬生人財官格, CSI-v1-thien_phu-menh-08) and the Liêm Trinh row J2:224 (CSI-v1-thien_phu-menh-11) grade Giáp/Canh favourably; both are LIVE_PEERs (R1: SPECS conflictDisputes), so a Thìn chart is CONTESTED. SPECS also declared the female prose 女命清白機巧，旺夫益子 (CSI-v2-thien_phu-menh-02) a conflict: LIVE_PEER (R1), so every female chart is CONTESTED. Wave 2d 16b~-03 (J2:248 更得紫微三合照) is a LIVE_PEER (R1); it is reachable only at Thìn here. At Mùi the same entry's row J2:243 丑未宮入廟加吉星財官格 (CSI-v1-thien_phu-menh-09, BLOCKED: 吉星 undefined) is a LIVE_PEER (R3). The clause can therefore APPLY only on a male chart at Hợi, Mão or Dậu. ${GEN}`,
     },
 ];
 
@@ -146,6 +153,11 @@ const AUTHORED_RELATIONS = [
         { left: `thien_phu:${k}`, extCandidate: 'CSI-v1-thien_phu-menh-13', type: 'contradicts', relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', rule: 'R2', basis: 'The 男命 counter-verse J2:246 空劫同垣不為佳 (SPECS exclusion arm, DSP-58 sex gate) is the reading of CSI-v1-thien_phu-menh-13; LIVE_PEER on male charts. SPECS declared the pair a conflict.' },
         { left: `thien_phu:${k}`, extCandidate: 'CSI-v2-thien_phu-menh-04', type: 'contradicts', relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', rule: 'R1', basis: 'SPECS declared the female counter-verse J2:249 火鈴羊陀來沖會 (CSI-v2-thien_phu-menh-04) a conflict of the legacy candidate; LIVE_PEER on female charts.' },
     ]),
+    ...['05', '06a'].map((k) => ({ left: `thien_phu:${k}`, extClause: { cellId: 'menh:thien_phu', planClauseId: 'M3B1-thien_phu-15 (J2:246, 男命 header J2:244)', line: 246, clause: '空劫同垣不為佳',
+        condition: { op: 'and', items: [sp('thien_phu'), { op: 'or', items: [sp('dia_khong'), sp('dia_kiep')] }] } },
+        type: null, relationStatus: 'UNRESOLVED', peerEffect: 'LIVE_PEER', rule: 'R2', basis: 'Packet-authored literal guard for the unadopted DSP-58 alternative ALL_CHARTS (SEX_GATE_REMOVE): the 男命 counter-verse 空劫同垣不為佳 read as acting on every chart. Sex-free trigger (Địa Không or Địa Kiếp in Mệnh, either one, the SPECS DSP-12 chosen reading); the conjunctive reading is narrower. Fail-closed: female 空劫 charts are CONTESTED, never APPLIES. No decision is taken.' })),
+    { left: 'thien_phu:06b', extCandidate: 'CSI-v1-thien_phu-menh-14', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', rule: 'R4', basis: 'J2:237 喜紫微昌曲…居廟旺必中高第 (generic opening, OPERAND_BLOCKED) gives a favourable STATUS verdict that can co-hold; not related by SPECS; shown together, never netted.' },
+    { left: 'thien_phu:06b', extCandidate: 'CSI-v1-thien_phu-menh-15', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'SHOWN_TOGETHER', rule: 'R4', basis: 'J2:245 男命 附鳳攀龍上九重 (generic verse, EVIDENCE_INSUFFICIENT) gives a favourable STATUS verdict on male charts; not related by SPECS; shown together, never netted.' },
     { left: 'thien_phu:05', right: 'thien_phu:06a', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'NONE', rule: 'R4', basis: 'Disjoint seats and stems; same favourable grade family.' },
     { left: 'thien_phu:05', right: 'thien_phu:06b', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'NONE', rule: 'R4', basis: 'Hợi/Mão/Mùi overlap; disjoint stems (Kỷ against Giáp/Canh).' },
     { left: 'thien_phu:06a', right: 'thien_phu:06b', type: null, relationStatus: 'COMPATIBLE_NO_RELATION', peerEffect: 'NONE', rule: 'R4', basis: 'Same sentence; Dậu in both seat lists; disjoint stems.' },

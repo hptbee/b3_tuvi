@@ -369,7 +369,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
             condition, exclusion, conventions, alternatives, notComputable, inadmissible: [...(a.inadmissible || []), ...new Set(inadmFromNodes)], nodes,
             ...(projections.length ? { brightnessProjection: projections } : {}), ...(tuHoa ? { tuHoa } : {}), ...(dayNight ? { dayNight } : {}),
             ...(a.predicateQuestion ? { predicateQuestion: a.predicateQuestion } : {}),
-            disputes: a.disputes || [],
+            disputes: a.disputes || [], ...(a.disputesNote ? { disputesNote: a.disputesNote } : {}),
             expected: pos ? { result: pos.expected, decisive: pos.decisive || [], witness: pos.id } : null,
             ...(a.exclusionRule ? { exclusionRule: a.exclusionRule } : {}), ...(a.existingEncoding ? { existingEncoding: (({ specsExclusionAlternative, ...e }) => e)(a.existingEncoding) } : {}), ...(legacySuccessorOf ? { legacySuccessorOf } : {}),
             notes: a.notes, witnesses, encodeStatus, ...(encodeStatus !== encodeStatusIfNew ? { encodeStatusIfNew } : {}), blockers: [...blockers].sort(),
@@ -394,7 +394,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
     const relations = src.RELATIONS.map((r) => {
         const left = `M3:menh:${r.left}`;
         if (!unitIds.has(left)) errors.push(`relation: unknown unit ${left}`);
-        if (!!r.right === !!r.extCandidate) errors.push(`relation ${left}: exactly one of right and extCandidate`);
+        if ([r.right, r.extCandidate, r.extClause].filter(Boolean).length !== 1) errors.push(`relation ${left}: exactly one of right, extCandidate and extClause`);
         if (!['LIVE_PEER', 'SHOWN_TOGETHER', 'NONE', 'REPLACES_RIGHT'].includes(r.peerEffect)) errors.push(`relation ${left}: peerEffect ${r.peerEffect}`);
         if (!/^R[1-4]$/.test(r.rule || '')) errors.push(`relation ${left}: rule ${r.rule}`);
         if (!r.basis) errors.push(`relation ${left}: basis`);
@@ -402,6 +402,12 @@ export function build({ src = SRC, witnessInputs } = {}) {
         if (r.right) {
             right = r.right.startsWith('M3W2:') ? r.right : `M3:menh:${r.right}`;
             if (right.startsWith('M3W2:') ? !gapIds.has(right) : !unitIds.has(right)) errors.push(`relation ${left}: unknown unit ${right}`);
+        } else if (r.extClause) {
+            // Clause-identified external with a packet-authored literal guard (wave2Relations: clauseSha256 + condition -> absence guard).
+            const x = r.extClause, t = L[x.line - 1] || '';
+            if (!t.includes(x.clause)) errors.push(`relation ${left}: external clause not in J2:${x.line}`);
+            if (r.peerEffect === 'LIVE_PEER' && !x.condition) errors.push(`relation ${left}: external live peer needs its literal condition`);
+            external = { cellId: x.cellId, planClauseId: x.planClauseId, line: x.line, clause: x.clause, lfLineSha256: sha(t), clauseSha256: sha(x.clause), condition: clean(x.condition) };
         } else {
             const index = specs.candidates.findIndex((c) => c.id === r.extCandidate);
             const cand = specs.candidates[index];
@@ -415,7 +421,7 @@ export function build({ src = SRC, witnessInputs } = {}) {
         }
         return { left, ...(right ? { right } : {}), ...(external ? { external } : {}), type: r.type, relationStatus: r.relationStatus, peerEffect: r.peerEffect, rule: r.rule, basis: r.basis };
     });
-    for (const u of units) u.relations = relations.filter((r) => r.left === u.unitId || r.right === u.unitId).map((r) => ({ with: r.left === u.unitId ? (r.right || r.external.candidateId) : r.left, peerEffect: r.peerEffect, relationStatus: r.relationStatus, rule: r.rule }));
+    for (const u of units) u.relations = relations.filter((r) => r.left === u.unitId || r.right === u.unitId).map((r) => ({ with: r.left === u.unitId ? (r.right || r.external.candidateId || r.external.clauseSha256) : r.left, peerEffect: r.peerEffect, relationStatus: r.relationStatus, rule: r.rule }));
     const packetDisputes = src.PACKET_DISPUTES.map((d) => ({ ...d, lines: d.lines.map((l) => ({ line: l, lfLineSha256: sha(L[l - 1]) })) }));
     const tally = (xs) => xs.reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {});
     const doc = {

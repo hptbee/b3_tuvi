@@ -56,10 +56,10 @@ test('Wave1 is unchanged by the Wave2 registration',()=>{
     assert.equal(wave1.corpus.entries.length+wave1.handles.length,406);
 });
 
-test('all 1229 ENGINE_CAST witnesses on real charts preserve source expectations and explicit authority gates',()=>{
-    assert.equal(report.inputWitnesses,1229);assert.equal(report.publication,'WITHHELD');assert.equal(report.evidenceClass,'ENGINE_CAST');
+test('all 1231 ENGINE_CAST witnesses on real charts preserve source expectations and explicit authority gates',()=>{
+    assert.equal(report.inputWitnesses,1231);assert.equal(report.publication,'WITHHELD');assert.equal(report.evidenceClass,'ENGINE_CAST');
     const failed=report.observations.filter(o=>!o.passed).map(o=>({unitId:o.unitId,witnessId:o.witnessId,sourceExpected:o.sourceExpected,expected:o.expected,actual:o.actual,premiseProblems:o.premiseProblems,decisiveMatches:o.decisiveMatches,peerCheck:o.peerCheck}));
-    assert.equal(report.passed,true,JSON.stringify(failed));assert.equal(report.observations.length,1229);
+    assert.equal(report.passed,true,JSON.stringify(failed));assert.equal(report.observations.length,1231);
     assert.equal(report.castCount,new Set(report.observations.map(o=>JSON.stringify(wave.sources.contexts.flatMap(c=>c.packet.units).find(u=>u.unitId===o.unitId)&&wave.sources.effectiveWitnesses.get(o.unitId).find(w=>w.id===o.witnessId).cast))).size);
     assert.ok(report.observations.every(o=>o.premiseProblems.length===0));
     // Only authority-pending / archive / pinned policy differences exist, every one carries a rule.

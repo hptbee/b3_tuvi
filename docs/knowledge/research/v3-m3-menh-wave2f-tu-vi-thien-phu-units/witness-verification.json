@@ -3,10 +3,10 @@
  "about": "Engine verification of the ENGINE_CAST witnesses of wave2f-units.json. Evidence for the research packet; not normative, not a release, not an independent golden (placements are production-engine output, F-01 open).",
  "summary": {
   "units": 5,
-  "witnesses": 38,
+  "witnesses": 40,
   "witnessesByRole": {
    "POSITIVE": 10,
-   "CONTESTED": 13,
+   "CONTESTED": 15,
    "NEGATIVE": 15
   },
   "failures": 0,
@@ -155,6 +155,32 @@
     "profile": "quanshu-ming-w1-ai"
    },
    {
+    "left": "M3:menh:thien_phu:05",
+    "right": "menh:thien_phu@J2:246",
+    "reachable": true,
+    "cast": {
+     "day": 9,
+     "month": 11,
+     "year": 1999,
+     "hour": 2,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
+    "left": "M3:menh:thien_phu:06a",
+    "right": "menh:thien_phu@J2:246",
+    "reachable": true,
+    "cast": {
+     "day": 4,
+     "month": 12,
+     "year": 1995,
+     "hour": 4,
+     "gender": 1
+    },
+    "profile": "quanshu-ming-w1-ai"
+   },
+   {
     "left": "M3:menh:thien_phu:06b",
     "right": "menh:thien_phu@CSI-v1-thien_phu-menh-08",
     "reachable": true,
@@ -220,7 +246,7 @@
     "profile": "quanshu-ming-w1-ai"
    }
   ],
-  "unitsSha256": "3f37d09577f7ef7e61f485550d85e820fd1a56218e33367b9686bfd9e44d946b",
+  "unitsSha256": "88669fff7219f72e5bad39815d76b82a585cdfcb28348faa9093294fc20a091e",
   "evaluatedWith": "evaluateContextualEntry per tree + D-3 guard (carrier and marker operands) + per-profile D-3 results (L-10) + day/night per-set results + contract §7.1 (incl. row 3) + anchor invariant + packet relations (LIVE_PEER) + every recorded alternative (§7.2)"
  },
  "rows": [
@@ -498,7 +524,26 @@
      "observed": "CONTESTED",
      "decisive": [],
      "livePeers": [
-      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+      "menh:thien_phu@J2:246"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_kongkie_female",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@J2:246"
      ],
      "alternativeResults": {},
      "alternativeResultsMatch": true,
@@ -536,7 +581,8 @@
      "decisive": [],
      "livePeers": [
       "menh:thien_phu@CSI-v2-thien_phu-menh-01",
-      "menh:thien_phu@CSI-v2-thien_phu-menh-04"
+      "menh:thien_phu@CSI-v2-thien_phu-menh-04",
+      "menh:thien_phu@J2:246"
      ],
      "alternativeResults": {},
      "alternativeResultsMatch": true,
@@ -665,7 +711,26 @@
      "observed": "CONTESTED",
      "decisive": [],
      "livePeers": [
-      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+      "menh:thien_phu@J2:246"
+     ],
+     "alternativeResults": {},
+     "alternativeResultsMatch": true,
+     "livePeersMatch": true,
+     "tuHoaMatch": true,
+     "dayNightMatch": true,
+     "factProblems": [],
+     "ok": true
+    },
+    {
+     "id": "contested_kongkie_female",
+     "role": "CONTESTED",
+     "expected": "CONTESTED",
+     "expectedDecisive": [],
+     "observed": "CONTESTED",
+     "decisive": [],
+     "livePeers": [
+      "menh:thien_phu@J2:246"
      ],
      "alternativeResults": {},
      "alternativeResultsMatch": true,

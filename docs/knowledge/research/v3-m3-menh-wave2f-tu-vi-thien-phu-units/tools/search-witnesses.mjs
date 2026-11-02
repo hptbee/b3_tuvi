@@ -28,7 +28,7 @@ const SAT = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh'];
 const KK = ['dia_khong', 'dia_kiep'];
 const ext = (star, id) => `menh:${star}@${id}`;
 const X = { tu_vi_10: ext('tu_vi', 'CSI-v1-tu_vi-menh-10'), tp_v2_01: ext('thien_phu', 'CSI-v2-thien_phu-menh-01'), tp_12: ext('thien_phu', 'CSI-v1-thien_phu-menh-12'), tp_13: ext('thien_phu', 'CSI-v1-thien_phu-menh-13'), tp_v2_04: ext('thien_phu', 'CSI-v2-thien_phu-menh-04'),
-    tp_08: ext('thien_phu', 'CSI-v1-thien_phu-menh-08'), tp_11: ext('thien_phu', 'CSI-v1-thien_phu-menh-11'), tp_v2_02: ext('thien_phu', 'CSI-v2-thien_phu-menh-02'), tp_09: ext('thien_phu', 'CSI-v1-thien_phu-menh-09') };
+    tp_08: ext('thien_phu', 'CSI-v1-thien_phu-menh-08'), tp_11: ext('thien_phu', 'CSI-v1-thien_phu-menh-11'), tp_v2_02: ext('thien_phu', 'CSI-v2-thien_phu-menh-02'), tp_09: ext('thien_phu', 'CSI-v1-thien_phu-menh-09'), kk246: 'menh:thien_phu@J2:246' };
 
 // ---- chart summary used by the requirements
 function summary(chart, hourBranch) {
@@ -54,7 +54,7 @@ const TV = 'tu_vi', TP = 'thien_phu';
 /** Authored live-peer sets (RELATION_RULE R1-R3), from the relation list in units.src.mjs and the CSI/wave 2d literal conditions. */
 const M3W2 = (id) => `M3W2:menh:${id}`;
 const peersTv09 = (c) => [...(c.seat === 'Tí' && c.has('loc_ton') ? [X.tu_vi_10] : []), ...(c.sex === 'male' ? [M3W2('tu_vi:17a'), M3W2('tu_vi:17b')] : [])];
-const peersTpArms = (c) => [...(c.satZone.length ? [X.tp_v2_01] : []), ...(c.sex === 'male' && c.satTrine.length ? [X.tp_12] : []), ...(c.sex === 'male' && c.kk.length ? [X.tp_13] : []), ...(c.sex === 'female' && c.satZone.length ? [X.tp_v2_04] : [])];
+const peersTpArms = (c) => [...(c.satZone.length ? [X.tp_v2_01] : []), ...(c.sex === 'male' && c.satTrine.length ? [X.tp_12] : []), ...(c.sex === 'male' && c.kk.length ? [X.tp_13] : []), ...(c.kk.length ? [X.kk246] : []), ...(c.sex === 'female' && c.satZone.length ? [X.tp_v2_04] : [])];
 const peers06b = (c) => [...(c.seat === 'Thìn' ? [X.tp_08, X.tp_11] : []), ...(c.sex === 'female' ? [X.tp_v2_02] : []), ...(c.sex === 'female' && c.seat === 'Thìn' && c.tuViTrine ? [M3W2('thien_phu:16b')] : []), ...(c.seat === 'Mùi' ? [X.tp_09] : [])];
 
 // ---- requirements (id, role, expected, predicate, facts to record, why)
@@ -95,11 +95,11 @@ const U05 = 'M3:menh:thien_phu:05';
 const tp = (c) => hostMain(TP)(c);
 const SEAT_OK = ['Dần', 'Ngọ', 'Tuất'];
 const noSat = (c) => c.satZone.length === 0;
-const zoneRec = (c) => base(c, { lacks: [...SAT, ...(c.sex === 'male' ? KK : [])], zoneLacks: SAT });
+const zoneRec = (c) => base(c, { lacks: [...SAT, ...KK], zoneLacks: SAT });
 const sat1 = (c) => { const p = c.zone.find((z) => z.stars.some((s) => SAT.includes(s.starId))); const s = p.stars.find((x) => SAT.includes(x.starId)).starId; return { palace: p.functionId, branch: p.branchName, has: [s] }; };
 const zoneHas = (c, extra = {}) => ({ palaces: [seatFacts(c, extra), (() => { const z = sat1(c); return z.palace === 'menh' ? null : z; })()].filter(Boolean), birthStem: c.stem, sex: sexName(c) });
-add(U05, 'positive', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'female' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && noSat(c), zoneRec, peersTpArms,
-    'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính: host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES.');
+add(U05, 'positive', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'female' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && noSat(c) && !c.kk.length, zoneRec, peersTpArms,
+    'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính and neither Địa Không nor Địa Kiếp in Mệnh (the DSP-58 ALL_CHARTS guard of J2:246 is not live): host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES.');
 add(U05, 'positive_male', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'male' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && noSat(c) && !c.kk.length, zoneRec, peersTpArms,
     'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone and neither Địa Không nor Địa Kiếp in Mệnh: the unit holds and CSI-v2-thien_phu-menh-01, -12 and -13 (R2) are all not live: APPLIES.');
 add(U05, 'contested_zone', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'female' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && c.satZone.length > 0, (c) => zoneHas(c), peersTpArms,
@@ -108,6 +108,8 @@ add(U05, 'contested_zone_male', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex 
     'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, with a sát star among the tam hợp palaces: the unit holds, and CSI-v2-thien_phu-menh-01 and the male counter-verse CSI-v1-thien_phu-menh-12 (J2:246, R2) are live: CONTESTED.');
 add(U05, 'contested_kongkie', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'male' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && noSat(c) && c.kk.length > 0, (c) => base(c, { has: [c.kk[0]], zoneLacks: SAT }), peersTpArms,
     'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 (空劫同垣不為佳, J2:246, R2) is live: CONTESTED.');
+add(U05, 'contested_kongkie_female', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'female' && c.stem === 'Kỷ' && SEAT_OK.includes(c.seat) && noSat(c) && c.kk.length > 0, (c) => base(c, { has: [c.kk[0]], zoneLacks: SAT }), peersTpArms,
+    'Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds. The 男命 verse 空劫同垣不為佳 (J2:246) does not apply to a female chart under the source gate, but its unadopted DSP-58 ALL_CHARTS alternative is carried as a packet-authored LIVE_PEER guard (R2, fail-closed): CONTESTED, never APPLIES.');
 add(U05, 'contested_seat', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'female' && c.stem === 'Kỷ' && ['Hợi', 'Mão', 'Mùi'].includes(c.seat), (c) => zoneHas(c), peersTpArms,
     'Thiên Phủ in Mệnh at Hợi, Mão or Mùi in a Kỷ year (Kỷ puts Kình Dương at Mùi and Đà La at Tị, always inside the zone of these seats): the unit holds and CSI-v2-thien_phu-menh-01 and -04 are live (R2, R1): CONTESTED on every such chart.');
 add(U05, 'negative_stem', 'NEGATIVE', 'DOES_NOT_APPLY', (c) => tp(c) && c.stem !== 'Kỷ' && SEAT_OK.includes(c.seat) && c.sex === 'female', (c) => base(c), peersTpArms,
@@ -122,7 +124,7 @@ const U06A = 'M3:menh:thien_phu:06a';
 const S06A = ['Tị', 'Dậu', 'Sửu'], ST06A = ['Ất', 'Bính', 'Mậu', 'Tân'];
 add(U06A, 'positive', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'male' && ST06A.includes(c.stem) && S06A.includes(c.seat) && noSat(c) && !c.kk.length, zoneRec, peersTpArms,
     'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone and neither Địa Không nor Địa Kiếp in Mệnh: the unit holds and every SPECS exclusion-arm peer (R2) is not live: APPLIES.');
-add(U06A, 'positive_female', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'female' && ST06A.includes(c.stem) && S06A.includes(c.seat) && noSat(c), zoneRec, peersTpArms,
+add(U06A, 'positive_female', 'POSITIVE', 'APPLIES', (c) => tp(c) && c.sex === 'female' && ST06A.includes(c.stem) && S06A.includes(c.seat) && noSat(c) && !c.kk.length, zoneRec, peersTpArms,
     'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, no sát in the zone: the unit holds, CSI-v2-thien_phu-menh-01 and -04 are not live, -12/-13 are male-only: APPLIES.');
 add(U06A, 'contested_zone', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'female' && ST06A.includes(c.stem) && S06A.includes(c.seat) && c.satZone.length > 0, (c) => zoneHas(c), peersTpArms,
     'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, with a sát star (Hỏa Tinh or Linh Tinh; Kình Dương and Đà La do not reach these seats for these stems) in the zone: the unit holds and CSI-v2-thien_phu-menh-01 and -04 are live (R2, R1): CONTESTED.');
@@ -130,6 +132,8 @@ add(U06A, 'contested_zone_male', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex
     'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, with a sát star among the tam hợp palaces: the unit holds and CSI-v2-thien_phu-menh-01 and the male counter-verse -12 are live (R2): CONTESTED.');
 add(U06A, 'contested_kongkie', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'male' && ST06A.includes(c.stem) && S06A.includes(c.seat) && noSat(c) && c.kk.length > 0, (c) => base(c, { has: [c.kk[0]], zoneLacks: SAT }), peersTpArms,
     'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 is live (R2): CONTESTED.');
+add(U06A, 'contested_kongkie_female', 'CONTESTED', 'CONTESTED', (c) => tp(c) && c.sex === 'female' && ST06A.includes(c.stem) && S06A.includes(c.seat) && noSat(c) && c.kk.length > 0, (c) => base(c, { has: [c.kk[0]], zoneLacks: SAT }), peersTpArms,
+    'Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the unadopted DSP-58 ALL_CHARTS guard of 空劫同垣不為佳 (J2:246) is a packet-authored LIVE_PEER (R2, fail-closed): CONTESTED, never APPLIES.');
 add(U06A, 'negative_stem', 'NEGATIVE', 'DOES_NOT_APPLY', (c) => tp(c) && c.stem === 'Giáp' && c.seat === 'Dậu' && c.sex === 'female', (c) => base(c), peersTpArms,
     'Thiên Phủ in Mệnh at Dậu in a Giáp year (the stem is outside Ất/Bính/Mậu/Tân; the sibling 06b covers Giáp/Canh): the stem operand fails.');
 add(U06A, 'negative_seat', 'NEGATIVE', 'DOES_NOT_APPLY', (c) => tp(c) && c.stem === 'Ất' && c.seat === 'Mão' && c.sex === 'female', (c) => base(c), peersTpArms,

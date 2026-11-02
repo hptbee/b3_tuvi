@@ -13,10 +13,10 @@
 
 | File | Kind | State |
 | --- | --- | --- |
-| [units.src.mjs](units.src.mjs) | authored | 5 units, 3 NOT_AUTHORED records (2 whole-cell, 1 span), the RELATION_RULE and 30 relations |
+| [units.src.mjs](units.src.mjs) | authored | 5 units, 3 NOT_AUTHORED records (2 whole-cell, 1 span), the RELATION_RULE and 34 relations |
 | [build-units.mjs](build-units.mjs), [wave2f-units.json](wave2f-units.json) | build / derived | Copied from the wave 2e builder. `--check` verifies the committed file. |
-| [tools/search-witnesses.mjs](tools/search-witnesses.mjs), [witness-inputs.json](witness-inputs.json) | fixtures | Deterministic witness search (the wave witness corpus first, then a seeded pool); 38 ENGINE_CAST witnesses |
-| [tools/eval-lib.mjs](tools/eval-lib.mjs), [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs), [witness-verification.json](witness-verification.json) | evidence | Re-casts every witness on the production engine: 38 of 38 match. Every LIVE_PEER is reachable. |
+| [tools/search-witnesses.mjs](tools/search-witnesses.mjs), [witness-inputs.json](witness-inputs.json) | fixtures | Deterministic witness search (the wave witness corpus first, then a seeded pool); 40 ENGINE_CAST witnesses |
+| [tools/eval-lib.mjs](tools/eval-lib.mjs), [tools/verify-witnesses.mjs](tools/verify-witnesses.mjs), [witness-verification.json](witness-verification.json) | evidence | Re-casts every witness on the production engine: 40 of 40 match. Every LIVE_PEER is reachable. |
 | [validate-wave2f.mjs](validate-wave2f.mjs), [validate-wave2f.test.mjs](validate-wave2f.test.mjs) | research CI | Static validator and node:test checks, including tamper tests and targeted checks |
 
 There is no `conventions.local.json`: no unit uses a convention. The Wave 2 family `wave2f` registers the wave 2d local registry, as wave 2d does.
@@ -58,18 +58,20 @@ The rule is stated once in `units.src.mjs` and each relation records the rule it
 
 **Relation forms.** An `extCandidate` relation is emitted in the wave 2d external form `external: { cellId, candidateId, line, specsPointer: '/candidates/<index>', condition }`. The pointer must resolve to that SPECS candidate and the condition must equal the candidate's literal condition (the production check in `wave2Relations`). The production evaluation of such a peer is the literal absence guard only: it is live unless the condition is NO_MATCH. A `right` of the form `M3W2:menh:…` names a wave 2d unit, evaluated as a batch member. Relations between units of this packet use full ids `M3:menh:<star>:<id>`.
 
-Relations: 30 in total (17 external SPECS candidates, 9 to wave 2d units, 4 between units of this packet). By rule and effect: R1 LIVE_PEER 9, R1 SHOWN_TOGETHER 7, R1 NONE 2, R2 LIVE_PEER 6, R3 LIVE_PEER 1, R4 SHOWN_TOGETHER 1, R4 NONE 4. **16 are LIVE_PEER and all 16 are reachable** on the witness charts.
+Relations: 34 in total (19 external SPECS candidates, 2 clause-identified packet guards, 9 to wave 2d units, 4 between units of this packet). **18 are LIVE_PEER and all 18 are reachable** on the witness charts.
+
+**DSP-58 guard (review HIGH, fixed).** The 男命 counter-verse 空劫同垣不為佳 (J2:246) is gated to male charts by the source. Its unadopted DSP-58 alternative ALL_CHARTS would apply it to every chart. For thien_phu:05 and :06a a packet-authored literal guard (Địa Không or Địa Kiếp in Mệnh with Thiên Phủ, either one) is a LIVE_PEER (R2, fail-closed): female 空劫 charts are CONTESTED, never APPLIES. It is emitted as a clause-identified external (clause, line, hashes, literal condition), so the production absence guard is built from it. No decision is taken. Two further SHOWN_TOGETHER relations for 06b (CSI-v1-thien_phu-menh-14, -15) record generic favourable verses.
 
 ## Per-unit table
 
-P / N / C counts the POSITIVE, NEGATIVE and CONTESTED witnesses. "Corpus" counts witnesses whose cast comes from the existing wave witness corpus (15 of 38 in total).
+P / N / C counts the POSITIVE, NEGATIVE and CONTESTED witnesses. "Corpus" counts witnesses whose cast comes from the existing wave witness corpus (15 of 40 in total).
 
 | Unit | J2 | Anchor | Valence | encodeStatus | Positive result | P / N / C | Corpus | Legacy |
 | --- | ---: | --- | --- | --- | --- | --- | ---: | --- |
 | `tu_vi:09` | 128 | 壬癸生人不耐久 | UNFAVOURABLE | READY | APPLIES | 1 / 3 / 2 | 1 | CSI-v1-tu_vi-menh-02 |
 | `tu_vi:19b` | 138 | 若逢貪狼在卯酉 | UNFAVOURABLE | READY | APPLIES | 2 / 3 / 0 | 5 | CSI-v1-tu_vi-menh-19 |
-| `thien_phu:05` | 237 | 命坐寅午戌亥卯未 | FAVOURABLE | READY | APPLIES | 2 / 3 / 4 | 4 | CSI-v1-thien_phu-menh-01 |
-| `thien_phu:06a` | 237 | 若居巳酉丑宮 | FAVOURABLE | READY | APPLIES | 2 / 3 / 3 | 2 | CSI-v1-thien_phu-menh-02 |
+| `thien_phu:05` | 237 | 命坐寅午戌亥卯未 | FAVOURABLE | READY | APPLIES | 2 / 3 / 5 | 4 | CSI-v1-thien_phu-menh-01 |
+| `thien_phu:06a` | 237 | 若居巳酉丑宮 | FAVOURABLE | READY | APPLIES | 2 / 3 / 4 | 2 | CSI-v1-thien_phu-menh-02 |
 | `thien_phu:06b` | 237 | 如亥卯未辰酉宮安命者 | UNFAVOURABLE | READY | APPLIES | 3 / 3 / 4 | 3 | CSI-v1-thien_phu-menh-03 |
 
 - **tu_vi:09** Tí palace, Nhâm or Quý: 不耐久. LIVE_PEERs: CSI-v1-tu_vi-menh-10 (Quý puts Lộc Tồn at Tí) and the male verses 17a and 17b of wave 2d.
@@ -85,13 +87,13 @@ P / N / C counts the POSITIVE, NEGATIVE and CONTESTED witnesses. "Corpus" counts
    - `tools/search-witnesses.mjs` states, for each witness, the chart facts it needs, the expected result and the live peers (derived from the relation list and the literal conditions), and a `why`.
    - It searches the 496+ wave witness corpus casts first (the wave 1a/1b/2a/2b/2c/2d/2e packets), then a seeded pool of birth inputs (mulberry32, seed 20261102, years 1940–2024, COMPUTED calendar certainty only).
    - `verify-witnesses.mjs` then compares the evaluator with the authored expectation and the authored live-peer set. Every expectation held; none was changed to fit.
-3. **Witnesses.** 38 in total: 10 POSITIVE, 15 NEGATIVE, 13 CONTESTED. Every unit has at least one POSITIVE and three NEGATIVE witnesses, including one with the host absent. The CONTESTED witnesses cover each distinct LIVE_PEER of the unit (Lộc Tồn at Tí; male verses; sát in the zone; Địa Không/Địa Kiếp in Mệnh on a male chart; the Thìn Liêm Phủ rows; the female prose; wave 2d 16b; the Mùi row). Placements are production-engine output (F-01).
+3. **Witnesses.** 40 in total: 10 POSITIVE, 15 NEGATIVE, 15 CONTESTED. Every unit has at least one POSITIVE and three NEGATIVE witnesses, including one with the host absent. The CONTESTED witnesses cover each distinct LIVE_PEER of the unit (Lộc Tồn at Tí; male verses; sát in the zone; Địa Không/Địa Kiếp in Mệnh on a male chart; the Thìn Liêm Phủ rows; the female prose; wave 2d 16b; the Mùi row). Placements are production-engine output (F-01).
 4. **Production oracle.** The research evaluator is checked against `verifyP2Wave2` (family `wave2f`): an external CSI peer is live unless its literal condition is NO_MATCH; a wave 2d peer is live when its intrinsic result is APPLIES or UNRESOLVED.
 
 ## Results
 
 - 5 units, all **READY**, all allowlisted in `registerWave2.mjs` (private positive-eligible; publication stays WITHHELD).
-- 38 witnesses; the research oracle reproduces 38 of 38, and the production runtime reproduces them with 0 premise problems.
+- 40 witnesses; the research oracle reproduces 40 of 40, and the production runtime reproduces them with 0 premise problems.
 - In production all five units are **VERIFIED**: each has a premise-clean passing APPLIES witness and a passing DOES_NOT_APPLY witness. Wave 2 coverage becomes 9 VERIFIED, 1 PARTIAL, 229 BLOCKED_OUTCOMES_VERIFIED.
 - Sex: `tu_vi:19b` reads sex directly, and `tu_vi:09` and `thien_phu:06b` read it through sex-gated LIVE_PEERs. With sex unknown they become UNRESOLVED or CONTESTED, never APPLIES (a synthetic control in `interpretationV3Wave2.test.mjs`).
 
@@ -104,6 +106,8 @@ P / N / C counts the POSITIVE, NEGATIVE and CONTESTED witnesses. "Corpus" counts
 ## Limitations
 
 - **One witness family.** J2 is the only encoded source and it is not print-authenticated. There is no human or expert review and no independent AI review of this packet yet.
+- **Disclosure (review MEDIUM).** DSP-58, DSP-59, DSP-64 and DSP-12 are listed in the disputes of thien_phu:05 and :06a (DSP-58 in tu_vi:19b): they act only inside the LIVE_PEER trees and never on an APPLIES chart. The research evaluator reports decisive conventions on the unit's own nodes only, so it does not report a convention that sits inside a peer tree. This is a limitation.
+- **Recorded difference from SPECS.** SPECS files -01/-02/-03 as menh_branch_table and applies EX-4. This packet treats J2:237 as prose (as pha_quan:05 and wave 2e do) and keeps every exclusion arm as a LIVE_PEER.
 - **AI rulings.** RELATION_RULE R1–R4 are AI rulings by the research lead. They add no relation that weakens a recorded one, but they are not owner decisions.
 - **Expected results are engine-reproduced, not independent goldens.** The engine placements (F-01) are production output.
 - **Rights.** The JSON quotes J2 clauses literally, as the earlier waves do. This is not a rights clearance.

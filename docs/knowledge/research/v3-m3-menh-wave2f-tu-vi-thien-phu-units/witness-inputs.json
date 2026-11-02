@@ -26,7 +26,7 @@
  },
  "witnessesByRole": {
   "POSITIVE": 10,
-  "CONTESTED": 13,
+  "CONTESTED": 15,
   "NEGATIVE": 15
  },
  "witnesses": {
@@ -717,7 +717,9 @@
         "kinh_duong",
         "da_la",
         "hoa_tinh",
-        "linh_tinh"
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
        ]
       },
       {
@@ -783,7 +785,7 @@
     "expected": "APPLIES",
     "decisive": [],
     "alternativeResults": {},
-    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính: host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES."
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính and neither Địa Không nor Địa Kiếp in Mệnh (the DSP-58 ALL_CHARTS guard of J2:246 is not live): host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES."
    },
    {
     "id": "positive_male",
@@ -1117,9 +1119,102 @@
     "decisive": [],
     "alternativeResults": {},
     "livePeers": [
-     "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+     "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+     "menh:thien_phu@J2:246"
     ],
     "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 (空劫同垣不為佳, J2:246, R2) is live: CONTESTED."
+   },
+   {
+    "id": "contested_kongkie_female",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 22,
+     "month": 9,
+     "year": 1979,
+     "hour": 22,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Tuất",
+       "main": [
+        "liem_trinh",
+        "thien_phu"
+       ],
+       "has": [
+        "dia_kiep"
+       ],
+       "lacks": []
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Dần",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Ngọ",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Thìn",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Kỷ",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Kỷ",
+     "yearBranch": "Mùi",
+     "hour": 22,
+     "hourBranch": "Hợi",
+     "sex": "female",
+     "menhBranch": "Tuất",
+     "menhMain": [
+      "liem_trinh",
+      "thien_phu"
+     ],
+     "menhOther": [
+      "dia_kiep",
+      "dia_vong",
+      "thieu_am",
+      "tuong_quan"
+     ],
+     "thanPalace": "phu_the",
+     "thanBranch": "Thân",
+     "menhZone": [
+      "menh@Tuất:dia_kiep+dia_vong+liem_trinh+thien_phu+thieu_am+tuong_quan",
+      "quan_loc@Dần:bat_toa+benh_phu+dia_giai+hoa_loc+long_duc+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+      "tai_bach@Ngọ:bac_si+loc_ton+luu_ha+truc_phu+tu_vi",
+      "thien_di@Thìn:phuc_binh+phuc_duc+qua_tu+that_sat+thien_duc+thien_hinh+thien_la"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@J2:246"
+    ],
+    "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds. The 男命 verse 空劫同垣不為佳 (J2:246) does not apply to a female chart under the source gate, but its unadopted DSP-58 ALL_CHARTS alternative is carried as a packet-authored LIVE_PEER guard (R2, fail-closed): CONTESTED, never APPLIES."
    },
    {
     "id": "contested_seat",
@@ -1481,7 +1576,9 @@
         "kinh_duong",
         "da_la",
         "hoa_tinh",
-        "linh_tinh"
+        "linh_tinh",
+        "dia_khong",
+        "dia_kiep"
        ]
       },
       {
@@ -1769,9 +1866,103 @@
     "decisive": [],
     "alternativeResults": {},
     "livePeers": [
-     "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+     "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+     "menh:thien_phu@J2:246"
     ],
     "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 is live (R2): CONTESTED."
+   },
+   {
+    "id": "contested_kongkie_female",
+    "role": "CONTESTED",
+    "cast": {
+     "day": 22,
+     "month": 7,
+     "year": 2011,
+     "hour": 20,
+     "gender": -1
+    },
+    "requiredFacts": {
+     "palaces": [
+      {
+       "palace": "menh",
+       "branch": "Dậu",
+       "main": [
+        "thien_phu"
+       ],
+       "has": [
+        "dia_kiep"
+       ],
+       "lacks": []
+      },
+      {
+       "palace": "quan_loc",
+       "branch": "Sửu",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "tai_bach",
+       "branch": "Tị",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      },
+      {
+       "palace": "thien_di",
+       "branch": "Mão",
+       "lacks": [
+        "kinh_duong",
+        "da_la",
+        "hoa_tinh",
+        "linh_tinh"
+       ]
+      }
+     ],
+     "birthStem": "Tân",
+     "sex": "female"
+    },
+    "observed": {
+     "birthStem": "Tân",
+     "yearBranch": "Mão",
+     "hour": 20,
+     "hourBranch": "Tuất",
+     "sex": "female",
+     "menhBranch": "Dậu",
+     "menhMain": [
+      "thien_phu"
+     ],
+     "menhOther": [
+      "bac_si",
+      "dia_kiep",
+      "loc_ton",
+      "ta_phu",
+      "thien_hu",
+      "thien_quan",
+      "tue_pha"
+     ],
+     "thanPalace": "tai_bach",
+     "thanBranch": "Tị",
+     "menhZone": [
+      "menh@Dậu:bac_si+dia_kiep+loc_ton+ta_phu+thien_hu+thien_phu+thien_quan+tue_pha",
+      "quan_loc@Sửu:dia_khong+dieu_khach+qua_tu+thien_giai+thien_tuong+tuong_quan",
+      "tai_bach@Tị:benh_phu+co_than+huu_bat+pha_toai+quoc_an+tang_mon+thien_ma+thien_phuc",
+      "thien_di@Mão:luu_ha+phi_liem+thai_tue+that_sat+thien_khoc+vu_khuc"
+     ]
+    },
+    "expected": "CONTESTED",
+    "decisive": [],
+    "alternativeResults": {},
+    "livePeers": [
+     "menh:thien_phu@J2:246"
+    ],
+    "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the unadopted DSP-58 ALL_CHARTS guard of 空劫同垣不為佳 (J2:246) is a packet-authored LIVE_PEER (R2, fail-closed): CONTESTED, never APPLIES."
    },
    {
     "id": "negative_stem",

@@ -37,14 +37,14 @@
   "byPositiveResult": {
    "APPLIES": 5
   },
-  "witnesses": 38,
+  "witnesses": 40,
   "witnessesByRole": {
    "POSITIVE": 10,
-   "CONTESTED": 13,
+   "CONTESTED": 15,
    "NEGATIVE": 15
   },
-  "relations": 30,
-  "livePeers": 16
+  "relations": 34,
+  "livePeers": 18
  },
  "planCoverage": [
   {
@@ -737,7 +737,9 @@
      "conventions": []
     }
    ],
-   "disputes": [],
+   "disputes": [
+    "DSP-58"
+   ],
    "expected": {
     "result": "APPLIES",
     "decisive": [],
@@ -1225,7 +1227,13 @@
      "conventions": []
     }
    ],
-   "disputes": [],
+   "disputes": [
+    "DSP-58",
+    "DSP-59",
+    "DSP-64",
+    "DSP-12"
+   ],
+   "disputesNote": "DSP-58, DSP-59, DSP-64 and DSP-12 act only inside the LIVE_PEER trees (they can decide whether a CONTESTED chart would APPLY under an alternative); never on an APPLIES chart.",
    "expected": {
     "result": "APPLIES",
     "decisive": [],
@@ -1239,7 +1247,7 @@
     "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
     "note": "The legacy SPECS candidate(s) encode the same J2 clause; they stay frozen and evaluation context only. This unit is the wave-format successor (engine-cast witnesses, current conventions); never two witnesses, and a consumer must show one identity per clause."
    },
-   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. 六己 reads as the six Kỷ years of the cycle (as 六癸甲 in pha_quan:05); any reading gives the stem set {Kỷ}. Prose, not a table row: EX-4 (table scope) does not apply. The clause names its seats, so SCOPE-1 does not arise (co-hosts Tử Vi at Dần, Vũ Khúc at Ngọ, Liêm Trinh at Tuất; the pair rows J2:240 and J2:238 also favour Kỷ at Dần and Ngọ, J2:242 is silent on Kỷ). The legacy candidate carries a SPECS exclusion (J2:237 羊陀火鈴會合; male J2:246 三方會 and 空劫同垣); here each arm is a LIVE_PEER with the legacy candidate that states it (R2): CSI-v2-thien_phu-menh-01 (好詐), CSI-v1-thien_phu-menh-12 (男命 奸詐多勞碌), CSI-v1-thien_phu-menh-13 (男命 空劫同垣不為佳); the female counter-verse CSI-v2-thien_phu-menh-04 (J2:249 來沖會) is also carried, as SPECS declared it a conflict of the legacy candidate. Geometry (Kỷ: Lộc Tồn Ngọ, Kình Dương Mùi, Đà La Tị): at Hợi, Mão and Mùi a Kình Dương or Đà La always sits in tam phương tứ chính, so the clause is CONTESTED there on every chart; it can APPLY only at Dần, Ngọ or Tuất with none of the four sát in the zone (and, on a male chart, no Địa Không or Địa Kiếp in Mệnh). Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
+   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. 六己 reads as the six Kỷ years of the cycle (as 六癸甲 in pha_quan:05); any reading gives the stem set {Kỷ}. Prose, not a table row: EX-4 (table scope) does not apply. Recorded difference from SPECS: SPECS files -01/-02/-03 as sourceEntry.kind menh_branch_table and applies EX-4 (with DSP-58) to -01/-02; this packet follows the released wave practice for J2 prose (pha_quan:05, wave 2e) and keeps every SPECS arm as a LIVE_PEER instead (R2). DSP-01 (the Nhâm Hóa Khoa variant of Thiên Phủ) is not carried: Nhâm is not in the stem set. The clause names its seats, so SCOPE-1 does not arise (co-hosts Tử Vi at Dần, Vũ Khúc at Ngọ, Liêm Trinh at Tuất; the pair rows J2:240 and J2:238 also favour Kỷ at Dần and Ngọ, J2:242 is silent on Kỷ). The legacy candidate carries a SPECS exclusion (J2:237 羊陀火鈴會合; male J2:246 三方會 and 空劫同垣); here each arm is a LIVE_PEER with the legacy candidate that states it (R2): CSI-v2-thien_phu-menh-01 (好詐), CSI-v1-thien_phu-menh-12 (男命 奸詐多勞碌), CSI-v1-thien_phu-menh-13 (男命 空劫同垣不為佳); the female counter-verse CSI-v2-thien_phu-menh-04 (J2:249 來沖會) is also carried, as SPECS declared it a conflict of the legacy candidate. Geometry (Kỷ: Lộc Tồn Ngọ, Kình Dương Mùi, Đà La Tị): at Hợi, Mão and Mùi a Kình Dương or Đà La always sits in tam phương tứ chính, so the clause is CONTESTED there on every chart; it can APPLY only at Dần, Ngọ or Tuất with none of the four sát in the zone (and no Địa Không or Địa Kiếp in Mệnh: on a male chart through CSI-v1-thien_phu-menh-13, on any chart through the packet-authored DSP-58 ALL_CHARTS guard, R2). Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -1267,7 +1275,9 @@
          "kinh_duong",
          "da_la",
          "hoa_tinh",
-         "linh_tinh"
+         "linh_tinh",
+         "dia_khong",
+         "dia_kiep"
         ]
        },
        {
@@ -1333,7 +1343,7 @@
      "expected": "APPLIES",
      "decisive": [],
      "alternativeResults": {},
-     "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính: host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES."
+     "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, with none of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh in the tam phương tứ chính and neither Địa Không nor Địa Kiếp in Mệnh (the DSP-58 ALL_CHARTS guard of J2:246 is not live): host, seat and stem hold, and every SPECS exclusion-arm peer (R2) is not live (CSI-v2-thien_phu-menh-01 and -04 need a sát in the zone; -12/-13 are male-only): APPLIES."
     },
     {
      "kind": "ENGINE_CAST",
@@ -1671,9 +1681,103 @@
      "decisive": [],
      "alternativeResults": {},
      "livePeers": [
-      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+      "menh:thien_phu@J2:246"
      ],
      "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, male, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 (空劫同垣不為佳, J2:246, R2) is live: CONTESTED."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "contested_kongkie_female",
+     "role": "CONTESTED",
+     "cast": {
+      "day": 22,
+      "month": 9,
+      "year": 1979,
+      "hour": 22,
+      "gender": -1
+     },
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Tuất",
+        "main": [
+         "liem_trinh",
+         "thien_phu"
+        ],
+        "has": [
+         "dia_kiep"
+        ],
+        "lacks": []
+       },
+       {
+        "palace": "quan_loc",
+        "branch": "Dần",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       },
+       {
+        "palace": "tai_bach",
+        "branch": "Ngọ",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       },
+       {
+        "palace": "thien_di",
+        "branch": "Thìn",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       }
+      ],
+      "birthStem": "Kỷ",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Kỷ",
+      "yearBranch": "Mùi",
+      "hour": 22,
+      "hourBranch": "Hợi",
+      "sex": "female",
+      "menhBranch": "Tuất",
+      "menhMain": [
+       "liem_trinh",
+       "thien_phu"
+      ],
+      "menhOther": [
+       "dia_kiep",
+       "dia_vong",
+       "thieu_am",
+       "tuong_quan"
+      ],
+      "thanPalace": "phu_the",
+      "thanBranch": "Thân",
+      "menhZone": [
+       "menh@Tuất:dia_kiep+dia_vong+liem_trinh+thien_phu+thieu_am+tuong_quan",
+       "quan_loc@Dần:bat_toa+benh_phu+dia_giai+hoa_loc+long_duc+quoc_an+thien_hy+thien_phuc+thien_tuong+vu_khuc",
+       "tai_bach@Ngọ:bac_si+loc_ton+luu_ha+truc_phu+tu_vi",
+       "thien_di@Thìn:phuc_binh+phuc_duc+qua_tu+that_sat+thien_duc+thien_hinh+thien_la"
+      ]
+     },
+     "expected": "CONTESTED",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:thien_phu@J2:246"
+     ],
+     "why": "Thiên Phủ in Mệnh at Dần, Ngọ or Tuất, female, Kỷ year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds. The 男命 verse 空劫同垣不為佳 (J2:246) does not apply to a female chart under the source gate, but its unadopted DSP-58 ALL_CHARTS alternative is carried as a packet-authored LIVE_PEER guard (R2, fail-closed): CONTESTED, never APPLIES."
     },
     {
      "kind": "ENGINE_CAST",
@@ -1950,6 +2054,12 @@
      "rule": "R1"
     },
     {
+     "with": "01466f4fc4d9ac52db07f14a82f38beb128f5176967a87b34c69d9d66c8d8204",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED",
+     "rule": "R2"
+    },
+    {
      "with": "M3:menh:thien_phu:06a",
      "peerEffect": "NONE",
      "relationStatus": "COMPATIBLE_NO_RELATION",
@@ -2066,7 +2176,13 @@
      "conventions": []
     }
    ],
-   "disputes": [],
+   "disputes": [
+    "DSP-58",
+    "DSP-59",
+    "DSP-64",
+    "DSP-12"
+   ],
+   "disputesNote": "DSP-58, DSP-59, DSP-64 and DSP-12 act only inside the LIVE_PEER trees (they can decide whether a CONTESTED chart would APPLY under an alternative); never on an APPLIES chart.",
    "expected": {
     "result": "APPLIES",
     "decisive": [],
@@ -2080,7 +2196,7 @@
     "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
     "note": "The legacy SPECS candidate(s) encode the same J2 clause; they stay frozen and evaluation context only. This unit is the wave-format successor (engine-cast witnesses, current conventions); never two witnesses, and a consumer must show one identity per clause."
    },
-   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. Prose: EX-4 does not apply; the clause names its seats (SCOPE-1 does not arise). Same-entry rows agree or are silent: J2:239 (Dậu, 乙丙辛), J2:241 (Tị, 乙丙戊辛); J2:243 (Sửu, 加吉星財官格) is favourable. Split a of plan row thien_phu-06; split b (如亥卯未辰酉宮安命者，甲庚生人不貴…) has disjoint stems (Dậu is in both seat lists). The legacy SPECS exclusion arms are LIVE_PEERs (R2) as for thien_phu:05. Geometry: for Ất, Bính, Mậu and Tân no Kình Dương or Đà La falls in the tam phương tứ chính of Tị, Dậu or Sửu, so the clause can APPLY wherever Hỏa Tinh and Linh Tinh are also outside the zone (and, on a male chart, no Địa Không or Địa Kiếp in Mệnh). Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
+   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. Prose: EX-4 does not apply (recorded difference from SPECS, as for thien_phu:05); DSP-01 is not carried (Nhâm is not in the stem set); the clause names its seats (SCOPE-1 does not arise). Same-entry rows agree or are silent: J2:239 (Dậu, 乙丙辛), J2:241 (Tị, 乙丙戊辛); J2:243 (Sửu, 加吉星財官格) is favourable. Split a of plan row thien_phu-06; split b (如亥卯未辰酉宮安命者，甲庚生人不貴…) has disjoint stems (Dậu is in both seat lists). The legacy SPECS exclusion arms are LIVE_PEERs (R2) as for thien_phu:05. Geometry: for Ất, Bính, Mậu and Tân no Kình Dương or Đà La falls in the tam phương tứ chính of Tị, Dậu or Sửu, so the clause can APPLY wherever Hỏa Tinh and Linh Tinh are also outside the zone and no Địa Không or Địa Kiếp in Mệnh (male: CSI-v1-thien_phu-menh-13; any sex: the packet-authored DSP-58 ALL_CHARTS guard, R2). Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -2208,7 +2324,9 @@
          "kinh_duong",
          "da_la",
          "hoa_tinh",
-         "linh_tinh"
+         "linh_tinh",
+         "dia_khong",
+         "dia_kiep"
         ]
        },
        {
@@ -2499,9 +2617,104 @@
      "decisive": [],
      "alternativeResults": {},
      "livePeers": [
-      "menh:thien_phu@CSI-v1-thien_phu-menh-13"
+      "menh:thien_phu@CSI-v1-thien_phu-menh-13",
+      "menh:thien_phu@J2:246"
      ],
      "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, male, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the male counter-verse CSI-v1-thien_phu-menh-13 is live (R2): CONTESTED."
+    },
+    {
+     "kind": "ENGINE_CAST",
+     "id": "contested_kongkie_female",
+     "role": "CONTESTED",
+     "cast": {
+      "day": 22,
+      "month": 7,
+      "year": 2011,
+      "hour": 20,
+      "gender": -1
+     },
+     "requiredFacts": {
+      "palaces": [
+       {
+        "palace": "menh",
+        "branch": "Dậu",
+        "main": [
+         "thien_phu"
+        ],
+        "has": [
+         "dia_kiep"
+        ],
+        "lacks": []
+       },
+       {
+        "palace": "quan_loc",
+        "branch": "Sửu",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       },
+       {
+        "palace": "tai_bach",
+        "branch": "Tị",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       },
+       {
+        "palace": "thien_di",
+        "branch": "Mão",
+        "lacks": [
+         "kinh_duong",
+         "da_la",
+         "hoa_tinh",
+         "linh_tinh"
+        ]
+       }
+      ],
+      "birthStem": "Tân",
+      "sex": "female"
+     },
+     "observed": {
+      "birthStem": "Tân",
+      "yearBranch": "Mão",
+      "hour": 20,
+      "hourBranch": "Tuất",
+      "sex": "female",
+      "menhBranch": "Dậu",
+      "menhMain": [
+       "thien_phu"
+      ],
+      "menhOther": [
+       "bac_si",
+       "dia_kiep",
+       "loc_ton",
+       "ta_phu",
+       "thien_hu",
+       "thien_quan",
+       "tue_pha"
+      ],
+      "thanPalace": "tai_bach",
+      "thanBranch": "Tị",
+      "menhZone": [
+       "menh@Dậu:bac_si+dia_kiep+loc_ton+ta_phu+thien_hu+thien_phu+thien_quan+tue_pha",
+       "quan_loc@Sửu:dia_khong+dieu_khach+qua_tu+thien_giai+thien_tuong+tuong_quan",
+       "tai_bach@Tị:benh_phu+co_than+huu_bat+pha_toai+quoc_an+tang_mon+thien_ma+thien_phuc",
+       "thien_di@Mão:luu_ha+phi_liem+thai_tue+that_sat+thien_khoc+vu_khuc"
+      ]
+     },
+     "expected": "CONTESTED",
+     "decisive": [],
+     "alternativeResults": {},
+     "livePeers": [
+      "menh:thien_phu@J2:246"
+     ],
+     "why": "Thiên Phủ in Mệnh at Tị, Dậu or Sửu, female, Ất/Bính/Mậu/Tân year, no sát in the zone but Địa Không or Địa Kiếp in Mệnh: the unit holds and the unadopted DSP-58 ALL_CHARTS guard of 空劫同垣不為佳 (J2:246) is a packet-authored LIVE_PEER (R2, fail-closed): CONTESTED, never APPLIES."
     },
     {
      "kind": "ENGINE_CAST",
@@ -2722,6 +2935,12 @@
      "rule": "R1"
     },
     {
+     "with": "01466f4fc4d9ac52db07f14a82f38beb128f5176967a87b34c69d9d66c8d8204",
+     "peerEffect": "LIVE_PEER",
+     "relationStatus": "UNRESOLVED",
+     "rule": "R2"
+    },
+    {
      "with": "M3:menh:thien_phu:05",
      "peerEffect": "NONE",
      "relationStatus": "COMPATIBLE_NO_RELATION",
@@ -2852,7 +3071,7 @@
     "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
     "note": "The legacy SPECS candidate(s) encode the same J2 clause; they stay frozen and evaluation context only. This unit is the wave-format successor (engine-cast witnesses, current conventions); never two witnesses, and a consumer must show one identity per clause."
    },
-   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. Prose. Unfavourable: no exclusion (the legacy candidate has none). MX-05 is kept visible, never resolved: at Thìn the same entry's row J2:242 (辰戌宮入廟，與廉貞同度，甲庚壬生人財官格, CSI-v1-thien_phu-menh-08) and the Liêm Trinh row J2:224 (CSI-v1-thien_phu-menh-11) grade Giáp/Canh favourably; both are LIVE_PEERs (R1: SPECS conflictDisputes), so a Thìn chart is CONTESTED. SPECS also declared the female prose 女命清白機巧，旺夫益子 (CSI-v2-thien_phu-menh-02) a conflict: LIVE_PEER (R1), so every female chart is CONTESTED. Wave 2d 16b~-03 (J2:248 更得紫微三合照) is a LIVE_PEER (R1); it is reachable only at Thìn here. At Mùi the same entry's row J2:243 丑未宮入廟加吉星財官格 (CSI-v1-thien_phu-menh-09, BLOCKED: 吉星 undefined) is a LIVE_PEER (R3). The clause can therefore APPLY only on a male chart at Hợi, Mão or Dậu. Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
+   "notes": "Every operand is SOURCE_STATED on the pinned line; no convention, no alternative, no brightness, Tứ Hóa or body-palace operand. Prose. Unfavourable: no exclusion (the legacy candidate has none). DSP-01 is not carried (Nhâm is not in the stem set). MX-05 is kept visible, never resolved: at Thìn the same entry's row J2:242 (辰戌宮入廟，與廉貞同度，甲庚壬生人財官格, CSI-v1-thien_phu-menh-08) and the Liêm Trinh row J2:224 (CSI-v1-thien_phu-menh-11) grade Giáp/Canh favourably; both are LIVE_PEERs (R1: SPECS conflictDisputes), so a Thìn chart is CONTESTED. SPECS also declared the female prose 女命清白機巧，旺夫益子 (CSI-v2-thien_phu-menh-02) a conflict: LIVE_PEER (R1), so every female chart is CONTESTED. Wave 2d 16b~-03 (J2:248 更得紫微三合照) is a LIVE_PEER (R1); it is reachable only at Thìn here. At Mùi the same entry's row J2:243 丑未宮入廟加吉星財官格 (CSI-v1-thien_phu-menh-09, BLOCKED: 吉星 undefined) is a LIVE_PEER (R3). The clause can therefore APPLY only on a male chart at Hợi, Mão or Dậu. Generic openings and verses not related to the legacy candidate by SPECS or wave 2d are shown together, never netted (RELATION_RULE R4; wave 1b/2c/2e practice).",
    "witnesses": [
     {
      "kind": "ENGINE_CAST",
@@ -3484,6 +3703,18 @@
    },
    "publication": "WITHHELD",
    "relations": [
+    {
+     "with": "CSI-v1-thien_phu-menh-14",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION",
+     "rule": "R4"
+    },
+    {
+     "with": "CSI-v1-thien_phu-menh-15",
+     "peerEffect": "SHOWN_TOGETHER",
+     "relationStatus": "COMPATIBLE_NO_RELATION",
+     "rule": "R4"
+    },
     {
      "with": "M3:menh:thien_phu:05",
      "peerEffect": "NONE",
@@ -4641,6 +4872,503 @@
    "peerEffect": "LIVE_PEER",
    "rule": "R1",
    "basis": "SPECS declared the female counter-verse J2:249 火鈴羊陀來沖會 (CSI-v2-thien_phu-menh-04) a conflict of the legacy candidate; LIVE_PEER on female charts."
+  },
+  {
+   "left": "M3:menh:thien_phu:05",
+   "external": {
+    "cellId": "menh:thien_phu",
+    "planClauseId": "M3B1-thien_phu-15 (J2:246, 男命 header J2:244)",
+    "line": 246,
+    "clause": "空劫同垣不為佳",
+    "lfLineSha256": "8686cb83ebc1b8949ff6e618f5a5401b3c865e5445635d285a8aeca0a928d105",
+    "clauseSha256": "01466f4fc4d9ac52db07f14a82f38beb128f5176967a87b34c69d9d66c8d8204",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_khong"
+        },
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_kiep"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "type": null,
+   "relationStatus": "UNRESOLVED",
+   "peerEffect": "LIVE_PEER",
+   "rule": "R2",
+   "basis": "Packet-authored literal guard for the unadopted DSP-58 alternative ALL_CHARTS (SEX_GATE_REMOVE): the 男命 counter-verse 空劫同垣不為佳 read as acting on every chart. Sex-free trigger (Địa Không or Địa Kiếp in Mệnh, either one, the SPECS DSP-12 chosen reading); the conjunctive reading is narrower. Fail-closed: female 空劫 charts are CONTESTED, never APPLIES. No decision is taken."
+  },
+  {
+   "left": "M3:menh:thien_phu:06a",
+   "external": {
+    "cellId": "menh:thien_phu",
+    "planClauseId": "M3B1-thien_phu-15 (J2:246, 男命 header J2:244)",
+    "line": 246,
+    "clause": "空劫同垣不為佳",
+    "lfLineSha256": "8686cb83ebc1b8949ff6e618f5a5401b3c865e5445635d285a8aeca0a928d105",
+    "clauseSha256": "01466f4fc4d9ac52db07f14a82f38beb128f5176967a87b34c69d9d66c8d8204",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_khong"
+        },
+        {
+         "op": "star_present",
+         "target": "menh",
+         "starId": "dia_kiep"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "type": null,
+   "relationStatus": "UNRESOLVED",
+   "peerEffect": "LIVE_PEER",
+   "rule": "R2",
+   "basis": "Packet-authored literal guard for the unadopted DSP-58 alternative ALL_CHARTS (SEX_GATE_REMOVE): the 男命 counter-verse 空劫同垣不為佳 read as acting on every chart. Sex-free trigger (Địa Không or Địa Kiếp in Mệnh, either one, the SPECS DSP-12 chosen reading); the conjunctive reading is narrower. Fail-closed: female 空劫 charts are CONTESTED, never APPLIES. No decision is taken."
+  },
+  {
+   "left": "M3:menh:thien_phu:06b",
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-14",
+    "line": 237,
+    "specsPointer": "/candidates/102",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "brightness",
+       "target": "menh",
+       "star": "thien_phu",
+       "grades": [
+        "M",
+        "V"
+       ]
+      },
+      {
+       "op": "unresolved",
+       "operand": "formation"
+      }
+     ]
+    }
+   },
+   "type": null,
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "peerEffect": "SHOWN_TOGETHER",
+   "rule": "R4",
+   "basis": "J2:237 喜紫微昌曲…居廟旺必中高第 (generic opening, OPERAND_BLOCKED) gives a favourable STATUS verdict that can co-hold; not related by SPECS; shown together, never netted."
+  },
+  {
+   "left": "M3:menh:thien_phu:06b",
+   "external": {
+    "cellId": "menh:thien_phu",
+    "candidateId": "CSI-v1-thien_phu-menh-15",
+    "line": 245,
+    "specsPointer": "/candidates/103",
+    "condition": {
+     "op": "and",
+     "items": [
+      {
+       "op": "native_sex",
+       "sex": "male"
+      },
+      {
+       "op": "star_present",
+       "target": "menh",
+       "starId": "thien_phu"
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tu_hoa",
+             "target": "menh",
+             "star": "tu_vi",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "menh",
+             "star": "vu_khuc",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "tai_bach",
+             "star": "tu_vi",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "tai_bach",
+             "star": "vu_khuc",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "quan_loc",
+             "star": "tu_vi",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "quan_loc",
+             "star": "vu_khuc",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "thien_di",
+             "star": "tu_vi",
+             "hoa": "hoa_quyen"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "thien_di",
+             "star": "vu_khuc",
+             "hoa": "hoa_quyen"
+            }
+           ]
+          },
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tu_hoa",
+             "target": "menh",
+             "star": "liem_trinh",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "menh",
+             "star": "vu_khuc",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "tai_bach",
+             "star": "liem_trinh",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "tai_bach",
+             "star": "vu_khuc",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "quan_loc",
+             "star": "liem_trinh",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "quan_loc",
+             "star": "vu_khuc",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "thien_di",
+             "star": "liem_trinh",
+             "hoa": "hoa_loc"
+            },
+            {
+             "op": "tu_hoa",
+             "target": "thien_di",
+             "star": "vu_khuc",
+             "hoa": "hoa_loc"
+            }
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "loc_ton"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "or",
+             "items": [
+              {
+               "op": "tu_hoa",
+               "target": "menh",
+               "star": "tu_vi",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "menh",
+               "star": "vu_khuc",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "tai_bach",
+               "star": "tu_vi",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "tai_bach",
+               "star": "vu_khuc",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "quan_loc",
+               "star": "tu_vi",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "quan_loc",
+               "star": "vu_khuc",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "thien_di",
+               "star": "tu_vi",
+               "hoa": "hoa_quyen"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "thien_di",
+               "star": "vu_khuc",
+               "hoa": "hoa_quyen"
+              }
+             ]
+            },
+            {
+             "op": "or",
+             "items": [
+              {
+               "op": "tu_hoa",
+               "target": "menh",
+               "star": "liem_trinh",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "menh",
+               "star": "vu_khuc",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "tai_bach",
+               "star": "liem_trinh",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "tai_bach",
+               "star": "vu_khuc",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "quan_loc",
+               "star": "liem_trinh",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "quan_loc",
+               "star": "vu_khuc",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "thien_di",
+               "star": "liem_trinh",
+               "hoa": "hoa_loc"
+              },
+              {
+               "op": "tu_hoa",
+               "target": "thien_di",
+               "star": "vu_khuc",
+               "hoa": "hoa_loc"
+              }
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "loc_ton"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "or",
+       "items": [
+        {
+         "op": "or",
+         "items": [
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "thien_khoi",
+            "van_xuong"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "thien_khoi",
+            "ta_phu"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "thien_khoi",
+            "huu_bat"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "van_xuong",
+            "ta_phu"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "van_xuong",
+            "huu_bat"
+           ]
+          },
+          {
+           "op": "tam_phuong_tu_chinh",
+           "target": "menh",
+           "starIds": [
+            "ta_phu",
+            "huu_bat"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "items": [
+          {
+           "op": "or",
+           "items": [
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "thien_khoi"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "van_xuong"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "ta_phu"
+             ]
+            },
+            {
+             "op": "tam_phuong_tu_chinh",
+             "target": "menh",
+             "starIds": [
+              "huu_bat"
+             ]
+            }
+           ]
+          },
+          {
+           "op": "unresolved",
+           "operand": "formation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "type": null,
+   "relationStatus": "COMPATIBLE_NO_RELATION",
+   "peerEffect": "SHOWN_TOGETHER",
+   "rule": "R4",
+   "basis": "J2:245 男命 附鳳攀龍上九重 (generic verse, EVIDENCE_INSUFFICIENT) gives a favourable STATUS verdict on male charts; not related by SPECS; shown together, never netted."
   },
   {
    "left": "M3:menh:thien_phu:05",
