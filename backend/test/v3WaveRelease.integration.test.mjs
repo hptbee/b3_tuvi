@@ -115,12 +115,12 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 23);
+    assert.equal(artifact.candidates.length, 24);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.length);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
+    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.filter(id => id !== 'M3:menh:thien_dong:04a').length);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {

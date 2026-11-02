@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {loadWave2Sources,applyWave2UnitSuccessors,WAVE2_UNIT_SUCCESSOR_PATH} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import {wave2Pins} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
+const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
+const original=read('docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json');
+const successor=read(WAVE2_UNIT_SUCCESSOR_PATH),id='M3:menh:thien_dong:04a';
+test('one effective 04a; original source and every other unit remain unchanged',()=>{
+ const sources=loadWave2Sources(root),packet=sources.contexts.find(c=>c.family==='wave2e').packet;
+ assert.equal(packet.units.filter(u=>u.unitId===id).length,1);
+ assert.equal(packet.units.find(u=>u.unitId===id).encodeStatus,'READY');
+ assert.equal(original.units.find(u=>u.unitId===id).encodeStatus,'ENCODABLE_PENDING_RESEARCH');
+ for(const u of original.units.filter(u=>u.unitId!==id))assert.deepEqual(packet.units.find(e=>e.unitId===u.unitId),u);
+ assert.deepEqual(packet.relations,original.relations);
+ assert.equal(sources.contexts.flatMap(c=>c.packet.units).filter(u=>u.unitId===id).length,1);
+ assert.equal(wave2Pins().families.filter(f=>f.positiveUnitIds.includes(id)).length,1);
+ const context=sources.contexts.find(c=>c.family==='wave2e').context;
+ assert.equal(compileP2Placement({...context,raw:original.units.find(u=>u.unitId===id)}).valid,false,'retired original projection cannot self-register against the successor pin');
+});
+test('successor cannot change semantics, peers, unrelated blockers, evidence shape or publication',()=>{
+ const mutations=[s=>s.units.push(s.units[0]),s=>s.originalUnitDigest='0'.repeat(64),s=>s.evidencePins={},
+  s=>s.units[0].condition.items[1].branchIds=[10],s=>s.units[0].condition.items[2].stems=['Bính'],
+  s=>s.units[0].clause='不宜六庚生人居酉地',s=>s.units[0].publication='RELEASED',
+  s=>s.units[0].relations=[],s=>s.relations=[],s=>s.units[0].unitId='M3:menh:thien_dong:04b',
+  s=>s.units[0].status.rights='CLEARED',s=>s.units[0].nodes=[],s=>s.extra=true];
+ for(const mutate of mutations){const changed=structuredClone(successor);mutate(changed);assert.throws(()=>applyWave2UnitSuccessors([original],changed));}
+});
+test('canonical release withholds the new digest without an eligible independent editorial decision',()=>{
+ const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
+ assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
+ assert.equal(artifact.candidates.length,24);
+ const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
+ assert.deepEqual(target,{candidateId:target.candidateId,publication:'withheld'});
+ const result=evaluation.records.find(r=>r.starId===target.candidateId);
+ assert.deepEqual(result.reasons,['AI_NO_DECISION']);
+ assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,23);
+});

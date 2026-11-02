@@ -503,3 +503,9 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 ## Performance equivalence (2026-11)
 
 - `performanceEquivalence.test.mjs`: regression fixture. Embeds the pre-optimisation `snapshotData` and `reviewedDigest` as verbatim references and requires identical results (ok, value, truncated, key order, digest) over 6,000 deterministic generated inputs under eight limit sets, structural adversaries (accessors, Proxies, symbols, holes, cycles, prototype-pollution keys), both sides of every limit boundary and the repository registry JSON. Synthetic data only; see [performance optimisation](quality/PERFORMANCE_OPTIMIZATION_2026-11.md).
+
+### B19D19 resolved-prose successor
+
+- `b19d19RuleIdentities.test.mjs`: literal Hợi/Canh versus Dậu/Canh predicate separation and malformed-fact synthetic negatives; source-comparative operands, not publication authorization.
+- `b19d19Successor.test.mjs`: engineering registration/provenance and synthetic mutation regressions. Only the effective 04a is READY; original research and 04b/13b remain unchanged. No registered editorial decision is fabricated.
+- `b19d19Preparation.integration.test.mjs`: its historical fixture status strings are retained as baseline observations; active 04a expectations now follow the merged two-clause domain disposition. Both genders, wrong stem, Dậu and the male SHOWN_TOGETHER unresolved peer are exercised against the real evaluator. Actual public HTTP remains withheld pending the registered editorial review. No expert goldens or source authentication are claimed.

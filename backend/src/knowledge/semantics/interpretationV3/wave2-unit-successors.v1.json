@@ -1,0 +1,421 @@
+{
+  "schema": "b3.wave2-unit-successors/1",
+  "originalUnitDigest": "71dcf0463f89f005b275b0ac8a159d7303fa87a447877a56bf64d34f88026ddb",
+  "evidencePins": {
+    "docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md": "f2bd27475edcb645f2a8845080ee56b21207ededdcce0e521029ae8d5dbb59d8",
+    "docs/engineering/release-preparation/b19d19-layer/image-observation.json": "a7db9c562387b60bbc1416f8c91d7d649df12a7840cb8422cf679ef208e556aa",
+    "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb"
+  },
+  "units": [
+    {
+      "unitId": "M3:menh:thien_dong:04a",
+      "source": "M3_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "cellId": "menh:thien_dong",
+      "starId": "thien_dong",
+      "palace": "menh",
+      "supporting": false,
+      "kind": "STEM_SEAT",
+      "layer": "PROSE",
+      "planClauseId": "M3B1-thien_dong-04",
+      "split": "a",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 201,
+        "lfLineSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae"
+      },
+      "clause": "若在亥地庚生人下局",
+      "clauseSha256": "cbb82fd831306ad86cb228bbbff36cf52de0c708c39123f07a8e637d40e5d8ac",
+      "planClause": {
+        "segments": [
+          [
+            73,
+            100
+          ]
+        ],
+        "text": "若在亥地庚生人下局，更遇羊陀火鈴忌沖合，則孤單破相目疾",
+        "clauseSha256": "4f07810611828c12b78069a853cbf7333f54c7f2b9e2d5d3cd187c3560e70ddf"
+      },
+      "gloss": "If at Hợi, for a Canh birth: a low pattern.",
+      "glossVi": "Nếu ở đất Hợi, người sinh năm Canh: hạ cục.",
+      "valence": "UNFAVOURABLE",
+      "valenceBasis": "SOURCE_WORDING (下局)",
+      "domains": [
+        "FORTUNE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "nature": "TRADITIONAL_SYMBOLIC",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_dong"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              12
+            ]
+          },
+          {
+            "op": "birth_stem",
+            "stems": [
+              "Canh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "inadmissible": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[2]",
+          "op": "birth_stem",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "disputes": [],
+      "expected": {
+        "result": "APPLIES",
+        "decisive": [],
+        "witness": "positive"
+      },
+      "legacySuccessorOf": {
+        "candidateIds": [
+          "CSI-v2-thien_dong-menh-05"
+        ],
+        "relation": "V3_SUCCESSOR_ENCODING",
+        "specs": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+        "note": "The legacy SPECS candidate(s) encode the same J2 clause; they stay frozen and evaluation context only. This unit is the wave-format successor (engine-cast witnesses, current conventions); never two witnesses, and a consumer must show one identity per clause."
+      },
+      "notes": "Successor of frozen 04a under the final B19D19 domain disposition merged in PR #363 and the explicit owner instruction that no separate B19D19 runtime adoption mechanism is required. Hợi/Canh prose and Dậu/Canh Q&A are distinct predicates; Q&A remains unregistered context only. Preserve 04b/13b, SHOWN_TOGETHER and all unrelated D-1/D-3/D-8/D-8a blockers. This source registration is not editorial approval, source authentication or rights clearance.",
+      "witnesses": [
+        {
+          "kind": "ENGINE_CAST",
+          "id": "positive",
+          "role": "POSITIVE",
+          "cast": {
+            "year": 2000,
+            "month": 2,
+            "day": 23,
+            "hour": 5,
+            "gender": -1
+          },
+          "corpusCast": true,
+          "requiredFacts": {
+            "palaces": [
+              {
+                "palace": "menh",
+                "branch": "Hợi",
+                "main": [
+                  "thien_dong"
+                ],
+                "has": [],
+                "lacks": []
+              }
+            ],
+            "birthStem": "Canh",
+            "sex": "female"
+          },
+          "observed": {
+            "birthStem": "Canh",
+            "yearBranch": "Thìn",
+            "hour": 5,
+            "hourBranch": "Mão",
+            "sex": "female",
+            "menhBranch": "Hợi",
+            "menhMain": [
+              "thien_dong"
+            ],
+            "menhOther": [
+              "dai_hao",
+              "hoa_ky",
+              "hoa_tinh",
+              "hong_loan",
+              "long_duc",
+              "thien_quan",
+              "van_tinh"
+            ],
+            "thanPalace": "thien_di",
+            "thanBranch": "Tị",
+            "menhZone": [
+              "menh@Hợi:dai_hao+hoa_ky+hoa_tinh+hong_loan+long_duc+thien_dong+thien_quan+van_tinh",
+              "quan_loc@Mão:cu_mon+tau_thu+thien_co+thien_tai+truc_phu",
+              "tai_bach@Mùi:da_la+dau_quan+dia_giai+luc_si+thien_viet+thieu_am+van_khuc+van_xuong",
+              "thien_di@Tị:co_than+kiep_sat+phong_cao+thien_hy+thien_khong+thien_luong+thieu_duong+tieu_hao"
+            ]
+          },
+          "expected": "APPLIES",
+          "decisive": [],
+          "alternativeResults": {},
+          "why": "Every stated computable operand holds (host in Mệnh at Hợi, stem Canh)."
+        },
+        {
+          "kind": "ENGINE_CAST",
+          "id": "negative_stem",
+          "role": "NEGATIVE",
+          "cast": {
+            "year": 2016,
+            "month": 9,
+            "day": 11,
+            "hour": 20,
+            "gender": -1
+          },
+          "corpusCast": true,
+          "requiredFacts": {
+            "palaces": [
+              {
+                "palace": "menh",
+                "branch": "Hợi",
+                "main": [
+                  "thien_dong"
+                ],
+                "has": [],
+                "lacks": []
+              }
+            ],
+            "birthStem": "Bính",
+            "sex": "female"
+          },
+          "observed": {
+            "birthStem": "Bính",
+            "yearBranch": "Thân",
+            "hour": 20,
+            "hourBranch": "Tuất",
+            "sex": "female",
+            "menhBranch": "Hợi",
+            "menhMain": [
+              "thien_dong"
+            ],
+            "menhOther": [
+              "co_than",
+              "dau_quan",
+              "hoa_loc",
+              "phi_liem",
+              "ta_phu",
+              "thien_khoi",
+              "thieu_am"
+            ],
+            "thanPalace": "tai_bach",
+            "thanBranch": "Mùi",
+            "menhZone": [
+              "menh@Hợi:co_than+dau_quan+hoa_loc+phi_liem+ta_phu+thien_dong+thien_khoi+thieu_am",
+              "quan_loc@Mão:cu_mon+hoa_quyen+huu_bat+long_duc+thanh_long+thien_co+thien_giai+thien_tho",
+              "tai_bach@Mùi:hong_loan+luu_ha+phuc_binh+qua_tu+thien_tai+truc_phu",
+              "thien_di@Tị:bac_si+bat_toa+kiep_sat+loc_ton+phuc_duc+thien_duc+thien_luong+thien_quan+thien_quy"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "decisive": [],
+          "alternativeResults": {},
+          "why": "Host in Mệnh; the stated stem does not hold."
+        },
+        {
+          "kind": "ENGINE_CAST",
+          "id": "negative_host_absent",
+          "role": "NEGATIVE",
+          "cast": {
+            "year": 2020,
+            "month": 7,
+            "day": 22,
+            "hour": 15,
+            "gender": -1
+          },
+          "corpusCast": true,
+          "requiredFacts": {
+            "palaces": [
+              {
+                "palace": "menh",
+                "branch": "Hợi",
+                "main": [
+                  "that_sat",
+                  "tu_vi"
+                ],
+                "has": [],
+                "lacks": []
+              }
+            ],
+            "birthStem": "Canh",
+            "sex": "female"
+          },
+          "observed": {
+            "birthStem": "Canh",
+            "yearBranch": "Tí",
+            "hour": 15,
+            "hourBranch": "Thân",
+            "sex": "female",
+            "menhBranch": "Hợi",
+            "menhMain": [
+              "that_sat",
+              "tu_vi"
+            ],
+            "menhOther": [
+              "dai_hao",
+              "thien_quan",
+              "thien_tai",
+              "truc_phu",
+              "van_tinh"
+            ],
+            "thanPalace": "quan_loc",
+            "thanBranch": "Mão",
+            "menhZone": [
+              "menh@Hợi:dai_hao+that_sat+thien_quan+thien_tai+truc_phu+tu_vi+van_tinh",
+              "quan_loc@Mão:dau_quan+dia_khong+hong_loan+liem_trinh+pha_quan+tau_thu+thien_tho+thieu_am",
+              "tai_bach@Mùi:da_la+dia_kiep+hoa_quyen+long_duc+luc_si+tham_lang+thien_viet+vu_khuc",
+              "thien_di@Tị:huu_bat+kiep_sat+nguyet_duc+pha_toai+thien_phu+tieu_hao+tu_phu"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "decisive": [],
+          "alternativeResults": {},
+          "why": "Host absent from Mệnh (Mệnh at Hợi); other stated operands hold."
+        },
+        {
+          "kind": "ENGINE_CAST",
+          "id": "negative_seat_qa_dau",
+          "role": "NEGATIVE",
+          "cast": {
+            "year": 2020,
+            "month": 9,
+            "day": 14,
+            "hour": 21,
+            "gender": 1
+          },
+          "corpusCast": true,
+          "requiredFacts": {
+            "palaces": [
+              {
+                "palace": "menh",
+                "branch": "Dậu",
+                "main": [
+                  "thien_dong"
+                ],
+                "has": [],
+                "lacks": []
+              }
+            ],
+            "birthStem": "Canh",
+            "sex": "male"
+          },
+          "observed": {
+            "birthStem": "Canh",
+            "yearBranch": "Tí",
+            "hour": 21,
+            "hourBranch": "Hợi",
+            "sex": "male",
+            "menhBranch": "Dậu",
+            "menhMain": [
+              "thien_dong"
+            ],
+            "menhOther": [
+              "dao_hoa",
+              "hoa_ky",
+              "kinh_duong",
+              "luc_si",
+              "phuc_duc",
+              "thien_duc",
+              "thien_hy",
+              "thien_tai"
+            ],
+            "thanPalace": "phu_the",
+            "thanBranch": "Mùi",
+            "menhZone": [
+              "menh@Dậu:dao_hoa+hoa_ky+kinh_duong+luc_si+phuc_duc+thien_dong+thien_duc+thien_hy+thien_tai",
+              "quan_loc@Sửu:dia_giai+duong_phu+hoa_tinh+phong_cao+tau_thu+thien_co+thien_khoi+thien_khong+thieu_duong",
+              "tai_bach@Tị:cu_mon+dai_hao+dau_quan+kiep_sat+nguyet_duc+pha_toai+thai_phu+tu_phu",
+              "thien_di@Mão:hi_than+hoa_khoa+hong_loan+thai_am+thien_hinh+thieu_am+van_khuc"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "decisive": [],
+          "alternativeResults": {},
+          "why": "Canh with Thiên Đồng in Mệnh at Dậu (the QA-layer seat of B19D19): the J2:201 clause names Hợi, so it does not apply; nothing is claimed about the QA statement."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": [],
+      "status": {
+        "sourceFidelity": "NOT_REVIEWED",
+        "editorialRelease": "WITHHELD",
+        "traditionalValidation": "NONE",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "publication": "WITHHELD",
+      "relations": [
+        {
+          "with": "M3:menh:thien_dong:13b",
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "with": "M3:menh:thien_dong:03a",
+          "peerEffect": "NONE",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "with": "M3:menh:thien_dong:09",
+          "peerEffect": "NONE",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "left": "M3:menh:thien_dong:13b",
+      "right": "M3:menh:thien_dong:04a",
+      "type": null,
+      "relationStatus": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "SHOWN_TOGETHER",
+      "basis": "Male Canh at Hợi (a 廟 seat): 食祿譽傳揚 against 下局 (STATUS); 13b rests on an open reading (福人), so the conflict is shown, not contested."
+    },
+    {
+      "left": "M3:menh:thien_dong:03a",
+      "right": "M3:menh:thien_dong:04a",
+      "type": null,
+      "relationStatus": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "NONE",
+      "basis": "Hợi: Bính against Canh (disjoint stems)."
+    },
+    {
+      "left": "M3:menh:thien_dong:09",
+      "right": "M3:menh:thien_dong:04a",
+      "type": null,
+      "relationStatus": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "NONE",
+      "basis": "Hợi: Nhâm/Bính/Mậu against Canh (disjoint stems)."
+    }
+  ]
+}
