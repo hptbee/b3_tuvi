@@ -8,7 +8,7 @@ import {TT_UNIT, TT_SELECTION, ttCases, ttSyntheticRelease} from './fixtures/p2T
 
 const forbidden = /PRIVATE_BIRTH_SENTINEL|conditionTree|"op"|reviewedDigest|sourceRevision|reviewer|profileId|aiVerification|武曲同邊夷之職|MIXED|hồ sơ|đơn vị|danh tính|P2:|v3u-|docs\//u;
 async function host(t, runtime) {
-    const server = createApp({v3Release: runtime, publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    const server = createApp({v3Release: runtime, publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     await new Promise(resolve => server.once('listening', resolve));
     t.after(() => new Promise(resolve => server.close(resolve)));
     return async (input, selection = TT_SELECTION, extra = {}) => {

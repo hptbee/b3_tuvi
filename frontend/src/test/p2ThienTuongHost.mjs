@@ -5,7 +5,7 @@ import {defaultV3Release} from '../../../backend/src/knowledge/v3Release/v3Runti
 import {ttCases, ttSyntheticRelease} from '../../../backend/test/fixtures/p2ThienTuongQuanLoc.mjs';
 const servers = [];
 async function serve(runtime) {
-    const server = createApp({v3Release: runtime, publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    const server = createApp({v3Release: runtime, publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     servers.push(server);
     await new Promise(resolve => server.once('listening', resolve));
     return `http://127.0.0.1:${server.address().port}`;

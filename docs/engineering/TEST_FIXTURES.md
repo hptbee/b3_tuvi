@@ -494,7 +494,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 
 ## Selected P3 formation claim (FD-06)
 
-[p3-fd06-claim.json](../../backend/test/fixtures/p3-fd06-claim.json) pins the exact Tân Biên §76 passage, M5 definition and unresolved interpretation decision. Four real engine inputs cover matching geometry, nonmatching geometry, uncertain calendar with matching geometry, and an unrelated released-P2 control. Coordinates are engine-derived regression observations; the branch-set condition check is independent of M5. These are source-comparative/engineering fixtures, not expert natal goldens or approval evidence. The [claim-specific handoff](P3_FD06_CLAIM_HANDOFF.md) identifies the one source-binding ruling needed. Backend HTTP/M5/D2/M6/Unified checks and frontend HTTP/client/React checks require public withholding; no new interpretation is released.
+[p3-fd06-claim.json](../../backend/test/fixtures/p3-fd06-claim.json) pins the exact Tân Biên §76 passage, M5 definition and unresolved interpretation decision. Four real engine inputs cover matching geometry, nonmatching geometry, uncertain calendar with matching geometry, and an unrelated released-P2 control. Coordinates are engine-derived regression observations; the branch-set condition check is independent of M5. These are source-comparative/engineering fixtures, not expert natal goldens or approval evidence. The [claim-specific handoff](P3_FD06_CLAIM_HANDOFF.md) identifies the one source-binding ruling needed. Backend HTTP/M5/D2/M6/Unified checks and frontend HTTP/client/React checks require public withholding; no new interpretation is released. The backend checks are in `p3Fd06Claim.integration.test.mjs`.
 
 ## Performance equivalence (2026-11)
 
