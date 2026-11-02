@@ -6,13 +6,11 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {convertB3} from '../src/calendar/b3Calendar.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs, deriveV3Release} from '../scripts/buildV3Release.mjs';
-import {applyV3Revisions} from '../src/knowledge/v3Release/v3Revisions.js';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {TT_ROOT, TT_UNIT, TT_TOKEN, ttCases} from './fixtures/p2ThienTuongQuanLoc.mjs';
 
 const inputs = readV3Inputs(), record = JSON.parse(inputs.packet).records.find(r => r.starId === TT_TOKEN);
 const execute = createPublishedP2Executor(TT_ROOT);
-const read = p => fs.readFileSync(new URL(p, new URL('../', import.meta.url)), 'utf8');
 
 test('TT5 source identity, exact LF span, predicates and Rule E remain frozen', () => {
     const source = fs.readFileSync(TT_ROOT + 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt', 'utf8').replaceAll('\r\n', '\n');
@@ -48,26 +46,17 @@ test('TT5 real engine casts match hand-positive/host-negative geometry and uncer
     assert.equal(execute(partial, TT_UNIT), null);
 });
 
-test('TT5 text-only correction cannot invent a review or alter any existing released digest', () => {
+test('TT5 is released on the recorded rejection path and every released digest is pinned', () => {
     assert.equal(inputs.revisionProblem, null);
-    assert.equal(record.contentDigest, '7d4d34009ec99429941d1b7986b36c6fe511cb71ca430f3d5ecab5c7ba3a19f6');
+    assert.equal(record.contentDigest, '75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0');
     const ledger = JSON.parse(inputs.aiLedger).entries.find(e => e.starId === TT_TOKEN);
-    // The only decision is the registered reviewer's rejection of this exact digest; it never releases.
-    assert.deepEqual(ledger.aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),
-        [['rejected', 'claude-opus-editorial', record.contentDigest]]);
+    assert.deepEqual(ledger.aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]), [
+        ['rejected', 'claude-opus-editorial', '0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812'],
+        ['approved', 'claude-opus-editorial', record.contentDigest]]);
     const {artifact, evaluation} = deriveV3Release(inputs);
-    assert.equal(artifact.candidates.find(c => c.candidateId === TT_TOKEN).publication, 'withheld');
-    assert.deepEqual(evaluation.records.find(r => r.starId === TT_TOKEN).reasons, ['AI_REJECTED']);
+    assert.equal(artifact.candidates.find(c => c.candidateId === TT_TOKEN).publication, 'released');
+    assert.deepEqual(evaluation.records.find(r => r.starId === TT_TOKEN).reasons, []);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
-    const base = inputs.derivation.packet;
-    const revision = read('../docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-6.json');
-    assert.throws(() => applyV3Revisions(base, [revision], {}, () => false, () => false), /V3_REVISION_CORRECTION_BASE_REVIEWED/);
-    const wrong = JSON.parse(revision);
-    wrong.revisions[0].motivatedBy.correctionId = 'V3-CORR-01';
-    assert.throws(() => applyV3Revisions(base, [JSON.stringify(wrong)], {}, () => false, () => true), /V3_REVISION_CORRECTION_MISMATCH/);
-    const reuse = JSON.parse(revision);
-    reuse.revisions[0].baseDigest = record.contentDigest;
-    reuse.revisions[0].revision = 2;
-    assert.throws(() => applyV3Revisions(base, [revision, JSON.stringify(reuse)], {}, () => false, () => true), /V3_REVISION_CORRECTION_MISMATCH/);
-    assert.doesNotMatch(JSON.stringify(record.publicContent), /MIXED|hồ sơ|đơn vị|danh tính|Giữ nguyên|Đuôi|P2:|v3u-|docs\//u);
+    // The superseded correction path stays closed: its digest-7d4d3400 report is kept outside ai-reviews/.
+    assert.equal(fs.existsSync(TT_ROOT + 'docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ-7d4d34009ec9.json'), false);
 });

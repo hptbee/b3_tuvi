@@ -19,8 +19,7 @@ export function buildThienTuongFixtures() {
         return {id: f.id, evidenceClass: 'ENGINE_CAST', input: f.input, expected, observed,
             geometryOracle: f.id === 'unknown-calendar' ? 'ENGINE_OBSERVATION_ONLY_NOT_INDEPENDENT_NATAL_VERIFICATION'
                 : 'P6_INDEPENDENT_WITNESSES_LITERAL_HAND_GEOMETRY_0_BASED_PLUS_ONE',
-            availabilityWithCommittedWithheldCandidate: 'no_applicable',
-            availabilityUnderSyntheticAuthorizationOnly: f.afterReview};
+            availabilityWithCommittedRelease: f.available};
     });
     const pinPaths = [
         'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
@@ -32,7 +31,7 @@ export function buildThienTuongFixtures() {
     ];
     return {schema: 'b3.p2-palace-engine-cast-evidence/1', unitId: TT_UNIT,
         sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED', publicationAuthority: 'NONE',
-        limits: 'Constructed civil inputs, not observed births. Only the first two named geometries have the bounded hand oracle; the uncertainty fixture is an engine observation. No natural CONTESTED TT5 witness exists: there is no registered peer. Missing-input and injected-peer controls are synthetic.',
+        limits: 'Constructed civil inputs, not observed births. Only the first two named geometries have the bounded hand oracle; the uncertainty fixture is an engine observation. No natural CONTESTED TT5 witness exists: there is no registered peer. Missing-input and injected-peer controls are synthetic. Availability is that of the committed release (digest 75d23744956f, released by PR #354); it is regression evidence, not an editorial judgment.',
         pins: Object.fromEntries(pinPaths.map(p => [p, createHash('sha256').update(fs.readFileSync(TT_ROOT + p, 'utf8').replaceAll('\r\n', '\n')).digest('hex')])), witnesses};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

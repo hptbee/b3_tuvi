@@ -23,15 +23,15 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns only released Vu Khuc at Thien Di (Pha Quan not in Menh here) across twelve palace groups',async t=>{
+test('actual artifact returns only the released Tham Lang at Phuc Duc and Vu Khuc at Thien Di across twelve palace groups',async t=>{
  assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
  const readings=body.palaces.flatMap(p=>p.readings);
- assert.equal(readings.length,1);assert.deepEqual(readings[0].selection,{starId:'vu_khuc',palaceId:'thien_di'});
- assert.deepEqual(readings[0],defaultV3Release.interpret(input,readings[0].selection));
- assert.ok(body.palaces.filter(p=>p.palaceId!=='thien_di').every(p=>!p.readings.length));
+ assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'vu_khuc',palaceId:'thien_di'}]);
+ for(const reading of readings)assert.deepEqual(reading,defaultV3Release.interpret(input,reading.selection));
+ assert.ok(body.palaces.filter(p=>!['phuc_duc','thien_di'].includes(p.palaceId)).every(p=>!p.readings.length));
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);

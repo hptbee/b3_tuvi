@@ -4,7 +4,7 @@
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
   "publicationAuthority": "NONE",
-  "limits": "Constructed civil inputs, not observed births. Only the first two named geometries have the bounded hand oracle; the uncertainty fixture is an engine observation. No natural CONTESTED TT5 witness exists: there is no registered peer. Missing-input and injected-peer controls are synthetic.",
+  "limits": "Constructed civil inputs, not observed births. Only the first two named geometries have the bounded hand oracle; the uncertainty fixture is an engine observation. No natural CONTESTED TT5 witness exists: there is no registered peer. Missing-input and injected-peer controls are synthetic. Availability is that of the committed release (digest 75d23744956f, released by PR #354); it is regression evidence, not an editorial judgment.",
   "pins": {
     "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
     "docs/knowledge/research/v3-p6-editorial-cohort/INDEPENDENT_WITNESSES.md": "2f44721a3c65394ec2e771ffc29eaa1258f0a5c4022ad373cbf2ff78646f6c71",
@@ -12,7 +12,7 @@
     "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
     "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
     "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
-    "backend/src/knowledge/v3Release/v3Execution.js": "da532c83c96c13033a482eb573a939d26ec8d1931c15433d86207a9069ca723d"
+    "backend/src/knowledge/v3Release/v3Execution.js": "b4a8b60a6cc817822f98bfcfbb20d5a9f93c6c551cb25075e24c5f1a6da9207d"
   },
   "witnesses": [
     {
@@ -44,8 +44,7 @@
         "result": "APPLIES"
       },
       "geometryOracle": "P6_INDEPENDENT_WITNESSES_LITERAL_HAND_GEOMETRY_0_BASED_PLUS_ONE",
-      "availabilityWithCommittedWithheldCandidate": "no_applicable",
-      "availabilityUnderSyntheticAuthorizationOnly": "released"
+      "availabilityWithCommittedRelease": "released"
     },
     {
       "id": "negative-host-alone",
@@ -74,8 +73,7 @@
         "result": "DOES_NOT_APPLY"
       },
       "geometryOracle": "P6_INDEPENDENT_WITNESSES_LITERAL_HAND_GEOMETRY_0_BASED_PLUS_ONE",
-      "availabilityWithCommittedWithheldCandidate": "no_applicable",
-      "availabilityUnderSyntheticAuthorizationOnly": "no_applicable"
+      "availabilityWithCommittedRelease": "no_applicable"
     },
     {
       "id": "unknown-calendar",
@@ -106,8 +104,7 @@
         "result": "APPLIES"
       },
       "geometryOracle": "ENGINE_OBSERVATION_ONLY_NOT_INDEPENDENT_NATAL_VERIFICATION",
-      "availabilityWithCommittedWithheldCandidate": "no_applicable",
-      "availabilityUnderSyntheticAuthorizationOnly": "not_evaluable"
+      "availabilityWithCommittedRelease": "not_evaluable"
     }
   ]
 }

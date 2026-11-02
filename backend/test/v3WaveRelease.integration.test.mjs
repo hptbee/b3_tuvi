@@ -76,7 +76,8 @@ const TT_CASES = Object.freeze([
 // Liem Trinh / Menh and Thai Am / Menh (Wave 2 families): verified real-chart outcomes.
 const LT_CASES = Object.freeze([
     ['08a', input(12, 9, 1964, 14, 1), 'released', false, ['08a']],
-    ['09 held (unrecorded co-live peer), 08a does not apply', input(12, 2, 1966, 3, 1), 'no_applicable', false, []],
+    ['09 mixed, served at Mão/Dậu (Bính, 1966-09-08 h21 male)', input(8, 9, 1966, 21, 1), 'released', false, ['09']],
+    ['09 contested at Tý/Ngọ (live peer 15b), 08a does not apply', input(12, 2, 1966, 3, 1), 'not_evaluable', false, []],
     ['Liem Trinh in Menh, conditions not met', input(4, 12, 1986, 8, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -114,13 +115,11 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 19);
-    assert.ok(!WAVE_UNIT_IDS.includes('M3:menh:liem_trinh:09'), '09 is held, not in the wave');
-    assert.ok(!artifact.candidates.some(c => c.candidateId === tokenOf('M3:menh:liem_trinh:09')), '09 is not an artifact candidate');
+    assert.equal(artifact.candidates.length, 23);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 1 + WAVE_UNIT_IDS.length);
+    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.length);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
@@ -189,6 +188,53 @@ test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released un
             body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), `${label}: item ${i}`));
             privacy(text, label);
         }
+    }
+});
+
+test('real HTTP: Thien Luong / No Boc serves the released Ref001 co-host unit only with Thien Co in the palace', async t => {
+    const h = await host(t);
+    const selection = {starId: 'thien_luong', palaceId: 'no_boc'}, id = 'P2:thien_luong:no_boc:2';
+    const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+    assert.equal(c.publication, 'released');
+    // 1980-04-05 h8 male: Thien Luong and Thien Co share No Boc at Thin; 1980-01-05 h8 male: Thien Luong alone at Suu.
+    const hit = await h.post('', {input: {day: 5, month: 4, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(hit.body.availability, 'released');assert.equal(hit.body.undetermined, false);
+    assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}]);
+    const miss = await h.post('', {input: {day: 5, month: 1, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
+    privacy(hit.text, 'thien_luong no_boc');
+});
+
+test('real HTTP: Thien Tuong / Quan Loc serves the released Ref001 co-host unit (rev 1) only with Vu Khuc in the palace', async t => {
+    const h = await host(t);
+    const selection = {starId: 'thien_tuong', palaceId: 'quan_loc'}, id = 'P2:thien_tuong:quan_loc:5';
+    const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+    assert.equal(c.publication, 'released');
+    // 1980-01-17 h4 male: Thien Tuong and Vu Khuc share Quan Loc at Dan; 1980-04-05 h8 male: Thien Tuong alone at Mao.
+    const hit = await h.post('', {input: {day: 17, month: 1, year: 1980, hour: 4, gender: 1}, selection});
+    assert.equal(hit.body.availability, 'released');assert.equal(hit.body.undetermined, false);
+    assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}]);
+    const miss = await h.post('', {input: {day: 5, month: 4, year: 1980, hour: 8, gender: 1}, selection});
+    assert.equal(miss.body.availability, 'no_applicable');assert.deepEqual(miss.body.interpretations, []);
+    privacy(hit.text, 'thien_tuong quan_loc');
+});
+
+test('real HTTP: the Ref001 co-host cohort (Pha Quan+Vu Khuc at Phu The, Tham Lang+Tu Vi and Liem Trinh+Pha Quan at Phuc Duc) serves only with the named co-host', async t => {
+    const h = await host(t);
+    const cases = [
+        ['P2:pha_quan:phu_the:2', {starId: 'pha_quan', palaceId: 'phu_the'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
+        ['P2:tham_lang:phuc_duc:3', {starId: 'tham_lang', palaceId: 'phuc_duc'}, {day: 25, month: 5, year: 1980, hour: 8, gender: 1}, {day: 5, month: 1, year: 1980, hour: 8, gender: 1}],
+        ['P2:liem_trinh:phuc_duc:5', {starId: 'liem_trinh', palaceId: 'phuc_duc'}, {day: 25, month: 1, year: 1980, hour: 12, gender: 1}, {day: 5, month: 1, year: 1980, hour: 0, gender: 1}]
+    ];
+    for (const [id, selection, hitInput, missInput] of cases) {
+        const c = artifact.candidates.find(x => x.candidateId === tokenOf(id));
+        assert.equal(c.publication, 'released', id);
+        const hit = await h.post('', {input: hitInput, selection});
+        assert.equal(hit.body.availability, 'released', id);assert.equal(hit.body.undetermined, false, id);
+        assert.deepEqual(hit.body.interpretations, [{...c.publicContent, applicability: 'APPLIES', provenance: c.provenance}], id);
+        const miss = await h.post('', {input: missInput, selection});
+        assert.equal(miss.body.availability, 'no_applicable', id);assert.deepEqual(miss.body.interpretations, [], id);
+        privacy(hit.text, id);
     }
 });
 

@@ -97,8 +97,8 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
-- `p2ThienTuongQuanLoc.test.mjs`: source-comparative TT/Quan Lộc ENGINE_CAST positive and host-present negative with bounded hand-derived geometry, plus a nominal-positive uncertain-calendar engine observation. Exact source/digest/history checks and labeled synthetic missing-input/correction controls. Not an expert natal golden or editorial approval.
-- `p2ThienTuongQuanLoc.integration.test.mjs`: real engine-cast HTTP with actual committed withholding; separately labeled in-memory synthetic approval exercises eventual positive/negative/calendar-uncertain presentation and injected unknown/contested/identity guards. No real report, approval, source authentication or release is created.
+- `p2ThienTuongQuanLoc.test.mjs`: source-comparative TT/Quan Lộc ENGINE_CAST positive and host-present negative with bounded hand-derived geometry, plus a nominal-positive uncertain-calendar engine observation. Exact source, released-digest and decision-history checks, and a labeled synthetic missing-input control. Not an expert natal golden or editorial approval.
+- `p2ThienTuongQuanLoc.integration.test.mjs`: real engine-cast HTTP against the committed release: the positive serves the exact released content, the negative and the calendar-uncertain cast do not, and injected unknown/contested/identity outcomes never serve. No report, approval, source authentication or release is created.
 
 - `formationsV3Sources.test.mjs`: M5 evidence binding. Digests are recomputed independently over the trimmed, CRLF-normalised span and compared with the in-code pins; tampering is applied to a temporary copy of the pinned files, including a tampered span whose digests were updated everywhere. Forged, borrowed and swapped evidence stays untrusted, and the evidence table is read-only. Engineering evidence checks, not source authentication.
 

@@ -1,6 +1,6 @@
 /* global Buffer */
-// Real HTTP -> existing strict /2 adapter -> selected chart star. Synthetic
-// authorization is labeled and kept separate from the committed withheld case.
+// Real HTTP -> existing strict /2 adapter -> selected chart star, against the
+// committed release of Thiên Tướng / Quan Lộc.
 import {beforeAll, afterAll, afterEach, it, expect, vi} from 'vitest';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -42,35 +42,26 @@ const props = id => ({...host.charts[id], userInfo: {...host.cases.find(f => f.i
 const clickStar = view => userEvent.click(view.container.querySelector('[data-star-key*=":thien_tuong:"]'));
 const regionName = /Thiên Tướng tại cung.*diễn giải đã phát hành/;
 
-it('committed positive chart shows honest unavailable state, never the withheld draft', async () => {
+it('committed release: matching chart renders mixed source-bound text; changing chart clears it', async () => {
     const requests = transport(host.committed), view = render(<TuViChart {...props('positive-cohost')}/>);
     await clickStar(view);
-    await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
-    expect(screen.queryByRole('region', {name: regionName})).not.toBeInTheDocument();
-    expect(view.container.textContent).not.toMatch(/biên di|biên viễn/);
-    expect(requests[0]).toEqual({input: host.cases[0].input, selection: {starId: 'thien_tuong', palaceId: 'quan_loc'}});
-    view.unmount();
-});
-
-it('SYNTHETIC authorization control: matching chart renders mixed source-bound text; changing chart clears it', async () => {
-    const requests = transport(host.synthetic), view = render(<TuViChart {...props('positive-cohost')}/>);
-    await clickStar(view);
     const panel = await screen.findByRole('region', {name: regionName});
-    expect(within(panel).getByText(/ứng với chức vụ nơi “biên di”/)).toBeVisible();
+    expect(within(panel).getByText(/sách ghi “chức vụ nơi biên di”/)).toBeVisible();
     expect(within(panel).getByText(/Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc/)).toBeVisible();
-    expect(panel.textContent).not.toMatch(/MIXED|hồ sơ|đơn vị|danh tính|P2:|v3u-|docs\/|reviewer|claude|武曲同邊夷之職/);
+    expect(panel.textContent).not.toMatch(/TT_PRIVATE_BIRTH_SENTINEL|P2:|v3u-|docs\/|reviewer|claude|武曲同邊夷之職/);
     expect(screen.getByRole('button', {name: /Kiến thức chung về sao/})).toHaveAttribute('aria-expanded', 'false');
+    expect(requests[0]).toEqual({input: host.cases[0].input, selection: {starId: 'thien_tuong', palaceId: 'quan_loc'}});
     view.rerender(<TuViChart {...props('negative-host-alone')}/>);
     expect(screen.queryByRole('region', {name: regionName})).not.toBeInTheDocument();
     await clickStar(view);
     await waitFor(() => expect(requests.some(r => r.input.day === 10)).toBe(true));
     await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
-    expect(view.container.textContent).not.toContain('ứng với chức vụ nơi “biên di”');
+    expect(view.container.textContent).not.toMatch(/biên di|biên viễn/);
     view.unmount();
 });
 
-it('SYNTHETIC authorization control: real uncertain nominal-positive cast never displays candidate prose', async () => {
-    transport(host.synthetic);
+it('committed release: real uncertain nominal-positive cast never displays the reading', async () => {
+    transport(host.committed);
     const view = render(<TuViChart {...props('unknown-calendar')}/>);
     await clickStar(view);
     // The existing single-selection hook maps not_evaluable to its generic

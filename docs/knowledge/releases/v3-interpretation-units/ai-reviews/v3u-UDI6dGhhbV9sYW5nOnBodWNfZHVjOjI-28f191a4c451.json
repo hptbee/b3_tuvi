@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+  "reviewedDigest": "28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T06:50:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; citations J2-800",
+          "text": "The paragraph renders only the clause 廉貞同福薄 (J2:800) as 'Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì phúc mỏng'; no adjacent clause (勞心不安, 紫微同晚年快樂) or J2:795-802 context is borrowed, and only the two-character term 福薄 is quoted."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi; definition.condition",
+          "text": "conditionVi (Tham Lang and Liêm Trinh in the same Phúc Đức palace, not every Tham Lang placement) matches the digest-bound condition and(star_present tham_lang, same_palace [tham_lang, liem_trinh]) at phuc_duc, all nodes SOURCE_STATED. exclusion is null and exclusionVi says so; sourceExplanationVi correctly states that no brightness, age, sex, Tứ Hóa or timing condition is given (compiledTiming UNSPECIFIED)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi",
+          "text": "'phúc mỏng' keeps the unfavourable valence and strength of 福薄 without amplification. cautionVi frames it as a traditional adverse reading, not a certain judgement about a person, which is Rule D/G framing and not softening; the adverse wording itself is unchanged."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; publicContent.relationNoticeVi",
+          "text": "'phúc mỏng' is a correct native rendering, but the Sino-Vietnamese term 'phúc bạc' is the usual classical form; it could be added in parentheses. 'Câu riêng' (this clause on its own) is slightly terse but understandable in context."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.relations[REL-R-03]; editorialDefinition.revision",
+          "text": "relationNoticeVi states SCOPE-1 neutrally as unresolved: the REPLACE reading drops the Tham Lang line's opening clause, while ADD and DIRECTIONAL keep it. This matches REL-R-03. The earlier ambiguity ('câu mở đầu của mục') is fixed to 'câu mở đầu của dòng Tham Lang', and the unreleased peer text is not quoted, as the serving rules require. Unauthenticated transcription disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations[*].rights",
+          "text": "Attribution (Toàn Thư, iztro transcription juan 2, Phúc Đức section, Tham Lang line) matches J2-800 and J2-PALACE-HEADING. sourceDisclosureVi says the transcription has not been collated with the original print. Authentication and rights remain UNRESOLVED and are not claimed; quotation is limited to 福薄."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of digest 28f191a4...ae21. It faithfully renders the J2:800 clause 廉貞同福薄 as 'phúc mỏng', with the exact source-stated co-host condition, unfavourable polarity unsoftened, the SCOPE-1 dispute shown neutrally without quoting the unreleased peer (the defect from the prior rejection is fixed), correct attribution and unresolved source and rights statuses. Only a LOW suggestion on terminology. Approved.",
+  "provenanceEvidence": "Separate reviewer subagent session (profile claude-opus-editorial, model claude-opus-5-5), started by the parent session 78beed57-7570-4cae-8365-07e247ee5616. It read only the review bundle .b3/ai-review/v3/v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md. It did not author the content and modified no repository file.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

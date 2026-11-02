@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",
+  "reviewedDigest": "cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T07:14:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; citations J2-591",
+          "text": "The paragraph renders 武曲同克三 (J2-591) as Phá Quân đồng cung Vũ Khúc thì khắc tam, hình khắc ba lần trong đường vợ chồng. That matches the clause and the unit gloss. Only the two characters 克三 are quoted, so nothing is copied at length."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]",
+          "text": "克三 in Phu Thê can also be read as harming three spouses (khắc ba vợ/chồng) rather than three occurrences. The text says the book does not specify what the three are, so this ambiguity is disclosed and is not a fidelity defect."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.lineage.unit.nodes",
+          "text": "conditionVi (Phá Quân and Vũ Khúc in the same Phu Thê palace) matches definition.condition: star_present plus same_palace, both SOURCE_STATED. 同 means the same palace. No brightness, sex, age or Tứ Hóa condition is invented, and exclusionVi states that the clause has none. The book's opening clause (男女俱) is kept apart and is not merged in."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.cautionVi",
+          "text": "The reading keeps the unfavourable polarity explicitly ('lời luận bất lợi theo truyền thống') and matches valence UNFAVOURABLE. It is not softened or amplified. cautionVi rules out a certain prediction about marriage or the number of marriages without weakening the classical reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "The Vietnamese is natural and correct. It keeps the terms hình khắc, đồng cung and khắc tam, and the Sino-Vietnamese reading khắc tam for 克三 is correct."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi; publicContent.paragraphs[0]",
+          "text": "relationNoticeVi states neutrally that the book does not say whether the opening Phá Quân clause also applies in the co-host case, and B3 does not decide it. The text also admits that the meaning of the 'three' is unspecified."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights",
+          "text": "Attribution to the iztro transcription of Toàn Thư (quyển 2, Phu Thê, dòng Phá Quân) matches citation J2-591. Source authentication and rights stay UNRESOLVED. The disclosure says the transcription has not been checked against the original woodblock edition, and no rights clearance is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review of Phá Quân x Phu Thê unit 2 (武曲同克三): approved. The reading is faithful to J2-591, keeps the source-stated co-host condition exactly, keeps the unfavourable polarity, adds no certain marriage prediction, discloses the scope gap with the opening clause neutrally, and leaves authentication and rights unresolved. One LOW note: 克三 could mean three spouses, and the text discloses this ambiguity.",
+  "provenanceEvidence": "Independent reviewer subagent session (Claude Code, model claude-opus-5-5), separate from the authoring session. It read only bundle .b3/ai-review/v3/v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, on a delegated request for review report rev-r1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

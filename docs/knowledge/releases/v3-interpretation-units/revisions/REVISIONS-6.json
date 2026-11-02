@@ -4,29 +4,96 @@
   "policy": "b3-release-policy/3",
   "revisions": [
     {
-      "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
-      "baseDigest": "0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812",
+      "starId": "v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI",
+      "baseDigest": "f3bf3757c36c71177fbd1beffa4f08765afa95b034e8ab42e6f9834c87831dc1",
       "revision": 1,
-      "motivatedBy": {
-        "kind": "pre_publication_correction",
-        "correctionId": "V3-CORR-02"
-      },
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI-f3bf3757c36c.json",
       "editorial": {
         "paragraphs": [
-          "Trong mục Quan Lộc, Toàn Thư luận rằng Thiên Tướng đồng cung Vũ Khúc ứng với chức vụ nơi “biên di”, tức vùng biên viễn theo cách gọi lịch sử của sách. Câu này nói về loại chức vụ, không hứa hẹn đại phú, đại quý hay một nghề nghiệp chắc chắn."
+          "Toàn Thư ghi: Tham Lang đồng cung Liêm Trinh tại Phúc Đức thì “phúc mỏng”."
         ],
-        "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Lời này không dành cho Thiên Tướng ở cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
-        "exclusionVi": "Câu về Vũ Khúc không nêu điều kiện loại trừ riêng, độ sáng, Tứ Hóa, tuổi hay giới tính. Lời về “nhập miếu” thuộc câu mở đầu mục Thiên Tướng; câu về Vũ Khúc ở đây không lấy điều kiện ấy làm căn cứ.",
-        "cautionVi": "Đây là lời luận truyền thống về loại chức vụ, không bảo đảm một nghề hay nơi làm việc cụ thể. “Biên di” là cách gọi trong văn bản cổ, không phải nhận xét về con người hay cộng đồng ngày nay.",
-        "detailVi": "Câu về Vũ Khúc nằm trong phần tiếp của mục Thiên Tướng ở Quan Lộc. Các câu về Tử Vi, Xương Khúc, Tả Hữu và Liêm Trinh luận những tổ hợp khác. Phần cuối còn có lời bất lợi về việc bị giáng chức hoặc đày đi khi thêm các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Không/Kiếp; lời ấy không được chuyển thành lời thuận lợi của câu về Vũ Khúc.",
-        "relationNoticeVi": "Lời về chức vụ vùng biên không phủ định những nhận định khác trong cùng mục. Câu cuối nói về việc bị giáng chức, đày đi là một lời riêng, không phải ngoại lệ dùng để bỏ câu về Vũ Khúc. Cách gọi Không/Kiếp của bản chép còn chưa được thống nhất về cách xác định sao tương ứng.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+        "conditionVi": "Tham Lang và Liêm Trinh cùng ở cung Phúc Đức; lời này không áp cho mọi vị trí của Tham Lang.",
+        "exclusionVi": "Câu riêng này không nêu điều kiện loại trừ.",
+        "cautionVi": "Đây là lời luận bất lợi theo truyền thống, không phải khẳng định chắc chắn về phúc phận của một người.",
+        "detailVi": "Chữ “đồng” ở câu này chỉ Liêm Trinh cùng cung với Tham Lang trong mục Phúc Đức; “phúc mỏng” giữ sắc thái bất lợi của 福薄. Câu riêng không nêu thêm điều kiện độ sáng, tuổi, nam nữ hay sao Hóa, cũng không xác định một thời điểm cụ thể.",
+        "relationNoticeVi": "Còn điểm chưa thống nhất: với cặp sao này, chỉ đọc câu riêng hay đọc thêm câu mở đầu của dòng Tham Lang. Cách đọc thay thế không dùng câu mở đầu; cách đọc bổ sung hoặc cùng chiều vẫn xét câu mở đầu. Lời “phúc mỏng” và điều kiện Liêm–Tham đồng cung Phúc Đức không đổi theo các cách đọc ấy.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phúc Đức, dòng Tham Lang.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
         {
           "field": "paragraphs",
-          "sha256": "f4b2d21ddbb2d78a8438caa9e37329fb90fe5e6d78fde62cda26f63a0a60ef3e",
+          "sha256": "3000ff7aa5e0735165dc5c20373567d74ae1c3fcc876e19a1a2d2d551852ddc3",
+          "sourceIds": [
+            "J2-800"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "b60e672927812e1ff7991fc5a993025c415df70e457d2ac94137455ca0deee3d",
+          "sourceIds": [
+            "J2-PALACE-HEADING",
+            "J2-800"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "81c3580cae7032422b37013d275313cb496fb63d070150efaa189209b4d6d1db",
+          "sourceIds": []
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "a9c9e46f8ea74fefb55aa7461054b553b72c2bf338e8add90b34137f565a48cd",
+          "sourceIds": []
+        },
+        {
+          "field": "detailVi",
+          "sha256": "fde06efa620d91a060f66f11aa3cf9651ad7707774ec470956b30f2f0587af6c",
+          "sourceIds": [
+            "J2-800"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "87af6bfed9536ef816ad200cfd63c6b6d0be979251ec12f6003e8c9bbfd040e4",
+          "sourceIds": []
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "598d02d986b7e23660fa08cf6f04e516e4f6d0f38ab581ff46d173823914ccc3",
+          "sourceIds": [
+            "J2-800"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": []
+        }
+      ],
+      "rationale": "Rejected (disputes_and_gaps): \"câu mở đầu của mục\" read as the opening of the whole Phúc Đức section; it now names the opening clause of the Tham Lang line."
+    },
+    {
+      "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+      "baseDigest": "0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ-0059c1c1787e.json",
+      "editorial": {
+        "conditionVi": "Thiên Tướng và Vũ Khúc phải cùng ở cung Quan Lộc. Không áp cho Thiên Tướng tại cung khác, đứng riêng hoặc chỉ được Vũ Khúc chiếu đến.",
+        "exclusionVi": "Câu riêng không nêu điều kiện loại trừ, độ sáng, Tứ Hóa, tuổi hoặc giới tính. Không mang điều kiện “nhập miếu” của câu mở đầu sang biến thể Vũ Khúc này.",
+        "cautionVi": "Hồ sơ giữ sắc thái MIXED của đơn vị nguồn. Từ “biên di” được dẫn như cách gọi lịch sử trong sách; không dùng để đánh giá con người hay cộng đồng hiện nay và không coi đây là dự báo chắc chắn về nơi làm việc.",
+        "detailVi": "Biến thể Vũ Khúc nằm ở phần tiếp của mục Thiên Tướng trong Quan Lộc. Lời về Tử Vi, Xương/Khúc, Tả/Hữu hay Liêm Trinh thuộc các trường hợp khác. Đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) là lời bất lợi riêng; hồ sơ hiện có không đặt đuôi ấy làm loại trừ của câu MIXED này. Giữ nguyên cách gọi Không/Kiếp của chữ 空劫; danh tính sao tương ứng còn chưa chốt, không tự đổi thành Địa Không/Địa Kiếp. Không đổi câu riêng thành luận cát hoặc bỏ qua nghĩa bất lợi của đuôi; câu đuôi cần hồ sơ danh tính, điều kiện và công bố riêng.",
+        "relationNoticeVi": "Sách chưa nói rõ lời bất lợi ở phần đuôi “thêm Kình, Đà, Hỏa, Linh, Không/Kiếp thì có biếm trích” (giáng chức, đày đi) chỉ gắn với câu riêng của từng cặp sao hay gắn với cả mục Thiên Tướng. Vì chưa rõ, lời “chức vụ nơi biên di” ở đây không được hiểu là đã loại trừ hay đã bao gồm lời bất lợi ấy: nếu cung Quan Lộc này còn có Kình, Đà, Hỏa, Linh hoặc Không/Kiếp, cần đọc thêm lời biếm trích đó như một cách đọc còn để ngỏ. Các biến thể khác cùng mục giữ điều kiện và chính sách công bố riêng.",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng tại cung Quan Lộc: khi đồng cung Vũ Khúc, sách ghi “chức vụ nơi biên di”, tức vùng biên viễn theo cách gọi cổ. Đây là lời luận về loại chức vụ; không nâng thành lời hứa đại phú, đại quý hay một nghề nghiệp chắc chắn."
+        ],
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Quan Lộc, dòng Thiên Tướng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "conditionVi",
+          "sha256": "18ae6c5c4f908f4c50db63c748f68abff54ea2befcc58e012eea2ba9c11f90ff",
           "sourceIds": [
             "J2-750-751",
             "J2-QUAN-LOC",
@@ -34,65 +101,76 @@
           ]
         },
         {
-          "field": "conditionVi",
-          "sha256": "24f7dbba45ea25b7fe5628a07b7e9b22fac0b90e5ef9df744e43c02009675aae",
-          "sourceIds": [
-            "J2-750-751",
-            "P2-UNITS"
-          ]
-        },
-        {
           "field": "exclusionVi",
-          "sha256": "daa9fde4dfa6fbc16afb19f82239d39ac2c2fcbb226ee2ef682f90e1f32ff7ef",
+          "sha256": "aca253a0f00e40a23b1ce1da990252dab4dcdaef0b3d99ac954bec0661da9bd2",
           "sourceIds": [
             "J2-750-751",
+            "J2-QUAN-LOC",
             "P2-UNITS",
-            "P1-RELATION-RULINGS"
+            "EDITORIAL-POLICY"
           ]
         },
         {
           "field": "cautionVi",
-          "sha256": "b69956d530c8dab6e2500ebbf08478a9469f162607391d6896d53b8dac76f2de",
+          "sha256": "e73e91b4fe6f5e83a35ff3398f2ade8be216c6a81d433a7cd281bb119c2d0897",
           "sourceIds": [
             "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
             "EDITORIAL-POLICY"
           ]
         },
         {
           "field": "detailVi",
-          "sha256": "e27e9fa6cc837cbaf24a8c625db02c488612f312ed5e9677a65765e64a1c25f8",
+          "sha256": "26517e3f907c0a2ab8c7b7245d5739a7c436690feeafe31be0cdcadc880a51ab",
           "sourceIds": [
             "J2-750-751",
-            "J2-QUAN-LOC-CONTEXT",
-            "P2-UNITS"
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "J2-QUAN-LOC-CONTEXT"
           ]
         },
         {
           "field": "relationNoticeVi",
-          "sha256": "71c8afde559345ce39515b5fed6dd4ab8a9269b8dddeb15712b0ea69f5245231",
+          "sha256": "58a3a7333db8af1f1ec0fda0e301f5da08562c011877e0ba50c0b4c163b62052",
           "sourceIds": [
             "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "P1-RELATIONS",
             "P1-RELATION-RULINGS",
             "P1-SCOPE-RULINGS"
           ]
         },
         {
-          "field": "attributionVi",
-          "sha256": "8434ec8876c035459eee3b2e4cb5c4a30a414221dc3e4fd2c1e5a950ce618901",
+          "field": "paragraphs",
+          "sha256": "41f531711e02485722d6b2095039ab8f030d8a6d19f47a7b344c3322bf956d86",
           "sourceIds": [
-            "J2-IDENTITY",
-            "J2-QUAN-LOC"
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7ef7832eb87b420a9e8de3251a4fce528f432838b9eae1e88cdd4b3e920fa2c5",
+          "sourceIds": [
+            "J2-750-751",
+            "J2-QUAN-LOC",
+            "P2-UNITS",
+            "J2-IDENTITY"
           ]
         },
         {
           "field": "sourceDisclosureVi",
           "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
           "sourceIds": [
-            "J2-IDENTITY"
+            "J2-IDENTITY",
+            "EDITORIAL-POLICY"
           ]
         }
       ],
-      "rationale": "Remove internal polarity/research vocabulary and editorial directives from reader text, retaining the exact cohost/function-palace scope, historical frontier-post meaning, separate adverse tail and unresolved source disclosures. No source condition, exclusion, relation, school decision or approval changes."
+      "rationale": "Rejected (conditional_applicability, disputes_and_gaps): the public text implied the malefic tail did not concern this variant; it now states neutrally that the attachment of the tail is unresolved and that the tail must be read as an open alternative when its stars are present."
     }
   ]
 }

@@ -68,8 +68,8 @@ test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only 
     const artifact = JSON.parse(readV3Text(M2_ROOT, V3_PATHS.artifact));
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest]),
         Object.entries(V3_COMMITTED_RELEASED_DIGESTS));
-    // The M2 pilot (Vu Khuc / Thien Di) is the first committed released record.
-    const released = artifact.candidates.find(c => c.candidateId === V3_COMMITTED_RELEASED[0]);
+    // The M2 pilot is Vu Khuc / Thien Di.
+    const released = artifact.candidates.find(c => c.candidateId === 'v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy');
     assert.equal(released.contentDigest, V3_COMMITTED_RELEASED_DIGEST);
     const post = await host(t, defaultV3Release);
     for (const f of m2VuKhucCases) {

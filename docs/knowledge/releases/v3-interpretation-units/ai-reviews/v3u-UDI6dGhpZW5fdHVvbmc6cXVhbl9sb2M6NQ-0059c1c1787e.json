@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ",
+  "reviewedDigest": "0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T06:37:29Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; J2:751",
+          "text": "Paragraph accurately renders 武曲同邊夷之職 as a post in frontier/remote regions (chức vụ nơi biên di, vùng biên viễn); short quotation only, no lengthy copying."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "definition.exclusion; definition.lineage.rulings[0].rationale; publicContent.sourceExplanationVi sentence 2",
+          "text": "The entry tail 加羊陀火鈴空劫有貶謫 has an open attachment question (R-P1-1-ATT-01: entry level vs after 廉貞同, cited in REL-R-07 rationale). If entry-level, it is an exception/adverse outcome for this Vũ Khúc variant too. The definition has exclusion null, so this MIXED reading would MATCH and be served in charts where Kình/Đà/Hỏa/Linh/Không/Kiếp join Thiên Tướng–Vũ Khúc in Quan Lộc, i.e. exactly where a related adverse reading may apply (policy §4, Rule E; Rule C: unresolved operands should evaluate UNRESOLVED, not be resolved by default). The record resolves the open attachment by omission."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi sentence 1",
+          "text": "Declining to carry 入廟 into the variant is a defensible reading of the clause structure (co-host clauses follow 陷地成敗), but it is an editorial interpretation and is stated without noting that the reading of the opening's scope is editorial."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0] sentence 2",
+          "text": "The unfavourable side of the MIXED grade (a remote, lesser post compared with the 權貴 / 顯榮貴 of sibling clauses) is only implicit; the paragraph frames it as 'loại chức vụ' without stating the contrast. Not softened to auspicious, but the hung side could be made explicit."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.sourceExplanationVi",
+          "text": "Adverse tail (biếm trích: giáng chức, đày đi) is disclosed at full strength and not euphemised; no medical, mortality or fertility prediction."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "Terminology correct: biên di/biên viễn, biếm trích, Kình (羊), Đà, Hỏa, Linh, Không/Kiếp kept without forcing Địa Không/Địa Kiếp identity. Natural tone."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi sentence 3; definition.lineage.rulings[0]",
+          "text": "The open attachment question for the 貶謫 tail (R-P1-1-ATT-01) is not disclosed. The public text says 'Không có quan hệ tranh chấp đang được chọn để phân xử' and calls the tail 'lời bất lợi riêng', which reads as if the tail does not concern this variant. It should state neutrally that whether the tail applies to Thiên Tướng–Vũ Khúc meeting those stars is unresolved."
+        },
+        {
+          "severity": "LOW",
+          "locator": "servingRules[2]; publicContent.sourceExplanationVi",
+          "text": "Serving rule says the relation disclosure must not quote an unreleased peer; sourceExplanationVi quotes the unreleased tail unit in Vietnamese. Acceptable under Rule E, but the tension with the serving rule should be confirmed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0] sentence 2; publicContent.cautionVi",
+          "text": "No certainty claims; caution explicitly disclaims certain workplace prediction and modern judgement of communities. The 'đại phú, đại quý' guard is a negation, not an invented claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.rights",
+          "text": "Attribution to Toàn Thư iztro transcription juan 2, Quan Lộc, Thiên Tướng line is correct; unverified-source disclosure present; authentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Faithful, well-attributed rendering of 武曲同邊夷之職 with correct co-host geometry and Vietnamese terminology. Rejected because the open attachment of the adverse 貶謫 tail (R-P1-1-ATT-01) is neither encoded (exclusion null, so the MIXED reading is served when malefics join) nor disclosed as unresolved in the public text.",
+  "provenanceEvidence": "Independent Claude Opus subagent review session, separate from authoring, reading only the bundle .b3/ai-review/v3/v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ.json and docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md on 2026-11-02, delegated by the parent orchestration session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

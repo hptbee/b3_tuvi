@@ -24,14 +24,6 @@ export const RECORDED_V3_CORRECTIONS=Object.freeze({
   unrecordedReviewReportSha256:'30a2be6345eca107791fa3785419f3b2c1e78552fa1e47b1ca8ab85a98e2d007',
   statement:'The unrecorded Sprint AB approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
   recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
- }),
- 'V3-CORR-02':Object.freeze({
-  starId:'v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ',
-  baseDigest:'0059c1c1787ed516d746da7e3daf01f7994a9b544cf044a1c3f9a95566e30812',
-  basis:'User request 2026-11-02, P2 Public Star × Palace Coverage Expansion: author faithful Vietnamese text and prepare the existing Thiên Tướng / Quan Lộc candidate for genuine independent editorial review. This is a text-only correction, not a domain or publication decision.',
-  defects:Object.freeze(['cautionVi exposes the internal polarity token MIXED and hồ sơ','detailVi and exclusionVi contain editorial instructions and implementation vocabulary','relationNoticeVi describes internal unit identities and proposal publication rather than the source context']),
-  statement:'The base digest has no recorded review. No rejection or approval is invented; the corrected digest remains withheld pending its own authorized editorial review.',
-  recordedBy:Object.freeze({kind:'ai-agent',agent:'codex',model:'gpt-6'})
  })
 });
 const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_KIND&&typeof m.correctionId==='string'&&Object.hasOwn(RECORDED_V3_CORRECTIONS,m.correctionId);
