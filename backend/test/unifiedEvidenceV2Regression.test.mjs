@@ -15,6 +15,8 @@ const hook = fileURLToPath(new URL('../private/unifiedEvidenceV2/tools/registerF
 const script = fileURLToPath(new URL('../private/unifiedEvidenceV2/tools/regression.mjs', import.meta.url));
 const baseline = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main.json', import.meta.url), 'utf8'));
 const acceptedMain = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main-e55e0d5b.json', import.meta.url), 'utf8'));
+// Independently generated from a detached research worktree6cb144af, not from the V2 evaluator under test.
+const wave2f = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-wave2f-6cb144af.json', import.meta.url), 'utf8'));
 
 test('baseline literal is the pinned main output (fixed fingerprint, four charts, every layer digest)', () => {
     assert.equal(baseline.fingerprint, '0'.repeat(64));
@@ -38,10 +40,15 @@ test('accepted-main cohort changes exactly five M3/derived hashes; all original 
     }
 });
 
-test('outputs of every existing layer and public calculation equal accepted-main e55e0d5b byte for byte', () => {
+test('Wave2f changes exactly the five source-dependent hashes; all original calendar/M5/legacy controls remain byte-identical', () => {
+    assert.equal(wave2f.fingerprint, acceptedMain.fingerprint);assert.equal(wave2f.charts.length,acceptedMain.charts.length);
+    for(let i=0;i<wave2f.charts.length;i++){const old=acceptedMain.charts[i],next=wave2f.charts[i];assert.deepEqual(Object.keys(next).sort(),Object.keys(old).sort());assert.deepEqual(Object.keys(old).filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])).sort(),['m3Applicability','m3CrossWave','m6Successor','m6SuccessorClaims','publicationEligibility']);}
+});
+
+test('current output equals the independently exported research-head Wave2f checkpoint in every field', () => {
     const run = spawnSync(process.execPath, ['--import', pathToFileURL(hook).href, script], {cwd: backend, encoding: 'utf8', timeout: 10 * 60 * 1000, maxBuffer: 64 * 1024 * 1024});
     assert.equal(run.error, undefined, String(run.error));
     assert.equal(run.status, 0, run.stderr);
     const actual = JSON.parse(run.stdout);
-    assert.deepEqual(actual, acceptedMain);
+    assert.deepEqual(actual, wave2f);
 });

@@ -31,8 +31,11 @@ test('every V1 claim has exactly one V2 claim with the same V1 claim key and the
     // Source-comparative membership, not an expectation derived from either evaluator.
     const added = ['02','03a','03b','03c','04a','04b','05a','05b','06','07','08','09','10','11','12','13a','13b','14a','14b','14c','15a','15b','16a','16b','17']
         .map(suffix => `M3:menh:thien_dong:${suffix}`);
-    assert.equal(V1.claims.length, 766);
-    assert.equal(V2.claims.length, 799);
+    assert.equal(V1.claims.length, 771);
+    assert.equal(V2.claims.length, 804);
+    // Wave 2f adds these exact five identities to BOTH versions; no historical identity is replaced.
+    const wave2f=['M3:menh:tu_vi:09','M3:menh:tu_vi:19b','M3:menh:thien_phu:05','M3:menh:thien_phu:06a','M3:menh:thien_phu:06b'];
+    for(const id of wave2f){assert.equal(V1.claims.filter(c=>c.claimId===`M3:unit:${id}`).length,1,id);assert.equal(V2.claims.filter(c=>c.identity.namespace==='M3_P2_V1'&&c.identity.canonicalId===id).length,1,id);}
     assert.deepEqual(V1.claims.filter(c => c.claimId.startsWith('M3:unit:M3:menh:thien_dong:')).map(c => c.claimId).sort(),
         added.map(id => `M3:unit:${id}`).sort());
     const addedV2 = V2.claims.filter(c => c.identity.namespace === 'M3_P2_V1' && c.identity.canonicalId.startsWith('M3:menh:thien_dong:'));
@@ -56,7 +59,7 @@ test('every V1 claim has exactly one V2 claim with the same V1 claim key and the
     assert.deepEqual([...byKey.keys()].sort(), V1.claims.map(c => c.claimId).sort());
     // V2 adds claims V1 never carried: 25 archives and 8 legacy formations have no V1 key.
     const unkeyed = V2.claims.filter(c => c.ids.v1ClaimKey === null);
-    assert.equal(unkeyed.length, 799 - 766);
+    assert.equal(unkeyed.length, 804 - 771);
     assert.deepEqual([...new Set(unkeyed.map(c => c.identity.namespace))].sort(), ['LEGACY_FORMATION_V1', 'M3_ARCHIVE_V1']);
     assert.equal(unkeyed.length, 25 + 8);
 });
