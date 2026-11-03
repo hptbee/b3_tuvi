@@ -21,9 +21,12 @@ const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED']);
 function evaluate(id,witnessId){
     const w=raw(id).witnesses.find(w=>w.id===witnessId);
     assert.ok(w,`${id}/${witnessId}`);
-    const {normalizedChart:chart,calendar}=castLocalChart(w.cast);
+    return evaluateCast(id,w.cast);
+}
+function evaluateCast(id,cast){
+    const {normalizedChart:chart,calendar}=castLocalChart(cast);
     assert.equal(calendar.certainty,'COMPUTED');
-    const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(w.cast.hour)});
+    const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(cast.hour)});
     assert.equal(prepared.valid,true);
     const batch=evaluateV3Batch(wave.handles,prepared.handle);assert.equal(batch.valid,true);
     const by=id=>batch.results.find(r=>r.unitId===id);
@@ -60,7 +63,7 @@ test('dated source disposition snapshot accounts for every identity and exact fr
 });
 test('new diagnostics only add unresolved LIVE_PEER qualifiers and retain historical relations',()=>{
     const additions=read(WAVE2_REMAINING_RELATIONS_PATH).successors;
-    assert.equal(additions.length,7);
+    assert.equal(additions.length,9);
     for(const a of additions){
         assert.deepEqual([a.op,a.type,a.peerEffect,a.relationStatus],['add','qualifies','LIVE_PEER','UNRESOLVED']);
         assert.ok(wave.sources.relations.relations.some(r=>r.id===a.id&&r.left===a.left&&r.right===a.right));
@@ -115,6 +118,21 @@ test('TL06b source-complete stem/seat hit retains necessary-condition and attach
         ['05a','05b','06a'].map(n=>`M3:menh:thien_luong:${n}`));
     assert.equal(raw('M3:menh:thien_luong:06a').valence,'MIXED','attachment is not a fabricated polarity contradiction');
     assert.equal(evaluate('M3:menh:thien_luong:06b','negative_1').result.result,'DOES_NOT_APPLY');
+});
+test('TL03 shared-palace hit can mask its own unknown but cannot erase opposite cohost evidence',()=>{
+    const id='M3:menh:thien_luong:03',base=raw(id).witnesses.find(w=>w.id==='positive_0').cast;
+    for(const [gender,peer] of [[1,'15'],[-1,'06']]){
+        // Real recasts; distinct recorded sex gates: female RD-10 context and explicit male source heading.
+        const {chart,result}=evaluateCast(id,{...base,gender});
+        const m=chart.palaces.find(p=>p.functionId==='menh');
+        assert.deepEqual(m.stars.filter(s=>s.category==='chinh_tinh').map(s=>s.starId).sort(),['thien_co','thien_luong']);
+        const p=result.peers.find(p=>p.unitId===`M3:menh:thien_co:${peer}`);
+        assert.equal(p.result,'UNRESOLVED');assert.equal(p.live,true);
+        assert.equal(result.result,'UNRESOLVED');
+        assert.equal(resolveRuleE('APPLIES',result.peers),'CONTESTED');
+    }
+    assert.equal(evaluate(id,'unresolved_1').result.result,'UNRESOLVED');
+    assert.equal(evaluate(id,'negative_2').result.result,'DOES_NOT_APPLY');
 });
 test('no-sát Thất Sát08a chart does not resolve every recorded literal counter-clause',()=>{
     const {chart,result,by}=evaluate('M3:menh:that_sat:08a','positive');

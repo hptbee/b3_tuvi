@@ -22,11 +22,12 @@ The inventory is a dated evidence snapshot, not an allowlist or evaluator input.
 
 ## Executable improvement
 
-The existing private relation-successor mechanism now records seven conservative
+The existing private relation-successor mechanism now records nine conservative
 `UNRESOLVED / qualifies / LIVE_PEER` diagnostics:
 
 - Thiên Cơ `17` → Thái Âm `07`, `09`, `15a`, `15b` (R5 cohost coverage).
 - Thiên Lương `06b` → `05a`, `05b`, `06a` (the dependencies already named by its integration hold).
+- Thiên Lương `03` → Thiên Cơ `06`, `15` (female/male R5 cohost uncertainty).
 
 The original Thiên Cơ `09` peer and supportive/SHOWN_TOGETHER context remain.
 No relation is inferred from polarity alone: the Moon pairs overlap STATUS/WEALTH;
@@ -103,7 +104,18 @@ Mão/Mùi labels cannot clear `05a` while D1 remains open, and Hợi is ungraded
 
 Next: a source-supported attachment/qualification disposition, with the applicable
 D1/profile and scope prerequisites; retain qualifying peers and test both solo
-Mùi and cohost Mão. Generic `02/07a` remain D8a-dependent; `03` still has 同行 scope.
+Mùi and cohost Mão. Generic `02/07a` remain D8a-dependent.
+
+`03` (`與天機同行居翰苑，善談兵`, J2:332) deserves a separate distinction:
+its same-palace condition **can** mask the unknown wider 同行 zone under §7.1.
+That unknown alone does not forbid intrinsic MATCH. However, the full cohost sweep
+finds Cơ `06` (J2:147, female, STATUS) and `15` (J2:156, male, STATUS) still
+UNRESOLVED. The former leaves 見…沖合財帛 undefined; the latter has unbound
+Hóa Kỵ and undefined 閑. Neither is evidence of absence. Both are now explicit
+R5 peers, while reciprocal favourable Cơ `03a` stays SHOWN_TOGETHER.
+Thus merely relabelling `03` READY would not establish a plain verified positive.
+Next: source-grounded peer-operand preparation and a complete Rule E recheck;
+do not invent a 財帛 zone or select the Tị-only 閑 alternative.
 
 ### Thất Sát
 
