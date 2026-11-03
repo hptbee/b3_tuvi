@@ -9,7 +9,7 @@ import { runPrepare } from './prepare-ai-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const AUDIT = 'docs/engineering/release-preparation/menh-wave2f-verification/';
-const expected = Object.freeze([
+export const WAVE2F_HANDOFF_IDENTITIES = Object.freeze([
   ['M3:menh:tu_vi:09', 'v3u-TTM6bWVuaDp0dV92aTowOQ', '3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335'],
   ['M3:menh:tu_vi:19b', 'v3u-TTM6bWVuaDp0dV92aToxOWI', 'c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212'],
   ['M3:menh:thien_phu:05', 'v3u-TTM6bWVuaDp0aGllbl9waHU6MDU', 'd6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae'],
@@ -23,7 +23,7 @@ export function checkWave2fHandoff({ identities, audit, transcript, ledger, rele
   if (audit?.registeredReviewExecuted !== false || audit?.publicationAuthorization !== 'NONE') problems.push('WIP_APPROVAL_NOT_CLOSED');
   if (transcript?.historyCompleteness !== 'BLOCKED_FIRST_ROUND_NOT_PROVIDED' || transcript?.publicationAuthorization !== 'NONE') problems.push('HISTORY_GAP_NOT_DISCLOSED');
   if (!Array.isArray(identities?.records) || !Array.isArray(audit?.reports) || !Array.isArray(ledger?.entries) || !Array.isArray(release?.candidates)) return ['INPUT_SHAPE'];
-  for (const [unitId, token, digest] of expected) {
+  for (const [unitId, token, digest] of WAVE2F_HANDOFF_IDENTITIES) {
     const row = identities.records.filter(x => x.unitId === unitId && x.token === token);
     const archived = audit.reports.filter(x => x.recordId === `v3-interpretation-units.${token}`);
     const entry = ledger.entries.filter(x => x.starId === token);
