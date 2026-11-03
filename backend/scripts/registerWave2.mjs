@@ -11,7 +11,9 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
 // Lead-reviewed source authority (M3 Wave2 integration handoff): SOURCE_STATED structural predicates only.
-const POSITIVE=['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_dong:04a'];
+const POSITIVE=['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b',
+    // Wave 2f (Tử Vi, Thiên Phủ): READY, SOURCE_STATED structural operands only, no convention and no owner decision.
+    'M3:menh:tu_vi:09','M3:menh:tu_vi:19b','M3:menh:thien_phu:05','M3:menh:thien_phu:06a','M3:menh:thien_phu:06b','M3:menh:thien_dong:04a'];
 // Independent review: same-line or same-entry conflicts the frozen packet does not relate (Rule E would be bypassed).
 const WITHHELD_READY={
     'M3:menh:thien_luong:06b':'J2:332 also states 要入廟方富貴 and 陷地…破局 (units 05a/05b, D-1 open); Hợi is a 陷 seat in J2 and no relation records the conflict; attachment to 逢天機耗殺清閑 open (D-8)',

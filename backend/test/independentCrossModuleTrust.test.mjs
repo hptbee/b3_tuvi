@@ -29,7 +29,7 @@ const b=fixture(witness(wave2,'M3:menh:liem_trinh:08a'));
 
 test('actual Wave1 and Wave2 handles cannot bypass the documented 512-member batch bound by concatenation',()=>{
     const combined=[...wave1.corpus.entries.map(e=>e.handle),...wave1.handles,...wave2.handles];
-    assert.equal(combined.length,635);
+    assert.equal(combined.length,640);
     const result=evaluateV3Batch(combined,a.p2);
     assert.equal(result.valid,false);assert.deepEqual(result.results,[]);
     assert.deepEqual(result.errors.map(e=>e.code),['INVALID_BATCH_BOUND']);

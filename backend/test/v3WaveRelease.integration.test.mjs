@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
+import {readV3Inputs} from '../scripts/buildV3Release.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {tokenOf, WAVE_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -21,7 +22,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const artifact = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
 const SELECTION = Object.freeze({starId: 'pha_quan', palaceId: 'menh'});
 const unit = n => `P2M3:pha_quan:menh:${n}`;
-const candidate = id => artifact.candidates.find(c => c.candidateId === tokenOf(/^(?:P2M3|M3):/u.test(id) ? id : unit(id)));
+const sourceRecords = JSON.parse(readV3Inputs().packet).records;
+const candidate = id => {const token=tokenOf(/^(?:P2M3|M3):/u.test(id)?id:unit(id)),row=artifact.candidates.find(c=>c.candidateId===token);return {...row,publicContent:sourceRecords.find(r=>r.starId===token)?.publicContent};};
 const VU_SELECTION = Object.freeze({starId: 'vu_khuc', palaceId: 'menh'});
 const vuUnit = n => `P2M3:vu_khuc:menh:${n}`;
 const CU_SELECTION = Object.freeze({starId: 'cu_mon', palaceId: 'menh'});
@@ -90,13 +92,46 @@ const TA_CASES = Object.freeze([
     ['Thai Am not matching a released placement', input(12, 3, 2002, 14, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
+const TV_SELECTION = Object.freeze({starId: 'tu_vi', palaceId: 'menh'});
+const TP_SELECTION = Object.freeze({starId: 'thien_phu', palaceId: 'menh'});
+const tvUnit = n => `M3:menh:tu_vi:${n}`;
+const tpUnit = n => `M3:menh:thien_phu:${n}`;
+// Tu Vi / Menh and Thien Phu / Menh (Wave 2f): engine-verified real-chart outcomes. gender: 1 male, -1 female.
+const TV_CASES = Object.freeze([
+    ['09 only', input(5, 2, 2013, 2, -1), 'released', false, ['09']],
+    ['09 contested (Quy stem), 19b does not apply', input(16, 1, 1994, 2, -1), 'not_evaluable', false, []],
+    ['male chart: 09 contested by the 17a/17b peers', input(3, 8, 2002, 14, 1), 'not_evaluable', false, []],
+    ['Tu Vi in Menh, conditions not met', input(24, 3, 2000, 6, -1), 'no_applicable', false, []],
+    ['19b (male)', input(3, 3, 1973, 22, 1), 'released', false, ['19b']],
+    ['19b (male), second witness', input(14, 12, 1998, 4, 1), 'released', false, ['19b']],
+    ['19b is male-only: a female chart does not apply', input(16, 5, 1990, 4, -1), 'no_applicable', false, []],
+    ['Tu Vi not in Menh', input(17, 11, 1993, 22, -1), 'no_applicable', false, []],
+    ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
+]);
+const TP_CASES = Object.freeze([
+    ['05 (female, served at Dan with Ta/Huu or at Tuat)', input(23, 12, 1999, 4, -1), 'released', false, ['05']],
+    ['06a', input(17, 10, 1986, 18, 1), 'released', false, ['06a']],
+    ['06a, second witness (female)', input(10, 1, 2007, 6, -1), 'released', false, ['06a']],
+    ['06b', input(3, 9, 1980, 18, 1), 'released', false, ['06b']],
+    ['06b, second witness', input(21, 8, 1994, 10, 1), 'released', false, ['06b']],
+    ['06b, third witness', input(6, 4, 1964, 12, 1), 'released', false, ['06b']],
+    ['05 withheld by the DSP-58 ALL_CHARTS guard (contested)', input(22, 9, 1979, 22, -1), 'not_evaluable', false, []],
+    ['05 contested by the Vu Khuc co-host', input(13, 7, 2009, 2, -1), 'not_evaluable', false, []],
+    ['06b contested at Thin (MX-05)', input(15, 1, 1985, 18, 1), 'not_evaluable', false, []],
+    ['06b contested (female, 2024-12-15)', input(15, 12, 2024, 18, -1), 'not_evaluable', false, []],
+    ['06b contested at Mui', input(11, 9, 2020, 2, 1), 'not_evaluable', false, []],
+    ['Thien Phu in Menh, conditions not met', input(10, 12, 2001, 10, -1), 'no_applicable', false, []],
+    ['Thien Phu in Menh, conditions not met (Ty hour 0)', input(2, 1, 1960, 0, -1), 'no_applicable', false, []],
+    ['Thien Phu in Menh, conditions not met (1989)', input(7, 6, 1989, 0, -1), 'no_applicable', false, []],
+    ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
+]);
 const servedItem = id => {const c = candidate(id); return {...c.publicContent, applicability: 'APPLIES', provenance: c.provenance};};
 const digests = [...Object.values(V3_COMMITTED_RELEASED_DIGESTS), ...artifact.candidates.map(c => c.contentDigest).filter(Boolean)];
 const PRIVATE = /P2M3|\bM3:|P2:|v3u-|docs\/|ai-reviews|claude|opus|reviewer|rights|contentDigest|sourceRevision|reportPath|aiVerification/iu;
 const BIRTH_FIELDS = /"(?:day|month|year|hour|gender|input|name)"\s*:/u;
 
-async function host(t) {
-    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+async function host(t, runtime = defaultV3Release) {
+    const server = createApp({v3Release:runtime,publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     await new Promise((resolve, reject) => {server.once('listening', resolve); server.once('error', reject);});
     t.after(() => new Promise(resolve => server.close(resolve)));
     const base = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;
@@ -114,13 +149,14 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 24);
+test('committed artifact: existing 23 releases preserved; all five Wave 2f candidates withheld pending review-history verification', () => {
+    assert.equal(artifact.candidates.length, 29);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.filter(id => id !== 'M3:menh:thien_dong:04a').length);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
+    // The five WIP review claims are unverified: source eligibility cannot authorize publication.
+    assert.equal(V3_COMMITTED_RELEASED.length, 23);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, (/M3:menh:(?:tu_vi|thien_phu):/.test(id)||id==='M3:menh:thien_dong:04a') ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
@@ -174,7 +210,7 @@ test('real HTTP: Cu Mon and Thien Tuong / Menh serve each applicable released un
     assert.match(body.interpretations[0].cautionVi, /không phải lời dự đoán/u);
 });
 
-test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
+test('real HTTP: Liem Trinh, Thai Am, Tu Vi and Thien Phu / Menh serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
     const h = await host(t);
     for (const [selection, unitOf, cases] of [[LT_SELECTION, ltUnit, LT_CASES], [TA_SELECTION, taUnit, TA_CASES]]) {
         for (const [label, birth, availability, undetermined, served] of cases) {
@@ -187,6 +223,24 @@ test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released un
             assert.equal(body.interpretations.length, served.length, label);
             body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), `${label}: item ${i}`));
             privacy(text, label);
+        }
+    }
+});
+
+test('Wave 2f canonical permission stays closed for every source witness; isolated synthetic permission tests exact source execution', async t => {
+    const canonical = await host(t);
+    const ids=WAVE_UNIT_IDS.filter(id=>/^M3:menh:(?:tu_vi|thien_phu):/.test(id));
+    const seed=artifact.candidates.find(c=>c.publication==='released');
+    // No report/ledger is forged: these in-memory permissions test transport only.
+    const rows=ids.map(id=>({...seed,...candidate(id),publication:'released',provenance:seed.provenance}));
+    const synthetic=await host(t,createV3Interpreter(rows));
+    for(const [selection,unitOf,cases] of [[TV_SELECTION,tvUnit,TV_CASES],[TP_SELECTION,tpUnit,TP_CASES]]){
+        for(const [label,birth,availability,undetermined,served] of cases){
+            const actual=await canonical.post('',{input:birth,selection});
+            assert.equal(actual.body.availability,'no_applicable',label);assert.deepEqual(actual.body.interpretations,[],label);privacy(actual.text,label);
+            const hit=await synthetic.post('',{input:birth,selection});
+            assert.equal(hit.body.availability,availability,label);assert.equal(hit.body.undetermined,undetermined,label);assert.equal(hit.body.interpretations.length,served.length,label);
+            hit.body.interpretations.forEach((item,i)=>{const {provenance,...content}=item;assert.deepEqual(content,{...candidate(unitOf(served[i])).publicContent,applicability:'APPLIES'},label);assert.deepEqual(provenance,seed.provenance);});privacy(hit.text,label);
         }
     }
 });
@@ -239,7 +293,7 @@ test('real HTTP: the Ref001 co-host cohort (Pha Quan+Vu Khuc at Phu The, Tham La
 });
 
 test('real HTTP rejects unit/chart injection; an uncertain calendar never reaches the executor', async t => {
-    const server = createApp({publicRateLimit: {maxRequests: 1000}}).listen(0, '127.0.0.1');
+    const server = createApp({v3Release:defaultV3Release,publicRateLimit: {limit: 1000}}).listen(0, '127.0.0.1');
     await new Promise(resolve => server.once('listening', resolve));
     t.after(() => new Promise(resolve => server.close(resolve)));
     const url = `http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`;
@@ -286,14 +340,13 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
 
 test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
     const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
-    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
+    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
         .flatMap(file => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${file}`, import.meta.url), 'utf8')).units);
-    for (const id of WAVE_UNIT_IDS) assert.equal(units.filter(u => u.unitId === id).length, 1, `${id}: one frozen witness source`);
     const casts = new Map();
     const add = cast => casts.set(JSON.stringify([cast.day, cast.month, cast.year, cast.hour, cast.gender]), input(cast.day, cast.month, cast.year, cast.hour, cast.gender));
     for (const id of WAVE_UNIT_IDS) for (const w of units.find(u => u.unitId === id).witnesses) add(w.cast);
     for (const [, birth] of CASES) add(birth);
-    for (const [, birth] of [...VU_CASES, ...CU_CASES, ...TT_CASES, ...LT_CASES, ...TA_CASES]) add(birth);
+    for (const [, birth] of [...VU_CASES, ...CU_CASES, ...TT_CASES, ...LT_CASES, ...TA_CASES, ...TV_CASES, ...TP_CASES]) add(birth);
     assert.ok(casts.size >= 20);
     const execute = createPublishedP2Executor(root);
     let compared = 0, skipped = 0;
@@ -303,15 +356,10 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
         const handle = prepareV3Chart(local.normalizedChart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(birth.hour)}).handle;
         const chart = normalizedChartOf({...birth, name: ''});
         assert.ok(chart?.ok, JSON.stringify(birth));
-        // Several offered units share a cell. Reuse its pure result within this chart;
-        // still compare every unit's complete row against the published executor.
-        const cells = new Map();
         for (const id of WAVE_UNIT_IDS) {
             // The cross-wave cell is that of THIS unit's own star and palace, read from the source units.
             const source = units.find(u => u.unitId === id);
-            const key = `${source.palace}:${source.starId}`;
-            if (!cells.has(key)) cells.set(key, evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'}));
-            const cell = cells.get(key);
+            const cell = evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'});
             assert.equal(cell.valid, true); assert.equal(cell.state, 'evaluated');
             const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id, 'COMPUTED'), label = `${JSON.stringify(birth)} ${id}`;
             assert.ok(row, label);

@@ -58,12 +58,18 @@ COPY docs/knowledge/research/v3-m3-menh-thien-tuong-editorial/candidates.authore
 COPY docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave1b-units/
 COPY docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/
 COPY docs/knowledge/research/v3-m3-menh-thai-am-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thai-am-editorial/
+# Existing Ref001 cohort and relation successor are also mandatory current-content inputs.
+COPY docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/
+COPY docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json /app/docs/knowledge/research/v3-ref001-cohost-editorial-1/
+COPY docs/knowledge/research/v3-m3-menh-tu-vi-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-tu-vi-editorial/
+COPY docs/knowledge/research/v3-m3-menh-thien-phu-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-phu-editorial/
 # Wave 2 sources the V3 executor loads through loadWave2Sources (every file pinned in wave2-registry-pins.v1.json).
 COPY docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave2a-units/
 COPY docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json docs/knowledge/research/v3-m3-menh-wave2b-units/conventions.local.json docs/knowledge/research/v3-m3-menh-wave2b-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave2b-units/
 COPY docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json docs/knowledge/research/v3-m3-menh-wave2c-units/conventions.local.json docs/knowledge/research/v3-m3-menh-wave2c-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave2c-units/
 COPY docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/migration-inventory.json docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/gap-units.json docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/
 COPY docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/
+COPY docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json /app/docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/
 COPY docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave1a-units/
 COPY docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave1b-units/
 COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md

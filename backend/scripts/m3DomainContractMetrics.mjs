@@ -201,7 +201,7 @@ for (const [label, make] of MODES) {
             const mine = closedByKey.get(`${key}|${o.unitId}|${o.witnessId}`);
             if (mine !== o.actual) differing.push([key, o.unitId, o.witnessId, o.actual, mine]);
         }
-        assertThat('gate-closed outcomes equal verifyP2Wave1/verifyP2Wave2 per (unit, witness)', differing.length === 0 && compared === 386 + 1190 && run.observations.length === compared, { compared, differing: differing.slice(0, 10) });
+        assertThat('gate-closed outcomes equal verifyP2Wave1/verifyP2Wave2 per (unit, witness)', differing.length === 0 && compared === 386 + 1242 && run.observations.length === compared, { compared, differing: differing.slice(0, 10) });
         assertThat('existing verification passes (Wave 1 and Wave 2)', verify.w1.passed && verify.w2.passed);
     }
     const s = summarize(run, label === 'GATE_CLOSED' ? null : closedByKey);

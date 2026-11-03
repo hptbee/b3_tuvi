@@ -24,7 +24,11 @@ export const V3_WAVE_COHORTS=Object.freeze([
   `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(13,14)),
  cohortOf(`${R}v3-m3-menh-thai-am-editorial/candidates.authored.json`,'8f5c07c2df4d329614c2029e1ec13be987e4da702def156faec3a80b72f37233',
   `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(14,16)),
- cohortOf('docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json','05ca2f5c242c6d9caf6e27e8435f41abe98d87a89ca2685c2cfbf1e7354ed906','backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json','81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177',WAVE_UNIT_IDS.slice(16,17))]);
+ cohortOf(`${R}v3-m3-menh-tu-vi-editorial/candidates.authored.json`,'3fe49e8b266f74d487c030725aa918886bc5fc1f9cc725e5bd7b34c2891f9d13',
+  `${R}v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json`,'f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d',WAVE_UNIT_IDS.slice(16,18)),
+ cohortOf(`${R}v3-m3-menh-thien-phu-editorial/candidates.authored.json`,'4ea9aaefdd0c0bab360752933ba54e92dc60a3a03e6096033abe2c74996bd47d',
+  `${R}v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json`,'f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d',WAVE_UNIT_IDS.slice(18,21)),
+ cohortOf('docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json','05ca2f5c242c6d9caf6e27e8435f41abe98d87a89ca2685c2cfbf1e7354ed906','backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json','81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177',WAVE_UNIT_IDS.slice(21,22))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
 const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};

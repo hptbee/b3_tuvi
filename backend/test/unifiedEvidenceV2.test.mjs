@@ -94,10 +94,15 @@ const independent = ref => {
     return {byNs, binding, verified, links, migrationStatus, expectedMigration, peers, peerCodes};
 };
 const ind = {A: independent(dA), B: independent(dB)};
+// Current source-registry census: five Wave2f units add five M3 identities and 46 relations;
+// the pre-existing main relation successors add eight more relations. Independent raw-JSON graph
+// reconstruction (no V2/M6/planner imports) yields 640 units,608 edges,339 components,max52,
+// 141 missing-reference edges and75 distinct M3 external IDs. See the Wave2f takeover audit.
+// All status and claim comparisons below still use direct layer controls; counts are not applicability or approval.
 // Observed on REF001 after the independent rule (direct successor + direct archive links + direct corpus binding) agreed with V2.
 const PINNED_MIGRATION_COUNTS = {
     LEGACY_FORMATION_V1: {NONE: 8}, LEGACY_NATAL_V1: {NONE: 5}, LEGACY_P2_V1: {MIGRATION_UNRESOLVED: 15, RESOLVED_BY_VERIFIED_MAPPING: 104},
-    M3_ARCHIVE_V1: {MIGRATION_NOT_ACTIVATED: 9, MIGRATION_UNRESOLVED: 16}, M3_P2_V1: {NONE: 531, RESOLVED_BY_VERIFIED_MAPPING: 104}, M5_DEFINITION_V1: {NONE: 7}};
+    M3_ARCHIVE_V1: {MIGRATION_NOT_ACTIVATED: 9, MIGRATION_UNRESOLVED: 16}, M3_P2_V1: {NONE: 536, RESOLVED_BY_VERIFIED_MAPPING: 104}, M5_DEFINITION_V1: {NONE: 7}};
 const PINNED_D4_COUNT = 6;
 
 test('preparation and control: both charts prepare, and an untouched JSON copy validates', () => {
@@ -154,7 +159,7 @@ for (const [label, d, ref] of [['REF001', A, dA], ['second chart', B, dB]]) {
         assert.deepEqual(d.wholeChart.claimCounts, layerCounts);
         assert.deepEqual(d.wholeChart.statusCounts, statusCounts);
         for (const layer of Object.keys(layerCounts)) assert.deepEqual(Object.keys(d.wholeChart.statusCounts[layer]), STATUSES);
-        assert.equal(Object.values(d.wholeChart.claimCounts).reduce((a, b) => a + b, 0), 799);
+        assert.equal(Object.values(d.wholeChart.claimCounts).reduce((a, b) => a + b, 0), 804);
         // Class counts are the status classification of the direct statuses, minus capped positives (M5 caps never apply on a DOES_NOT_APPLY chart).
         for (const layer of Object.keys(layerCounts)) assert.equal(Object.values(d.wholeChart.evidenceClassCounts[layer]).reduce((a, b) => a + b, 0), layerCounts[layer]);
         assert.deepEqual(d.wholeChart.unassignedClaimIds, ['u2:natal:H-HOUR-01', 'u2:natal:H-HOUR-02', 'u2:natal:H-MC-01', 'u2:natal:H-MC-02', 'u2:natal:H-MC-03']);
@@ -204,12 +209,12 @@ for (const [label, d, ref] of [['REF001', A, dA], ['second chart', B, dB]]) {
     });
 }
 
-test('REF001: layer census is 799 = 635 M3 + 25 archive + 7 M5 + 132 legacy (119 P2, 5 natal, 8 formations)', () => {
+test('REF001: layer census is 804 = 640 M3 + 25 archive + 7 M5 + 132 legacy (119 P2, 5 natal, 8 formations)', () => {
     const ns = {};
     for (const c of dA.dto.claims) ns[c.identity.namespace] = (ns[c.identity.namespace] ?? 0) + 1;
-    assert.deepEqual(ns, {M3_P2_V1: 635, LEGACY_P2_V1: 119, LEGACY_NATAL_V1: 5, LEGACY_FORMATION_V1: 8, M3_ARCHIVE_V1: 25, M5_DEFINITION_V1: 7});
-    assert.deepEqual(A.wholeChart.claimCounts, {M3: 635, M3_ARCHIVE: 25, M5: 7, M6_LEGACY: 132});
-    assert.equal(A.claims.length, 799);
+    assert.deepEqual(ns, {M3_P2_V1: 640, LEGACY_P2_V1: 119, LEGACY_NATAL_V1: 5, LEGACY_FORMATION_V1: 8, M3_ARCHIVE_V1: 25, M5_DEFINITION_V1: 7});
+    assert.deepEqual(A.wholeChart.claimCounts, {M3: 640, M3_ARCHIVE: 25, M5: 7, M6_LEGACY: 132});
+    assert.equal(A.claims.length, 804);
     assert.equal(A.claims.filter(c => c.identity.namespace === 'LEGACY_P2_V1').length, 119);
     assert.equal(A.claims.filter(c => c.identity.namespace === 'LEGACY_NATAL_V1').length, 5);
     assert.equal(A.claims.filter(c => c.identity.namespace === 'LEGACY_FORMATION_V1').length, 8);
@@ -241,10 +246,10 @@ test('REF001: legacy P2 palace membership literal (V1 handoff) and the 15 + 104 
     assert.equal(count('M6_LEGACY_ONLY_UNITS').count, 15);
     assert.equal(count('M6_NATAL_RELATIONS_NO_M3_MAPPING').count, 5);
     assert.equal(count('MAPPING_PAIRS_NOT_INTEGRATED').count, pairs.filter(p => p.status === 'NOT_INTEGRATED').length);
-    assert.equal(count('M3_UNITS_OUTSIDE_LEGACY').count, 531);
+    assert.equal(count('M3_UNITS_OUTSIDE_LEGACY').count, 536);
     assert.equal(count('WAVE_ARCHIVES_NOT_EVALUABLE').count, 25);
     assert.equal(count('WAVE_MIGRATIONS_NOT_ACTIVATED').count, 9);
-    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 117);
+    assert.equal(count('M3_EXTERNAL_PEERS_UNRESOLVED').count, 141);
     assert.equal(count('M3_CROSS_REGISTRY_RELATIONS_NONE_PINNED').count, 0);
     assert.ok(!count('UNIFIED_CORPUS_MISMATCH'), 'corpora match on REF001');
     for (const code of ['M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_ANCHOR_SEMANTICS_DIFFER_FROM_P3', 'CROSS_LAYER_RELATIONS_NONE_TRUSTED',
@@ -269,21 +274,18 @@ test('REF001: legacy statuses equal a DIRECT legacy M6 evidence call', () => {
 });
 
 test('REF001: M3 Rule E literals, direct statuses and the M3 / legacy external peers', () => {
-    // Clean main 63832b2b already has the eight pinned W2B-S1 add operations:
-    // 554 + 8 edges, one component merged and 562 - 117 = 445 bound relations.
-    // These are engineering graph counts, not new B19D19 interpretation outcomes.
-    assert.deepEqual(A.layers.m3.stats, {units: 635, relations: 562, components: 347, largestComponent: 43, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
+    assert.deepEqual(A.layers.m3.stats, {units: 640, relations: 608, components: 339, largestComponent: 52, crossRegistryEdges: 0, missingPeers: 141, multiRegistryUnits: 0});
     const m3Ctx = dA.dto.context.sources.find(x => x.kind === 'M3_CROSS_WAVE_V1').context;
     assert.deepEqual(A.layers.m3.stats, m3Ctx.plan.stats);
     const m3Claims = dA.dto.claims.filter(c => c.identity.namespace === 'M3_P2_V1');
-    assert.equal(m3Claims.length, 635);
+    assert.equal(m3Claims.length, 640);
     const mine = bySuccessor(A);
     for (const dc of m3Claims) assert.equal(mine.get(dc.claimId).structural.status, dc.evaluationStatus, dc.identity.canonicalId);
     const m3Unresolved = A.crossLayer.unresolvedPeerRelations.filter(r => r.scope === 'M3_RULE_E');
-    assert.equal(m3Unresolved.length, 117);
+    assert.equal(m3Unresolved.length, 141);
     assert.ok(m3Unresolved.every(r => r.missing.length > 0 && r.missing.every(k => k.startsWith('external:'))));
     const m3External = new Set(m3Unresolved.flatMap(r => r.missing));
-    assert.equal(m3External.size, 64);
+    assert.equal(m3External.size, 75);
     assert.deepEqual(sorted(m3External), sorted(new Set(m3Ctx.plan.missingPeers.map(m => `external:${m.peerId}`))));
     // Legacy scope: one extra external peer id that no legacy subject carries.
     const legacyIds = new Set(dA.dto.claims.filter(c => c.identity.namespace.startsWith('LEGACY_')).map(c => c.identity.canonicalId));
@@ -291,11 +293,11 @@ test('REF001: M3 Rule E literals, direct statuses and the M3 / legacy external p
     // Four legacy relations point outside the legacy library; three of those ids are also M3 externals, one is legacy-only.
     assert.deepEqual(sorted(legacyExternal), ['CSI-v1-tu_vi-menh-06', 'P2:thien_tuong:quan_loc:1', 'interp-quanshu-phu-the-thien-tuong-host', 'interp-tu-phu-dong-cung-giap-menh']);
     assert.deepEqual([...legacyExternal].filter(id => !m3External.has(`external:${id}`)), ['CSI-v1-tu_vi-menh-06']);
-    assert.equal(A.crossLayer.externalPeers.length, 65);
+    assert.equal(A.crossLayer.externalPeers.length, 76);
     assert.deepEqual(A.crossLayer.externalPeers.map(e => e.key), sorted(new Set([...m3External, 'external:CSI-v1-tu_vi-menh-06'])));
     assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.scope === 'M6_LEGACY_LIBRARY').length, 4);
     assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.scope, p.relations, p.bound, p.unresolvedMissingPeer]),
-        [['M3_RULE_E', 562, 445, 117], ['M5_REGISTERED_FORMATIONS', 1, 1, 0], ['M6_LEGACY_LIBRARY', 67, 63, 4]]);
+        [['M3_RULE_E', 608, 467, 141], ['M5_REGISTERED_FORMATIONS', 1, 1, 0], ['M6_LEGACY_LIBRARY', 67, 63, 4]]);
     assert.ok(A.crossLayer.peerContexts.every(p => p.peerContextId === `${p.scope}:${A.chart.revision}`));
     const legacyOnly = A.crossLayer.externalPeers.find(e => e.canonicalId === 'CSI-v1-tu_vi-menh-06');
     assert.ok(legacyOnly.referencedBy.every(id => id.startsWith('u2:legacy:')));
@@ -303,7 +305,7 @@ test('REF001: M3 Rule E literals, direct statuses and the M3 / legacy external p
     assert.equal(A.crossLayer.externalPeers.filter(e => e.alsoKnownAs.length).length, 10);
     // An external peer is an identity cross-reference only: no claim, no status.
     for (const e of A.identities.filter(i => i.kind === 'EXTERNAL_PEER')) assert.deepEqual([e.mappingStatus, e.successorClaimIds, e.sourceUnitDigest, e.namespace], ['UNRESOLVED_EXTERNAL', [], null, null]);
-    assert.equal(A.identities.length, 799 + 65);
+    assert.equal(A.identities.length, 804 + 76);
 });
 
 test('REF001: peer disclosure per claim equals the direct successor peer dependencies', () => {
@@ -325,7 +327,7 @@ test('REF001: peer disclosure per claim equals the direct successor peer depende
         for (const p of c.peers.dependencies) assert.equal(p.binding, p.peerKey.startsWith('external:') ? 'UNRESOLVED_MISSING_PEER' : 'BOUND');
         assert.equal(c.peers.scope, 'M3_RULE_E');
     }
-    assert.equal(missingSeen, 117);
+    assert.equal(missingSeen, 141);
     assert.ok(unknownSeen > 0, 'REF001 has unresolved peers');
     // Propagation is disclosure only: the statuses were already compared to the direct claims above, and the whole-chart lists are consistent.
     // Whole-chart lists are derived from the DIRECT successor peerDependencies across ALL scopes (M3, legacy x3, M5), not from the V2 output.
