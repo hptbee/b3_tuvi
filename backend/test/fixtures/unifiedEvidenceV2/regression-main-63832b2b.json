@@ -1,0 +1,106 @@
+{
+  "classification": "ENGINEERING_REGRESSION_NOT_DOMAIN_APPROVAL",
+  "grantsDomainApproval": false,
+  "grantsExpertVerification": false,
+  "generationCommand": "node --import ./private/unifiedEvidenceV2/tools/registerFixedFingerprint.mjs ./private/unifiedEvidenceV2/tools/regression.mjs",
+  "diagnosticCapture": "The same generation used an additional temporary /tmp loader to save already-computed crossWave and M6 successor DTOs, without altering their calculations or hashes.",
+  "runtimeSourceCommit": "63832b2b80a7d9e5881b3b982c7a072a09a6a3fe",
+  "sourceScope": "Clean accepted-main engineering checkpoint, independently reproduced. The existing Wave2B source-scoped relation successor has eight added pairs and one replaced pair. This fixture grants no source, domain, editorial or publication approval.",
+  "output": {
+    "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+    "charts": [
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 10,
+          "hour": 12,
+          "gender": 1
+        },
+        "publicChart": "bd5ff89ae580486aa4fcc7041274ed0ad4d614dd117fea1a576769da4f18434a",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "cdb8fa661644acaa0cb964c704cf3115979b0af6866edcc9ef15139070b1a657",
+        "m3Applicability": "f14a7167be488914b283db63fb264ae3bb96831e21b4b49344695911c8f7cbd7",
+        "m5": "7c1d510ea69d45d88010cf5263c89f4888f3eb60796a4bb79ec5ee5451c022f4",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "807e35baaccbef3b09e8515fab4f7206405e48fa02ebb213ac1396dfd2627555",
+        "p3p4p5Evidence": "f2a7bd0a8a900a8f24f2971d56f7d17df2b1739ac5cbfc5af7c23a50942750f0",
+        "m6LegacyPalaces": "ecd3ad3b027f3dbdcba07fe552322d823da21bcdfa819135808975371962e7f3",
+        "m6LegacyCitations": "c9a5cf7783f318f428853dbd7823bab24e0b0b3b7da87f0c21fe1ebeb7ae8e71",
+        "m6Successor": "247c4b5af1ebb40174c2170ccc10d26ac06c6325062386517f9a1008e58c60dc",
+        "m6SuccessorClaims": "39addd7271b6c2d2c4ca587d4a51f3600a28078c7f00f91e600a204b90618d3c",
+        "publicationEligibility": "b9488476a9266a890aa7552547eb3c4a3c6cc6ba4da8c5fa551d342d26b0b090",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 11,
+          "hour": 12,
+          "gender": 1
+        },
+        "publicChart": "7e78b2028c679c78857c32149e292b50239c2c75c22de961f349c41aeaf56839",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "bee9f4ca72e913b5d2f78b712a35488fdf8c71d6220b9688e44423e94067704c",
+        "m3Applicability": "659487297e5a6d6e269e0447a7382ecfd0c5461af1a34c418b5e398ff2136d4f",
+        "m5": "c639dc41d324f95914b5c54ede776fd7448ccbc9d8c4eb7e5a620fad0a9d3eeb",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "685d89f22e5d31715c54b6b556e873601ec98d86714817d7e9888c0b77d40a2e",
+        "p3p4p5Evidence": "c8c58c3085e7d7858e6378b9c91c189575bd00359db6b8e26458421bd6b1be04",
+        "m6LegacyPalaces": "d3950c463e3f9c011c6882b40f5452a32691b1089d04db90eed89c43c37f3a37",
+        "m6LegacyCitations": "05bde0f480aa331fe6bec3ec2f47518b43f4462fc136913aaa36947e638cc593",
+        "m6Successor": "3683c1ead92962c5525f1d41aaa4b052316246c847240b97f896e0b1135b5c02",
+        "m6SuccessorClaims": "686a2c3f4eae284bf19c252dda648b117a78c548f621e744b8c7589423f7f70c",
+        "publicationEligibility": "a66977815480d6ea4845a8f563056ca78d5f9ff59d20c0bca232e654667dcf41",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 1988,
+          "month": 8,
+          "day": 8,
+          "hour": 1,
+          "gender": -1
+        },
+        "publicChart": "def23f2f70019dc27acc49d9d4894720bb2fd1ff6f485d056f8c456b223d4a14",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "959c600a8e16dd1ab722a8b3f8edcfcb288304d124b2a30fa4487992c548fd59",
+        "m3Applicability": "c63fd889f068fe0a8381ef58ca1d218c1e93c14f5c59e3781255b8f690dba4b2",
+        "m5": "23bcae2f763b5b50adac27bb6ad9a9262433fb22951bb5e3eacbd1c110752b05",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "08de6ff357ad99b66e4d66ff28bed4caf8d18ceb883bdc67807e98a4e65d651e",
+        "p3p4p5Evidence": "5d77c9a80e41b84f84e5b4d61c5dc2a8a2be2737c85d5a9ab9029f1503bcd462",
+        "m6LegacyPalaces": "344698be23561983578400d617ab3c9c3da2f9e9ef7d9ea1ea35a1c5d22c3f2b",
+        "m6LegacyCitations": "14c33d230e10f3a50cfb5ee9420d9b9a56d1502e1fe7e7d1d910d415d938e5e4",
+        "m6Successor": "9f8ca09593b1690369770395fe65eac53427f59ef0ef5497a5d3aff78140f743",
+        "m6SuccessorClaims": "d17a7b85bb7f4c605412500fdb9fe86eb354f998eb2484a86d36c6e05af870a6",
+        "publicationEligibility": "ced793efbc255953e1fae73b0bb69b56c42af5887a97899c3d0a277737851341",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 2001,
+          "month": 12,
+          "day": 31,
+          "hour": 23,
+          "gender": 1
+        },
+        "publicChart": "6049aaea4908d490381a4a158270e92256aab9601b9b189138e70c44021afa71",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "ad593b9157e2734f41e380b89719f47dcf5263a744ddfd64716fbec17b97f1a6",
+        "m3Applicability": "cff577c1186a2b05d140d605d3558a49e7f679544f064f10a05d3a91284269f3",
+        "m5": "f79fcd52756025fb6edd9901300d7f33a1ad0638ca4dc3453ffa910346873f47",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "3171355f4ead08ce22888f31ab79fa7a748241fadf16e9e0be5a81bcc26d22d3",
+        "p3p4p5Evidence": "1d2f3707ed704ab888457a5cf1fb431075dbc18522eff18843c88d9d9ab02042",
+        "m6LegacyPalaces": "1ffe58eff0b9bedd012d69d1cd1da4dfecb63ed9de341abfb5e8ac574aea26f6",
+        "m6LegacyCitations": "b3e97585e36030588bebd118a0f35c5adbd86dac12ecc48f2f5234321ec91d57",
+        "m6Successor": "09e5875e2d6555e13e973e31a3b735fdeacc46054e51e4766c519c089fc7d6f9",
+        "m6SuccessorClaims": "1d5fc1ff6639c13bfb9cb311625d6bce282dbe5eea33ed4ed74d1cfea3c10dd2",
+        "publicationEligibility": "3d4af0a7a69befbd22f30733cf35a30dd4809327423fd40c81dd8d2f8b6b7d8a",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      }
+    ]
+  }
+}

@@ -142,7 +142,10 @@ export function loadWave2Sources(root){
     if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('WAVE2_SUCCESSOR_FILE_HASH_MISMATCH');
     const relations=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),new Set(packets.flatMap(p=>p.units.map(u=>u.unitId))));
     if(reviewedDigest(relations)!==pins.relationSuccessors.relations)fail('WAVE2_RELATION_SUCCESSOR_BINDING_MISMATCH');
-    const contexts=packets.map((packet,index)=>{
+    const successor=json(pins.unitSuccessors.path);
+    for(const [path,digest] of Object.entries(successor.evidencePins)){if(!Object.hasOwn(data,path)||sha(data[path])!==digest)fail('WAVE2_UNIT_SUCCESSOR_EVIDENCE');}
+    const effectivePackets=applyWave2UnitSuccessors(packets,successor);
+    const contexts=effectivePackets.map((packet,index)=>{
         const family=pins.families[index];
         const p2Conventions=wave2Conventions(json(pins.p2Ref),family.conventionRefs.map(json));
         if(new Set([...p1Conventions.conventions,...p2Conventions.conventions].map(c=>c.id)).size!==p1Conventions.conventions.length+p2Conventions.conventions.length)fail('WAVE2_DUPLICATE_CONVENTION');
@@ -151,7 +154,26 @@ export function loadWave2Sources(root){
     });
     const witnessText=readFileSync(WITNESS_SUCCESSOR_PATH,'utf8').replaceAll('\r\n','\n');
     if(sha(witnessText)!==pins.witnessSuccessors.fileSha256)fail('WAVE2_WITNESS_SUCCESSOR_FILE_HASH_MISMATCH');
-    const effectiveWitnesses=applyWave2WitnessSuccessors(packets,JSON.parse(witnessText));
+    const effectiveWitnesses=applyWave2WitnessSuccessors(effectivePackets,JSON.parse(witnessText));
     return freeze({contexts,relations,specs,inventory,wave1Packets,effectiveWitnesses});
 }
 export function wave2Pins(){return pins;}
+
+export const WAVE2_UNIT_SUCCESSOR_PATH='backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json';
+// Exact effective-source substitution, not a domain adoption service. Only B19D19's
+// resolved blocker changes; the original source, AST, witnesses and peers stay pinned.
+export function applyWave2UnitSuccessors(packets,successor){
+    const id='M3:menh:thien_dong:04a';
+    const fields=['schema','originalUnitDigest','evidencePins','units','relations'];
+    const evidence=['docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md','docs/engineering/release-preparation/b19d19-layer/image-observation.json','docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json'];
+    if(!successor||Object.keys(successor).length!==fields.length||fields.some(k=>!Object.hasOwn(successor,k))||successor.schema!=='b3.wave2-unit-successors/1'||!Array.isArray(successor.units)||successor.units.length!==1||successor.units[0]?.unitId!==id)fail('WAVE2_UNIT_SUCCESSOR_SHAPE');
+    if(!successor.evidencePins||Object.keys(successor.evidencePins).length!==evidence.length||evidence.some(p=>!/^[a-f0-9]{64}$/.test(successor.evidencePins[p]??'')))fail('WAVE2_UNIT_SUCCESSOR_EVIDENCE');
+    const originals=packets.flatMap(p=>p.units).filter(u=>u.unitId===id);
+    if(originals.length!==1||reviewedDigest(originals[0])!==successor.originalUnitDigest)fail('WAVE2_UNIT_SUCCESSOR_BASE');
+    const original=originals[0],unit=successor.units[0];
+    const expected={...original,encodeStatus:'READY',blockers:[],disputes:original.disputes.filter(d=>d!=='B19D19'),notes:unit.notes};
+    if(typeof unit.notes!=='string'||!unit.notes.trim()||!isDeepStrictEqual(unit,expected))fail('WAVE2_UNIT_SUCCESSOR_SCOPE');
+    const relations=packets.flatMap(p=>p.relations).filter(r=>r.left===id||r.right===id);
+    if(!isDeepStrictEqual(successor.relations,relations))fail('WAVE2_UNIT_SUCCESSOR_RELATIONS');
+    return packets.map(p=>({...p,units:p.units.map(u=>u.unitId===id?unit:u)}));
+}

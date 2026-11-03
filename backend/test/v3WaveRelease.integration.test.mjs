@@ -115,12 +115,12 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: released = Vu Khuc / Thien Di + every wave unit (Pha Quan, Vu Khuc, Cu Mon, Thien Tuong, Liem Trinh and Thai Am x Menh); the rest withheld', () => {
-    assert.equal(artifact.candidates.length, 23);
+    assert.equal(artifact.candidates.length, 24);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.length);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
+    assert.equal(V3_COMMITTED_RELEASED.length, 7 + WAVE_UNIT_IDS.filter(id => id !== 'M3:menh:thien_dong:04a').length);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
@@ -286,8 +286,9 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
 
 test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
     const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
-    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json']
+    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
         .flatMap(file => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${file}`, import.meta.url), 'utf8')).units);
+    for (const id of WAVE_UNIT_IDS) assert.equal(units.filter(u => u.unitId === id).length, 1, `${id}: one frozen witness source`);
     const casts = new Map();
     const add = cast => casts.set(JSON.stringify([cast.day, cast.month, cast.year, cast.hour, cast.gender]), input(cast.day, cast.month, cast.year, cast.hour, cast.gender));
     for (const id of WAVE_UNIT_IDS) for (const w of units.find(u => u.unitId === id).witnesses) add(w.cast);
@@ -302,10 +303,15 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
         const handle = prepareV3Chart(local.normalizedChart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(birth.hour)}).handle;
         const chart = normalizedChartOf({...birth, name: ''});
         assert.ok(chart?.ok, JSON.stringify(birth));
+        // Several offered units share a cell. Reuse its pure result within this chart;
+        // still compare every unit's complete row against the published executor.
+        const cells = new Map();
         for (const id of WAVE_UNIT_IDS) {
             // The cross-wave cell is that of THIS unit's own star and palace, read from the source units.
             const source = units.find(u => u.unitId === id);
-            const cell = evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'});
+            const key = `${source.palace}:${source.starId}`;
+            if (!cells.has(key)) cells.set(key, evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'}));
+            const cell = cells.get(key);
             assert.equal(cell.valid, true); assert.equal(cell.state, 'evaluated');
             const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id, 'COMPUTED'), label = `${JSON.stringify(birth)} ${id}`;
             assert.ok(row, label);

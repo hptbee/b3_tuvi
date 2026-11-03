@@ -1,0 +1,35 @@
+{
+  "schema": "b3.b19d19-coverage-update/1",
+  "scope": "PR364 working-branch canonical result; not deployed production",
+  "baseMain": "63832b2b",
+  "unitId": "M3:menh:thien_dong:04a",
+  "sourceUnitFile": "backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json",
+  "sourceUnitFileSha256": "81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177",
+  "readiness": {
+    "encodeStatus": "READY",
+    "verification": "VERIFIED",
+    "passingWitnesses": 4,
+    "witnesses": 4,
+    "positive": true,
+    "negative": true
+  },
+  "thienDongMenh": {
+    "authored": 25,
+    "compiled": 25,
+    "verified": 1,
+    "released": 0
+  },
+  "canonical": {
+    "offered": 24,
+    "released": 23,
+    "withheld": 1,
+    "releasedCells": 12,
+    "releasedMenhStars": 6,
+    "majorStarDenominator": 14,
+    "cellDenominator": 168
+  },
+  "releaseBlockers": [
+    "AI_NO_DECISION: genuine registered Anthropic editorial review not available in this executor"
+  ],
+  "frozenLedger": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json (unchanged point-in-time snapshot)"
+}

@@ -26,7 +26,7 @@ const by=(id,batch=firstBatch)=>batch.results.find(r=>r.unitId===id);
 const count=(rows,key)=>rows.reduce((m,r)=>{const k=key(r);m[k]=(m[k]??0)+1;return m;},{});
 const report=verifyP2Wave2(wave);
 
-test('exact 234 inventory by family and encodeStatus; exactly 5 private positive-eligible units (2 READY withheld); all WITHHELD',()=>{
+test('exact 234 inventory by family and encodeStatus; exactly 6 private positive-eligible units (2 READY withheld); all WITHHELD',()=>{
     assert.equal(wave.inventory.length,234);assert.equal(wave.handles.length,229);assert.equal(wave.archives.length,5);
     const table={};for(const r of wave.inventory){const f=(table[r.family]??={});f[r.encodeStatus]=(f[r.encodeStatus]??0)+1;}
     assert.deepEqual(table,{
@@ -34,10 +34,10 @@ test('exact 234 inventory by family and encodeStatus; exactly 5 private positive
         wave2b:{READY:4,READY_PENDING_DECISION:37,ENCODABLE_PENDING_RESEARCH:16,NEEDS_PREDICATE:3,MIGRATION_PENDING:2},
         wave2c:{READY:2,READY_PENDING_DECISION:54,ENCODABLE_PENDING_RESEARCH:29,NEEDS_PREDICATE:11,MIGRATION_PENDING:2},
         wave2d:{READY_PENDING_DECISION:2,ENCODABLE_PENDING_RESEARCH:1,NEEDS_PREDICATE:2},
-        wave2e:{READY_PENDING_DECISION:17,ENCODABLE_PENDING_RESEARCH:8}});
+        wave2e:{READY:1,READY_PENDING_DECISION:17,ENCODABLE_PENDING_RESEARCH:7}});
     assert.deepEqual(count(wave.inventory,r=>r.family),{wave2a:44,wave2b:62,wave2c:98,wave2d:5,wave2e:25});
     assert.deepEqual(wave.inventory.filter(r=>r.interpretationAllowed).map(r=>r.unitId).sort(),
-        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b']);
+        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_dong:04a']);
     assert.deepEqual(wave.inventory.filter(r=>r.withheldReason).map(r=>r.unitId).sort(),['M3:menh:liem_trinh:05','M3:menh:thien_luong:06b']);
     assert.ok(wave.inventory.filter(r=>r.withheldReason).every(r=>r.encodeStatus==='READY'&&!r.interpretationAllowed&&r.authority==='READY_POSITIVE_WITHHELD_BY_INTEGRATION_REVIEW'));
     assert.ok(wave.inventory.every(r=>r.publication==='WITHHELD'));
@@ -60,7 +60,7 @@ test('all 1191 ENGINE_CAST witnesses on real charts preserve source expectations
     assert.ok(report.observations.every(o=>o.premiseProblems.length===0));
     // Only authority-pending / archive / pinned policy differences exist, every one carries a rule.
     assert.ok(report.policyDifferences.length>0&&report.policyDifferences.every(d=>d.rule));
-    assert.deepEqual(count(report.policyDifferences,d=>d.rule),{AUTHORITY_PENDING_POSITIVE_DOWNGRADE:152,ARCHIVED_UNIT_NOT_EVALUABLE:30,D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD:1});
+    assert.deepEqual(count(report.policyDifferences,d=>d.rule),{AUTHORITY_PENDING_POSITIVE_DOWNGRADE:151,ARCHIVED_UNIT_NOT_EVALUABLE:30,D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD:1});
     const pinned=report.policyDifferences.find(d=>d.rule==='D3_NO_ADOPTION_TU_HOA_CARRIER_GUARD');
     assert.deepEqual([pinned.unitId,pinned.witnessId,pinned.sourceExpected,pinned.expected],['M3:menh:thien_co:15','negative_1','DOES_NOT_APPLY','UNRESOLVED']);
     // Non-READY units never yield a positive interpretation; archives are never evaluated.
@@ -72,10 +72,10 @@ test('all 1191 ENGINE_CAST witnesses on real charts preserve source expectations
 
 test('READY coverage: positive/negative/contested axes are reported, never over-claimed',()=>{
     const readyRows=report.coverage.filter(r=>r.interpretationAllowed),byId=Object.fromEntries(readyRows.map(r=>[r.unitId,r]));
-    assert.equal(readyRows.length,5);
-    assert.deepEqual(count(report.coverage,r=>r.status),{BLOCKED_OUTCOMES_VERIFIED:229,PARTIAL:1,VERIFIED:4});
+    assert.equal(readyRows.length,6);
+    assert.deepEqual(count(report.coverage,r=>r.status),{BLOCKED_OUTCOMES_VERIFIED:228,PARTIAL:1,VERIFIED:5});
     assert.deepEqual(readyRows.filter(r=>r.status==='VERIFIED').map(r=>r.unitId).sort(),
-        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:thai_am:05a','M3:menh:thai_am:05b']);
+        ['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_dong:04a']);
     // Contested-only positive: a passing uncontested APPLIES does not exist for this unit.
     assert.equal(byId['M3:menh:liem_trinh:15b'].status,'PARTIAL');assert.equal(byId['M3:menh:liem_trinh:15b'].positive,false);
     assert.equal(byId['M3:menh:liem_trinh:15b'].contested,true);assert.equal(byId['M3:menh:liem_trinh:15b'].negative,true);
@@ -92,7 +92,7 @@ test('compiler preserves exact anchors and source text for every Wave2 handle',(
         assert.equal(c.valid,true,u.unitId);assert.equal(c.wave,2);
         assert.equal(c.unit.anchors.palace.functionPalaceId,'menh');assert.equal(c.unit.anchors.stars[0].starId,u.starId);
         assert.equal(c.unit.statement.clause,u.clause);
-        assert.equal(c.interpretationAllowed,['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b'].includes(u.unitId));
+        assert.equal(c.interpretationAllowed,['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_trinh:15b','M3:menh:thai_am:05a','M3:menh:thai_am:05b','M3:menh:thien_dong:04a'].includes(u.unitId));
     }
 });
 
@@ -148,7 +148,7 @@ test('tu_hoa carrier leaves of Wave2 units stay UNRESOLVED with a TU_HOA_BINDING
 test('every authority-pending positive witness is UNRESOLVED with an explicit authority marker (incl. withheld READY units)',()=>{
     const positive=new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED']),batches=new Map();
     const cases=wave.inventory.filter(r=>r.compiled&&!r.interpretationAllowed).flatMap(row=>raw(row.unitId).witnesses.filter(w=>positive.has(w.expected)).map(w=>({row,w})));
-    assert.equal(cases.length,152);
+    assert.equal(cases.length,151);
     let marked=0;
     for(const {row,w} of cases){
         const key=JSON.stringify(w.cast);if(!batches.has(key))batches.set(key,evaluateV3Batch(handles,chartFor(w.cast)));

@@ -269,7 +269,10 @@ test('REF001: legacy statuses equal a DIRECT legacy M6 evidence call', () => {
 });
 
 test('REF001: M3 Rule E literals, direct statuses and the M3 / legacy external peers', () => {
-    assert.deepEqual(A.layers.m3.stats, {units: 635, relations: 554, components: 348, largestComponent: 42, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
+    // Clean main 63832b2b already has the eight pinned W2B-S1 add operations:
+    // 554 + 8 edges, one component merged and 562 - 117 = 445 bound relations.
+    // These are engineering graph counts, not new B19D19 interpretation outcomes.
+    assert.deepEqual(A.layers.m3.stats, {units: 635, relations: 562, components: 347, largestComponent: 43, crossRegistryEdges: 0, missingPeers: 117, multiRegistryUnits: 0});
     const m3Ctx = dA.dto.context.sources.find(x => x.kind === 'M3_CROSS_WAVE_V1').context;
     assert.deepEqual(A.layers.m3.stats, m3Ctx.plan.stats);
     const m3Claims = dA.dto.claims.filter(c => c.identity.namespace === 'M3_P2_V1');
@@ -292,7 +295,7 @@ test('REF001: M3 Rule E literals, direct statuses and the M3 / legacy external p
     assert.deepEqual(A.crossLayer.externalPeers.map(e => e.key), sorted(new Set([...m3External, 'external:CSI-v1-tu_vi-menh-06'])));
     assert.equal(A.crossLayer.unresolvedPeerRelations.filter(r => r.scope === 'M6_LEGACY_LIBRARY').length, 4);
     assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.scope, p.relations, p.bound, p.unresolvedMissingPeer]),
-        [['M3_RULE_E', 554, 437, 117], ['M5_REGISTERED_FORMATIONS', 1, 1, 0], ['M6_LEGACY_LIBRARY', 67, 63, 4]]);
+        [['M3_RULE_E', 562, 445, 117], ['M5_REGISTERED_FORMATIONS', 1, 1, 0], ['M6_LEGACY_LIBRARY', 67, 63, 4]]);
     assert.ok(A.crossLayer.peerContexts.every(p => p.peerContextId === `${p.scope}:${A.chart.revision}`));
     const legacyOnly = A.crossLayer.externalPeers.find(e => e.canonicalId === 'CSI-v1-tu_vi-menh-06');
     assert.ok(legacyOnly.referencedBy.every(id => id.startsWith('u2:legacy:')));

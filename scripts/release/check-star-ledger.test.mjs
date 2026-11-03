@@ -509,14 +509,31 @@ function harness(baseFiles = {}) {
 function revisionFixture(indices) {
     const profiles = [...JSON.parse(real.aiReviewers).profiles, FIXTURE_PROFILE];
     const initial = aiFixtureTexts(V3_LIBRARY, real.packet, {profiles});
-    // Base ledger = the COMMITTED ledger, so committed decisions and their reports stay referenced history.
-    const base = {[V3_PATHS.aiLedger]: real.aiLedger, [AI_REVIEWERS_PATH]: initial.aiReviewers};
-    const head = {...base};
     const ledger = JSON.parse(real.aiLedger);
+    // Explicit synthetic pre-review base: main may have released every record.
+    // Only the requested effective digests are unreviewed in this overlay; older
+    // rejections, their revision motivations, and all unrelated history remain.
+    // Null report overlays suppress their disk listings at BOTH synthetic heads;
+    // no production ledger/report is changed or exempted from immutability.
+    const base = {[AI_REVIEWERS_PATH]: initial.aiReviewers};
+    for (const index of indices) {
+        const record = records[index];
+        const entry = ledger.entries.find(e => e.starId === record.starId);
+        for (const decision of entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest)) {
+            base[decision.reportPath] = null;
+        }
+        entry.aiVerification = entry.aiVerification.filter(d => d.reviewedDigest !== record.contentDigest);
+    }
+    base[V3_PATHS.aiLedger] = serialize(ledger);
+    assert.deepEqual(harness(base)(base), [], 'synthetic unreviewed base must pass the unchanged complete checker');
+    const head = {...base};
     const revisions = indices.map(index => {
         const record = records[index];
-        const rejection = fixtureReview(V3_LIBRARY.libraryId, record.starId, record.contentDigest, {decision: 'rejected'});
-        ledger.entries.find(e => e.starId === record.starId).aiVerification.push(rejection.decision);
+        const entry = ledger.entries.find(e => e.starId === record.starId);
+        const reviewedAt = new Date(Math.max(Date.parse('2026-06-01T00:00:00Z'),
+            ...entry.aiVerification.map(d => Date.parse(d.reviewedAt))) + 1000).toISOString();
+        const rejection = fixtureReview(V3_LIBRARY.libraryId, record.starId, record.contentDigest, {decision: 'rejected', reviewedAt});
+        entry.aiVerification.push(rejection.decision);
         head[rejection.path] = rejection.text;
         const editorial = structuredClone(record.editorialDefinition.editorial);
         editorial.cautionVi += ' Lời luận cần được đọc cùng nguồn.';
