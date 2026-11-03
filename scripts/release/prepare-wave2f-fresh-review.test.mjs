@@ -19,7 +19,7 @@ function inputs() {
       starId: token, contentDigest: digest, aiVerification: [],
     })) },
     release: { candidates: WAVE2F_HANDOFF_IDENTITIES.map(([, token]) => ({
-      candidateId: token, publication: 'withheld', publicContent: null,
+      candidateId: token, publication: 'withheld',
     })) },
   };
 }
@@ -40,6 +40,7 @@ test('reject unverified prior report rewritten as an approval or incorrectly rel
   const s = inputs();
   s.audit.reports[1].status = 'APPROVED';
   s.release.candidates[1].publication = 'released';
+  s.release.candidates[1].publicContent = { paragraphs: ['leak'] };
   assert.ok(checkWave2fHandoff(s).some(x => x.startsWith('WIP_EVIDENCE_DRIFT:')));
   assert.ok(checkWave2fHandoff(s).some(x => x.startsWith('PUBLICATION_DRIFT:')));
 });
