@@ -1,0 +1,328 @@
+{
+  "kind": "ENGINEERING_RELEASE_ATTEMPT_CHECKPOINT_NOT_APPROVAL",
+  "date": "2026-11-03",
+  "baseMain": "add629ad89fe6ad7f90dfefd6d5d657403fca676",
+  "runStatus": "INCOMPLETE_EXTERNAL_REVIEWER_AND_HISTORY_BLOCKERS",
+  "canonical": {
+    "offered": 29,
+    "released": 23,
+    "withheld": 6,
+    "releasedMenhStars": 6,
+    "menhDenominator": 14,
+    "releasedStarPalaceCells": 12,
+    "cellDenominator": 168
+  },
+  "reviewerAvailability": {
+    "observationsCurrent": true,
+    "networkPolicy": "enforced_restricted",
+    "anthropicApiHostAllowed": false,
+    "configuredSecrets": 0,
+    "outboundIdentities": 0,
+    "claudeCliAvailable": false,
+    "eligibleReviewerExecuted": false,
+    "codexEngineeringReviewIsEditorialApproval": false
+  },
+  "records": [
+    {
+      "unitId": "M3:menh:tu_vi:09",
+      "token": "v3u-TTM6bWVuaDp0dV92aTowOQ",
+      "contentDigest": "3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335",
+      "sourceRevision": "1f742aa16b0c98bc78e1e0e8586779ff8470f9e3b0c5b220eae24995a835d6a8",
+      "editorialVersion": "2785adc83b848f4b51e3470d9c2c17685ac9e3d198e3244caa9e54cda9db8d70",
+      "verification": "VERIFIED",
+      "witnessesPassed": 6,
+      "witnesses": 6,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": true,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0dV92aTowOQ.json",
+      "bundleSha256": "1a9e290fb0dd28726882b1762807ff711c38af8b8f1e04cbea7dd6c763e5dca6",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0dV92aTowOQ",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE",
+        "EARLIER_REVIEW_HISTORY_UNRECONCILED"
+      ],
+      "retainedWipEvidence": {
+        "status": "UNVERIFIED_NOT_PUBLICATION_AUTHORIZATION",
+        "path": "docs/engineering/release-preparation/menh-wave2f-verification/unverified-wip-reports/v3u-TTM6bWVuaDp0dV92aTowOQ-3684c8027ee2.json",
+        "sha256": "fa74b916c4e6720341bb80f9eba25b4bbb517e9546a3adacbe2c94e45ae7487d",
+        "preservedCommit": "c7a251331f0f096c9e0c043c62e604d810b835c0",
+        "byteIdenticalToPreservedCommit": true,
+        "earlierRoundBundleVerdictAndRerunRationale": "NOT_AVAILABLE_IN_SCOPED_REPOSITORY_HISTORY_OR_AVAILABLE_ATTACHMENTS"
+      }
+    },
+    {
+      "unitId": "M3:menh:tu_vi:19b",
+      "token": "v3u-TTM6bWVuaDp0dV92aToxOWI",
+      "contentDigest": "c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212",
+      "sourceRevision": "309295bce7e98e53197a40c40bf76db2a4c605744e3de72ab78f2303abc3255d",
+      "editorialVersion": "ddc3c0e3275e09a304a845e2cef22bec0e841ca898a1379a83a64d7832cbc4b2",
+      "verification": "VERIFIED",
+      "witnessesPassed": 5,
+      "witnesses": 5,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": false,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0dV92aToxOWI.json",
+      "bundleSha256": "8588e2b09c78778ea71092b1d2ee60b8c96e4f5f0d6d3f79aa4bae45de6dd5c6",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0dV92aToxOWI",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE",
+        "EARLIER_REVIEW_HISTORY_UNRECONCILED"
+      ],
+      "retainedWipEvidence": {
+        "status": "UNVERIFIED_NOT_PUBLICATION_AUTHORIZATION",
+        "path": "docs/engineering/release-preparation/menh-wave2f-verification/unverified-wip-reports/v3u-TTM6bWVuaDp0dV92aToxOWI-c90316f4cf46.json",
+        "sha256": "10b79c98c1af70c85c767b186c0a6a77323065030a26acce84334e27abf4be5c",
+        "preservedCommit": "c7a251331f0f096c9e0c043c62e604d810b835c0",
+        "byteIdenticalToPreservedCommit": true,
+        "earlierRoundBundleVerdictAndRerunRationale": "NOT_AVAILABLE_IN_SCOPED_REPOSITORY_HISTORY_OR_AVAILABLE_ATTACHMENTS"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:05",
+      "token": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDU",
+      "contentDigest": "d6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae",
+      "sourceRevision": "3fabce91ceaf450cf37ac2f57b0718215ae3a5c82689bb48b4db9bdaaf3c3989",
+      "editorialVersion": "b295b7cc18521dd20e4bc3d0d80796c388b3e4ce91e37650d7fb8651d53324e5",
+      "verification": "VERIFIED",
+      "witnessesPassed": 12,
+      "witnesses": 12,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": true,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0aGllbl9waHU6MDU.json",
+      "bundleSha256": "309e4eeb16fd2a23e1dbdb8c59de362d17134a8ea069fa1799c9d369a6a22904",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0aGllbl9waHU6MDU",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE",
+        "EARLIER_REVIEW_HISTORY_UNRECONCILED"
+      ],
+      "retainedWipEvidence": {
+        "status": "UNVERIFIED_NOT_PUBLICATION_AUTHORIZATION",
+        "path": "docs/engineering/release-preparation/menh-wave2f-verification/unverified-wip-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDU-d6265b876749.json",
+        "sha256": "18a23a25074a236ba67ac954bad7fd461b4ea2a76852eb366e759b8e19c92110",
+        "preservedCommit": "c7a251331f0f096c9e0c043c62e604d810b835c0",
+        "byteIdenticalToPreservedCommit": true,
+        "earlierRoundBundleVerdictAndRerunRationale": "NOT_AVAILABLE_IN_SCOPED_REPOSITORY_HISTORY_OR_AVAILABLE_ATTACHMENTS"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:06a",
+      "token": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
+      "contentDigest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+      "sourceRevision": "b59769dec4de41cfed5a32608bf45305f8438c8419ecf092ab19246c18e85440",
+      "editorialVersion": "6d018849cd69dead55867553d741c0f1cda8fadcb29b79c87e3b4b281cc8324a",
+      "verification": "VERIFIED",
+      "witnessesPassed": 9,
+      "witnesses": 9,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": true,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh.json",
+      "bundleSha256": "512a9d765d03983c51f9148784726c4cc9bad9adf08fbd96065170624510cc6f",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE",
+        "EARLIER_REVIEW_HISTORY_UNRECONCILED"
+      ],
+      "retainedWipEvidence": {
+        "status": "UNVERIFIED_NOT_PUBLICATION_AUTHORIZATION",
+        "path": "docs/engineering/release-preparation/menh-wave2f-verification/unverified-wip-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh-7a21c6c90bb1.json",
+        "sha256": "2464aa5b6f5055c21cb84a29f7f681beb2d0e0fa43da7ea5d8ba043efcae99be",
+        "preservedCommit": "c7a251331f0f096c9e0c043c62e604d810b835c0",
+        "byteIdenticalToPreservedCommit": true,
+        "earlierRoundBundleVerdictAndRerunRationale": "NOT_AVAILABLE_IN_SCOPED_REPOSITORY_HISTORY_OR_AVAILABLE_ATTACHMENTS"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:06b",
+      "token": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
+      "contentDigest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+      "sourceRevision": "a83351021220bc4b3239aea0473390e9f5a8f1b50b425d3ffd5655c65f07abc0",
+      "editorialVersion": "f9cc95b8ed3ee51a0d43a1300384e7590a9bcec6dd6684b1fa0db74bd6043284",
+      "verification": "VERIFIED",
+      "witnessesPassed": 19,
+      "witnesses": 19,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": true,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi.json",
+      "bundleSha256": "b1c9b5d9ea4dfd826da410aca6ccf6c186df5bd73781221301d7a69c7f4ebbd1",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE",
+        "EARLIER_REVIEW_HISTORY_UNRECONCILED"
+      ],
+      "retainedWipEvidence": {
+        "status": "UNVERIFIED_NOT_PUBLICATION_AUTHORIZATION",
+        "path": "docs/engineering/release-preparation/menh-wave2f-verification/unverified-wip-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi-01c03f39999a.json",
+        "sha256": "5da74abf97661c5e22e92ab56ef58b19ae2eeca9daf0966ec3b18c8f1ac86681",
+        "preservedCommit": "c7a251331f0f096c9e0c043c62e604d810b835c0",
+        "byteIdenticalToPreservedCommit": true,
+        "earlierRoundBundleVerdictAndRerunRationale": "NOT_AVAILABLE_IN_SCOPED_REPOSITORY_HISTORY_OR_AVAILABLE_ATTACHMENTS"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_dong:04a",
+      "token": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+      "contentDigest": "231e8db46fc21fc8e86f0b2e1204071d3f9c2e761a336d79f8b7ba669b77bc13",
+      "sourceRevision": "4b4d46fc6711112231cd50fc8289b1de0005a1193e8f08e0248c891db96e6f08",
+      "editorialVersion": "e22aed3ac9ad710251b952cc9e11c808e671ed08b59534fec93a08e693ace394",
+      "verification": "VERIFIED",
+      "witnessesPassed": 4,
+      "witnesses": 4,
+      "positive": true,
+      "negative": true,
+      "contestedWitness": false,
+      "publication": "withheld",
+      "activeAiDecisions": 0,
+      "freshEditorialReview": "NOT_EXECUTED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundlePath": ".b3/ai-review/v3/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ.json",
+      "bundleSha256": "ae6008b6f041e49998558ec63a1d0eaf555df1f288775be3fc615ea850ddfb57",
+      "bundlePreparationCommand": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+      "blockers": [
+        "ELIGIBLE_REVIEWER_UNAVAILABLE"
+      ]
+    }
+  ],
+  "additionalVerifiedWave2UnitsWithoutCanonicalCandidate": [],
+  "historyAssessment": {
+    "laterRoundAudit": "docs/engineering/release-preparation/menh-wave2f-verification/transcript-verification.json",
+    "earlierRoundStatus": "BLOCKED_FIRST_ROUND_NOT_PROVIDED",
+    "policy": "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+    "sameDigestFreshReviewAloneResolvesUnknownHistory": false,
+    "ordinaryRevisionRequiresActualRecordedRejection": true,
+    "existingPrePublicationCorrectionAppliesToTheseFive": false,
+    "nextActionForFive": "Recover/reconcile earlier bundles, verdicts and rerun rationale, or obtain a separately reviewed/accepted record-and-digest-specific correction/new-content path retaining all unknown history. Do not invent a rejection or silently reuse WIP approvals.",
+    "nextActionForThienDong": "Use an available eligible registered Claude reviewer for an independent first review of the exact bundle; record only the actual digest-bound report."
+  },
+  "executedChecks": {
+    "wave2Verification": {
+      "command": "node backend/scripts/verifyP2Wave2.mjs",
+      "passed": true,
+      "observations": 1242,
+      "casts": 473,
+      "evidenceClass": "ENGINE_CAST"
+    },
+    "releaseToolUnitTests": {
+      "command": "node --test scripts/release/ai-review-tools.test.mjs scripts/release/check-star-ledger.test.mjs",
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0
+    },
+    "httpReact": {
+      "command": "npm run test -- src/components/ChartReadings.http.integration.test.jsx src/components/B19D19Preparation.http.integration.test.jsx --maxWorkers=1 --minWorkers=1",
+      "cwd": "frontend",
+      "passed": 46,
+      "failed": 0,
+      "meaning": "Real current public routes serve existing released readings and withhold all six targets. This is NOT released-positive proof for any target."
+    },
+    "canonicalBuilderCheck": "PASS",
+    "wave2RegistryCheck": "PASS",
+    "baseAnchoredLedgerCheck": "PASS",
+    "frozenResearchCheck": "PASS_NO_WRITES",
+    "baseAnchoredResearchCheck": "PASS",
+    "frozenResearchFilesUnchanged": 3081,
+    "documentationLinks": {
+      "tests": "PASS",
+      "checker": "PASS",
+      "markdownFilesScanned": 1377
+    },
+    "diffWhitespace": "PASS",
+    "independentEngineeringHistoryAudit": "Completed; archived bytes match preserved commit, earlier round still unavailable; not an editorial verdict."
+  },
+  "notRun": {
+    "eligibleEditorialReview": "NO_ELIGIBLE_RUNTIME",
+    "recordAiReview": "NO_GENUINE_REPORT",
+    "canonicalWrite": "NO_VALID_NEW_REVIEW",
+    "releasedPositiveTargetUi": "ALL_SIX_REMAIN_WITHHELD",
+    "fullBackendAndFrontendSuites": "NOT_RUN_IN_THIS_ATTEMPT; no runtime/content/release changes; final applicable suites remain required before declaring a release",
+    "dockerDeploymentHostedCiM0M1": "OWNER_DEFERRED"
+  },
+  "mutations": {
+    "canonicalRelease": false,
+    "aiLedger": false,
+    "reviewerRegistry": false,
+    "sourceDefinitions": false,
+    "frozenResearch": false,
+    "publicPermissions": false,
+    "newApprovalOrRejection": false
+  },
+  "readyForReviewReleasePr": false
+}
