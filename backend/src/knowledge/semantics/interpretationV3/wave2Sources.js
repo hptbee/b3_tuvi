@@ -82,6 +82,8 @@ export function wave2Relations(packets,{wave1Packets,specs}){
     return {schema:'b3.wave2-peer-context/1',cellDisputes:[],relations};
 }
 const SUCCESSOR_PATH=new URL('./wave2-relation-successors.v1.json',import.meta.url);
+// Additive private diagnostics; do not rewrite historical digest-bound publication lineage.
+export const WAVE2_REMAINING_RELATIONS_PATH='backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json';
 const pairKey=(a,b)=>[a,b].sort().join('|');
 /**
  * Reviewed relation successors. The frozen registry above keeps its own digest; a successor may only replace or
@@ -144,7 +146,9 @@ export function loadWave2Sources(root){
     if(reviewedDigest(frozenRelations)!==pins.relations)fail('WAVE2_RELATION_BINDING_MISMATCH');
     const successorText=readFileSync(SUCCESSOR_PATH,"utf8").replaceAll('\r\n','\n');
     if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('WAVE2_SUCCESSOR_FILE_HASH_MISMATCH');
-    const relations=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),new Set(packets.flatMap(p=>p.units.map(u=>u.unitId))));
+    const unitIds=new Set(packets.flatMap(p=>p.units.map(u=>u.unitId)));
+    const historical=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),unitIds);
+    const relations=applyWave2RelationSuccessors(historical,json(WAVE2_REMAINING_RELATIONS_PATH),unitIds);
     if(reviewedDigest(relations)!==pins.relationSuccessors.relations)fail('WAVE2_RELATION_SUCCESSOR_BINDING_MISMATCH');
     const successor=json(pins.unitSuccessors.path);
     for(const [path,digest] of Object.entries(successor.evidencePins)){if(!Object.hasOwn(data,path)||sha(data[path])!==digest)fail('WAVE2_UNIT_SUCCESSOR_EVIDENCE');}

@@ -1,0 +1,1861 @@
+{
+  "schema": "b3.remaining-menh-source-audit/1",
+  "baseline": "0a58d26a77687f8907a489f9cdc71fc04bc01536",
+  "scope": "ENGINEERING_EVIDENCE_ONLY",
+  "publication": "WITHHELD",
+  "newlyVerified": 0,
+  "units": [
+    {
+      "unitId": "M3:menh:thien_co:02a",
+      "sourceRecordDigest": "5c4cd00aa031b0a30b3a532184e37706e8bbea44133bc18651866e1aaa948263",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "fdbf6928f35c59227855271abf9981f5263b8d8e3cc59cae9a533d74e5e735e7",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:02b",
+      "sourceRecordDigest": "8468209b01e13d34ce8fbd34330cb6da59e7c9a3f5c4ce11525d330a00db7081",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "4cea9cf84c8aa9114ed5de354f8f1b3d6377eb3e12b858288d729cca128cf9bf",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:03a",
+      "sourceRecordDigest": "023166fecee5540c47a2a69dcf83778604bb61d8fde0d3e6e3caa4f9eb04ba49",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "996f3a091f03e0b323681cfff5c7fb7b054752f964779dad5b6e7b755aedaa67",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "DSP-11",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:03b",
+      "sourceRecordDigest": "c183113185ca56eb3da72e9f61923c220a59ca8d9796bd26db699b90423d0022",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "a51f4fb38c19322a080d07e90ab7b015bbc9e74d2a7e46eebdca99482e0e52c5",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "RU.READING_OPEN (遇之)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:03c",
+      "sourceRecordDigest": "072f100b9fd6d763af020508067f3732f20b9b00ecdcdb44a9de0db1ac7fe369",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "bcc3fc9e699be9113ee94dedda2c4e44120c1bbe85c3e0b3e06fdab150b35642",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "DSP-11",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:04",
+      "sourceRecordDigest": "2323bc66be9454a979bf1a22729dab19cfb4048347fa191306f61d5069b0c8a1",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "a06cfc128b687601fe0a71d02ba0412704025b85c78f78f466b0adce2ef9fd45",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_co:08)",
+        "DSP-12"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:05",
+      "sourceRecordDigest": "45730d68516cd9aa9548adc51ff2474aeb53bdc976b027f3a33edabe53db72b9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "a684cdc45d8bcbee57495b26fed5f51326bfe6f9b261c0e06b6f4df47671253a",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:06",
+      "sourceRecordDigest": "fae6d6e1bd597d1f69cf7fbfe5d54544332ccc070ff622234010e29a6b71b76a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 147,
+      "clauseSha256": "0163e6f6b0e73eeb9cba53035f64f3ef318708dd7f3bee65c46432c5f48d6d18",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "DSP-12",
+        "DSP-64",
+        "RU.READING_OPEN (見…沖合財帛)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:07",
+      "sourceRecordDigest": "994b1d91ba4bd9216300cd1d3dc74f58537d016ec1316ddbde40d80cf8b6afdd",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 148,
+      "clauseSha256": "fc58292dbbb8d398b33b7a56f5f10f7a4d241e8c3bb61cef12a0f708f0b0504c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-WITNESS-VARIANT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:08",
+      "sourceRecordDigest": "8cad7c9f2b5451a9f086acf7b26e413f85ad87674c2330d0fbd256a6964a3a54",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 149,
+      "clauseSha256": "63cadb9e3072d3172f2b5db69bbc687b124027e54d39010ca21e0a664d17249d",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_co:04)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:09",
+      "sourceRecordDigest": "06b8efd9cbe0c5ac2a5885e81033f2f06bd57d2b770be43f4c78738161e90916",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 150,
+      "clauseSha256": "6d8d66efb057b677d96d240b94e96d9dbb7bd9bd28052643817a0ffb430769c0",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_co:17)",
+        "D-8 (M3W2A-WITNESS-VARIANT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:10",
+      "sourceRecordDigest": "69217cc035575383b023d87090938fc30e5a1f192f4177677952d281ac2ce02b",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 151,
+      "clauseSha256": "5406ed4c84739574371d599ffd5aa430e66fa2079846d622bf962612f5811e9c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:11",
+      "sourceRecordDigest": "0c3e11cbeb43f8756c99b444d675cc724c924990abe6c4342578ef1bbcaffe21",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 152,
+      "clauseSha256": "f4292f55ad0f36604ebe6e47e11cc49e36000907e06bd93ee448933afcda1686",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:12",
+      "sourceRecordDigest": "9c6fd1cf5459cc3dc8339bf953b3bea3017dc77c6ea20402c16d1c1b20071724",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 153,
+      "clauseSha256": "092e9820ae48695e6943b36c43610011692de49153e361b899852c6f27195680",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:13",
+      "sourceRecordDigest": "bd39483a4ec3562c92bb888d0e818a454e0f310e2b900b7981d989c69bbe2c13",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 153,
+      "clauseSha256": "a531260fedce09f4f631f9dd7b18601e404c95590130b475336a1059ed810b39",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-ROW-SEAT)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:14a",
+      "sourceRecordDigest": "e1edf27c8c22623a62603d714b4eb96692d682b14f617eec88b702076c9d7b2a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 155,
+      "clauseSha256": "681b246061303d9976055c4e1dd522f86dca86054dce2b891bf4b97186d97743",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-11",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:14b",
+      "sourceRecordDigest": "8906112a3adfb923890a484f50a9a94cd34a1df58952a57c0ea1569fc5bccbbb",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 155,
+      "clauseSha256": "5ba9468d282dec961103ba6a497e195b1417cbc0f2867c54192aed7d0d8c04cf",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-59",
+        "DSP-65"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:15",
+      "sourceRecordDigest": "2ebbd2b7b7b1588e3be121047f402117000ccac65d4da4a21bd2c461e7a35973",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 156,
+      "clauseSha256": "ec74716e693681e01853c83592fca57eb8da007c33a0fc5843523cd31daa5067",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "Q-BR-01 part A (閑)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:16a",
+      "sourceRecordDigest": "a48df7aee3f7fb137d3ff6daeacc87f46a6c84f42375fb8ae637b1bc3d808db9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 158,
+      "clauseSha256": "7878f926a4d66c3f5180a3b69cf2b21aa9bab22bc6115e98a00b8806beb8902b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:16b",
+      "sourceRecordDigest": "f24951164a7372f47eab634069e2d34b699e752189d294f3bcd97421e527d383",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 158,
+      "clauseSha256": "46d7f625f8b119e310534b7306230fee221aa5de4d4d6c5205ba4f39db11ed3f",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-65",
+        "RU.READING_OPEN (守照)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_co:17",
+      "sourceRecordDigest": "2d410cc79fe25e1481a4433a2d43d036ea0c674f56070bfee245f999684994a1",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 159,
+      "clauseSha256": "596bab434a149887f1e0c6d9899365b626af7a3296a6ca6e5b81c0ca3bccc3a9",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_co:09)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:02",
+      "sourceRecordDigest": "59f99ac075969046a5edb30a71801c4c090e2722b5f95d11f23dce9f1015dc68",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "799fc438d3b90e38f0594069d42de0a13f127ee04d94491baa3e240445e91233",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:03",
+      "sourceRecordDigest": "8937e43f976c38e92a77bf3bfee856b5de8c9814307cf8a5916cba639b9b4806",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "aa5cdfa6273b9a8a5b984ff5873cb508f1156dd593cc26ab73f0f367eb4dfd52",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "RU.READING_OPEN (同行 zone)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:04",
+      "sourceRecordDigest": "9769b3868e2eb90564e7e548cd3acf57ee3c62209e11cdddb5d433bb757140f2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "960f41c6bf9400073a48de195cd27e3cd5956990abca317d30b1f515204e8a33",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "DSP-11",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:05a",
+      "sourceRecordDigest": "a32c0eaf98caf45da35ddb3670c375b5f81bf6a189e448d3533bd3361a6c31da",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "adf4f5996587d75dc6261ae4d7687f65ff551dd9d52ef50e564effccec9b476f",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:05b",
+      "sourceRecordDigest": "7cbb34776f24ac20d819741a0234dc5151612fa25cd76b98fc03fd2e01467972",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "0d12bd064bf6859154f16be4e8cb0b049c28562788fac730ddf59199f9a6686b",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "DSP-11",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:06a",
+      "sourceRecordDigest": "23ce5acf524cb843d09f06a4bb37070883d476d4ac6268d7d69a1ae13ae58fd9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "8ff2737a3795ffa73d085a8d91b68093ab8d6a6b7ea307b9f6eaee8311b6ad79",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "DSP-11",
+        "DSP-64",
+        "RU.UNDEFINED_SET (耗殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:06b",
+      "sourceRecordDigest": "29e6be88bff5e0db13abc0dfbc1127ab70575c20d01d06ce973eec6af803111e",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 332,
+      "clauseSha256": "d7cb40db6a64ea936550139a3b2646f1d928a6b3cf73dba4fe32801e7322d2fc",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "integrationHold": "D1 necessary-condition and adverse clauses 05a/05b; unresolved 06a attachment. Source Hợi grade is unlisted."
+    },
+    {
+      "unitId": "M3:menh:thien_luong:07a",
+      "sourceRecordDigest": "7d81c13eb547a1d2ada58380c00700f72c97c73e62d71b9a462b299f40692d5c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 333,
+      "clauseSha256": "142a87277e9c28404cb545a5999c44ad814554accd75e43c34a5f4a5ba40d124",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:07b",
+      "sourceRecordDigest": "a0caeb2ac2e13d1f60007c4bd45744184abb9f442b45eeb57d73ea1e96693b24",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 333,
+      "clauseSha256": "85eca338851698c88a4d93edbf7f56146729fbea2aaecc182ec09176f246f296",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:07c",
+      "sourceRecordDigest": "136c9e2460ef7cc0e258b4cb4e58ba1c0d938dc2afacdba08aa5880f736a7a34",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 333,
+      "clauseSha256": "db64907c976418a366324f8bdb025f9f607c9adb0f6ca84244158f9aa6572b55",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "RU.UNDEFINED_SET (殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:08",
+      "sourceRecordDigest": "edbcc0cf5f50d6cfd9274b41d3c68104189265eeae92489e240c4c5b981efa07",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 334,
+      "clauseSha256": "2bb6edfdd45eb70ffe5710edfeccd870964f889817b0ae4275f20b6fbc22bdf5",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:09",
+      "sourceRecordDigest": "7e0b3b12490a28aeab16ddc44e5a89cc96823df8a118fc2562d00b984e3d275e",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 335,
+      "clauseSha256": "fbf7b5be6ca7f7a65637720f220cceb3b1ed3d61f255089b1242899518ea6bbe",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:10",
+      "sourceRecordDigest": "15d1a5b6b62c19aa03bc070546c8ad339a3fee65e0dbbb9b8f412082a3e55ba9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 336,
+      "clauseSha256": "20f4333627a9990685f7b852d30db3264cda7e19d1b552caddc5ea041aead5f8",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:11",
+      "sourceRecordDigest": "2c13e2ed829cede5a5054c9765b9e23a2e3369916be31163ea82ec313ea44402",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 337,
+      "clauseSha256": "28c87f524b877e0bc9cbc39912522df19b80e514a7bbd7f16849652b3c99bacc",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:12",
+      "sourceRecordDigest": "b67edfce672274f1eb658da09bbe65f8c5aece4cd63928c6df3c586eddcb2d7c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 337,
+      "clauseSha256": "c0b4edad4d16145ac1dfcae921a1eff9ad6e490b3dc8dffb1fc94a11c4d01b06",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W1B-ROW-SEAT)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:13",
+      "sourceRecordDigest": "3ae3f1f519d6d98a806ead395ed491542c4a2d3333967b00e5cdf197ce170585",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 338,
+      "clauseSha256": "d82f7148ef233729e641f72e210b2dbfedff2915f0e38c2f8be4d7d3b6f359db",
+      "encodeStatus": "MIGRATION_PENDING",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2A-341-READING: thien_luong seat grade under M3W2A-341-READING/SEAT_LIST, HWF-10)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-TWO-SEAT)",
+        "D-8 (which entry governs the pair)",
+        "existing SPECS candidate CSI-v2-thien_dong-menh-24 (SAME_LOCATOR): migrate, do not encode twice"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:14a",
+      "sourceRecordDigest": "59bd05a1aeae6873b3d696d95df3792f80c82cffe0935703da7544f146a1c91d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 340,
+      "clauseSha256": "c90809e4b164dbe96f47c1e1b6d2fa34a2078bc1adf7d004415c43778e3eaa29",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:14b",
+      "sourceRecordDigest": "8a0c27b1b1282ee6a1f171962188491a61d2382d059b33da9b616251e75e7bc2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 340,
+      "clauseSha256": "eb694704098b7bf4ef77e8f838b14f4423010e5883c0434d1f841636d8187c3a",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "DSP-11",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:15",
+      "sourceRecordDigest": "8c26ccb2a5e4825a55dda97efe42b9cd52a21cad8b9d8ad152297f149d0bef03",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 341,
+      "clauseSha256": "297bc537b4c38ca15445c7546444471892fddace053c8451c67e82d7c2dc1016",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "B4D03 / HWF-10",
+        "D-8 (M3W2A-341-READING)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (機日文昌左右同)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:16",
+      "sourceRecordDigest": "40ff49f60d95c7a2834f07d11c046b4a25745a3d08537d26e8454cb7806fa9b4",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 342,
+      "clauseSha256": "8de44ba5ce1010e2b0dd39b0c43980c3f09dc9539c2972af0554d4d18be01beb",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "DSP-11",
+        "DSP-64",
+        "Q-BR-01 part A (閑)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:17a",
+      "sourceRecordDigest": "6e017b4420f157f40e3931221722afc1fabcb8799c0de15176b39f7deaf0adac",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 343,
+      "clauseSha256": "87b3f9469963b881e3ecd37f9c301420f43db6224362c9d2b9b023edc66cbaf4",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_luong:17b)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:17b",
+      "sourceRecordDigest": "f547ae5d361da6d130cc63a2fdcbccb7855bf668b21c65122b700e6ab5985ad0",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 343,
+      "clauseSha256": "17fb678651a31006cbed5d9846e8e82c7a6dd2ac6e2e8ec936bc287dca3963b6",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (M3W2A-EX-DOMAIN clause c via LIVE_PEER thien_luong:17a)",
+        "RU.READING_OPEN (破軍卯酉)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thien_luong:17c",
+      "sourceRecordDigest": "8dd004f954986a001e9a74c8385bc082bbeb511005948e1370de64ffcf7d176d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json",
+      "line": 343,
+      "clauseSha256": "8a661820a504bfbfb1b5d2564ad36dadf1dae99457ba50037d3746970f9002b7",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "RU.READING_OPEN (得此)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:02",
+      "sourceRecordDigest": "f1cc5565f3367d31310697256284cb454e840a20b723884a4e4f31011b3a7a7c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "16492fdd6b4ac6da4388b187b27359abbab4662a5b79cc2ba95f5e3d112162d6",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:03a",
+      "sourceRecordDigest": "831ff9d691f7df09801bd8bc4ff3265e89cd9d368229938f7b149c3949253e08",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "c44b38902a5d4f99dbc440114efd14cdff316f29b92f77ccea49d0526ca2eab1",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:03b",
+      "sourceRecordDigest": "50caaf836ad63146b169ec4c29d570ed4260db2a10d0c486fc5965c17d846f1a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "67bcb49311d121f9d7908a112840ad58540d467229a03bcc7020ec196de7395f",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2B-ATT-CONT)",
+        "DSP-11",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:04",
+      "sourceRecordDigest": "02e207130a57532dac6cd5c8c1b20055c939efd085c459f9d9fb45be0c60fd15",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "af4da77e2ee700f0cc90cada17fc240721203a05c96b58ebbdbf7b16816cad5a",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "DSP-12",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:05",
+      "sourceRecordDigest": "ddb87001c8465f50d8c585c209301843705ac91dd567b8a1ebb3be4c75611b02",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "8c79c6144ae91b724ff57a80ed127a138bce744a1f36705d307f9e885d10f5cd",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "RU.MARKER (空亡)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:06a",
+      "sourceRecordDigest": "97a4d97d7a0ea19595c9a66031f8544a5c55bcb3b9c64ccd86d42aa60249de35",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "d6a6f80fda89cdaf22c956dc4da96c66f399acdef2309322534853165e57ad5b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "RU.READING_OPEN (生鄉)",
+        "RU.UNDEFINED_SET (兇曜)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:06b",
+      "sourceRecordDigest": "6026cebc3f0e5c6e351a369aa5f5bfa2a110cd99bc5772a34d9841d424296a9c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "968a19b7c071b5320a84a3213451b72fc9e7c978ae2a674777e1ecff9d4da976",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "RU.READING_OPEN (刑囚)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:07a",
+      "sourceRecordDigest": "3e4d47ab7a5651801ee077a8a496a5881fb52ee7847867917270724daa1730bb",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "769fd413b669138c2bdb1bb69d53d896681437e912edeadb4694cb5ff55b6c77",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-SEAT-VARIANT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:07b",
+      "sourceRecordDigest": "d7ad38e899c84dcf0fa79a691c22d90d70bed09a8ffe51c188d04ce8755f4f31",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "a1c37b2e3e38471eedcfb60af09b82eae0ca3c41f749df5f2e40dc62abfe73b2",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "D-8 (M3W2B-ATT-CONT)",
+        "D-8 (M3W2B-SEAT-VARIANT)",
+        "D-8 (M3W2B-STEM-BRANCH-LIST)",
+        "H-P2-1 birth_year_branch"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:07c",
+      "sourceRecordDigest": "dd5cb6e9b9297ef863888b0aa8849e46c77067be5c4f618b680bb24dffb4f3b1",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "ffe8d3872f1ada50f37c21db1e5eaedd618ab3f68bccc4cd413acd44894e1734",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2B-ATT-CONT)",
+        "D-8 (M3W2B-SEAT-VARIANT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:08a",
+      "sourceRecordDigest": "713f5cf950ad45d3010d23c5923152ae869353098e871fe7327d39e08480f4f7",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "279b449c81cd18f8ffd21fc6027bb6842b4c7c5901ed1abde7cacbe4c62c39b1",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:08b",
+      "sourceRecordDigest": "7190de9d5b754422da46863bba39948338a88480c07ce95b8b69fd55bd50995c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "d7361c4ac755a63253bf4f481f43a1a9411769648ffbb55ddbeabcb5ad41c3e0",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:09a",
+      "sourceRecordDigest": "85746e67e60230ef010a3d27d7f454d0bf3f4a42b64c59380d9518ea6d8c4d00",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "ceadc4a40932a0c65c099e07f859cc4406d65ec88cfa39ec36bee6a9f9f7ed76",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "DSP-65"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:09b",
+      "sourceRecordDigest": "412b5bfd471fb3ab27fee602d1f08a53404d08693257f51afd4bd54ff4aa6b21",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 349,
+      "clauseSha256": "d456301be6790b368f943118b572c6f1cc137a4c1bd038ecffd6cfb83b6c9079",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:10",
+      "sourceRecordDigest": "d8f212ccc1905a3efda909c293ab9c314b64c6ddc4b751d0d5344bac87d46ef0",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 350,
+      "clauseSha256": "28a57baae187fe5d1c67372f2006bb718f0ce7ef17bc5ce8462cb71890615c7e",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:11",
+      "sourceRecordDigest": "f04ec8dd55acebc46b45275fe478a98c8ba84b446df6db0d4bdd51fca99af8c2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 351,
+      "clauseSha256": "3697bb7509aedc5969f53aa6d7adeec113ddd57a57f7413e5d51549e84effd21",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:12",
+      "sourceRecordDigest": "d277a6bb9a23ac57ad1c066c4daf8d72898cf7a34f62fc84c3bd58eafc790e96",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 352,
+      "clauseSha256": "be030d804163af5337d74da234c7e9400de8b19f502c9cef0f5329b84e5fbc7c",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:13",
+      "sourceRecordDigest": "6a627836fd9bbf2b0aaa6f42d348e528932257b0ad7bec56bc8b15c0ca619be0",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 353,
+      "clauseSha256": "5a8b3f5f998f83fb154e9be2fc0a2d2523d076f1cfe4564d4d127f479058390b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:14",
+      "sourceRecordDigest": "673a876fd74d13b8c9da79588aedf32da805d0067a57b20970fccdbadad2a6d5",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 354,
+      "clauseSha256": "724d2cfe3e58365e38dd8e409771a621950e85a2d90213bfc1fdf73646b93192",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:15",
+      "sourceRecordDigest": "8a068911d58abd4f5fecdd4cf7683830395f6fc00d61c937ff29e5ef74a1da75",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 355,
+      "clauseSha256": "6025281da54dd513e4371ae3af4c38ab554d5479a2ed719eed3e093c947a64d7",
+      "encodeStatus": "MIGRATION_PENDING",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2B-EX-DOMAIN)",
+        "D-8 (which entry governs the pair)",
+        "existing SPECS candidate CSI-v1-tu_vi-menh-24 (SAME_LOCATOR): migrate, do not encode twice"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:16a",
+      "sourceRecordDigest": "891ea6ea308f7589949d1972cb4a5d7909897319feecd3212de5a05f8984ab27",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 357,
+      "clauseSha256": "ebe77f8d266c44dc23aafbfc9a626d6d34e03b61a3c31fcf3662d39634490c7d",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:16b",
+      "sourceRecordDigest": "5e56194b9a3ed3dd61be8c0dd2ed30bc3128406c7775123dbafa8fb4746dbf3d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 357,
+      "clauseSha256": "b7423a5c7b27123692ac518c6386eaa11718171adf026292c4b577402344cf3b",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (M3W2B-ATT-CONT)",
+        "D-8 (M3W2B-EX-DOMAIN arm selection)",
+        "DSP-12",
+        "DSP-59",
+        "DSP-64",
+        "RU.READING_OPEN (科祿)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:17a",
+      "sourceRecordDigest": "95cc7aae6337cee7443b16fd3b496ce8ca6f31a89a37a833e6bea2db683e83ce",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 358,
+      "clauseSha256": "aa6e107c35027ba8db8c103485e18bfbac5b987945efcde848c079364b719206",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:17b",
+      "sourceRecordDigest": "a9694e9b001897054bdb28ce8ea4586cba2548f365b41f22120d7ae98803e52f",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 358,
+      "clauseSha256": "2ed9066d8924183c30d8f00064c97f163e6ebeb11c8f58f72ecc70237ee6c234",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2B-ATT-CONT)",
+        "RU.READING_OPEN (殺強無製伏)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:18",
+      "sourceRecordDigest": "486b15791b09a0f1a1e7f14edf00d6aed065b691afd7331a551a3ee6ac06ba82",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 359,
+      "clauseSha256": "7b40cc09a88c41006603de7c3ae785d850cd6a739ae3bf1cb3c65d22bb98b6de",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (M3W2B-IDLE-DEF)",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:19",
+      "sourceRecordDigest": "85444cf0b0b30b755cbc8b0e9dd7c050f406163f7e153e32799eac8c52b4c1ff",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 361,
+      "clauseSha256": "e60f2d1e8bc5b54c7aaeeb7c7721a4724327a4af908b46e87f7e48b4887ecd5f",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:that_sat:20",
+      "sourceRecordDigest": "dfa9f55a8ad8eafcf310dca2e90f3bba65a1fe0f2b6df1109fd4680f46b09392",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "line": 362,
+      "clauseSha256": "09d78219f366ed0159be0c42fd3746617cc2eeedddcafc9966c0eb816e03fe26",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "DSP-11",
+        "DSP-59",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:02a",
+      "sourceRecordDigest": "3f2f153fafbedec3909ca40886f37f1fe10206abb2958fee73cf4306dac17d26",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "12d4299e5d28a2cfac3a12377b84f29d66902f6e348ed407c905b5c6ea2ef8a7",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:02b",
+      "sourceRecordDigest": "4cf0b3736e0f0ff6a3795d6729dd74d6ad368d7e3e7e9c7721f9f112d2d225ab",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "5200a6e4f89c07847192a291e49a1cd8cfdcac2e1374df47d95af6f03974aadd",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 day_night_birth",
+        "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)"
+      ],
+      "predicateQuestion": "day_night_birth (J2:164 夜生 / 日生): which births are \"night\" and which \"day\"? J2 writes no boundary; J2:818 只以人之本生時 confirms that birth time is meant in the Phụ Mẫu section but gives none either. Unruled alternatives (recorded, never chosen; evaluated per witness): DN-A hour branches 卯-申 day; DN-B 寅-未 day; DN-C 辰-酉 day; DN-D clock 06:00-18:00; DN-E local sunrise to sunset (needs the birthplace). Every set agrees on the hour branches 巳 午 未 (day) and 亥 子 丑 (night); 寅 卯 申 酉 (and 辰, 戌 under DN-C/B) are boundary-sensitive. A second reading, SEAT_HALF (夜生 / 日生 as the Sun at a night-half or day-half seat, compare the QA layer 戌亥子為失輝), is RU.READING_OPEN and needs a seat set that no source defines."
+    },
+    {
+      "unitId": "M3:menh:thai_duong:02c",
+      "sourceRecordDigest": "0ff7cc9eb630fb01d2b95c59922f0bed1c31df5c35d01a49e0a0d6f1e8e9dc75",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "aa047ffa06163ac9f0fbbe03fcdd9cd3d5631050a906b31ef5fb0be432820587",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 day_night_birth",
+        "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)"
+      ],
+      "predicateQuestion": "day_night_birth: see thai_duong:02b (same question and alternatives)."
+    },
+    {
+      "unitId": "M3:menh:thai_duong:02d",
+      "sourceRecordDigest": "32692c72a5b880b7d73f53d501407637505fae70eddeec8ba458f8540f84f372",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "ced254d2d7153adf1b3dc273785a20a764e473c94e1c811ed8087b244e682527",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8a (SCOPE-1)",
+        "H-P2-1 day_night_birth",
+        "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: birth-time grade against the seat table)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:03",
+      "sourceRecordDigest": "a4123605cad09ef35fea88dfdafe1ce2640491396e9d6d5b958889bf77588506",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "76493e8945b28f48aecd9f9c5ab5988b974c6f64c26274fbb2d57c645d397539",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "DSP-59",
+        "DSP-64",
+        "RU.READING_OPEN (守照官祿)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04a",
+      "sourceRecordDigest": "48c97dd2257bf8f8b8a55cc86ea7e6ce531c01caffeccfbdfc643a72e546afbe",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "f051d5f9286f705a4642384464085cfba5d2171d925ec944a356fbb6aa93c162",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 body_palace",
+        "RU.UNDEFINED_SET (吉聚)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04b",
+      "sourceRecordDigest": "444c0328d7817129f98a154eeb870fbb4434b6830fd0b097c60c9cb91c78433f",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "51be27f7161310b69f998f73d130904fdb008b08f55f298f72d9993024427951",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 body_palace",
+        "RU.UNDEFINED_SET (否則 / 吉)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04c",
+      "sourceRecordDigest": "b67d906691c6185315a89e041cb65e360c5166a68936f8480c3b03a347de4a6a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "49e040cd5454f7e8c82e10f928a456810d9a3821293cd7436f8afeff790680d0",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 第一廟所 is a seat-grade claim)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:04d",
+      "sourceRecordDigest": "8dcbfdfbd94a3826467aead3f918fd88944f5549bbe4efc49c1fd973444e64ef",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "47a7a5b4c2e859103f29a7cb54d89e1b79f50749aa4a02ca27101cb4ace34d99",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "OWNER_DECISION_REQUIRED (M3W2C-DN-GRADE: 次之 ranks a seat-grade claim)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:05a",
+      "sourceRecordDigest": "bda629c2df25873ef095bf6d60fab13e92eaee5ca82847b18502e9f757a96c45",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "d68ec70ca29a54aa6f6fa025273e118a7aab1314a1fa426847aeabdb539bc72a",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 birth_year_branch"
+      ],
+      "predicateQuestion": "birth_year_branch: 申生人 read as the year branch (the chart lunar year branch is known; there is no evaluator op). The reading \"born in the 申 hour\" is recorded as an open alternative, not computed."
+    },
+    {
+      "unitId": "M3:menh:thai_duong:05b",
+      "sourceRecordDigest": "b752147def0b306e3359c94be30653a8612c4a3a4de3a829dc8adf12c986f426",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "d3dab809841e49a2fec9fcce71599a2d23325dc3e21dfee9a83e8016792389b0",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "H-P2-1 birth_year_branch",
+        "RU.READING_OPEN (否則)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:06a",
+      "sourceRecordDigest": "47196ed09cf817bf553ee7aa2deaf59500f974dcc8c1bfe863892a5b4e4f1cde",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "80636100705f25455d6f15bab6a90dbe8d4dd49710b1badb2e9358aa34ee0460",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:06b",
+      "sourceRecordDigest": "64f303cefe1270fab63983dd1df6a3af0a0d8d173f8935d3bb3aab0bbf7003b5",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "05d4070ff8478ad60ee53f8b7132928d213ea8632ddec165cf930f190f13b9ca",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:06c",
+      "sourceRecordDigest": "ac79d5e5d17cb851dbda8b36610f1cf7a734bbb4337e9b8fdcb3d3c3c319ebec",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "6c927d9344b868516ffd1e150ce34eee60dfd9a5005ef4a61d1f770a1c15910e",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:07a",
+      "sourceRecordDigest": "c97f4bd7aafcc6cfa7790d25b9cdfe5968574a4def86dc23329abe1f909b1c7c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "973f9951fb86e176df60c147731df7c2391406ad20d9fb0939e9cfc72f750743",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "RU.READING_OPEN (沖破)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:07b",
+      "sourceRecordDigest": "33e060fc89f44a5ca1025d37f8fbd011327461260621012704672b62bafbb0a9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "494c1d568f4c44f28ee0c9e1cec10c4bf964e5db2fc9cfaebcc29801e8474e2a",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)",
+        "RU.READING_OPEN (沖破)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:07c",
+      "sourceRecordDigest": "3c117c8c0590003fc8d66494abef4a7e074b11b47952a00f3a50fa997382b26d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "459c0581722d09af6702367bc4a8a1c9b0136c17aacd970abd0bd1304dfb8c8d",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)",
+        "RU.UNDEFINED_SET (兇殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:07d",
+      "sourceRecordDigest": "e9d7abee6ae98e817591dea561edc0b9c00a8b92c8980fe2476634fbab3f2653",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "39cdcc421f86ee0ce013763d808f080447635e4eb1513fc69433ce10de52ffe2",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:08a",
+      "sourceRecordDigest": "a37f4e4f38d3ddd19e8f0fac9527d768293cb5ad00630362e9485008404c5e04",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "5137e099e020096022e87bb44b7ebd08f797760a6c954d104571001aa1185dc9",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:08b",
+      "sourceRecordDigest": "42874eb0b7f6f22456c0dda5a968d78bb5133863cd33a22c47c89c1ecdac5b82",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "592f4276eed9931db031526e89ca550ead44a47081b8314ee28f1c507e2df1dc",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:08c",
+      "sourceRecordDigest": "dc9393ff02f8aa6e03c7bdb7e7e7904ed327a4dbc7ee84cb67c45c3b2d0fa230",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "9a3da3024a5af6546c56aaf56a4b13d90e26dbbbd43e48f5411c75f3875bab4c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:08d",
+      "sourceRecordDigest": "a7792f635005f5fbf23de743391d20498b9a0aad30109525ed06bc952d8baaf0",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 164,
+      "clauseSha256": "109d7b2fae50f9084449706bd6770b07fa880de9c3734d50cbdb29ce12eda66e",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:09",
+      "sourceRecordDigest": "129422a28a61e42f3ce597dd2597f2a7d49b7045f26e028723d979fd5aec043c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 165,
+      "clauseSha256": "8a51e998a8595a2a54a2af7416f40efbd71d9df621a0aead9c69c5818472a642",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "DSP-40",
+        "H-P2-1 body_palace (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:10",
+      "sourceRecordDigest": "cdf6018648cb16ab9566aa48ef36b4b8280caf9dc9e158734aa2c788b12fca85",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 165,
+      "clauseSha256": "0d97c64ced503391ad38822eac051077928cfc28250f38fbd36be963a6386e04",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2C-SEAT-SPLIT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:11",
+      "sourceRecordDigest": "7187826ff205ab732cee9691b1b3d6ec154632fd06e4443ceed93ee694c50157",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 166,
+      "clauseSha256": "7b014deea9190264f70ba84f0513c60b7dfc94dcd0fed16db6138f0bb205e14c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2C-SEAT-PAIR)",
+        "H-P2-1 body_palace (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:12",
+      "sourceRecordDigest": "27b1087f7a928fe5517e9eb580f0ef96a100135e2acdfbac8c93e1a19a4ba4a2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 166,
+      "clauseSha256": "b03bbec39635d32bb36868a868ac70fd0c6848e0c62ed0e545d49ab4357617e9",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W2C-SEAT-PAIR)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:13",
+      "sourceRecordDigest": "52014db1e1ac7059343b24498279f746cf1eb35ea7d4f46209685d7c5b60da73",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 167,
+      "clauseSha256": "046a741234ba403df45e8b74255bbbe1e9c18625831aa48b5fdc41b6f1512d94",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8 (M3W2C-SEAT-PAIR)",
+        "H-P2-1 body_palace (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:14",
+      "sourceRecordDigest": "39191a06357afe87e2e89185febb0b22fab1e5a6436f4726f13e89785aaa8260",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 168,
+      "clauseSha256": "4d9d418a3cba2c674b5f5f71169d89c1c77e2e6a671206d0fc896e1420fbd8bc",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "H-P2-1 body_palace (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:15",
+      "sourceRecordDigest": "25530cb2ce4d4048ef303f2d04448a99d9c37d5257daad7b48546d43654abbbe",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 168,
+      "clauseSha256": "95b7dce390b9b7ff52fafefabdbfeec6b75051028d6284e9a31ba6053f73dd77",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "RU.UNDEFINED_SET (殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:16",
+      "sourceRecordDigest": "f91eafa234430e75768c89f76967e95c6ad76d99859aa8a0d7be113c33c83470",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 169,
+      "clauseSha256": "ab7d5c741244b1ea42357483c552057cfea76cd5676c3f628659958a45b0e175",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "H-P2-1 body_palace (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:17",
+      "sourceRecordDigest": "b953fa75e6434104c41822ad45a500c83e12c2516a5cb7708b2b9ceb0547db81",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 169,
+      "clauseSha256": "991b9a598793cf43190a79acf564bf36a4c448343ec141a35736c29d8ed93389",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:18",
+      "sourceRecordDigest": "46a12316d73b81b27c49dd41025a741fde8a4e47386babb699c83de92a049f1c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 170,
+      "clauseSha256": "7780bd298c4f63369821adf1ec594d6e44e3d85bf45f3da192556dec4c92fc8f",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "DSP-40",
+        "H-P2-1 body_palace (exclusion arm)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:19a",
+      "sourceRecordDigest": "839bb433452c02cf3165f84fef0711189b58191e8135ce253464bbf447c4db54",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 172,
+      "clauseSha256": "8cc4f07cb1b4cd9717209a3874c66011663dd3aa1ca9de50745cd090894ddcfe",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:19b",
+      "sourceRecordDigest": "db2d5a83823c702b18816e9667e832beeb32c487adcf6ed18c795e0a6c1d7e8c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 172,
+      "clauseSha256": "bcdbeeff88cfaeca6587eec8c204005d057fdb876bbe538d76d049da142fe470",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "DSP-59",
+        "DSP-64",
+        "DSP-65"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "sourceRecordDigest": "68fa4b15dd68e29b2e254cf13ec1628badcf494f93edc5f1571d84f3ee9ca064",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 173,
+      "clauseSha256": "e9fb7b83019f61115f9ae348ead0286a58ed9cd31f4e71cee172810a8d6f3b9c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20b",
+      "sourceRecordDigest": "dda1e994b06201b8901c10f6df4204eeae7a9a08a34debb9454174eac4416fe2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 173,
+      "clauseSha256": "4a925bc4da167968e1303a85975844b64bf0809c978fb82afb88e99d28c2cdd6",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20c",
+      "sourceRecordDigest": "a515e2ca8ea7fe1efa8ab91ecdb23badbb8f108df2edda5eeaabbd794b1aba6a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 173,
+      "clauseSha256": "e6ca536f3e65206cd5146422f43cca2dce747da83b8e147c6ec04256ca6a6481",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "RU.UNDEFINED_SET (殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:21a",
+      "sourceRecordDigest": "44b03b1c6872867b3501f7d77ef77bd5af5bbe09da26cdf3482532ab244d8052",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 174,
+      "clauseSha256": "24e5964c5796cd0c219b16101ed30d02cd7969d9cc6e5bac2044f7305428dabc",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "DSP-11",
+        "DSP-64",
+        "RU.READING_OPEN (失陷 / 反背)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:21b",
+      "sourceRecordDigest": "bbdbb9b3c38b784da99282288a8eeea03735d0575ee1df0e315344fbc49c9606",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 174,
+      "clauseSha256": "b0eef61f4c0b44a3a7c1c5a7f1afe150ce1de3aea107054984e6b05cc5c76914",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "RU.READING_OPEN (失陷 / 反背)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:22a",
+      "sourceRecordDigest": "85b90b8be3abfb790628d67c8775c81ed19696e2bf09e67ab9994d1bef396219",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 176,
+      "clauseSha256": "903043ec8af8eb6a9d222815e84dffab6eb30fb3bd7ebf6cbdc01d00af520dc8",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (正照)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:22b",
+      "sourceRecordDigest": "b124ca565a23db28a357615c59961f912e25e6367f01bdd9dc3283a9df8c58ca",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 176,
+      "clauseSha256": "baf16d621b7573ead0023b7431fe6102ba81173a934ebd000f3abe521aa090d6",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (正照)",
+        "RU.UNDEFINED_SET (吉星)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:23a",
+      "sourceRecordDigest": "325941f6f2c428068130e545046ded018b4357ac24bb30e6db37ae933c43b8d9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 177,
+      "clauseSha256": "b70d89c27392ec856a28d255848926837128ae8e831a20d55e687f2cbe5af54a",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:23b",
+      "sourceRecordDigest": "b4a597c75f94484b02b3c77fe05afd0efd8eb2bccee74b1dc43b1b1a0ac41e97",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 177,
+      "clauseSha256": "2a48c215e5809d22dc4b704ee8b64f4e9f140b5bf0295dadf5681d567bda5285",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "RU.UNDEFINED_SET (惡殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:24",
+      "sourceRecordDigest": "f09733a1dee1df1f14f877ce825479923cfcfa78e2be4d32e22a0bd1fa121327",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 178,
+      "clauseSha256": "cf93ee930d34dc777d72e7fc3a4b86138cf20633f4ee7e5a72e1d0660a155a9a",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "RU.READING_OPEN (反照)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:02a",
+      "sourceRecordDigest": "380bdb8cbd1b39244c79ff4719138fbdec3b7e6556b5b53bab9b5c8942cdee0a",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "dc50e4eb39b1ce6d44f0fb9730d7489cf526b76ad939b58a7c26ef27f8d04408",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:02b",
+      "sourceRecordDigest": "8498890ab7ca1f0d73a3ec13906e07cb4872c7ff27fdabe7201f341749412f44",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "76eeec9d338afa6427dbb575a14ebbe1550729386f8ca1a0794e48ec6ec97c5b",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:02c",
+      "sourceRecordDigest": "9853032ece19e48f5004c7bd6086d76c82eca10d01e6e05fa9cfadb0444e1030",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "263a47134d25cf1ecf1d10905cd0d4a5eca7cce7ac50ffd7fe78a52a24fb6fd3",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W1B-ATT-SCOPE)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:03",
+      "sourceRecordDigest": "7e54d31f032d94292c5f159df221445a87bbc38bb4af46a5ef7cff294584ff72",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "2a58f5b7048f98a2d25f0a297b80f83a622ead224b62565c86fa43e9d4316b38",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:04a",
+      "sourceRecordDigest": "ba783a5c49819001fd11b7b43a0c15b7ea5c8265389ebca86f12d7cf92748c4d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "43581af41828156ef6e1631088eedfc50eea0654a35d299f9f464c1ff1890404",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:04b",
+      "sourceRecordDigest": "8cbc86e90dbe13bb05b3428ed9e9092aa0fc2f74b1994335aeb75ebe386a0e06",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "5e4c495ca935a64dfe30bc7e6aef34fbd2f344d7cd545d8426cf63a3357512b6",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W1B-ATT-SCOPE)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8 (W1A-YEAR-PILLAR)",
+        "DSP-11",
+        "DSP-64",
+        "H-P2-1 birth_year_branch (exclusion arm)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:04c",
+      "sourceRecordDigest": "057f5972cb036775a06c2b9ac45ab6db0d94401ede61094d2cc707c8dd78aa74",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "1a0111dee5732356fba0e696f303e06c9597d3986c77076816298351c64c93d3",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W1B-ATT-SCOPE)",
+        "DSP-11",
+        "DSP-64"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:05a",
+      "sourceRecordDigest": "f758fed57d1044caf1d7f1f11d256e4f02f254439a61e4a891d94f9b4eb942f9",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "8d73e4c63e26b6fd897818528ee909cb39e9b914f16bc22e84e1da07cdd02119",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-8a (SCOPE-1)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:05b",
+      "sourceRecordDigest": "da26517b7a3b6ed2282ad1bd8fdc700ce1e657dd6a29c98413ab172c471b76ab",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "5a7cb55a68cd4abba2a8dc521fdffafb39125e211a3fb6dd0e4796511ad44039",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:05c",
+      "sourceRecordDigest": "51843c83a58e740c729ef745b5fb673d7303bdb6f7784d9aff7fabe7e47f2f21",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 272,
+      "clauseSha256": "0ee5f064e075111c7c767cfddbbdd2c7b1eb9a85fafafd6d4e21779b94537d29",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:06",
+      "sourceRecordDigest": "cf366fce43232d120949d5885385e44167fcfa3eaa1de5a2ed6cdd88b23e5a05",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 273,
+      "clauseSha256": "35dbf09dfdfa7b15ffa40778298ee5db01672f468322c64957f45dfeba801731",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:07",
+      "sourceRecordDigest": "8a5d434da95708658ac5d4312bf1f82b443d28be38351f95d4808a83b932b02c",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 273,
+      "clauseSha256": "ad1dd5ae498a6b94317878708c5b464475db585fbe81574ed49096c1f065b816",
+      "encodeStatus": "NEEDS_PREDICATE",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (W1A-YEAR-PILLAR)",
+        "H-P2-1 birth_year_branch"
+      ],
+      "predicateQuestion": "birth_year_branch: 寅申人 read as the year branch (W1A-YEAR-PILLAR): 丙寅 丙申 戊寅 戊申 庚寅 庚申 are all valid sexagenary years. STEMS_ONLY drops it. The reading \"Mệnh at Dần/Thân\" cannot hold with this row's Tí/Ngọ seat (A3, inadmissible)."
+    },
+    {
+      "unitId": "M3:menh:tham_lang:08a",
+      "sourceRecordDigest": "f9ddcec8453519ea35c9d2451a8e14e76c31328cd719c642c6b96e01bc36a60d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 274,
+      "clauseSha256": "e1a013349112ed748427f4b2bb44edf9d4e0cfef0551d470cc6f8885cce982f1",
+      "encodeStatus": "MIGRATION_PENDING",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8 (which entry governs the pair)",
+        "existing SPECS candidate CSI-v1-tu_vi-menh-22 (SAME_LOCATOR): migrate, do not encode twice"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:08b",
+      "sourceRecordDigest": "f91e469d7199186a7037cadd6d42d89bf323c2eccd6f725b57b4780e13909c16",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 274,
+      "clauseSha256": "9d2e750ff0951dc2e0eedfd7179da13241d887274111ad0b4436323fe0a7fba5",
+      "encodeStatus": "MIGRATION_PENDING",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "D-8 (which entry governs the pair)",
+        "existing SPECS candidate CSI-v1-tu_vi-menh-21 (SAME_LOCATOR): migrate, do not encode twice"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:09",
+      "sourceRecordDigest": "a3baecadde218ab81d05b793a20ac6e8d9c87f10c5a40a77a6d1a2a04c43afc2",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 275,
+      "clauseSha256": "9784e2bd88538b657d214065bce4c7cd2e242b03106f2cf767a38607a5367205",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:10",
+      "sourceRecordDigest": "59bbd539fd09ab1a7dffb36c50a17c7f0103559948cae88d31595e77299725fc",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 276,
+      "clauseSha256": "715855f24658fed9e7e78f9097be0dbd0100920b2f99fe5dc26e2771b2e1b02b",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:11",
+      "sourceRecordDigest": "9228c1f06a8daac591a3e716d36c6ebd138d677ebca44825da59c6a54e7fe164",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 277,
+      "clauseSha256": "b6143c7e7524a1e790d72c24dc702c059cf3b9836b00dafca183b4bc142e1aa0",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:12",
+      "sourceRecordDigest": "5dcf366330f40b82bbea9b2a40e5d0a123381f1e757ec3f981f5993468f2d24e",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 278,
+      "clauseSha256": "cfcbb8e2a800a05b0ab32ea20b575f5cf511ee46509764bba02ea75bc601ac01",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-1 (seat label: SCH.BRIGHTNESS/GRADE_AS_CONDITION)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:13a",
+      "sourceRecordDigest": "0933cd4077d6c8bfb26f2431e869991b43672a2f9b0b91d0695bd9331ad1f318",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 280,
+      "clauseSha256": "577f6874635428367a2b84ffa335fda2a877cd073a15003410e1896eb650cf51",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:13b",
+      "sourceRecordDigest": "346c780981fed50219ad234a9ddaf8d715f243a3d8bc7a2ad756950f30d25fb7",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 280,
+      "clauseSha256": "6a86d439f071632189850366781e33d33c7d6b4eaada96fa721c858002e92918",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "DSP-11",
+        "DSP-64",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:14a",
+      "sourceRecordDigest": "3ec3d508a06a995247ad574af26face7ab49885bc34707b2a2d45edd74335890",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 281,
+      "clauseSha256": "2fbdde68e75e570b111e972edad7482ab3367fd2169df6ad4f7ad73486f7e32c",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "DSP-11",
+        "DSP-64",
+        "RU.UNDEFINED_SET (殺)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:14b",
+      "sourceRecordDigest": "58cf6c7e5bff4666f56f1a6e4d19b77bcb83c46531b07c67fb79707bcaee643d",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 281,
+      "clauseSha256": "db43458ff172118c144a1d6f6512d9f40f65047d0d5552a4fa4eda058582acca",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "DSP-12",
+        "RU.READING_OPEN (同殺劫)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:15a",
+      "sourceRecordDigest": "bf737abbde6b7ce28a2581908013f2486cbe2a2223bebe9d4c3148ddde96b03b",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 282,
+      "clauseSha256": "561de7871847c113f1a3fc5fe654eecda164b44abd6822281d092352a0f2b92d",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "B3-ADJ-v1-016",
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:15b",
+      "sourceRecordDigest": "d50a9f0e18aa59605ab648cf296f2689e2c831f194cbabd411d928bd19ab7fd5",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 282,
+      "clauseSha256": "521d62aa54d49e3a047ad569bc69b515664090354e6d1dfd45915be9bdc492e1",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:16a",
+      "sourceRecordDigest": "ced3d9da77f80ddb28e12cc007373d45ae05999bafd91f1ffd456023cec495ae",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 284,
+      "clauseSha256": "01ebfd9559cf4340da27eba995109bfc2bf23dfba51353cba21592c9263b8ce0",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:16b",
+      "sourceRecordDigest": "28cc2488f405af01e9d0ccba443f275022128b73ef0c5a0af6a89d88c219ba10",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 284,
+      "clauseSha256": "8911981c366b45384f94bb0899d4acb84a573c4cea7cb83cb3e04109222efaa7",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (ATT-CONT)",
+        "D-8 (M3W1B-EX-DOMAIN arm selection)",
+        "DSP-11",
+        "DSP-64",
+        "RU.READING_OPEN (四墓)"
+      ]
+    },
+    {
+      "unitId": "M3:menh:tham_lang:17",
+      "sourceRecordDigest": "dbc3366d98b5ed5a9682b26cc882e6529ffcbf6744e54139226ac8fa32ac4dd0",
+      "packet": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "line": 285,
+      "clauseSha256": "7481f6d398116484572a2c44acc4e102cbd96b842fbae8f2948d177a3768e46c",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)"
+      ]
+    }
+  ]
+}
