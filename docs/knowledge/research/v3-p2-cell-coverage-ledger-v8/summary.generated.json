@@ -1,0 +1,134 @@
+{
+ "schema": "b3.p2-cell-coverage-summary/2",
+ "cells": 168,
+ "byState": {
+  "RELEASED": 14,
+  "VERIFIED": 0,
+  "COMPILED": 13,
+  "AUTHORED": 0,
+  "SOURCE_LIMITED": 1,
+  "NO_UNIT": 140
+ },
+ "cumulative": {
+  "authoredOrBetter": 27,
+  "compiledOrBetter": 27,
+  "verifiedOrBetter": 14,
+  "released": 14
+ },
+ "units": {
+  "counted": 429,
+  "compiled": 406,
+  "verified": 22,
+  "released": 28,
+  "byLayer": {
+   "REF001_PACKET": 86,
+   "M3_W1": 104,
+   "M3_W2": 234,
+   "M3_W2F": 5
+  }
+ },
+ "legacyMigratedCandidates": {
+  "count": 203,
+  "cells": 24,
+  "released": 0
+ },
+ "perPalace": {
+  "menh": {
+   "RELEASED": 8,
+   "VERIFIED": 0,
+   "COMPILED": 6,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 0
+  },
+  "phu_mau": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 13
+  },
+  "phuc_duc": {
+   "RELEASED": 2,
+   "VERIFIED": 0,
+   "COMPILED": 0,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 12
+  },
+  "dien_trach": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 13
+  },
+  "quan_loc": {
+   "RELEASED": 1,
+   "VERIFIED": 0,
+   "COMPILED": 0,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 13
+  },
+  "no_boc": {
+   "RELEASED": 1,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 12
+  },
+  "thien_di": {
+   "RELEASED": 1,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 12
+  },
+  "tat_ach": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 13
+  },
+  "tai_bach": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 0,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 1,
+   "NO_UNIT": 13
+  },
+  "tu_tuc": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 13
+  },
+  "phu_the": {
+   "RELEASED": 1,
+   "VERIFIED": 0,
+   "COMPILED": 1,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 12
+  },
+  "huynh_de": {
+   "RELEASED": 0,
+   "VERIFIED": 0,
+   "COMPILED": 0,
+   "AUTHORED": 0,
+   "SOURCE_LIMITED": 0,
+   "NO_UNIT": 14
+  }
+ },
+ "note": "Separate axes and denominators; never a completion percentage. 168 tracked cells is not 168 readings."
+}

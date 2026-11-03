@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
+  "reviewedDigest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:04:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The headline paragraph faithfully renders 若居巳酉丑宮，乙丙戊辛生人，文武財官格. The source says only 若居 (if located); reading it as Thiên Phủ in Mệnh is supported by the Mệnh-centred context of the same sentence (the second half says 安命者) and the preceding 命坐寅午戌亥卯未 clause. The second half of the sentence (亥卯未辰酉 / 甲庚 / 不貴，先大後小，有始無終) and the seat-table rows J2-239 (Dậu 旺地, 乙丙辛), J2-241 (Tị 得地, 乙丙戊辛) and J2-243 (Sửu 入廟加吉星) are all rendered correctly.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2-237; J2-238-243"
+        },
+        {
+          "severity": "LOW",
+          "text": "The summary of the J2-237 description leaves out some terms (容紅齒白, 博學機變 is reduced to 'học rộng', 能解一切災厄 drops 一切) and the female clause 遇紫微左右同垣極美，作命婦論. These are favourable side statements outside this unit, and the notice says plainly that they are considered separately and not served here. So this is an incomplete summary, not a distortion. It does not block.",
+          "locator": "publicContent.relationNoticeVi; J2-237"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi keeps exactly the three source-stated operands: Thiên Phủ in Mệnh, Mệnh at Tị/Dậu/Sửu, and lunar birth stem Ất/Bính/Mậu/Tân. These match definition.condition (branchIds 6, 10, 2). It invents no brightness, sex or Tứ Hóa condition, and exclusionVi says so correctly. The fail-closed gate is worded as 'chỉ được đưa ra như một kết luận khi ... không có' rather than as a source exclusion, which matches exclusion null and the LIVE_PEER relations. It covers tam phương tứ chính for Kình Dương, Đà La, Hỏa Tinh and Linh Tinh, and Mệnh for Địa Không and Địa Kiếp, including the DSP-58 ALL_CHARTS guard for female charts.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gate says the reading is not given when any one of Kình Dương, Đà La, Hỏa Tinh or Linh Tinh is in the zone. The peer conditions fire on a pair, or on a single star only through an unresolved 'formation' operand (會合/三方會/沖會). The public sentence does not explain that the single-star case is contested rather than plainly adverse. It is conservative and not misleading, so it does not block.",
+          "locator": "publicContent.conditionVi; relations CSI-v2-thien_phu-menh-01, CSI-v1-thien_phu-menh-12, CSI-v2-thien_phu-menh-04"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable grade 文武財官格 is kept as favourable, without amplification ('Theo sách, đây là lời tốt'). The adverse readings keep their strength and are not euphemised: 好詐 → 'hiếu trá (ưa dối trá)', 奸詐多勞碌 → 'gian trá, nhiều lao lực', 空劫同垣不為佳，只宜空門享福人, and the female 庸常多蹇昧，六親相背子難招，只好空門為尼計 including the kin and fertility content. This matches Rule E and OD-INTERP-02. The adverse second half of the same sentence (不貴，先大後小，有始無終) is also disclosed.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2-237; J2-246; J2-249"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the female verse, 蹇昧 is rendered only as 'nhiều trắc trở'; the 昧 (dull, benighted) nuance is dropped. In cautionVi, 'văn võ tài quan cách' is glossed as 'tài lộc và quan chức' without the civil/military sense, although the term itself is kept in quotation marks. Both are minor. The Vietnamese is otherwise natural and keeps the classical terms (thủ Mệnh, vượng địa, đắc địa, miếu địa, tam phương, đồng cung, lục thân).",
+          "locator": "publicContent.relationNoticeVi; publicContent.cautionVi; J2-249"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The notice shows the conflicts neutrally: 'sách không nói lời nào được ưu tiên', with no netting. The unresolved DSP-58 sex scope of 空劫同垣 is disclosed as undecided, with its fail-closed consequence on female charts. The overlap of Dậu in both halves of the sentence is explained by the disjoint stems. The Dậu seat row lists 乙丙辛 without 戊, and the Sửu row requires 加吉星; both are visible because the rows are quoted with their own stems and conditions, so 'cùng chiều' is not an overclaim.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi; J2-239; J2-243"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the grade as traditional and symbolic, with no stated degree or timing, and disclaims any certain prediction about wealth, rank or life. The adverse kin and fertility verse (子難招) is reported as what the verse says, attributed to it, and is not made a prediction about the reader (Rule G). There are no modern factual or scientific claims.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Toàn Thư, iztro electronic transcription, quyển 2, Thiên Phủ opening prose) matches the citation metadata. sourceDisclosureVi says the transcription has not been collated with the original woodblock text, and claims no authentication. Reproduction is limited to one short transliterated clause plus paraphrase. The peer readings are paraphrased from the source lines, and no unreleased peer record text is quoted. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review, approved. The Vietnamese reading faithfully renders J2-237 若居巳酉丑宮，乙丙戊辛生人，文武財官格 with exactly the source-stated conditions (Thiên Phủ in Mệnh; Tị/Dậu/Sửu; Ất/Bính/Mậu/Tân) and favourable polarity, without amplification. Its fail-closed presentation gate matches the LIVE_PEER relations. It discloses the adverse same-sentence half and the male/female counter-verses at full strength and neutrally, including the unresolved DSP-58 scope. It makes no certain prediction, and attribution and provenance are correct. Only LOW/INFO findings: minor summary omissions, the 蹇昧 nuance, and the single-malefic contested case not being explained.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

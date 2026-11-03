@@ -1,0 +1,199 @@
+{
+  "schema": "b3.engineering-transcript-audit/1",
+  "inputClass": "OWNER_SUPPLIED_LOCAL_TRANSCRIPTS",
+  "providerAuthentication": "NOT_VERIFIED",
+  "historyCompleteness": "BLOCKED_FIRST_ROUND_NOT_PROVIDED",
+  "publicationAuthorization": "NONE",
+  "allCurrentCanonicalBundleFieldsMatch": true,
+  "reports": [
+    {
+      "agent": "a742a58e568616303",
+      "fileSha256": "7385bc4794e2ed330eebbaa48aa61f23a057220c03bc509b3bdffd3006de6890",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "requestIds": [
+        "req_011CgeJcpD5oMmfUoqNfo49g",
+        "req_011CgeJfnfQ9TguCFj47JcAX",
+        "req_011CgeJhv4SgHq1JaWGCJjgH",
+        "req_011CgeJkBNFpKvjQ8of95JdC",
+        "req_011CgeJnYaFt3HWQrCRXsB2f"
+      ],
+      "tools": [
+        "Read",
+        "Read",
+        "Read",
+        "Bash",
+        "Write",
+        "SubagentHandback"
+      ],
+      "reads": [
+        "bundle.json",
+        "policy.md",
+        "bundle.json"
+      ],
+      "bundleLineCount": 1583,
+      "bundleGap": false,
+      "bundleOverlapConflicts": [],
+      "unitId": "M3:menh:thien_phu:06b",
+      "digest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+      "decision": "approved",
+      "reportMatchesArchivedJSON": true,
+      "reportMatchesArchivedBytes": true,
+      "policyMatchesCurrent": true,
+      "extraInitialPrompts": [
+        2137
+      ]
+    },
+    {
+      "agent": "aae6abafe26fb4d4b",
+      "fileSha256": "627bacdd942a7e2b32d6ae33206dfd3cc9d147ab04a450a061403da2d045f86a",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "requestIds": [
+        "req_011CgeJcoywiDvcZ6ptGZQDc",
+        "req_011CgeJfncQyBr4EFFw77qEj",
+        "req_011CgeJhtMkfV8mL3YDhhEtF",
+        "req_011CgeJjzFmGqroJ162bNynB"
+      ],
+      "tools": [
+        "Read",
+        "Read",
+        "Bash",
+        "Write",
+        "SubagentHandback"
+      ],
+      "reads": [
+        "bundle.json",
+        "policy.md"
+      ],
+      "bundleLineCount": 909,
+      "bundleGap": false,
+      "bundleOverlapConflicts": [],
+      "unitId": "M3:menh:tu_vi:09",
+      "digest": "3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335",
+      "decision": "approved",
+      "reportMatchesArchivedJSON": true,
+      "reportMatchesArchivedBytes": true,
+      "policyMatchesCurrent": true,
+      "extraInitialPrompts": [
+        2134
+      ]
+    },
+    {
+      "agent": "a1499610dbd266257",
+      "fileSha256": "c1a087f1fcf64504bec02ff835d0f010a951fa55f18ddb34e5546b0948a23839",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "requestIds": [
+        "req_011CgeJcp7sNpw23iN8eifnv",
+        "req_011CgeJfnYSsPnpvkVVpsFoU",
+        "req_011CgeJhuw1PfCLef9AHf6Ez",
+        "req_011CgeJk3ErRkDHtgaYHjnmg",
+        "req_011CgeJnJEZ21ze5g5CBEj4R"
+      ],
+      "tools": [
+        "Read",
+        "Read",
+        "Read",
+        "Bash",
+        "Write",
+        "SubagentHandback"
+      ],
+      "reads": [
+        "bundle.json",
+        "policy.md",
+        "bundle.json"
+      ],
+      "bundleLineCount": 1333,
+      "bundleGap": false,
+      "bundleOverlapConflicts": [],
+      "unitId": "M3:menh:thien_phu:06a",
+      "digest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+      "decision": "approved",
+      "reportMatchesArchivedJSON": true,
+      "reportMatchesArchivedBytes": true,
+      "policyMatchesCurrent": true,
+      "extraInitialPrompts": [
+        2137
+      ]
+    },
+    {
+      "agent": "a1a16d666cecb6954",
+      "fileSha256": "bf9e84397d6e7f28e504a2eab536756e3e526d48b80d17222d89bc9b84e87005",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "requestIds": [
+        "req_011CgeJcp97p7CnZnZNQZq6J",
+        "req_011CgeJfnp5Ja8GaRV5A6utB",
+        "req_011CgeJhuwVqXYP7qtT8nQ3L",
+        "req_011CgeJkvkx68ik6x4jxvsK7",
+        "req_011CgeJodiMSG2YWYQKxCK7D"
+      ],
+      "tools": [
+        "Read",
+        "Read",
+        "Read",
+        "Bash",
+        "Write",
+        "SubagentHandback"
+      ],
+      "reads": [
+        "bundle.json",
+        "policy.md",
+        "bundle.json"
+      ],
+      "bundleLineCount": 1627,
+      "bundleGap": false,
+      "bundleOverlapConflicts": [],
+      "unitId": "M3:menh:thien_phu:05",
+      "digest": "d6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae",
+      "decision": "approved",
+      "reportMatchesArchivedJSON": true,
+      "reportMatchesArchivedBytes": true,
+      "policyMatchesCurrent": true,
+      "extraInitialPrompts": [
+        2134
+      ]
+    },
+    {
+      "agent": "ab82ed178685adfe6",
+      "fileSha256": "448842076d155cd16ef8c03359eb0cd6b01e714d46f845b8757017c4f6af1ec2",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "requestIds": [
+        "req_011CgeJcoyw9qgVeEHFTS9xu",
+        "req_011CgeJfnbBERxE4TXu13zP4",
+        "req_011CgeJiHnAKSYj9RymRE7z3",
+        "req_011CgeJkLoHS64s7bCNVJm9T"
+      ],
+      "tools": [
+        "Read",
+        "Read",
+        "Bash",
+        "Write",
+        "SubagentHandback"
+      ],
+      "reads": [
+        "bundle.json",
+        "policy.md"
+      ],
+      "bundleLineCount": 1056,
+      "bundleGap": false,
+      "bundleOverlapConflicts": [],
+      "unitId": "M3:menh:tu_vi:19b",
+      "digest": "c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212",
+      "decision": "approved",
+      "reportMatchesArchivedJSON": true,
+      "reportMatchesArchivedBytes": true,
+      "policyMatchesCurrent": true,
+      "extraInitialPrompts": [
+        2137
+      ]
+    }
+  ]
+}

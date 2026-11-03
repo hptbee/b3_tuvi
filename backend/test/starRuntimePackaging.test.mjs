@@ -75,6 +75,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
         'docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-thai-am-editorial/candidates.authored.json',
+        // Existing current-content cohorts required by the source derivation, not broad research access.
+        'docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-tu-vi-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thien-phu-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json',
         'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json',
         'docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json',

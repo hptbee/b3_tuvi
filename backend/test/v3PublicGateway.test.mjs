@@ -60,6 +60,9 @@ test('declared production image data supports canonical checks and real released
  const os=await import('node:os'),path=await import('node:path');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-image-inputs-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const records=JSON.parse(real.packet).records,files=[
+  'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
+  'docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json',
   'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
   ...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`),
   'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',
@@ -80,6 +83,8 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json',
   'docs/knowledge/research/v3-m3-menh-liem-trinh-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-thai-am-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-tu-vi-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thien-phu-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-wave2a-units/wave2a-units.json',
   'docs/knowledge/research/v3-m3-menh-wave2a-units/conventions.local.json',
   'docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json',

@@ -1,0 +1,500 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "menh-tu-vi-1",
+ "about": "Authored Vietnamese editorial content for verified Tử Vi × Mệnh units (wave 2f). Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json",
+  "sha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d"
+ },
+ "sources": [
+  {
+   "id": "J2-126",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 126,
+   "endLine": 126,
+   "original": "紫微",
+   "sha256": "4eaf956c93bef62fb51d5e602641c052556ca31cc776fb17bade23d591d3895e",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Tử Vi)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-127",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 127,
+   "endLine": 127,
+   "original": "紫微土，南北鬥化帝座，為官祿主。紫微面紫色或白青，腰背肥滿，為人忠厚老成，謙恭耿直，其威製七殺降火鈴。 若與府相左右日月昌曲三合嘉會極急，食祿千鍾巨富大貴。 與祿存同奇特，不入廟無左右為孤君，亦清閑僧道。與破軍同為胥吏。 與羊陀火鈴沖合吉多亦發財，常庶人吉。女命會吉清秀旺夫益子。",
+   "sha256": "30acceab24f97c99f97f81a2adbd2e7100265363cbd12d9541b1fc53b2d936f7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Tử Vi section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-128",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 128,
+   "endLine": 128,
+   "original": "子宮喜丁己庚生人貴格，壬癸生人不耐久。",
+   "sha256": "49e032f32cd73246757f309734be96b28a67ba78de5fa7bb437287f1753dfa64",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "seat table row Tí (clause line of tu_vi:09)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-129-134",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 129,
+   "endLine": 134,
+   "original": "午宮入廟喜甲丁己生人財官格，丙戊生人成敗帶疾。\n卯酉宮貪狼同度，乙辛甲庚生人貴不耐久。\n寅申宮旺地與天府同度，甲庚丁己生人財官格。\n巳亥宮旺地與七殺同度，乙戊生人財官格。\n辰戌宮得地與天相同度，乙己甲庚癸生人財官格。\n丑未宮入廟與破軍同度，乙己甲庚丁壬生人財官格。",
+   "sha256": "0e80a5657dbfbeb6541ef556b746c0f0d9f6accb89c4b02922920e690d4b7f09",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "rest of the seat table; bounded context",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-135-137",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 135,
+   "endLine": 137,
+   "original": "紫微入男命吉兇訣\n紫微天中第一星，命身相遇福財興，若逢相佐宮中會，富貴雙全播令名。\n紫微守命最為良，二殺逢之壽不長，羊陀火鈴來相會，只好空門禮梵王。",
+   "sha256": "c07ec5741450ca720a358e5bea3fda5d918561b53824b44b0c87bfdb1541c338",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "male-chart verse heading and first two verses",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-138",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 138,
+   "endLine": 138,
+   "original": "紫微辰戌遇破軍，富而不貴有虛名，若逢貪狼在卯酉，為臣失義不相應。",
+   "sha256": "b226aa33e58e0efb5c32fc6f3f0078e9dd55b215ef5454f0d28750885cf48f61",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "male-chart verse J2:138 (clause line of tu_vi:19b)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-139",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 139,
+   "endLine": 139,
+   "original": "火鈴羊陀來相會，七殺同宮多不貴，欺人孤獨更刑傷，若是空門為吉利。",
+   "sha256": "37c5dbc823aeca801a913e1658fe5d9ae8561f4ab2bb431c6a555ed793c1a583",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "male-chart verse J2:139",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-140-142",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 140,
+   "endLine": 142,
+   "original": "紫微入女命吉兇訣\n紫微女命守身宮，天府尊星同到宮，更得吉星同主照，金冠封贈福滔滔。\n紫微女命守夫宮，三方吉拱便為榮，若逢殺破來沖破，衣祿盈余淫巧容。",
+   "sha256": "1852337bc7b3ffcf47519d9585e4285236245427c3bbf607bfd828c9cdbc0d8a",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart verse (heading and two verses)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-274",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 274,
+   "endLine": 274,
+   "original": "卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格。",
+   "sha256": "50b84e67786db0519ce91567ee585ff91b3aa5380e15e4070bf257fd63b6ce23",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "Tham Lang seat table row Mão/Dậu with Tử Vi (cross-entry, shown together)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W2F-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json",
+   "sha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "unit encoding, relations and witnesses (wave 2f)"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:tu_vi:09",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-tu-vi-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong bảng các cung của sao Tử Vi: ở cung Tí, “Nhâm Quý sinh nhân bất nại cửu”, nghĩa là Tử Vi thủ Mệnh ở Tí, người sinh năm Nhâm hoặc năm Quý thì không bền lâu. Theo sách, đây là lời bất lợi."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Tử Vi ở cung Mệnh; cung Mệnh ở Tí; và năm sinh (theo âm lịch) có thiên can Nhâm hoặc Quý. Theo cách an sao, ở Tí Tử Vi luôn đứng một mình, không có chính tinh nào đồng cung. Lời này chỉ được đưa ra như một kết luận trên lá số nữ sinh năm Nhâm: trên lá số nam và trên lá số năm Quý, sách có lời ngược chiều cho cùng trường hợp nên lời này không được đưa ra như một kết luận (xem phần dưới).",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng, Tứ Hóa hay cung Thân.",
+    "cautionVi": "“Không bền lâu” là cách nói truyền thống, mang tính biểu tượng; sách không nói rõ điều gì không bền, bền đến đâu hay vào lúc nào. Đây không phải lời dự đoán chắc chắn về địa vị, của cải hay đời sống của người có lá số.",
+    "detailVi": "Câu này là vế sau của dòng cung Tí trong bảng các cung của mục sao Tử Vi, quyển 2. Cùng dòng, vế trước viết: ở Tí, người sinh năm Đinh, Kỷ, Canh là quý cách; hai vế dành cho năm sinh khác nhau. Dòng cung Tí không ghi chữ miếu, vượng hay hãm cho vị trí này. Lời luận ở đây chỉ dựa vào vế dành cho năm Nhâm, Quý.",
+    "relationNoticeVi": "Bài phú cho nam mệnh viết: Tử Vi là sao đứng đầu trên trời, Mệnh và Thân gặp nhau thì phúc và tài hưng thịnh; nếu gặp Thiên Tướng và sao phụ tá hội trong cung thì phú quý song toàn, danh thơm truyền xa. Với nam mệnh, các lời tốt ấy ngược chiều với lời trên và sách không nói lời nào được ưu tiên, nên trên lá số nam lời trên không được đưa ra như một kết luận. Đoạn văn xuôi đầu mục viết Tử Vi cùng Lộc Tồn thì “kỳ đặc” (khác thường, tốt); người sinh năm Quý có Lộc Tồn ở Tí, cùng cung với Tử Vi, nên trên lá số năm Quý hai lời ngược chiều và lời trên cũng không được đưa ra như một kết luận. Cũng đoạn ấy tả người có Tử Vi ở Mệnh: trung hậu, lão thành, khiêm cung, cương trực; nếu Thiên Phủ, Thiên Tướng, Tả Phù, Hữu Bật, Thái Dương, Thái Âm, Văn Xương, Văn Khúc hội ở tam hợp thì giàu lớn, quý lớn; không ở miếu địa, không có Tả Hữu thì là “cô quân”, cũng hợp đời thanh nhàn tu hành; cùng Phá Quân thì làm chức lại nhỏ; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xung hợp mà nhiều sao tốt thì cũng phát tài, người thường thì tốt; nữ mệnh hội sao tốt thì thanh tú, vượng phu ích tử. Bài phú cho nam mệnh còn viết: Tử Vi thủ Mệnh là tốt nhất, nhưng gặp hai sát tinh thì thọ không dài, gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chỉ hợp cửa chùa; cùng Thất Sát mà gặp các sát ấy thì phần nhiều không quý, cô độc, có hình thương. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Tử Vi, bảng các cung, dòng cung Tí.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "909f490692902da80f41059165a3c4c945866b2d5c460cccdfb9e1adda10c0fb",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "364f2eaada797c441f697e4434921da2de19f694f107d1b13d58ec7e5040e6ad",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "6d959e6979b297279122f1e8ea2e36a43fae2348bb25984000e070a1788d8253",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "5d4712abd3dc4f77ad0b91b27854023f3484a22d871ab16acde749b551ff3bf1",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "547336c94f605b5b493d850ce3e488ae018901bb0979f04ca1fe92b7924b164f",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "873fecd94ad29fd893bca012b2701787a2f556189b79f1a293ef4e2409da159d",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "89f31ee197bbf67d73349620ebe83cc4fc3a327df8d043e8ec666c5fd7f38223",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "M3:menh:tu_vi:19b",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [
+     "tham_lang"
+    ],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-tu-vi-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong bài phú cho nam mệnh của sao Tử Vi: “nhược phùng Tham Lang tại Mão Dậu, vi thần thất nghĩa bất tương ứng”, nghĩa là Tử Vi thủ Mệnh nếu gặp Tham Lang ở Mão hoặc Dậu thì làm bề tôi mà mất nghĩa, không tương ứng với bề trên. Theo sách, đây là lời bất lợi."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nam mệnh; Tử Vi và Tham Lang cùng ở cung Mệnh; và cung Mệnh ở Mão hoặc Dậu. Theo cách an sao, Tham Lang chỉ ở Mão hoặc Dậu khi đồng cung với Tử Vi, nên “gặp Tham Lang ở Mão, Dậu” ở đây là hai sao cùng cung Mệnh. Bài phú này thuộc phần dành cho nam mệnh, nên lời trên không áp dụng cho lá số nữ.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, độ sáng hay Tứ Hóa.",
+    "cautionVi": "Đây là một hình ảnh đạo đức truyền thống trong thơ phú cổ, không phải lời phán xét về nhân cách hay hành vi của một người cụ thể, cũng không phải lời dự đoán chắc chắn.",
+    "detailVi": "Câu này là vế sau của một bài thơ bốn câu trong phần phú cho nam mệnh của mục sao Tử Vi, quyển 2. Vế trước viết: Tử Vi ở Thìn, Tuất gặp Phá Quân thì giàu mà không quý, có danh hão; vế ấy dành cho vị trí khác. Lời luận ở đây chỉ dựa vào vế nói về Tham Lang ở Mão, Dậu.",
+    "relationNoticeVi": "Bảng các cung ghi Tử Vi ở Mão, Dậu cùng Tham Lang, người sinh năm Ất, Tân, Giáp, Canh thì quý mà không bền lâu. Mục sao Tham Lang ghi Tham Lang ở Mão, Dậu cùng Tử Vi, thấy Hỏa Tinh thì quý, người sinh năm Ất, Tân, Kỷ hợp, là cách tài quan. Đoạn văn xuôi đầu mục Tử Vi viết Tử Vi cùng Lộc Tồn thì “kỳ đặc”. Các lời ấy nói về địa vị, của cải, không nói về đạo nghĩa, nên được nêu cùng lời trên chứ không thay thế hay làm nhẹ lời trên. Bài phú cho nam mệnh còn viết: Tử Vi là sao đứng đầu, Mệnh Thân gặp nhau thì phúc tài hưng thịnh, gặp Thiên Tướng và sao phụ tá thì phú quý song toàn; Tử Vi thủ Mệnh là tốt nhất, nhưng gặp hai sát tinh thì thọ không dài, gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chỉ hợp cửa chùa; cùng Thất Sát mà gặp các sát ấy thì phần nhiều không quý. Đoạn văn xuôi tả người có Tử Vi ở Mệnh là trung hậu, khiêm cung, cương trực. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Tử Vi, phú cho nam mệnh.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "218807ff07fbaa1dc3e15a6a08cbc6131e33188116cfd9e337fedac320fdb3ae",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "9c0f26ec37c08ddebc6b074e8baf234a59407f6e2e3479bd4eec66fc764982e3",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "311a5a134abb6f549efb864cca4a110450c39c74b6783356e4fdfc5545516002",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "e7e0a981bdc4d0b081f0e06dc7c9d30285adc2544d04c5c3c0f097e1b2d0f2b0",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "235e7c5d7303c0d2c83a48b6f3de4d003ab65759c2d00337b31b8eba4e6ffef4",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "28bbc889c20b4c6a9cda53b75b4acf0d5fa49ded1d474a78b196517c0056e80e",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "fe21514d4f49003aa5ec4d57cc8e6f298ad1f788cb2785e66c58c9c125fb5904",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-126",
+      "J2-127",
+      "J2-128",
+      "J2-129-134",
+      "J2-135-137",
+      "J2-138",
+      "J2-139",
+      "J2-140-142",
+      "J2-274",
+      "W2F-UNITS",
+      "EDITORIAL-POLICY"
+     ]
+    }
+   ]
+  }
+ ]
+}
