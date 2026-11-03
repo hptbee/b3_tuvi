@@ -10,9 +10,13 @@ The shared Wave 2 loader replaces only the effective `M3:menh:thien_dong:04a` re
 
 The prose remains Hợi + Canh + Thiên Đồng at Mệnh → 下局. Q&A Dậu + Canh → 終身不守 remains unregistered context only. Nothing emends either branch or equates the outcomes. The continuation 04b, favourable 13b, all LIVE_PEER/SHOWN_TOGETHER relations and unresolved disclosures are preserved.
 
+The effective family packet digest necessarily changes. An independent raw checkpoint audit reconstructs all 25 compiled Thiên Đồng source bindings: the other 24 raw units remain identical and differ in compiled provenance only at `definition.provenance.packetDigest`; 04a carries only the exact successor changes. One registry identity and its derived opaque identities rebind. On the four fixed, nonmatching regression charts, all 635 cross-wave outcomes/peers/errors and all 799 typed M6 claims, AST digests, source passages and private publication gates remain unchanged. This is engineering regression evidence, not an additional interpretation approval. The separate positive/negative real-chart witnesses below verify the actual intended applicability change.
+
 ## Executed source and witness result
 
 `node backend/scripts/verifyP2Wave2.mjs` verifies all **1,191** Wave 2 ENGINE_CAST observations against source expectations with zero failures. For 04a it computes **READY + VERIFIED**, with four passing source witnesses: one APPLIES and three DOES_NOT_APPLY. No status is made VERIFIED by changing a string.
+
+The table combines those four source witnesses with the additional male-peer chart exercised by the integration regression.
 
 | Input (civil date, hour, gender) | Independent necessary facts | Effective prose result |
 | --- | --- | --- |
@@ -62,6 +66,10 @@ If the reviewer rejects the wording, revise it through the existing process and 
 - R001: an added paragraph in a historical roadmap broke its pinned P4 input hash. Isolated fixer restored both historical planning files byte-for-byte; the three affected natal-dossier tests passed. The current status lives in MASTER_ROADMAP and the new measured delta instead. No frozen validator/hash was weakened.
 - R002: old Wave 2 tests expected five private-eligible units and no Thiên Đồng READY unit. Update only the exact reviewed successor's inventory/verification deltas; retain all source witness and unrelated-gate assertions.
 - R003: three release revision-fixture failures reproduce on clean main. They attempted a second review of already approved digests. The test-only fix constructs an explicitly unreviewed synthetic base, retaining older history and every immutable-history/digest-binding assertion. Production reviews, ledgers and policy are unchanged.
+- Continuation inventory correction: the full backend run subsequently stopped at the unchanged fixture-classification validator because the pre-existing preparation unit test had no documentation entry. Added its exact metadata/synthetic-regression classification; the validator passes without relaxing its once-per-file requirement. Focused review corrected an initially overbroad chart-verification description.
+- Canonical UI regression correction: preserve the complete released-witness set and 23 released records while explicitly accounting for 24 offered records and the sole withheld 04a. An age-change test now awaits the newly rendered HTTP placement before using the focus button, rather than racing the previous response. Focused independent review found no assertion weakening; no frontend production code or timeout changed.
+- Full CI exposed an omitted Wave 2e input in the published-executor differential test's hardcoded frozen witness list. Add the exact original Wave 2e packet and assert one source entry per offered wave unit. All full-row applicability, peer, convention and comparison-count assertions remain intact; no frozen witness or evaluator output is edited.
+- Two private unified-evidence expectations were stale on accepted main. Clean `63832b2b` reproduces the graph-literal failure; its unchanged pinned relation successor has eight added pairs, yielding 562 relations / 445 bound / 117 unresolved. The corrected test retains every status and disclosure assertion and passed all 30 cases. The older `e55e0d5b` hash checkpoint also predates these changes; independently versioned engineering checkpoints preserve both old fixtures and exact calculation/calendar/M5/legacy/applicability bytes, with only the finite source/derived hash changes supported by the raw audit above.
 
 Final suite results are recorded after execution. Docker, deployment, M0/M1 and hosted-CI prerequisites are deferred by owner instruction; no deployment or hosted PASS is claimed. Overall product release remains INCOMPLETE until the genuine editorial decision and released-positive UI verification exist.
 
@@ -86,9 +94,24 @@ This evidence records the actual engineering review scope; it is **not** an AI e
 | Full Wave 2 test file after R002 | 12 passed; all source/dependency assertions retained |
 | Frozen Wave 2e validation suite | 24 passed |
 | Actual HTTP → strict client → React target suite | 4 passed; WITHHELD remains hidden |
+| Final isolated canonical + B19 HTTP → React suites | 37 passed across 2 files, including the corrected temporal synchronization and offered/released inventory |
+| Published-executor differential with original Wave 2e witnesses | 1 selected test passed; full wave-release integration file subsequently passed all 13 tests |
+| Corrected unified source graph / authority-gated real-chart integration | 30 / 8 tests passed respectively; all unresolved and closed-gate assertions retained |
+| Registered backend unit files across recorded runs | 229 / 229 passed, including isolated timing checks |
+| Registered backend integration files across recorded runs | 62 / 63 passed; the retained image-input assertion is the sole failing file |
+| Independently versioned unified checkpoint test | 5 / 5 passed; both historical fixtures remain byte-identical |
+| Migration script syntax | Passed (`node --check`); no migration executed |
 | Relevant release suite (ledger, AI tools, cohort and HTTP) | 74 passed after the test-only R003 fix |
 | Historical natal-dossier integrity regression after R001 | 3 passed |
 | Base-anchored research and frozen manifest | 3,044 frozen files unchanged, zero research/policy problems |
 | Star ledger / V3 builder / Wave 2 registry checks | Passed against full main SHA above; target AI_NO_DECISION |
+| Full backend CI | **FAILED**: existing production-image input assertion requires `docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md`; declared image inputs omit it |
+| Coverage-floor command | NOT_RUN: the failed full test command short-circuited it |
 
-Full backend CI is running at this checkpoint; it is not represented as PASS. The earlier attempt failed on the now-corrected historical roadmap hash, not a weakened validator. Final CI results will be recorded separately. No Docker, image, deployment or M0/M1 work was performed.
+The existing `v3PublicGateway.test.mjs` image-input test actually ran and failed; this is not a skipped or passing check. The new source-backed runtime requires the accepted disposition file, which the declared production image inputs do not include. This is an observed future deployment blocker. No image was built or deployed, and no claim is made about production behavior. Per the [owner's Docker-deferred boundary](../../../../AGENTS.md), retain this failure and leave Dockerfiles, COPY declarations and the packaging assertion unchanged. Source-integrity dependencies are not removed to make the test green.
+
+The failed full-run execution report records 244 passing files, that one actual assertion failure and three interrupted files; 44 files had not started. Targeted completion uses the existing runner exports and serial-test list, with separate execution reports. The two stale unified fixtures were then corrected through the independently reproduced baseline and finite source audit above. All interrupted and pending files were actually rerun. Final combined accounting covers all 292 registered files: **229/229 unit files passed, 62/63 integration files passed**, with only the retained image-input assertion failing (its file passed 9 tests and failed 1). The versioned checkpoint file passed all 5 tests. This accounting does not turn the failed full CI command into PASS, and the coverage-floor command remains NOT_RUN. No required test or canonical runner gate was disabled.
+
+Executed commands include `TEST_JOBS=auto npm run test:ci` under Node 22 (failed as above); the remaining-file runs call existing `runPool` and retain its `serialTests` isolation, followed by `npm exec --offline --cache /workspace/.npm-cache --package=node@22 -- node --test backend/test/unifiedEvidenceV2Regression.test.mjs` from the repository root (5 passed). The actual HTTP/React command was `npm run test -- src/components/ChartReadings.http.integration.test.jsx src/components/B19D19Preparation.http.integration.test.jsx --maxWorkers=1 --minWorkers=1` from `frontend` (37 passed). Local execution and accounting logs are in `/workspace/scratch/b364-*-execution*.json` and `/workspace/scratch/b364-final-backend-accounting.json`; these are observations, not hosted attestations.
+
+Earlier attempts exposed the corrected historical-roadmap hash, fixture-documentation omission and missing Wave 2e differential-test input described above; no validator was weakened. A targeted differential run was intentionally stopped after ten minutes without a verdict, then restarted with per-chart reuse of identical expected cells and passed; every unit-row assertion remains. Two frontend selections during concurrent CI hit the existing host-start deadline; they are not passing evidence. The final isolated 37-test UI run passed. No Docker, image, deployment or M0/M1 work was performed.
