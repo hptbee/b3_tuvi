@@ -16,6 +16,9 @@ const script = fileURLToPath(new URL('../private/unifiedEvidenceV2/tools/regress
 const baseline = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main.json', import.meta.url), 'utf8'));
 const acceptedMain = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main-e55e0d5b.json', import.meta.url), 'utf8'));
 // Independently generated from a detached research worktree6cb144af, not from the V2 evaluator under test.
+const acceptedBaseCheckpoint=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main-63832b2b.json',import.meta.url),'utf8'));
+const successorCheckpoint=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-b19d19-04a-2941c3d7.json',import.meta.url),'utf8'));
+const combined=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-wave2f-b19d19-merge.json',import.meta.url),'utf8'));
 const wave2f = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-wave2f-6cb144af.json', import.meta.url), 'utf8'));
 
 test('baseline literal is the pinned main output (fixed fingerprint, four charts, every layer digest)', () => {
@@ -40,9 +43,71 @@ test('accepted-main cohort changes exactly five M3/derived hashes; all original 
     }
 });
 
+test('versioned checkpoints identify engineering provenance without granting any approval', () => {
+    for (const checkpoint of [acceptedBaseCheckpoint, successorCheckpoint]) {
+        assert.equal(checkpoint.classification, 'ENGINEERING_REGRESSION_NOT_DOMAIN_APPROVAL');
+        assert.equal(checkpoint.grantsDomainApproval, false);
+        assert.equal(checkpoint.grantsExpertVerification, false);
+        assert.equal(checkpoint.generationCommand,
+            'node --import ./private/unifiedEvidenceV2/tools/registerFixedFingerprint.mjs ./private/unifiedEvidenceV2/tools/regression.mjs');
+    }
+    assert.equal(acceptedBaseCheckpoint.runtimeSourceCommit, '63832b2b80a7d9e5881b3b982c7a072a09a6a3fe');
+    assert.equal(successorCheckpoint.runtimeSourceCommit, '2941c3d7d4f4aa7816f53419e2bfbcfa748ea732');
+    assert.equal(successorCheckpoint.baseRuntimeSourceCommit, acceptedBaseCheckpoint.runtimeSourceCommit);
+});
+
+test('accepted-base relations and exact04a source changes affect only four M3/derived keys; calculation/calendar/M5/legacy and applicability stay exact', () => {
+    const changedKeys = ['m3CrossWave', 'm6Successor', 'm6SuccessorClaims', 'publicationEligibility'];
+    for (const [before, after] of [[acceptedMain, acceptedBaseCheckpoint.output], [acceptedBaseCheckpoint.output, successorCheckpoint.output]]) {
+        assert.deepEqual(Object.keys(after).sort(), Object.keys(before).sort());
+        assert.equal(after.fingerprint, baseline.fingerprint);
+        assert.equal(after.charts.length, baseline.charts.length);
+        for (let i = 0; i < before.charts.length; i++) {
+            assert.deepEqual(Object.keys(after.charts[i]).sort(), Object.keys(before.charts[i]).sort());
+            assert.deepEqual(after.charts[i].input, baseline.charts[i].input);
+            assert.deepEqual(Object.keys(before.charts[i]).filter(k => JSON.stringify(before.charts[i][k]) !== JSON.stringify(after.charts[i][k])).sort(), changedKeys);
+            for (const [key, value] of Object.entries(after.charts[i])) {
+                if (key !== 'input') assert.match(value, /^[a-f0-9]{64}$/, key);
+            }
+        }
+    }
+    const audit = successorCheckpoint.sourceDeltaAudit;
+    assert.equal(audit.classification, 'ENGINEERING_REGRESSION_NOT_DOMAIN_APPROVAL');
+    const bindings = audit.sourceBindings;
+    const familyIds = ['02', '03a', '03b', '03c', '04a', '04b', '05a', '05b', '06', '07', '08', '09', '10', '11', '12',
+        '13a', '13b', '14a', '14b', '14c', '15a', '15b', '16a', '16b', '17'].map(id => `M3:menh:thien_dong:${id}`);
+    assert.equal(bindings.family, 'wave2e');
+    assert.equal(bindings.basePacketDigest, '9a875b78c2ba4f29cd0c9ca54259aac1e1cc3ce01035ebdbf81f169e4597d423');
+    assert.equal(bindings.successorPacketDigest, '155f1e4b9885536556de9538893e718942d73acb6b19f14f09e23f81c760d9c7');
+    assert.deepEqual(bindings.effectiveRawSourceChanges, ['M3:menh:thien_dong:04a']);
+    assert.equal(bindings.packetProvenanceOnlyUnits, 24);
+    assert.deepEqual(bindings.bindings.map(row => row.unitId), familyIds);
+    for (const binding of bindings.bindings) {
+        assert.match(binding.baseSourceUnitDigest, /^[a-f0-9]{64}$/);
+        assert.match(binding.successorSourceUnitDigest, /^[a-f0-9]{64}$/);
+        assert.notEqual(binding.successorSourceUnitDigest, binding.baseSourceUnitDigest);
+        assert.equal(binding.change, binding.unitId === 'M3:menh:thien_dong:04a' ? 'EXACT04A_SOURCE_AND_PACKET_PROVENANCE' : 'PACKET_PROVENANCE_ONLY');
+    }
+    assert.deepEqual(audit.charts.map(chart => chart.input), baseline.charts.map(chart => chart.input));
+    for (const chart of audit.charts) {
+        assert.equal(chart.changedSourceUnitDigests, 25);
+        assert.equal(chart.changedRegistryIdentities, 1);
+        assert.equal(chart.crossWaveOutcomesUnchanged, true);
+        assert.equal(chart.typedClaimIdentitiesUnchanged, true);
+        assert.equal(chart.semanticClaimsUnchanged, true);
+        assert.equal(chart.claims, 799);
+        assert.equal(chart.eligibleClaims, 0);
+        assert.equal(chart.publication, 'WITHHELD');
+    }
+});
+
 test('Wave2f changes exactly the five source-dependent hashes; all original calendar/M5/legacy controls remain byte-identical', () => {
     assert.equal(wave2f.fingerprint, acceptedMain.fingerprint);assert.equal(wave2f.charts.length,acceptedMain.charts.length);
     for(let i=0;i<wave2f.charts.length;i++){const old=acceptedMain.charts[i],next=wave2f.charts[i];assert.deepEqual(Object.keys(next).sort(),Object.keys(old).sort());assert.deepEqual(Object.keys(old).filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])).sort(),['m3Applicability','m3CrossWave','m6Successor','m6SuccessorClaims','publicationEligibility']);}
+});
+
+test('merged successor changes only the four source/provenance hashes relative to the preserved Wave2f checkpoint',()=>{
+ for(let i=0;i<combined.charts.length;i++)assert.deepEqual(Object.keys(wave2f.charts[i]).filter(k=>JSON.stringify(wave2f.charts[i][k])!==JSON.stringify(combined.charts[i][k])).sort(),['m3CrossWave','m6Successor','m6SuccessorClaims','publicationEligibility']);
 });
 
 test('current output equals the independently exported research-head Wave2f checkpoint in every field', () => {
@@ -50,5 +115,5 @@ test('current output equals the independently exported research-head Wave2f chec
     assert.equal(run.error, undefined, String(run.error));
     assert.equal(run.status, 0, run.stderr);
     const actual = JSON.parse(run.stdout);
-    assert.deepEqual(actual, wave2f);
+    assert.deepEqual(actual, combined);
 });

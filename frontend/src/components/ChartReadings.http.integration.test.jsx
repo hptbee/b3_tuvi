@@ -72,6 +72,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
  await user.clear(screen.getByRole('spinbutton',{name:'Tuổi mụ cho Đại hạn'}));
  await user.type(screen.getByRole('spinbutton',{name:'Tuổi mụ cho Đại hạn'}),'63');
  await user.click(screen.getByRole('button',{name:'Áp dụng tuổi mụ Đại hạn'}));
+ await screen.findByText(/Đại hạn tuổi mụ 63:.*khoảng tuổi mụ 63–72/);
  await user.click(await screen.findByRole('button',{name:TIME_TEXT.focusMajor}));
  expect(within(temporal).getByText(/tuổi mụ 63/)).toBeVisible();
  const natal=within(temporal).getByText('Vũ Khúc tại cung Thiên di').closest('section');
@@ -142,7 +143,8 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases.filter(row=>!['tu_vi','thien_phu'].includes(row[5])),...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(28);expect(committedReleasedCount).toBe(23);
+ expect(artifact.candidates).toHaveLength(29);expect(committedReleasedCount).toBe(23);
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId).sort()).toEqual(['M3:menh:tu_vi:09','M3:menh:tu_vi:19b','M3:menh:thien_phu:05','M3:menh:thien_phu:06a','M3:menh:thien_phu:06b','M3:menh:thien_dong:04a'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')).sort());
 });
 it.each([...phaCases,...otherCases.map(row=>['tu_vi','thien_phu'].includes(row[5])?[row[0],row[1],[],false,'no_applicable',row[5]]:row),...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};

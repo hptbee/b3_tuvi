@@ -1,0 +1,190 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "menh-thien-dong-b19d19-1",
+  "about": "Authored candidate only. No editorial verdict or publication approval is asserted.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex",
+    "model": "host-model-not-attested"
+  },
+  "unitsRef": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json",
+    "sha256": "81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177"
+  },
+  "sources": [
+    {
+      "id": "J2-201",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 201,
+      "endLine": 201,
+      "original": "天同水，南鬥化福，為福德主。天同入廟肥滿清明，仁慈耿直。 與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美，福非小可，未宮次之，午宮陷，丁生人宜之。 若在亥地庚生人下局，更遇羊陀火鈴忌沖合，則孤單破相目疾。 女命會吉星作命婦，旺夫益子極賢能，若居巳亥雖美而淫。",
+      "sha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete governing prose",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "SUCCESSOR",
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json",
+      "sha256": "81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "exact effective successor; no publication approval"
+    },
+    {
+      "id": "ORIGINAL",
+      "path": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json",
+      "sha256": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "unchanged 04b/13b and peer context"
+    },
+    {
+      "id": "DECISION",
+      "path": "docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md",
+      "sha256": "f2bd27475edcb645f2a8845080ee56b21207ededdcce0e521029ae8d5dbb59d8",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "accepted distinct-clause disposition"
+    },
+    {
+      "id": "W1",
+      "path": "docs/engineering/release-preparation/b19d19-layer/image-observation.json",
+      "sha256": "a7db9c562387b60bbc1416f8c91d7d649df12a7840cb8422cf679ef208e556aa",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "image observation, not source authentication"
+    },
+    {
+      "id": "POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial limitations"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "M3:menh:thien_dong:04a",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thien_dong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "b19d19-04a-1",
+      "editorial": {
+        "paragraphs": [
+          "Theo lời văn của Tử Vi Đẩu Số Toàn Thư, khi Thiên Đồng tọa cung Mệnh ở Hợi và người sinh năm Canh, trường hợp này được xếp là “hạ cục”. Đây là lời đánh giá bất lợi trong cách phân loại truyền thống của đoạn nguồn, không phải kết luận chắc chắn về phẩm giá hay toàn bộ cuộc đời của người xem."
+        ],
+        "conditionVi": "Chỉ xét Thiên Đồng tọa cung Mệnh tại Hợi, người sinh năm Canh. Câu này không đặt thêm điều kiện về giới tính hoặc độ sáng của sao.",
+        "exclusionVi": "Câu này không nêu điều kiện loại trừ riêng. Nếu không đủ cả sao, cung, chi Hợi và can Canh thì không áp dụng; thiếu dữ liệu thì chưa xác định.",
+        "cautionVi": "Không đồng nhất “hạ cục” với độ sáng hãm; đây là phân loại truyền thống của đoạn nguồn, không phải lời tiên đoán về người xem.",
+        "detailVi": "Lời văn xuôi nói riêng Hợi và Canh. Đoạn hỏi đáp nói Dậu và Canh với kết luận khác là một ngữ cảnh riêng; không đổi Hợi thành Dậu hoặc ghép hai kết luận. Đoạn hỏi đáp chưa được đưa vào lời diễn giải này.",
+        "relationNoticeVi": "Các lời ở phần tiếp theo về sao bất lợi và lời khác về nam mệnh còn những điều kiện chưa được xác định đầy đủ. Chúng được giữ là chưa thể kết luận, không coi là không có, không cộng trừ để đổi sắc thái của câu này.",
+        "attributionVi": "Theo lớp văn xuôi mục Thiên Đồng trong bản phiên chép Tử Vi Đẩu Số Toàn Thư; câu Hợi và Canh đã được đối chiếu với quan sát ảnh W1. Việc đối chiếu này không phải xác thực tác giả hay toàn bộ bản sách.",
+        "sourceDisclosureVi": "Đây là diễn giải quy thuộc một đoạn nguồn truyền thống, chưa phải kết quả dự đoán được kiểm chứng. Xác thực nguồn và quyền sử dụng vẫn chưa được giải quyết."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d2024783b14d4015712239f492e72bc33d65f5356128007f08601cc777a4e36a",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a18098bed840fd7528351cb06c000e4bd2358a7f49f39de0e092c0e3c843c561",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f49763ba33bc68b5c4bde3e1938feba5770a3b51336c8f9145c19f6af97ac93f",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fb6a78e9c383eefccd6447906c7ee28615df526c6fef0badf3d68ded36a264ec",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bcae66f024d2d36b657c65d9a93c6173da41a99b4f60ffd411c6a56e35e546a6",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4e7589e43cd75de3d17a3c10c85eab3efdafddceebd3b0b110eeaa54d94989a1",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1848ffc215e3be1894af5f8384d220ddd91fded3d820fe795b34e1862b981296",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "f4d865404b702000dd1442dd6eaecb0909aef080c16aa7476a02475f930836e2",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        }
+      ]
+    }
+  ]
+}

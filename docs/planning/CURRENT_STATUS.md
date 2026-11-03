@@ -1,7 +1,11 @@
 # Tử Vi current status
 
+> Merge reconciliation (2026-11-03): main `53c35571` plus research `8662dfb1` registers 29 records: 23 existing RELEASED and six WITHHELD (five Wave 2f units plus Thiên Đồng04a). No decision or released content digest is changed. Earlier counts below are dated checkpoints.
+
 > **Tử Vi / Thiên Phủ Mệnh verification (2026-11-02, unmerged release preparation stacked on #361):** five Wave 2f units pass source/witness verification. Second-round review transcripts match the exact current input bundles and WIP verdicts, but first-round review history/rerun rationale is unresolved. All five candidates remain WITHHELD with zero active approval decisions. Main remains **6/14 Mệnh stars, 12/168 cells, 23 released records**; this branch registers 28 total. [Audit and blockers](../engineering/release-preparation/menh-wave2f-verification/README.md), [actual-state ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/README.md). Frozen v8 is an unmerged WIP snapshot, not release proof.
 
+
+> **PR #360 B19D19 preparation follow-up:** official W1 images were reacquired and byte-checked; independent non-blind AI readings support the separate Hợi/Canh prose and Dậu/Canh Q&A statements. Exact source/gloss pins, a closed successor draft and male/female real-chart/API/React regressions are [recorded here](../engineering/release-preparation/b19d19-layer/README.md). Final DR-B19D19-LAYER adoption is still absent: `04a` remains ENCODABLE_PENDING_RESEARCH, not READY/VERIFIED. 04b/13b and their unresolved disclosures remain present; no coverage/release count is promoted and no frozen ledger is regenerated.
 
 > **Remaining-palace engineering preparation (2026-11-02, base `ac22e184`):** Source-pinned drafts and real engine-cast HTTP/React regressions are prepared for Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3. Liêm Trinh/Phúc Đức :5 was removed from this cohort after #354/#356 released it. These two unregistered proposals have no registered review or approval; **12/168 released cells and 23/23 released canonical records remain unchanged**. [Exact-digest handoff](../engineering/release-preparation/p2-palaces-cohort-1/README.md) describes bounded registration and genuine Claude review still required.
 

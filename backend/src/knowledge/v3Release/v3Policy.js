@@ -19,6 +19,7 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "81366997d539f0f6896744d9c6abfcce3ba9bbdbd92fb92231b06e7fd2f51cc7","d07cf18aedba43255da068ef4f183bafabd4b1b37da8515db89814a4e845cd74",
  // M3 Mệnh Wave 2f, Tử Vi (menh-tu-vi-1): 09, 19b; Thiên Phủ (menh-thien-phu-1): 05, 06a, 06b.
  "1f742aa16b0c98bc78e1e0e8586779ff8470f9e3b0c5b220eae24995a835d6a8","309295bce7e98e53197a40c40bf76db2a4c605744e3de72ab78f2303abc3255d","3fabce91ceaf450cf37ac2f57b0718215ae3a5c82689bb48b4db9bdaaf3c3989","b59769dec4de41cfed5a32608bf45305f8438c8419ecf092ab19246c18e85440","a83351021220bc4b3239aea0473390e9f5a8f1b50b425d3ffd5655c65f07abc0",
+ "4b4d46fc6711112231cd50fc8289b1de0005a1193e8f08e0248c891db96e6f08",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,

@@ -1,0 +1,169 @@
+{
+  "schema": "b19d19-successor-preparation/1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "purpose": "PREPARATION_ONLY",
+  "finalAdoption": null,
+  "registration": "NOT_REGISTERED",
+  "execution": "NONE",
+  "publication": "WITHHELD",
+  "originalPacket": "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json",
+  "originalUnitDigest": "71dcf0463f89f005b275b0ac8a159d7303fa87a447877a56bf64d34f88026ddb",
+  "imageObservationDigest": "65f3a22609b5f4a22c164946f2cfce9f1973e3b9703c85c96928fedef0ccec97",
+  "pins": {
+    "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb",
+    "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+    "docs/planning/B19D19_OWNER_DIRECTION_2026-11-02.md": "18d525fb9d147d5f294ac993354543d345634b7106c8d43614d6ce3e4a448f93"
+  },
+  "relatedUnits": {
+    "M3:menh:thien_dong:04a": {
+      "digest": "71dcf0463f89f005b275b0ac8a159d7303fa87a447877a56bf64d34f88026ddb",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED: whether the seat operand 亥 is a transcription or a layer-specific condition; needs an identified full edition or gloss)"
+      ],
+      "relations": [
+        {
+          "with": "M3:menh:thien_dong:13b",
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "with": "M3:menh:thien_dong:03a",
+          "peerEffect": "NONE",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "with": "M3:menh:thien_dong:09",
+          "peerEffect": "NONE",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        }
+      ]
+    },
+    "M3:menh:thien_dong:04b": {
+      "digest": "07975e8979d0c16e3421a57b4de21513c311e4d12d76c91a82af5c1c034791a8",
+      "encodeStatus": "READY_PENDING_DECISION",
+      "blockers": [
+        "D-3 (SCH.TU_HOA)",
+        "D-8 (ATT-CONT)",
+        "DSP-59",
+        "DSP-64"
+      ],
+      "relations": []
+    },
+    "M3:menh:thien_dong:13b": {
+      "digest": "43e2f17cc6a64ca25c97d4b242b2a226f31d283025daafb6578f1e48ee848ce3",
+      "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+      "blockers": [
+        "D-1 (SCH.BRIGHTNESS)",
+        "D-8 (M3W2A-EX-DOMAIN arm selection)",
+        "RU.READING_OPEN (福人)"
+      ],
+      "relations": [
+        {
+          "with": "M3:menh:thien_dong:04a",
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        }
+      ]
+    }
+  },
+  "proposedUnit": {
+    "unitId": "M3:menh:thien_dong:04a",
+    "source": "M3_AUTHORED",
+    "starId": "thien_dong",
+    "palace": "menh",
+    "kind": "STEM_SEAT",
+    "layer": "PROSE",
+    "locator": {
+      "source": "J2",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 201,
+      "lfLineSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae"
+    },
+    "clause": "若在亥地庚生人下局",
+    "clauseSha256": "cbb82fd831306ad86cb228bbbff36cf52de0c708c39123f07a8e637d40e5d8ac",
+    "glossVi": "Nếu ở đất Hợi, người sinh năm Canh: hạ cục.",
+    "valence": "UNFAVOURABLE",
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "thien_dong"
+        },
+        {
+          "op": "branch",
+          "target": "menh",
+          "branchIds": [
+            12
+          ]
+        },
+        {
+          "op": "birth_stem",
+          "stems": [
+            "Canh"
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "conventions": [],
+    "disputes": [
+      "B19D19"
+    ],
+    "encodeStatus": "ENCODABLE_PENDING_RESEARCH",
+    "blockers": [
+      "B19D19 (SOURCE_VARIANT, STILL_UNRESOLVED: whether the seat operand 亥 is a transcription or a layer-specific condition; needs an identified full edition or gloss)"
+    ],
+    "status": {
+      "sourceFidelity": "NOT_REVIEWED",
+      "editorialRelease": "WITHHELD",
+      "traditionalValidation": "NONE",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "publication": "WITHHELD",
+    "relations": [
+      {
+        "with": "M3:menh:thien_dong:13b",
+        "peerEffect": "SHOWN_TOGETHER",
+        "relationStatus": "COMPATIBLE_NO_RELATION"
+      },
+      {
+        "with": "M3:menh:thien_dong:03a",
+        "peerEffect": "NONE",
+        "relationStatus": "COMPATIBLE_NO_RELATION"
+      },
+      {
+        "with": "M3:menh:thien_dong:09",
+        "peerEffect": "NONE",
+        "relationStatus": "COMPATIBLE_NO_RELATION"
+      }
+    ]
+  },
+  "qaCandidate": {
+    "candidateId": "B19D19-QA-CANH-DAU",
+    "layer": "Q_AND_A",
+    "text": "不宜六庚生人居酉地，終身不守",
+    "branch": "酉",
+    "birthStem": "六庚",
+    "outcome": "終身不守",
+    "scope": "UNREGISTERED_QA_LAYER",
+    "contextOnly": true,
+    "registration": "NOT_REGISTERED",
+    "execution": "NONE",
+    "publication": "WITHHELD"
+  },
+  "compatibility": {
+    "frozenPacket": "UNCHANGED",
+    "retirement": "NOT_APPLIED",
+    "activeRegistry": "UNCHANGED",
+    "peerPolicy": "PRESERVE_04b_AND_13b_NOT_DETERMINABLE_WHERE_UNRESOLVED"
+  },
+  "missingAuthority": [
+    "EXPLICIT_FINAL_DR_B19D19_LAYER_ADOPTION",
+    "REVIEWED_SUCCESSOR_REGISTRATION_AND_SINGLE_IDENTITY_PROJECTION",
+    "DIGEST_BOUND_EDITORIAL_REVIEW_AND_RELEASE"
+  ]
+}

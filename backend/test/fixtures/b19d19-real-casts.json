@@ -1,0 +1,10 @@
+{
+  "evidenceClass":"SOURCE_CONDITION_COMPARATIVE_AND_ENGINE_REGRESSION_NOT_EXPERT_GOLDEN",
+  "sourceScope":"J2 prose Hợi/Canh; Q&A Dậu/Canh context-only, not an executable unit",
+  "cases":[
+    {"id":"hoi_canh_female","input":{"day":23,"month":2,"year":2000,"hour":5,"gender":-1},"branchId":12,"birthStem":"Canh","proseNecessaryMatch":true,"qaNecessaryMatch":false,"runtime04a":"UNRESOLVED","runtime04b":"UNRESOLVED","runtime13b":"DOES_NOT_APPLY"},
+    {"id":"hoi_canh_male_peer","input":{"day":23,"month":2,"year":2000,"hour":5,"gender":1},"branchId":12,"birthStem":"Canh","proseNecessaryMatch":true,"qaNecessaryMatch":false,"runtime04a":"UNRESOLVED","runtime04b":"UNRESOLVED","runtime13b":"UNRESOLVED"},
+    {"id":"hoi_non_canh","input":{"day":11,"month":9,"year":2016,"hour":20,"gender":-1},"branchId":12,"birthStem":"Bính","proseNecessaryMatch":false,"qaNecessaryMatch":false,"runtime04a":"DOES_NOT_APPLY"},
+    {"id":"dau_canh_not_prose","input":{"day":14,"month":9,"year":2020,"hour":21,"gender":1},"branchId":10,"birthStem":"Canh","proseNecessaryMatch":false,"qaNecessaryMatch":true,"runtime04a":"DOES_NOT_APPLY"}
+  ]
+}

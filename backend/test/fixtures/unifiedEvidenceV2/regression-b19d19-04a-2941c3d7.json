@@ -1,0 +1,342 @@
+{
+  "classification": "ENGINEERING_REGRESSION_NOT_DOMAIN_APPROVAL",
+  "grantsDomainApproval": false,
+  "grantsExpertVerification": false,
+  "generationCommand": "node --import ./private/unifiedEvidenceV2/tools/registerFixedFingerprint.mjs ./private/unifiedEvidenceV2/tools/regression.mjs",
+  "diagnosticCapture": "The same generation used an additional temporary /tmp loader to save already-computed crossWave and M6 successor DTOs, without altering their calculations or hashes.",
+  "runtimeSourceCommit": "2941c3d7d4f4aa7816f53419e2bfbcfa748ea732",
+  "baseRuntimeSourceCommit": "63832b2b80a7d9e5881b3b982c7a072a09a6a3fe",
+  "sourceScope": "Engineering regression for the exact B19D19 04a effective-source successor. Runtime/source files match the recorded commit; uncommitted test/documentation fixes are outside that runtime identity. No original research or older checkpoint is rewritten.",
+  "auditMethod": "Reconstruct every compiled Thiên Đồng source from pinned source records and match its digest to all four M6 outputs. For the other24 raw units, only compiled definition.provenance.packetDigest differs; 04a additionally changes its exact pinned readiness, resolved blocker/dispute, notes and unit digest. Normalize the one changed Wave2 registry identity, its sorted membership sets, source revisions and derived claim/evidence identities. Null only the per-evaluation UUID already nulled by the unchanged regression tool. Every remaining raw DTO field, typed identity, source passage, condition/exclusion digest, outcome and claim gate compares exactly. All799 claims per chart remain WITHHELD and unauthorized.",
+  "sourceDeltaAudit": {
+    "classification": "ENGINEERING_REGRESSION_NOT_DOMAIN_APPROVAL",
+    "sourceBindings": {
+      "family": "wave2e",
+      "basePacketDigest": "9a875b78c2ba4f29cd0c9ca54259aac1e1cc3ce01035ebdbf81f169e4597d423",
+      "successorPacketDigest": "155f1e4b9885536556de9538893e718942d73acb6b19f14f09e23f81c760d9c7",
+      "effectiveRawSourceChanges": [
+        "M3:menh:thien_dong:04a"
+      ],
+      "packetProvenanceOnlyUnits": 24,
+      "bindings": [
+        {
+          "unitId": "M3:menh:thien_dong:02",
+          "baseSourceUnitDigest": "feabd614e254fdf29059bff4581c96b4315ace59ec8c74c16c325faf627ed6ef",
+          "successorSourceUnitDigest": "e67a86a6b9048ef36b6047c6e89f974639eda857c26556fa34319330bc561db0",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:03a",
+          "baseSourceUnitDigest": "27ef77eb876eea8f22ad1a728d167a41139a900bac4ba9881917a001fd075011",
+          "successorSourceUnitDigest": "92831ef88e74175034ed7aa219332813f8fb112872ca2af62f1d8136ac029b33",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:03b",
+          "baseSourceUnitDigest": "be4a17f8fb1f6ec9672a146cc59011f5265c1ec41c51c7ddc4ed86214da1e244",
+          "successorSourceUnitDigest": "a0aa502641c7a039fdc44b30b0b690deed851e4f46e1e0d2c0246686c01a019e",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:03c",
+          "baseSourceUnitDigest": "9e7e0ff7554c03757f2ccbc37b19392b30948cc39dc365478402096e68a918db",
+          "successorSourceUnitDigest": "1436c29191bef2bc4a9a6588ee5e7487d9348f34b4dfbd815635050b043db95b",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:04a",
+          "baseSourceUnitDigest": "47c7bacf391308ac510833b51b7de49fee5ecba5c08fa0131179d5de1cc7336c",
+          "successorSourceUnitDigest": "d9c2dd0d0b5e262a7b8b4242813351a91755f52d81d92f56e9efe43db0be49e5",
+          "change": "EXACT04A_SOURCE_AND_PACKET_PROVENANCE"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:04b",
+          "baseSourceUnitDigest": "964b9663ce5ba24b1f1fc7a5769d5af935b005407000116cf7832351f193ada8",
+          "successorSourceUnitDigest": "5533f5dd8f3266d8c8fc48e628fd530d1a7382e03a706ee8273e0a797a2e9404",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:05a",
+          "baseSourceUnitDigest": "81b3cba40411c7544a3edc1546a4ce71a371b484c540d4c67e800e4853b68fad",
+          "successorSourceUnitDigest": "9311d356fdb7524009e00b789bf86b30117c5791f69dc3566f86fd7124bea1c4",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:05b",
+          "baseSourceUnitDigest": "28fe8eaf87f7eb472eaafe6bdf615f6b18c8f21dec33494620036b406ae23121",
+          "successorSourceUnitDigest": "e463836aca54db2d7d0d76e2b1acb2e934975ab5d5acad452162d27229d93f3e",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:06",
+          "baseSourceUnitDigest": "085bd875865a0a359df4042371012e6ca350404b7873ef69f3559c3001090d92",
+          "successorSourceUnitDigest": "22230af953b57c375baff344ca0cdd51c0455f29354d53ed86e499aee71011ba",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:07",
+          "baseSourceUnitDigest": "057317cbf29743d907417318bb221ac54d169a7bb5997f4329310b76cf86ad99",
+          "successorSourceUnitDigest": "845e748edec5354846e5724108bbc2aa77adc7b6277661b8795a955ee8811cf9",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:08",
+          "baseSourceUnitDigest": "6f71f1c7ad3a61508e32d33c45b15e977b7b39c970574f9f27d4abd276b9c006",
+          "successorSourceUnitDigest": "b90eee56eca711176c81b7105f10e7f4b9a7ac27b6bd2c081143371e8aa242ee",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:09",
+          "baseSourceUnitDigest": "a1caa775d14bd6147d0e1dae86c09a9e29bdb3c007ae82cba6ad0c9298b738a6",
+          "successorSourceUnitDigest": "798c7c0d533e1a4eff2541b44e6b79b6de4b9833110c68bfcd15a95e8adb6dc9",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:10",
+          "baseSourceUnitDigest": "980256e9ab923f1e728c148566241d7889f920ae7c316abdb0b3f7f6ec7ee682",
+          "successorSourceUnitDigest": "6bb7d6848d204dd38638bb8887adddcc384a7254bf4652481e6fe9d3ae9d1e4f",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:11",
+          "baseSourceUnitDigest": "87a8ba8dd81ba411f385b0c15f334eb55a0b968030c94e56eaa291d099e37d22",
+          "successorSourceUnitDigest": "886984a38ffced52fa9025d80c044546a96de2d25b99df00f3b9cc52805fe426",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:12",
+          "baseSourceUnitDigest": "45faa7e31c64f2c8ab2a3bc485c8c61871e5fe908f3dcc03a2e00e21888afade",
+          "successorSourceUnitDigest": "f4e38dfd4a17ed857b0ff543245746239f847a94a6dddb9f92908ce5cdf21cb6",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:13a",
+          "baseSourceUnitDigest": "ea07d59c790c13d00173b413db09c1016f2e926fa34918b4427d0eefd1133b36",
+          "successorSourceUnitDigest": "09538d383e9c668c1672d417c1523365ed1e0f4c09df6b8f3a3389bc0799415c",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:13b",
+          "baseSourceUnitDigest": "1a39bc35fdc9cd3732e2ed6df94c0a74d0f87dbb644953cc8d0052c70a3cf861",
+          "successorSourceUnitDigest": "e6b45f8bcc1d8d03f4599e3ff1d2f94b97b5bb1cf38c09bf57217c02a9884788",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:14a",
+          "baseSourceUnitDigest": "b2d07038f85a38510ded06b8d2f4237e795c7dbd2732ebf4b91d4b41ff301a82",
+          "successorSourceUnitDigest": "3cafe9ca7a8ef108d2ca5530ee5b3ebc590d0de889279a309106fff60589d42e",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:14b",
+          "baseSourceUnitDigest": "ca96a092b789f9045786d758e906e94316c203bb5d52c180c39a34f1738de0d5",
+          "successorSourceUnitDigest": "99e762d62cffb66569257b14892606f01ce6548ea82f588b9f2d9822304ef1e3",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:14c",
+          "baseSourceUnitDigest": "c13e69aa27cad94ef326db1937040fd1efdc814a71da00060a336f6ab0c4e787",
+          "successorSourceUnitDigest": "ee6e2521cc954347498a5e05e5dee4591ec9c3ad7ec4c7440d7f547cba8891ec",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:15a",
+          "baseSourceUnitDigest": "1bb1b6d2ba062c188696be0dea816d4af422da58c0cced7323742522f173be53",
+          "successorSourceUnitDigest": "4b5c1715ff72a10b6d2cadedadd42bf5b78e5e329537aa5d74450d0475283883",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:15b",
+          "baseSourceUnitDigest": "b89eb28c6628791858dfe6f232c750c225ec4fca4f63bd11acdda6cae5d96320",
+          "successorSourceUnitDigest": "aedee122eb5c2319264c5e8bb1b3ce12498869ce82ccda6e8f1521e907d5d94c",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:16a",
+          "baseSourceUnitDigest": "9e8c8747d92f047f16853889fee7be6cda1220b8a540f6f1e6cae48182438db7",
+          "successorSourceUnitDigest": "add6f208a1268b7703d897b610c69d361e19ee4ac582b848f7431bc219ed86c3",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:16b",
+          "baseSourceUnitDigest": "af3d710ba6a77b1b139d308f352a4fa72180962f347400d2a7374eeda0a5b25f",
+          "successorSourceUnitDigest": "5a0e761dc3aa4432f0434db2a751c92340b87868c0736459e31580d6071aa5d9",
+          "change": "PACKET_PROVENANCE_ONLY"
+        },
+        {
+          "unitId": "M3:menh:thien_dong:17",
+          "baseSourceUnitDigest": "72065e525a3dee2a0e4582a3929dda39a67fddbb6887f5d1e58aef4b39856487",
+          "successorSourceUnitDigest": "9e8b468a87f7a33f1390d134af44ac04b75a6f93897cda34e57beb302747d5ed",
+          "change": "PACKET_PROVENANCE_ONLY"
+        }
+      ]
+    },
+    "charts": [
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 10,
+          "hour": 12,
+          "gender": 1
+        },
+        "changedSourceUnitDigests": 25,
+        "changedRegistryIdentities": 1,
+        "crossWaveOutcomesUnchanged": true,
+        "typedClaimIdentitiesUnchanged": true,
+        "semanticClaimsUnchanged": true,
+        "claims": 799,
+        "eligibleClaims": 0,
+        "publication": "WITHHELD"
+      },
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 11,
+          "hour": 12,
+          "gender": 1
+        },
+        "changedSourceUnitDigests": 25,
+        "changedRegistryIdentities": 1,
+        "crossWaveOutcomesUnchanged": true,
+        "typedClaimIdentitiesUnchanged": true,
+        "semanticClaimsUnchanged": true,
+        "claims": 799,
+        "eligibleClaims": 0,
+        "publication": "WITHHELD"
+      },
+      {
+        "input": {
+          "year": 1988,
+          "month": 8,
+          "day": 8,
+          "hour": 1,
+          "gender": -1
+        },
+        "changedSourceUnitDigests": 25,
+        "changedRegistryIdentities": 1,
+        "crossWaveOutcomesUnchanged": true,
+        "typedClaimIdentitiesUnchanged": true,
+        "semanticClaimsUnchanged": true,
+        "claims": 799,
+        "eligibleClaims": 0,
+        "publication": "WITHHELD"
+      },
+      {
+        "input": {
+          "year": 2001,
+          "month": 12,
+          "day": 31,
+          "hour": 23,
+          "gender": 1
+        },
+        "changedSourceUnitDigests": 25,
+        "changedRegistryIdentities": 1,
+        "crossWaveOutcomesUnchanged": true,
+        "typedClaimIdentitiesUnchanged": true,
+        "semanticClaimsUnchanged": true,
+        "claims": 799,
+        "eligibleClaims": 0,
+        "publication": "WITHHELD"
+      }
+    ]
+  },
+  "output": {
+    "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+    "charts": [
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 10,
+          "hour": 12,
+          "gender": 1
+        },
+        "publicChart": "bd5ff89ae580486aa4fcc7041274ed0ad4d614dd117fea1a576769da4f18434a",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "3120fbbd6d4bd36429e6632828427d9cb19c6e3a9c03693fdaad9378ebd29eaa",
+        "m3Applicability": "f14a7167be488914b283db63fb264ae3bb96831e21b4b49344695911c8f7cbd7",
+        "m5": "7c1d510ea69d45d88010cf5263c89f4888f3eb60796a4bb79ec5ee5451c022f4",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "807e35baaccbef3b09e8515fab4f7206405e48fa02ebb213ac1396dfd2627555",
+        "p3p4p5Evidence": "f2a7bd0a8a900a8f24f2971d56f7d17df2b1739ac5cbfc5af7c23a50942750f0",
+        "m6LegacyPalaces": "ecd3ad3b027f3dbdcba07fe552322d823da21bcdfa819135808975371962e7f3",
+        "m6LegacyCitations": "c9a5cf7783f318f428853dbd7823bab24e0b0b3b7da87f0c21fe1ebeb7ae8e71",
+        "m6Successor": "4592bb6dae112c7da63e930b130e7de056b793e15d3eae98ce4f97f972d234c3",
+        "m6SuccessorClaims": "8142405dec35abaf4f2e47d6545859e9071f2fefd07f2b40b5a7e62b0b991e05",
+        "publicationEligibility": "00c3a62a88993336f025227acb9ad83b8fc032ea6f922b948939f2c9cecb5ade",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 1993,
+          "month": 3,
+          "day": 11,
+          "hour": 12,
+          "gender": 1
+        },
+        "publicChart": "7e78b2028c679c78857c32149e292b50239c2c75c22de961f349c41aeaf56839",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "9afde27d59b7e4e842edeb6ccc058dc3070415d4f89839737e3de180bd9ab7a7",
+        "m3Applicability": "659487297e5a6d6e269e0447a7382ecfd0c5461af1a34c418b5e398ff2136d4f",
+        "m5": "c639dc41d324f95914b5c54ede776fd7448ccbc9d8c4eb7e5a620fad0a9d3eeb",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "685d89f22e5d31715c54b6b556e873601ec98d86714817d7e9888c0b77d40a2e",
+        "p3p4p5Evidence": "c8c58c3085e7d7858e6378b9c91c189575bd00359db6b8e26458421bd6b1be04",
+        "m6LegacyPalaces": "d3950c463e3f9c011c6882b40f5452a32691b1089d04db90eed89c43c37f3a37",
+        "m6LegacyCitations": "05bde0f480aa331fe6bec3ec2f47518b43f4462fc136913aaa36947e638cc593",
+        "m6Successor": "bb05b58d1ba4923ffcf7e1466736cc36eb9d31ee44976b6a165c79ce46f3858a",
+        "m6SuccessorClaims": "e7473899385d7534398570655239a8788cccfcc141ce29fb97155aa0146c02f0",
+        "publicationEligibility": "5fb3d1cade0d83277b660d3cccb669c299d5d5c8782ec157f67eedd14d159ee9",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 1988,
+          "month": 8,
+          "day": 8,
+          "hour": 1,
+          "gender": -1
+        },
+        "publicChart": "def23f2f70019dc27acc49d9d4894720bb2fd1ff6f485d056f8c456b223d4a14",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "a32335a681788fc0413d7a97d9e61cd43608c614a958626ffec4ae00e7e0061a",
+        "m3Applicability": "c63fd889f068fe0a8381ef58ca1d218c1e93c14f5c59e3781255b8f690dba4b2",
+        "m5": "23bcae2f763b5b50adac27bb6ad9a9262433fb22951bb5e3eacbd1c110752b05",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "08de6ff357ad99b66e4d66ff28bed4caf8d18ceb883bdc67807e98a4e65d651e",
+        "p3p4p5Evidence": "5d77c9a80e41b84f84e5b4d61c5dc2a8a2be2737c85d5a9ab9029f1503bcd462",
+        "m6LegacyPalaces": "344698be23561983578400d617ab3c9c3da2f9e9ef7d9ea1ea35a1c5d22c3f2b",
+        "m6LegacyCitations": "14c33d230e10f3a50cfb5ee9420d9b9a56d1502e1fe7e7d1d910d415d938e5e4",
+        "m6Successor": "d4dd1a4e329dc0f5f893969c0b9e7052c3d07f6ba71b3872384d56d2e6bc7877",
+        "m6SuccessorClaims": "c93d0a8e8773630ccb1895103dc02baa55c51c62522eaaa7503808c610517873",
+        "publicationEligibility": "fe2c758d8782e728d852c4cba4d4aafb0f507146e03f88578e9dd0c189cf4283",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      },
+      {
+        "input": {
+          "year": 2001,
+          "month": 12,
+          "day": 31,
+          "hour": 23,
+          "gender": 1
+        },
+        "publicChart": "6049aaea4908d490381a4a158270e92256aab9601b9b189138e70c44021afa71",
+        "calendar": "1c7a27701da58812270722226b6195066b1daac63da85cd39265f93eaa88e175",
+        "m3CrossWave": "5c53456c8a017ad5320fc79a282d34f4c862762ab332f3473d1ab93e6fef9401",
+        "m3Applicability": "cff577c1186a2b05d140d605d3558a49e7f679544f064f10a05d3a91284269f3",
+        "m5": "f79fcd52756025fb6edd9901300d7f33a1ad0638ca4dc3453ffa910346873f47",
+        "m5Applicability": "e2d3bee787c242979e9b5d8a3a85c29514dd4522442778a02cfa9bc4db7138ac",
+        "m6Legacy": "3171355f4ead08ce22888f31ab79fa7a748241fadf16e9e0be5a81bcc26d22d3",
+        "p3p4p5Evidence": "1d2f3707ed704ab888457a5cf1fb431075dbc18522eff18843c88d9d9ab02042",
+        "m6LegacyPalaces": "1ffe58eff0b9bedd012d69d1cd1da4dfecb63ed9de341abfb5e8ac574aea26f6",
+        "m6LegacyCitations": "b3e97585e36030588bebd118a0f35c5adbd86dac12ecc48f2f5234321ec91d57",
+        "m6Successor": "607a88299b6aaa7fa167bd10aa9d92e5d2ef3fd91da0b6c313079edf7ad0d3c0",
+        "m6SuccessorClaims": "1b4af9812d89abf09d80f36eb4dc3aa1b025babb444543e12a9bb06270bb18d1",
+        "publicationEligibility": "bd38472ba95ca34338a0b801432404092d7ba0b4750c59bc2ad1b6c20ff3f649",
+        "m6LegacyPublication": "7ec5f9de2606346a4ed4cb63c10705cb4bd422c20f8d8fa6d05dd65dfae66aca"
+      }
+    ]
+  }
+}

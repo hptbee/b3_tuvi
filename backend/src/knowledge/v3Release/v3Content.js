@@ -29,13 +29,14 @@ export const REF001_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2
 export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`),
  ...['03a','04a'].map(n=>`P2M3:vu_khuc:menh:${n}`),...['04','05','06'].map(n=>`M3:menh:cu_mon:${n}`),'M3:menh:thien_tuong:04c',
  ...['08a','09'].map(n=>`M3:menh:liem_trinh:${n}`),...['05a','05b'].map(n=>`M3:menh:thai_am:${n}`),
- ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`)]);
+ ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`),'M3:menh:thien_dong:04a']);
 // Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
 export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
+ 'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
  [PILOT_UNIT_ID]:['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],'P2:vu_khuc:thien_di:2':['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],
  'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
  'P2M3:pha_quan:menh:04a':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:05':['pha_quan','menh',[],'favourable'],
