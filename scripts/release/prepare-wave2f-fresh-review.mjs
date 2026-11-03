@@ -31,7 +31,7 @@ export function checkWave2fHandoff({ identities, audit, transcript, ledger, rele
     if (row.length !== 1 || row[0].contentDigest !== digest || row[0].publication !== 'WITHHELD' || row[0].activeReviewDecisions !== 0) problems.push(`IDENTITY_DRIFT:${unitId}`);
     if (archived.length !== 1 || archived[0].digest !== digest || archived[0].status !== 'UNVERIFIED') problems.push(`WIP_EVIDENCE_DRIFT:${unitId}`);
     if (entry.length !== 1 || entry[0].contentDigest !== digest || !Array.isArray(entry[0].aiVerification) || entry[0].aiVerification.length !== 0) problems.push(`LEDGER_DRIFT:${unitId}`);
-    if (candidate.length !== 1 || candidate[0].publication !== 'withheld' || candidate[0].publicContent !== null) problems.push(`PUBLICATION_DRIFT:${unitId}`);
+    if (candidate.length !== 1 || candidate[0].publication !== 'withheld' || Object.hasOwn(candidate[0], 'publicContent')) problems.push(`PUBLICATION_DRIFT:${unitId}`);
   }
   return problems;
 }
