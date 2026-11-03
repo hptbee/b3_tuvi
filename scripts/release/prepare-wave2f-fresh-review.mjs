@@ -46,7 +46,7 @@ export function runHandoff({ prepare = false } = {}) {
   });
   if (problems.length) throw new Error(`Review handoff refused: ${problems.join(', ')}`);
   const items = [];
-  for (const [unitId, token, digest] of expected) {
+  for (const [unitId, token, digest] of WAVE2F_HANDOFF_IDENTITIES) {
     const args = ['--library', 'v3', '--star', token];
     const result = runPrepare(prepare ? args : [...args, '--dry-run']);
     if (!prepare && result.contentDigest !== digest) throw new Error(`Prepared digest mismatch: ${unitId}`);
