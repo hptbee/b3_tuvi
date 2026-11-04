@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {reviewedDigest} from '../src/knowledge/semantics/interpretationV3/reviewedPacket.js';
-import {WAVE2_REFS,wave2Conventions,wave2Relations,applyWave2RelationSuccessors,applyWave2UnitSuccessors,WAVE2_UNIT_SUCCESSOR_PATH} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
+import {WAVE2_REFS,wave2Conventions,wave2Relations,applyWave2RelationSuccessors,applyWave2UnitSuccessors,WAVE2_UNIT_SUCCESSOR_PATH,WAVE2_REMAINING_RELATIONS_PATH} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
 const json=p=>JSON.parse(read(p));
@@ -16,7 +16,7 @@ const POSITIVE=['M3:menh:liem_trinh:08a','M3:menh:liem_trinh:09','M3:menh:liem_t
     'M3:menh:tu_vi:09','M3:menh:tu_vi:19b','M3:menh:thien_phu:05','M3:menh:thien_phu:06a','M3:menh:thien_phu:06b','M3:menh:thien_dong:04a'];
 // Independent review: same-line or same-entry conflicts the frozen packet does not relate (Rule E would be bypassed).
 const WITHHELD_READY={
-    'M3:menh:thien_luong:06b':'J2:332 also states 要入廟方富貴 and 陷地…破局 (units 05a/05b, D-1 open); Hợi is a 陷 seat in J2 and no relation records the conflict; attachment to 逢天機耗殺清閑 open (D-8)',
+    'M3:menh:thien_luong:06b':'J2:332 要入廟方富貴 and 陷地…破局 (05a/05b) remain unresolved qualifying peers; J2 has no Thiên Lương Hợi seat row, so its grade is unknown, not 陷; attachment to 逢天機耗殺清閑 (06a) remains open (D-8). These explicit peers do not lift the positive-authority hold.',
     'M3:menh:liem_trinh:05':'J2:219 此星最喜天相同宮能化其惡 (15b) is unrelated to this adverse clause although it is live on the same charts; scope of 其惡 is a research ruling',
 };
 const {p1Ref,p2Ref,specsRef,inventoryRef,wave1Refs}=WAVE2_REFS,specs=json(specsRef),source=specs.sources.J2;
@@ -35,10 +35,12 @@ const families=WAVE2_REFS.families.map((f,index)=>{
         units:Object.fromEntries(packet.units.map(u=>[u.unitId,reviewedDigest(u)])),positiveUnitIds,withheldReady};
 });
 if(families.flatMap(f=>f.positiveUnitIds).length!==POSITIVE.length||families.flatMap(f=>Object.keys(f.withheldReady)).length!==Object.keys(WITHHELD_READY).length)throw Error('WAVE2_POSITIVE_ALLOWLIST_UNUSED');
-const files=[...new Set([p1Ref,p2Ref,specsRef,source.path,inventoryRef,WAVE2_UNIT_SUCCESSOR_PATH,...Object.keys(unitSuccessor.evidencePins),...wave1Refs,...families.flatMap(f=>[f.packetRef,...f.conventionRefs])])];
+const files=[...new Set([p1Ref,p2Ref,specsRef,source.path,inventoryRef,WAVE2_UNIT_SUCCESSOR_PATH,WAVE2_REMAINING_RELATIONS_PATH,...Object.keys(unitSuccessor.evidencePins),...wave1Refs,...families.flatMap(f=>[f.packetRef,...f.conventionRefs])])];
 const frozenRelations=wave2Relations(families.map(f=>json(f.packetRef)),{wave1Packets:wave1Refs.map(json),specs});
 const successorRel='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',successorText=read(successorRel);
-const successorsApplied=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),new Set(families.flatMap(f=>Object.keys(f.units))));
+const unitIds=new Set(families.flatMap(f=>Object.keys(f.units)));
+const historical=applyWave2RelationSuccessors(frozenRelations,JSON.parse(successorText),unitIds);
+const successorsApplied=applyWave2RelationSuccessors(historical,json(WAVE2_REMAINING_RELATIONS_PATH),unitIds);
 const witnessRel='backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json';
 const pins={schema:'b3.wave2-registration/1',p1Ref,p2Ref,specsRef,inventoryRef,wave1Refs,unitSuccessors:{path:WAVE2_UNIT_SUCCESSOR_PATH},
     files:Object.fromEntries(files.map(p=>[p,createHash('sha256').update(read(p)).digest('hex')])),families,

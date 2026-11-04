@@ -18,6 +18,7 @@
     "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
     "docs/knowledge/research/v3-m3-menh-wave2-existing-reconciliation/migration-inventory.json": "5241949212a63104d2318e58c176dc63cc0b2167f7abfbab684f88bcc0e4e013",
     "backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json": "81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177",
+    "backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json": "e005d8e52e03d4441c4b73c9c64d4b59e4ca856c0f68a3324bb10e1563916a53",
     "docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md": "f2bd27475edcb645f2a8845080ee56b21207ededdcce0e521029ae8d5dbb59d8",
     "docs/engineering/release-preparation/b19d19-layer/image-observation.json": "a7db9c562387b60bbc1416f8c91d7d649df12a7840cb8422cf679ef208e556aa",
     "docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json": "03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb",
@@ -101,7 +102,7 @@
       },
       "positiveUnitIds": [],
       "withheldReady": {
-        "M3:menh:thien_luong:06b": "J2:332 also states 要入廟方富貴 and 陷地…破局 (units 05a/05b, D-1 open); Hợi is a 陷 seat in J2 and no relation records the conflict; attachment to 逢天機耗殺清閑 open (D-8)"
+        "M3:menh:thien_luong:06b": "J2:332 要入廟方富貴 and 陷地…破局 (05a/05b) remain unresolved qualifying peers; J2 has no Thiên Lương Hợi seat row, so its grade is unknown, not 陷; attachment to 逢天機耗殺清閑 (06a) remains open (D-8). These explicit peers do not lift the positive-authority hold."
       }
     },
     {
@@ -427,6 +428,6 @@
   "relationSuccessors": {
     "path": "backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json",
     "fileSha256": "c9a4583c61740cfd0da6d0485cbbcc9510d44353345a68176c9d258fe9b99332",
-    "relations": "d9d8e5e5a8e06a7d07037c92d4ab6727a5515e67bdd11d146c3adbe9d70375fe"
+    "relations": "25efa261c4b36e660caf4c095bbe0c4f8309a6755a35ac8d1c8ce1734eeb8311"
   }
 }

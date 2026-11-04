@@ -1,0 +1,97 @@
+{
+  "schema": "b3.wave2-relation-successors/1",
+  "about": "Conservative private diagnostics for still-blocked Mệnh units. Reuses the existing relation-successor mechanism. Separate bytes preserve the historical publication lineage of already released units; this is not adoption or editorial approval.",
+  "reviewState": "PROPOSED_NOT_REVIEWED",
+  "successors": [
+    {
+      "id": "W2A-R5-TC17-AM07",
+      "op": "add",
+      "left": "M3:menh:thien_co:17",
+      "right": "M3:menh:thai_am:07",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:159 explicitly names Thiên Cơ with Thái Âm at Mệnh; J2:255 has an opposite favourable STATUS/WEALTH reading. 子丑寅宮入廟，丁戊生人財官格 overlaps at Dần for Đinh/Mậu; preserve the original seat/stem predicates and undecided grade/exclusions. No scope/exclusion convention is adopted, and TC17 stays authority-blocked."
+    },
+    {
+      "id": "W2A-R5-TC17-AM09",
+      "op": "add",
+      "left": "M3:menh:thien_co:17",
+      "right": "M3:menh:thai_am:09",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:159 explicitly names Thiên Cơ with Thái Âm at Mệnh; J2:257 has an opposite favourable STATUS/WEALTH reading. 午宮陷未申宮利益，丁庚甲入生人財官格 overlaps at Thân for Đinh/Canh/Giáp; preserve the original seat/stem predicates and undecided grade/exclusions. No scope/exclusion convention is adopted, and TC17 stays authority-blocked."
+    },
+    {
+      "id": "W2A-R5-TC17-AM15a",
+      "op": "add",
+      "left": "M3:menh:thien_co:17",
+      "right": "M3:menh:thai_am:15a",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:159 explicitly names Thiên Cơ with Thái Âm at Mệnh; J2:265 has an opposite favourable WEALTH reading. 月會同陽在命宮，三方吉拱必盈豐 has an unresolved reading and auspicious-star set; unknown is a live peer, not evidence of absence. No scope/exclusion convention is adopted, and TC17 stays authority-blocked."
+    },
+    {
+      "id": "W2A-R5-TC17-AM15b",
+      "op": "add",
+      "left": "M3:menh:thien_co:17",
+      "right": "M3:menh:thai_am:15b",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:159 explicitly names Thiên Cơ with Thái Âm at Mệnh; J2:265 has an opposite favourable STATUS/WEALTH reading. 不見兇殺來沖會，富貴雙全保到終 retains its carried condition, undefined sát set and original exclusion; unknown is a live peer, not evidence of absence. No scope/exclusion convention is adopted, and TC17 stays authority-blocked."
+    },
+    {
+      "id": "W2A-TL06B-05A",
+      "op": "add",
+      "left": "M3:menh:thien_luong:06b",
+      "right": "M3:menh:thien_luong:05a",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "J2:332 integration-review hold made explicit: 要入廟方富貴 is a restrictive necessary-condition statement in the same WEALTH/STATUS domain. Its brightness and SCOPE-1 are unresolved, so record a qualifying dependency, not a fabricated opposite verdict. The existing positive-authority hold remains; no exclusion, attachment ruling or domain adoption is granted."
+    },
+    {
+      "id": "W2A-TL06B-05B",
+      "op": "add",
+      "left": "M3:menh:thien_luong:06b",
+      "right": "M3:menh:thien_luong:05b",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "J2:332 integration-review hold made explicit: 陷地遇火羊破局，則下賤孤寡夭折 is an adverse STATUS clause. Retain its original brightness and 火羊 meeting predicates; missing source brightness is not NO_MATCH. The existing positive-authority hold remains; no exclusion, attachment ruling or domain adoption is granted."
+    },
+    {
+      "id": "W2A-TL06B-06A",
+      "op": "add",
+      "left": "M3:menh:thien_luong:06b",
+      "right": "M3:menh:thien_luong:06a",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "J2:332 integration-review hold made explicit: 逢天機耗殺清閑，僧道受製誥 precedes 06b. Its attachment and undefined 耗殺 remain open; MIXED polarity is not proof of contradiction. Record unresolved context only. The existing positive-authority hold remains; no exclusion, attachment ruling or domain adoption is granted."
+    },
+    {
+      "id": "W2A-R5-TL03-TC06",
+      "op": "add",
+      "left": "M3:menh:thien_luong:03",
+      "right": "M3:menh:thien_co:06",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:332 與天機同行居翰苑，善談兵 overlaps STATUS with J2:147. Female Cơ–Lương shares Mệnh: the source has an adverse STATUS reading, but 見羊陀火鈴忌沖合財帛 remains an opaque unresolved condition. Preserve its sex, cohost and source predicates. No convention is adopted; the unit remains positive-authority blocked."
+    },
+    {
+      "id": "W2A-R5-TL03-TC15",
+      "op": "add",
+      "left": "M3:menh:thien_luong:03",
+      "right": "M3:menh:thien_co:15",
+      "type": "qualifies",
+      "relationStatus": "UNRESOLVED",
+      "peerEffect": "LIVE_PEER",
+      "basis": "R5 conservative co-host disclosure: J2:332 與天機同行居翰苑，善談兵 overlaps STATUS with J2:156. Male Cơ–Lương shares Mệnh: 天機化忌落閑宮…縱有財官亦不榮 is an adverse STATUS reading with unbound Hóa Kỵ and unresolved 閑. Mậu can give Cơ Hóa Kỵ; the peer is not an impossible condition. Do not choose the Tị-only 閑 alternative or borrow runtime Hóa. No convention is adopted; the unit remains positive-authority blocked."
+    }
+  ]
+}
