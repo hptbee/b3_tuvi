@@ -1,0 +1,313 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "branchIndex": "NORMALIZED_BRANCH_ID_1_BASED",
+  "about": "Expected applicability follows literal cohost and tail conditions, not stored evaluator outputs; positions are actual casts, not independently authenticated placement goldens.",
+  "cases": [
+    {
+      "id": "sat2-excluded",
+      "unitId": "P2:that_sat:thien_di:2",
+      "role": "excluded",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "luc_si",
+          "phuc_duc",
+          "huu_bat",
+          "dao_hoa",
+          "thien_hy",
+          "thien_giai",
+          "thien_duc",
+          "hoa_quyen",
+          "kinh_duong"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thien_tai",
+          "thien_tho"
+        ]
+      },
+      "expected": "EXCLUDED"
+    },
+    {
+      "id": "sat2-opposite",
+      "unitId": "P2:that_sat:thien_di:2",
+      "role": "opposite",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1960,
+        "month": 12,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "hoa_quyen"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_tai",
+          "thien_duc",
+          "kinh_duong",
+          "dia_khong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "id": "sat2-positive",
+      "unitId": "P2:that_sat:thien_di:2",
+      "role": "positive",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 22,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "van_xuong",
+          "thien_y",
+          "phi_liem",
+          "tang_mon",
+          "thien_dieu",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_phu",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "phong_cao",
+          "an_quang",
+          "thien_quan",
+          "bach_ho"
+        ]
+      },
+      "expected": "APPLIES"
+    },
+    {
+      "id": "sat2-negative",
+      "unitId": "P2:that_sat:thien_di:2",
+      "role": "negative",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 2001,
+        "month": 12,
+        "day": 10,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "that_sat",
+          "long_duc",
+          "bat_toa",
+          "van_tinh",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_tru",
+          "dai_hao",
+          "dia_khong",
+          "thien_hinh",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY"
+    },
+    {
+      "id": "sat5-excluded",
+      "unitId": "P2:that_sat:thien_di:5",
+      "role": "excluded",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED"
+    },
+    {
+      "id": "sat5-positive",
+      "unitId": "P2:that_sat:thien_di:5",
+      "role": "positive",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "thien_y",
+          "thien_quy",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_dieu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "van_khuc",
+          "dia_giai",
+          "bat_toa",
+          "van_tinh",
+          "thien_tai",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "APPLIES"
+    },
+    {
+      "id": "sat5-opposite",
+      "unitId": "P2:that_sat:thien_di:5",
+      "role": "opposite",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 1960,
+        "month": 8,
+        "day": 22,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "van_tinh",
+          "thien_tho",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "phong_cao",
+          "thien_tai",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "hoa_tinh",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION"
+    },
+    {
+      "id": "sat5-negative",
+      "unitId": "P2:that_sat:thien_di:5",
+      "role": "negative",
+      "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+      "input": {
+        "year": 2001,
+        "month": 12,
+        "day": 10,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "that_sat",
+          "long_duc",
+          "bat_toa",
+          "van_tinh",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_tru",
+          "dai_hao",
+          "dia_khong",
+          "thien_hinh",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY"
+    }
+  ]
+}
