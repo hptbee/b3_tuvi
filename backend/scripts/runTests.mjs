@@ -130,6 +130,7 @@ export const unitTests = [
     'test/placement.tables.test.mjs',
     'test/supportingPlacementOracle.test.mjs',
     'test/supportingPlacementAxes.test.mjs',
+    'test/supportingFivePlacement.test.mjs',
     'test/supportingIdentityPlacement.test.mjs',
     'test/supportingMeaningHandoff.test.mjs',
     'test/combinationMatch.test.mjs',
