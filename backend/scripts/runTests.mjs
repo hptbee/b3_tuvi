@@ -262,6 +262,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/p2CanonicalRegistration.integration.test.mjs',
     'test/b19d19Preparation.integration.test.mjs',
     'test/p3Fd06Claim.integration.test.mjs',
     'test/t01ContractVerification.integration.test.mjs',

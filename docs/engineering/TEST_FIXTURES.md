@@ -97,6 +97,8 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `p2CanonicalRegistration.integration.test.mjs`: real ENGINE_CAST source/predicate comparison and canonical API withholding, with explicitly synthetic in-memory review permission to verify real published dispatch. No fake dispatch, natal goldens, registered review or publication. Preserves exact prepared digest, decisive exclusions/alternatives, peer scope and all existing releases.
+
 - `p2ThienTuongQuanLoc.test.mjs`: source-comparative TT/Quan Lộc ENGINE_CAST positive and host-present negative with bounded hand-derived geometry, plus a nominal-positive uncertain-calendar engine observation. Exact source, released-digest and decision-history checks, and a labeled synthetic missing-input control. Not an expert natal golden or editorial approval.
 - `p2ThienTuongQuanLoc.integration.test.mjs`: real engine-cast HTTP against the committed release: the positive serves the exact released content, the negative and the calendar-uncertain cast do not, and injected unknown/contested/identity outcomes never serve. No report, approval, source authentication or release is created.
 
