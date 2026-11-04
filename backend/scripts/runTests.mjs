@@ -128,6 +128,8 @@ export const unitTests = [
     'test/verificationMutationHarness.test.mjs',
     'test/placement.tables.test.mjs',
     'test/supportingPlacementOracle.test.mjs',
+    'test/supportingPlacementAxes.test.mjs',
+    'test/supportingMeaningHandoff.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
