@@ -1,10 +1,10 @@
 # Supporting Star Knowledge V1
 
-**Status:** implemented on branch `claude/supporting-star-knowledge-v1`. General traditional knowledge for a first cohort of supporting stars (phụ tinh), published through the same four human review gates as [Star Knowledge V2](STAR_KNOWLEDGE_V2.md). **Every supporting star is `withheld`**: no reviewer and no decision exist. The 14-main-star contract (`/api/stars`) is unchanged.
+**Current status (2026-11-04, main `f961e5fd`):** Canonical general supporting-star knowledge has **12 records, 0/12 RELEASED**. Publication follows [Release governance V2](RELEASE_GOVERNANCE_V2.md), `b3-release-policy/3`, current-content exact digests and eligible registered AI editorial review, not the superseded four-human-gate design below. PR #376 prepared **registered, canonical current-digest Văn Xương/Văn Khúc review intake**, but no eligible review or approval has been performed. PR #372 contains one PRIVATE, noncanonical Khôi–Việt pair proposal, `BLOCKED_PAIR_CONTRACT`; PRs #374/#377 verified/biên soạn **five PRIVATE** Thiên Hình/Diêu, Đào Hoa, Hồng Loan and Thiên Hỷ records (two source-limited). The five and the Khôi–Việt pair are **not** additional registered library records. The 14-main-star `/api/stars` contract is separate.
 
 ## 1. Scope
 
-**Cohort (12):** `loc_ton` Lộc Tồn, `kinh_duong` Kình Dương, `da_la` Đà La, `hoa_tinh` Hỏa Tinh, `linh_tinh` Linh Tinh, `dia_khong` Địa Không, `dia_kiep` Địa Kiếp, `van_xuong` Văn Xương, `van_khuc` Văn Khúc, `thien_ma` Thiên Mã, plus `ta_phu` Tả Phù and `huu_bat` Hữu Bật, whose evidence held. `thien_khoi` and `thien_viet` are excluded: every committed witness treats them only as a pair (see the [packet README](../knowledge/research/supporting-stars-v1/README.md)).
+**Canonical V1 cohort (12; unchanged by the private Khôi–Việt pair proposal):** `loc_ton` Lộc Tồn, `kinh_duong` Kình Dương, `da_la` Đà La, `hoa_tinh` Hỏa Tinh, `linh_tinh` Linh Tinh, `dia_khong` Địa Không, `dia_kiep` Địa Kiếp, `van_xuong` Văn Xương, `van_khuc` Văn Khúc, `thien_ma` Thiên Mã, plus `ta_phu` Tả Phù and `huu_bat` Hữu Bật, whose evidence held. `thien_khoi` and `thien_viet` are excluded: every committed witness treats them only as a pair (see the [packet README](../knowledge/research/supporting-stars-v1/README.md)).
 
 Ids are the engine catalog ids (`backend/src/engine/starCatalog.js`). A name match is never treated as identity: an alias is recorded only when research establishes it.
 
@@ -12,7 +12,7 @@ Ids are the engine catalog ids (`backend/src/engine/starCatalog.js`). A name mat
 
 **Three levels, kept apart.** *General* (what a classical source says about the star) is served here. *Contextual* claims (the star in a palace or with given stars) are researched as `conditions` and described in prose, but no rule engine is built: the contextual engine belongs to Contextual Interpretation V2. *Personalized* readings of a user's chart are never produced.
 
-**Editorial policy.** Interpretation and editorial work follows the canonical Tử Vi interpretation and editorial policy (OD-INTERP-01, `docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md`, being merged by Contextual Interpretation V2): keep favourable and unfavourable meanings with their polarity and conditions, attribute every claim, never soften, never invent conditions, never turn longevity or illness symbolism into a personal prediction, and keep research separate from publication.
+**Editorial policy.** Interpretation and editorial work follows the canonical Tử Vi interpretation and editorial policy (OD-INTERP-01, [current editorial policy](INTERPRETATION_EDITORIAL_POLICY.md)): keep favourable and unfavourable meanings with their polarity and conditions, attribute every claim, never soften, never invent conditions, never turn longevity or illness symbolism into a personal prediction, and keep research separate from publication.
 
 ## 2. Packet (research, frozen)
 
@@ -55,14 +55,14 @@ Evidence locators are `{ source, startLine, endLine, lfSha256 }` into `sourceFil
 
 Rules: sections in that fixed order; `overview`, `favourable`, `unfavourable`, `conditions` and `limitations` always present; `disputes` present only when the record has disputes; 1–8 paragraphs per section; every paragraph a safe string (non-blank, ≤ 4000 characters, no `<>`, no control characters), at most 24000 characters in total. `facts.attributes` carries only keys that the record has (`element` → `{ valuesVi, disputed }`, `dipper` → `{ value, disputed }`, `transformation` → `{ termVi, disputed }`). `themes`: 1–16, `labelVi` ≤ 200. `aliases`: 0–8 strings ≤ 40.
 
-## 4. Release (same gates as Star Knowledge V2)
+## 4. Release (active AI review; historic human-gate details below)
 
-> **Superseded for publication:** release now follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`; AI ledger `docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`, artifact schema `b3.star-release/2`). The human gates below are kept as history and are no longer consulted.
+> **Executable policy:** release follows [RELEASE_GOVERNANCE_V2](RELEASE_GOVERNANCE_V2.md) (`b3-release-policy/3`), the registered-AI editorial ledger `docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json`, exact-content digests and artifact schema `b3.star-release/2`. The human gates listed below are **superseded historical notes**. Engineering verification and a PRIVATE proposal cannot supply an editorial approval.
 
 - Reviewers: the shared `docs/knowledge/releases/authorized-reviewers.json` (unchanged, empty).
 - Ledger: `docs/knowledge/releases/supporting-stars-v1/review-ledger.json`, schema `b3.star-release-ledger/1`, `libraryId: "supporting-stars-v1"`, one entry per record, four empty append-only gate lists.
 - Evaluator: `starReleaseGates.js` gains a library profile (`createReleaseEvaluator`); `evaluateStarRelease` keeps its exact V2 behaviour. Gates, reasons, separation of duties, digest binding and the bootstrap rule are shared, not copied.
-- Artifact: `backend/src/knowledge/stars/supporting-star-release.v1.json` (`b3.star-release/1`, `libraryId: "supporting-stars-v1"`), built and checked by `backend/scripts/buildStarRelease.mjs` alongside the V2 artifact.
+- Artifact: `backend/src/knowledge/stars/supporting-star-release.v1.json` is **currently `b3.star-release/2`**, `libraryId: "supporting-stars-v1"`, built and checked by `backend/scripts/buildStarRelease.mjs`; the old `b3.star-release/1` shape belongs only to the historical V1 design.
 
 ## 5. Public API
 

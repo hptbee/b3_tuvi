@@ -1,5 +1,10 @@
 # Tử Vi master roadmap
 
+> **LATEST RECONCILIATION — 2026-11-04, `main` `f961e5fd` after #373, #374, #377 and #376:** Canonical V3 has **23 RELEASED / 30 registered candidates** (seven WITHHELD), **12/168** released major-star×functional-palace cells and **6/14** Mệnh stars with at least one public contextual reading. General major-star knowledge remains **1/14 RELEASED**; general supporting V1 **0/12 RELEASED**. #373 registered **one** source-bound Thất Sát×Thiên Di :5 P2 unit WITHHELD (no editorial approval); #374 verified placement/identity of five supporting stars; #377 added **five PRIVATE authored meaning drafts** (Hình, Diêu, Hỷ retained bounded original-source cores, Đào/Hồng SOURCE_LIMITED), without canonical supporting registration; #376 prepared genuine current-digest **registered Xương/Khúc review inputs**, without eligible review/approval. None of these PRs released new prose.
+>
+> **LATEST OWNER TASK ALLOCATION / NEXT ACTIONS:** Both Codex agents stay on **distinct supporting-star cohorts**. Codex 1 has completed the five-star placement/source pass and private drafts; next is targeted source-gap closure and a narrowly justified canonical registration path, **not** repeating delivered work. Codex 2 can advance Xương/Khúc actual eligible editorial handoffs and other nonoverlapping source-ready supporting stars; Khôi–Việt pair remains `BLOCKED_PAIR_CONTRACT`. Claude continues Mệnh and six withheld Mệnh units. Non-Mệnh P2: one :5 now registered WITHHELD, three sibling proposals remain unregistered. P3/M5/M6 new interactions and synthesis remain deferred.
+>
+
 > **ACTIVE OWNER DIRECTION — DATA-FIRST (2026-11-04; base main dded4b46).** Finish trustworthy individual-star data, supporting-star foundations, and source-supported star-in-palace/host-pattern interpretations **before expanding P3 formations, tam-phuong interactions, M6 synthesis, or P4 temporal prose**. Basic single-star and directly source-stated two-main-star same-palace clauses belong to P2; cross-palace combinations and inferred composite meanings remain deferred. This scheduling directive supersedes older P3/P4-next assignments below, **not** immutable research, accepted domain decisions, editorial/release gates, or historical test evidence.
 >
 > **Canonical baseline at this directive:** V3 has **29 candidate records: 23 RELEASED, six WITHHELD**; **6/14 Mệnh stars** and **12/168 major-star × functional-palace cells** have released V3 readings (**6/154 outside Mệnh**). Three additional Mệnh star cells have verified-but-unreleased successors (Tử Vi, Thiên Phủ, Thiên Đồng). Supporting-star general knowledge has **12 prepared / 0 RELEASED**; major-star general knowledge has **1/14 RELEASED**. Recheck the current main artifact before updating any of these numbers; dated ledgers below are not live release authority.
@@ -70,7 +75,7 @@ Do not advance P3 merely because an arbitrary percentage of the 168 cells is com
 | --- | --- | --- |
 | M0 | **DEFERRED** | No hosted CI/infrastructure work. |
 | M1 | **DEFERRED** | No signature, key or attestation program. |
-| **M2 / P0** | **DELIVERED LOCALLY**; currently 23/29 V3 candidates RELEASED in 12/168 cells | Preserve actual release artifact → chart/API/React presentation; not deployed-production proof. |
+| **M2 / P0** | **DELIVERED LOCALLY**; currently 23/30 V3 candidates RELEASED in 12/168 cells | Preserve actual release artifact → chart/API/React presentation; not deployed-production proof. |
 | **M3 / P1–P2** | **PARTIAL**; 6/14 Mệnh stars RELEASED; 6/154 non-Mệnh cells RELEASED | Claude finishes Mệnh while Codex expands sourced basic claims and host-patterns in other functional palaces. |
 | **Supporting-star foundation / S1** | 12 general knowledge records prepared, **0/12 RELEASED**; placements only PARTIALLY source-verified | Check placement, meaning and source identity separately; publish legitimate basic meaning first, then sourced palace-specific cases. |
 | **M4 + S2** | Scoped calendar/period engineering exists; brightness and Tứ Hóa choices remain gated | Reuse known calculations; close selected source/profile ambiguity without globally changing defaults. |
@@ -97,7 +102,7 @@ Do not advance P3 merely because an arbitrary percentage of the 168 cells is com
 1. **Chart and UI contract:** use a real server-cast eligible chart and a nonmatching/uncertain fixture. Trace chart → V3 matcher → release state → API DTO → star selection UI. Identify the smallest actual code gap. UI must show only `RELEASED` content for the **function palace**, not an unrelated general-star fallback. No private packet, AST, reviewer transcript, internal scores or birth information in URLs.
 2. **Content/review gap:** check the current candidate digest, source evidence, rights/source-authentication disclosure, prior rejection history and published policy. Make the minimal source-faithful Vietnamese editorial revision if necessary, register a *new digest*, and obtain a genuine fresh review from the existing registered editorial profile. Never fabricate request IDs, reviewers, rejections or approval evidence. Previous approval cannot be reused for changed bytes.
 3. **Release boundary:** obtain the exact scoped authorization and apply the existing release ledger/builder only when its requirements are legitimately met. A builder can publish as soon as an approval is recorded, so verify diffs and other candidates **before** recording. Do not bypass a failing release validator; implement a narrow, reviewed compatibility fix only for a demonstrated mismatch with the current Owner instruction. M0/M1 ceremonies are not prerequisites; *real* editorial and privacy release checks remain.
-4. **Product acceptance (original P0 pilot):** the Vũ Khúc/Thiên Di matching chart shows its released reading; negative/uncertain inputs are safely handled. At that historical pilot, three other V3 candidates were WITHHELD; **today the 23/23 current candidates are RELEASED**. Future unreviewed candidates must remain WITHHELD; source/digest and privacy regressions are required on every new release.
+4. **Product acceptance (original P0 pilot):** the Vũ Khúc/Thiên Di matching chart shows its released reading; negative/uncertain inputs are safely handled. At that historical pilot, three other V3 candidates were WITHHELD; **at the 2026-11-02 checkpoint, those 23/23 offered records were RELEASED; the actual 2026-11-04 artifact is 23/29 with six WITHHELD**. Future unreviewed candidates must remain WITHHELD; source/digest and privacy regressions are required on every new release.
 
 **Sequencing question:** V3-P6 is incremental per layer. If the narrower one-unit publication conflicts with an unambiguous current P2 layer-wide constraint, surface that **one** concrete Owner ruling instead of silently bypassing the condition, and continue preparing the fully tested withheld vertical slice. Do not turn this into an M1 governance program.
 
@@ -113,17 +118,25 @@ Do not advance P3 merely because an arbitrary percentage of the 168 cells is com
 
 **Reporting / acceptance:** Retain the existing 168 main-star × functional-palace matrix for breadth. Add host-pattern coverage (available / source-located / authored / compiled / VERIFIED / RELEASED / unresolved), applicable real-chart coverage and published reading counts separately. A source-limited or missing palace remains explicit; do not manufacture text to fill 168. Each newly released unit must pass applicable genuine review, canonical builder, regression, API → React, privacy and uncertainty checks.
 
-### M3-S — Supporting-star foundation (PRI-1; in parallel, not a P3 interaction sprint)
+### M3-S — Supporting-star foundation (PRI-1; two Codex agents currently allocated)
 
-**S1a — Placement and identity:** Audit the existing roughly 79 supporting-star placements/rules without treating that count as 79 independently verified meanings. Preserve the 17-star source-oracle set and separate Lưu Hà checks; investigate missing **Thiên Vu, Thiên Nguyệt and Âm Sát**, Khôi/Việt variants and the Thiên Không/Địa Không name collision. Do not change a default placement or school profile without independent source evidence and an accepted scoped decision.
+**Canonical counts (main `f961e5fd`):** Supporting-star general V1 has **12 registered records, 0 RELEASED**. Research V1 retains 84 themes, 119 source-based conditions and 25 disputed readings; those counts are not executable approved meaning rules. The new five-star and Khôi–Việt proposals are not among those 12 registered records.
 
-**S1b — General meaning:** The supporting-stars V1 library contains **12 prepared records, 84 themes, 119 recorded conditions and 25 disputed readings, all 12 WITHHELD**. Reuse its existing exact source locators and editorial work; verify source identity, favourable/unfavourable meanings, exceptions and disputes. Follow the current registered AI editorial/release policy, not the library document's superseded historic human-gate language. Publish only genuinely approved and verified digests.
+**Verified engineering/source work already delivered:**
+- #282: independent 17-star placement source oracle. #281 (merged 2026-10-29): Tân Biên Lưu Hà default plus named legacy compatibility.
+- #369: Thiên Trù/Hình/Diêu–Riêu/Thiên Y additional source-pinned placement axes and Văn Xương/Khúc digest handoff. #371: missing Thiên Vu, Thiên Nguyệt, Âm Sát and Canh Khôi/Việt, Thiên Quý, historical Không identity controls; no new source-adopted formula.
+- #372: **one private Khôi–Việt pair-level** general-meaning proposal with no canonical identity; `BLOCKED_PAIR_CONTRACT`, one-/both-star scope not adopted.
+- **#374:** independently source-bounded placement/identity tests for **Thiên Hình, Thiên Diêu/Riêu, Đào Hoa, Hồng Loan, Thiên Hỷ**. Hình/Diêu/Hồng reused existing verification; new coverage includes Đào Hoa/Hỷ axes and variants. No placement formulas or school defaults changed.
+- **#377:** five **PRIVATE AUTHORED** star-specific Vietnamese meaning proposals. Hình/Diêu/Hỷ have limited retained original-text cores; **Đào Hoa/Hồng Loan SOURCE_LIMITED**, shared source passage and unresolved Han alias/attribution. Source hashes, content shapes and proposed digests were verified technically, **not** editorially approved. No new supporting-star canonical record or public content.
+- **#376:** registered canonical **Văn Xương/Văn Khúc editorial intake** for the already existing V1 records, with 112 source spans checked and current-digest private bundle boundaries. No eligible reviewer performed a current-content editorial review; both remain WITHHELD. The old Xương proposed revision digest is explicitly noncanonical.
 
-**S1c — Next bounded cohorts:** After closing selected V1 evidence gaps, research **Thiên Khôi/Thiên Việt as a pair**, school-aware **Hóa Lộc/Quyền/Khoa/Kỵ**, then Thiên Hình/Diêu, Hồng Loan/Thiên Hỷ/Đào Hoa and other evidence-ready stars. Do not silently resolve Tứ Hóa D-3 or pair-record schema gaps. Group source-backed supporting-star-in-palace claims by condition and functional palace; do not duplicate every general meaning across all 12 palaces.
+**Codex 1 — next narrow cohort:** Close source/edition gaps for Đào Hoa/Hồng Loan and identity/profile or attribution disputes; then assess genuinely source-ready candidates for an **additive canonical registration** compatible with the frozen 12-record library. Hình, Diêu and Hỷ may advance independently if supported. Avoid a 5×12 matrix, auto-registering all five, or claiming private proposals RELEASED.
 
-**Explicitly later:** interacting supporting stars with other supporting stars, four-star sets, tam phương tứ chính / giáp / xung / hội interpretive claims, the 63 formations and whole-chart synthesis belong to P3/M5/M6 after their concrete prerequisites are supported.
+**Codex 2 — independent cohort:** Work on nonoverlapping records and source-ready review intake such as Xương/Khúc; genuine eligible editorial pass or targeted bounded source/identity resolution. Preserve Khôi–Việt pair blocking contract until an explicit compatible identity decision. Don't recreate #371/#372/#376 evidence.
 
-**Parallelism:** Claude owns Mệnh domain/editorial/release; Codex owns non-Mệnh P2 and supporting-star engineering/research on isolated branches. Neither modifies the other's active review bundles or canonical ledgers without an explicit integration boundary. Shared release artifacts change only via legitimate release procedures.
+**Release gate:** Placement correctness ≠ source-authenticated meaning ≠ current-canonical registered content ≠ eligible editorial approval ≠ RELEASED. Reuse existing `b3-release-policy/3` and exact-digest builders. Keep all nonreleased prose private, source disputes explicit, and source/profile defaults stable.
+
+**Coordination:** Claude owns Mệnh; both Codex agents use disjoint star IDs/worktrees and serialize updates to shared `backend/scripts/runTests.mjs`, release/source registries, AI ledgers, reviewer records and canonical artifacts. Non-Mệnh P2 work remains queued. P3/M5/M6 new interaction interpretations are deferred.
 
 ### M4 — Calendar and time correctness (PRI-1; parallel with M3, prerequisite to M2 and M7)
 
@@ -151,34 +164,31 @@ Fix concrete local API/UI privacy and interpretation defects exposed by released
 
 F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separate scoped research threads. Advance them when their evidence matters for the next selected cell; they do not freeze unrelated product work. Source authentication and rights questions remain disclosed, never claimed resolved by test coverage.
 
-## 4. Active critical path and parallelism (2026-11-04)
+## 4. Active critical path and parallelism (2026-11-04; after PR #377)
 
-1. **Preserve M2:** 23/29 V3 records RELEASED, 12/168 released cells at this dated baseline. Preserve the existing local public/API/React pathway and security boundaries.
-2. **Claude P1 / Mệnh:** Finish source/domain verification and registered editorial reviews of the six existing withheld successors, then advance remaining main-star Mệnh cases as supported. A merged PR alone is not a release.
-3. **Codex P2 / 11 other palaces:** Prioritize already-compiled, source-pinned candidates, then extend basic star-in-palace and directly documented cohost/vô-chính-diệu cases; seek legitimate new VERIFIED/RELEASED cells, not documentation-only batch growth.
-4. **Codex S1 / supporting stars in an isolated branch/worktree:** Audit placement and identities; complete/review the 12 existing general-meaning records before preparing further cohorts and source-backed palace-specific meanings.
-5. **Shared S2 prerequisites:** Resolve D-1/D-6, D-3, disputed identities or a predicate only for a selected basic deliverable; preserve all variants/UNRESOLVED records when not resolved.
-6. **LATER P3/M5 → M6 → M7:** Resume interactions, full formations, synthesis and temporal interpretation only once the **specific** prerequisite star, supporting-star and palace evidence is dependable.
+1. **Preserve canonical local public V3:** **23/30** registered candidates RELEASED, **seven WITHHELD**, 12/168 distinct major-star×functional-palace cells; public API/UI safety and privacy must not regress.
+2. **Codex 1 — five-star follow-through:** #374 verified sources/placements and #377 authored private proposals for **Thiên Hình, Thiên Diêu/Riêu, Đào Hoa, Hồng Loan, Thiên Hỷ**. Do not repeat delivered work. Next collect independently inspectable missing original sources (especially Đào/Hồng), resolve only necessary Han/scope issues, then choose the smallest supportable additive canonical registration and genuine editorial review path.
+3. **Codex 2 — disjoint supporting stars:** #376 prepared actual **registered Văn Xương/Văn Khúc review intake**, no editor approval. Advance legitimate reviews/targeted corrections in own files, or other source-ready supporting facts. Keep the #372 Khôi–Việt pair draft blocked until an admissible identity contract and source decision exist.
+4. **Claude / Mệnh:** Continue exact-digest current-content editorial/history resolution for six Mệnh V3 WITHHELD candidates, then remaining 14-star Mệnh source units as supported.
+5. **P2 other palaces — QUEUED:** #373 registered **Thất Sát/Thiên Di :5 WITHHELD** (canonical review handoff ready); **Thất Sát/Thiên Di :2, Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3 remain unregistered private proposals**. Later hand off for eligible Claude review and independent registration, respectively.
+6. **Later:** P3/M5 interactions/63 formations, M6 whole-chart synthesis and M7 temporal interpretation prose when their own source-supported star/palace inputs and editorial route exist.
 
-**Coordination:** Claude handles Mệnh and registered source/editorial/release rulings; Codex handles other functional palaces, supporting-star data and focused integration QA. Do not edit the same source packet, reviewer registry, release ledger or frozen evidence concurrently. PRs stay small and independently reviewable; no automatic merge. Historic proposals and reviewer output are never owner acceptance.
+**Concurrency and guarantees:** Separate worktrees and source-scoped PRs; serialize shared `runTests.mjs`, source indexes, canonical release artifacts and AI ledgers. Never treat technical VERIFIED, AUTHORED, CI PASS or a merged PR as public release. No invented domain adoption or review history. M0/M1, hosted CI and Docker/deployment remain DEFERRED.
 
-**DEFERRED:** M0/M1, Docker/image packaging, staging/deployment and hosted Actions. Continue exact-scope API, privacy, release-builder and source/digest tests. Document a pre-existing packaging failure without weakening it or claiming deployment readiness.
+## 5. Active next deliverables (Data-first, after merged PRs #373–#377)
 
-## 5. Active next deliverables (Data-first execution, 2026-11-04)
+The new PRs **advanced verification, canonical intake and private research** but delivered **zero new public readings**. Do not redo finished cohorts.
 
-The PR #345–#367 history and older recommendations are retained in GitHub; this section is the **current order**, not a retroactive claim that an earlier checkpoint was wrong.
-
-| Workstream | Next source-grounded deliverable | Owner / acceptance or stop condition |
+| Priority / owner | Next genuine deliverable | Acceptance / blocker |
 | --- | --- | --- |
-| **Claude / P1 Mệnh** | Independently resolve the six existing Tử Vi/Thiên Phủ/Thiên Đồng editorial/history blockers, then advance further Mệnh stars | Real eligible registered reviews; exact-digest release builder + positive/negative API→React witnesses, or precise blockers. |
-| **Codex / P2 cohort A** | Thái Âm × Phụ Mẫu :5, Cự Môn × Điền Trạch :3 | Preserve existing source pins and no public leak. Reach true READY/VERIFIED and prepare editorial handoffs; RELEASED only after genuine approval. |
-| **Codex / P2 cohort B** | Next evidence-ready compiled non-Mệnh cells; source-stated 0/1/2 major-star cohost units | Track individual unit, function palace, actual host pattern and chart-witness coverage separately. |
-| **Codex / supporting V1** | Audit/verify the 12 authored records and existing placements, fix exact source/identity gaps, prepare digest-bound editorial handoffs | No fabricated source authentication, reviews or automatic release; source-oracle tests pass. |
-| **Codex / supporting next cohort** | Khôi/Việt pair, Tứ Hóa (D-3 gated), then evidence-ready Hình/Diêu/Đào Hoa/Hồng Loan/Thiên Hỷ etc. | Review source and schema first; add only sourced attributes and condition-specific readings. |
-| **Cross-cutting / source prerequisites** | Targeted brightness, school-profile, source-text and chart-identity blockers | Exact evidence + only the required legitimate decision; other units continue in parallel. |
-| **DEFERRED / P3 M5 M6 M7** | No new formation, tam-phuong interpretive, whole-chart or temporal prose sprints in the present data phase | Reopen later only with the selected feature's proven source, executable P2/member facts and valid editorial release path. |
+| **Codex 1 — supporting five** | Source-gap closure for **Đào Hoa/Hồng Loan** and exact identity/conditions for Hình, Diêu/Riêu, Hỷ, using the five PRIVATE proposals from #377 | Original inspectable passages and clear scope; 3 bounded meaning cores vs 2 SOURCE_LIMITED. Then one smallest additive registration when compatible; 0 canonical new records/approvals so far. |
+| **Codex 2 — disjoint supporting** | Make the **#376 registered Xương/Khúc intake** actionable for a genuine eligible Claude reviewer, plus independent new supporting cohort if sources permit | 12 existing V1 records still WITHHELD; current canonical digest only, never transfer the historic Xương draft. Khôi–Việt #372 remains `BLOCKED_PAIR_CONTRACT`. |
+| **Claude — Mệnh** | Resolve six existing registered V3 WITHHELD Mệnh current-content editorial/history blockers, expand remaining main stars only with source/witness evidence | Real eligible exact-digest review; no fake approval. |
+| **Non-Mệnh P2 — queued** | **Registered** Thất Sát/Thiên Di :5 from #373 → genuine editorial review; three other prepared :2/Thái Âm:5/Cự Môn:3 remain unregistered | Respect canonical source/digest, adverse tail, variants, original source rights uncertainty; no automatic RELEASED. |
+| **Source/profile blockers** | Thiên Vu/Nguyệt/Âm Sát placement, Canh Khôi/Việt, Thiên Quý, historical Không and selected D-1/D-6, D-3 | Narrow evidence and legitimate decision; otherwise keep unresolved. |
+| **DEFERRED** | P3/M5 cross-star/formation meanings, M6 synthesis, new temporal prose, M0/M1, Docker, hosted CI | No speculative implementation sprint or unsupported full-suite/deploy claim. |
 
-Do not treat documentation, passing tests, compiled candidates or privately simulated applicability as an actual user-visible interpretation. Maintain targeted tests and independent review; no architecture-only or DevOps replacement sprint.
+**Meaningful KPI:** count actual registered/released units and source-supported independent star-scope gains separately from private drafts, number of tests or progress claims.
 
 ## 6. Test strategy and release gates
 
@@ -196,11 +206,11 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 
 ## 8. Progress measures
 
-**Latest observed canonical baseline (2026-11-04, main dded4b46):** [V3 release artifact](../../backend/src/knowledge/v3Release/v3-release.v1.json) and the [supporting-star release artifact](../../backend/src/knowledge/stars/supporting-star-release.v1.json). [Cell ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) is a frozen point-in-time research snapshot, not a live release ledger. Recompute on fresh main before asserting changes; do not overwrite frozen research.
+**Latest observed canonical baseline (2026-11-04, main f961e5fd after #373–#377):** [V3 release artifact](../../backend/src/knowledge/v3Release/v3-release.v1.json) and the [supporting-star release artifact](../../backend/src/knowledge/stars/supporting-star-release.v1.json). [Cell ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) is a frozen point-in-time research snapshot, not a live release ledger. Recompute on fresh main before asserting changes; do not overwrite frozen research.
 
 | Separate axis | 2026-11-04 baseline | Reporting rule |
 | --- | --- | --- |
-| V3 contextual records | **23 RELEASED / 29 candidates; six WITHHELD** | Exact active release artifact; not 23/23 after #361/#364. |
+| V3 contextual records | **23 RELEASED / 30 candidates; seven WITHHELD** | Exact active release artifact after #373; 6 Mệnh + 1 Thất Sát/Thiên Di :5 withheld, zero additional public readings. |
 | Major-star × functional-palace cells | **12/168 RELEASED** | Six Mệnh and six non-Mệnh; one cell can have multiple released units. |
 | Mệnh major stars with any released V3 unit | **6/14** | Tử Vi, Thiên Phủ, Thiên Đồng have verified-withheld successors; review is not a release. |
 | Non-Mệnh major-star cells released | **6/154** | Distinct 11-palace cells. Seven more were COMPILED-only in frozen v9. |
@@ -208,8 +218,8 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 | Main-star host-pattern signatures | **39 global placement signatures** (1 VCD, 14 single, 24 double) | An engine configuration inventory, **not** 39 authored/verified/released interpretations or 39 cases at every fixed branch. |
 | Host-pattern meaning release coverage | **NOT_MEASURED** | Count only source-defined function-palace/branch/host-pattern units with actual review and real-chart evidence. |
 | General major-star knowledge | **1/14 RELEASED** | Different library and approval gates from contextual V3. |
-| General supporting-star knowledge | **0/12 RELEASED**, 12 prepared | Further stars are not automatically in the 12-record denominator. |
-| Supporting-star placement verification | **PARTIAL** | Source oracle exists for 17 named stars; Lưu Hà separately tested. Placement count is not meaning count. |
+| General supporting-star knowledge | **0/12 RELEASED**, 12 canonical records prepared | #376 registered Xương/Khúc intake, #372 private Khôi–Việt pair and #377 five private proposals add **zero** canonical records or public meanings. |
+| Supporting-star placement verification | **PARTIAL** | #282 source oracle (17); #281 accepted Lưu Hà; #369/#371 added axes/identity tests; #374 verified five-star identities/placements, **no newly adopted formula**. |
 | Supporting-star palace-specific meaning coverage | **NOT_MEASURED** | Count sourced conditional cases, not a fabricated Cartesian product of stars and 12 palaces. |
 | Located main-star × palace source passages | **167/168** (historical research) | Source found ≠ prose authored/verified/released. |
 | Public P3 formations / M6 synthesis / temporal prose | **0 / 0 / 0** | Existing private structural engines do not constitute public interpretation. |

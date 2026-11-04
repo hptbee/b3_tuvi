@@ -1,5 +1,11 @@
 # Tử Vi current status
 
+> **LATEST CANONICAL STATUS — 2026-11-04, `main` `f961e5fd` after #373–#377:** V3 has **23 RELEASED / 30 registered candidates, seven WITHHELD** (six pre-existing Mệnh successors, one **newly registered** Thất Sát×Thiên Di :5). Distinct major-star×functional-palace cells **12/168 RELEASED** and **6/14 Mệnh stars** with a public contextual unit. General star knowledge **1/14 major, 0/12 supporting RELEASED**. The frozen [P2 ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) reports **27/168 authored-or-better** at its research checkpoint: 12 RELEASED cells, two VERIFIED-only, 13 COMPILED-only, one SOURCE_LIMITED, 140 NO_UNIT. It predates the one new registered candidate but the cell release count has not changed.
+>
+> **Merged PR delta:** #373 **canonically registered** exactly `P2:that_sat:thien_di:5`, still WITHHELD/AI_NO_DECISION, with private Claude current-digest handoff. Other prepared P2 candidates `that_sat:thien_di:2`, `thai_am:phu_mau:5` and `cu_mon:dien_trach:3` remain unregistered. #374 added source/identity and placement checks for **Hình, Diêu/Riêu, Đào Hoa, Hồng Loan, Hỷ** without new formula/default. #377 authored **five PRIVATE drafts** (Hình, Diêu, Hỷ with bounded retained original-text cores; Đào/Hồng SOURCE_LIMITED), **zero** new canonical supporting records or public meanings. #376 prepared **registered canonical Văn Xương/Khúc editorial intake**, without a genuine eligible reviewer run or publication. #281's Lưu Hà default decision remains merged.
+>
+> **Latest work allocation:** Codex 1 follows through on five-star source gaps and narrow supportable additive registration; Codex 2 works on disjoint supporting records, including source-ready Xương/Khúc actual registered editorial intake. Claude continues 14 major stars at Mệnh and six withheld Mệnh successor reviews. P2 outside Mệnh is queued, not finished. P3/M5/M6 new interpretive formations, tam-phương and synthesis, temporal prose, M0/M1, Docker/deployment and hosted CI remain deferred. [Active roadmap](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-04-after-pr-377).
+
 > **ACTIVE DATA-FIRST ROADMAP (Owner direction, 2026-11-04, main dded4b46):** Finish 14 main-star Mệnh evidence/reviews (Claude), other 11 functional palaces with source-stated single/double/vô-chính-diệu patterns (Codex), and supporting-star placement/general meaning foundations (Codex, isolated branch) **before** new tam phương tứ chính, cross-palace combinations, 63-formation interpretation or whole-chart synthesis. Directly sourced cohost clauses inside a star's own entry remain P2; inferred interactions belong to later P3. See [MASTER_ROADMAP §2](MASTER_ROADMAP.md#2-priority-classes-active-data-first-sequence-2026-11-04) and [§4](MASTER_ROADMAP.md#4-active-critical-path-and-parallelism-2026-11-04). This scheduling update overrides older P3/P4-next assignments but does not change source, editorial, review, release, privacy, domain-decision or deferred-Docker rules.
 >
 > **Current canonical evidence (2026-11-04):** V3 **29 records: 23 RELEASED, six WITHHELD (zero eligible AI decisions for those six)**; **6/14 released Mệnh stars**, plus **3 star cells VERIFIED but withheld**; **12/168 released major-star × palace cells**, **6/154 outside Mệnh**. General major-star knowledge **1/14 RELEASED**; supporting-star V1 **12 prepared, 0/12 RELEASED**. Supporting-source/placement verification is PARTIAL; do not equate the roughly 79 supporting placements with 79 approved star meanings. The 168-cell and 39 global host-pattern signature denominators measure different things. Earlier sections below remain dated audit records.
@@ -16,18 +22,18 @@
 > **Remaining-palace engineering preparation (2026-11-02, base `ac22e184`):** Source-pinned drafts and real engine-cast HTTP/React regressions are prepared for Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3. Liêm Trinh/Phúc Đức :5 was removed from this cohort after #354/#356 released it. These two unregistered proposals have no registered review or approval; **12/168 released cells and 23/23 released canonical records remain unchanged**. [Exact-digest handoff](../engineering/release-preparation/p2-palaces-cohort-1/README.md) describes bounded registration and genuine Claude review still required.
 
 
-> **Latest verified checkpoint (2026-11-02, `main` `895e2102`, after PRs [#354](https://github.com/hptbee/b3_tuvi/pull/354) and [#356](https://github.com/hptbee/b3_tuvi/pull/356) merged):**
+> **Historical verified checkpoint (2026-11-02, `main` `895e2102`, after PRs [#354](https://github.com/hptbee/b3_tuvi/pull/354) and [#356](https://github.com/hptbee/b3_tuvi/pull/356) merged):**
 > - **Release.** Canonical `v3-release.v1.json` has **23/23 RELEASED records**, in **12/168 distinct major-star × function-palace cells** ([ledger v7](../knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json)): **16 Mệnh units across 6/14 stars** and **7 non-Mệnh units across 6 cells**. Another **15 cells are COMPILED-only**, **1 SOURCE_LIMITED**, **140 NO_UNIT**. These are committed artifact facts, not deployment or whole-chart coverage.
 > - **Open findings for that cell.** The released text serves internal vocabulary ("Hồ sơ giữ sắc thái MIXED của đơn vị nguồn"). The unit has no EX-1 tail exclusion while the tail attachment R-P1-1-ATT-01 is open. See the [review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md). No correction path exists until owner question OD-3 is decided.
 > - **Real-chart witnesses.** PR #356 added committed engine-cast positive/negative/uncertain checks and real HTTP → React component witnesses for **all 23 released records** on the test host. Reported full frontend run: **1,222/1,222 PASS**; the full backend run still reported **one Docker-image packaging test failure**, a deferred area. No clean full-suite result has been independently reproduced on merge SHA `895e2102`.
 > - **Outstanding quality issue.** The current released Thiên Tướng × Quan Lộc `:5` content includes internal/editorial vocabulary and an unresolved EX-1 adverse-tail attachment. See [review record](../engineering/release-preparation/p2-thien-tuong-quan-loc/REVIEW_RECORD.md); do not silently rewrite an approved digest or infer an Owner adoption.
 > - **Documentation integrity.** Ledger v7 `summary.generated.json` is authoritative for the pinned v7 observation; its `README.md` still contains copied v6 prose and must be treated as historical/mislabeled text, not regenerated in place. The V3 interpretation-phase roadmap and earlier Mệnh/research audits are hash-pinned or point-in-time evidence.
 
-> **Historical product checkpoint (pre-#354/#356; `main` `9ed2a761` / `7a33727e`):** The artifact then contained **16/19 RELEASED** records across **7/168** cells (ledger v6). This was superseded by the latest 23/23, 12/168 checkpoint above. Retain this historical evidence without treating it as current.
+> **Historical product checkpoint (pre-#354/#356; `main` `9ed2a761` / `7a33727e`):** The artifact then contained **16/19 RELEASED** records across **7/168** cells (ledger v6). This was superseded by the 2026-11-02 23/23 checkpoint and then by the current 23/29 candidate inventory, with 12/168 released cells. Retain this historical evidence without treating it as current.
 
 > **Current Owner directive (2026-11-02): Docker/container-image packaging, staging, deployment and packaging-only QA are DEFERRED, in addition to M0/M1.** Do not make Dockerfile/`.dockerignore`, image `COPY`/CI scope or deploy changes unless explicitly reactivated. Maintain genuine local backend/frontend/API/privacy and release integrity tests; do not suppress failing existing tests. No claim of a validated Docker image or production deployment. [Active rule](../../AGENTS.md#active-priority--docker-and-deployment-deferred-owner-directive-2026-11-02).
 
-> **Historical release artifact on `main` `9ed2a761` (after #351–#353, before #354/#356):** 16/19 records were RELEASED across 7/168 cells. The old 15 Mệnh units, held Liêm Trinh `09`, and 20 COMPILED-only cells were accurate at that SHA, **not at current `main`**. See the current release and ledger v7 above.
+> **Historical release artifact on `main` `9ed2a761` (after #351–#353, before #354/#356):** 16/19 records were RELEASED across 7/168 cells. The old 15 Mệnh units, held Liêm Trinh `09`, and 20 COMPILED-only cells were accurate at that SHA, **not at current `main`**. See the current 2026-11-04 release artifact and the historical frozen ledger notes above.
 
 **Status:** canonical current-status owner for Tử Vi.
 
@@ -35,7 +41,7 @@
 
 It replaces the status role of [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md), which is kept as a dated snapshot.
 
-> **Historical product baseline (2026-11-01, `e55e0d5b`):** #342–#348 had 7/10 released records across 2/168 cells and 1/14 Mệnh stars. This is a historical checkpoint, superseded by the latest 23/23 and 12/168 snapshot above. Contract `/2` remains the currently served public contract; formations/synthesis and temporal prose remain withheld. The engineering snapshot at that SHA is retained for reproduction, not treated as live coverage.
+> **Historical product baseline (2026-11-01, `e55e0d5b`):** #342–#348 had 7/10 released records across 2/168 cells and 1/14 Mệnh stars. This is a historical checkpoint, superseded by the 2026-11-02 23/23 record snapshot and the 2026-11-04 23/29 candidate inventory (12/168 released cells). Contract `/2` remains the currently served public contract; formations/synthesis and temporal prose remain withheld. The engineering snapshot at that SHA is retained for reproduction, not treated as live coverage.
 
 **Historical rebaseline:** `main` `351d146acf614fba0ffb4a1d1d5e8e48bbd330b0` (2026-10-31, after #334). There were no open PRs at that time. The current post-merge baseline is recorded above.
 
@@ -110,24 +116,24 @@ Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config correct
 
 ### Public interpretation
 
-**Current committed V3 artifact (`main` `895e2102`, 2026-11-02):** All **23/23 candidates are RELEASED** across **12/168** cells. **16** records are at Mệnh (Phá Quân 6, Vũ Khúc 2, Cự Môn 3, Thiên Tướng 1, Liêm Trinh 2, Thái Âm 2); **7** are outside Mệnh (Phúc Đức 3, Quan Lộc 1, Nô Bộc 1, Thiên Di 1, Phu Thê 1). The public `b3.v3-public-interpretations/2` gateway serves only applicable RELEASED content; 23 records do not imply 168 complete cells or a production deployment. Source authentication and rights remain unresolved.
+**Canonical artifact (2026-11-04, `main` `f961e5fd`):** **23 of 30** registered V3 candidates are **RELEASED**; **seven WITHHELD**. Six Mệnh successor candidates remain withheld; PR #373 registered Thất Sát×Thiên Di :5 as the seventh candidate with no eligible editorial decision. The 23 released readings occupy **12/168** distinct major-star × functional-palace cells (**16 Mệnh records across six main-star Mệnh cells**, seven non-Mệnh records across six cells). The public `b3.v3-public-interpretations/2` route exposes only applicable genuinely released content, never engineering-only proposals, private review bundles or uncertain claims.
 
-| Library / product unit | Current released count |
+| Library / product unit | Actually RELEASED |
 | --- | ---: |
-| General major-star knowledge | 1/14 (`tu_vi`) |
-| Supporting-star records | 0/12 |
-| Legacy contextual records | 0/161 |
-| **V3 contextual records** | **23/23, in 12/168 distinct cells** |
-| Mệnh stars with any public V3 reading | **6/14** |
-| Public formation or palace/whole-chart synthesis prose | **0** |
-| Public temporal/fortune interpretation prose | **0** |
+| General major-star knowledge | **1/14** (`tu_vi`) |
+| General supporting-star V1 | **0/12** (12 registered records, all withheld) |
+| Legacy contextual records | **0/161** |
+| **V3 contextual records** | **23/30**, seven WITHHELD |
+| **Distinct released V3 main-star×palace cells** | **12/168** |
+| Mệnh major stars with a released V3 reading | **6/14** |
+| Public formation / palace synthesis / temporal interpretation | **0 / 0 / 0** |
 
-**Verification evidence:** #349's full QA and PR #355's integration suite are historical checkpoints. PR #354 reported targeted V3/release checks, while PR #356 reported real-chart HTTP→React coverage for 23 records and **1,222/1,222 frontend PASS**; its full backend suite had **one inherited Docker/image-packaging failure (deferred, not PASS)**. Full integrated QA on the final merge SHA `895e2102` has not been independently confirmed. This does not imply deployed production. See the PRs' exact-SHA test reports.
+**Technical evidence vs release:** #356's real-chart HTTP→React exercises cover all 23 already released records. #373 registered a guarded private unit and passed targeted tests; #374 reported 43/43, #377 32/32, #376 44/44 focused tests on their PR trees. These focused local runs do not prove a clean full backend/frontend suite on merged `f961e5fd`. Registered editorials, independent original-image authentication and rights remain distinct from pinned source hashes and test PASS. Hosted CI, Docker/deployment and M0/M1 remain DEFERRED.
 
 ### Recorded AI review decisions
 
 - General major-star `tu_vi`: two historical rejections followed by one recorded approved digest; general knowledge remains 1/14.
-- V3: the current artifact carries **23 released, digest-bound records**. No candidate in the present 23-record release artifact is WITHHELD. Liêm Trinh/Mệnh `09` was released through the J2:219 successor work in PR #354; Phá Quân/Mệnh `20` remains a separate blocked/unoffered unit and must not be counted as a released candidate. The earlier 16/19 snapshot remains historical.
+- V3: the current artifact contains **23 released, digest-bound records and seven WITHHELD candidates (30 registered)**. Six prior Mệnh successors and the newly registered Thất Sát×Thiên Di :5 remain unapproved. Neither source/engineering verification nor preparing canonical review bundles constitutes editorial release. Liêm Trinh/Mệnh `09` was released through the J2:219 successor work in PR #354; Phá Quân/Mệnh `20` remains a separate blocked/unoffered unit and must not be counted as a released candidate. The earlier 16/19 snapshot remains historical.
 - Editorial AI approval does **not** establish expert verification, authentication of the classical source or rights clearance. Do not fill missing reviews/Owner decisions by inference. Read current artifact and ledger before making publication claims.
 
 ### Reviewers
@@ -178,7 +184,7 @@ Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config correct
 | F-02 | Calendar-certainty propagation | `DONE` (guards) | The public overlay is `b3.time-overlay/2` with `natalCalendar` (`timeEngine.js:11,17-18`). Modern Đại/Tiểu hạn are blocked on `BOUNDARY_UNCERTAIN` (`modernMajor.js:99`, `modernMinor.js:45`). T01 readiness needs `COMPUTED` (`temporalClauseReadiness.js:12`). The V3 gateway returns `not_evaluable` unless `COMPUTED` (`v3Runtime.js:43`). | `backend/test/calendarSafety.test.mjs`; contract `PUBLIC_API_CONTRACT_V1.md:370-384` (#270) | The uncertainty itself is disclosed, not resolved. The overlay matches `BOUNDARY_UNCERTAIN` exactly; the gateway uses `!== 'COMPUTED'`. | — | — |
 | F-03 | Mệnh/Thân, 12 palaces, Cục | `DONE` (formula) / `UNVERIFIED` (expert) | `backend/src/engine/tuviRules.mjs:44-108` | Rule re-implementation (same authorship); Ref001 is self-consistency only | No expert golden chart | OD-CHART | — |
 | F-04 | 14 major-star placement | `PARTIAL` | `tuviRules.mjs:119-125` | Independent placement oracle 96/97 (`docs/knowledge/research/v3-f01-source-closure/README.md`) | Thiên Quý source-ambiguous | — | Close F-01 |
-| F-05 | Supporting stars (~79 placements) | `PARTIAL` | `tuviRules.mjs:137-247` | Source oracle for 17 stars (`backend/test/supportingPlacementOracle.test.mjs`, #282): Hồng Loan, Cô Thần, Quả Tú, Ân Quang, Tam Thai, Bát Tọa, Thiên Khốc, Thiên Hư, Thiên Quan, Thiên Phúc, Đẩu Quân, Thiên Thương, Thiên Sứ, Quốc Ấn, Giải Thần, Thiên Tài, Thiên Thọ. Lưu Hà has its own tests (#281). | Thiên Vu, Thiên Nguyệt and Âm Sát are not placed. Khôi/Việt variants. | Lưu Hà (AI-recorded) | M4 residual |
+| F-05 | Supporting-star placements and identities (79 catalog supporting stars) | `PARTIAL` | `tuviRules.mjs`, source-pinned independent placement and identity fixtures | #282 17-star source oracle; #281 merged Lưu Hà default plus legacy profile; #369 extra Trù/Hình/Diêu/Y axes; #371 missing-star and variant controls; **#374 five-star source/identity/placement tests** | Thiên Vu, Thiên Nguyệt, Âm Sát still absent; Canh Khôi/Việt, Thiên Quý, Không identities disputed. #369/#371/#374 changed **no placement formula**. | Lưu Hà product default adopted; other school variants pending | Support data-first cohorts |
 | F-06 | Brightness | `BLOCKED` | `backend/src/data/starStatus.json` (22 rows); inert D-1/D-6 evaluator (#292) | Majors match Tân Biên in 168/168 cells; 168-cell source matrix (#285) | Profile `unapproved`; decision not adopted | **D-1, D-6** (AI-recommended) | Owner |
 | F-07 | Tứ Hóa (year stem) | `BLOCKED` | `backend/src/data/tuHoaMap.json`; inert complete-profile registry (#291) | 40-cell source matrix | No default change | **D-3** (`OD_D3_TUHOA_DECISION.md:7`: no adoption) | Owner |
 | F-08 | School variants | `PARTIAL` | 2 of 9 keys change output | — | 7 keys descriptive only | D-3 | — |
@@ -190,9 +196,9 @@ Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config correct
 | F-14 | Formation interpretation | `PRIVATE` / `BLOCKED` | Legacy P3: 8 rules, every APPLIES forced to UNRESOLVED (`p3Runtime.js:111-112`). New `formationsV3` engine: 7 definitions FD-01..06 and FD-P58 (`semantics/formationsV3/definitions.js:69-185`, #308). Unwired P3 adapter `m5P3Adapter/` (#310, #311, #314; witnesses #315). | 13 real-chart witnesses; 8,064 cohort outcomes with 0 disagreements (`m5P3RealWitnesses.test.mjs`; recorded in `M5_P3_ADAPTER_HANDOFF.md:155-166`) | No interpretation units. FD-03 and FD-05 have no real-chart positive. | D-2 (recommended, not adopted) | M5 |
 | F-15 | Star interactions (tam phương tứ chính, giáp, xung, hội) | `PARTIAL`: geometry `DONE`, interpretive evaluator `NOT_STARTED` | Relation geometry for every palace (`backend/src/interpretation/pipeline.js:133-138`). V3 P3 projections are `REFERENCE_ONLY` (`p3Runtime.js:98-100`). | tests | No interpretive interaction evaluator | — | M5 |
 | F-16 | General 14 major-star knowledge | `PARTIAL` (1/14 public) | `backend/src/knowledge/stars/starReleaseV2.js` | Release tests; 1 AI approval | Provenance gap on the live release | M1 decision | M1 |
-| F-17 | Supporting-star knowledge (12) | `BLOCKED` | `supporting-star-release.v1.json` | — | 0 reviews | — | — |
+| F-17 | General supporting-star knowledge | `PARTIAL / WITHHELD` | **12 canonical V1 records, 0 RELEASED**; #372 private Khôi–Việt pair and #377 five private authored proposals **not registered** | #376 canonical registered Xương/Khúc editorial intake with 112 locators; #377 five proposal source/digest tests | No actual eligible registered editorial decision, Đào/Hồng SOURCE_LIMITED, Khôi–Việt `BLOCKED_PAIR_CONTRACT`; five new drafts do not expand the V1 denominator | No default or pair identity decision | Codex supporting workstreams |
 | F-18 | Contextual star-in-palace V2 (161) | `BLOCKED` | `backend/src/knowledge/contextualRelease/` | — | 0/161 reviewed | — | Superseded in priority by V3 |
-| F-19 | V3 P2 star-in-palace units | Public `PARTIAL`: 7/10 records, 2 cells, 1/14 Mệnh stars. | Public `/2` executor includes the six released Phá Quân wave units and their required cross-registry peers. Other wave units remain unpublished. Current observation: 338 registered / 328 compiled M3 units. | Actual engine-cast HTTP/React cases cover every released record, multiple matches, contested/convention siblings, negatives and calendar uncertainty. Gate-closed cohort records 17 verified, 3 partial; publication is a separate axis. | Remaining Mệnh stars and 11-palace coverage. Frozen ledgers remain historical; current engineering snapshot is linked above. | Adopt only decisions needed for selected units; no automatic adoption | Next genuine Mệnh release |
+| F-19 | V3 P2 major-star×functional-palace contextual units | Public `PARTIAL`: **23/30 registered V3 candidates RELEASED**, **seven WITHHELD**, **12/168 released cells** | 16 Mệnh + seven non-Mệnh public units; #373 **registered `that_sat:thien_di:5` WITHHELD** using existing source/evaluator; three other P2 proposals remain unregistered | #356 real-chart HTTP→React released coverage; #370 source/engine verification; #373 canonical release-builder/gateway regressions | All seven withheld need legitimate approval before publication; most other cells NO_UNIT/COMPILED-only | D-8/D-8a/specific source disputes where relevant | Queued P2 registration and Claude review |
 | F-20 | Conditional predicates | `PRIVATE` (substitutes) / `NOT_STARTED` (named) | No named `solo_host`, `day_night_birth`, `brightness_any_palace` or `vo_chinh_dieu` operator (`M3_PREDICATE_READINESS.md:14`). Gated substitutes exist: exact `host_stars`, DN-AGREE/1, D8A-SOLO, inert `d5VoChinhDieu.js`. | Tests | NEEDS_PREDICATE units return `PREDICATE_UNSUPPORTED` (9 in Wave 1, 16 in Wave 2) | D-8, D-8a, D-5 | M3 |
 | F-21 | Rule E peers | `DONE` (same-palace scope); cross-registry `PRIVATE` | `interpretationV3/peers.js`, `applicability.js`; `crossWave.js` evaluates 610 handles by relation component ([benchmark](../engineering/M3_CROSS_WAVE_BENCHMARK.md)) | 496-cast partition independence | 0 pinned cross-registry relations; cross-palace semantics not explicit | — | M5 |
 | F-22 | Palace synthesis and vô chính diệu | `PARTIAL` (dossier only) + `PRIVATE` evidence | `interpretationV3/palaceDossiers.js` (`method:'NONE'`). Private M6 evidence `/1` and successor `/2` (774 references); unified evidence `/1` and `/2` (`backend/private/unifiedEvidenceV2/`); inert D-2/D-4/D-5 modules (`domainContracts/d245Contracts.js`). All `method: NONE`, `WITHHELD`, unwired. | Successor verification ([audit](../engineering/audits/M6_SUCCESSOR_VERIFICATION_2026-10-31.md)) | No reading; Huynh Đệ has 0 Ref001 units | **D-4, D-5** (recommended, not adopted) | M6 |
@@ -228,30 +234,28 @@ These documents keep their wording; this file wins.
 | [SUPPORTING_PLACEMENT_VERIFICATION](../engineering/quality/SUPPORTING_PLACEMENT_VERIFICATION.md) `:9`; [TEST_FIXTURES](../engineering/TEST_FIXTURES.md) `:37` | #281 "open / not merged". Fact: merged 2026-10-30. |
 | [168-cell coverage ledger](../knowledge/research/v3-p2-cell-coverage-ledger/README.md) | UNIT_AUTHORED 14. Fact: frozen at `3f9f01a4`, before the Mệnh waves. Regeneration is a research task. |
 
-## 4. Measures (separate denominators)
+## 4. Measures (independent denominators)
 
-**CURRENT as of 2026-11-02** — executable `main` `9ed2a761`; later `7a33727e` changed documentation only. Use the canonical release artifact and [frozen ledger v6](../knowledge/research/v3-p2-cell-coverage-ledger-v6/summary.generated.json); the [Mệnh witness audit](MENH_14_STAR_COVERAGE_2026-11.md) is an older, read-only evaluation snapshot and does not itself publish any unit.
+**Latest checked main (2026-11-04, `f961e5fd`):** Actual publication states come from canonical release artifacts. The [frozen v9 research ledger](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) measures independent private coverage at its historical snapshot, not newly approved content. Older v6/v7, #349 and #356 figures in prior sections are dated baselines.
 
-| Measure | Denominator | Current |
+| Metric | Denominator | Latest evidence |
 | --- | --- | --- |
-| Research passages located | 168 cells | **167** (missing Thất Sát × Tài Bạch) |
-| Authored-or-better star×palace cells | 168 | **27** (7 RELEASED, 20 COMPILED-only; 140 NO_UNIT, 1 SOURCE_LIMITED) |
-| **Distinct publicly released V3 cells** | 168 | **7**: 6 Mệnh cells + Vũ Khúc / Thiên Di |
-| Major stars with ≥1 released Mệnh reading | 14 | **6**; eight remain without public Mệnh interpretation |
-| **V3 release records** | 19 current candidates | **16 RELEASED, 3 WITHHELD**; do not equate 16/19 with total V3 completion |
-| Other libraries released | General/supporting/contextual | **1/14, 0/12, 0/161** respectively |
-| M3 wave registered / compiled | 338 registered | **328 compiled**; 10 not compiled |
-| M3 wave actual gate-closed verified | 328 compiled | **17** verified, 3 partial, in the recorded witness cohort; 15 verified now released and 2 held |
-| Engine-cast witness observations | Recorded wave 1+2 | **1,576** (124 Wave 1 + 432 Wave 2 casts); no recorded failing observation |
-| Simulated domain activation | Same earlier audit cohort | 46 verified under simulation, 53 with simulated R6 approval; **not adopted** |
-| Domain decisions adopted | Pending D-* | **0**; canonical adoption pins empty |
-| Chart-level rate with useful released reading | Representative sampled charts | **NOT_MEASURED**; selected positive fixtures do not establish real-world reach |
-| Public formations / synthesis / temporal interpretations | Released source-bound prose | **0 / 0 / 0**; period context is natal calculation only |
-| Last clean full local integrated test | Latest merged executable SHA | **NOT_VERIFIED** after #351–#353; #349 had 285/285 backend files and 69 frontend files / 1,183 tests on its tested SHA |
-| Hosted CI | Current head | **DEFERRED**, no current hosted PASS |
-| Docker/image/staging/deployment | Active V3 work | **DEFERRED** (not PASS/not production-ready) |
-| Open domain decisions relevant to next cohorts | Specific source/condition | Liêm Trinh `09 ↔ 15b`; Phá Quân `20` / D-8; D-8a and other scoped predicates; no automatic AI adoption |
+| Located major-star×palace source passages | 168 cells | **167/168**, Thất Sát×Tài Bạch SOURCE_LIMITED in frozen research v9 |
+| Authored-or-better major-star×palace cells | 168 | **27/168** in frozen v9 (12 released, two VERIFIED-only, 13 COMPILED-only) |
+| **Released major-star×functional-palace cells** | 168 | **12/168**, six Mệnh plus six outside |
+| **V3 contextual records** | 30 canonical candidates | **23 RELEASED / seven WITHHELD**; six Mệnh + one Thất Sát×Thiên Di :5 |
+| Main stars with any public contextual Mệnh record | 14 | **6/14** |
+| General star knowledge | 14 major; 12 supporting V1 | **1/14 major, 0/12 supporting** RELEASED |
+| Canonically registered additional non-Mệnh P2 | 1 from #373 | **Thất Sát/Thiên Di :5** registered WITHHELD; :2, Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3 remain unregistered |
+| Supporting-star meaning draft cohort | 5 new private proposals from #377 | **Five AUTHORED private proposals**, three bounded original-text cores, two SOURCE_LIMITED; **zero canonical registrations or public meaning releases** |
+| Registered Xương/Khúc intake #376 | 2 existing canonical V1 supporting records | Digests/current-content bundles **prepared**; eligible editorial reviews **not performed**, both withheld |
+| Khôi–Việt pair proposal #372 | 1 private pair draft | `BLOCKED_PAIR_CONTRACT`, no canonical identity/approval |
+| Supporting placement/identity | 79 catalog supporting stars | **PARTIAL source evidence**, #374 added five-star verification checks; not 79 independently verified rules |
+| Missing supporting placements | 3 | Thiên Vu, Thiên Nguyệt and Âm Sát still absent/unapproved |
+| Public formation/synthesis/temporal prose | three independent axes | **0 / 0 / 0** |
+| Last complete integrated backend+frontend PASS at latest merged SHA | `f961e5fd` | **NOT VERIFIED**; reported PR-focused PASS is not a full merged-head run |
+| Hosted CI/M0/M1/Docker/deployment | current owner directive | **DEFERRED**, not PASS |
 
-**Current next steps:** Codex runs final latest-main integration/QA, diagnoses only demonstrable Git/Windows/Unified Evidence failures, preserves `/2` API/UI and builds genuinely supported P3/P4 user-visible content where authorization exists. Claude works on Liêm Trinh `09` relation, D-8/D-8a selective evidence, the eight Mệnh stars not yet released and the first additional palace cohorts. No Docker, deployments, new governance or private-framework sprints. See [MASTER_ROADMAP](MASTER_ROADMAP.md#5-active-next-deliverables-data-first-execution-2026-11-04).
+**Next work:** Codex 1 closes supporting five-star source gaps and prepares a bounded eligible registration; Codex 2 advances genuine Xương/Khúc editorial intake and other disjoint supporting-star candidates; Claude continues Mệnh. Existing non-Mệnh P2 :5 is registered WITHHELD and three others are queued as unregistered proposals. Formations/interactions, synthesis and temporal public interpretation remain later phases. [Current roadmap](MASTER_ROADMAP.md#5-active-next-deliverables-data-first-after-merged-prs-373377).
 
-**Do not combine the independent percentages into an overall V3 completion claim.**
+**Never sum independent denominators into a product-completion percentage or confuse SOURCE_LOCATED / AUTHORED / private VERIFIED / registered / approved / RELEASED.**
