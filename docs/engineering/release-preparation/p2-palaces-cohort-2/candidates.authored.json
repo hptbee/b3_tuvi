@@ -1,0 +1,391 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "p2-palaces-cohort-2",
+  "about": "Private draft editorial preparation for two existing READY Thất Sát/Thiên Di units; no duplicate executable unit, canonical registration, editorial approval or release decision.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex",
+    "role": "engineering-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+    "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb"
+  },
+  "sources": [
+    {
+      "id": "J2-700",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 700,
+      "endLine": 700,
+      "sha256": "a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-691",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 691,
+      "endLine": 691,
+      "sha256": "9d94b06bf308a28c355df80364948e48a517da1ea8446726a231b409c07fad87",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-688",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 688,
+      "endLine": 688,
+      "sha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json",
+      "sha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen source unit"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations and separate cell-dispute signals"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen P2 alternatives"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "editorialVersion": "p2-palaces-cohort-2-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thất Sát ở cung Thiên Di: đồng cung Vũ Khúc thì “động trung tắc cát”, tức cát lợi trong lúc vận động, ra ngoài."
+        ],
+        "conditionVi": "Thất Sát và Vũ Khúc phải cùng ở cung Thiên Di. Cát lợi được nêu trong bối cảnh vận động, không phải một bảo đảm cho mọi việc hay một ý nghĩa chung của Thất Sát.",
+        "detailVi": "“Vũ Khúc đồng, động trung tắc cát” là câu riêng trong dòng Thất Sát tại Thiên Di. Câu không đặt điều kiện tuổi, giới tính, độ sáng hoặc Tứ Hóa; câu sát tinh cuối dòng được giữ cùng các cách đọc về phạm vi gắn câu.",
+        "relationNoticeVi": "Lời luận này được giữ bên cạnh lời luận ở mục Vũ Khúc theo điều kiện riêng của mỗi câu. Khác sắc thái tốt xấu không tự tạo mâu thuẫn, cũng không cộng trừ thành một kết luận chung.",
+        "exclusionVi": "Câu cuối cùng mục nêu Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đi kèm thì lại lo nghĩ không yên hoặc phiêu bạt khắp nơi. Giữ điều kiện này khi xét câu cát lợi; phạm vi cùng cung hay hội từ đối cung và cách gắn câu còn có cách đọc khác.",
+        "cautionVi": "Đây là lời luận cát lợi có điều kiện của sách cổ, không bảo đảm việc đi xa thành công hay khuyến khích mạo hiểm. Không dùng câu này để bỏ qua lời luận bất lợi về sát tinh trong cùng mục.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3d79adf5dccdf393bc3cf3eea4d7d2895045209028bd73407ecbe189a1b63922",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f8d99b2f96a5988b2bb8264793e8715e4d91be6596a6c4059d7a2abf302a28b3",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "76c9ca2d8a8195ca33c8d41334d3c0d0200202d8fda17c6341329eb65233ebff",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "788fe5deacc8e2e3867b0c553c52ea181b8a09c4d6f37058d875f2daebb48cab",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b0dae1f7874fca3e0c361b3d76c23cde6b67009f732bf07ce76bd2fadb6da030",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "14f3393a4a9ca5e7c2d135d0ecee148fcd8feae273af2f50e75ad8e09634be4e",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2c56c9e6640a8cedab6bc4907a300142f609b01fa3817646333a6019fb67fc87",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "editorialVersion": "p2-palaces-cohort-2-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thất Sát ở cung Thiên Di: đồng cung Tử Vi thì ra ngoài thường có nhiều việc được như ý."
+        ],
+        "conditionVi": "Thất Sát và Tử Vi phải cùng ở cung Thiên Di. Phạm vi lời luận là khi ra ngoài; không mở rộng thành một lời khẳng định cho toàn bộ lá số.",
+        "detailVi": "“Tử Vi đồng, tại ngoại đa toại chí” nói đến việc ra ngoài nhiều phần toại ý. Không thêm điều kiện tuổi, giới tính, độ sáng hoặc Tứ Hóa vào câu; giữ cả câu sát tinh cuối mục và các cách đọc về phạm vi gắn câu.",
+        "relationNoticeVi": "Giữ riêng lời luận trong mục Thất Sát và các câu về Tử Vi theo đúng nguồn. Không suy ra ưu thế hay mâu thuẫn chỉ từ sắc thái cát lợi.",
+        "exclusionVi": "Câu cuối cùng mục nêu Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đi kèm thì lại lo nghĩ không yên hoặc phiêu bạt khắp nơi. Giữ điều kiện này khi xét câu cát lợi; phạm vi cùng cung hay hội từ đối cung và cách gắn câu còn có cách đọc khác.",
+        "cautionVi": "Đây là lời luận cát lợi có điều kiện của sách cổ, không bảo đảm việc đi xa thành công hay khuyến khích mạo hiểm. Không dùng câu này để bỏ qua lời luận bất lợi về sát tinh trong cùng mục.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "3560828bbb5fce0493bd75ab8c840e00ccca5f1c5a4025dfe944fabafec98480",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e483f68ad4dcb50b3e2a0d25abce44927d207f826c611708c7b2033e79732f72",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "76c9ca2d8a8195ca33c8d41334d3c0d0200202d8fda17c6341329eb65233ebff",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "788fe5deacc8e2e3867b0c553c52ea181b8a09c4d6f37058d875f2daebb48cab",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "1fbb80d1aa2fd7e1b5c3b7b339a492ad1a5bfaef7689cf085ff0ca1cbe42437c",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2e02d381fed0880c0a9ef5386cd05b7c510ae6a7099e7ed7fdd67045a42cb6c1",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "2c56c9e6640a8cedab6bc4907a300142f609b01fa3817646333a6019fb67fc87",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "EDITORIAL-POLICY",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    }
+  ]
+}

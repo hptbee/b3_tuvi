@@ -19,10 +19,15 @@ import {AI_REVIEW_REPORT_SCHEMA,DIMENSIONS} from '../../backend/src/knowledge/st
 export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const PREPARATION_DIR='docs/engineering/release-preparation/p2-palaces-cohort-1';
 export const IDS=Object.freeze(['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3']);
+// Explicit cohorts only: callers cannot load arbitrary research ids or paths.
+export const TRAVEL_COHORT='p2-palaces-cohort-2';
+const COHORTS=Object.freeze({
+ 'p2-palaces-cohort-1':{ids:IDS,lines:[828,776,768]},
+ [TRAVEL_COHORT]:{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
+});
+const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const sourcePath='docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
 const relationPath='docs/knowledge/research/v3-domain-rulings-p1/relations.json';
-const dataPath=PREPARATION_DIR+'/candidates.authored.json';
-const generatedPath=PREPARATION_DIR+'/prepared-records.generated.json';
 const rawRead=(root,p)=>{
  const base=fs.realpathSync(root),full=path.resolve(base,p);
  if(!full.startsWith(base+path.sep)||fs.realpathSync(full)!==full||!fs.lstatSync(full).isFile())throw Error('P2_COHORT_UNSAFE_SOURCE');
@@ -33,9 +38,10 @@ const fail=message=>{throw Error('P2_COHORT_'+message);};
 const serialized=value=>JSON.stringify(value,null,2)+'\n';
 const semantic=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 
-export function preparePalaceCohort(root=ROOT){
- const c=parseStrictJson(read(root,dataPath)),{packet,...context}=loadP2EncodingInputs(root);
- if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!=='p2-palaces-cohort-1'||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(IDS))fail('IDENTITY');
+export function preparePalaceCohort(root=ROOT,cohort='p2-palaces-cohort-1'){
+ const selected=config(cohort);
+ const c=parseStrictJson(read(root,selected.dir+'/candidates.authored.json')),{packet,...context}=loadP2EncodingInputs(root);
+ if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
  if(c.unitsRef.path!=='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json'||sha256Hex(read(root,c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
  if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
  const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
@@ -43,7 +49,7 @@ export function preparePalaceCohort(root=ROOT){
   'P2-CONVENTIONS':'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
   'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
   'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
-  ...Object.fromEntries([828,776,768].map(n=>['J2-'+n,sourcePath]))};
+  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
   if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
@@ -51,7 +57,7 @@ export function preparePalaceCohort(root=ROOT){
   if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)fail('SOURCE_PIN');}
   else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
    const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n');
-   if(ref.path!==sourcePath||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
+   if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
   }else fail('SOURCE_METHOD');
  }
  const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
@@ -97,16 +103,49 @@ export function currentCoverage(root=ROOT){
  const states=parseStrictJson(read(root,'docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json'));
  const cells=new Set(released.map(r=>`${r.publicContent.starId}:${r.publicContent.palace}`));
  const ledgerSnapshotMatches=cells.size===states.byState.RELEASED&&released.length===states.units.released;
- return {releasedCells:cells.size,totalCells:states.cells,registeredRecords:artifact.candidates.length,releasedRecords:released.length,byState:ledgerSnapshotMatches?states.byState:null,
+ return {releasedCells:cells.size,totalCells:states.cells,registeredRecords:artifact.candidates.length,releasedRecords:released.length,byState:null,
   ledgerSnapshot:{path:'docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json',matchesCurrentRelease:ledgerSnapshotMatches}};
 }
-export function preparationSummary(root=ROOT){
- const {records,sourcePacketSha256,relationsSha256}=preparePalaceCohort(root);
+export function preparationSummary(root=ROOT,cohort='p2-palaces-cohort-1'){
+ const {records,sourcePacketSha256,relationsSha256}=preparePalaceCohort(root,cohort);
  return {schema:'b3.v3-editorial-candidate-preparation/1',status:records.some(r=>V3_UNIT_IDS.includes(r.definition.unitId))?'PROPOSAL_ONLY_USE_CANONICAL_BUNDLE':'PROPOSED_NOT_REGISTERED',policy:RELEASE_POLICY,
   publication:'WITHHELD',releaseDecisionsWritten:0,baselineCoverage:currentCoverage(root),sourcePacketSha256,relationsSha256,
   candidates:records.map(r=>({unitId:r.definition.unitId,token:r.starId,recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,
    editorialVersion:r.editorialVersion,registered:V3_UNIT_IDS.includes(r.definition.unitId),runtimePeerIds:r.definition.lineage.relations.map(x=>[x.left,x.right]),
    cellDisputeIds:r.definition.lineage.cellDisputes.map(d=>d.id)}))};
+}
+
+/** Bounded engineering acceptance for the two existing travel units; never publication permission. */
+export function verifyTravelCohort(root=ROOT){
+ const selected=config(TRAVEL_COHORT),prepared=preparePalaceCohort(root,TRAVEL_COHORT);
+ const witnessPath=selected.dir+'/witnesses.authored.json',text=read(root,witnessPath),w=parseStrictJson(text);
+ const expectedByRole={positive:'APPLIES',negative:'DOES_NOT_APPLY',excluded:'EXCLUDED',opposite:'APPLIES_UNDER_CONVENTION'};
+ if(w.schema!=='b3.p2-engine-cast-witnesses/1'||w.cases?.length!==8||new Set(w.cases.map(c=>c.id)).size!==8)fail('WITNESS_SCOPE');
+ for(const id of selected.ids){
+  const rows=w.cases.filter(c=>c.unitId===id);
+  if(canonicalJson(rows.map(c=>c.role).sort())!==canonicalJson(Object.keys(expectedByRole).sort()))fail('WITNESS_COVERAGE');
+ }
+ const evaluate=cohortEvaluator(root),cell={starId:'that_sat',palaceId:'thien_di'},observations=[];
+ for(const c of w.cases){
+  if(!selected.ids.includes(c.unitId)||c.expected!==expectedByRole[c.role])fail('WITNESS_EXPECTATION');
+  const {cast,result}=evaluate(c.input,[cell]),host=cast.normalizedChart.palaces.find(p=>p.functionId==='thien_di');
+  const opposite=cast.normalizedChart.palaces.find(p=>p.branchId===(host.branchId+5)%12+1);
+  const facts={branchId:host.branchId,stars:host.stars.map(s=>s.starId),oppositeBranchId:opposite.branchId,oppositeStars:opposite.stars.map(s=>s.starId)};
+  if(cast.calendar.certainty!=='COMPUTED'||canonicalJson(facts)!==canonicalJson(c.facts)||!result.valid||result.state!=='evaluated')fail('WITNESS_FACTS');
+  const actual=result.cells[0].units.find(u=>u.unitId===c.unitId)?.applicability;
+  if(!actual||actual.result!==c.expected||(c.role==='positive'&&actual.conventions.length))fail('WITNESS_RESULT');
+  observations.push({id:c.id,unitId:c.unitId,expected:c.expected,actual:actual.result,conventions:actual.conventions,
+   peers:actual.peers.map(p=>({unitId:p.unitId,peerEffect:p.peerEffect,live:p.live,result:p.result}))});
+ }
+ const uncertain=evaluate({year:1967,month:7,day:20,hour:0,gender:1},[cell]);
+ if(uncertain.cast.calendar.certainty!=='BOUNDARY_UNCERTAIN'||uncertain.result.state!=='not_evaluable')fail('UNCERTAIN_CALENDAR');
+ return {schema:'b3.p2-cohort-engineering-verification/1',cohortId:TRAVEL_COHORT,publication:'WITHHELD',releasePermission:'NONE',
+  sourcePacketSha256:prepared.sourcePacketSha256,relationsSha256:prepared.relationsSha256,witnessSha256:sha256Hex(text),
+  evidenceClass:'ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN',observations,
+  uncertaintyGuard:'NOT_EVALUABLE',units:prepared.records.map(r=>({unitId:r.definition.unitId,sourceReady:true,engineeringVerification:'VERIFIED',
+   contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,registered:false,
+   nonComputableAlternatives:r.definition.lineage.unit.notComputable,sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'})),
+  limitation:'Verified against the existing execution contract, not source authentication, complete agreement of all non-computable readings, editorial approval or public release.'};
 }
 export function proposedBundle(record){
  return {schema:BUNDLE_SCHEMA,notice:'DRAFT PROPOSAL ONLY. This preparation is not a canonical current-content review or publication permission. Before any registered review, use the canonical tool after registration and confirm identical digests; do not reuse a proposal approval.',
@@ -119,8 +158,10 @@ export function proposedBundle(record){
    dimensions:Object.fromEntries(DIMENSIONS.map(k=>[k,{verdict:'<actual verdict>',findings:[]}])),summary:'<actual review>',provenanceEvidence:'<actual independent session evidence>',unresolved:{sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'}},
   next:'Claude: register this exact source/editorial definition through the existing bounded registry; run canonical prepare-ai-review --library v3 for this token and compare every digest; only then obtain a genuine registered review. A changed definition requires a fresh review. No release decision is provided here.'};
 }
-export function writeDraftBundles(root,records){
- const dir=path.join(root,'.b3','ai-review-preparation','p2-palaces-cohort-1');checkAncestors(dir);fs.mkdirSync(dir,{recursive:true,mode:0o700});checkAncestors(dir);
+export function writeDraftBundles(root,records,cohort='p2-palaces-cohort-1'){
+ const selected=config(cohort);
+ if(!Array.isArray(records)||canonicalJson(records.map(r=>r.definition?.unitId))!==canonicalJson(selected.ids))fail('BUNDLE_COHORT_IDENTITY');
+ const dir=path.join(root,'.b3','ai-review-preparation',cohort);checkAncestors(dir);fs.mkdirSync(dir,{recursive:true,mode:0o700});checkAncestors(dir);
  for(const record of records){
   const target=path.join(dir,`${record.starId}-${record.contentDigest}.json`),data=serialized(proposedBundle(record));checkAncestors(dir);
   if(fs.existsSync(target)){const stat=fs.lstatSync(target);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1||fs.readFileSync(target,'utf8')!==data)fail('BUNDLE_DRIFT');}
@@ -129,11 +170,23 @@ export function writeDraftBundles(root,records){
  return dir;
 }
 export function run(args){
- if(args.length!==1||!['--check','--write','--write-bundles'].includes(args[0]))fail('USE_CHECK_WRITE_OR_WRITE_BUNDLES');
- const root=ROOT,summary=preparationSummary(root),data=serialized(summary),target=path.join(root,generatedPath);
+ if(args.length<1||args.length>2||!['--check','--write','--write-bundles','--check-verification','--write-verification'].includes(args[0])||(args[1]&&!args[1].startsWith('--cohort=')))fail('USE_CHECK_WRITE_OR_WRITE_BUNDLES');
+ const cohort=args[1]?.slice('--cohort='.length)??'p2-palaces-cohort-1',selected=config(cohort);
+ if(args[0].endsWith('-verification')){
+  if(cohort!==TRAVEL_COHORT)fail('VERIFICATION_SCOPE');
+  const result=verifyTravelCohort(ROOT),text=serialized(result),target=path.join(ROOT,selected.dir,'verification.generated.json');
+  if(args[0]==='--check-verification'&&read(ROOT,selected.dir+'/verification.generated.json')!==text)fail('STALE_VERIFICATION');
+  if(args[0]==='--write-verification'){
+   checkAncestors(path.dirname(target));
+   if(fs.existsSync(target)){const stat=fs.lstatSync(target);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)fail('UNSAFE_GENERATED_OUTPUT');}
+   fs.writeFileSync(target,text,{flag:'w',mode:0o600});
+  }
+  console.log(JSON.stringify(result));return result;
+ }
+ const root=ROOT,summary=preparationSummary(root,cohort),data=serialized(summary),target=path.join(root,selected.dir,'prepared-records.generated.json');
  if(args[0]==='--check'){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==data)fail('STALE_PREPARATION');}
  if(args[0]==='--write'){checkAncestors(path.dirname(target));if(fs.existsSync(target)){const stat=fs.lstatSync(target);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)fail('UNSAFE_GENERATED_OUTPUT');}fs.writeFileSync(target,data);}
- if(args[0]==='--write-bundles')console.log(writeDraftBundles(root,preparePalaceCohort(root).records));
+ if(args[0]==='--write-bundles')console.log(writeDraftBundles(root,preparePalaceCohort(root,cohort).records,cohort));
  console.log(JSON.stringify(summary));return summary;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)run(process.argv.slice(2));

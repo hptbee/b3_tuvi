@@ -7,16 +7,9 @@
   "baselineCoverage": {
     "releasedCells": 12,
     "totalCells": 168,
-    "registeredRecords": 23,
+    "registeredRecords": 29,
     "releasedRecords": 23,
-    "byState": {
-      "RELEASED": 12,
-      "VERIFIED": 0,
-      "COMPILED": 15,
-      "AUTHORED": 0,
-      "SOURCE_LIMITED": 1,
-      "NO_UNIT": 140
-    },
+    "byState": null,
     "ledgerSnapshot": {
       "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
       "matchesCurrentRelease": true
