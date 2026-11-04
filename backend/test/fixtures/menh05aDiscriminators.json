@@ -1,0 +1,178 @@
+{
+  "evidenceClass": "ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN",
+  "thamLang": [
+    {
+      "cast": {
+        "year": 1966,
+        "month": 7,
+        "day": 6,
+        "hour": 13,
+        "gender": -1
+      },
+      "branch": 12,
+      "main": [
+        "liem_trinh",
+        "tham_lang"
+      ],
+      "from": "M3:menh:liem_trinh:11a/positive"
+    },
+    {
+      "cast": {
+        "year": 2014,
+        "month": 2,
+        "day": 17,
+        "hour": 23,
+        "gender": -1
+      },
+      "branch": 3,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:liem_trinh:11a/negative_host_in_zone"
+    },
+    {
+      "cast": {
+        "year": 1983,
+        "month": 8,
+        "day": 24,
+        "hour": 14,
+        "gender": -1
+      },
+      "branch": 2,
+      "main": [
+        "tham_lang",
+        "vu_khuc"
+      ],
+      "from": "M3:menh:liem_trinh:14a/negative_host_in_zone"
+    },
+    {
+      "cast": {
+        "year": 1988,
+        "month": 12,
+        "day": 2,
+        "hour": 3,
+        "gender": -1
+      },
+      "branch": 10,
+      "main": [
+        "tham_lang",
+        "tu_vi"
+      ],
+      "from": "M3:menh:liem_trinh:26b/negative_host_in_zone"
+    },
+    {
+      "cast": {
+        "year": 1991,
+        "month": 5,
+        "day": 9,
+        "hour": 7,
+        "gender": -1
+      },
+      "branch": 1,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:that_sat:07b/negative_host_in_zone"
+    },
+    {
+      "cast": {
+        "day": 16,
+        "month": 10,
+        "year": 2009,
+        "hour": 22,
+        "gender": -1
+      },
+      "branch": 11,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:tham_lang:04b/positive"
+    },
+    {
+      "cast": {
+        "day": 28,
+        "month": 1,
+        "year": 2009,
+        "hour": 20,
+        "gender": -1
+      },
+      "branch": 5,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:tham_lang:04b/alt_DSP_64_ZONE_HOST"
+    },
+    {
+      "cast": {
+        "day": 17,
+        "month": 11,
+        "year": 1988,
+        "hour": 10,
+        "gender": -1
+      },
+      "branch": 7,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:tham_lang:07/alt_W1A_YEAR_PILLAR_STEMS_ONLY"
+    },
+    {
+      "cast": {
+        "day": 18,
+        "month": 2,
+        "year": 2001,
+        "hour": 12,
+        "gender": -1
+      },
+      "branch": 9,
+      "main": [
+        "tham_lang"
+      ],
+      "from": "M3:menh:tham_lang:16b/alt_DSP_64_ZONE_HOST"
+    }
+  ],
+  "sun": [
+    {
+      "role": "YEAR_ONLY",
+      "cast": {
+        "year": 1968,
+        "month": 3,
+        "day": 1,
+        "hour": 8,
+        "gender": 1
+      },
+      "yearBranch": 9,
+      "hourBranch": 5,
+      "hypotheticalYear": true,
+      "hypotheticalHour": false
+    },
+    {
+      "role": "HOUR_ONLY",
+      "cast": {
+        "year": 1969,
+        "month": 7,
+        "day": 19,
+        "hour": 16,
+        "gender": 1
+      },
+      "yearBranch": 10,
+      "hourBranch": 9,
+      "hypotheticalYear": false,
+      "hypotheticalHour": true
+    },
+    {
+      "role": "NEITHER",
+      "cast": {
+        "year": 1969,
+        "month": 4,
+        "day": 7,
+        "hour": 8,
+        "gender": 1
+      },
+      "yearBranch": 10,
+      "hourBranch": 5,
+      "hypotheticalYear": false,
+      "hypotheticalHour": false
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "PRIVATE_PREPARATION_NOT_A_REGISTERED_REVIEW_BUNDLE",
+  "baseline": "4d61686b38bacaf07235a2294ee0cc671630e77a",
+  "unitId": "M3:menh:tham_lang:05a",
+  "sourceRecordDigest": "f758fed57d1044caf1d7f1f11d256e4f02f254439a61e4a891d94f9b4eb942f9",
+  "clause": "女命平常",
+  "clauseSha256": "8d73e4c63e26b6fd897818528ee909cb39e9b914f16bc22e84e1da07cdd02119",
+  "sourceLocator": {
+    "source": "J2",
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 272,
+    "lfLineSha256": "c5954871301f4984c3c3401f4286d1cbd6594c9508552e4de35c16ccbe34f2b1"
+  },
+  "valence": "NEUTRAL",
+  "status": "BLOCKED_PENDING_UNIT_SCOPED_DOMAIN_DECISION",
+  "publication": "WITHHELD",
+  "registeredEditorialReview": null,
+  "evidencePins": {
+    "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/planning/M3_DECISION_CONTRACT_D8A.md": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+    "docs/planning/m3-domain-decisions.v1.json": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a"
+  },
+  "editorialDraft": {
+    "paragraphs": [
+      "Theo mục Tham Lang trong Tử Vi Đẩu Số Toàn Thư, nữ mệnh được mô tả là “bình thường”."
+    ],
+    "conditionVi": [
+      "Nữ mệnh có Tham Lang thủ Mệnh.",
+      "Phạm vi đang xin xét: Tham Lang là chính tinh duy nhất tại Mệnh; chưa chọn cách đọc cho trường hợp đồng cung."
+    ],
+    "exclusionVi": [
+      "Câu này không tự nêu ngoại lệ; không dùng nó để bỏ qua các câu có điều kiện trong cùng mục."
+    ],
+    "cautionVi": [
+      "“Bình thường” là lời đánh giá trung tính của câu nguồn, không phải kết luận chung cho lá số hoặc bảo đảm không có ý nghĩa bất lợi.",
+      "Câu tiếp theo đặt điều kiện hãm địa rồi nói hại chồng, khắc con, bất chính và “phần nhiều làm xướng tỳ”; đây là lời luận truyền thống, không phải kết luận về người đang xem. Điều kiện độ sáng ấy vẫn chưa được giải quyết."
+    ],
+    "detailVi": [
+      "Bản chuẩn bị giữ riêng câu nữ mệnh trung tính và câu tiếp nối có điều kiện; không làm nhẹ hoặc phủ nhận ý nghĩa bất lợi của câu tiếp nối."
+    ],
+    "relationNoticeVi": [
+      "Chưa có peer được đăng ký cho câu này; không tự tạo mâu thuẫn từ polarity NEUTRAL."
+    ],
+    "attributionVi": [
+      "Tử Vi Đẩu Số Toàn Thư, mục Tham Lang, đoạn luận Mệnh."
+    ],
+    "sourceDisclosureVi": [
+      "Dựa trên bản chép thuộc dòng văn bản đã lưu; chưa xác thực bản gốc hoặc quyền tái sử dụng."
+    ]
+  },
+  "handoffLimitations": [
+    "Not a canonical publication identity or content digest.",
+    "Not an approval, adoption record, reviewer report or public payload.",
+    "After a genuine unit-scoped decision, validate preparation and actual applicability before generating a canonical digest-bound review bundle."
+  ],
+  "handoffDigest": "6aa4be49a4a98c4031513e0ff61cde69cd7397043a73fee35092b6b2d19cd884"
+}
