@@ -130,6 +130,7 @@ export const unitTests = [
     'test/placement.tables.test.mjs',
     'test/supportingPlacementOracle.test.mjs',
     'test/supportingPlacementAxes.test.mjs',
+    'test/supportingIdentityPlacement.test.mjs',
     'test/supportingMeaningHandoff.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
@@ -240,6 +241,7 @@ export const unitTests = [
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',
     'test/supportingStarContent.test.mjs',
+    'test/supportingPairProposal.test.mjs',
     'test/supportingStarRelease.test.mjs'
 ];
 

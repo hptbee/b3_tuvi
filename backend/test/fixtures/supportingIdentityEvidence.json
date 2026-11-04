@@ -1,0 +1,289 @@
+{
+  "hashConvention": "UTF-8 LF-normalized inclusive span, no terminal LF",
+  "pins": [
+    {
+      "id": "modern-missing",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2551,
+      "endLine": 2560,
+      "lfSha256": "9de7b709ff6e977fad9085905de6c5f9402e5f7136a2b50bd66ea45212c25343",
+      "fullFileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "evidenceClass": "MODERN_DOCUMENTATION_NOT_CLASSICAL",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "modern-khoi-viet",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2505,
+      "endLine": 2510,
+      "lfSha256": "8399b48b5c6122d772a40512a11f8ddb0dc76560f69fbb6e2f9d5cab5fc7f8ad",
+      "fullFileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "evidenceClass": "MODERN_DOCUMENTATION_NOT_CLASSICAL",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "t1-khoi-viet",
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/t1-p11-khoi-viet.txt",
+      "startLine": 1,
+      "endLine": 10,
+      "lfSha256": "d0f2ebdc08a08c4ef5a4399b39201258402a6d8a83fc1878b2ba16999681a1d4",
+      "fullFileLfSha256": "cbc0359295a799108ca954d023284c19dc052aa8aadf4220a21ae69cebe6bc78",
+      "evidenceClass": "RETAINED_TAN_BIEN_TRANSCRIPTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "t1-quy",
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt",
+      "startLine": 7,
+      "endLine": 11,
+      "lfSha256": "273eba779ff55f48302c8951823402b018d121c057f2429c4dd41d7f1bdcc6ad",
+      "fullFileLfSha256": "f54500e57a620b49971734a96551aa5d9942134d86aee00a38dec6465fd190d9",
+      "evidenceClass": "RETAINED_TAN_BIEN_TRANSCRIPTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "t1-thien-khong",
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt",
+      "startLine": 1,
+      "endLine": 3,
+      "lfSha256": "15ff9f18147f8e42617ecc30c826fa0d37194c7f04d79ff3cf1a41fcc719c37b",
+      "fullFileLfSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b",
+      "evidenceClass": "RETAINED_TAN_BIEN_TRANSCRIPTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "ming-sky",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 60,
+      "endLine": 63,
+      "lfSha256": "78ae2e7d326be885333883e00b38a87cf5f73a50ed21f000bba0d4758b1d6985",
+      "fullFileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "evidenceClass": "AI_IMAGE_TRANSCRIPTION_NOT_AUTHENTICATED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "qing-empty",
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 505,
+      "endLine": 511,
+      "lfSha256": "dc7da7b974e8dcfef8bc12a48a2484f97c06cae10681352d6398b9a7826d5f5d",
+      "fullFileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "evidenceClass": "QING_TRANSCRIPTION_FAMILY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "proposals": [
+    {
+      "starId": "thien_vu",
+      "nameVi": "Thiên Vu",
+      "nameHan": "天巫",
+      "driver": "LUNAR_BIRTH_MONTH",
+      "branchIndex": "TY_1",
+      "expected": [
+        6,
+        9,
+        3,
+        12,
+        6,
+        9,
+        3,
+        12,
+        6,
+        9,
+        3,
+        12
+      ],
+      "scope": "MODERN_SOURCE_COMPARISON_ONLY",
+      "engineAdmission": "BLOCKED_SOURCE_PROFILE",
+      "classicalEvidence": "NOT_LOCATED_IN_AUDITED_PACKETS"
+    },
+    {
+      "starId": "thien_nguyet",
+      "nameVi": "Thiên Nguyệt",
+      "nameHan": "天月",
+      "driver": "LUNAR_BIRTH_MONTH",
+      "branchIndex": "TY_1",
+      "expected": [
+        11,
+        6,
+        5,
+        3,
+        8,
+        4,
+        12,
+        8,
+        3,
+        7,
+        11,
+        3
+      ],
+      "scope": "MODERN_SOURCE_COMPARISON_ONLY",
+      "engineAdmission": "BLOCKED_SOURCE_PROFILE",
+      "classicalEvidence": "NOT_LOCATED_IN_AUDITED_PACKETS"
+    },
+    {
+      "starId": "am_sat",
+      "nameVi": "Âm Sát",
+      "nameHan": "陰煞",
+      "driver": "LUNAR_BIRTH_MONTH",
+      "branchIndex": "TY_1",
+      "expected": [
+        3,
+        1,
+        11,
+        9,
+        7,
+        5,
+        3,
+        1,
+        11,
+        9,
+        7,
+        5
+      ],
+      "scope": "MODERN_SOURCE_COMPARISON_ONLY",
+      "engineAdmission": "BLOCKED_SOURCE_PROFILE",
+      "classicalEvidence": "NOT_LOCATED_IN_AUDITED_PACKETS"
+    }
+  ],
+  "khoiViet": {
+    "stems": [
+      "Giáp",
+      "Ất",
+      "Bính",
+      "Đinh",
+      "Mậu",
+      "Kỷ",
+      "Canh",
+      "Tân",
+      "Nhâm",
+      "Quý"
+    ],
+    "currentModern": [
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "tanBien": [
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "difference": "Canh only; no global profile adoption"
+  },
+  "quyControls": [
+    {
+      "hour": 1,
+      "day": 1,
+      "expectedEngine": 6,
+      "absoluteRetreat": 4
+    },
+    {
+      "hour": 1,
+      "day": 2,
+      "expectedEngine": 5,
+      "absoluteRetreat": 3
+    },
+    {
+      "hour": 2,
+      "day": 2,
+      "expectedEngine": 6,
+      "absoluteRetreat": 4
+    },
+    {
+      "hour": 6,
+      "day": 15,
+      "expectedEngine": 9,
+      "absoluteRetreat": 7
+    },
+    {
+      "hour": 12,
+      "day": 30,
+      "expectedEngine": 12,
+      "absoluteRetreat": 10
+    }
+  ],
+  "publication": "WITHHELD",
+  "calculationChanges": 0
+}
