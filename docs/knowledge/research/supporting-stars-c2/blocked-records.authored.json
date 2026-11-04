@@ -1,0 +1,166 @@
+[
+  {
+    "starId": "co_than",
+    "nameVi": "Cô Thần",
+    "nameHan": "孤辰",
+    "identityEvidence": [
+      {
+        "source": "C2-NAMES-zh-TW",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+      },
+      {
+        "source": "C2-NAMES-vi-VN",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+      }
+    ],
+    "placementEvidence": [
+      {
+        "source": "C2-T1-CO-QUA",
+        "startLine": 10,
+        "endLine": 17,
+        "lfSha256": "77de9671ba74e756103922dab33359f115ce6ef711983fa8c464fdd1ea28b2e8"
+      }
+    ],
+    "status": "SOURCE_LIMITED",
+    "generalMeaning": null,
+    "individualApproval": "NONE",
+    "publication": "WITHHELD",
+    "blocker": "No standalone original general meaning found in held corpus; do not infer from the name or Vũ Khúc being called 寡宿.",
+    "nextEvidence": "Locate a standalone original passage with exact subject and scope."
+  },
+  {
+    "starId": "qua_tu",
+    "nameVi": "Quả Tú",
+    "nameHan": "寡宿",
+    "identityEvidence": [
+      {
+        "source": "C2-NAMES-zh-TW",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+      },
+      {
+        "source": "C2-NAMES-vi-VN",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+      }
+    ],
+    "placementEvidence": [
+      {
+        "source": "C2-T1-CO-QUA",
+        "startLine": 10,
+        "endLine": 17,
+        "lfSha256": "77de9671ba74e756103922dab33359f115ce6ef711983fa8c464fdd1ea28b2e8"
+      }
+    ],
+    "status": "SOURCE_LIMITED",
+    "generalMeaning": null,
+    "individualApproval": "NONE",
+    "publication": "WITHHELD",
+    "blocker": "No standalone original general meaning found in held corpus; do not infer from the name or Vũ Khúc being called 寡宿.",
+    "nextEvidence": "Locate a standalone original passage with exact subject and scope."
+  },
+  {
+    "starId": "thien_khoc",
+    "nameVi": "Thiên Khốc",
+    "nameHan": "天哭",
+    "identityEvidence": [
+      {
+        "source": "C2-NAMES-zh-TW",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+      },
+      {
+        "source": "C2-NAMES-vi-VN",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+      }
+    ],
+    "placementEvidence": [
+      {
+        "source": "C2-T1-KHOC",
+        "startLine": 1,
+        "endLine": 9,
+        "lfSha256": "6018b513d9737b4916e71ba6dfceaa4aa0e879cb40ee41bc8ac7886ea1b90edd"
+      }
+    ],
+    "status": "SHARED_SOURCE_ATTRIBUTION_OPEN",
+    "generalMeaning": null,
+    "individualApproval": "NONE",
+    "publication": "WITHHELD",
+    "blocker": "The full Qing entry addresses Khốc/Hư together; no invented distribution of every pair clause to either individual.",
+    "nextEvidence": "Find separate attribution or resolve exact shared subject scope before individual registration. Preserve adverse and favourable lines.",
+    "sharedSource": {
+      "scope": "PAIR_ONLY_NOT_INDIVIDUAL_APPROVAL",
+      "evidence": [
+        {
+          "source": "C2-Q-KU-XU",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "3b459ff4e37096be82f8d94c6d0d148feeefebd2e96bfaed3749b0b2bfc38c5d"
+        }
+      ],
+      "retainedQualifications": [
+        "惡曜 and source adverse clauses",
+        "丑卯申宮吉，遇祿名顯揚"
+      ],
+      "execution": "NONE"
+    }
+  },
+  {
+    "starId": "thien_hu",
+    "nameVi": "Thiên Hư",
+    "nameHan": "天虛",
+    "identityEvidence": [
+      {
+        "source": "C2-NAMES-zh-TW",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+      },
+      {
+        "source": "C2-NAMES-vi-VN",
+        "startLine": 1,
+        "endLine": 6,
+        "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+      }
+    ],
+    "placementEvidence": [
+      {
+        "source": "C2-T1-KHOC",
+        "startLine": 1,
+        "endLine": 9,
+        "lfSha256": "6018b513d9737b4916e71ba6dfceaa4aa0e879cb40ee41bc8ac7886ea1b90edd"
+      }
+    ],
+    "status": "SHARED_SOURCE_ATTRIBUTION_OPEN",
+    "generalMeaning": null,
+    "individualApproval": "NONE",
+    "publication": "WITHHELD",
+    "blocker": "The full Qing entry addresses Khốc/Hư together; no invented distribution of every pair clause to either individual.",
+    "nextEvidence": "Find separate attribution or resolve exact shared subject scope before individual registration. Preserve adverse and favourable lines.",
+    "sharedSource": {
+      "scope": "PAIR_ONLY_NOT_INDIVIDUAL_APPROVAL",
+      "evidence": [
+        {
+          "source": "C2-Q-KU-XU",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "3b459ff4e37096be82f8d94c6d0d148feeefebd2e96bfaed3749b0b2bfc38c5d"
+        }
+      ],
+      "retainedQualifications": [
+        "惡曜 and source adverse clauses",
+        "丑卯申宮吉，遇祿名顯揚"
+      ],
+      "execution": "NONE"
+    }
+  }
+]
