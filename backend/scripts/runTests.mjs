@@ -240,6 +240,7 @@ export const unitTests = [
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',
     'test/supportingStarContent.test.mjs',
+    'test/supportingPairProposal.test.mjs',
     'test/supportingStarRelease.test.mjs'
 ];
 
