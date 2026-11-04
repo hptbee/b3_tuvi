@@ -105,3 +105,64 @@ records. No P3/M5/M6/temporal interpretation or interaction expansion is include
 Docker, deployment, hosted Actions, M0 and M1 stay DEFERRED.
 
 Local regression: the seven registered test files (new placement axes and meaning handoff, existing placement oracle, supporting release/content/routes and calculation audit) passed **55 tests, exit 0**, pool elapsed **8.089 s** on this baseline plus the proposed changes. Parent independently reviewed the subagent-authored tests against the frozen source spans; no confirmed HIGH/MEDIUM findings. A separate fresh reviewer invocation was unavailable due to session quota and is not reported as PASS. Hosted CI and Docker remain deferred.
+
+## Registered-review intake successor (2026-11-04)
+
+At main `b13363d364e0e0676dc56b04206e0019916d5d53`,
+[registered-review-intake.json](registered-review-intake.json) pins the **actual two
+registered records**, their canonical bundle digests and LF file hashes. This is
+an actionable intake for the existing eligible Claude editorial workflow, not a
+new meaning packet, review report or approval. Regenerate the two private bundles
+with the commands above; each local file must have mode `0600` and match the intake
+hashes before delivery. The private bundles remain ignored and contain the full
+source passages and current text needed for genuine review.
+
+The current Xương digest begins `3373bf19`; the frozen
+[editorial proposal](../../../knowledge/research/van-xuong-editorial-revision-v2/EDITORIAL_PROPOSAL.json)
+at digest `8fa5e7db` is **not canonical**. Never review that proposed wording as the
+current record or transfer its hypothetical approval. The intake links retained
+source spans for specific review questions: separately qualified illness,
+empty-fame and toil clauses; Vũ Khúc learning qualifications; and the attacking
+factor/branch readings of the Phá Quân clause. Both records also have an unattested
+categorical “Lục cát” grouping to inspect. Khúc requires review of cohost, branch,
+grade, water/mortality qualifications and brightness disagreements. These are
+engineering-identified questions for the eligible reviewer, not recorded editorial
+findings or adopted domain decisions. Adverse meanings remain intact.
+
+Older statements in the frozen proposal that release policy is absent or requires
+only human review are historical. Current policy and registered AI workflow apply;
+signing keys, hosted CI and M0/M1 are not new prerequisites. Source authentication
+and rights remain UNRESOLVED, with the related-copy and AI-transcription limitations
+explicit. Source hashes do not resolve them.
+
+If a genuine review confirms a wording correction, the existing generic
+`recordRevisions.js` path does not directly activate this supporting-wording
+proposal. Prepare a separately reviewed, bounded supporting-compatible correction;
+do not activate the old proposal or bump every supporting record. This PR changes
+no content, ledger, profile, review or release artifact. All **12 supporting records
+remain WITHHELD; 0 are RELEASED**, and engineering checks grant no interpretation
+VERIFIED status.
+
+The new `supportingRegisteredReviewIntake.test.mjs` checks exact canonical identity,
+all 112 citation hashes, adverse/disputed scope, proposal separation and the actual
+HTTP boundary after writing real private review bundles. With the existing meaning
+handoff, placement axes/oracle, supporting content, release and route suites, it
+passed **44 tests, 0 failures** locally. This run is distinct from the historical
+55-test run above. No new natal-placement or meaning-verification claim is made.
+Full backend, browser, hosted CI and Docker checks are not claimed for this intake.
+
+Read-only checks also passed: trusted-base ledger validation at `b13363d`, research
+integrity (3,081 frozen files, 187 records, zero problems), freeze check (zero
+changes), current Xương compatibility (zero problems), main/supporting/contextual
+and V3 artifact checks, and documentation links. The separate fixture-catalog
+check **fails** on the pre-existing unclassified
+`menh05aDecisionReadiness.test.mjs`; this intake's new test is classified once.
+The unrelated Mệnh test and catalog requirement are preserved, not bypassed.
+
+Independent engineering/security review of this successor found no confirmed
+HIGH/MEDIUM/LOW issues. The reviewer independently checked canonical bundle/file
+hashes, all 57/55 citations, the withheld state and historical-proposal separation,
+and inspected the real HTTP tests. The reviewer read the 44-test log rather than
+rerunning the suite; the parent subsequently ran the new suite again (4/4 PASS).
+Neither run is an eligible editorial review, source authentication or Windows ACL
+verification; file-mode checks apply only to POSIX.

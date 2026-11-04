@@ -133,6 +133,7 @@ export const unitTests = [
     'test/supportingFivePlacement.test.mjs',
     'test/supportingIdentityPlacement.test.mjs',
     'test/supportingMeaningHandoff.test.mjs',
+    'test/supportingRegisteredReviewIntake.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
