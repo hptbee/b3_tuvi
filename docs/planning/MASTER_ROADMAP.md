@@ -1,6 +1,5 @@
 # Tử Vi master roadmap
 
-
 > **ACTIVE OWNER DIRECTION — DATA-FIRST (2026-11-04; base main dded4b46).** Finish trustworthy individual-star data, supporting-star foundations, and source-supported star-in-palace/host-pattern interpretations **before expanding P3 formations, tam-phuong interactions, M6 synthesis, or P4 temporal prose**. Basic single-star and directly source-stated two-main-star same-palace clauses belong to P2; cross-palace combinations and inferred composite meanings remain deferred. This scheduling directive supersedes older P3/P4-next assignments below, **not** immutable research, accepted domain decisions, editorial/release gates, or historical test evidence.
 >
 > **Canonical baseline at this directive:** V3 has **29 candidate records: 23 RELEASED, six WITHHELD**; **6/14 Mệnh stars** and **12/168 major-star × functional-palace cells** have released V3 readings (**6/154 outside Mệnh**). Three additional Mệnh star cells have verified-but-unreleased successors (Tử Vi, Thiên Phủ, Thiên Đồng). Supporting-star general knowledge has **12 prepared / 0 RELEASED**; major-star general knowledge has **1/14 RELEASED**. Recheck the current main artifact before updating any of these numbers; dated ledgers below are not live release authority.
