@@ -1,0 +1,87 @@
+{
+  "kind": "SUPPORTING_GENERAL_REVIEW_HANDOFF_NOT_AUTHORIZATION",
+  "baseline": "dded4b4645c27175b08903edcc27347a125d05d8",
+  "records": [
+    {
+      "starId": "van_xuong",
+      "recordId": "supporting-stars-v1.van_xuong",
+      "scope": "general",
+      "libraryId": "supporting-stars-v1",
+      "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+      "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "bundleDigest": "7a6fe4b31861c15aae95a8d6af638087236554aadf69588bcd1be25e6bdf908c",
+      "localBundle": ".b3/ai-review/supporting/van_xuong.json",
+      "sourceFamilies": [
+        "MING_NAJ",
+        "QING_IZTRO",
+        "QING_WIKISOURCE"
+      ],
+      "sourceIndependence": "Qing digital copies are related; Ming readings are AI-only and not human-verified.",
+      "themesByPolarity": {
+        "favourable": 4,
+        "neutral": 3,
+        "unfavourable": 1
+      },
+      "conditions": 14,
+      "disputes": 1,
+      "excludedScopes": 22,
+      "gaps": 3,
+      "citations": 57,
+      "locatorHashesMatch": true,
+      "researchStatus": {
+        "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed",
+        "interpretationStatus": "unreviewed",
+        "secondReview": "pending"
+      },
+      "publication": "WITHHELD",
+      "registeredEditorialReview": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "van_khuc",
+      "recordId": "supporting-stars-v1.van_khuc",
+      "scope": "general",
+      "libraryId": "supporting-stars-v1",
+      "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+      "sourceRevision": "86ec7d8b1960ea648357d31bee3a354135085120a03f6390a969c49d26e47992",
+      "editorialVersion": "supporting-stars-v1.editorial.2",
+      "bundleDigest": "b04b0e1c624e097eb21983b58c14d3fa9ce7e279e047089d7369954cbfa53cca",
+      "localBundle": ".b3/ai-review/supporting/van_khuc.json",
+      "sourceFamilies": [
+        "MING_NAJ",
+        "QING_IZTRO",
+        "QING_WIKISOURCE"
+      ],
+      "sourceIndependence": "Qing digital copies are related; Ming readings are AI-only and not human-verified.",
+      "themesByPolarity": {
+        "favourable": 4,
+        "unfavourable": 2,
+        "neutral": 2
+      },
+      "conditions": 12,
+      "disputes": 1,
+      "excludedScopes": 23,
+      "gaps": 3,
+      "citations": 55,
+      "locatorHashesMatch": true,
+      "researchStatus": {
+        "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed",
+        "interpretationStatus": "unreviewed",
+        "secondReview": "pending"
+      },
+      "publication": "WITHHELD",
+      "registeredEditorialReview": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "handoffDigest": "5ff7ef9ec17ea4512cb182c85d707cac77006e1cce5d14231851c6fb28f3e6a6"
+}
