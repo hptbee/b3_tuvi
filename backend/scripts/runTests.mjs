@@ -130,6 +130,7 @@ export const unitTests = [
     'test/placement.tables.test.mjs',
     'test/supportingPlacementOracle.test.mjs',
     'test/supportingPlacementAxes.test.mjs',
+    'test/supportingFivePlacement.test.mjs',
     'test/supportingIdentityPlacement.test.mjs',
     'test/supportingMeaningHandoff.test.mjs',
     'test/supportingRegisteredReviewIntake.test.mjs',
@@ -242,6 +243,7 @@ export const unitTests = [
     'test/starReleaseRuntime.test.mjs',
     'test/starRuntimePackaging.test.mjs',
     'test/supportingStarContent.test.mjs',
+    'test/supportingFiveKnowledge.test.mjs',
     'test/supportingPairProposal.test.mjs',
     'test/supportingStarRelease.test.mjs'
 ];
@@ -263,6 +265,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/p2CanonicalRegistration.integration.test.mjs',
     'test/b19d19Preparation.integration.test.mjs',
     'test/p3Fd06Claim.integration.test.mjs',
     'test/t01ContractVerification.integration.test.mjs',

@@ -1,5 +1,7 @@
 # Thất Sát × Thiên Di: two private source-bound engineering verifications
 
+> Successor: [bounded canonical registration](../p2-canonical-registration-1/README.md) registers only :5, preserving its exact digest and keeping it WITHHELD. :2 remains unregistered. Original unregistered statements below describe the #370 preparation baseline, not a new release.
+
 Baseline: `b29c71592cc858c9713dbe3ada713a3149781958`.
 This adds two exact-digest editorial proposals and reproducible verification of existing P2 units, not new domain rules or public permission. No Mệnh record, frozen packet, reviewer, ledger or canonical release artifact is changed.
 
