@@ -13,7 +13,7 @@ Single navigation entry for human-readable documentation. Runtime knowledge JSON
 
 ## Planning and task tracking
 
-**Start here (rebaselined 2026-10-29):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) is the verified feature-by-feature Tử Vi status. [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) gives the milestones, priorities, dependencies and the next PRs. The evidence behind both is in [ROADMAP_REBASELINE_AUDIT](engineering/audits/ROADMAP_REBASELINE_AUDIT.md). **Current priority (2026-10-25, OD-IR-01): interpretation-first.** Progress is measured by the quality of source-grounded interpretation of a chart (star, interaction, palace, whole chart, time), not by the number of records released ([TUVI_INTERPRETATION_ROADMAP_V3.md](planning/TUVI_INTERPRETATION_ROADMAP_V3.md)). The earlier Knowledge-First Research Strategy (2026-10-17) still governs research method. Research collection, source review, runtime approval and public-release permission remain separate; research planning does not invoke AutoDev.
+**Start here (synced 2026-11-04, main `f961e5fd`):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) owns live Tử Vi release/feature evidence; [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) owns the active **DATA-FIRST** sequence. Canonical V3 has **23/30 RELEASED** candidates in 12/168 cells; supporting general knowledge remains **0/12 RELEASED**. Since #372, PR #373 registered one Thất Sát/Thiên Di unit WITHHELD; #374 verified five supporting-star placement/identity axes; #377 authored five **private** meaning proposals (two source-limited); #376 prepared current registered Xương/Khúc editorial inputs. No new release. Both Codex agents take disjoint supporting-star tasks, Claude owns Mệnh; non-Mệnh P2 registration/review remains queued. Older research/interpretation-phase documents are historical/pinned context, not the mutable execution order.
 
 | Document | Role |
 | --- | --- |
@@ -43,7 +43,7 @@ Do not create a competing master plan or status file: update MASTER_ROADMAP and 
 | [TEST_FIXTURES.md](engineering/TEST_FIXTURES.md) | Backend test fixture classification |
 | [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](engineering/KNOWLEDGE_RUNTIME_ARCHITECTURE.md) | Research → runtime layers, data-source audit, legacy seed migration, storage decision |
 | [KNOWLEDGE_PROJECTION_CONTRACT.md](engineering/KNOWLEDGE_PROJECTION_CONTRACT.md) | Research projection input/output contract and fail-closed release policy |
-| [KNOWLEDGE_INTEGRATION_STATUS.md](engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Ingested, staged, rejected and release-eligible counts |
+| [KNOWLEDGE_INTEGRATION_STATUS.md](engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Historical V2 Phase A counts (2026-10-20), not current V3 release coverage |
 | [quality/](engineering/quality/) | Test strategy, coverage baselines, release readiness notes |
 | [CHANGELOG.md](CHANGELOG.md) | Product changelog |
 
