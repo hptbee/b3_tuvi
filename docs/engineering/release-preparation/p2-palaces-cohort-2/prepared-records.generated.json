@@ -1,13 +1,13 @@
 {
   "schema": "b3.v3-editorial-candidate-preparation/1",
-  "status": "PROPOSED_NOT_REGISTERED",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
   "policy": "b3-release-policy/3",
   "publication": "WITHHELD",
   "releaseDecisionsWritten": 0,
   "baselineCoverage": {
     "releasedCells": 12,
     "totalCells": 168,
-    "registeredRecords": 29,
+    "registeredRecords": 30,
     "releasedRecords": 23,
     "byState": null,
     "ledgerSnapshot": {
@@ -41,7 +41,7 @@
       "contentDigest": "0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b",
       "sourceRevision": "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
       "editorialVersion": "5dc355755270f56f7fa200baecb81a8b815adc83ef92b77a5fcb358d12f8a612",
-      "registered": false,
+      "registered": true,
       "runtimePeerIds": [],
       "cellDisputeIds": []
     }

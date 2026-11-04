@@ -11,8 +11,8 @@ import {createP2Integration} from '../semantics/interpretationV3/p2Integration.j
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS} from './v3Content.js';
-const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS]);
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS} from './v3Content.js';
+const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
 const closure=(seed,relations)=>{const ids=new Set(seed);let changed=true;while(changed){changed=false;for(const r of relations)if(ids.has(r.left)||ids.has(r.right)){for(const id of [r.left,r.right])if(!ids.has(id)){ids.add(id);changed=true;}}}return ids;};

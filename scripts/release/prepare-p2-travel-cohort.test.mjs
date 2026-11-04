@@ -14,7 +14,7 @@ function copied(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'p2-travel-')
 test('bounded preparation preserves original source AST, polarity, identity and no publication grant',()=>{
  const source=JSON.parse(fs.readFileSync(path.join(ROOT,authored.unitsRef.path)));
  assert.deepEqual(records.map(r=>r.definition.unitId),['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5']);
- for(const r of records){const u=source.units.find(u=>u.unitId===r.definition.unitId);for(const k of ['condition','exclusion','alternatives','conventions'])assert.deepEqual(r.definition[k],u[k]);assert.equal(r.definition.attributes.valence,'FAVOURABLE');assert.equal(V3_UNIT_IDS.includes(u.unitId),false);assert.equal(proposedBundle(r).currentEvaluation.releasePermission,'NONE');}
+ for(const r of records){const u=source.units.find(u=>u.unitId===r.definition.unitId);for(const k of ['condition','exclusion','alternatives','conventions'])assert.deepEqual(r.definition[k],u[k]);assert.equal(r.definition.attributes.valence,'FAVOURABLE');assert.equal(V3_UNIT_IDS.includes(u.unitId),u.unitId==='P2:that_sat:thien_di:5');assert.equal(proposedBundle(r).currentEvaluation.releasePermission,'NONE');}
  assert.throws(()=>preparePalaceCohort(ROOT,'../../arbitrary'));
  assert.deepEqual(preparePalaceCohort().records.map(r=>r.contentDigest),['9512372165d9ac8985fe969dc60467e33ceec3cf0048af1a7267b815c8b284dc','4103cbdeef4af8ba5065183fda98912a36c05e3f1889f784574494cec321a1a5']);
 });
@@ -36,7 +36,7 @@ test('private bundle writing rejects cross-cohort records and symlink outputs',t
 
 test('verification output can be regenerated repeatedly without content drift',async()=>{const {execFileSync}=await import('node:child_process');const p=path.join(ROOT,dir,'verification.generated.json'),before=fs.readFileSync(p,'utf8');for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/release/prepare-p2-palace-cohort.mjs','--write-verification','--cohort='+TRAVEL_COHORT],{cwd:ROOT,stdio:'pipe'});assert.equal(fs.readFileSync(p,'utf8'),before);});
 
-test('actual canonical HTTP never publishes the two unregistered source-positive units',async t=>{
+test('actual canonical HTTP never publishes the two unapproved source-positive units',async t=>{
  const {startCohortHosts}=await import('../../frontend/src/test/p2PalaceCohortHost.mjs');const host=await startCohortHosts();t.after(()=>host.close());
  const witnesses=JSON.parse(fs.readFileSync(path.join(ROOT,dir,'witnesses.authored.json')));
  for(const c of witnesses.cases.filter(c=>c.role==='positive')){const input={input:c.input,selection:{starId:'that_sat',palaceId:'thien_di'}};

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.p2-canonical-registration-handoff/1",
+  "baseMain": "54e7189af4e31948e9addc450c554e77e5bd8252",
+  "selectedUnitId": "P2:that_sat:thien_di:5",
+  "canonicalToken": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+  "contentDigest": "0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b",
+  "sourceRevision": "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
+  "editorialVersion": "5dc355755270f56f7fa200baecb81a8b815adc83ef92b77a5fcb358d12f8a612",
+  "canonicalBundle": {
+    "localPath": ".b3/ai-review/v3/v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ.json",
+    "lfSha256": "ab17ed264699e3288f9d95433903e8b6e822b443538e8928afdb5594d6958b83",
+    "mode": "0o600",
+    "regenerate": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ"
+  },
+  "currentEvaluation": {
+    "reasons": [
+      "AI_NO_DECISION"
+    ],
+    "checks": {
+      "integrity": true,
+      "regression": true,
+      "aiVerification": false
+    }
+  },
+  "publication": "WITHHELD",
+  "registeredReview": "NOT_PERFORMED",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "reviewPermission": "NONE",
+  "before": {
+    "registered": 29,
+    "withheld": 6,
+    "released": 23,
+    "releasedCells": 12,
+    "cells": 168
+  },
+  "after": {
+    "registered": 30,
+    "withheld": 7,
+    "released": 23,
+    "releasedCells": 12,
+    "cells": 168
+  },
+  "audit": [
+    {
+      "unitId": "P2:thai_am:phu_mau:5",
+      "token": "v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjU",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhaV9hbTpwaHVfbWF1OjU",
+      "contentDigest": "9512372165d9ac8985fe969dc60467e33ceec3cf0048af1a7267b815c8b284dc",
+      "sourceRevision": "54898f01d1aded43637e887666b3b1b0e50d8598f6842448b6489ac0afaa3233",
+      "editorialVersion": "2db46819488aa72ca7f5970f840e23fd3dc665809692683168eb380e2dd06481",
+      "registered": false,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:cu_mon:dien_trach:3",
+      "token": "v3u-UDI6Y3VfbW9uOmRpZW5fdHJhY2g6Mw",
+      "recordId": "v3-interpretation-units.v3u-UDI6Y3VfbW9uOmRpZW5fdHJhY2g6Mw",
+      "contentDigest": "4103cbdeef4af8ba5065183fda98912a36c05e3f1889f784574494cec321a1a5",
+      "sourceRevision": "e0e9f3ebf1504cf4063fb5e62557f5a4f709a144012c7ff9f469c2b6bfc72849",
+      "editorialVersion": "1589a0a45d97131b061937f4378dd86e5675413a3e1439e19a300129f4c3764a",
+      "registered": false,
+      "runtimePeerIds": [],
+      "cellDisputeIds": [
+        "CSI-D-061"
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:2",
+      "token": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6Mg",
+      "contentDigest": "38cbf3b4193d4a57f1f764024c376e5978714df7a29e2a59463ac649b7893407",
+      "sourceRevision": "97e1d6831fdd394c4b50fb9c32d4d2ec01e5ee4d1288d4444b2abc0bcd78deb5",
+      "editorialVersion": "9cbed5c192d50f925cad4af2d5d818e49cab7be83aa685d0e22da67edfe90cd6",
+      "registered": false,
+      "runtimePeerIds": [
+        [
+          "P2:vu_khuc:thien_di:2",
+          "P2:that_sat:thien_di:2"
+        ]
+      ],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:that_sat:thien_di:5",
+      "token": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+      "contentDigest": "0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b",
+      "sourceRevision": "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
+      "editorialVersion": "5dc355755270f56f7fa200baecb81a8b815adc83ef92b77a5fcb358d12f8a612",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ],
+  "preserved": {
+    "priorLedgerEntries": 29,
+    "priorArtifactCandidates": 29,
+    "priorReviewsUnchanged": true,
+    "frozenResearchUnchanged": true
+  },
+  "engineeringReview": "No confirmed HIGH/MEDIUM; independent source/digest/authority review, not editorial approval."
+}

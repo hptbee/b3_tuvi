@@ -1,8 +1,9 @@
 // Build/tool-only source derivation; never imported by a browser/public asset.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {sha256Hex} from '../stars/starContent.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
-export const V3_SOURCE_PATHS=Object.freeze({pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
+import {sha256Hex,canonicalJson} from '../stars/starContent.js';
+import {compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS} from './v3Content.js';
+export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
 // One frozen editorial cohort per star, in WAVE_UNIT_IDS order. Exact LF bytes. Each units file hash is the same pin the
@@ -85,6 +86,89 @@ function cohortRecords(read,pin){
   return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap});
  });
 }
+
+// Existing prepared cohorts, shared with the offline preparation tool. Not a public registration allowlist.
+const PREPARED_PALACE_SOURCES=Object.freeze({
+ 'p2-palaces-cohort-1':{ids:['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3'],lines:[828,776,768]},
+ 'p2-palaces-cohort-2':{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]}
+});
+// One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
+export const V3_PREPARED_PALACE_REGISTRATION=Object.freeze({
+ cohortId:'p2-palaces-cohort-2',
+ cohort:'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json',
+ cohortSha256:'de5413821717399c0ca68573592b4d5d844318db62db255ade2ce9b30ce95086',
+ unitId:'P2:that_sat:thien_di:5',
+ contentDigest:'0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b'
+});
+export function deriveRegisteredPalaceRecords(read){
+ const pin=V3_PREPARED_PALACE_REGISTRATION;
+ if(!equal(PREPARED_PALACE_UNIT_IDS,[pin.unitId]))throw Error('V3_PREPARED_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_PREPARED_COHORT_PIN');
+ const found=derivePreparedPalaceCohort(read,pin.cohortId).records.filter(r=>r.definition.unitId===pin.unitId);
+ if(found.length!==1||found[0].contentDigest!==pin.contentDigest)throw Error('V3_PREPARED_RECORD_IDENTITY');
+ return found;
+}
+
+export function derivePreparedPalaceCohort(readRaw,cohort){
+ const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
+
+ const config=id=>{if(!Object.hasOwn(PREPARED_PALACE_SOURCES,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...PREPARED_PALACE_SOURCES[id],dir:'docs/engineering/release-preparation/'+id};};
+ const sourcePath='docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt',relationPath=V3_SOURCE_PATHS.relations;
+ const fail=message=>{throw Error('P2_COHORT_'+message);};
+ const semantic=semanticUnit;
+ const selected=config(cohort);
+ const c=parseStrictJson(read(selected.dir+'/candidates.authored.json'));
+ const packet=parseStrictJson(read(V3_SOURCE_PATHS.units));
+ const source=parseStrictJson(read(V3_SOURCE_PATHS.sourceDescriptor)).sources.J2;
+ if(source.path!==sourcePath)fail('SOURCE_SCOPE');
+ const context={source,sourceText:read(source.path),p1Conventions:parseStrictJson(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),p2Conventions:parseStrictJson(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json'))};
+ if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
+ if(c.unitsRef.sha256!==V3_REF001_COHORTS[0].unitsSha256||c.unitsRef.path!=='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json'||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
+ if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
+ const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
+  'P1-CONVENTIONS':'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
+  'P2-CONVENTIONS':'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
+  'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
+  'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
+  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
+ if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
+ for(const ref of c.sources){
+  if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
+  const raw=readRaw(ref.path);
+  if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)fail('SOURCE_PIN');}
+  else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
+   const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n');
+   if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
+  }else fail('SOURCE_METHOD');
+ }
+ const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
+ const relations=parseStrictJson(read(relationPath));
+ const records=c.candidates.map(candidate=>{
+  const found=packet.units.filter(x=>x.unitId===candidate.unitId);if(found.length!==1)fail('SOURCE_IDENTITY');const u=found[0];
+  const compiled=compileP2Placement({...context,raw:u});if(!compiled.valid||u.encodeStatus!=='READY'||u.blockers.length)fail('NOT_PREPARED');
+  const pair=u.condition?.items?.find(n=>n.op==='same_palace');
+  if(candidate.scope!=='STAR_PLACEMENT'||candidate.anchors.hostStarId!==u.starId||candidate.anchors.functionPalaceId!==u.palace||candidate.anchors.cohostMode!=='ALL_OF'||candidate.anchors.cohostStarIds.length!==1||!pair||pair.target!==u.palace||canonicalJson(pair.starIds)!==canonicalJson([u.starId,candidate.anchors.cohostStarIds[0]])||!validEditorial(candidate.editorial))fail('EDITORIAL_OR_ANCHOR');
+  if(!Array.isArray(candidate.sentenceMap)||candidate.sentenceMap.length!==EDITORIAL_FIELDS.length||new Set(candidate.sentenceMap.map(s=>s.field)).size!==EDITORIAL_FIELDS.length)fail('SENTENCE_MAP');
+  for(const map of candidate.sentenceMap)if(!EDITORIAL_FIELDS.includes(map.field)||map.sha256!==digestOf(candidate.editorial[map.field])||!map.sourceIds.length||map.sourceIds.some(id=>!c.sources.some(s=>s.id===id)))fail('SENTENCE_MAP');
+  const ids=new Set(candidate.sentenceMap.flatMap(m=>m.sourceIds));
+  const refs=c.sources.filter(s=>ids.has(s.id));
+  if(!refs.some(s=>s.path===sourcePath&&s.startLine===u.locator.line&&s.sha256===u.locator.lfLineSha256&&s.original.includes(u.clause))||!refs.some(s=>s.id==='P2-PACKET'&&s.path===c.unitsRef.path&&s.sha256===c.unitsRef.sha256))fail('SOURCE_CLAUSE');
+  // The only selected reciprocal signal is Cự/Dương; Liêm/Phủ belongs to another, deferred clause.
+  const cellDisputes=u.unitId==='P2:cu_mon:dien_trach:3'?relations.cellDisputes.filter(d=>d.id==='CSI-D-061'):[];
+  if(u.unitId==='P2:cu_mon:dien_trach:3'&&(cellDisputes.length!==1||cellDisputes[0].kind!=='reciprocal_divergence'||cellDisputes[0].severity!=='soft'))fail('DISPUTE_SIGNAL');
+  const definition={schema:'b3.v3-publication-definition/1',unitId:u.unitId,scope:'STAR_PLACEMENT',clause:u.clause,clauseSha256:sha256Hex(u.clause),
+   anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:[candidate.anchors.cohostStarIds[0]],cohostMode:'ALL_OF'},
+   condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
+   attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,compiledTiming:compiled.unit.statement.timing,nature:compiled.unit.statement.nature},
+   sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',lineage:{unit:semantic(u),sourceDescriptor:context.source,sourceRefs:refs,
+    relations:relations.relations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes}};
+  const sentenceMap=candidate.sentenceMap;
+  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap});
+ });
+ return {records,sourcePacketSha256:c.unitsRef.sha256,relationsSha256:relationRef.sha256};
+}
+
+
 const ownPointer=(v,p)=>{if(typeof p!=='string'||!p.startsWith('/'))throw Error();for(const raw of p.slice(1).split('/')){const k=raw.replaceAll('~1','/').replaceAll('~0','~');if(/~(?![01])/u.test(raw)||['__proto__','constructor','prototype'].includes(k)||!v||!Object.hasOwn(v,k))throw Error();v=v[k];}return v;};
 /** All readers, including append-only CI, derive exactly the same current packet. Missing/tampered input fails closed. */
 export function deriveV3Packet(read){
@@ -133,7 +217,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read)]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }

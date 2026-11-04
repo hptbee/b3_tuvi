@@ -5,8 +5,8 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {parseStrictJson} from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson,RELEASE_POLICY} from '../../backend/src/knowledge/stars/starContent.js';
-import {recordOf,digestOf,validEditorial,V3_UNIT_IDS,EDITORIAL_FIELDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
-import {loadP2EncodingInputs,compileP2Placement} from '../../backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
+import {V3_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {derivePreparedPalaceCohort} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {loadP2ExecutionCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {createP2IntegrationFromCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Integration.js';
 import {evaluateP2CrossWaveCells} from '../../backend/src/knowledge/semantics/interpretationV3/crossWave.js';
@@ -26,8 +26,6 @@ const COHORTS=Object.freeze({
  [TRAVEL_COHORT]:{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
-const sourcePath='docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
-const relationPath='docs/knowledge/research/v3-domain-rulings-p1/relations.json';
 const rawRead=(root,p)=>{
  const base=fs.realpathSync(root),full=path.resolve(base,p);
  if(!full.startsWith(base+path.sep)||fs.realpathSync(full)!==full||!fs.lstatSync(full).isFile())throw Error('P2_COHORT_UNSAFE_SOURCE');
@@ -36,55 +34,9 @@ const rawRead=(root,p)=>{
 const read=(root,p)=>rawRead(root,p).replaceAll('\r\n','\n');
 const fail=message=>{throw Error('P2_COHORT_'+message);};
 const serialized=value=>JSON.stringify(value,null,2)+'\n';
-const semantic=u=>Object.fromEntries(Object.entries(u).filter(([k])=>!['expected','witnesses','coverage'].includes(k)));
 
 export function preparePalaceCohort(root=ROOT,cohort='p2-palaces-cohort-1'){
- const selected=config(cohort);
- const c=parseStrictJson(read(root,selected.dir+'/candidates.authored.json')),{packet,...context}=loadP2EncodingInputs(root);
- if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
- if(c.unitsRef.path!=='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json'||sha256Hex(read(root,c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
- if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
- const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
-  'P1-CONVENTIONS':'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
-  'P2-CONVENTIONS':'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
-  'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
-  'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
-  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
- if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
- for(const ref of c.sources){
-  if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
-  const raw=rawRead(root,ref.path);
-  if(ref.hashMethod==='FULL_FILE_BYTES'){if(sha256Hex(raw)!==ref.sha256)fail('SOURCE_PIN');}
-  else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
-   const lf=raw.replaceAll('\r\n','\n'),lines=lf.split('\n');
-   if(ref.path!==sourcePath||ref.startLine!==Number(ref.id.slice(3))||!Number.isInteger(ref.startLine)||ref.startLine<1||ref.endLine!==ref.startLine||sha256Hex(lf)!==ref.fullFileSha256||lines[ref.startLine-1]!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')fail('SOURCE_SPAN');
-  }else fail('SOURCE_METHOD');
- }
- const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
- const relations=parseStrictJson(read(root,relationPath));
- const records=c.candidates.map(candidate=>{
-  const found=packet.units.filter(x=>x.unitId===candidate.unitId);if(found.length!==1)fail('SOURCE_IDENTITY');const u=found[0];
-  const compiled=compileP2Placement({...context,raw:u});if(!compiled.valid||u.encodeStatus!=='READY'||u.blockers.length)fail('NOT_PREPARED');
-  const pair=u.condition?.items?.find(n=>n.op==='same_palace');
-  if(candidate.scope!=='STAR_PLACEMENT'||candidate.anchors.hostStarId!==u.starId||candidate.anchors.functionPalaceId!==u.palace||candidate.anchors.cohostMode!=='ALL_OF'||candidate.anchors.cohostStarIds.length!==1||!pair||pair.target!==u.palace||canonicalJson(pair.starIds)!==canonicalJson([u.starId,candidate.anchors.cohostStarIds[0]])||!validEditorial(candidate.editorial))fail('EDITORIAL_OR_ANCHOR');
-  if(!Array.isArray(candidate.sentenceMap)||candidate.sentenceMap.length!==EDITORIAL_FIELDS.length||new Set(candidate.sentenceMap.map(s=>s.field)).size!==EDITORIAL_FIELDS.length)fail('SENTENCE_MAP');
-  for(const map of candidate.sentenceMap)if(!EDITORIAL_FIELDS.includes(map.field)||map.sha256!==digestOf(candidate.editorial[map.field])||!map.sourceIds.length||map.sourceIds.some(id=>!c.sources.some(s=>s.id===id)))fail('SENTENCE_MAP');
-  const ids=new Set(candidate.sentenceMap.flatMap(m=>m.sourceIds));
-  const refs=c.sources.filter(s=>ids.has(s.id));
-  if(!refs.some(s=>s.path===sourcePath&&s.startLine===u.locator.line&&s.sha256===u.locator.lfLineSha256&&s.original.includes(u.clause))||!refs.some(s=>s.id==='P2-PACKET'&&s.path===c.unitsRef.path&&s.sha256===c.unitsRef.sha256))fail('SOURCE_CLAUSE');
-  // The only selected reciprocal signal is Cự/Dương; Liêm/Phủ belongs to another, deferred clause.
-  const cellDisputes=u.unitId==='P2:cu_mon:dien_trach:3'?relations.cellDisputes.filter(d=>d.id==='CSI-D-061'):[];
-  if(u.unitId==='P2:cu_mon:dien_trach:3'&&(cellDisputes.length!==1||cellDisputes[0].kind!=='reciprocal_divergence'||cellDisputes[0].severity!=='soft'))fail('DISPUTE_SIGNAL');
-  const definition={schema:'b3.v3-publication-definition/1',unitId:u.unitId,scope:'STAR_PLACEMENT',clause:u.clause,clauseSha256:sha256Hex(u.clause),
-   anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:[candidate.anchors.cohostStarIds[0]],cohostMode:'ALL_OF'},
-   condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
-   attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,compiledTiming:compiled.unit.statement.timing,nature:compiled.unit.statement.nature},
-   sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',lineage:{unit:semantic(u),sourceDescriptor:context.source,sourceRefs:refs,
-    relations:relations.relations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes}};
-  const sentenceMap=candidate.sentenceMap;
-  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap});
- });
- return {records,sourcePacketSha256:c.unitsRef.sha256,relationsSha256:relationRef.sha256};
+ return derivePreparedPalaceCohort(p=>rawRead(root,p),cohort);
 }
 
 /** Reuse the complete registered corpus and existing cross-wave evaluator, with all legacy/Ref001 peer context. */
@@ -143,7 +95,7 @@ export function verifyTravelCohort(root=ROOT){
   sourcePacketSha256:prepared.sourcePacketSha256,relationsSha256:prepared.relationsSha256,witnessSha256:sha256Hex(text),
   evidenceClass:'ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN',observations,
   uncertaintyGuard:'NOT_EVALUABLE',units:prepared.records.map(r=>({unitId:r.definition.unitId,sourceReady:true,engineeringVerification:'VERIFIED',
-   contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,registered:false,
+   contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,registered:V3_UNIT_IDS.includes(r.definition.unitId),
    nonComputableAlternatives:r.definition.lineage.unit.notComputable,sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'})),
   limitation:'Verified against the existing execution contract, not source authentication, complete agreement of all non-computable readings, editorial approval or public release.'};
 }

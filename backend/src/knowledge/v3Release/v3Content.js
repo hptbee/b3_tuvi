@@ -32,10 +32,13 @@ export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].m
  ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`),'M3:menh:thien_dong:04a']);
 // Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS]);
+// Bounded data-first registration. All newly registered records remain subject to the existing editorial gate.
+export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
+ 'P2:that_sat:thien_di:5':['that_sat','thien_di',['tu_vi'],'favourable'],
  'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
  [PILOT_UNIT_ID]:['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],'P2:vu_khuc:thien_di:2':['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],
  'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
