@@ -1,0 +1,371 @@
+{
+  "schema": "b3.supporting-pair-proposal/1",
+  "scope": "PAIR_GENERAL_PROPOSAL_ONLY",
+  "publicationIdentity": null,
+  "contractReadiness": "BLOCKED_PAIR_CONTRACT",
+  "sources": {
+    "Q2-CLASS": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 85,
+      "endLine": 86,
+      "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q2-GENERAL": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 448,
+      "endLine": 451,
+      "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q3-CONDITIONAL": {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 491,
+      "endLine": 496,
+      "lfSha256": "c8dfdf917079f9b389c30340243cb5833ee832565b3dc645e4ca4bfdcf78c5d1",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "M3-CLASS": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 142,
+      "endLine": 144,
+      "lfSha256": "7b0bc221d74e73fc977e48605e6df859702d795fd4191bacd39b111aa9b6f508",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "family": "MING_NAJ",
+      "witnessKind": "ai_image_transcription",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-p3-source-fixture-verification/evidence/t1-p11-khoi-viet.txt",
+      "startLine": 4,
+      "endLine": 10,
+      "lfSha256": "2e28141125342a53d460441000e1680e25bd819967a1953282a5b6b12ea50364",
+      "fileLfSha256": "cbc0359295a799108ca954d023284c19dc052aa8aadf4220a21ae69cebe6bc78",
+      "family": "TAN_BIEN",
+      "witnessKind": "retained_transcription",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "MODERN-PLACEMENT": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2505,
+      "endLine": 2510,
+      "lfSha256": "8399b48b5c6122d772a40512a11f8ddb0dc76560f69fbb6e2f9d5cab5fc7f8ad",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "family": "MODERN_IZTRO",
+      "witnessKind": "modern_documentation",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "record": {
+    "recordId": "proposal.khoi_viet.general.v1",
+    "starIds": [
+      "thien_khoi",
+      "thien_viet"
+    ],
+    "nameVi": "Thiên Khôi – Thiên Việt (cặp)",
+    "nameHan": "魁鉞",
+    "sourceSpellings": [
+      "魁鉞"
+    ],
+    "aliases": [],
+    "identity": {
+      "status": "PAIR_ONLY_PROPOSAL",
+      "note": "Nguồn luận chung cặp 魁鉞, không chia hai sao thành hai ý nghĩa độc lập và không tự suy cả hai phải đồng cung.",
+      "evidence": [
+        {
+          "source": "Q2-GENERAL",
+          "startLine": 448,
+          "endLine": 451,
+          "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+        },
+        {
+          "source": "T1-PLACEMENT",
+          "startLine": 4,
+          "endLine": 10,
+          "lfSha256": "2e28141125342a53d460441000e1680e25bd819967a1953282a5b6b12ea50364"
+        }
+      ]
+    },
+    "classification": {
+      "value": "cat_tinh",
+      "groupVi": null,
+      "groupAttested": false,
+      "confidence": "MEDIUM",
+      "disputed": false,
+      "evidence": [
+        {
+          "source": "Q2-CLASS",
+          "startLine": 85,
+          "endLine": 86,
+          "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+        }
+      ]
+    },
+    "sourceFamilies": [
+      "QING_QUANSHU",
+      "MING_NAJ",
+      "TAN_BIEN",
+      "MODERN_IZTRO"
+    ],
+    "attributes": {
+      "element": {
+        "values": [
+          "Hỏa"
+        ],
+        "confidence": "MEDIUM",
+        "evidence": [
+          {
+            "source": "Q2-CLASS",
+            "startLine": 85,
+            "endLine": 86,
+            "lfSha256": "e107ad4c45dffedc0fcc4f7e5f7d04b5b78f5bc14aaf2e4d949cb7da0b148ba6"
+          },
+          {
+            "source": "M3-CLASS",
+            "startLine": 142,
+            "endLine": 144,
+            "lfSha256": "7b0bc221d74e73fc977e48605e6df859702d795fd4191bacd39b111aa9b6f508"
+          }
+        ]
+      }
+    },
+    "themes": [
+      {
+        "key": "learning",
+        "labelVi": "Khoa danh và học vấn có điều kiện",
+        "polarity": "favourable",
+        "conditional": true,
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ],
+        "confidence": "MEDIUM"
+      },
+      {
+        "key": "conduct",
+        "labelVi": "Thông minh, thanh bạch và dung nghi trong mô tả cổ",
+        "polarity": "neutral",
+        "conditional": true,
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ],
+        "confidence": "MEDIUM"
+      },
+      {
+        "key": "learning_limit",
+        "labelVi": "Gặp hung kỵ: không thành văn chương tú sĩ, vẫn có thể làm thầy",
+        "polarity": "unfavourable",
+        "conditional": true,
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ],
+        "confidence": "MEDIUM"
+      },
+      {
+        "key": "female_clause",
+        "labelVi": "Lời cổ về nữ mệnh phân biệt gặp cát và gặp hung sát",
+        "polarity": "favourable",
+        "conditional": true,
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ],
+        "confidence": "MEDIUM"
+      }
+    ],
+    "conditions": [
+      {
+        "key": "body_life_auspicious",
+        "kind": "source_condition",
+        "summaryEn": "Q2: encountered in body/life with auspicious stars added and trinal auspicious guarding/illumination; pair text does not settle single-versus-both star semantics.",
+        "polarity": "favourable",
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ]
+      },
+      {
+        "key": "inauspicious_literary_limit",
+        "kind": "source_condition",
+        "summaryEn": "Q2: meeting inauspicious/taboo stars restricts the literary-distinction claim but retains possible teaching role.",
+        "polarity": "unfavourable",
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ]
+      }
+    ],
+    "disputedReadings": [
+      {
+        "id": "khoi-viet-canh-profile",
+        "kind": "source_variant",
+        "affects": [],
+        "editorialAffects": [],
+        "summaryVi": "Canh: Tân Biên an Ngọ/Dần; quy ước engine và tài liệu hiện đại an Sửu/Mùi. Không đổi mặc định.",
+        "evidence": [
+          {
+            "source": "T1-PLACEMENT",
+            "startLine": 4,
+            "endLine": 10,
+            "lfSha256": "2e28141125342a53d460441000e1680e25bd819967a1953282a5b6b12ea50364"
+          },
+          {
+            "source": "MODERN-PLACEMENT",
+            "startLine": 2505,
+            "endLine": 2510,
+            "lfSha256": "8399b48b5c6122d772a40512a11f8ddb0dc76560f69fbb6e2f9d5cab5fc7f8ad"
+          }
+        ]
+      },
+      {
+        "id": "khoi-viet-clause-scope",
+        "kind": "conditional_exception",
+        "affects": [],
+        "editorialAffects": [],
+        "summaryVi": "Q2 không phủ nhận phú quý của nữ mệnh khi gặp hung sát; Q3 có điều kiện sát hội nói về cố tật. Phạm vi khác nhau, không tự suy mâu thuẫn hay bù trừ cát hung.",
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          },
+          {
+            "source": "Q3-CONDITIONAL",
+            "startLine": 491,
+            "endLine": 496,
+            "lfSha256": "c8dfdf917079f9b389c30340243cb5833ee832565b3dc645e4ca4bfdcf78c5d1"
+          }
+        ]
+      }
+    ],
+    "excludedScopes": [
+      {
+        "kind": "formation_geometry",
+        "evidence": [
+          {
+            "source": "Q3-CONDITIONAL",
+            "startLine": 491,
+            "endLine": 496,
+            "lfSha256": "c8dfdf917079f9b389c30340243cb5833ee832565b3dc645e4ca4bfdcf78c5d1"
+          }
+        ]
+      },
+      {
+        "kind": "temporal_interpretation",
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ]
+      },
+      {
+        "kind": "standalone_palace_units",
+        "evidence": [
+          {
+            "source": "Q2-GENERAL",
+            "startLine": 448,
+            "endLine": 451,
+            "lfSha256": "51a515d6d1583f80170e480e53922a8a1ab9fd6d0877b168435e2f32fcfd1880"
+          }
+        ]
+      },
+      {
+        "kind": "interaction_execution",
+        "evidence": [
+          {
+            "source": "Q3-CONDITIONAL",
+            "startLine": 491,
+            "endLine": 496,
+            "lfSha256": "c8dfdf917079f9b389c30340243cb5833ee832565b3dc645e4ca4bfdcf78c5d1"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      "PAIR_CONTRACT_NOT_ADOPTED",
+      "INDIVIDUAL_SOURCE_ATTRIBUTION_UNRESOLVED",
+      "SOURCE_AUTHENTICATION_UNRESOLVED",
+      "RIGHTS_UNRESOLVED",
+      "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+    ],
+    "editorial": {
+      "overviewVi": "Trong bản chép Toàn Thư quyển II, Khôi–Việt được luận chung thành một cặp cát tinh thuộc Hỏa, gọi là Thiên Ất quý nhân. Đây là mô tả truyền thống của cặp sao; chưa đủ căn cứ để tách mỗi câu thành ý nghĩa độc lập của Thiên Khôi hoặc Thiên Việt.",
+      "favourableVi": [
+        "Đoạn Khôi–Việt của Toàn Thư quyển II gắn cặp sao với khoa danh khi nguồn nói gặp Khôi–Việt ở thân–mệnh, còn có các sao cát gia lâm và cát tinh tam hợp thủ chiếu. Nguồn dùng lời “thiếu niên đăng khoa cập đệ”; đây là mệnh đề cổ có điều kiện, không phải bảo đảm thi đỗ.",
+        "Cũng trong đoạn ấy, sách mô tả người gặp ở thân–mệnh là thông minh, dung mạo thanh tú, thanh bạch, có uy nghi; ngay cả khi không phú quý vẫn giữ nét thông minh. Đó là lời mô tả cổ, không phải đánh giá cá nhân từ một vị trí sao."
+      ],
+      "unfavourableVi": [
+        "Khi gặp hung kỵ, cùng đoạn nguồn nói “không thành văn chương tú sĩ”, nhưng vẫn có thể làm thầy dạy môn đệ. Giới hạn bất lợi về văn nghiệp và phần còn được ghi nhận phải đọc cùng nhau, không được bỏ một vế.",
+        "Quyển III còn ghi một nhánh riêng: Khôi–Việt trùng phùng, sát cùng hội thì cố tật nhiều; lời chú nêu Dương, Linh, Không, Kiếp. Đây là cách diễn đạt bệnh tật truyền thống có điều kiện nguồn riêng, không phải chẩn đoán hay suy đoán sức khỏe, và không được kích hoạt thành tương tác runtime trong cohort này."
+      ],
+      "conditionsVi": [
+        "Nhánh khoa danh của quyển II đòi hỏi thân–mệnh và cát tinh gia lâm, tam hợp thủ chiếu. Chữ viết chung về cặp chưa xác định chắc cần một hay cả hai sao, cũng không mặc nhiên là cả hai đồng cung; chưa tạo predicate áp dụng.",
+        "Riêng nữ mệnh, đoạn quyển II dùng lời cổ: gặp cát phần nhiều là “vợ tể tướng”, gặp hung sát cũng chủ phú quý. Giữ nguyên giới tính, các nhánh điều kiện và lời văn truyền thống; không suy rộng thành lời hứa hôn nhân hoặc địa vị cho người xem."
+      ],
+      "disputesVi": [
+        "Tân Biên §8.10 an Khôi/Việt của Canh tại Ngọ/Dần; tài liệu hiện đại và engine hiện dùng Sửu/Mùi. Tân đều là Ngọ/Dần. Đây là khác biệt profile được giữ mở, không biểu quyết bằng số bản chép.",
+        "Các nhánh nữ mệnh của quyển II và cố tật có sát hội của quyển III có điều kiện khác nhau. Giữ từng nguồn và phạm vi, không gộp thành một kết luận cát/hung, không tự dựng quan hệ CONTESTED."
+      ],
+      "limitationsVi": [
+        "Chỉ là proposal ý nghĩa chung của cặp, chưa có contract cặp được nhận vào thư viện 12 sao; không tự chia thành hai bản ghi sao hay đăng ký publication identity.",
+        "Quyển II và III là cùng truyền thống Toàn Thư, không tính là hai chứng cứ cổ độc lập. Đối chiếu đời Minh chỉ là bản AI chép ảnh, chưa xác thực bằng người đối chiếu ảnh gốc.",
+        "Chưa xác thực nguồn và quyền sử dụng; chưa có registered editorial review. Mọi nội dung ở trạng thái WITHHELD.",
+        "Các lời nhập hạn, cách giáp/hội, cung cụ thể, chấm điểm hoặc tổng luận nằm ngoài phạm vi thực thi. Không có dự đoán cá nhân, phép bù cát/hung hay ý nghĩa thời vận được kích hoạt."
+      ],
+      "method": "SOURCE_VISIBLE_ENGINEERING_PROPOSAL_NOT_REGISTERED_REVIEW",
+      "sourceTextVisibleToAuthor": true,
+      "version": "supporting-khoi-viet-proposal/1"
+    },
+    "status": {
+      "research": "AUTHORED",
+      "technicalVerification": "PENDING_CHECKS",
+      "editorialApproval": "NONE",
+      "publication": "WITHHELD"
+    }
+  }
+}
