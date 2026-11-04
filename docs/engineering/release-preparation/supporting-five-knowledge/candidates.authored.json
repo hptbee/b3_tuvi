@@ -1,0 +1,1123 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_hinh",
+    "thien_dieu",
+    "dao_hoa",
+    "hong_loan",
+    "thien_hy"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "MONTH-HINH-YAO": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2538,
+      "endLine": 2540,
+      "lfSha256": "5bc824e18a00c7b2082493d13594583fa5b03ffe7237f841a00788bca41150f8",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "sourceClass": "MODERN_DOCUMENTATION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "YEAR-HONG-HY": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2581,
+      "endLine": 2583,
+      "lfSha256": "32ff2ca3fce3ceb47c99ec8fadfc37868b7127480059de075c57cc98807f242a",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "sourceClass": "MODERN_DOCUMENTATION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "YEAR-XIANCHI": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2597,
+      "endLine": 2599,
+      "lfSha256": "77ece94ad60434d64c0df5405f38cb09dfa6f500727cb9eeada6a204c7ad84d8",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "sourceClass": "MODERN_DOCUMENTATION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "T1-DAO": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt",
+      "startLine": 1,
+      "endLine": 9,
+      "lfSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f",
+      "fileLfSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f",
+      "sourceClass": "TAN_BIEN_WORKING_EDITION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "T1-HONG": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-hong.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "lfSha256": "9948490d2b27d480898b4ff344a56e94fdc8649e1dd37a1e4b2a1c4a39a9d92d",
+      "fileLfSha256": "83030c5416c3bd4ff9e4cc642bdb46bdd927897f608a4d9e69c0d6e12c185592",
+      "sourceClass": "TAN_BIEN_WORKING_EDITION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "T1-MONTH": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt",
+      "startLine": 17,
+      "endLine": 22,
+      "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806",
+      "fileLfSha256": "f54500e57a620b49971734a96551aa5d9942134d86aee00a38dec6465fd190d9",
+      "sourceClass": "TAN_BIEN_WORKING_EDITION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "Q-HINH": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36",
+      "fileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+      "sourceClass": "QING_IZTRO_TRANSCRIPTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "Q-YAO": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+      "startLine": 1,
+      "endLine": 10,
+      "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53",
+      "fileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+      "sourceClass": "QING_IZTRO_TRANSCRIPTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "modern-vi-names.txt": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-vi-names.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c",
+      "fileLfSha256": "4be4af76bae2bef4fe7f99fb453be13dd0a06f1275baf5611f7a1966706dc847",
+      "sourceClass": "MODERN_NAME_DICTIONARY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "modern-zh-names.txt": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-zh-names.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2",
+      "fileLfSha256": "1719315bf458ab7d52a3e2db89d750705e50e5c5be81ed3c0b9525af3c7455f3",
+      "sourceClass": "MODERN_NAME_DICTIONARY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "t1-hy-joy.txt": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/t1-hy-joy.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5",
+      "fileLfSha256": "2bc2e6a9e30200b27737a7e7bce2c8326827b4e462812039ad6ea3cef8c1d58a",
+      "sourceClass": "BOUNDED_TAN_BIEN_WEB_TEXT",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "t1-dao-hong-elements.txt": {
+      "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/t1-dao-hong-elements.txt",
+      "startLine": 1,
+      "endLine": 1,
+      "lfSha256": "45a5b4c3cb8380f7b0051db96767181241f930a577004ec0a28093f7410a1c62",
+      "fileLfSha256": "28b63977bacc1e27536f6b96bf419166da8d806f00ab71445b9f3eeade034288",
+      "sourceClass": "BOUNDED_TAN_BIEN_WEB_TEXT",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "evidenceKind": "ORIGINAL_RETAINED_TEXT"
+    },
+    "T1-OBS": {
+      "path": "docs/engineering/release-preparation/supporting-five-knowledge/evidence/t1-observations.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba",
+      "fileLfSha256": "8c48749cb3d14b94c5e1009b65fd84b4078a28dd1d7bcdd627870ea4d7414893",
+      "sourceClass": "AI_REMOTE_OBSERVATIONS_NOT_ORIGINAL_TEXT",
+      "evidenceKind": "OBSERVATION_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-five.thien_hinh",
+      "starId": "thien_hinh",
+      "nameVi": "Thiên Hình",
+      "nameHan": "天刑",
+      "aliases": [],
+      "identity": {
+        "status": "PROFILE_CORRESPONDENCE",
+        "note": "Source-bound individual identity; no global parser alias or transfer to another star.",
+        "evidence": [
+          {
+            "source": "modern-zh-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+          },
+          {
+            "source": "modern-vi-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "note": "No formal traditional group or unconditional cát/sát classification established by these bounded passages."
+      },
+      "attributes": {},
+      "themes": [
+        {
+          "key": "adverse_body_life",
+          "labelVi": "Cô hình, yểu hoặc bần trong lời cổ về thân–mệnh",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "key": "temple_literary",
+          "labelVi": "Nhập miếu cùng văn/cát tinh: mưu lược và quyền võ",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ],
+          "confidence": "MEDIUM"
+        }
+      ],
+      "conditions": [
+        {
+          "key": "body_life",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Hình at body/life: if not monk or Daoist, source assigns isolation/punishment and the adverse short-life-or-poverty wording. No deterministic personal prediction.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        },
+        {
+          "key": "temple_literary",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Source temple placement and Chang/Qu/literary auspicious assistance qualify the favourable reading; grades not adopted.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "id": "hinh-grade-source-difference",
+          "kind": "source_variant",
+          "affects": [],
+          "note": "Qing poem names 寅酉戌卯; T1 remote observation substitutes Thân for Tuất. T1 original comparison pending, no adopted brightness table.",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            },
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "id": "hinh-unclear-song",
+          "kind": "textual_variant",
+          "affects": [],
+          "note": "三不子兮 is not interpreted as a children/filial rule. 天喜神 is an epithet of Hình here, never a Thiên Hỷ alias.",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "runtime_interactions",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        },
+        {
+          "kind": "temporal_interpretation",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        },
+        {
+          "kind": "whole_chart_synthesis",
+          "evidence": [
+            {
+              "source": "Q-HINH",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "2f479178a2688969dbeb7d2dd6c59895e721165b7d93e2318ee79917c68d2e36"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NOT_CANONICALLY_REGISTERED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Đoạn hỏi–đáp Toàn Thư luận Thiên Hình theo hai chiều, nói rõ không nhất thiết là hung tinh. Danh xưng Thiên Hỷ thần trong bài ca chỉ nằm trong lời luận Hình, không phải sao Thiên Hỷ.",
+        "favourableVi": "Nguồn ghi nhập miếu thì cát; thêm Xương, Khúc và cát tinh có thể hiến kế nơi triều đình. Bài ca gắn việc gặp văn tinh với thành tựu và quyền chỉ huy quân đội. Giữ các điều kiện ấy, chưa áp dụng bảng sáng tối vào lá số.",
+        "unfavourableVi": "Với Hình giữ mệnh–thân, lời cổ ghi rõ: nếu không làm tăng hoặc đạo thì chủ cô hình, không yểu thì bần; cha mẹ anh em khó toàn. Bài ca còn có nhánh Thiên Khốc cùng đến, nói khó tránh bệnh tật. Đây là diễn đạt bất lợi nguyên nguồn với điều kiện tăng/đạo được giữ, không phải kết luận về tuổi thọ hay sức khỏe của người xem.",
+        "conditionsVi": "Phân biệt mệnh–thân, nhập miếu, văn/cát tinh và Thiên Khốc theo từng câu. Phần nhị hạn được giữ làm nguồn nhưng không chuyển thành ý nghĩa thời vận; cụm chưa rõ chữ không được biến thành số con hay predicate.",
+        "disputesVi": "Bài ca Qing nêu Dần, Dậu, Tuất, Mão; ghi nhận Tân Biên từ xa có khác biệt Thân/Tuất nhưng chưa lưu đủ đoạn đối chiếu. Không chọn một bảng độ sáng bằng mặc định.",
+        "limitationsVi": [
+          "Phạm vi là bản chép Qing có pin; không phải nguồn đã xác thực lịch sử.",
+          "Chưa giải cụm 三不子兮; không gán Thiên Hỷ thần thành một sao khác.",
+          "Thuộc tính Hỏa thấy trong ghi nhận Tân Biên nhưng chưa đưa vào facts của bản nháp nguồn Qing này.",
+          "Chưa có registered editorial review hoặc publication identity; nội dung WITHHELD.",
+          "Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED."
+        ],
+        "method": "SOURCE_VISIBLE_PRIVATE_PROPOSAL",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-five-proposal/1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "meaningEvidence": [
+        "Q-HINH"
+      ]
+    },
+    {
+      "recordId": "proposal.supporting-five.thien_dieu",
+      "starId": "thien_dieu",
+      "nameVi": "Thiên Diêu",
+      "nameHan": "天姚",
+      "aliases": [
+        {
+          "name": "Thiên Riêu",
+          "kind": "school",
+          "note": "Correspondence limited to retained Tân Biên month-rule and modern 天姚 naming profile; not Thiên Y and not a new runtime alias.",
+          "evidence": [
+            {
+              "source": "T1-MONTH",
+              "startLine": 17,
+              "endLine": 22,
+              "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806"
+            },
+            {
+              "source": "MONTH-HINH-YAO",
+              "startLine": 2538,
+              "endLine": 2540,
+              "lfSha256": "5bc824e18a00c7b2082493d13594583fa5b03ffe7237f841a00788bca41150f8"
+            },
+            {
+              "source": "modern-zh-names.txt",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+            },
+            {
+              "source": "modern-vi-names.txt",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+            }
+          ]
+        }
+      ],
+      "identity": {
+        "status": "PROFILE_CORRESPONDENCE",
+        "note": "Source-bound individual identity; no global parser alias or transfer to another star.",
+        "evidence": [
+          {
+            "source": "modern-zh-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+          },
+          {
+            "source": "modern-vi-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "note": "No formal traditional group or unconditional cát/sát classification established by these bounded passages."
+      },
+      "attributes": {},
+      "themes": [
+        {
+          "key": "adverse_conduct",
+          "labelVi": "Đa nghi, dục tình và hình phạt trong điều kiện nguồn",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ],
+          "confidence": "MEDIUM"
+        },
+        {
+          "key": "temple_status",
+          "labelVi": "Miếu/vượng: phú quý; Hợi: học thức",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ],
+          "confidence": "MEDIUM"
+        }
+      ],
+      "conditions": [
+        {
+          "key": "temple_hai",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Temple/wang qualifies wealth/servants; explicit Hai clause states learning. No inferred day/night or global brightness default.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        },
+        {
+          "key": "malefic_damage",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "With evil stars: loss of home/wealth and punishment linked to sexual conduct; literal named cautions retained, no interaction executor.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        },
+        {
+          "key": "song_branch_context",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Poem lists Xu/Mao/You and unresolved 雙魚 before the wine/sexual-pleasure without-disaster clause; no unconditional safety meaning or invented 雙魚 branch.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "id": "yao-undefined-terms",
+          "kind": "textual_variant",
+          "affects": [],
+          "note": "雙魚 and 六合重逢 remain unresolved; no Hai alias or fabricated relation predicate. The wording 善顏色 is retained as unresolved, not assigned a guessed personal motive.",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        },
+        {
+          "id": "rieu-profile-naming",
+          "kind": "source_variant",
+          "affects": [],
+          "note": "T1 Riêu corresponds to the modern 天姚/Thiên Diêu month profile; colocated Thiên Y remains distinct.",
+          "evidence": [
+            {
+              "source": "T1-MONTH",
+              "startLine": 17,
+              "endLine": 22,
+              "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806"
+            },
+            {
+              "source": "modern-zh-names.txt",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+            },
+            {
+              "source": "modern-vi-names.txt",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "runtime_interactions",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        },
+        {
+          "kind": "temporal_interpretation",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        },
+        {
+          "kind": "whole_chart_synthesis",
+          "evidence": [
+            {
+              "source": "Q-YAO",
+              "startLine": 1,
+              "endLine": 10,
+              "lfSha256": "c9daed2da1c13ff97aff0c732eebb431ca86bcf803617b2afd79d42380a55c53"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NOT_CANONICALLY_REGISTERED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Bản hỏi–đáp dùng tên Thiên Diêu, 天姚. Tân Biên gọi Riêu trong quy tắc tháng tương ứng; chỉ ghi nhận đối chiếu profile, không đổi parser và không lấy ý nghĩa của Thiên Y vốn được an cùng cung.",
+        "favourableVi": "Nguồn gắn miếu–vượng với phú quý và nhiều người hầu; câu riêng ở Hợi nói có học thức. Bài ca nêu Tuất, Mão, Dậu và Song Ngư chưa giải, rồi mới có lời phúc dày, đam mê tửu sắc mà không tai họa; giữ nguyên mạch điều kiện ấy, không diễn thành tửu sắc luôn vô hại. Nhánh sinh vượng có địa vị cao mà vẫn phong tao cũng được ghi riêng; không tự giải Song Ngư thành Hợi.",
+        "unfavourableVi": "Lời cổ về thân–mệnh mô tả tâm tính âm độc, đa nghi sợ hãi, cụm 善顏色 chưa giải rõ, phong lưu, nhiều tỳ nữ và chủ dâm. Gặp ác tinh có nhánh phá gia bại sản, vì sắc phạm hình; thêm Hồng Loan càng dâm, thêm Hình và Nhận nói yểu. Gặp bại tinh còn có lời về vất vả, phiêu bạt. Các nghĩa nặng vẫn được giữ có nguồn, không thành phán xét hay dự đoán chắc chắn về người xem.",
+        "conditionsVi": "Giữ riêng các nhánh thân–mệnh, miếu/vượng, Hợi và các điều kiện cát/hung được nguồn nêu. Câu có Tử Vi/cát tinh được nguồn mô tả là cương nhu tương tế và phong tao; không dùng để xóa nhánh bất lợi khác. Không thực thi tổ hợp hoặc thời vận.",
+        "disputesVi": "Chưa giải được 六合重逢 và 雙魚; không dựng quan hệ, số lượng hay chi từ hai cụm này. Những nội dung Tân Biên về Riêu còn cần bản đoạn gốc đầy đủ trước khi đưa thêm vào record. Câu 六合重逢 đi cùng lời thiếu niên yểu chiết; chưa rõ điều kiện nên giữ unresolved, không đổi thành dự báo. Chữ 性帚兇 trong bài ca cũng chưa được giải nghĩa chắc chắn.",
+        "limitationsVi": [
+          "Riêu/Diêu là đối chiếu có profile, chưa là quyết định alias toàn cục.",
+          "Lời cổ về dâm, yểu và bệnh không là chẩn đoán, đánh giá đạo đức hoặc sự kiện chắc chắn của cá nhân.",
+          "Không suy từ vị trí Riêu sang ý nghĩa Thiên Y; thuộc tính Thủy chưa bổ sung chỉ dựa trên màu engine.",
+          "Chưa có registered editorial review hoặc publication identity; nội dung WITHHELD.",
+          "Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED."
+        ],
+        "method": "SOURCE_VISIBLE_PRIVATE_PROPOSAL",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-five-proposal/1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "meaningEvidence": [
+        "Q-YAO"
+      ]
+    },
+    {
+      "recordId": "proposal.supporting-five.dao_hoa",
+      "starId": "dao_hoa",
+      "nameVi": "Đào Hoa",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "HAN_IDENTITY_OPEN",
+        "note": "Engine Đào Hoa has the retained triad placement. Modern software calls 咸池 Hàm Trì; generic classical 桃花 may describe other stars. Global Han alias unresolved.",
+        "evidence": [
+          {
+            "source": "modern-zh-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+          },
+          {
+            "source": "modern-vi-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "note": "No formal traditional group or unconditional cát/sát classification established by these bounded passages."
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "t1-dao-hong-elements.txt",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "45a5b4c3cb8380f7b0051db96767181241f930a577004ec0a28093f7410a1c62"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "shared_affect",
+          "labelVi": "Đào–Hồng: duyên cảm và niềm vui theo tiêu đề chung",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ],
+          "confidence": "LOW"
+        },
+        {
+          "key": "shared_adverse",
+          "labelVi": "Đào HOẶC Hồng: các nhánh hôn nhân bất lợi có điều kiện",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ],
+          "confidence": "LOW"
+        }
+      ],
+      "conditions": [
+        {
+          "key": "shared_heading",
+          "kind": "SHARED_SOURCE_SCOPE",
+          "summaryEn": "T1 §3.36 shared Đào/Hồng heading; no uniquely independent individual attribution.",
+          "polarity": "neutral",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "key": "dao_or_hong",
+          "kind": "SHARED_SOURCE_SCOPE",
+          "summaryEn": "Life/body contains Đào OR Hồng; separate male/female marriage clauses and life+malefics adverse longevity branch; do not change OR to AND.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "id": "shared-dao-hong-source",
+          "kind": "source_variant",
+          "affects": [],
+          "note": "Original shared general subsection not retained, only remote observations. Do not approve this record from notes or treat shared material as a new independent witness.",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "runtime_interactions",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "kind": "temporal_interpretation",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "kind": "whole_chart_synthesis",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NOT_CANONICALLY_REGISTERED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_GENERAL_SOURCE_NOT_MATERIALIZED",
+        "SHARED_SOURCE_SCOPE_NOT_INDIVIDUALLY_RESOLVED",
+        "HAN_IDENTITY_NOT_GLOBALLY_ESTABLISHED"
+      ],
+      "editorial": {
+        "overviewVi": "Đào Hoa: thuộc tính Mộc có ở tiêu đề Tân Biên. Nghĩa dưới tiêu đề Đào–Hồng được ghi theo phạm vi chung, chưa nhận là chứng cứ riêng biệt của mỗi sao.",
+        "favourableVi": "Ghi nhận nguồn chung nói về duyên cảm và chuyện vui; chưa dùng bản ghi nhận thay đoạn gốc để duyệt phát hành.",
+        "unfavourableVi": "Giữ nhánh mệnh–thân có Đào HOẶC Hồng và các điều kiện giới tính, hôn nhân, sát tinh; không đổi thành cần cả hai.",
+        "conditionsVi": "Phải đối chiếu đầy đủ tiểu mục gốc trước khi nhận các nhánh này. Không trộn với Riêu hay Hỷ.",
+        "disputesVi": "Tiêu đề chung và danh tính nguồn chưa giải xong; nội dung chỉ là bản nháp SOURCE_LIMITED.",
+        "limitationsVi": [
+          "Chỉ header thuộc tính được lưu nguyên văn; ghi nhận nghĩa là notes, không phải bản chép gốc.",
+          "Không che các nhánh nghiêm trọng chưa vật chất hóa: phải giữ điều kiện nữ mệnh và phạm vi các nhánh tổ hợp trong lần đối chiếu nguồn tiếp theo.",
+          "Không tạo ma trận cung, tổ hợp, tổng luận hoặc cho phép phát hành từ bản nháp.",
+          "Chưa có registered editorial review hoặc publication identity; nội dung WITHHELD.",
+          "Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED."
+        ],
+        "method": "SOURCE_VISIBLE_PRIVATE_PROPOSAL",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-five-proposal/1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "meaningEvidence": [
+        "T1-OBS"
+      ]
+    },
+    {
+      "recordId": "proposal.supporting-five.hong_loan",
+      "starId": "hong_loan",
+      "nameVi": "Hồng Loan",
+      "nameHan": "紅鸞",
+      "aliases": [],
+      "identity": {
+        "status": "PROFILE_CORRESPONDENCE",
+        "note": "Source-bound individual identity; no global parser alias or transfer to another star.",
+        "evidence": [
+          {
+            "source": "modern-zh-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+          },
+          {
+            "source": "modern-vi-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "note": "No formal traditional group or unconditional cát/sát classification established by these bounded passages."
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy đới Kim"
+          ],
+          "evidence": [
+            {
+              "source": "t1-dao-hong-elements.txt",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "45a5b4c3cb8380f7b0051db96767181241f930a577004ec0a28093f7410a1c62"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "shared_affect",
+          "labelVi": "Đào–Hồng: duyên cảm và niềm vui theo tiêu đề chung",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ],
+          "confidence": "LOW"
+        },
+        {
+          "key": "shared_adverse",
+          "labelVi": "Đào HOẶC Hồng: các nhánh hôn nhân bất lợi có điều kiện",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ],
+          "confidence": "LOW"
+        }
+      ],
+      "conditions": [
+        {
+          "key": "shared_heading",
+          "kind": "SHARED_SOURCE_SCOPE",
+          "summaryEn": "T1 §3.36 shared Đào/Hồng heading; no uniquely independent individual attribution.",
+          "polarity": "neutral",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "key": "dao_or_hong",
+          "kind": "SHARED_SOURCE_SCOPE",
+          "summaryEn": "Life/body contains Đào OR Hồng; separate male/female marriage clauses and life+malefics adverse longevity branch; do not change OR to AND.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "id": "shared-dao-hong-source",
+          "kind": "source_variant",
+          "affects": [],
+          "note": "Original shared general subsection not retained, only remote observations. Do not approve this record from notes or treat shared material as a new independent witness.",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "runtime_interactions",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "kind": "temporal_interpretation",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        },
+        {
+          "kind": "whole_chart_synthesis",
+          "evidence": [
+            {
+              "source": "T1-OBS",
+              "startLine": 1,
+              "endLine": 7,
+              "lfSha256": "8afc2e7e6656506053a14a2bb6caba5a02fec498b43b92c4c2a899b81ad075ba"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NOT_CANONICALLY_REGISTERED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "ORIGINAL_GENERAL_SOURCE_NOT_MATERIALIZED",
+        "SHARED_SOURCE_SCOPE_NOT_INDIVIDUALLY_RESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Hồng Loan: thuộc tính Thủy đới Kim có ở tiêu đề Tân Biên. Nghĩa dưới tiêu đề Đào–Hồng được ghi theo phạm vi chung, chưa nhận là chứng cứ riêng biệt của mỗi sao.",
+        "favourableVi": "Ghi nhận nguồn chung nói về duyên cảm và chuyện vui; chưa dùng bản ghi nhận thay đoạn gốc để duyệt phát hành.",
+        "unfavourableVi": "Giữ nhánh mệnh–thân có Đào HOẶC Hồng và các điều kiện giới tính, hôn nhân, sát tinh; không đổi thành cần cả hai.",
+        "conditionsVi": "Phải đối chiếu đầy đủ tiểu mục gốc trước khi nhận các nhánh này. Không trộn với Riêu hay Hỷ.",
+        "disputesVi": "Tiêu đề chung và danh tính nguồn chưa giải xong; nội dung chỉ là bản nháp SOURCE_LIMITED.",
+        "limitationsVi": [
+          "Chỉ header thuộc tính được lưu nguyên văn; ghi nhận nghĩa là notes, không phải bản chép gốc.",
+          "Không che các nhánh nghiêm trọng chưa vật chất hóa: phải giữ điều kiện nữ mệnh và phạm vi các nhánh tổ hợp trong lần đối chiếu nguồn tiếp theo.",
+          "Không tạo ma trận cung, tổ hợp, tổng luận hoặc cho phép phát hành từ bản nháp.",
+          "Chưa có registered editorial review hoặc publication identity; nội dung WITHHELD.",
+          "Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED."
+        ],
+        "method": "SOURCE_VISIBLE_PRIVATE_PROPOSAL",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-five-proposal/1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "meaningEvidence": [
+        "T1-OBS"
+      ]
+    },
+    {
+      "recordId": "proposal.supporting-five.thien_hy",
+      "starId": "thien_hy",
+      "nameVi": "Thiên Hỷ",
+      "nameHan": "天喜",
+      "aliases": [],
+      "identity": {
+        "status": "PROFILE_CORRESPONDENCE",
+        "note": "Source-bound individual identity; no global parser alias or transfer to another star.",
+        "evidence": [
+          {
+            "source": "modern-zh-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "bdfce9fd6e967bb127ac13cff24bcad306882595ac1d81a4e1c460168c787ef2"
+          },
+          {
+            "source": "modern-vi-names.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5410392a888c179538c2e458ba50a81aee22235c844422bb8244747ed6d3152c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "note": "No formal traditional group or unconditional cát/sát classification established by these bounded passages."
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "t1-hy-joy.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "joy",
+          "labelVi": "Hoà nhã và chuyện đáng mừng",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "t1-hy-joy.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5"
+            }
+          ],
+          "confidence": "MEDIUM"
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "runtime_interactions",
+          "evidence": [
+            {
+              "source": "t1-hy-joy.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5"
+            }
+          ]
+        },
+        {
+          "kind": "temporal_interpretation",
+          "evidence": [
+            {
+              "source": "t1-hy-joy.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5"
+            }
+          ]
+        },
+        {
+          "kind": "whole_chart_synthesis",
+          "evidence": [
+            {
+              "source": "t1-hy-joy.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "9e1cc890cc942eb13beaf7af75e225c7dbe2eee9241bb6ea46ccc21c8cf8f0e5"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NOT_CANONICALLY_REGISTERED",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Thiên Hỷ là sao riêng; không phải tên mới của Hình và không nhận thay toàn bộ nghĩa Đào–Hồng.",
+        "favourableVi": "Theo phần Tân Biên được lưu, Thiên Hỷ biểu trưng nét hoà nhã và chuyện đáng mừng.",
+        "unfavourableVi": "Không tìm thấy hung luận trong tiểu mục ngắn đã khảo sát. Không tự mượn điều bất lợi của Diêu, Đào hay Hồng để lấp chỗ trống.",
+        "conditionsVi": "Bản nháp chỉ lấy mệnh đề chung được lưu. Các chủ đề khác chưa đưa vào nghĩa này.",
+        "disputesVi": [],
+        "limitationsVi": [
+          "Chỉ một mệnh đề thuận được lưu; không suy thành bảo đảm kết hôn, có con hoặc thành công.",
+          "Bản PDF làm việc chưa được xác thực là nguyên bản; hash PDF cũ chưa kiểm lại trong đợt này.",
+          "Chưa có registered editorial review hoặc publication identity; nội dung WITHHELD.",
+          "Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED."
+        ],
+        "method": "SOURCE_VISIBLE_PRIVATE_PROPOSAL",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-five-proposal/1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "meaningEvidence": [
+        "t1-hy-joy.txt"
+      ]
+    }
+  ]
+}
