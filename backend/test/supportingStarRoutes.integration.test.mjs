@@ -10,7 +10,7 @@ import http from 'node:http';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { LIBRARIES, deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';

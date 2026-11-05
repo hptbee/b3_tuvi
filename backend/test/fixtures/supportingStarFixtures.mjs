@@ -3,7 +3,7 @@
 // ids. Nothing here is written to the repository, and none of it is a review decision.
 import { GATES } from '../../src/knowledge/stars/starReleaseGates.js';
 import {
-    SUPPORTING_LIBRARY_ID, SUPPORTING_LIBRARY_SCHEMA, SUPPORTING_STAR_IDS, buildSupportingPublicContent, contentDigestOf
+    SUPPORTING_LIBRARY_ID, SUPPORTING_LIBRARY_SCHEMA, CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, buildSupportingPublicContent, contentDigestOf
 } from '../../src/knowledge/stars/supportingStarContent.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { serialize, syncSupportingLedger } from '../../scripts/buildStarRelease.mjs';

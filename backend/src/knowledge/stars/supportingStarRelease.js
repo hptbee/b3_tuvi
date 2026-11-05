@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import { getStarById } from '../../engine/starCatalog.js';
 import {
-    STAR_RELEASE_SCHEMA, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS,
+    STAR_RELEASE_SCHEMA, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, CANONICAL_SUPPORTING_STAR_IDS,
     canonicalJson, contentDigestOf, supportingPublicContentProblems
 } from './supportingStarContent.js';
 import { RELEASE_ARTIFACT_KEYS, RELEASE_POLICY, isPublicProvenance } from './starContent.js';
@@ -58,21 +58,21 @@ export function createSupportingStarReleaseRuntime(artifact) {
     if (valid) {
         const ids = artifact.stars.map((item) => item?.starId);
         // Duplicate ids are ambiguous: every duplicated star stays withheld.
-        for (const item of artifact.stars) if (SUPPORTING_STAR_IDS.includes(item?.starId) && ids.indexOf(item.starId) === ids.lastIndexOf(item.starId)) items.set(item.starId, item);
+        for (const item of artifact.stars) if (CANONICAL_SUPPORTING_STAR_IDS.includes(item?.starId) && ids.indexOf(item.starId) === ids.lastIndexOf(item.starId)) items.set(item.starId, item);
     }
-    const entries = new Map(SUPPORTING_STAR_IDS.map((starId) => {
+    const entries = new Map(CANONICAL_SUPPORTING_STAR_IDS.map((starId) => {
         const content = items.has(starId) ? verifiedContent(items.get(starId)) : null;
         const envelope = content
             ? { ...identity(starId), publication: { state: 'released', audience: 'public' }, content: { sections: content.sections, facts: content.facts }, contentVersion: SUPPORTING_CONTENT_VERSION, provenance: content.provenance }
             : { ...identity(starId), publication: { state: 'withheld', audience: 'public' } };
         return [starId, deepFreeze(envelope)];
     }));
-    const index = deepFreeze({ schema: SUPPORTING_INDEX_SCHEMA, stars: SUPPORTING_STAR_IDS.map((starId) => entries.get(starId)) });
+    const index = deepFreeze({ schema: SUPPORTING_INDEX_SCHEMA, stars: CANONICAL_SUPPORTING_STAR_IDS.map((starId) => entries.get(starId)) });
     return {
         artifactValid: valid,
         entry: (starId) => (typeof starId === 'string' && entries.has(starId) ? entries.get(starId) : null),
         index: () => index,
-        releasedStarIds: () => SUPPORTING_STAR_IDS.filter((starId) => entries.get(starId).publication.state === 'released')
+        releasedStarIds: () => CANONICAL_SUPPORTING_STAR_IDS.filter((starId) => entries.get(starId).publication.state === 'released')
     };
 }
 

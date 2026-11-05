@@ -7,17 +7,19 @@
  * `contentDigest` (sha256 of its canonical JSON, the V2 rule) is what a human reviewer approves. Unfavourable meanings,
  * conditions and disputes are part of the content and part of the digest: they can never be dropped silently.
  */
+import {SUPPORTING_ADDITION_IDS} from './supportingRegistrations.js';
 import { NON_FLAGGING_NOTE_KINDS, STAR_RELEASE_SCHEMA, canonicalJson, contentDigestOf, isSafeText as isV2SafeText } from './starContent.js';
 
 export { STAR_RELEASE_SCHEMA, canonicalJson, contentDigestOf };
 export const SUPPORTING_LIBRARY_ID = 'supporting-stars-v1';
 export const SUPPORTING_LIBRARY_SCHEMA = 'b3.supporting-star-library/1';
 export const SUPPORTING_CONTENT_VERSION = 'supporting-stars-v1';
-// Cohort (12) in canonical (index) order: the ten pilot stars, then ta_phu and huu_bat, whose evidence held (thien_khoi
-// and thien_viet are excluded). A single list: any later star is appended here and nowhere else. Engine catalog ids.
+// Frozen historical cohort (12) in original order: the ten pilot stars, then ta_phu and huu_bat, whose evidence held (thien_khoi
+// and thien_viet are excluded). Frozen historical IDs remain stable; canonical additions are listed separately.
 export const SUPPORTING_STAR_IDS = Object.freeze([
     'loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat'
 ]);
+export const CANONICAL_SUPPORTING_STAR_IDS = Object.freeze([...SUPPORTING_STAR_IDS, ...SUPPORTING_ADDITION_IDS]);
 // Fixed section order; `disputes` is the only optional section.
 export const SECTION_KEYS = Object.freeze(['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations']);
 export const SECTION_TITLES = Object.freeze({
@@ -172,7 +174,7 @@ export function supportingPublicContentProblems(content) {
 export const SUPPORTING_STAR_PROFILE = Object.freeze({
     libraryId: SUPPORTING_LIBRARY_ID,
     packetSchema: SUPPORTING_LIBRARY_SCHEMA,
-    starIds: SUPPORTING_STAR_IDS,
+    starIds: CANONICAL_SUPPORTING_STAR_IDS,
     buildPublicContent: buildSupportingPublicContent,
     publicContentProblems: supportingPublicContentProblems
 });

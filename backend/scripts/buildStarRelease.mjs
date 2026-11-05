@@ -18,11 +18,12 @@
 // append-only (scripts/release/check-star-ledger.mjs), and no longer consulted. A missing packet withholds every star of
 // that library (report, --write); --check and --sync-ledger fail on it. --check skips the supporting library only when
 // none of its files exists in the root. Run from backend/ or the repository root.
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONTENT_VERSION, LEGACY_STAR_RELEASE_SCHEMA, RELEASE_POLICY, STAR_IDS, STAR_LIBRARY_V2_ID, STAR_RELEASE_SCHEMA, publicProvenance, sha256Hex } from '../src/knowledge/stars/starContent.js';
-import { SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, CANONICAL_SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import { GATES, RELEASE_LEDGER_SCHEMA, parseStrictJson, starLibraryV2Evaluator, supportingStarEvaluator } from '../src/knowledge/stars/starReleaseGates.js';
 import { applyRecordRevisions, revisionFileNumber, revisionFilesProblem, revisionsDir } from '../src/knowledge/stars/recordRevisions.js';
 import {
@@ -61,7 +62,7 @@ export const LIBRARIES = Object.freeze({
         policy: LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: mainAiReleaseEvaluator, legacyEvaluator: starLibraryV2Evaluator
     }),
     supportingStarsV1: Object.freeze({
-        libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, reviewsDir: aiReviewsDir(SUPPORTING_LIBRARY_ID),
+        libraryId: SUPPORTING_LIBRARY_ID, contentVersion: SUPPORTING_CONTENT_VERSION, starIds: CANONICAL_SUPPORTING_STAR_IDS, paths: SUPPORTING_PATHS, reviewsDir: aiReviewsDir(SUPPORTING_LIBRARY_ID),
         // The same per-record revision convention; no revision file exists for this library yet.
         revisionsDir: revisionsDir(SUPPORTING_LIBRARY_ID),
         policy: SUPPORTING_LEDGER_POLICY, aiPolicy: AI_LEDGER_POLICY, evaluator: supportingAiReleaseEvaluator, legacyEvaluator: supportingStarEvaluator
@@ -145,9 +146,14 @@ export function effectivePacket(library, rawPacket, revisions = {}, reports = {}
  */
 export function readLibraryInputs(library, root = REPO_ROOT) {
     const rawPacket = readText(root, library.paths.packet);
+    let canonicalPacket = rawPacket;
+    if (library.libraryId === SUPPORTING_LIBRARY_ID) {
+        try { canonicalPacket = composeSupportingPacket(rawPacket, p => readText(root,p)); }
+        catch (error) { return {packet:'{}',rawPacket,revisions:{},revisionProblem:error.message,ledger:readText(root,library.paths.ledger),reviewers:readText(root,library.paths.reviewers),aiLedger:readText(root,library.paths.aiLedger),aiReviewers:readText(root,library.paths.aiReviewers),reports:readReports(library,root)}; }
+    }
     const reports = readReports(library, root);
     const revisions = readRevisions(library, root);
-    const { packet, revisionProblem } = effectivePacket(library, rawPacket, revisions, reports);
+    const { packet, revisionProblem } = effectivePacket(library, canonicalPacket, revisions, reports);
     return {
         packet, rawPacket, revisions, revisionProblem, ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
         aiLedger: readText(root, library.paths.aiLedger), aiReviewers: readText(root, library.paths.aiReviewers), reports
