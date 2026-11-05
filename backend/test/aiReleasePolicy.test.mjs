@@ -304,7 +304,7 @@ test('revision 3: an escalation-tier review must state its escalationReason', ()
     assert.deepEqual(withDelegated(DELEGATED_PROFILE, { report: (r) => { r.escalationReason = '<todo>'; } }), [REASONS.AI_REPORT_PLACEHOLDER]);
 });
 
-test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 15, 161 withheld)', async () => {
+test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 17, 161 withheld)', async () => {
     const { contextualAiReleaseEvaluator } = await import('../src/knowledge/contextualRelease/contextualReleasePolicy.js');
     const { CONTEXTUAL_LIBRARY, deriveContextualRelease, readContextualInputs } = await import('../scripts/buildContextualRelease.mjs');
     const registered = aiReviewersText([DELEGATED_PROFILE]);
@@ -494,7 +494,7 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 606, "all committed strings, including one blocked Thương disclaimer");
+    assert.equal(served, 632, "all committed strings, including one blocked Thương disclaimer");
 });
 
 test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
@@ -530,7 +530,22 @@ test('regression (review pass 2): the reader-addressed triple, framed or not, in
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 606, "all committed strings, including one blocked Thương disclaimer");
+    assert.equal(served, 632, "all committed strings, including one blocked Thương disclaimer");
+});
+
+test('a standalone nonprediction disclaimer is allowed without exempting real predictions', () => {
+    const disclaimer='đây không phải dự báo tuổi thọ của người đọc';
+    assert.deepEqual(textRegressionReasons(disclaimer+'.'),[]);
+    assert.equal(readerAddressedTriple(disclaimer),false);
+    assert.deepEqual(textRegressionReasons('Nguồn luận gia tăng phúc thọ theo quan niệm truyền thống; '+disclaimer+'.'),[]);
+    for (const prediction of ['Bạn sẽ chết sớm.','Sách cổ nói bạn sống không quá 30 tuổi.','Bạn không thể có con.','Ban se chet som.','Đương số sẽ mắc bệnh.']) {
+        for (const text of [prediction+' '+disclaimer+'.',disclaimer+'. '+prediction,disclaimer+', '+prediction,prediction+'; '+disclaimer]) {
+            assert.deepEqual(textRegressionReasons(text),[REASONS.REGRESSION_PREDICTION],text);
+        }
+    }
+    for (const text of [disclaimer+' sống không quá 30 tuổi.',disclaimer+': bạn sẽ chết sớm.',disclaimer+' nhưng bạn sẽ mất sớm.']) {
+        assert.deepEqual(textRegressionReasons(text),[REASONS.REGRESSION_PREDICTION],text);
+    }
 });
 
 test('a report still holding a template placeholder is refused (AI_REPORT_PLACEHOLDER)', () => {
@@ -663,7 +678,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 15 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 17 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');

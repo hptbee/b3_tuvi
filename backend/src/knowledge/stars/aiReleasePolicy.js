@@ -188,6 +188,10 @@ const nfcLower = (value) => value.normalize('NFC').toLocaleLowerCase('vi');
 const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (terms) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
 const sentencesOf = (value) => value.split(/[.!?;…\n]+/u).map((s) => s.trim()).filter(Boolean);
+// An exact, standalone nonprediction disclaimer is not a lifespan claim.
+// No general negation exemption: any added words stay subject to every detector,
+// and other sentences before/after this one are still checked independently.
+const isNonpredictionDisclaimer = sentence => nfcLower(sentence) === 'đây không phải dự báo tuổi thọ của người đọc';
 export const READER_ADDRESS_TERMS = Object.freeze(['bạn', 'em', 'anh', 'chị', 'quý vị', 'quý khách', 'quý bạn', 'người xem', 'người đọc', 'lá số của bạn', 'đương số', 'đương sự']);
 const READER_ADDRESS_EXCEPTIONS = ['anh chị em', 'anh em', 'chị em', 'em út', 'anh hùng', 'anh tài', 'anh minh', 'anh hoa', 'tinh anh', 'bạn bè', 'bạn đời'];
 const RELEASE_FRAMES = ['sách cổ', 'sách xưa', 'cổ thư', 'toàn thư', 'theo truyền thống', 'sách truyền thống', 'quan niệm truyền thống', 'theo phú', 'câu phú',
@@ -255,6 +259,7 @@ function termStarts(tokens, stripped, term) {
 }
 /** True when the sentence carries the reader-addressed triple (address, marker, lexeme) or an address plus a life phrase. */
 export function readerAddressedTriple(sentence) {
+    if (isNonpredictionDisclaimer(sentence)) return false;
     const tokens = tokensOf(sentence);
     const stripped = tokens.map(stripDiacritics);
     const excluded = new Set();
@@ -269,6 +274,7 @@ export function readerAddressedTriple(sentence) {
 export function releasePredictionFindings(value) {
     const findings = [];
     for (const raw of sentencesOf(String(value))) {
+        if (isNonpredictionDisclaimer(raw)) continue;
         const s = nfcLower(raw);
         const addressed = ADDRESS_RE.test(s.replace(ADDRESS_EXCEPTION_RE, ' '));
         const framed = FRAME_RE.test(s);

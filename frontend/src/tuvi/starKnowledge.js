@@ -39,7 +39,7 @@ export function mapPublicStarIdentity(star) {
 export const SUPPORTING_STARS = Object.freeze({
   loc_ton: 'Lộc Tồn', kinh_duong: 'Kình Dương', da_la: 'Đà La', hoa_tinh: 'Hỏa Tinh', linh_tinh: 'Linh Tinh',
   dia_khong: 'Địa Không', dia_kiep: 'Địa Kiếp', van_xuong: 'Văn Xương', van_khuc: 'Văn Khúc', thien_ma: 'Thiên Mã',
-  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', quoc_an: 'Quốc Ấn', thien_thuong: 'Thiên Thương', thien_su: 'Thiên Sứ'
+  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', quoc_an: 'Quốc Ấn', thien_thuong: 'Thiên Thương', thien_su: 'Thiên Sứ', thien_tru: 'Thiên Trù', thien_tho: 'Thiên Thọ'
 });
 // The two identity sets must stay disjoint by id and by name.
 if (Object.keys(SUPPORTING_STARS).some(id => Object.hasOwn(PUBLIC_STARS, id))
