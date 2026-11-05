@@ -1,0 +1,42 @@
+{
+  "schema": "b3.supporting-editorial-correction-proposal/1",
+  "starId": "thien_thuong",
+  "base": {
+    "recordId": "supporting-stars-v1.thien_thuong",
+    "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+    "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
+    "editorialVersion": "supporting-stars-c2.1"
+  },
+  "diagnostic": {
+    "classification": "NEGATED_DISCLAIMER_FALSE_POSITIVE",
+    "sentence": "Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem.",
+    "findings": [
+      {
+        "sentence": "Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem",
+        "kind": "READER_ADDRESSED_TRIPLE"
+      },
+      {
+        "sentence": "Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem",
+        "kind": "ADDRESS_WITH_TOPIC"
+      }
+    ],
+    "rule": "readerAddressedTriple: người xem + không + bệnh/tật/chết; personalPredictionHits ADDRESS_WITH_TOPIC"
+  },
+  "proposedEditorial": {
+    "unfavourableVi": "Giữ nguyên nét hư hao trong định nghĩa. Một câu nguồn khác ghi Thiên Thương thêm ác diệu, dùng điển cố Trọng Ni tuyệt lương và Đặng Thông vong. Đây là lời bất lợi có điều kiện của bản chép; lời luận truyền thống này không xác định sự kiện thực tế của một cá nhân."
+  },
+  "proposedContentDigest": "a3951a7dbdacefbddf20f7a252180aae0380e244989781ae10cf1885070b9360",
+  "proposedRegressionReasons": [],
+  "canonicalApplied": false,
+  "canonicalContentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+  "sourceAndOtherEditorialFields": "UNCHANGED",
+  "registeredReview": "NOT_PERFORMED",
+  "releasePermission": "NONE",
+  "publication": "WITHHELD",
+  "blockers": [
+    "GENUINE_REGISTERED_BASE_REVIEW_REQUIRED",
+    "EXISTING_REVISION_PATCH_HAS_NO_SUPPORTING_UNFAVOURABLE_SECTION",
+    "EXISTING_REVISION_CITATION_ID_GRAMMAR_REJECTS_C2_IDS"
+  ],
+  "nextAction": "Obtain a genuine registered review of the exact base, then add narrowly reviewed supporting-section revision support and existing hyphenated C2 citation IDs within the existing lifecycle; apply a new editorial version/digest and request fresh eligible review. No fabricated report or detector exemption."
+}
