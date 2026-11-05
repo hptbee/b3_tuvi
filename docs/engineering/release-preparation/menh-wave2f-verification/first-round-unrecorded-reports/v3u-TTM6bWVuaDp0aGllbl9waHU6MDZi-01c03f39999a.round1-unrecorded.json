@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
+  "reviewedDigest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:00:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "span": "nghĩa là Thiên Phủ thủ Mệnh",
+          "issue": "The clause on J2:237 does not itself name Thiên Phủ; the subject is supplied from the section context (J2:236 heading, J2:237 opening). This is a supported reading of the section, not an invention."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "span": "Đoạn văn xuôi cũng ghi người sinh năm Kỷ có Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi là quý cách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì ưa dối trá.",
+          "issue": "On J2:237 the clause 羊陀火鈴會合好詐 precedes and is independent of 命坐寅午戌亥卯未，六己生人貴格; the notice reverses the order and joins them with a semicolon, which could be read as scoping the malefic clause to the Kỷ case. Both statements are otherwise rendered accurately and are only disclosure, not the served reading."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "span": "bảng của mục Liêm Trinh cũng ghi Liêm Trinh ở Thìn, Tuất cùng Thiên Phủ, người sinh năm Giáp, Canh là cách tài quan",
+          "issue": "J2:224 also grades the seat 利益; the omission does not change the favourable polarity of the disclosed peer."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi",
+          "span": "Lời này chỉ được đưa ra như một kết luận trên lá số nam có Mệnh ở Hợi, Mão hoặc Dậu",
+          "issue": "The male / Hợi-Mão-Dậu limitation is a disclosed serving restriction caused by live opposite-polarity peers (Thìn: J2:242, J2:224; Mùi: J2:243; female: J2:237 女命 prose and J2:248), not an invented astrological condition. The three source-stated conditions (Thiên Phủ in Mệnh; Mệnh at Hợi, Mão, Mùi, Thìn, Dậu; birth stem Giáp or Canh) are kept exactly and match the encoded condition (branch ids 12, 4, 8, 5, 10)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "span": "Các lời ấy ngược chiều với lời trên trên lá số nữ",
+          "issue": "The doubled 'trên trên' is awkward and briefly ambiguous; meaning is recoverable from context."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "span": "Đoạn văn xuôi viết cho nữ mệnh: thanh bạch, khéo léo, vượng phu ích tử; bài phú cho nữ mệnh viết: thêm Tử Vi chiếu từ tam hợp thì được vua phong tặng.",
+          "issue": "The female disclosure gives the favourable lines that make female charts contested but does not mention the female verse's unfavourable line (J2:249 火鈴羊陀來沖會…) or the rest of the female prose (遇紫微左右同垣極美). Neither is a recorded relation of this unit and the clause is withheld as a conclusion on female charts, so this is not a gap in the dispute disclosure."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "span": "ở Thìn lời trên không được đưa ra như một kết luận",
+          "issue": "The Rule E co-host Liêm Trinh Mệnh peers (R5) at Thìn are not individually described; the Thìn case is already withheld as a conclusion and the J2:224 Liêm Trinh row is disclosed, which is consistent with the serving rule not to quote unreleased peers."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Independent review of M3:menh:thien_phu:06b. The Hán-Việt quotation and Vietnamese rendering of 如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終 are faithful; the three source-stated conditions are kept exactly with no invented operand; the unfavourable polarity (không quý, trước lớn sau nhỏ, có đầu không có cuối) is kept at source strength, with a Rule G caution that does not weaken it. Opposite-polarity peers at Thìn (J2:242, J2:224), Mùi (J2:243) and on female charts (J2:237 女命, J2:248) are disclosed neutrally and the clause is withheld as a conclusion there; the same-sentence earlier half and other unresolved favourable and unfavourable lines are disclosed without netting. Attribution is correct and source authentication and rights stay UNRESOLVED. Only LOW and INFO findings (a reordered juxtaposition of two J2:237 clauses in the relation notice, an awkward 'trên trên', minor omissions in disclosure summaries). Approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDU",
+  "reviewedDigest": "d6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:00:52Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "sourceExplanationVi",
+          "summary": "The seat-table summary says the table lists Kỷ-born natives as tài quan cách with Tử Vi at Dần/Thân and with Vũ Khúc at Tý/Ngọ. That is accurate, since Kỷ is in both stem lists (丁己 and 丁己癸). It leaves out the other stems and the Tý/Ngọ qualifier 為福. The text says the reading rests only on the prose clause, so nothing is misattributed."
+        },
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "summary": "Some co-host and peer paraphrases are shortened: the Tử Vi clause leaves out 亦清閑僧道; the Liêm Trinh verse leaves out 平生何以得從容; the female verse's 多蹇昧 becomes only 'nhiều trắc trở', dropping 昧; 博學機變 becomes 'học rộng'. The adverse sense and the polarity are kept in every case, and nothing is invented."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi",
+          "summary": "All three source conditions are kept exactly: Thiên Phủ in Mệnh, the six listed branches, and a Kỷ year stem. Nothing about sex, brightness or Tứ Hóa is added to the unit's own condition, and exclusionVi states this correctly. I checked the Kỷ-year geometry (Lộc Tồn at Ngọ, Kình Dương at Mùi, Đà La at Tị): Hợi, Mão and Mùi always have Kình Dương or Đà La in the zone, so the claim that the reading is always contested there is correct."
+        },
+        {
+          "severity": "LOW",
+          "field": "conditionVi",
+          "summary": "'khi Mệnh ở Ngọ (đồng cung Vũ Khúc) cũng vậy' follows the Kình/Đà sentence and could be read as the same cause. Neither sát is in the Ngọ zone; the cause is the co-host Vũ Khúc adverse clause, which only the parenthetical hints at. Vũ Khúc at Ngọ is often graded vượng, so that clause's 陷地 operand is fail-closed (UNRESOLVED) there rather than evidently met. The result is conservative and does not overstate the unit."
+        },
+        {
+          "severity": "INFO",
+          "field": "conditionVi",
+          "summary": "'trên thực tế lời này chỉ được đưa ra trên lá số nữ' is an engine-derived applicability statement hedged by 'mọi trường hợp đã xét'. It does not attribute a sex condition to the source, but it cannot be verified from this bundle."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "summary": "貴格 is rendered as 'quý cách', 'lời tốt': favourable, not amplified, and qualified in cautionVi. The adverse peers keep their full strength: 好詐, 奸詐多勞碌, 空劫同垣不為佳 / 只宜空門, 六親相背子難招 / 只好空門為尼, 孤君, 下局破家敗祖, 縱有財官也不美. The kin and fertility content is not euphemised (OD-INTERP-02)."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "summary": "The Hán-Việt rendering of 命坐寅午戌亥卯未，六己生人貴格 and its gloss are accurate. 'lục Kỷ' is correctly explained as every Kỷ year. Classical terms are kept (quý cách, hiếu trá, cô quân, hạ cục, tài quan, vượng phu ích tử, miếu vượng). The tone is neutral and natural."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "field": "relationNoticeVi",
+          "summary": "The favourable female sibling clause in the same prose, 遇紫微左右同垣極美，作命婦論, is not mentioned. It bears on exactly the female Dần (Tử Vi with Tả/Hữu) charts where this unit can apply. The favourable verse lines (附鳳攀龍上九重, 金冠霞佩受皇封) are not mentioned either. The notice says other conditional readings are judged separately and are not displaced, so this is a disclosure gap, not a misstatement."
+        },
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "summary": "The DSP-58 question (whether the male-verse 空劫 clause binds every chart) is stated neutrally as undecided and handled fail-closed. The precedence between the opposite readings is also said to be unstated in the source. Reading 空 in 空劫 as Địa Không only is not shown as an interpretive choice; this is minor."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "cautionVi",
+          "summary": "cautionVi explicitly frames quý cách as traditional and symbolic, with no stated rank or degree, and denies any certain prediction about the reader. The fertility and kin symbolism (子難招, 六親相背) is attributed to the verse and is not presented as fact."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "attributionVi",
+          "summary": "Attribution is to Toàn Thư (iztro transcription), quyển 2, the Thiên Phủ opening prose, and matches the J2-237 citation. Source quotation is limited to the short clause; the rest is paraphrase. The disclosure states that the transcription has not been checked against the original print. Source authentication and rights stay UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The Vietnamese text faithfully renders J2:237 命坐寅午戌亥卯未，六己生人貴格. It keeps its three source conditions exactly and adds none, and keeps its favourable polarity with a symbolic, non-predictive caution. It discloses the opposite readings neutrally and at full strength: the prose 羊陀火鈴會合好詐, both sexes' counter-verses, the undecided DSP-58 scope of 空劫, and the adverse co-host clauses of Tử Vi, Vũ Khúc and Liêm Trinh. It does not net them and does not claim authentication or rights. Only LOW/INFO findings: some peer paraphrases are shortened, the reason for the Ngọ case is worded ambiguously, and a favourable female sibling clause (遇紫微左右同垣極美) is not disclosed.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
