@@ -3,8 +3,8 @@
 Started from main `674313a2c6fb73733ffe709b09a4a7d65ba60940` (13 supporting
 records). **Serialized integration base:** Agent 2 PR [#384](https://github.com/hptbee/b3_tuvi/pull/384),
 commit `b3866a865370b570284564ef9075a434e118c036`, including freeze correction
-[#382](https://github.com/hptbee/b3_tuvi/pull/382). Merge those prerequisites before
-retargeting this PR to main. No competing registration or overwrite of Agent 2
+[#382](https://github.com/hptbee/b3_tuvi/pull/382). Both prerequisites are now merged;
+this PR targets main and reconciles `57e5f06a` after #383/#384/#386. No competing registration or overwrite of Agent 2
 sources, records, review artifacts or cohort documents is proposed.
 
 ## What is registered
