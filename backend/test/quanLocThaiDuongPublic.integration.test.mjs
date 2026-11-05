@@ -40,11 +40,10 @@ test('all seven Quan Lộc batch-1 units are withheld: thai_duong:1 pending re-r
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
  for(const id of [UNIT,'P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
- // The only decision on file is the approval of the OLD digest: it stays as history and never transfers to the revised text.
+ // The stale approval of the pre-revision digest was removed from this unmerged branch: no decision is on file for the revised digest.
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8')),entry=ledger.entries.find(e=>e.starId===tokenOf(UNIT));
  assert.equal(entry.contentDigest,record.contentDigest);
- assert.equal(entry.aiVerification.length,1);
- assert.notEqual(entry.aiVerification[0].reviewedDigest,record.contentDigest);
+ assert.equal(entry.aiVerification.length,0);
  assert.deepEqual(Object.keys(art.candidates.find(c=>c.candidateId===tokenOf(UNIT))).sort(),['candidateId','publication'],'a withheld candidate carries no public content');
 });
 
