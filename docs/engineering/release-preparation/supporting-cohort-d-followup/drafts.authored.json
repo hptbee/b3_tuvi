@@ -1,0 +1,419 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thai_tue",
+    "quan_phu_f9",
+    "thieu_am"
+  ],
+  "publicationIdentity": null,
+  "preparationDisposition": "BLOCKED_EXACT_LOCAL_REVIEW_EVIDENCE_REQUIRED",
+  "records": [
+    {
+      "recordId": "proposal.supporting-cohort-d-followup.thai_tue",
+      "starId": "thai_tue",
+      "nameVi": "Thái Tuế",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Explicit Vietnamese natal-ring identity. No Han or annual-spirit alias asserted."
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {},
+      "sourceEvidence": {
+        "kind": "REMOTE_SOURCE_LOCATOR_PENDING_LOCAL_REVIEW_CAPTURE",
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+        "section": "3.58",
+        "pdfPage1Based": 47,
+        "webParserLinesInclusive": [
+          1431,
+          1443
+        ],
+        "localSourcePath": null,
+        "sourceLfSha256": null,
+        "pdfBytesIndependentlyRehashed": false,
+        "imageVerification": "NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 0,
+        "direction": "FORWARD_BOTH_SEXES"
+      },
+      "themes": [
+        {
+          "key": "adverse_character",
+          "labelVi": "Mặt tính cách bất lợi trong nguồn",
+          "polarity": "unfavourable",
+          "conditional": false
+        },
+        {
+          "key": "reasoning_description",
+          "labelVi": "Xét đoán, lý luận theo nguồn",
+          "polarity": "neutral",
+          "conditional": false
+        },
+        {
+          "key": "favourable_under_good_stars",
+          "labelVi": "Lời nói và phú quý trong điều kiện sao tốt",
+          "polarity": "favourable",
+          "conditional": true
+        },
+        {
+          "key": "adverse_under_source_dependencies",
+          "labelVi": "Tổn hại và giảm phúc thọ trong điều kiện nguồn nêu",
+          "polarity": "unfavourable",
+          "conditional": true
+        }
+      ],
+      "conditions": [
+        {
+          "key": "good_bright_stars",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "nhiều sao sáng sủa tốt đẹp"
+          ],
+          "binding": "UNRESOLVED_NAMED_SET"
+        },
+        {
+          "key": "xuong_khuc_khoi_viet",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Xương",
+            "Khúc",
+            "Khôi",
+            "Việt"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION"
+        },
+        {
+          "key": "da_ky",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Đà",
+            "Kỵ"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION"
+        },
+        {
+          "key": "sat_tinh",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Sát tinh"
+          ],
+          "binding": "UNRESOLVED_NAMED_SET"
+        },
+        {
+          "key": "menh_tue_cai",
+          "kind": "SOURCE_PROSE_ONLY_CONTEXTUAL",
+          "palaceToken": "Mệnh",
+          "sourceTokens": [
+            "Tuế",
+            "Cái"
+          ],
+          "relation": "tọa thủ đồng cung"
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [],
+      "gaps": [
+        "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+        "SOURCE_SPAN_HASH_UNAVAILABLE",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Mục riêng Thái Tuế trong bản Tân Biên ghi cả lời bất lợi về tính cách, khả năng xét đoán và các điều kiện thuận hoặc nghịch. Chỉ xét sao natal của vòng năm sinh.",
+        "favourableVi": "Nguồn nêu khả năng xét đoán, lý luận. Khi gặp nhiều sao sáng sủa, tốt đẹp, lời nói được luận là đanh thép, hùng hồn, gắn với phú quý và uy quyền. Trường hợp gặp Xương, Khúc, Khôi, Việt được gọi là bộ Văn tinh, có lợi về làm ăn, học hành, thi cử và cầu công danh.",
+        "unfavourableVi": "Nguồn nêu nét khinh người, lạnh lùng, ít giao thiệp và ít cảm tình. Với Đà, Kỵ, sách luận ngăn trở, rắc rối, tổn hại công danh, quyền thế, tài lộc, cùng thị phi, kiện cáo, tranh chấp, giam cầm, bệnh tật và tang thương. Khi gặp Sát tinh, lời luận nêu chiết giảm phúc thọ, tổn hại công danh, quyền thế, tài lộc; gây nhiều sự chẳng lành, với thị phi, kiện cáo, tù tội, bệnh tật, tai nạn và tang thương; đây là lời theo truyền thống, không phải căn cứ định lượng phúc thọ hoặc xác định sự kiện riêng.",
+        "conditionsVi": "Giữ riêng từng điều kiện của nguồn, không dựng tập sao tốt/xấu hoặc tự quy dấu phẩy thành AND/OR. Câu Tuế, Cái cùng tọa tại Mệnh nói về lối ăn nói kiêu kỳ có phạm vi cung riêng, không phải nghĩa chung vô điều kiện.",
+        "limitationsVi": [
+          "Không chuyển lời natal sang Thái Tuế của năm xem hoặc dùng một vị trí tính toán để suy ra dự đoán.",
+          "Đây là bản biên soạn theo locator đã đọc, chưa có bản trích địa phương đầy đủ và hash nguồn đủ để tạo bundle review canonical.",
+          "Xác thực lịch sử, ảnh nguồn, quyền và editorial review chưa được hoàn tất."
+        ],
+        "method": "source_visible_original_vietnamese_draft",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d-followup.1"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-cohort-d-followup.quan_phu_f9",
+      "starId": "quan_phu_f9",
+      "nameVi": "Quan Phù",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Explicit Vietnamese natal-ring identity. No Han or annual-spirit alias asserted."
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {},
+      "sourceEvidence": {
+        "kind": "REMOTE_SOURCE_LOCATOR_PENDING_LOCAL_REVIEW_CAPTURE",
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+        "section": "3.60",
+        "pdfPage1Based": 47,
+        "webParserLinesInclusive": [
+          1452,
+          1461
+        ],
+        "localSourcePath": null,
+        "sourceLfSha256": null,
+        "pdfBytesIndependentlyRehashed": false,
+        "imageVerification": "NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 4,
+        "direction": "FORWARD_BOTH_SEXES"
+      },
+      "themes": [
+        {
+          "key": "reasoning_support",
+          "labelVi": "Xét đoán, lý luận và giúp đỡ",
+          "polarity": "favourable",
+          "conditional": false
+        },
+        {
+          "key": "legal_dispute_scope",
+          "labelVi": "Thị phi, kiện cáo và pháp luật",
+          "polarity": "unfavourable",
+          "conditional": false
+        },
+        {
+          "key": "conditional_amplification",
+          "labelVi": "Tăng mặt tốt hoặc xấu theo điều kiện nguồn",
+          "polarity": "neutral",
+          "conditional": true
+        }
+      ],
+      "conditions": [
+        {
+          "key": "source_good_bad_stars",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "sao tốt đẹp",
+            "sao xấu xa"
+          ],
+          "binding": "UNRESOLVED_NAMED_SETS"
+        },
+        {
+          "key": "xuong_khuc_tue",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Xương",
+            "Khúc",
+            "Tuế"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION"
+        },
+        {
+          "key": "liem_tang_ho",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Liêm",
+            "Tang",
+            "Hổ"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION"
+        },
+        {
+          "key": "tue_da_ky",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Tuế",
+            "Đà",
+            "Kỵ"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION"
+        }
+      ],
+      "disputedReadings": [
+        {
+          "key": "quan_phu_phu_roster_identity",
+          "kind": "SOURCE_IDENTITY_SCOPE",
+          "affects": [],
+          "note": "T1 later repeats Quan Phù in the Bác Sĩ roster. Do not merge the Thái Tuế-ring quan_phu_f9 with catalog Quan Phủ quan_phu_1ee7."
+        }
+      ],
+      "excludedScopes": [],
+      "gaps": [
+        "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+        "SOURCE_SPAN_HASH_UNAVAILABLE",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Mục Quan Phù thuộc vòng natal Thái Tuế trong Tân Biên mô tả xét đoán, lý luận, giúp đỡ, đồng thời liên hệ thị phi, kiện cáo và công việc pháp luật. Giữ riêng sao này với Quan Phủ của vòng khác.",
+        "favourableVi": "Nguồn nêu việc hay giúp đỡ và luận rằng gặp sao tốt đẹp thì tăng mặt tốt. Trường hợp Xương, Khúc, Tuế được nêu là có lợi cho công việc liên quan đến pháp luật.",
+        "unfavourableVi": "Nguồn cũng nêu thị phi, kiện cáo và việc gặp sao xấu làm tăng mặt xấu. Với Liêm, Tang, Hổ, sách luận tổn hại công danh, quyền thế, tai họa khủng khiếp, bệnh tật, tai nạn, tang thương, thị phi, kiện cáo và tù tội. Với Tuế, Đà, Kỵ, lời luận nêu tổn hại công danh, quyền thế, ngăn trở và rắc rối mọi việc, cùng thị phi, kiện cáo và giam cầm; tất cả phải giữ nguyên điều kiện, không biến thành kết quả chắc chắn.",
+        "conditionsVi": "Các nhóm sao và điều kiện tốt/xấu là lời nguồn, chưa thành tập sao hay mệnh đề Boolean được áp tự động. Không chuyển câu của một nhóm sang nhóm khác.",
+        "disputesVi": "Tên Quan Phù được lặp lại trong một danh sách Bác Sĩ của bản làm việc. Hai catalog identity và hai vòng phải giữ riêng, không sửa lịch sử hoặc nhận làm alias.",
+        "limitationsVi": [
+          "Chỉ giữ chủ thể Quan Phù của vòng natal; không áp sang Quan Phủ hoặc các Quan Phù lưu niên.",
+          "Chưa có capture nguồn đầy đủ và hash đủ cho canonical review bundle; bản này mới ở mức AUTHORED.",
+          "Không có xác thực nguồn, quyền hay editorial approval được ghi nhận."
+        ],
+        "method": "source_visible_original_vietnamese_draft",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d-followup.1"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-cohort-d-followup.thieu_am",
+      "starId": "thieu_am",
+      "nameVi": "Thiếu Âm",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "namespace": "STAR_CATALOG",
+        "note": "Explicit Vietnamese natal-ring identity. No Han or annual-spirit alias asserted."
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {},
+      "sourceEvidence": {
+        "kind": "REMOTE_SOURCE_LOCATOR_PENDING_LOCAL_REVIEW_CAPTURE",
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+        "section": "3.59",
+        "pdfPage1Based": 47,
+        "webParserLinesInclusive": [
+          1449,
+          1451
+        ],
+        "localSourcePath": null,
+        "sourceLfSha256": null,
+        "pdfBytesIndependentlyRehashed": false,
+        "imageVerification": "NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 3,
+        "direction": "FORWARD_BOTH_SEXES"
+      },
+      "themes": [
+        {
+          "key": "favourable_khoa_condition",
+          "labelVi": "Cứu giải, phúc thọ trong điều kiện Khoa của nguồn",
+          "polarity": "favourable",
+          "conditional": true
+        }
+      ],
+      "conditions": [
+        {
+          "key": "khoa_same_or_opposite",
+          "kind": "SOURCE_PROSE_ONLY",
+          "subjectAlternative": [
+            "Thiếu Dương",
+            "Thiếu Âm"
+          ],
+          "subjectConnective": "SOURCE_EXPLICIT_OR",
+          "sourceTokens": [
+            "Khoa"
+          ],
+          "relations": [
+            "đồng cung",
+            "xung chiếu"
+          ],
+          "relationConnective": "SOURCE_EXPLICIT_OR",
+          "schoolBinding": "UNRESOLVED_TRANSFORMATION_PROFILE",
+          "operandBinding": "NOT_EXECUTABLE"
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "SHARED_GENERAL_CORE_NOT_ALLOCATED",
+          "parserLines": [
+            1444,
+            1446
+          ]
+        },
+        {
+          "kind": "NHAT_BRIGHT_CLAUSE_BELONGS_TO_THIEU_DUONG_ONLY",
+          "parserLines": [
+            1447,
+            1448
+          ]
+        }
+      ],
+      "gaps": [
+        "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+        "SOURCE_SPAN_HASH_UNAVAILABLE",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Hồ sơ Thiếu Âm chỉ ghi câu có chủ thể lựa chọn Thiếu Dương hay Thiếu Âm khi gặp Khoa, không nhận toàn bộ lời chung của tiêu đề đôi.",
+        "favourableVi": "Với Khoa đồng cung hoặc xung chiếu như nguồn nêu, sách luận gia tăng phúc thọ, cứu khổ phò nguy và giải trừ bệnh tật, tai họa theo quan niệm truyền thống. Không đổi hai lựa chọn thành yêu cầu đồng thời.",
+        "unfavourableVi": "Câu lựa chọn này không nêu mặt bất lợi; không suy rằng thiếu Khoa thì phát sinh tai họa.",
+        "conditionsVi": "Chủ thể là Thiếu Dương hoặc Thiếu Âm, quan hệ với Khoa là đồng cung hoặc xung chiếu. Không nhận điều kiện Nhật sáng sủa vốn chỉ nêu riêng Thiếu Dương; chưa có school binding hay quyền thực thi chuyển hóa Khoa.",
+        "limitationsVi": [
+          "Không lấy phần mô tả chung của cặp làm nghĩa riêng nếu chưa có căn cứ quy thuộc.",
+          "Locator đã xác định nhưng chưa có đầy đủ local capture/hash cho review bundle canonical; không phải một InterpretationUnit được thực thi.",
+          "Không có chẩn đoán, bảo đảm khỏi bệnh, source authentication, rights clearance hoặc editorial approval."
+        ],
+        "method": "source_visible_original_vietnamese_draft",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d-followup.1"
+      }
+    }
+  ]
+}
