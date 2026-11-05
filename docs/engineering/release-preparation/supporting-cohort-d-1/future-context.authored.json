@@ -1,0 +1,157 @@
+{
+  "schema": "b3.supporting-private-source-locators/1",
+  "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "records": [
+    {
+      "id": "D-THIEU-KHOA",
+      "stars": [
+        "thieu_duong",
+        "thieu_am"
+      ],
+      "section": "3.59",
+      "page": 47,
+      "lines": [
+        1449,
+        1451
+      ],
+      "subjectAlternative": "SOURCE_EXPLICIT_OR",
+      "sourceTokens": [
+        "Khoa"
+      ],
+      "relationAlternative": [
+        "đồng cung",
+        "xung chiếu"
+      ],
+      "relationConnective": "SOURCE_EXPLICIT_OR",
+      "schoolBinding": "UNRESOLVED_TRANSFORMATION_PROFILE",
+      "meaningScope": "SOURCE_CONDITIONAL_CLAUSE_ONLY",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D-TUE-MENH-CAI",
+      "stars": [
+        "thai_tue"
+      ],
+      "section": "3.58",
+      "page": 47,
+      "lines": [
+        1443,
+        1443
+      ],
+      "palaceToken": "Mệnh",
+      "sourceTokens": [
+        "Tuế",
+        "Cái"
+      ],
+      "relation": "tọa thủ đồng cung",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D-PHA-MENH-THAN",
+      "stars": [
+        "tue_pha"
+      ],
+      "section": "3.62",
+      "page": 48,
+      "lines": [
+        1467,
+        1467
+      ],
+      "palaceToken": "Mệnh",
+      "bodyToken": "Thân",
+      "bodyIsNotFunctionalPalace": true,
+      "connective": "UNRESOLVED_SOURCE_PUNCTUATION",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D-DIEU-TANG-HINH",
+      "stars": [
+        "dieu_khach"
+      ],
+      "section": "3.64",
+      "page": 48,
+      "lines": [
+        1476,
+        1477
+      ],
+      "sourceTokens": [
+        "Tang",
+        "Hình"
+      ],
+      "meaningScope": "UNRESOLVED_TEXTUAL_NEGATION",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D-QUAN-CONDITIONS",
+      "stars": [
+        "quan_phu_f9"
+      ],
+      "section": "3.60",
+      "page": 47,
+      "lines": [
+        1455,
+        1461
+      ],
+      "sourceTokens": [
+        "sao tốt đẹp",
+        "sao xấu xa",
+        "Xương",
+        "Khúc",
+        "Tuế",
+        "Liêm",
+        "Tang",
+        "Hổ",
+        "Đà",
+        "Kỵ"
+      ],
+      "meaningScope": "CONDITIONALITIES_NOT_GENERIC_COMPOSITE",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "D-TU-DUC",
+      "stars": [
+        "long_duc",
+        "phuc_duc"
+      ],
+      "section": "3.63",
+      "page": 48,
+      "lines": [
+        1471,
+        1472
+      ],
+      "sourceTokens": [
+        "Thiên Đức",
+        "Nguyệt Đức",
+        "Đào",
+        "Hồng"
+      ],
+      "meaningScope": "SOURCE_GROUP_FORMATION_REFERENCE_P3_DEFERRED",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "notice": "Source references only. No new evaluator, annual rule, brightness profile or P2/P3 applicability/publication authority."
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "b3.supporting-star-source-boundaries/1",
+  "records": [
+    {
+      "starId": "tu_phu",
+      "nameVi": "Tử Phù",
+      "nameHan": null,
+      "aliases": [],
+      "namespace": "STAR_CATALOG_NOT_FUNCTIONAL_PALACE",
+      "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+      "generalMeaning": null,
+      "generalSource": {
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "section": "3.61",
+        "pdfPage1Based": 47,
+        "webParserLinesInclusive": [
+          1462,
+          1463
+        ],
+        "localCapture": null,
+        "lfSha256": null
+      },
+      "placement": {
+        "status": "PLACEMENT_VERIFIED_T1_NATAL",
+        "origin": "NATAL",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 5,
+        "direction": "FORWARD_BOTH_SEXES",
+        "sourcePath": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+        "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8"
+      },
+      "disposition": "SOURCE_LIMITED",
+      "blocker": "SHARED_TU_TRUC_GENERAL_SUBJECT",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "truc_phu",
+      "nameVi": "Trực Phù",
+      "nameHan": null,
+      "aliases": [],
+      "namespace": "STAR_CATALOG_NOT_FUNCTIONAL_PALACE",
+      "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+      "generalMeaning": null,
+      "generalSource": {
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "section": "3.61",
+        "pdfPage1Based": 47,
+        "webParserLinesInclusive": [
+          1462,
+          1463
+        ],
+        "localCapture": null,
+        "lfSha256": null
+      },
+      "placement": {
+        "status": "PLACEMENT_VERIFIED_T1_NATAL",
+        "origin": "NATAL",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 11,
+        "direction": "FORWARD_BOTH_SEXES",
+        "sourcePath": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+        "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8"
+      },
+      "disposition": "SOURCE_LIMITED",
+      "blocker": "SHARED_TU_TRUC_GENERAL_SUBJECT",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "long_duc",
+      "nameVi": "Long Đức",
+      "nameHan": null,
+      "aliases": [],
+      "namespace": "STAR_CATALOG_NOT_FUNCTIONAL_PALACE",
+      "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+      "generalMeaning": null,
+      "generalSource": {
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "section": "3.63",
+        "pdfPage1Based": 48,
+        "webParserLinesInclusive": [
+          1468,
+          1472
+        ],
+        "localCapture": null,
+        "lfSha256": null
+      },
+      "placement": {
+        "status": "PLACEMENT_VERIFIED_T1_NATAL",
+        "origin": "NATAL",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 7,
+        "direction": "FORWARD_BOTH_SEXES",
+        "sourcePath": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+        "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8"
+      },
+      "disposition": "SOURCE_LIMITED",
+      "blocker": "SHARED_LONG_PHUC_GENERAL_AND_TU_DUC_SCOPE",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "phuc_duc",
+      "nameVi": "Phúc Đức",
+      "nameHan": null,
+      "aliases": [],
+      "namespace": "STAR_CATALOG_NOT_FUNCTIONAL_PALACE",
+      "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+      "generalMeaning": null,
+      "generalSource": {
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "section": "3.63",
+        "pdfPage1Based": 48,
+        "webParserLinesInclusive": [
+          1468,
+          1472
+        ],
+        "localCapture": null,
+        "lfSha256": null
+      },
+      "placement": {
+        "status": "PLACEMENT_VERIFIED_T1_NATAL",
+        "origin": "NATAL",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "offset": 9,
+        "direction": "FORWARD_BOTH_SEXES",
+        "sourcePath": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+        "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8"
+      },
+      "disposition": "SOURCE_LIMITED",
+      "blocker": "SHARED_LONG_PHUC_GENERAL_AND_TU_DUC_SCOPE",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    }
+  ],
+  "limitations": [
+    "Phúc Đức is a distinct star, not the palace or another Đức star.",
+    "Tử/Trực shared adversity is not independently allocated.",
+    "The Long/Phúc Tứ Đức condition remains restricted to its named source grouping."
+  ]
+}
