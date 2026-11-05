@@ -1,0 +1,76 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal-handoff/1",
+  "cohort": [
+    "dai_hao",
+    "tieu_hao",
+    "tang_mon",
+    "bach_ho"
+  ],
+  "records": [
+    {
+      "starId": "dai_hao",
+      "proposalId": "proposal.supporting-hao-tang-bach.dai_hao",
+      "contentDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845",
+      "sourceRevision": "908b4f5525d3048941cec9f6cf479cfea148e3accebb9769f1ffee82bb4791fb",
+      "editorialVersion": "supporting-hao-tang-bach.1",
+      "placement": "SOURCE_PROFILE_AUDITED_REUSED_F01",
+      "source": "SOURCE_LOCATED",
+      "authoring": "AUTHORED",
+      "meaning": "BOUNDED_SOURCE_READY",
+      "technicalVerification": "PROPOSAL_INTEGRITY_ONLY",
+      "publicationIdentity": null,
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "tieu_hao",
+      "proposalId": "proposal.supporting-hao-tang-bach.tieu_hao",
+      "contentDigest": "28583c54e7e54ecd1d9c02e5e9696aa065b14ee3dae5f004f42816fd9ecec2a7",
+      "sourceRevision": "2c66dbeab729ee4cd6cdd5e9314ae43143c0079d5cdd5fa8c7544bf41ec9cb81",
+      "editorialVersion": "supporting-hao-tang-bach.1",
+      "placement": "SOURCE_PROFILE_AUDITED_REUSED_F01",
+      "source": "SOURCE_LOCATED",
+      "authoring": "AUTHORED",
+      "meaning": "SOURCE_LIMITED",
+      "technicalVerification": "PROPOSAL_INTEGRITY_ONLY",
+      "publicationIdentity": null,
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "blockedRecords": [
+    {
+      "starId": "tang_mon",
+      "placement": "SOURCE_PROFILE_AUDITED_REUSED_F01",
+      "source": "SOURCE_LOCATED_ELEMENT_ONLY",
+      "meaning": "SOURCE_LIMITED",
+      "generalMeaning": null,
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+      "nextEvidence": "Independently inspectable individual natal general-meaning passage, with exact edition and full qualifications."
+    },
+    {
+      "starId": "bach_ho",
+      "placement": "SOURCE_PROFILE_AUDITED_REUSED_F01",
+      "source": "SOURCE_LOCATED_ELEMENT_ONLY",
+      "meaning": "SOURCE_LIMITED",
+      "generalMeaning": null,
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+      "nextEvidence": "Independently inspectable individual natal general-meaning passage, with exact edition and full qualifications."
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0
+}

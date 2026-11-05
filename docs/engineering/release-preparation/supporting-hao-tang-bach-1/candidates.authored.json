@@ -1,0 +1,455 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "dai_hao",
+    "tieu_hao",
+    "tang_mon",
+    "bach_ho"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": "Reuses existing frozen LF files, no new remote acquisition. Qing transcription is one family, not historical authentication. Tân Biên is a retained modern working edition; no global school adoption.",
+  "sources": {
+    "Q-HAO": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 103,
+      "endLine": 103,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q-TANG": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 111,
+      "endLine": 111,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "a62bfd1d515c2c7ef00ea7594d84c5e087d366538d88b5023aaba832f32ad4bc",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q-BACH": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 113,
+      "endLine": 113,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "90ed174fc56908f0936d2fa49e9269b587fd278f60e844a20953ce43da71256f",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1-BAC": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+      "startLine": 1,
+      "endLine": 12,
+      "fileLfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+      "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1-TUE": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+      "startLine": 1,
+      "endLine": 6,
+      "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8",
+      "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-hao-tang-bach.dai_hao",
+      "starId": "dai_hao",
+      "nameVi": "Đại Hao",
+      "nameHan": "大耗",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individual named clause and T1 natal Bác Sĩ ring correspondence; no temporal alias.",
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          },
+          {
+            "source": "T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "大耗退祖",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 9,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "ancestral_decline",
+          "labelVi": "Thoái tổ theo câu nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            },
+            {
+              "source": "T1-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư nêu Đại Hao thuộc Hỏa, cùng Tiểu Hao, rồi ghi riêng “Đại Hao thoái tổ” (大耗退祖).",
+        "favourableVi": "Câu bảng được giữ không nêu nghĩa thuận riêng của Đại Hao; chưa có căn cứ bổ sung.",
+        "unfavourableVi": "Nguồn ghi “thoái tổ”: nét bất lợi hướng về sự suy giảm cơ nghiệp tổ tiên. Câu rất ngắn, chưa đủ để quy thành mức tổn thất cụ thể, sự kiện chắc chắn hay kết luận cho toàn lá số.",
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hay sao đi cùng. Không tự bổ sung điều kiện; quy tắc an sao theo Tân Biên được ghi riêng, không phải chứng cứ cho một kết luận cá nhân.",
+        "limitationsVi": [
+          "Chỉ giữ phạm vi câu thuộc tính được trích; chưa triển khai hạn hoặc tổ hợp với sao khác.",
+          "Nghĩa “thoái tổ” giữ nguyên thuật ngữ nguồn; chưa mở rộng thành nghèo đói, mất sạch tài sản hoặc định lượng.",
+          "Bản chép số hóa chưa được xác thực với bản cổ; quyền sử dụng và review editorial vẫn chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-hao-tang-bach.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-hao-tang-bach.tieu_hao",
+      "starId": "tieu_hao",
+      "nameVi": "Tiểu Hao",
+      "nameHan": "小耗",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individual named clause and T1 natal Bác Sĩ ring correspondence; no temporal alias.",
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          },
+          {
+            "source": "T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "小耗錢財",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-HAO",
+            "startLine": 103,
+            "endLine": 103,
+            "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 3,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "financial_reference",
+          "labelVi": "Tiền tài: câu nguồn lược, nghĩa chưa phân định",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "terse_qian_cai",
+          "affects": [
+            "theme:financial_reference"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "The retained wording says 小耗錢財 without a separate loss/preservation verb; do not complete the sentence from the name.",
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-HAO",
+              "startLine": 103,
+              "endLine": 103,
+              "lfSha256": "6d873eb3006507b6b9cfc7c627547269b10b53cf3c937018a9779dcfa31f5adb"
+            },
+            {
+              "source": "T1-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "TERSE_QIAN_CAI_MEANING_UNRESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư nêu Tiểu Hao thuộc Hỏa, cùng Đại Hao, rồi ghi riêng “Tiểu Hao tiền tài” (小耗錢財).",
+        "favourableVi": "Câu ngắn được giữ chưa xác định tác dụng thuận về tiền tài; không tự suy ra giữ của hay phát tài.",
+        "unfavourableVi": "Cụm “tiền tài” chưa có động từ xác định trong bản trích. Chưa đủ căn cứ gán tổn thất hoặc nghèo đói chỉ từ tên Tiểu Hao.",
+        "conditionsVi": "Không có điều kiện cung, giới tính, độ sáng hoặc sao đi cùng trong câu bảng. Quy tắc an sao theo Tân Biên được ghi riêng; không dùng quy tắc vị trí để hoàn thiện nghĩa còn thiếu.",
+        "disputesVi": "“Tiểu Hao tiền tài” là câu lược của bản chép đang giữ. Phải kiểm chứng nguyên bản hoặc tìm chứng cứ độc lập trước khi quyết định tác dụng cát/hung về tiền tài.",
+        "limitationsVi": [
+          "Bản này chỉ chứng thực quy chiếu đến tiền tài và hành Hỏa; chưa xác lập nghĩa đầy đủ.",
+          "Không lấy câu Đại Hao thoái tổ để gán cho Tiểu Hao; không suy diễn từ chữ Hao.",
+          "Bản chép số hóa chưa được xác thực với bản cổ; quyền sử dụng và review editorial vẫn chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-hao-tang-bach.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "SOURCE_LIMITED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "blockedRecords": [
+    {
+      "starId": "tang_mon",
+      "nameVi": "Tang Môn",
+      "nameHan": "喪門",
+      "elementVi": "Mộc",
+      "identityEvidence": [
+        {
+          "source": "Q-TANG",
+          "startLine": 111,
+          "endLine": 111,
+          "lfSha256": "a62bfd1d515c2c7ef00ea7594d84c5e087d366538d88b5023aaba832f32ad4bc"
+        }
+      ],
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_BRANCH",
+        "ordinal": 2,
+        "direction": "FORWARD_BOTH_SEXES",
+        "evidence": [
+          {
+            "source": "T1-TUE",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "generalMeaning": null,
+      "status": "SOURCE_LIMITED",
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+      "nextEvidence": "Independently inspectable individual natal general-meaning passage, with exact edition and full qualifications."
+    },
+    {
+      "starId": "bach_ho",
+      "nameVi": "Bạch Hổ",
+      "nameHan": "白虎",
+      "elementVi": "Kim",
+      "identityEvidence": [
+        {
+          "source": "Q-BACH",
+          "startLine": 113,
+          "endLine": 113,
+          "lfSha256": "90ed174fc56908f0936d2fa49e9269b587fd278f60e844a20953ce43da71256f"
+        }
+      ],
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_BRANCH",
+        "ordinal": 8,
+        "direction": "FORWARD_BOTH_SEXES",
+        "evidence": [
+          {
+            "source": "T1-TUE",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "generalMeaning": null,
+      "status": "SOURCE_LIMITED",
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+      "nextEvidence": "Independently inspectable individual natal general-meaning passage, with exact edition and full qualifications."
+    }
+  ]
+}
