@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "9c37b31ada2c0325ce532a4af29615e41942e8d7e7de88203fda2c5b7583b35c",
-    "aiLedgerSha256": "80a795cc39b4d66f9bf7374ef96cf18a88f5d7e798a3c133098e293bceb107c0",
+    "packetSha256": "d50aa6eb3d030b7bfb6ea9eee6e649cb5f1b6df50b3187f9eff3d6d422323c5d",
+    "aiLedgerSha256": "643f66f0b78eff5f4f65467fbe3ac15bb847cba455c2bc32b295ef2b7a7b0ae3",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "a681b0e1677a241040e091d6298688a36e38957786289cf1d2200b462bb0036e"
+    "reportsSha256": "c672f7084f805466247342936371122aa472ae710ae4ed4284ed8912de25db2d"
   },
   "candidates": [
     {
@@ -666,7 +666,28 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "8f16ae437727f79ad2342ce5db8937bfb391181b495ee3c8636a35d74999a030",
+      "publicContent": {
+        "starId": "tham_lang",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Tham Lang: “nữ mệnh bình thường”, nghĩa là với lá số nữ có Tham Lang ở cung Mệnh, sách xếp cách này ở mức bình thường."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Tham Lang ở cung Mệnh; và Tham Lang là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Bình thường” là lời đánh giá chung theo truyền thống, không chỉ rõ về mặt nào; đây không phải lời dự đoán về đời sống hay số phận của người có lá số. Việc chỉ đưa ra lời này khi Tham Lang đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Tham Lang, quyển 2, ngay trước vế nói về Tham Lang ở hãm địa cho nữ mệnh. Sách không nói câu này dành riêng cho trường hợp Tham Lang đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng câu, sách viết tiếp: nếu ở hãm địa thì hại chồng khắc con và không đoan chính, phần nhiều làm kỹ nữ, tì thiếp; đi tu cũng không thanh tịnh. Đoạn văn xuôi trước đó cũng có lời bất lợi chung cho Tham Lang: tính tình thất thường, tính toán nhiều, làm việc vội vàng, khéo quá hóa vụng, ham cờ bạc, hoa rượu; ở hãm địa thêm Kình Dương, Đà La, Hóa Kỵ thì cô bần, phá tướng, tàn tật. Những lời ấy có điều kiện riêng (có lời phụ thuộc vào độ sáng của sao, hiện chưa xác định được), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Tham Lang, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg",
@@ -674,11 +695,53 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "d56d8984011bb24f8cf729c273d9230f3dc36363451c0ec7b80d403be95505d0",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Lương: “nữ mệnh hữu nam tử chi chí”, nghĩa là với lá số nữ có Thiên Lương ở cung Mệnh, người ấy có chí khí như nam nhi."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Thiên Lương ở cung Mệnh; và Thiên Lương là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Chí khí như nam nhi” là cách nói của sách cổ để tả tính cách; đây không phải nhận xét về giới tính hay dự đoán về đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thiên Lương đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+        "sourceExplanationVi": "Câu này mở đầu phần nói về nữ mệnh trong mục sao Thiên Lương, quyển 2. Sách không nói câu này dành riêng cho trường hợp Thiên Lương đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng câu, sách viết tiếp: nhập miếu thì phú quý; ở hãm địa thêm sát tinh thì hại chồng khắc con, lại dâm tiện. Những lời ấy phụ thuộc vào độ sáng của sao và sát tinh, hiện chưa xác định được, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Lương, phần nữ mệnh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư chép trong bài phú về Thất Sát cho nữ mệnh: “nữ mệnh sầu phùng Thất Sát tinh, tác sự quả đoán hựu thông minh, khí cao chí đại vô nam nữ, bất miễn hình phu lịch khổ tân”. Nghĩa là nữ mệnh ngại gặp Thất Sát: làm việc quả quyết lại thông minh, khí cao chí lớn, nhưng không có con trai con gái, khó tránh hình khắc chồng và trải nhiều cay đắng. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Thất Sát ở cung Mệnh; và Thất Sát là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Bài phú này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "Các lời về con cái, hôn nhân và gian khổ là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời dự đoán chắc chắn về con cái, hôn nhân hay đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của bài phú đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+        "sourceExplanationVi": "Bài phú này là bài đầu trong phần “Thất Sát nhập nữ mệnh cát hung quyết”, quyển 2. “Vô nam nữ” ở đây chỉ con cái của người có lá số, không phải tên sao. Sách không nói bài phú dành riêng cho trường hợp Thất Sát đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Bài phú kế tiếp trong cùng phần viết: Thất Sát là cô tinh, gặp Tham Lang, lại hợp với Hỏa Tinh, Đà La thì không phải là quý; đàn bà có cách này tính không tốt, chỉ hợp làm vợ lẽ, tì thiếp. Lời ấy có điều kiện riêng về các sao gặp gỡ, hiện chưa xác định được, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời ấy.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thất Sát, bài phú cho nữ mệnh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",

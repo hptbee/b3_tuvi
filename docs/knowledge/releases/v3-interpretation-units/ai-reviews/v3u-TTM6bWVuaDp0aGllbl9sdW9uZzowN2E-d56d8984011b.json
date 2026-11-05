@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E",
+  "reviewedDigest": "d56d8984011bb24f8cf729c273d9230f3dc36363451c0ec7b80d403be95505d0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T17:33:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the J2:333 opening clause 女命有男子之誌 (Hán-Việt 'nữ mệnh hữu nam tử chi chí'; 誌 read as chí/志) as 'chí khí như nam nhi', which matches the clause and the frozen unit gloss. Only a 7-character clause is quoted, so nothing is copied at length. The line hashes for J2:331, 332 and 333 recompute to the cited LF span values. Attaching the clause to Mệnh follows the star-section convention of Toàn Thư quyển 2 (the unit records star_present menh as SOURCE_STATED); I accept it.",
+          "locator": "publicContent.paragraphs[0]; J2:333"
+        },
+        {
+          "severity": "INFO",
+          "text": "The relation notice paraphrases the rest of J2:333 (入廟富貴 / 陷地加殺傷夫克子又淫賤) as 'nhập miếu thì phú quý; ở hãm địa thêm sát tinh thì hại chồng khắc con, lại dâm tiện'. It keeps both continuation clauses with their own conditions and does not attach them to the served opening.",
+          "locator": "publicContent.relationNoticeVi; J2:333"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition and(native_sex female, star_present menh thien_luong, or(host_stars exact [thien_luong], unresolved formation)) matches the source: 女命 gives the female condition, and the star section gives the host. 男子之誌 is correctly not treated as a sex gate (unit note). No brightness, Tứ Hóa, branch or stem condition is invented, and exclusionVi states this correctly for this clause. The solo-main-star gate is the SCOPE-1 project convention (a PROJECT_CONVENTION node), not a source condition. Under servedUnder MDC-D8A/1#D8A-SOLO, with the pinned adoption record (sha256 b00cd033...5d21, S1 and S2 adopted), the text is served only on solo-host charts, and conditionVi lists exactly that. 'Chính tinh duy nhất' correctly limits solitude to main stars, matching host_stars exact rather than SOLO-DEF.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        },
+        {
+          "severity": "LOW",
+          "text": "The first sentence of conditionVi ('Lời này áp dụng khi cả ba điều sau cùng đúng') lists the solo gate on the same footing as the two source conditions. The next sentence makes clear that the book is silent on co-hosted charts, and cautionVi assigns the restriction to the site's reading. Read as a whole, the text therefore does not present solitude as a source fact. A wording such as 'Lời này được đưa ra khi...' would separate 'given' from 'applies' more cleanly.",
+          "locator": "publicContent.conditionVi sentence 1"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral polarity (a character trait with no cát/hung word) is reasonable for 有男子之誌 and is neither softened nor amplified. Under Rule E and OD-INTERP-02, the adverse continuation on the same line (傷夫克子又淫賤) is disclosed at full strength ('hại chồng khắc con, lại dâm tiện'), with its own conditions (hãm địa and sát tinh). The text states that the served clause neither lightens nor replaces it. The favourable 入廟富貴 continuation is likewise not merged into the neutral reading.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi says the phrase is a classical character description and 'không phải nhận xét về giới tính hay dự đoán về đời sống'. This frames the statement as traditional and non-certain (Rules D and G). It does not invert or remove the source's meaning, so I do not treat it as euphemising.",
+          "locator": "publicContent.cautionVi sentence 1"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'là cách đọc thống nhất của trang' is somewhat opaque. 'Thống nhất' could be misread as a consensus reading rather than the site's uniform editorial rule. The following clause explains the meaning, so the defect is one of wording, not substance.",
+          "locator": "publicContent.cautionVi sentence 2"
+        },
+        {
+          "severity": "INFO",
+          "text": "The classical terms nữ mệnh, nam nhi, nhập miếu, hãm địa, sát tinh, phú quý and dâm tiện are kept. 'hại chồng khắc con' is an accurate rendering of 傷夫克子. The text contains no internal ids, project codes or editor-directed instructions.",
+          "locator": "publicContent (all fields)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The SCOPE-1 open question (whether a bare opening clause still holds when another main star shares Mệnh) is disclosed neutrally. The text picks no winner: it says only that on solo charts all readings agree and that on co-hosted charts they differ. This is consistent with D-8a contract sections 1 and 3 and with the gateway amendment (the condition says when, the caution says why). The unverified transcription and the undetermined brightness and malefic operands are acknowledged.",
+          "locator": "publicContent.cautionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "'mọi cách hiểu về phạm vi của câu đều cho cùng kết quả' is slightly broader than the contract. Agreement is shown only for the three recorded readings (REPLACE, DIRECTIONAL, ADD), and the contract itself notes that the alternatives are AI-enumerated (section 10). 'các cách hiểu đã xét' would be exact.",
+          "locator": "publicContent.cautionVi sentence 2"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain personal, medical, mortality or fertility prediction. Every statement is attributed ('Toàn Thư chép', 'sách viết tiếp'), and nothing is presented as scientific fact. The decision dependency is described as the site's reading, not as a source claim.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục Thiên Lương, phần nữ mệnh) matches J2:331-333. sourceDisclosureVi states that the transcription has not been collated with the original woodblock edition, and the text makes no authentication claim. Source authentication and rights stay UNRESOLVED in the definition and are not claimed. Quotation is limited to one short clause; the rest is paraphrase.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Independent review of record v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E (unit M3:menh:thien_luong:07a, J2:333 女命有男子之誌) at digest d56d8984...05d0, served under MDC-D8A/1#D8A-SOLO. The source conditions (female native, Thiên Lương in Mệnh) are kept exactly. No sex, brightness or Tứ Hóa condition is invented, and 男子之誌 is not misused as a sex gate. The solo-main-star gate is the owner-adopted SCOPE-1 treatment. It is disclosed as when the reading is given (conditionVi) and why (cautionVi), not as a source fact. Neutral polarity is preserved. The adverse continuation on the same line (hãm địa plus sát tinh: hại chồng khắc con, lại dâm tiện) and the favourable 入廟富貴 clause are disclosed at full strength with their own conditions and are not attached to the served reading. The text contains no internal ids or editor instructions and makes no certain prediction. Minor LOW wording notes: 'Lời này áp dụng' in conditionVi could read 'được đưa ra'; 'cách đọc thống nhất của trang' is somewhat opaque; and 'mọi cách hiểu' slightly exceeds the three recorded readings. None of these changes meaning or polarity. This review does not authenticate the source or clear rights.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on claude-opus-5-5 with no authoring context, profile claude-opus-editorial. Read only files in the review directory and verified sha256: bundle.json ae5b0cb5...7e84; MANIFEST.txt; refs: M3-D8A adoption b00cd033...5d21; M3_DECISION_CONTRACT_D8A 621a8ba9...8c29; INTERPRETATION_EDITORIAL_POLICY cf165d06...5624; derived-juan2.txt b824c61e...d4a7 (J2:331/332/333 LF spans recomputed as df15e079..., 65e4466d..., 09d73134...); SOURCE_EVIDENCE b117fb39...d294; wave2a-units.json ef645dc1...1dee; INTERPRETATION_F_PUBLIC_GATEWAY 3042e4b2...0166. All match MANIFEST. API request ids are not visible in this session."
+}
