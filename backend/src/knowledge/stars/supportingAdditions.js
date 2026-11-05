@@ -1,3 +1,4 @@
+import {appendPreparedDaiHao} from './supportingDaiHaoAddition.js';
 import {appendPreparedTruTho} from './supportingPreparedAdditions.js';
 // Shared by canonical build/review tools and trusted-base ledger validation.
 // This adds a record; it never revises a historical record or grants a review.
@@ -53,5 +54,5 @@ export function composeSupportingPacket(rawPacket, read) {
     const authored = c2.records.map(({publicContent,contentDigest,editorialVersion,sourceRevision,...record})=>record);
     const c2Records = deriveC2Records(authored,c2.sourceFiles,read);
     if (!same(c2.records,c2Records)) fail('C2_DERIVATION');
-    return appendPreparedTruTho({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles,...c2.sourceFiles},records:[...base.records,...records,...c2Records]},read);
+    return appendPreparedDaiHao(JSON.parse(appendPreparedTruTho({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles,...c2.sourceFiles},records:[...base.records,...records,...c2Records]},read)),read);
 }

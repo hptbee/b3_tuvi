@@ -42,7 +42,9 @@ test('editorial revision invalidates content digest without rewriting the source
  assert.equal(before.records[0].sourceRevision,after.records[0].sourceRevision);
 });
 test('private preparation cannot create public records or upgrade a withheld candidate',()=>{
- for(const id of IDS){assert.equal(CANONICAL_SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ const registry=[...CANONICAL_SUPPORTING_STAR_IDS];
+ prepareSupportingHaoTangBach();assert.deepEqual([...CANONICAL_SUPPORTING_STAR_IDS],registry);
+ for(const id of IDS){const entry=defaultSupportingStarRelease.entry(id);if(registry.includes(id)){assert.equal(entry.publication.state,'withheld');assert.ok(!Object.hasOwn(entry,'content'));}else assert.equal(entry,null);}
  const p=structuredClone(proposal);p.publicationIdentity='supporting-stars-v1.dai_hao';assert.throws(()=>prepareSupportingHaoTangBach(p),/IDENTITY/);
  p.publicationIdentity=null;p.records[0].editorial.overviewVi='Bạn chắc chắn sẽ mất tiền và chết sớm.';assert.throws(()=>prepareSupportingHaoTangBach(p),/REGRESSION/);
 });

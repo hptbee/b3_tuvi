@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -25,5 +25,14 @@ export const SUPPORTING_TRU_THO_SOURCES = Object.freeze({
     THIEN_TRU:'docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tru.txt',
     THIEN_THO:'docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tho.txt'
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...PRIOR_SUPPORTING_ADDITION_FILES,
+const THROUGH_TRU_THO_FILES = Object.freeze([...PRIOR_SUPPORTING_ADDITION_FILES,
     SUPPORTING_TRU_THO_PATH,...Object.values(SUPPORTING_TRU_THO_SOURCES)]);
+
+// Only the source-ready natal Đại Hao record is registered from this proposal.
+export const SUPPORTING_DAI_HAO_PATH = 'docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json';
+export const SUPPORTING_DAI_HAO_SHA256 = 'd5418d10a0c1aec880e535c09fab170c415f3d84e2bb1228db35e2ddc78116fb';
+export const SUPPORTING_DAI_HAO_SOURCES = Object.freeze({
+    'Q-HAO':'docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt',
+    'T1-BAC':'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt'
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);

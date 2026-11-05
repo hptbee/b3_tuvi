@@ -525,3 +525,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 ## Supporting C2 additive registration
 
 `supportingC2Registration.test.mjs` uses the frozen C2 source-ready identities as source-comparative integrity references and actual HTTP as engineering regression evidence. Missing/changed sources, swapped identities and base mutations are synthetic controls, not alternative historical readings. It preserves the real Thiên Thương regression blocker and zero-decision states; no expert golden, registered editorial approval, source authentication or publication is inferred.
+
+## Cohort B Đại Hao and proposed Thương correction
+
+`supportingDaiHaoRegistration.test.mjs` reuses the exact #383 bounded source draft as an integrity reference. Wrong/missing payloads, changed source bytes, duplicate identity and collisions are synthetic controls. The proposed Thương wording is not applied and still requires genuine review and support in the existing revision mechanism. Actual HTTP checks canonical withholding; no expert placement golden, new formula, registered editorial verdict or release is inferred. `SupportingCohortB.http.integration.test.jsx` uses the canonical backend and existing React component through real loopback HTTP, without synthetic approvals or a private-preview toggle.
