@@ -1,0 +1,81 @@
+{
+  "schema": "b3.supporting-canonical-review-handoff/1",
+  "baseMain": "9acb46783a1eb0d65e36f7425ce8b3307e4af35e",
+  "records": [
+    {
+      "starId": "thieu_duong",
+      "recordId": "supporting-stars-v1.thieu_duong",
+      "contentDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283",
+      "sourceRevision": "1f72a6933467a38206614ff35cfd672bbe9ec959977d73ed19d6601eac8e48bc",
+      "editorialVersion": "supporting-cohort-d.1",
+      "canonicalBundleSha256": "8b0db4809564f204ba83664cc5f70e0512a3485af5c5dca8af6c9a0ec37d6ab3",
+      "localBundle": ".b3/ai-review/supporting/thieu_duong.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "NOT_PERFORMED",
+      "editorialApproval": "NONE",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "tue_pha",
+      "recordId": "supporting-stars-v1.tue_pha",
+      "contentDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2",
+      "sourceRevision": "117c3c379c40827d38519bda9af9f606b4fd75148ec4c2b196273f30d476e820",
+      "editorialVersion": "supporting-cohort-d.1",
+      "canonicalBundleSha256": "b5bbcdfeea1e7edd58a587634312351d76be5a19c4bca3fc0ca1b2531286664c",
+      "localBundle": ".b3/ai-review/supporting/tue_pha.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "NOT_PERFORMED",
+      "editorialApproval": "NONE",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "dieu_khach",
+      "recordId": "supporting-stars-v1.dieu_khach",
+      "contentDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901",
+      "sourceRevision": "8a878015c6e6b693768949f8d4b74a59ab643ec2cde742b72ce108b0a81945da",
+      "editorialVersion": "supporting-cohort-d.1",
+      "canonicalBundleSha256": "3e7ffde3e56b0d492b88880e511f57f8d8a63ea4317cd87b3169fc1614ab7446",
+      "localBundle": ".b3/ai-review/supporting/dieu_khach.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "NOT_PERFORMED",
+      "editorialApproval": "NONE",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ]
+}
