@@ -281,6 +281,7 @@ export const integrationTests = [
     'test/m2VuKhucPrerequisites.integration.test.mjs',
     'test/p2ThienTuongQuanLoc.integration.test.mjs',
     'test/quanLocThaiDuongPublic.integration.test.mjs',
+    'test/quanLocThatSatLiemTrinhPublic.integration.test.mjs',
     'test/v3WaveRelease.integration.test.mjs',
     'test/interpretationV3P2Integration.integration.test.mjs',
     'test/interpretationV3Wave1.integration.test.mjs',

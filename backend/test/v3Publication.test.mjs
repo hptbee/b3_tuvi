@@ -34,8 +34,8 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  // Exactly the committed release is released; every other record is withheld with no decision.
  assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]===(r.starId===tokenOf('P2:thai_duong:quan_loc:1')?'AI_DIGEST_MISMATCH':'AI_NO_DECISION')));
- // P2:thai_duong:quan_loc:1 was released on its first digest, then revised (no public rights wording): the old approval is stale and kept as history.
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));

@@ -153,13 +153,13 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: the 23 earlier releases preserved and the five Wave 2f units released; two candidates withheld', () => {
-    assert.equal(artifact.candidates.length, 37, '30 earlier candidates plus the seven Quan Lộc batch-1 candidates, none released (P2:thai_duong:quan_loc:1 is withheld again after its post-release text revision)');
+test('committed artifact: the 28 earlier releases preserved plus the Quan Lộc pair released; seven candidates withheld', () => {
+    assert.equal(artifact.candidates.length, 37, '30 earlier candidates plus the seven Quan Lộc batch-1 candidates; only the Thất Sát:2 / Liêm Trinh:2 pair is released (the other five stay withheld, including the revised P2:thai_duong:quan_loc:1)');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // The five Wave 2f approvals are recorded after the first-round review history was reconciled (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md).
-    assert.equal(V3_COMMITTED_RELEASED.length, 28, 'the 28 earlier releases; P2:thai_duong:quan_loc:1 (release commit 40063f1a) is withheld pending re-review of its revised digest');
+    assert.equal(V3_COMMITTED_RELEASED.length, 30, 'the 28 earlier releases plus the Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair; P2:thai_duong:quan_loc:1 stays withheld (independent review rejected its digest 925e1bd9; not recorded in the ledger)');
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 

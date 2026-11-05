@@ -72,6 +72,13 @@ COPY docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.jso
 COPY docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json /app/docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/
 COPY docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json docs/knowledge/research/v3-m3-menh-wave1a-units/m3w1a-conventions.json docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave1a-units/
 COPY docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json docs/knowledge/research/v3-m3-menh-wave1b-units/conventions.local.json /app/docs/knowledge/research/v3-m3-menh-wave1b-units/
+# Registered cohort / disposition inputs that the V3 packet derivation reads (a missing file fails the whole derivation closed).
+COPY docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json /app/docs/engineering/release-preparation/p2-palaces-cohort-2/
+COPY docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json /app/docs/knowledge/research/v3-p2-quan-loc-units/
+COPY docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json /app/docs/knowledge/research/v3-p6-editorial-presentation/
+COPY docs/engineering/release-preparation/b19d19-layer/image-observation.json /app/docs/engineering/release-preparation/b19d19-layer/
+COPY docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/planning/adoption/
 COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
 
