@@ -34,7 +34,9 @@ export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].m
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
 // Bounded data-first registration. All newly registered records remain subject to the existing editorial gate.
 export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
+// Quan Lộc batch-1 co-host units (quan-loc-batch1-cohort). Registered WITHHELD: no review, approval or release exists for them.
+export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -53,7 +55,11 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'M3:menh:tu_vi:09':['tu_vi','menh',[],'unfavourable'],'M3:menh:tu_vi:19b':['tu_vi','menh',['tham_lang'],'unfavourable'],
  'M3:menh:thien_phu:05':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06a':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06b':['thien_phu','menh',[],'unfavourable'],
  'P2:pha_quan:phu_the:2':['pha_quan','phu_the',['vu_khuc'],'unfavourable'],'P2:tham_lang:phuc_duc:3':['tham_lang','phuc_duc',['tu_vi'],'favourable'],
- 'P2:liem_trinh:phuc_duc:5':['liem_trinh','phuc_duc',['pha_quan'],'unfavourable']});
+ 'P2:liem_trinh:phuc_duc:5':['liem_trinh','phuc_duc',['pha_quan'],'unfavourable'],
+ 'P2:that_sat:quan_loc:1':['that_sat','quan_loc',['vu_khuc'],'favourable'],'P2:that_sat:quan_loc:2':['that_sat','quan_loc',['liem_trinh'],'favourable'],
+ 'P2:liem_trinh:quan_loc:1':['liem_trinh','quan_loc',['tham_lang'],'favourable'],'P2:liem_trinh:quan_loc:2':['liem_trinh','quan_loc',['that_sat'],'neutral'],
+ 'P2:thai_am:quan_loc:1':['thai_am','quan_loc',['thien_dong'],'favourable'],'P2:thai_duong:quan_loc:1':['thai_duong','quan_loc',['thai_am'],'favourable'],
+ 'P2:tu_vi:quan_loc:1':['tu_vi','quan_loc',['thien_phu'],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));

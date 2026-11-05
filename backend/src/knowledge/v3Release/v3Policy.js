@@ -23,7 +23,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
- "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460"]);
+ "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
+ // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
+ "21f4d0491a14a483df649998d35b292ad14505e574cf609051496be47fa442d7","8030db34fff12ffbd77b81b8706b3863e813b470add602f91c7648c77f8da0ea","b52b0a13bc9c60392a50bee4b935eb86d5b4fa593b557fe3e54b8f48e92b43b5","02d86d9d8bc5a1b97d16623cb3fc9381ceee9857f5e29bf052b92661badcea7e","e728e3be0e9fcb56b8e198e2f87426cb6a16f62c214a63515d0de7bcdd5c573f","c4352b8a5d1b39bace0280bb378a2b6ca2fd0fb0441a46c89865a16c41ebd0ca","a64298e00af9a1bcd6caaf84f53534beabdacae716cca80f1e024d88af190bbc"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
