@@ -45,7 +45,7 @@
 | --- | ---: | --- |
 | General main-star knowledge released | 1/14 (`tu_vi`) | Separate from contextual V3 |
 | Legacy contextual / supporting records released | 0/161 / 0/12 | Not evidence of V3 coverage |
-| **V3 records released** | **23/23** | 16 Mệnh units across 6 stars; 7 non-Mệnh units; no candidate withheld |
+| **V3 records released** | **30/30** (branch `claude/menh-p0-withheld`) | 22 Mệnh units across 9 stars; 8 non-Mệnh units; no candidate withheld |
 | **Released major-star×palace cells** | **16/168** (branch) | 9 Mệnh cells and 7 others (Phúc Đức ×2, Quan Lộc, Nô Bộc, Thiên Di ×2, Phu Thê); multiple units in a cell count once |
 | **Mệnh stars with ≥1 released V3 unit** | **9/14** (branch) | Thiên Cơ, Thái Dương, Tham Lang, Thiên Lương, Thất Sát have none; each is blocked by an unadopted owner decision |
 | Cells with counted authored-or-better units | **27/168** | Other states: 15 compiled-only, 1 SOURCE_LIMITED, 140 NO_UNIT (ledger v7) |
@@ -175,7 +175,7 @@ F5 completeness and the missing **Thất Sát × Tài Bạch** passage are separ
 1. **Preserve canonical local public V3:** **30/30** registered candidates RELEASED on branch `claude/menh-p0-withheld` (none withheld), 16/168 distinct major-star×functional-palace cells; public API/UI safety and privacy must not regress.
 2. **Codex 1 — five-star follow-through:** #374 verified sources/placements and #377 authored private proposals for **Thiên Hình, Thiên Diêu/Riêu, Đào Hoa, Hồng Loan, Thiên Hỷ**. Do not repeat delivered work. Next collect independently inspectable missing original sources (especially Đào/Hồng), resolve only necessary Han/scope issues, then choose the smallest supportable additive canonical registration and genuine editorial review path.
 3. **Codex 2 — disjoint supporting stars:** #376 prepared actual **registered Văn Xương/Văn Khúc review intake**, no editor approval. Advance legitimate reviews/targeted corrections in own files, or other source-ready supporting facts. Keep the #372 Khôi–Việt pair draft blocked until an admissible identity contract and source decision exist.
-4. **Claude / Mệnh:** Continue exact-digest current-content editorial/history resolution for six Mệnh V3 WITHHELD candidates, then remaining 14-star Mệnh source units as supported.
+4. **Claude / Mệnh:** No V3 candidate remains withheld on branch `claude/menh-p0-withheld`. The remaining five Mệnh stars need owner domain decisions (D-8a, D-8 REG, D-1) before any unit can be VERIFIED; then author, review and release unit by unit.
 5. **P2 other palaces — QUEUED:** #373 registered **Thất Sát/Thiên Di :5 WITHHELD** (canonical review handoff ready); **Thất Sát/Thiên Di :2, Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3 remain unregistered private proposals**. Later hand off for eligible Claude review and independent registration, respectively.
 6. **Later:** P3/M5 interactions/63 formations, M6 whole-chart synthesis and M7 temporal interpretation prose when their own source-supported star/palace inputs and editorial route exist.
 
@@ -219,7 +219,7 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 | V3 contextual records | **23 RELEASED / 30 candidates; seven WITHHELD** | Exact active release artifact after #373; 6 Mệnh + 1 Thất Sát/Thiên Di :5 withheld, zero additional public readings. |
 | Major-star × functional-palace cells | **16/168 RELEASED** (branch) | Nine Mệnh and seven non-Mệnh; one cell can have multiple released units. |
 | Mệnh major stars with any released V3 unit | **9/14** (branch) | Remaining five need owner domain decisions (D-8a, D-8 REG, D-1); review is not a release. |
-| Non-Mệnh major-star cells released | **6/154** | Distinct 11-palace cells. Seven more were COMPILED-only in frozen v9. |
+| Non-Mệnh major-star cells released | **7/154** (branch) | Distinct 11-palace cells; adds Thất Sát × Thiên Di ([ledger v11](../knowledge/research/v3-p2-cell-coverage-ledger-v11/README.md)). |
 | Authored-or-better major-star cells | **27/168** (v9 research observation) | SOURCE_LIMITED and NO_UNIT stay distinct; remeasure after new releases. |
 | Main-star host-pattern signatures | **39 global placement signatures** (1 VCD, 14 single, 24 double) | An engine configuration inventory, **not** 39 authored/verified/released interpretations or 39 cases at every fixed branch. |
 | Host-pattern meaning release coverage | **NOT_MEASURED** | Count only source-defined function-palace/branch/host-pattern units with actual review and real-chart evidence. |

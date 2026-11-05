@@ -249,7 +249,7 @@ These documents keep their wording; this file wins.
 | Located major-star×palace source passages | 168 cells | **167/168**, Thất Sát×Tài Bạch SOURCE_LIMITED in frozen research v9 |
 | Authored-or-better major-star×palace cells | 168 | **27/168** in frozen v9 (12 released, two VERIFIED-only, 13 COMPILED-only) |
 | **Released major-star×functional-palace cells** | 168 | **16/168**, nine Mệnh plus seven outside (branch `claude/menh-p0-withheld`) |
-| **V3 contextual records** | 30 canonical candidates | **23 RELEASED / seven WITHHELD**; six Mệnh + one Thất Sát×Thiên Di :5 |
+| **V3 contextual records** | 30 canonical candidates | **30 RELEASED / none WITHHELD** on branch `claude/menh-p0-withheld` (28/2 on `main` `674313a2`) |
 | Main stars with any public contextual Mệnh record | 14 | **9/14** (branch `claude/menh-p0-withheld`) |
 | General star knowledge | 14 major; 12 supporting V1 | **1/14 major, 0/12 supporting** RELEASED |
 | Canonically registered additional non-Mệnh P2 | 1 from #373 | **Thất Sát/Thiên Di :5** registered WITHHELD; :2, Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3 remain unregistered |
