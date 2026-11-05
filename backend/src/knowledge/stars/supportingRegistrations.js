@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -35,4 +35,14 @@ export const SUPPORTING_DAI_HAO_SOURCES = Object.freeze({
     'Q-HAO':'docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt',
     'T1-BAC':'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt'
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);
+const THROUGH_DAI_HAO_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);
+
+// Cohort C: explicit two-record source-ready registry; eight shared-source siblings stay out.
+export const SUPPORTING_COHORT_C = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json',
+    sha256:'12173a4bf0be1a1550187b36551a9038ec9155cf06f98b817357ce5b90ef7ad3',
+    ids:Object.freeze(['duong_phu','hoa_cai']),
+    prefix:'proposal.supporting-cohort-c.',
+    sources:Object.freeze({"C_DUONG": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/duong-phu.txt", "C_HOA": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/hoa-cai-core.txt", "C_PLACE_DUONG": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt", "C_PLACE_HOA": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-hoa-cai.txt"})
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources)])]);
