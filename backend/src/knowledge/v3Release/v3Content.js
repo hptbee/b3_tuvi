@@ -89,6 +89,9 @@ export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','pol
 // Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording.
 const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v);
+// Rights status is internal (RELEASE_GOVERNANCE_V2 OD-REL-03, section 9.1): no served string may state or hint at it. The only public provenance wording is PROVENANCE_NOTE_VI.
+export const PUBLIC_RIGHTS_WORDING=/quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
+export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')));
 export function validEditorial(e){return exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(text)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>text(e[k]));}
 export function publicContentOf(definition,editorialDefinition){
  const a=definition.anchors,e=editorialDefinition.editorial;

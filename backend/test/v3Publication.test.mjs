@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
-import {REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
+import {REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
@@ -34,7 +34,8 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  // Exactly the committed release is released; every other record is withheld with no decision.
  assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]===(r.starId===tokenOf('P2:thai_duong:quan_loc:1')?'AI_DIGEST_MISMATCH':'AI_NO_DECISION')));
+ // P2:thai_duong:quan_loc:1 was released on its first digest, then revised (no public rights wording): the old approval is stale and kept as history.
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));
@@ -123,7 +124,9 @@ test('cohort identities bind frozen source, exact clauses, editorial and indepen
   // A P6 cohort record carries the authored statement map object; a wave record carries its field array; a revised record its per-field revision map.
   const sm=r.editorialDefinition.sentenceMap,map=r.editorialDefinition.revision||Array.isArray(sm)?sm:sm.fields;assert.equal(map.length,8);
   const x=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[r.starId]});const result=v3AiReleaseEvaluator.evaluate({...x,now:NOW}).records;
-  assert.equal(result.find(v=>v.starId===r.starId).eligible,true);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
+  // A record whose served text states the rights status (the withheld Mệnh / Thiên Đồng 04a disclosure) is never eligible, whatever its review says.
+  const rights=rightsWordingIn(r.publicContent);
+  assert.equal(result.find(v=>v.starId===r.starId).eligible,!rights);assert.ok(result.filter(v=>v.starId!==r.starId).every(v=>!v.eligible));
   let effective=0;
   for(const mutate of [d=>d.condition={op:'true'},d=>d.exclusion={op:'false'},d=>d.anchors.functionPalaceId=d.anchors.functionPalaceId==='menh'?'quan_loc':'menh',d=>d.anchors.cohostStarIds=d.anchors.cohostStarIds.length?[]:['thien_co'],d=>d.attributes.valence=d.attributes.valence==='FAVOURABLE'?'UNFAVOURABLE':'FAVOURABLE',d=>d.lineage.sourceRefs[0].editionId='wrong',d=>d.clause+='X']){
    const p=JSON.parse(x.packet),item=p.records.find(v=>v.starId===r.starId),before=item.contentDigest;mutate(item.definition);Object.assign(item,recordOf(item.definition,item.editorialDefinition));

@@ -5,9 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,unitIdOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {digestOf,EDITORIAL_FIELDS,PUBLIC_RIGHTS_WORDING,QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,unitIdOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {QUAN_LOC_RELATION_SUCCESSORS_PATH,hasShownTogether} from '../../backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js';
-import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
+import {sha256Hex,PROVENANCE_NOTE_VI} from '../../backend/src/knowledge/stars/starContent.js';
 
 export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const COHORT_ID='quan-loc-batch1-cohort';
@@ -24,8 +24,9 @@ const NAMES=Object.freeze({that_sat:'Thất Sát',vu_khuc:'Vũ Khúc',liem_trinh
 const BOOK='Tử Vi Đẩu Số Toàn Thư';
 const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
 const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
-// Units that completed registered AI editorial review and are released (release commit 40063f1a). Every other unit must stay withheld.
-const RELEASED_UNIT_IDS=['P2:thai_duong:quan_loc:1'];
+// Units currently released. P2:thai_duong:quan_loc:1 was released on its first digest (commit 40063f1a) and withheld again when its text was revised
+// (no public rights wording); it returns here only with a registered AI review of its current digest.
+const RELEASED_UNIT_IDS=[];
 const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
 const NEUTRAL_FORBIDDEN=/(cát|hung|tốt|xấu|quý|hiển|đạt|bất lợi|thành công|thất bại)/iu;
 const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3)/u;
@@ -90,11 +91,14 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
   if(!e.paragraphs[0].includes('Quan Lộc')||!e.conditionVi.includes('Quan Lộc'))bad('PALACE_CONDITION',c.unitId);
   for(const star of [u.starId,u.cohostStarId])if(!e.paragraphs[0].includes(NAMES[star])||!e.conditionVi.includes(NAMES[star]))bad('STAR_CONDITION',`${c.unitId}:${star}`);
   if(!e.cautionVi.includes('không phải'))bad('CAUTION_NEGATION',c.unitId);
-  if(!/chưa được xác (thực|nhận)|chưa được xác/u.test(e.sourceDisclosureVi))bad('DISCLOSURE',c.unitId);
+  // The only public provenance wording is the canonical note (the UI shows it once); the rights status is internal and is never served.
+  if(e.sourceDisclosureVi!==PROVENANCE_NOTE_VI)bad('DISCLOSURE',c.unitId);
+  if(PUBLIC_RIGHTS_WORDING.test(all.normalize('NFC')))bad('RIGHTS_WORDING',c.unitId);
   if(u.valence==='FAVOURABLE'&&(!FAVOUR.test(e.paragraphs[0])||/(hung|bất lợi)/iu.test(e.paragraphs[0])))bad('POLARITY',c.unitId);
   if(u.valence==='NEUTRAL'&&(NEUTRAL_FORBIDDEN.test(e.paragraphs[0])||!/trung tính/u.test(e.cautionVi)))bad('POLARITY_NEUTRAL',c.unitId);
   if(!['FAVOURABLE','NEUTRAL'].includes(u.valence))bad('UNEXPECTED_VALENCE',c.unitId);
-  for(const t of texts)for(const s of sentences(t))if(known.has(s))bad('COPIED_SENTENCE',`${c.unitId}:${s.slice(0,30)}`);
+  // The canonical provenance note is shared by design (pinned by DISCLOSURE above), so it is not a copied sentence.
+  for(const t of texts)if(t!==PROVENANCE_NOTE_VI)for(const s of sentences(t))if(known.has(s))bad('COPIED_SENTENCE',`${c.unitId}:${s.slice(0,30)}`);
   const map=c.sentenceMap??[];
   if(map.length!==EDITORIAL_FIELDS.length||new Set(map.map(m=>m.field)).size!==EDITORIAL_FIELDS.length)bad('SENTENCE_MAP',c.unitId);
   for(const m of map){

@@ -62,30 +62,34 @@ test('registration is additive and withheld: every existing record is unchanged 
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.equal(artifact.candidates.length,37);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
-    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf),released=tokenOf('P2:thai_duong:quan_loc:1');
-    // P2:thai_duong:quan_loc:1 completed registered AI review and is released (commit 40063f1a); the other six stay withheld without a decision.
-    assert.equal(artifact.candidates.find(c=>c.candidateId===released).publication,'released');
-    for(const t of tokens.filter(t=>t!==released)){
+    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf),revised=tokenOf('P2:thai_duong:quan_loc:1');
+    // P2:thai_duong:quan_loc:1 was released on the approval of its first digest (commit 40063f1a); its text was then revised (no public rights wording,
+    // wording polish), so that approval is stale and the record is withheld with AI_DIGEST_MISMATCH until a fresh review. The history is kept.
+    assert.equal(artifact.candidates.find(c=>c.candidateId===revised).publication,'withheld');
+    assert.deepEqual(evaluation.records.find(r=>r.starId===revised).reasons,['AI_DIGEST_MISMATCH']);
+    const revisedEntry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===revised);
+    assert.equal(revisedEntry.aiVerification.length,1);assert.notEqual(revisedEntry.aiVerification[0].reviewedDigest,revisedEntry.contentDigest);
+    for(const t of tokens.filter(t=>t!==revised)){
         assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'withheld');
         assert.deepEqual(evaluation.records.find(r=>r.starId===t).reasons,['AI_NO_DECISION']);
         assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification,[]);
         assert.ok(!Object.keys(inputs.reports).some(p=>p.includes(t)),'no review report exists for a new token');
     }
-    assert.equal(evaluation.records.filter(r=>!r.eligible).length,8);
+    assert.equal(evaluation.records.filter(r=>!r.eligible).length,9);
     assert.deepEqual(V3_UNIT_IDS.slice(-7),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every existing unit');
     assert.deepEqual(V3_RECORD_IDS.slice(-7),tokens);
     assert.deepEqual(PREPARED_PALACE_UNIT_IDS,['P2:that_sat:thien_di:5'],'the earlier bounded registration is untouched');
 });
 
 test('canonical review input bundles are exact, intact and unapproved', () => {
-    for(const id of QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>id!=='P2:thai_duong:quan_loc:1')){
+    for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
         const b=buildV3Bundle(tokenOf(id),{root:ROOT}),r=quan.find(x=>x.definition.unitId===id);
         assert.equal(b.contentDigest,r.contentDigest);
         assert.deepEqual(b.definition,r.definition);
         assert.ok(b.citations.every(c=>!c.unavailable));
         assert.equal(b.currentEvaluation.checks.integrity,true);
         assert.equal(b.currentEvaluation.checks.aiVerification,false);
-        assert.deepEqual(b.currentEvaluation.reasons,['AI_NO_DECISION']);
+        assert.deepEqual(b.currentEvaluation.reasons,id==='P2:thai_duong:quan_loc:1'?['AI_DIGEST_MISMATCH']:['AI_NO_DECISION']);
     }
 });
 
@@ -123,6 +127,12 @@ test('validator rejects editorial mutations (tamper tests)', () => {
     has(mutated(edit(3,'paragraphs',t=>t+' Đây là cách quý hiển.')),'POLARITY_NEUTRAL');
     has(mutated(edit(2,'paragraphs',t=>t+' Đây là cách hung hại.')),'POLARITY');
     has(mutated(edit(0,'sourceDisclosureVi',()=>'Nội dung diễn giải từ sách cổ.')),'DISCLOSURE');
+    // Rights status is internal: the legacy two-part disclosure, and any served string that names rights, must fail.
+    has(mutated(edit(0,'sourceDisclosureVi',()=>'Nội dung diễn giải từ sách cổ Tử Vi; bản chép chưa được xác thực với bản gốc và quyền sử dụng nguồn chưa được xác nhận.')),'DISCLOSURE');
+    has(mutated(edit(0,'sourceDisclosureVi',()=>'Nội dung diễn giải từ sách cổ Tử Vi; bản chép chưa được xác thực với bản gốc và quyền sử dụng nguồn chưa được xác nhận.')),'RIGHTS_WORDING');
+    for(const [field,word] of [['cautionVi',' Bản quyền nguồn chưa rõ.'],['detailVi',' Quyền sử dụng chưa được xác nhận.'],['relationNoticeVi',' Rights are unresolved.'],['exclusionVi',' Copyright chưa rõ.']])
+        has(mutated(edit(2,field,t=>t+word)),'RIGHTS_WORDING');
+    has(mutated(edit(1,'paragraphs',t=>t+' Giấy phép sử dụng chưa rõ.')),'RIGHTS_WORDING');
     has(mutated(x=>{x.cohort.candidates[0].editorial.detailVi+=' đổi';}),'SENTENCE_MAP_DIGEST');
     has(mutated(x=>{x.cohort.candidates[0].sentenceMap[0].sourceIds=['P2-PACKET'];}),'SENTENCE_MAP_SOURCES');
     has(mutated(x=>{x.cohort.candidates[0].anchors.cohostStarIds=['liem_trinh'];}),'ANCHORS');

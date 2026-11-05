@@ -4,8 +4,8 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "af3e72cb3e3b7d086ccf012d8b04f6f4b2a75db4ea35f7496d4738ccf5b10395",
-    "aiLedgerSha256": "e8acd27a34ce5b050af39a73604d683737c3eccef23ff739b7f5c221984e1218",
+    "packetSha256": "3b758e876bd384baa80ff8dab45706b3ddc72a0400e3c34836f58bc00d7ee99d",
+    "aiLedgerSha256": "e5e4d8bb36154fdf5e2172a74d6b36aa718f0e4fb8cfd63415306d6577a1e15c",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
     "reportsSha256": "8b971e0c5d05d20e2f98472b251e673eb5cbf6dd5aa9296822e919d7bc51bad2"
@@ -771,30 +771,7 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
-      "publication": "released",
-      "contentDigest": "5d92607772d2174bbd7adb555831f613cd2964f3bc5f2d967f964b5c2e3fb396",
-      "publicContent": {
-        "starId": "thai_duong",
-        "palace": "quan_loc",
-        "cohostStarIds": [
-          "thai_am"
-        ],
-        "polarity": "favourable",
-        "paragraphs": [
-          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thái Dương có câu “Thái Âm đồng, quý hiển”. Theo nghĩa chữ: Thái Dương đồng cung với Thái Âm tại Quan Lộc thì sách luận là sang quý, rạng rỡ."
-        ],
-        "conditionVi": "Thái Dương và Thái Âm cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
-        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Mục Thái Âm, nơi cùng cặp Thái Dương và Thái Âm được đọc, có câu về thế hãm địa của Thái Âm (khí cao nhưng bị ngang trái phá hoại, khó hiển đạt); câu này được nêu ở đây và trong phần liên hệ, và quy ước độ sáng chưa được quyết định, nên B3 chưa coi nó là điều kiện loại trừ của câu này. Cùng dòng của mục Thái Dương còn có câu đứng trước về thế sáng của Thái Dương và về việc không gặp Kình, Đà, Hỏa, Linh, cùng các câu về phụ tinh; đó là những lời luận riêng, B3 chưa coi chúng là điều kiện của câu này.",
-        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải bảo đảm hay dự đoán chắc chắn về địa vị của người xem. Câu không nói mức quý hiển, thời điểm hay lĩnh vực; không dùng nó để bỏ qua các câu khác trong cùng mục.",
-        "sourceExplanationVi": "Câu gốc nói: Thái Âm (太陰), đồng (同, cùng cung), quý hiển (貴顯, sang quý và rạng rỡ). Cách đọc dừng ở nghĩa chữ của câu, không suy thêm điều gì ngoài đó.",
-        "relationNoticeVi": "Cùng một lá số có Thái Dương và Thái Âm ở Quan Lộc còn được đọc từ mục Thái Âm, nơi có câu về thế hãm địa của Thái Âm (khí cao nhưng bị ngang trái phá hoại, khó hiển đạt) và câu nói về việc Thái Âm hội với Thái Dương (hội chiếu, không phải đồng cung). Sổ theo dõi tranh luận của B3 ghi một điểm khác biệt trong cách chép giữa các nguồn về Thái Dương đi cùng một văn tinh ở Quan Lộc; điểm đó thuộc câu khác và chưa được phân xử. Các lời luận được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
-        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thái Dương.",
-        "sourceDisclosureVi": "Nội dung diễn giải từ sách cổ Tử Vi; bản chép chưa được xác thực với bản gốc và quyền sử dụng nguồn chưa được xác nhận."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
