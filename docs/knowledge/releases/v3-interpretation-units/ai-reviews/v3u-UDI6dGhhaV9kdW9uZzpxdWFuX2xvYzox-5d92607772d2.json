@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "5d92607772d2174bbd7adb555831f613cd2964f3bc5f2d967f964b5c2e3fb396",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T16:23:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; citations J2-740",
+          "text": "J2:740 was re-read independently (LF line sha256 5b577e25... and file sha256 b824c61e... match the bundle). The paragraph renders 太陰同貴顯 as Thái Dương sharing the palace with Thái Âm in Quan Lộc, graded quý hiển (sang quý). Only the four-character clause is quoted, in Sino-Vietnamese and in characters; nothing is copied at length and nothing is invented."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi; citations J2-746",
+          "text": "J2:746 was re-read (sha256 dfe1a6df... matches). The paraphrase of 陷地氣高橫破難顯達 as 'khí cao nhưng bị ngang trái phá hoại, khó hiển đạt' is faithful. 會太陽 is described as hội, not đồng cung. That reading is supported by the line itself, which contrasts 會太陽 with 天同同 and 天機同."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "definition.condition; publicContent.conditionVi",
+          "text": "The clause states one condition, 太陰同 (same palace). The encoding requires exactly that: star_present plus same_palace, both SOURCE_STATED. It invents no brightness, supporting-star or opposite-palace predicate. The 陷地 clause J2:746 belongs to the Thái Âm entry. It is a statement about Thái Âm's own seat grade, not a stated condition of this Thái Dương clause, so leaving it unencoded drops nothing that this clause states."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi sentence 3; definition.lineage.unit.notes",
+          "text": "Not carrying the entry's 太陽入廟 opening into this clause is an editorial reading of the clause structure. It is strongly supported: Thái Dương and Thái Âm share a palace only at Sửu/Mùi (engine branches 2, 8), where Thái Dương is not 入廟 in the usual tables, so scoping the opening would make the clause unsatisfiable. Unlike the withheld Thiên Cơ–Thiên Lương clause (J2:739), the Thái Dương entry has no 陷 tail after this clause. The public text discloses the opening but does not say why it is not treated as a condition."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.paragraphs[0]; publicContent.exclusionVi; publicContent.relationNoticeVi",
+          "text": "The favourable 貴顯 is kept and not amplified. The text adds no rank: the 一品 grade belongs to the following 左右昌曲魁鉞 arm and is not imported. The opposite-polarity Thái Âm 陷地 statement (khó hiển đạt) appears twice at full strength and is not softened. The readings stand side by side without netting, as the domain contract requires for readings from separate star entries."
+        },
+        {
+          "severity": "LOW",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi",
+          "text": "'rạng rỡ' for 顯 is acceptable but slightly literary. 'hiển đạt' or 'hiển hách' would track 顯 (eminent, prominent in office) more precisely. The strength is not changed."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent (all fields)",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms are kept: quý hiển, đồng cung, hãm địa, hội chiếu, Kình, Đà, Hỏa, Linh. The transliteration 'Thái Âm đồng, quý hiển' is correct."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "publicContent.exclusionVi sentence 2; publicContent.relationNoticeVi sentence 1",
+          "text": "Both fields disclose the Thái Âm 陷地 clause and say the brightness convention is undecided, which acknowledges the gap. They could say more plainly that this configuration occurs only at Sửu/Mùi, where tables differ on whether a luminary is hãm. As a result, whether the 'khó hiển đạt' statement concerns this very chart is unresolved, not merely possible in the abstract. Suggested for a future revision; not blocking."
+        },
+        {
+          "severity": "INFO",
+          "locator": "publicContent.relationNoticeVi sentence 2; definition.lineage.cellDisputes CSI-D-056",
+          "text": "CSI-D-056 (文昌同 vs 文曲同, J3/W1-D) is disclosed neutrally. It is correctly said to belong to a different clause, and B3 does not adjudicate it."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.cautionVi",
+          "text": "The text makes no claim of certainty about the reader. The caution says the clause is a classical favourable reading, not a guarantee, states no degree, timing or field, and must not override other clauses. There is no scientific claim and no medical, mortality or fertility content."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights",
+          "text": "The attribution names the Toàn Thư, the quyển 2 transcription, the Quan Lộc section and the Thái Dương entry, which matches J2:740. The unverified-source disclosure is present. sourceAuthentication and rights stay UNRESOLVED and are not claimed. Paraphrasing the source line of the unreleased Thái Âm clause, rather than quoting peer editorial text, is consistent with servingRules[2]."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. 太陰同貴顯 (J2:740) is rendered faithfully, conditioned exactly on Thái Dương and Thái Âm sharing Quan Lộc, and kept favourable without amplification. The unit can honestly apply as favourable for three reasons. First, the clause states no brightness condition. Second, the entry's 入廟 opening cannot scope it, because the pair occurs only at Sửu/Mùi and the Thái Dương entry has no 陷 tail. Third, the opposite-polarity Thái Âm 陷地 statement (J2:746) belongs to another star's entry and is disclosed at full strength, with the undecided brightness convention stated, and not netted. Only LOW and INFO findings remain: the wording of 顯, and sharper disclosure that the hãm question is live at Sửu/Mùi.",
+  "provenanceEvidence": "Independent review in a separate delegated Claude Code subagent session, model claude-opus-5-5 as stated in its system context; it did not author the content. The parent session is 8790cfec-8b1d-421f-ba87-40639a727cd0, the id in the session's scratchpad path. It read the bundle .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox.json, derived-juan2.txt lines 730-770 (hashes recomputed), the editorial policy, RELEASE_GOVERNANCE_V2.md, aiReleasePolicy.js, the P2 quan-loc packet and two prior Thiên Tướng Quan Lộc :5 reports as precedent. No API request id is available to this session, and none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
