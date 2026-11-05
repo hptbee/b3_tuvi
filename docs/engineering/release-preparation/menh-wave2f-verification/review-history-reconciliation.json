@@ -15,7 +15,7 @@
     "cause": "every finding object used keys other than the required {severity,text,locator} (round 1 used e.g. field/note/severity/span); verified now with readReport() from backend/src/knowledge/stars/aiReleasePolicy.js",
     "rerunPreparedAt": "2026-11-02T15:02:08.592Z",
     "rerunPreparation": "bundle.json and policy.md copied unchanged to review2-<unit>/; round-1 report renamed report.unrecorded-shape.json",
-    "promptChange": "round-2 brief adds the exact finding key set and a fixed provenanceEvidence string; it names no earlier verdict, finding or reviewer"
+    "promptChange": "round-2 brief spells out the exact finding key set {severity,text,locator} and states that a HIGH or MEDIUM finding blocks (round 1 deferred to the bundle rubric for finding shape and blocking severities); the provenanceEvidence sentence is identical in both rounds; neither brief names an earlier verdict, finding or reviewer"
   },
   "units": [
     {
@@ -600,5 +600,7 @@
     ],
     "scope": "read-only: derived-juan2.txt, units.src.mjs, wave2f-units.json, wave2f README.md, thien-phu editorial candidates.authored.json; Grep calls were rooted in the wave2f packet directory, the thien-phu editorial file and derived-juan2.txt",
     "isEditorialApproval": false
-  }
+  },
+  "policyMdSha256Note": "29e6f88a... is the sha256 of the CRLF working copy given to the reviewers; with CRs stripped it equals the committed LF blob of docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624).",
+  "policyMdLfSha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624"
 }
