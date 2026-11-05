@@ -67,20 +67,23 @@ function waveRegistry(root){
  return {registries:families.map(f=>f.registry),cells};
 }
 /**
- * executor(chart, unitId, calendarCertainty) -> applicability row for one released unit, or null. The runtime passes the
- * certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
+ * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
+ * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
  * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
+ * `underDecision` (wave units only): evaluate under the owner domain-contract `capability` given at construction. Without that
+ * capability the call returns null (fail closed); a record that does not declare a decision is never evaluated this way.
  */
-export function createPublishedP2Executor(root){
+export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
- return (chart,unitId=PILOT_UNIT_ID,calendarCertainty)=>{
+ return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
+  if(underDecision&&(!capability||!WAVE_UNIT_IDS.includes(unitId)))return null;
   if(WAVE_UNIT_IDS.includes(unitId)){
-   const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],{calendarCertainty});
+   const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],underDecision?{calendarCertainty,capability}:{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

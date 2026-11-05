@@ -20,7 +20,12 @@
 //     (v3Release/v3Execution.js) evaluates released wave units through evaluateP2CrossWaveCells only after the release
 //     runtime has authorized the exact records under policy/3 and established a COMPUTED calendar. This module itself
 //     still grants no publication or interpretation authority.
+//   - Owner-adopted domain decisions: evaluateP2CrossWaveCells accepts an optional OWNER capability (domainContracts/authority.js).
+//     Each whole-component batch is then evaluated by evaluateV3BatchUnderDomainContracts (domainContractBatch.js), which runs the
+//     unchanged Rule E machinery over the decision-adjusted intrinsic results, so cross-wave peers still apply. A forged or simulated
+//     capability fails the run (not_evaluable); a capability with no active decision is exactly the default evaluation.
 import {inspectPreparedP2Unit, inspectV3Chart, evaluateV3Batch} from './applicability.js';
+import {evaluateV3BatchUnderDomainContracts} from './domainContractBatch.js';
 import {p2RegistryMembers, p2IntegrationUnits} from './p2Integration.js';
 import {PALACE_FUNCTION_ORDER} from '../../../engine/palaceCatalog.js';
 import {getStarById} from '../../../engine/starCatalog.js';
@@ -114,7 +119,7 @@ function planRegistries(registryHandles) {
     return {registries, plan: planCrossWave(members)};
 }
 
-function evaluateFull(registryHandles, chartHandle, expectedRevision) {
+function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = null) {
     const context = inspectV3Chart(chartHandle); if (!context) fail('P2_UNPREPARED_INTEGRATION');
     if (expectedRevision !== undefined && expectedRevision !== context.contextId) fail('CROSS_WAVE_REVISION_MISMATCH');
     const {registries, plan} = planRegistries(registryHandles);
@@ -129,7 +134,9 @@ function evaluateFull(registryHandles, chartHandle, expectedRevision) {
     }
     const results = new Map();
     for (const bin of bins) {
-        const batch = evaluateV3Batch(bin.ids.map(id => byId.get(id).handle), chartHandle);
+        const handles = bin.ids.map(id => byId.get(id).handle);
+        const batch = domain ? evaluateV3BatchUnderDomainContracts(handles, chartHandle, domain.capability, {calendarCertainty: domain.calendarCertainty})
+            : evaluateV3Batch(handles, chartHandle);
         if (!batch.valid) return {context, registries, plan, valid: false, errors: batch.errors, results, batches: bins.length};
         for (const row of batch.results) results.set(row.unitId, row);
     }
@@ -195,7 +202,7 @@ export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, 
 }
 
 /** Many cells (max 168, no duplicates) from ONE full evaluation. Each entry is identical to evaluateP2CrossWaveCell for that cell. */
-export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision} = {}) {
+export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision, capability} = {}) {
     if (!Array.isArray(cells) || cells.length > CROSS_WAVE_CELL_LIMIT) fail('P2_INVALID_CELL');
     const seen = new Set();
     for (const c of cells) {
@@ -204,7 +211,8 @@ export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {c
         if (seen.has(key)) fail('P2_INVALID_CELL');
         seen.add(key);
     }
-    const run = evaluateFull(registryHandles, chartHandle, expectedRevision), head = runHead(run);
+    // `capability` (optional): an owner domain-contract capability; undefined keeps the default evaluation byte for byte.
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}), head = runHead(run);
     const projected = cells.map(c => projectCell(run, registryHandles, head, c.palaceId, c.starId, calendarCertainty));
     return freeze({schemaVersion: CROSS_WAVE_CELLS_SCHEMA, valid: run.valid, errors: run.errors, state: run.valid && calendarCertainty === 'COMPUTED' ? 'evaluated' : 'not_evaluable',
         ...head, cells: projected, method: 'NONE', publication: 'WITHHELD'});
