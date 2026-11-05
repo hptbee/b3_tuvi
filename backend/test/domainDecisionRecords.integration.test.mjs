@@ -21,6 +21,8 @@ function fixture(t, {mutate = r => r, beforeReview = false} = {}) {
     const commit = () => {git('add', '.');git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'SYNTHETIC decision test only');return git('rev-parse', 'HEAD');};
     git('init', '-q', '-b', 'main');
     cpSync(join(root, 'backend/src'), join(dir, 'backend/src'), {recursive: true});put('backend/package.json', '{"type":"module"}');
+    // The synthetic history starts before any adoption: an empty pin list, whatever the repository pins today.
+    put(ADOPTION_PINS_PATH, '[]' + String.fromCharCode(10));
     for (const p of [DECISION_SPEC.path, ...CONTRACTS.map(c => c.docPath)]) put(p, readFileSync(join(root, p), 'utf8'));
     const correctDoc = readFileSync(join(dir, D8.docPath), 'utf8');
     if (beforeReview) put(D8.docPath, 'earlier unrelated contract');
