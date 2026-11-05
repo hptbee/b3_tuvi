@@ -62,21 +62,23 @@ test('registration is additive and withheld: every existing record is unchanged 
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.equal(artifact.candidates.length,37);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
-    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf);
-    for(const t of tokens){
+    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf),released=tokenOf('P2:thai_duong:quan_loc:1');
+    // P2:thai_duong:quan_loc:1 completed registered AI review and is released (commit 40063f1a); the other six stay withheld without a decision.
+    assert.equal(artifact.candidates.find(c=>c.candidateId===released).publication,'released');
+    for(const t of tokens.filter(t=>t!==released)){
         assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'withheld');
         assert.deepEqual(evaluation.records.find(r=>r.starId===t).reasons,['AI_NO_DECISION']);
         assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification,[]);
         assert.ok(!Object.keys(inputs.reports).some(p=>p.includes(t)),'no review report exists for a new token');
     }
-    assert.equal(evaluation.records.filter(r=>!r.eligible).length,9);
+    assert.equal(evaluation.records.filter(r=>!r.eligible).length,8);
     assert.deepEqual(V3_UNIT_IDS.slice(-7),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every existing unit');
     assert.deepEqual(V3_RECORD_IDS.slice(-7),tokens);
     assert.deepEqual(PREPARED_PALACE_UNIT_IDS,['P2:that_sat:thien_di:5'],'the earlier bounded registration is untouched');
 });
 
 test('canonical review input bundles are exact, intact and unapproved', () => {
-    for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
+    for(const id of QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>id!=='P2:thai_duong:quan_loc:1')){
         const b=buildV3Bundle(tokenOf(id),{root:ROOT}),r=quan.find(x=>x.definition.unitId===id);
         assert.equal(b.contentDigest,r.contentDigest);
         assert.deepEqual(b.definition,r.definition);
@@ -180,7 +182,8 @@ test('the release artifact is checked through decoded tokens: the seven units ar
     const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
     const flip=id=>x=>{x.artifact.candidates.find(c=>c.candidateId===tokenOf(id)).publication='released';};
     has(mutated(flip('P2:tu_vi:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
-    has(mutated(flip('P2:thai_duong:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
+    has(mutated(flip('P2:that_sat:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
+    has(mutated(flip('P2:liem_trinh:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
     has(mutated(x=>{x.artifact.candidates=x.artifact.candidates.filter(c=>c.candidateId!==tokenOf('P2:that_sat:quan_loc:2'));}),'ARTIFACT_UNIT_MISSING');
     has(mutated(x=>{x.artifact.candidates[0].candidateId='v3u-!!';}),'ARTIFACT_TOKEN');
 });

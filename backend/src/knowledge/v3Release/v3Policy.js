@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf} from './v3Content.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -47,4 +47,22 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
   }catch{return REASONS.RECORD_MALFORMED;}
  }
 });
-export const v3AiReleaseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
+const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
+export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
+/**
+ * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
+ * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
+ * Purely subtractive: it can only withhold, never release, and it adds no ledger or approval.
+ */
+function evaluate(args){
+ const out=baseEvaluator.evaluate(args);
+ const byId=new Map(out.records.map(r=>[r.starId,r]));
+ const records=out.records.map(r=>{
+  if(!r.eligible)return r;
+  const peerUnit=requiredPairPeerOf(unitIdOf(r.starId));if(!peerUnit)return r;
+  const peer=byId.get(tokenOf(peerUnit));
+  return peer?.eligible?r:{...r,eligible:false,reasons:[...r.reasons,PAIR_PEER_NOT_RELEASED]};
+ });
+ return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId)};
+}
+export const v3AiReleaseEvaluator=Object.freeze({...baseEvaluator,evaluate});

@@ -122,8 +122,8 @@ export function deriveRegisteredPalaceRecords(read){
 export const V3_QUAN_LOC_BATCH1_REGISTRATION=Object.freeze({
  cohortId:'quan-loc-batch1-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json',
- cohortSha256:'7ef638cb099098495f7df2bc2a9e5e2bdaa8d930dc0e1972a5f3af9be214a2a6',
- contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'49cba4a0838caee884297f0b4e831e0a70aa457e6f4dec3640b5db94a85998bf','P2:that_sat:quan_loc:2':'2dfd2d6b6c6343f621991f3bd8adfceef48828dc5bc8159bb65ab998cec6146c','P2:liem_trinh:quan_loc:1':'474754df16790bda0165daaec0a400c6d9164db122e713f880e883f416ea7f35','P2:liem_trinh:quan_loc:2':'4421b2759865db3334b109e71674c6932b72bdc45ab54d15ca1004fd00758fcf','P2:thai_am:quan_loc:1':'1f6071daeeb151ba88cc40d6957ab323a66e4743a1249d8b7a915b2c6b361407','P2:thai_duong:quan_loc:1':'5d92607772d2174bbd7adb555831f613cd2964f3bc5f2d967f964b5c2e3fb396','P2:tu_vi:quan_loc:1':'8be09164be3261da4e648620411cde1ffd4f8763e2d9bb884f10f5ebecc24cc8'})
+ cohortSha256:'5a00c4293109829080ff4f78cb9cfe621aa3d25e01ec133b4836a4539297704b',
+ contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'49cba4a0838caee884297f0b4e831e0a70aa457e6f4dec3640b5db94a85998bf','P2:that_sat:quan_loc:2':'8122cfda61eebd0688fc84d9f9b30410cba89eb380055e2ed15efd9661a6bc6c','P2:liem_trinh:quan_loc:1':'474754df16790bda0165daaec0a400c6d9164db122e713f880e883f416ea7f35','P2:liem_trinh:quan_loc:2':'87c2cbef9188845e0cb4c0a98239950a6aa46ecc21a5dc632b813ba106eec823','P2:thai_am:quan_loc:1':'1f6071daeeb151ba88cc40d6957ab323a66e4743a1249d8b7a915b2c6b361407','P2:thai_duong:quan_loc:1':'5d92607772d2174bbd7adb555831f613cd2964f3bc5f2d967f964b5c2e3fb396','P2:tu_vi:quan_loc:1':'8be09164be3261da4e648620411cde1ffd4f8763e2d9bb884f10f5ebecc24cc8'})
 });
 export function deriveQuanLocBatch1Records(read){
  const pin=V3_QUAN_LOC_BATCH1_REGISTRATION;

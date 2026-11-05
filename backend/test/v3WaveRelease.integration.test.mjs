@@ -154,12 +154,12 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: the 23 earlier releases preserved and the five Wave 2f units released; two candidates withheld', () => {
-    assert.equal(artifact.candidates.length, 37, '30 earlier candidates plus the seven Quan Lộc batch-1 candidates, all of the latter withheld');
+    assert.equal(artifact.candidates.length, 37, '30 earlier candidates plus the seven Quan Lộc batch-1 candidates, only P2:thai_duong:quan_loc:1 released');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // The five Wave 2f approvals are recorded after the first-round review history was reconciled (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md).
-    assert.equal(V3_COMMITTED_RELEASED.length, 28);
+    assert.equal(V3_COMMITTED_RELEASED.length, 29, 'the 28 earlier releases plus P2:thai_duong:quan_loc:1 (release commit 40063f1a)');
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 

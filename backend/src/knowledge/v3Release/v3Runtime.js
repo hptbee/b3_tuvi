@@ -3,7 +3,7 @@ import {readV3Inputs,readV3Text,V3_PATHS,deriveV3Release} from '../../../scripts
 import {REPO_ROOT} from '../../../scripts/buildStarRelease.mjs';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {canonicalJson} from '../stars/starContent.js';
-import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
+import {V3_RECORD_IDS,unitIdOf,equal,requiredPairPeerOf,tokenOf} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
@@ -34,7 +34,12 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  * record makes the selection `not_evaluable`; otherwise it is `no_applicable`.
  */
 export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=createPublishedP2Executor}={}){
- const authorized=Object.freeze([...records].map(r=>freeze(structuredClone(r))));let executor=null;
+ const all=[...records].map(r=>freeze(structuredClone(r)));
+ // Atomic pair: a record whose same-chart pair is read from two entries is served only while its peer is authorized too.
+ const ids=new Set(all.map(r=>r.candidateId));
+ // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
+ const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
+ const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null;
  return Object.freeze({
   releasedCount:()=>authorized.length,
   interpret(input,selection){

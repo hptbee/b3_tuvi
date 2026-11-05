@@ -24,6 +24,8 @@ const NAMES=Object.freeze({that_sat:'Thất Sát',vu_khuc:'Vũ Khúc',liem_trinh
 const BOOK='Tử Vi Đẩu Số Toàn Thư';
 const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
 const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
+// Units that completed registered AI editorial review and are released (release commit 40063f1a). Every other unit must stay withheld.
+const RELEASED_UNIT_IDS=['P2:thai_duong:quan_loc:1'];
 const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
 const NEUTRAL_FORBIDDEN=/(cát|hung|tốt|xấu|quý|hiển|đạt|bất lợi|thành công|thất bại)/iu;
 const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3)/u;
@@ -53,7 +55,7 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
   for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
    const c=decoded.get(id);
    if(!c)bad('ARTIFACT_UNIT_MISSING',id);
-   else if(c.publication!=='withheld')bad(BLOCKED_UNIT_IDS.includes(id)?'BLOCKED_UNIT_NOT_WITHHELD':'UNIT_IN_RELEASE_ARTIFACT',id);
+   else if(c.publication!=='withheld'&&!(RELEASED_UNIT_IDS.includes(id)&&c.publication==='released'))bad(BLOCKED_UNIT_IDS.includes(id)?'BLOCKED_UNIT_NOT_WITHHELD':'UNIT_IN_RELEASE_ARTIFACT',id);
   }
   for(const id of decoded.keys())if(/^P2:[a-z_]+:quan_loc:d+$/u.test(id)&&packet?.units?.some(u=>u.unitId===id)&&!QUAN_LOC_BATCH1_UNIT_IDS.includes(id))bad('ARTIFACT_FOREIGN_UNIT',id);
  }

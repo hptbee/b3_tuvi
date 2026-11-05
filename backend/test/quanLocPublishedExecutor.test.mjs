@@ -72,7 +72,9 @@ test('blocked and unregistered Quan Lộc ids are never executed, on any witness
 
 test('a hypothetical released candidate is served through the real runtime only on a chart where it applies', () => {
  for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
-  const interpreter=createV3Interpreter([synthetic(id)],{root}),u=unit(id),selection={starId:u.starId,palaceId:'quan_loc'};
+  // The pair is served atomically, so a pair unit is authorized together with its peer.
+  const peers=QUAN_LOC_REQUIRED_RELATION_PAIRS[0].includes(id)?QUAN_LOC_REQUIRED_RELATION_PAIRS[0]:[id];
+  const interpreter=createV3Interpreter(peers.map(synthetic),{root}),u=unit(id),selection={starId:u.starId,palaceId:'quan_loc'};
   const hit=interpreter.interpret(witness(id,'positive_a').cast,selection);
   assert.equal(hit.availability,'released',id);assert.equal(hit.interpretations.length,1);
   assert.equal(hit.interpretations[0].starId,u.starId);assert.deepEqual(hit.interpretations[0].cohostStarIds,[u.cohostStarId]);assert.equal(hit.interpretations[0].applicability,'APPLIES');
@@ -131,4 +133,46 @@ test('relation successor mechanism is additive-only and cannot hold a live peer,
  assert.equal(code(mutate(r=>{r.id='REL-R-02';})),'QUAN_LOC_RELATION_ID');
  assert.equal(code({...successors,schema:'b3.wave2-relation-successors/1'}),'QUAN_LOC_RELATION_SCHEMA');
  assert.equal(code({...successors,successors:[successors.successors[0],{...successors.successors[0],id:'QL1-REL-002'}]}),'QUAN_LOC_RELATION_PAIR_EXISTS');
+});
+
+test('atomic pair serving: neither pair record is served unless both are authorized', () => {
+ const [liem,sat]=QUAN_LOC_REQUIRED_RELATION_PAIRS[0];
+ const pairCast=witness(sat,'positive_a').cast;
+ for(const [alone,star] of [[sat,'that_sat'],[liem,'liem_trinh']]){
+  const out=createV3Interpreter([synthetic(alone)],{root}).interpret(pairCast,{starId:star,palaceId:'quan_loc'});
+  assert.notEqual(out.availability,'released',alone);assert.deepEqual(out.interpretations,[],alone);
+ }
+ const both=createV3Interpreter([synthetic(sat),synthetic(liem)],{root});
+ assert.equal(both.releasedCount(),2);
+ for(const [id,star] of [[sat,'that_sat'],[liem,'liem_trinh']]){
+  const out=both.interpret(pairCast,{starId:star,palaceId:'quan_loc'});
+  assert.equal(out.availability,'released',id);assert.equal(out.interpretations.length,1);
+ }
+ // A non-pair record is unaffected by the pair rule.
+ const td='P2:thai_duong:quan_loc:1';
+ assert.equal(createV3Interpreter([synthetic(td)],{root}).releasedCount(),1);
+ assert.equal(createV3Interpreter([synthetic(td),synthetic(sat)],{root}).releasedCount(),1,'a pair record without its peer is dropped, the rest is kept');
+});
+
+test('atomic pair release: the evaluator withholds a pair record whose peer is not eligible at its current digest', async () => {
+ const {readV3Inputs,V3_LIBRARY}=await import('../scripts/buildV3Release.mjs');
+ const {v3AiReleaseEvaluator,PAIR_PEER_NOT_RELEASED}=await import('../src/knowledge/v3Release/v3Policy.js');
+ const {aiFixtureTexts}=await import('./fixtures/aiReleaseFixtures.mjs');
+ const [liem,sat]=QUAN_LOC_REQUIRED_RELATION_PAIRS[0],tokens=[tokenOf(sat),tokenOf(liem)];
+ const real=readV3Inputs(V3_LIBRARY,root),NOW=Date.parse('2026-10-27T00:00:00Z');
+ const at=(texts,token)=>v3AiReleaseEvaluator.evaluate({...texts,now:NOW}).records.find(r=>r.starId===token);
+ const only=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[tokens[0]]});
+ const one=at(only,tokens[0]);
+ assert.equal(one.eligible,false);assert.ok(one.reasons.includes(PAIR_PEER_NOT_RELEASED));
+ assert.ok(!v3AiReleaseEvaluator.evaluate({...only,now:NOW}).eligibleStarIds.includes(tokens[0]));
+ const otherOnly=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[tokens[1]]});
+ assert.equal(at(otherOnly,tokens[1]).eligible,false);assert.ok(at(otherOnly,tokens[1]).reasons.includes(PAIR_PEER_NOT_RELEASED));
+ const pair=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:tokens});
+ for(const t of tokens){assert.equal(at(pair,t).eligible,true,t);assert.ok(!at(pair,t).reasons.includes(PAIR_PEER_NOT_RELEASED));}
+ // A stale approval of the peer (different digest) does not release the pair.
+ const stale=aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[tokens[0]],edit:({review})=>review(tokens[1],{digest:'0'.repeat(64)})});
+ assert.equal(at(stale,tokens[0]).eligible,false);
+ // Non-pair released record and all other withheld records keep their previous reasons.
+ const td=tokenOf('P2:thai_duong:quan_loc:1');
+ assert.equal(at(aiFixtureTexts(V3_LIBRARY,real.packet,{approve:[td]}),td).eligible,true);
 });

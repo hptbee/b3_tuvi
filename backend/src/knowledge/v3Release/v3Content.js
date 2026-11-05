@@ -52,6 +52,11 @@ export function requiredRelationProblem(unitId,relations){
  }
  return null;
 }
+/** The required-relation peer of a pair unit, or null. The pair is released and served atomically: both or neither. */
+export function requiredPairPeerOf(unitId){
+ for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){if(unitId===a)return b;if(unitId===b)return a;}
+ return null;
+}
 export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
