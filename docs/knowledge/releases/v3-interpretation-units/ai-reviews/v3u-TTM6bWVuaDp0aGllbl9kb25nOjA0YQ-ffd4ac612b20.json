@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+  "reviewedDigest": "ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T12:59:21Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J2 line 201 reproduces the cited original and its LF-span sha256 (29c62817...) matches; the clause 若在亥地庚生人下局 hashes to the stated clauseSha256 (cbb82fd8...). The paragraph renders it as Thiên Đồng in Mệnh at Hợi, Canh birth, graded 下局 'hạ cục', glossed as a low grade in the traditional pattern ranking. Nothing is added beyond the clause and the source is not copied at length. The W1 image observation records the same exact text in the prose layer (frames 0095/0096).",
+          "locator": "publicContent.paragraphs[0]; refs J2:201; W1 readings[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The clause is read as standalone (host + Hợi + Canh) without carrying 與天梁左右嘉會 from the preceding Bính sentence. That reading is plausible from the 若 contrast and is the predicate R_PROSE fixed in the DR-B19D19-LAYER owner disposition; noted for traceability only.",
+          "locator": "definition.condition; DECISION Decision adopted item 3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition is star_present(menh, thien_dong) AND branch(menh, [12]) AND birth_stem(Canh); every node is SOURCE_STATED, no conventions, exclusion null. Branch 12 is Hợi (the successor's positive witness observes menhBranch Hợi). No sex, brightness, co-host or Tứ Hóa operand is invented; conditionVi says explicitly that none is added, and exclusionVi correctly states non-application when any operand fails and an undetermined result when data is missing. Dậu/Canh is correctly not matched (negative_seat_qa_dau witness).",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The continuation 更遇羊陀火鈴忌沖合，則孤單破相目疾 is correctly kept out of this unit's condition and served text (it is unit 04b with its own unresolved operands) and is not wrongly attached here; it is disclosed in relationNoticeVi.",
+          "locator": "definition.lineage.unit.planClause; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The unfavourable grade is kept ('lời đánh giá bất lợi'; polarity unfavourable; valence UNFAVOURABLE). The closing clause 'không phải kết luận chắc chắn về phẩm giá hay toàn bộ cuộc đời của người xem' is a legitimate Rule G certainty disclaimer and does not reverse or weaken the grade, but naming 'phẩm giá' introduces a topic the source does not mention. Minor; no change required.",
+          "locator": "publicContent.paragraphs[0] sentence 2"
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse continuation (04b) and the favourable male verse (13b) are both disclosed with their polarity as not determinable, never absent and not netted, consistent with DECISION item 4 and the serving rule on not quoting unreleased peers.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is accurate and natural; 'hạ cục' is kept as the classical term with a gloss. 'bản in khắc' renders the catalog's 刊本 (printed edition) with a mild inference of woodblock technique, normal for a Ming 刊本 but not explicit in the observed metadata. 'lớp văn xuôi' is understandable but slightly technical wording.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Q&A Dậu/Canh statement is disclosed neutrally as a separate context with a different conclusion, neither emending Hợi nor merging outcomes, matching the owner's DR-B19D19-LAYER disposition (two distinct predicates). The text does not add that the historical-transmission question remains unsettled, which DECISION item 6 and the image-observation limitations keep open; it also does not assert that question is settled, so this is a minor omission only.",
+          "locator": "publicContent.sourceExplanationVi; DECISION items 2 and 6"
+        },
+        {
+          "severity": "INFO",
+          "text": "Open conditions on peers 04b (unresolved formation operand and conventions) and 13b (brightness profile and the 福人 reading) are acknowledged as 'chưa được xác định đầy đủ'.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical or certain personal claim. cautionVi correctly separates 'hạ cục' from the brightness grade 'hãm' (supported by the W1 limitation that 下局 is not a brightness grade) and states the reading is not a prediction about the reader. The collation claim is limited to the Hợi/Canh sentence, matching the W1 reading.",
+          "locator": "publicContent.cautionVi; publicContent.attributionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The prior MEDIUM (internal id W1 in attributionVi) is fixed: no internal ids, unit ids, convention codes or editor-directed instructions appear in served text. attributionVi accurately describes a single image of a print that the National Archives of Japan catalog describes as Ming (刊本:明), read by AI without expert verification, and disclaims authentication of authorship or of the whole book; this matches image-observation.json (humanVerification null; sourceAuthentication and rightsClearance NOT_ESTABLISHED). sourceDisclosureVi records authentication and rights as unresolved without claiming either.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The AI image readings were non-blind (method NON_BLIND_AI_IMAGE_INSPECTION); the served text says only 'do AI thực hiện'. Not misleading, but less precise than the evidence. sourceDisclosureVi also overlaps the server-added canonical unverified-source disclosure and mentions rights publicly although policy records rights internally; the statement is accurate and violates no constraint.",
+          "locator": "publicContent.attributionVi; servingRules[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of digest ffd4ac61...: approved. The served Vietnamese and the encoded condition (Thiên Đồng in Mệnh, Mệnh at Hợi [branch 12], Canh birth stem; no exclusion) faithfully reproduce J2:201 若在亥地庚生人下局 with its unfavourable 下局 grade, invent no operand, and keep the 04b continuation and the 13b male verse as disclosed, not-determinable peers without quoting or netting them. The Dậu/Canh Q&A is disclosed neutrally as a separate context per the owner's DR-B19D19-LAYER disposition. The revision removed the internal W1 id and states the limits of the AI image reading. Hashes of all cited files, the J2 line, the clause and every sentenceMap entry (sha256 of the compact JSON-encoded field) were reproduced. Only LOW and INFO findings remain (phẩm giá wording in the disclaimer, non-blind reading not stated, transmission question not explicitly marked open, minor wording). Source authentication and rights remain UNRESOLVED; this review authenticates nothing and clears no rights.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record; only files in the review directory were read. Verified sha256 (sha256sum, all equal to MANIFEST.txt): bundle.json c6f4b6e17d2f8d17b6796cab94a46db8d34edc22cba0e688d8d39e11a7464015; refs/docs__planning__adoption__DR-B19D19-LAYER.final-disposition.md f2bd27475edcb645f2a8845080ee56b21207ededdcce0e521029ae8d5dbb59d8; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave2e-thien-dong-units__wave2e-units.json 03aefac439c086fd89e3e5dbbf6048e2e9a50dedffc0d4446c7ec37baea214bb; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/backend__src__knowledge__semantics__interpretationV3__wave2-unit-successors.v1.json 81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177; refs/docs__engineering__release-preparation__b19d19-layer__image-observation.json a7db9c562387b60bbc1416f8c91d7d649df12a7840cb8422cf679ef208e556aa. API request ids are not visible inside this session."
+}

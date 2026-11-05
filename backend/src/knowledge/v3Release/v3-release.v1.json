@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "e671dac435ffc4e74a6063e1f81dc4318ec7f757d501d94369e2184135bf8c84",
-    "aiLedgerSha256": "b35665e0857bcfdf73fa47154dd401dffa3020e8c274e8f9cabebce01ed60a12",
+    "aiLedgerSha256": "c2fdea3f95a21cdb31a285cd8f54271ca2b3d604d67c9d82796dfbd692e5b582",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "31c206bd31570dd84ba8e9945c430da184180fad590e8a88439acc85ec3312d0"
+    "reportsSha256": "801cab131418d134039f5c1a51d233acb69ed68c5493f53c0489127e14b1024b"
   },
   "candidates": [
     {
@@ -662,7 +662,28 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo lời văn của Tử Vi Đẩu Số Toàn Thư, khi Thiên Đồng tọa cung Mệnh ở Hợi và người sinh năm Canh, trường hợp này được xếp là “hạ cục”, tức bậc thấp trong cách xếp hạng cách cục truyền thống. Đây là lời đánh giá bất lợi trong cách phân loại của đoạn nguồn, không phải kết luận chắc chắn về phẩm giá hay toàn bộ cuộc đời của người xem."
+        ],
+        "conditionVi": "Chỉ xét Thiên Đồng tọa cung Mệnh tại Hợi, người sinh năm Canh. Câu này không đặt thêm điều kiện về giới tính hoặc độ sáng của sao.",
+        "exclusionVi": "Câu này không nêu điều kiện loại trừ riêng. Nếu không đủ cả sao, cung, chi Hợi và can Canh thì không áp dụng; thiếu dữ liệu thì chưa xác định.",
+        "cautionVi": "Không đồng nhất “hạ cục” với độ sáng hãm; đây là phân loại truyền thống của đoạn nguồn, không phải lời tiên đoán về người xem.",
+        "sourceExplanationVi": "Lời văn xuôi nói riêng Hợi và Canh. Phần hỏi đáp của cùng bộ Toàn Thư có một câu nói về Dậu và Canh với kết luận khác; đó là một ngữ cảnh riêng, không đổi Hợi thành Dậu và không ghép hai kết luận. Câu hỏi đáp ấy chưa được đưa vào lời diễn giải này.",
+        "relationNoticeVi": "Câu này còn có phần tiếp theo, nói về trường hợp gặp thêm sao bất lợi, cũng mang nghĩa bất lợi; ngoài ra có một lời khác dành cho nam mệnh mang nghĩa thuận lợi. Hai lời ấy còn những điều kiện chưa được xác định đầy đủ, nên được giữ là chưa thể kết luận, không coi là không có, và không cộng trừ để đổi sắc thái của câu này.",
+        "attributionVi": "Theo lớp văn xuôi mục Thiên Đồng trong bản phiên chép Tử Vi Đẩu Số Toàn Thư. Câu về Hợi và Canh đã được đối chiếu bằng cách đọc ảnh chụp một bản in khắc, theo mô tả của Lưu trữ Quốc gia Nhật Bản là bản in thời Minh; việc đọc ảnh do AI thực hiện, chưa có chuyên gia thẩm định, và không phải xác thực tác giả hay toàn bộ bản sách.",
+        "sourceDisclosureVi": "Đây là diễn giải quy thuộc một đoạn nguồn truyền thống, chưa phải kết quả dự đoán được kiểm chứng. Xác thực nguồn và quyền sử dụng vẫn chưa được giải quyết."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy",
@@ -747,7 +768,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "d708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "thien_di",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thất Sát ở cung Thiên Di: đồng cung Tử Vi thì “tại ngoại đa toại chí”, tức ra ngoài nhiều phần được toại chí."
+        ],
+        "conditionVi": "Thất Sát và Tử Vi phải cùng ở cung Thiên Di. Phạm vi lời luận là khi ra ngoài; không mở rộng thành một lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Câu cuối mục nêu: nếu có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đi kèm thì lại lo nghĩ không yên hoặc phiêu bạt khắp nơi. Khi một trong các sao ấy ở cùng cung Thiên Di thì không áp dụng lời cát lợi này. Sách không nói rõ câu sát tinh ấy áp dụng cho riêng vế Tử Vi hay cho cả mục, và cũng có cách đọc xét cả sát tinh ở cung đối diện.",
+        "cautionVi": "Đây là lời luận cát lợi có điều kiện của sách cổ, không bảo đảm việc đi xa thành công hay khuyến khích mạo hiểm. Câu này không xóa bỏ lời luận bất lợi về sát tinh trong cùng mục.",
+        "sourceExplanationVi": "Câu “Tử Vi đồng, tại ngoại đa toại chí” nói đến việc ra ngoài nhiều phần toại chí. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa; cuối mục Thất Sát còn có một câu bất lợi về sát tinh.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thất Sát; mục Tử Vi trong cung Thiên Di có những câu riêng. Sắc thái cát lợi của câu này không cho thấy câu nào trội hơn hay mâu thuẫn với câu nào.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     }
   ]
 }
