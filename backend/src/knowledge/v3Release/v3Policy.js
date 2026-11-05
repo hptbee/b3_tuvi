@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem} from './v3Content.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -25,7 +25,7 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
  "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
  // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
- "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","4dbba4f56ca64ac8fb15f50dcf3bb0812fb19adf3c62b1903cb6a37248cb81db","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","3b4176461185b5bc1e39b4ff79e7fea67959cf1ddc84228e765cc81b71413b7a","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
+ "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","fa5680db4cfec9762419d11849a9788e2c53bd240a33f7cf17ff12167e02a193","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -41,6 +41,8 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
    if(!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
     ||!V3_RECORD_IDS.includes(r.starId)||r.definition.unitId!==V3_UNIT_IDS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.schema!=='b3.v3-publication-definition/1'
     ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
+   // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
+   if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }

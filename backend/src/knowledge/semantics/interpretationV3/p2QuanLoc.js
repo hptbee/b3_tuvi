@@ -9,6 +9,7 @@ import {compileP2Placement} from './p2Encoding.js';
 import {prepareV3P2Unit} from './p2Preparation.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
 import {createP2IntegrationFromCorpus} from './p2Integration.js';
+import {effectiveQuanLocRelations,QUAN_LOC_RELATION_SUCCESSORS_PATH} from './quanLocRelations.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const fail=code=>{throw Error(code);};
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
@@ -27,9 +28,19 @@ export function loadQuanLocSources(root){
     const context={source,sourceText:data[source.path],p1Conventions:json(pins.p1Ref),p2Conventions:json(pins.p2Ref)};
     return freeze({packets:pins.families.map(f=>json(f.packetRef)),context});
 }
-export function loadP2QuanLoc(root){
-    const sources=loadQuanLocSources(root),corpus=loadP2ExecutionCorpus(root),relations=corpus.legacy.inputs.documents.relations;
+/**
+ * options.relationSuccessors (default false): add the reviewed SHOWN_TOGETHER relation successor. The default keeps the frozen P1
+ * relation registry exactly as the pinned research witness verification observed it; the published executor and the editorial
+ * cohort derivation request the successor.
+ */
+export function loadP2QuanLoc(root,{relationSuccessors=false}={}){
+    const sources=loadQuanLocSources(root),corpus=loadP2ExecutionCorpus(root);
     const known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
+    // Frozen P1 relations plus the reviewed additive Quan Lộc successor (pinned file and effective digest). Ref001/legacy handles keep the frozen registry.
+    const successorText=readFileSync(resolve(root,QUAN_LOC_RELATION_SUCCESSORS_PATH),'utf8').replaceAll('\r\n','\n');
+    if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('QUAN_LOC_RELATION_SUCCESSOR_FILE_HASH_MISMATCH');
+    const unitIds=new Set(sources.packets.flatMap(pk=>pk.units.map(u=>u.unitId)));
+    const relations=relationSuccessors?effectiveQuanLocRelations(corpus.legacy.inputs.documents.relations,JSON.parse(successorText),unitIds,pins.relationSuccessors.relations):corpus.legacy.inputs.documents.relations;
     for(const packet of sources.packets)for(const raw of packet.units){
         if(known.has(raw.unitId))fail(`QUAN_LOC_DUPLICATE_CANONICAL_ID:${raw.unitId}`);known.add(raw.unitId);
         const input={...sources.context,raw},compiled=compileP2Placement(input);
@@ -41,5 +52,5 @@ export function loadP2QuanLoc(root){
             interpretationAllowed:false,blockers:raw.blockers,dependencies:compiled.dependencies.length,witnessCount:raw.witnesses.length,publication:'WITHHELD'});
     }
     // One registry: the complete Ref001/legacy corpus plus these handles, so cross-unit and legacy peer effects stay intact.
-    return freeze({sources,corpus,handles,inventory,registry:createP2IntegrationFromCorpus(corpus,handles)});
+    return freeze({sources,corpus,handles,inventory,relations,registry:createP2IntegrationFromCorpus(corpus,handles)});
 }

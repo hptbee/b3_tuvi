@@ -36,6 +36,22 @@ export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:t
 export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
 // Quan Lộc batch-1 co-host units (quan-loc-batch1-cohort). Registered WITHHELD: no review, approval or release exists for them.
 export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+// Four units failed source/domain review (exclusion:null silently takes the alternative of unadopted conventions CO-1, EX-1, R-GRADE).
+// They stay registered WITHHELD: the published executor never executes them and no release may name them.
+export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
+// The only Quan Lộc batch-1 units that can ever be executed by the published runtime (still need a registered review to be released).
+export const QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS=Object.freeze(QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS.includes(id)));
+// A release of either unit of a pair is refused unless its definition carries the reviewed SHOWN_TOGETHER relation for that pair
+// (the same chart pair is read from two entries and must be shown together, never netted).
+export const QUAN_LOC_REQUIRED_RELATION_PAIRS=Object.freeze([Object.freeze(['P2:liem_trinh:quan_loc:2','P2:that_sat:quan_loc:2'])]);
+export function requiredRelationProblem(unitId,relations){
+ for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){
+  if(unitId!==a&&unitId!==b)continue;
+  const ok=Array.isArray(relations)&&relations.some(r=>r&&((r.left===a&&r.right===b)||(r.left===b&&r.right===a))&&r.peerEffect==='SHOWN_TOGETHER'&&r.status==='COMPATIBLE_NO_RELATION'&&r.type===null&&r.anchors?.functionPalace==='quan_loc');
+  if(!ok)return 'QUAN_LOC_REQUIRED_RELATION_MISSING';
+ }
+ return null;
+}
 export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].

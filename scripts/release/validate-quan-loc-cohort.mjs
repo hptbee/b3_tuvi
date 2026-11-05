@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS,unitIdOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,unitIdOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {QUAN_LOC_RELATION_SUCCESSORS_PATH,hasShownTogether} from '../../backend/src/knowledge/semantics/interpretationV3/quanLocRelations.js';
 import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 
 export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
@@ -30,7 +31,7 @@ const sentences=t=>String(t).split(/(?<=[.;])\s+/u).map(s=>s.trim()).filter(s=>s
 const strings=v=>typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(strings):v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 
 /** @returns string[] problem codes (empty when valid). */
-export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,others=[],artifact}){
+export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,others=[],artifact,relationSuccessors}){
  const problems=[],bad=(code,detail='')=>problems.push(detail?`${code}:${detail}`:code);
  if(cohort?.schema!=='b3.v3-wave-editorial-candidates/1'||cohort.cohortId!==COHORT_ID)bad('COHORT_IDENTITY');
  if(cohort?.author?.registeredEditorialReview!==false||cohort.author?.kind!=='ai-agent')bad('AUTHOR_CLAIM');
@@ -55,6 +56,17 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
    else if(c.publication!=='withheld')bad(BLOCKED_UNIT_IDS.includes(id)?'BLOCKED_UNIT_NOT_WITHHELD':'UNIT_IN_RELEASE_ARTIFACT',id);
   }
   for(const id of decoded.keys())if(/^P2:[a-z_]+:quan_loc:d+$/u.test(id)&&packet?.units?.some(u=>u.unitId===id)&&!QUAN_LOC_BATCH1_UNIT_IDS.includes(id))bad('ARTIFACT_FOREIGN_UNIT',id);
+ }
+ // The Thất Sát + Liêm Trinh pair is read from two entries and must be shown together: a pair unit may not be a candidate unless the
+ // reviewed SHOWN_TOGETHER relation exists in the additive successor and the notice of both units cites it.
+ if(relationSuccessors!==undefined){
+  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){
+   if(!hasShownTogether(relationSuccessors?.successors??[],a,b))bad('PAIR_RELATION_MISSING',a+'|'+b);
+   for(const id of [a,b]){
+    const m=(cohort?.candidates??[]).find(c=>c.unitId===id)?.sentenceMap?.find(x=>x.field==='relationNoticeVi');
+    if(!m?.sourceIds?.includes('QUAN-LOC-RELATIONS')||!sources.has('QUAN-LOC-RELATIONS'))bad('PAIR_RELATION_NOT_CITED',id);
+   }
+  }
  }
  const known=new Set(others.flatMap(strings).flatMap(sentences));
  for(const c of cohort?.candidates??[]){
@@ -94,7 +106,7 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
 export function loadInputs(root=ROOT){
  const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
  const cohort=JSON.parse(lf(COHORT_PATH)),packetText=lf(PACKET_PATH),source=cohort.sources.find(s=>s.id.startsWith('J2-'));
- return {cohort,artifact:JSON.parse(lf(ARTIFACT_PATH)),packet:JSON.parse(packetText),packetSha256:sha256Hex(packetText),sourceLines:lf(source.path).split('\n'),others:OTHER_COHORTS.map(p=>JSON.parse(lf(p)))};
+ return {cohort,relationSuccessors:JSON.parse(lf(QUAN_LOC_RELATION_SUCCESSORS_PATH)),artifact:JSON.parse(lf(ARTIFACT_PATH)),packet:JSON.parse(packetText),packetSha256:sha256Hex(packetText),sourceLines:lf(source.path).split('\n'),others:OTHER_COHORTS.map(p=>JSON.parse(lf(p)))};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  const problems=validateQuanLocCohort(loadInputs());

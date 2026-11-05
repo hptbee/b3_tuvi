@@ -24,6 +24,8 @@ export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relati
 const quanLocPins = JSON.parse(readFileSync(new URL('./quan-loc-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(quanLocPins);
 export function quanLocFamily(unitId){return quanLocPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+// Final Quan Lộc relation registry digest: the frozen P1 relations plus the reviewed additive successor (quan-loc-relation-successors.v1.json).
+export function quanLocRelationDigest(){return quanLocPins.relationSuccessors.relations;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });

@@ -89,6 +89,13 @@
       "role": "runtime relations and separate cell-dispute signals"
     },
     {
+      "id": "QUAN-LOC-RELATIONS",
+      "path": "backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json",
+      "sha256": "5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "additive reviewed SHOWN_TOGETHER relation successor for the Quan Lộc pair read from two entries"
+    },
+    {
       "id": "P1-CONVENTIONS",
       "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
       "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
@@ -358,7 +365,8 @@
             "J2-753",
             "P1-RELATIONS",
             "P2-PACKET",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "QUAN-LOC-RELATIONS"
           ]
         },
         {
@@ -574,7 +582,8 @@
             "J2-753",
             "P1-RELATIONS",
             "P2-PACKET",
-            "P6-PRESENTATION"
+            "P6-PRESENTATION",
+            "QUAN-LOC-RELATIONS"
           ]
         },
         {

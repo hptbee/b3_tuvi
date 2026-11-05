@@ -35,5 +35,11 @@
         "P2:tu_vi:quan_loc:1": "efbb5e6fcd80f36a013d1ed0edc594f64d1857bdf7757e54aaf2976a94ed6911"
       }
     }
-  ]
+  ],
+  "relationSuccessors": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json",
+    "fileSha256": "5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f",
+    "baseRelations": "348a8fe9eca99d2d8a74bab2fa842bdb94c860c2453a3d83311c4864548b5708",
+    "relations": "f2fbe6cba048f79308ec6670a3b3588b28e64a21e7421cb34595ebe1253a1562"
+  }
 }

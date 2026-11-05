@@ -45,7 +45,10 @@ test('records derive from the pinned cohort, match the source units and keep sou
         assert.equal(r.contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[d.unitId]);
         assert.equal(d.sourceAuthentication,'UNRESOLVED');assert.equal(d.rights,'UNRESOLVED');
         assert.ok(d.lineage.sourceRefs.some(s=>s.startLine===u.locator.line&&s.original.includes(u.clause)));
-        assert.deepEqual(d.lineage.relations,[]);
+        // Only the Thất Sát + Liêm Trinh pair carries a relation: the reviewed additive SHOWN_TOGETHER row (QL1-REL-001).
+        const pair=['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'].includes(d.unitId);
+        assert.deepEqual(d.lineage.relations.map(x=>x.id),pair?['QL1-REL-001']:[]);
+        if(pair)assert.equal(d.lineage.relations[0].peerEffect,'SHOWN_TOGETHER');
     }
     assert.deepEqual(Object.fromEntries(prepared.map(r=>[r.definition.unitId,r.definition.lineage.cellDisputes.map(x=>x.id)])),{
         'P2:that_sat:quan_loc:1':[],'P2:that_sat:quan_loc:2':[],'P2:liem_trinh:quan_loc:1':[],'P2:liem_trinh:quan_loc:2':[],
@@ -153,11 +156,22 @@ test('generated preparation and engineering verification are current, withheld a
     assert.throws(()=>run(['--check-verification','--cohort=nope']),/^Error: P2_COHORT_UNKNOWN_COHORT$/);
 });
 
-test('the published executor cannot yet execute these units, so they fail closed even if a review were recorded', () => {
+test('the published executor runs the three candidates and still never executes the four blocked units', () => {
     const execute=createPublishedP2Executor(fileURLToPath(new URL('../../',import.meta.url)));
-    const positive=unitsSource.units[0].witnesses.find(w=>w.role==='positive_a');
-    assert.ok(positive);
-    for(const id of QUAN_LOC_BATCH1_UNIT_IDS)assert.equal(execute(normalizedChartOf(positive.cast),id,'COMPUTED'),null,id);
+    for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
+        const unit=unitsSource.units.find(u=>u.unitId===id),positive=unit.witnesses.find(w=>w.role==='positive_a');
+        assert.ok(positive);
+        const result=execute(normalizedChartOf(positive.cast),id,'COMPUTED');
+        if(BLOCKED_UNIT_IDS.includes(id))assert.equal(result,null,id);
+        else{assert.equal(result.unitId,id);assert.equal(result.result,'APPLIES',id);assert.deepEqual(result.conventions,[]);}
+    }
+});
+
+test('the pair relation is required: validator rejects a missing successor row or an uncited notice', () => {
+    const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
+    has(mutated(x=>{x.relationSuccessors.successors=[];}),'PAIR_RELATION_MISSING');
+    has(mutated(x=>{x.relationSuccessors.successors[0].peerEffect='LIVE_PEER';}),'PAIR_RELATION_MISSING');
+    has(mutated(x=>{const m=x.cohort.candidates.find(c=>c.unitId==='P2:that_sat:quan_loc:2').sentenceMap.find(s=>s.field==='relationNoticeVi');m.sourceIds=m.sourceIds.filter(i=>i!=='QUAN-LOC-RELATIONS');}),'PAIR_RELATION_NOT_CITED');
 });
 
 test('the release artifact is checked through decoded tokens: the seven units are withheld and the four blocked units can never be candidates', () => {

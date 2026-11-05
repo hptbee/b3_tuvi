@@ -1,0 +1,134 @@
+// Quan Lộc batch 1 in the published runtime: the executor runs the three non-blocked candidates through the real cross-wave
+// evaluator exactly like other P2 records, never runs the four blocked units, and refuses the Thất Sát + Liêm Trinh pair without
+// its reviewed SHOWN_TOGETHER relation. Nothing here reviews, approves or releases a record: "released" records below are
+// synthetic fixtures handed to createV3Interpreter, the same device the gateway tests use for sets the governance cannot yet produce.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
+import {createV3Interpreter} from '../src/knowledge/v3Release/v3Runtime.js';
+import {QUAN_LOC_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,requiredRelationProblem,tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {v3Base} from '../src/knowledge/v3Release/v3Policy.js';
+import {deriveQuanLocBatch1Records} from '../src/knowledge/v3Release/v3Inputs.js';
+import {publicProvenance} from '../src/knowledge/stars/starContent.js';
+import {applyQuanLocRelationSuccessors,hasShownTogether,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../src/knowledge/semantics/interpretationV3/quanLocRelations.js';
+import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
+
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const lf=p=>fs.readFileSync(root+p,'utf8').replaceAll('\r\n','\n');
+const packet=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
+const unit=id=>packet.units.find(u=>u.unitId===id);
+const witness=(id,role)=>unit(id).witnesses.find(w=>w.role===role);
+const chartOf=cast=>normalizedChartOf({...cast,name:''});
+const records=deriveQuanLocBatch1Records(p=>lf(p));
+const execute=createPublishedP2Executor(root);
+const synthetic=id=>{const r=records.find(x=>x.definition.unitId===id);
+ return {candidateId:tokenOf(id),publication:'released',contentDigest:r.contentDigest,publicContent:r.publicContent,provenance:publicProvenance('UNRESOLVED')};};
+
+test('scope: three candidates and four blocked units partition the seven registered Quan Lộc units', () => {
+ assert.deepEqual(QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
+ assert.deepEqual(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2','P2:thai_duong:quan_loc:1']);
+ assert.deepEqual([...QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,...QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS].sort(),[...QUAN_LOC_BATCH1_UNIT_IDS].sort());
+});
+
+test('the published executor runs each candidate through the real evaluator: APPLIES only when the pair holds, convention-free', () => {
+ for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
+  for(const role of ['positive_a','positive_b']){
+   const r=execute(chartOf(witness(id,role).cast),id,'COMPUTED');
+   assert.ok(r,`${id} ${role}`);assert.equal(r.unitId,id);assert.equal(r.result,'APPLIES',`${id} ${role}`);assert.deepEqual(r.conventions,[]);
+  }
+  for(const role of ['negative_host_only','negative_host_absent']){
+   const r=execute(chartOf(witness(id,role).cast),id,'COMPUTED');
+   assert.ok(r,`${id} ${role}`);assert.equal(r.result,'DOES_NOT_APPLY',`${id} ${role}`);
+  }
+  // A calendar conversion that is not COMPUTED never yields an evaluated result.
+  assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,'BOUNDARY_UNCERTAIN'),null,id);
+  assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,undefined),null,id);
+ }
+});
+
+test('the Thất Sát + Liêm Trinh pair is evaluated with the reviewed SHOWN_TOGETHER relation: not live, not netted', () => {
+ const [liem,sat]=QUAN_LOC_REQUIRED_RELATION_PAIRS[0];
+ assert.deepEqual([liem,sat],['P2:liem_trinh:quan_loc:2','P2:that_sat:quan_loc:2']);
+ const chart=chartOf(witness(sat,'positive_a').cast);
+ for(const [id,other] of [[sat,liem],[liem,sat]]){
+  const r=execute(chart,id,'COMPUTED'),peer=r.peers.find(p=>p.unitId===other);
+  assert.equal(r.result,'APPLIES');assert.ok(peer,`${id} peer`);
+  assert.equal(peer.peerEffect,'SHOWN_TOGETHER');assert.equal(peer.live,false);assert.equal(peer.result,'APPLIES');
+  assert.equal(peer.relationStatus,'COMPATIBLE_NO_RELATION');assert.equal(peer.relationType,null);
+ }
+ const thaiDuong=execute(chartOf(witness('P2:thai_duong:quan_loc:1','positive_a').cast),'P2:thai_duong:quan_loc:1','COMPUTED');
+ assert.deepEqual(thaiDuong.peers,[],'Thái Dương + Thái Âm has no counterpart unit in the registry, so no relation is needed');
+});
+
+test('blocked and unregistered Quan Lộc ids are never executed, on any witness chart', () => {
+ for(const id of QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS)for(const w of unit(id).witnesses){
+  assert.equal(execute(chartOf(w.cast),id,'COMPUTED'),null,`${id} ${w.role}`);
+ }
+ const chart=chartOf(witness('P2:that_sat:quan_loc:2','positive_a').cast);
+ for(const id of ['P2:that_sat:quan_loc:3','P2:tu_vi:quan_loc:2','P2:thien_cu:quan_loc:1'])assert.equal(execute(chart,id,'COMPUTED'),null,id);
+});
+
+test('a hypothetical released candidate is served through the real runtime only on a chart where it applies', () => {
+ for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
+  const interpreter=createV3Interpreter([synthetic(id)],{root}),u=unit(id),selection={starId:u.starId,palaceId:'quan_loc'};
+  const hit=interpreter.interpret(witness(id,'positive_a').cast,selection);
+  assert.equal(hit.availability,'released',id);assert.equal(hit.interpretations.length,1);
+  assert.equal(hit.interpretations[0].starId,u.starId);assert.deepEqual(hit.interpretations[0].cohostStarIds,[u.cohostStarId]);assert.equal(hit.interpretations[0].applicability,'APPLIES');
+  const miss=interpreter.interpret(witness(id,'negative_host_only').cast,selection);
+  assert.notEqual(miss.availability,'released',id);assert.deepEqual(miss.interpretations,[]);
+ }
+});
+
+test('a hypothetical released record of a blocked unit is never served', () => {
+ for(const id of QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS){
+  const u=unit(id),interpreter=createV3Interpreter([synthetic(id)],{root}),selection={starId:u.starId,palaceId:'quan_loc'};
+  for(const w of u.witnesses.filter(w=>w.role!=='uncertain')){
+   const out=interpreter.interpret(w.cast,selection);
+   assert.deepEqual(out.interpretations,[],`${id} ${w.role}`);assert.notEqual(out.availability,'released',`${id} ${w.role}`);
+  }
+ }
+});
+
+test('policy gate: the pair units cannot be released without the reviewed SHOWN_TOGETHER relation', () => {
+ const row={left:'P2:liem_trinh:quan_loc:2',right:'P2:that_sat:quan_loc:2',type:null,status:'COMPATIBLE_NO_RELATION',peerEffect:'SHOWN_TOGETHER',anchors:{functionPalace:'quan_loc'}};
+ for(const id of QUAN_LOC_REQUIRED_RELATION_PAIRS[0]){
+  assert.equal(requiredRelationProblem(id,[row]),null);assert.equal(requiredRelationProblem(id,[{...row,left:row.right,right:row.left}]),null);
+  for(const bad of [undefined,[],[{...row,peerEffect:'LIVE_PEER'}],[{...row,status:'UNRESOLVED'}],[{...row,type:'qualifies'}],[{...row,right:'P2:that_sat:quan_loc:1'}],[{...row,anchors:{functionPalace:'menh'}}]])
+   assert.equal(requiredRelationProblem(id,bad),'QUAN_LOC_REQUIRED_RELATION_MISSING');
+ }
+ assert.equal(requiredRelationProblem('P2:thai_duong:quan_loc:1',[]),null,'thai_duong:1 has no required relation');
+ // The registered records carry the relation; stripping it makes the record malformed, so it can never become eligible.
+ for(const id of QUAN_LOC_REQUIRED_RELATION_PAIRS[0]){
+  const r=records.find(x=>x.definition.unitId===id);
+  assert.equal(requiredRelationProblem(id,r.definition.lineage.relations),null,id);
+  assert.equal(v3Base.recordProblem(r),null,id);
+  const stripped=structuredClone(r);stripped.definition.lineage.relations=[];
+  assert.notEqual(v3Base.recordProblem(stripped),null,id);
+ }
+});
+
+test('relation successor mechanism is additive-only and cannot hold a live peer, an exclusion or a rewrite of the frozen registry', () => {
+ const base=JSON.parse(lf('docs/knowledge/research/v3-domain-rulings-p1/relations.json')),successors=JSON.parse(lf(QUAN_LOC_RELATION_SUCCESSORS_PATH));
+ const ids=new Set(packet.units.map(u=>u.unitId)),before=JSON.stringify(base);
+ const effective=applyQuanLocRelationSuccessors(base,successors,ids);
+ assert.equal(JSON.stringify(base),before,'the frozen registry object is not mutated');
+ assert.equal(effective.relations.length,base.relations.length+1);
+ assert.deepEqual(effective.relations.slice(0,base.relations.length),base.relations,'every frozen row is unchanged and in place');
+ assert.equal(hasShownTogether(effective.relations,'P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'),true);
+ assert.equal(hasShownTogether(base.relations,'P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'),false);
+ const mutate=change=>{const s=structuredClone(successors);change(s.successors[0]);return s;};
+ const code=(s,units=ids)=>{try{applyQuanLocRelationSuccessors(base,s,units);return null;}catch(e){return e.message;}};
+ assert.equal(code(mutate(r=>{r.peerEffect='LIVE_PEER';})),'QUAN_LOC_RELATION_NOT_SHOWN_TOGETHER');
+ assert.equal(code(mutate(r=>{r.peerEffect='REPLACES_RIGHT';})),'QUAN_LOC_RELATION_NOT_SHOWN_TOGETHER');
+ assert.equal(code(mutate(r=>{r.type='qualifies';})),'QUAN_LOC_RELATION_NOT_SHOWN_TOGETHER');
+ assert.equal(code(mutate(r=>{r.op='replace';})),'QUAN_LOC_RELATION_OP');
+ assert.equal(code(mutate(r=>{r.left='P2:that_sat:thien_di:2';})),'QUAN_LOC_RELATION_UNKNOWN_UNIT');
+ assert.equal(code(mutate(r=>{r.right=r.left;})),'QUAN_LOC_RELATION_UNKNOWN_UNIT');
+ assert.equal(code(mutate(r=>{r.ownerDecision='OD-X';})),'QUAN_LOC_RELATION_OWNER_DECISION');
+ assert.equal(code(mutate(r=>{r.extra=1;})),'QUAN_LOC_RELATION_SHAPE');
+ assert.equal(code(mutate(r=>{r.id='REL-R-02';})),'QUAN_LOC_RELATION_ID');
+ assert.equal(code({...successors,schema:'b3.wave2-relation-successors/1'}),'QUAN_LOC_RELATION_SCHEMA');
+ assert.equal(code({...successors,successors:[successors.successors[0],{...successors.successors[0],id:'QL1-REL-002'}]}),'QUAN_LOC_RELATION_PAIR_EXISTS');
+});
