@@ -36,11 +36,11 @@ test('missing, altered or cross-record registration is refused before reading it
 });
 
 test('all C2 sources are mandatory and pinned; natal position cannot authorize a general meaning',()=>{
- for(const p of SUPPORTING_ADDITION_FILES.slice(3)){
+ for(const p of Object.values(addition.sourceFiles).map(source=>source.path)){
   assert.throws(()=>composeSupportingPacket(read(basePath),f=>f===p?null:read(f)),/SOURCE_MISSING/);
   assert.throws(()=>composeSupportingPacket(read(basePath),f=>f===p?read(f)+'changed':read(f)),/SOURCE_PIN/);
  }
- const [thuong,su]=packet.records.slice(-2);
+ const [thuong,su]=packet.records.slice(13,15);
  assert.equal(thuong.sourceDefinition.clause,'天傷乃上天虛耗之神');
  assert.equal(su.sourceDefinition.clause,'天使乃上天傳使之神');
  assert.equal(thuong.themes.find(t=>t.key==='adverse_allusion').conditional,true);
