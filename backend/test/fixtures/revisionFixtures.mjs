@@ -1,3 +1,4 @@
+import {SUPPORTING_ADDITION_PATH,SUPPORTING_ADDITION_SOURCE} from '../../src/knowledge/stars/supportingRegistrations.js';
 // SYNTHETIC per-record revision fixtures (b3.star-record-revisions/1). Placeholder Vietnamese and a fixture author; never
 // written to the repository. A revision of tu_vi is motivated by the committed review report of tu_vi at its digest.
 import fs from 'node:fs';
@@ -33,6 +34,10 @@ export function fixtureRevision(record, { id = `${record.starId}.r1`, base = bas
  * copy derives exactly the committed artifacts (tests that copy the governance files).
  */
 export function copyReleaseDirs(tmp, libraries) {
+    if (libraries.some(lib=>lib.libraryId==='supporting-stars-v1')) for (const rel of [SUPPORTING_ADDITION_PATH,SUPPORTING_ADDITION_SOURCE]) {
+        fs.mkdirSync(path.dirname(path.join(tmp,rel)),{recursive:true});
+        fs.copyFileSync(path.join(REPO_ROOT,rel),path.join(tmp,rel));
+    }
     for (const lib of libraries) for (const dir of [lib.reviewsDir, lib.revisionsDir].filter(Boolean)) {
         const from = path.join(REPO_ROOT, dir);
         if (!fs.existsSync(from)) continue;

@@ -1,0 +1,186 @@
+{
+  "schema": "b3.supporting-addition/1",
+  "sourceFiles": {
+    "T1_QA": {
+      "path": "docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "fresh_pdf_text_extraction",
+      "fileLfSha256": "7e12224da27994a8fbf73657d2dfeb95961a225c4a6566eb09d9159e082e4583",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "supporting-stars-v1.quoc_an",
+      "starId": "quoc_an",
+      "nameVi": "Quốc Ấn",
+      "nameHan": null,
+      "sourceSpellings": [
+        "Quốc Ấn"
+      ],
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_SOURCE_IDENTITY",
+        "note": "T1 names Quốc Ấn. Original Han is not attested in this Vietnamese section; 國印 is only a research correspondence. Bare Ấn is not an alias (Thiên Tướng ambiguity).",
+        "evidence": [
+          {
+            "source": "T1_QA",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "note": "No categorical class or group is stated in the bounded entry.",
+        "evidence": [
+          {
+            "source": "T1_QA",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "exams_and_office",
+          "labelVi": "Thuận lợi thi cử, công danh và gìn giữ chức quyền",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        },
+        {
+          "key": "obstructed_office",
+          "labelVi": "Bế tắc, thất bại và mất chức khi bị Tuần, Triệt án ngữ",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "tuan_triet_an_ngu",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Preserve the source comma in Tuần, Triệt án ngữ; no AND/OR or engine predicate is adopted.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "bare_an_alias",
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        },
+        {
+          "kind": "automated_tuan_triet_predicate",
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        },
+        {
+          "kind": "personalized_palace_judgment",
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        },
+        {
+          "kind": "interactions_formations_temporal",
+          "evidence": [
+            {
+              "source": "T1_QA",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "e80dd0f8edee0ed4d74c6c8331939a3c62f27f6141deba55459831f3d9fa7814"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "HAN_NAME_NOT_ATTESTED_IN_T1",
+        "SINGLE_MODERN_SOURCE",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED"
+      ],
+      "editorial": {
+        "overviewVi": "Theo Tử Vi Đẩu Số Tân Biên, Quốc Ấn thuộc hành Thổ. Mục riêng của sao nêu cả mặt thuận lợi về công danh và mặt bất lợi khi bị Tuần, Triệt án ngữ.",
+        "favourableVi": "Nguồn này luận Quốc Ấn có lợi cho thi cử và cầu công danh, đồng thời giúp gìn giữ chức vị, quyền hành.",
+        "unfavourableVi": "Khi gặp Tuần, Triệt án ngữ, nguồn luận công việc bị ngăn trở, bế tắc, thất bại và bị bãi miễn chức vị.",
+        "conditionsVi": "Giữ nguyên điều kiện “Tuần, Triệt án ngữ” của nguồn; chưa quy dấu phẩy thành điều kiện đồng thời hay lựa chọn. Đây là mô tả kiến thức chung, chưa phải quy tắc tự động áp vào lá số.",
+        "limitationsVi": "Chỉ trình bày mục Quốc Ấn trong bản Tân Biên được lưu giữ. Chưa xác thực nguyên bản in hoặc tình trạng quyền; chưa có đối chiếu độc lập. Mục trích này không xác lập nhóm sao, Bắc/Nam Đẩu hay hóa khí. Không đồng nhất chữ Ấn đứng riêng với Quốc Ấn. Các luận giải truyền thống không bảo đảm kết quả cá nhân.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "author": "Codex Agent 1; not an editorial reviewer",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-quoc-an.editorial.1"
+      },
+      "status": {
+        "researchStorage": "bounded_source_research",
+        "sourceReview": "not_eligible_editorial_review",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed",
+        "interpretationStatus": "unreviewed",
+        "secondReview": "pending"
+      }
+    }
+  ]
+}

@@ -97,6 +97,8 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `supportingQuocAnRegistration.test.mjs`: actual bounded canonical addition, source pins, preserved historical records, failed mutation controls and real withheld HTTP/private-bundle boundary. No new natal oracle, source authentication, registered review or publication approval.
+
 - `supportingRegisteredReviewIntake.test.mjs`: exact registered supporting-meaning review-input identities, all source-span hashes, preserved adverse/disputed scope and unactivated-proposal separation; real HTTP confirms generated private bundles do not publish meanings or become publicly fetchable. No synthetic approval, source authentication, placement golden or meaning verification is granted.
 - `p2CanonicalRegistration.integration.test.mjs`: real ENGINE_CAST source/predicate comparison and canonical API withholding, with explicitly synthetic in-memory review permission to verify real published dispatch. No fake dispatch, natal goldens, registered review or publication. Preserves exact prepared digest, decisive exclusions/alternatives, peer scope and all existing releases.
 
