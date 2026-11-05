@@ -1,0 +1,420 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "duong_phu",
+    "hoa_cai"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "C_DUONG": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/duong-phu.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "fileLfSha256": "f14541a19f7dc567f6b148bbf0bb72594aca89ac4a1f61e1a848fc9be2a274b7",
+      "lfSha256": "3576f396cb3f8061ecfffa103568eac26ac486fd1d39abe46947ce05c01f7e83",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "web_pdf_parsed_text_capture",
+      "pdfPage1Based": 44,
+      "section": "3.40",
+      "webParserLineMap": [
+        1349,
+        1350,
+        1351,
+        1352
+      ],
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION"
+    },
+    "C_HOA": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/hoa-cai-core.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "fileLfSha256": "763fdc564a59c6c459bdea4fdbb1adb2f79d84fcf409bea97699112e38fcbced",
+      "lfSha256": "a474b18401086ca82223e09c77e56f71eedbff73933045e0857b6f11462443ac",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "web_pdf_parsed_text_capture",
+      "pdfPage1Based": 45,
+      "section": "3.44",
+      "webParserLineMap": [
+        1362,
+        1363,
+        1364,
+        1367
+      ],
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION"
+    },
+    "C_PLACE_DUONG": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "fileLfSha256": "368c1dbf33af641dc33f569310ab0256d62c22f4f93defda125d25bb39640be6",
+      "lfSha256": "f8d3dc3a5340bf3f6d78e1509ae19673243682dfab04d84087919522f8811cba",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "retained_working_edition",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION"
+    },
+    "C_PLACE_HOA": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-hoa-cai.txt",
+      "startLine": 1,
+      "endLine": 6,
+      "fileLfSha256": "eaab8bc9b7be95706dacfa26e262d0c497c5b9f685e4da7b585fc48f044e8061",
+      "lfSha256": "263f36198f31394c4a1f07c6e0643f999084d12ce521a2f7c529512c8615ddc4",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "retained_working_edition",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-cohort-c.duong_phu",
+      "starId": "duong_phu",
+      "nameVi": "Đường Phù",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "CATALOG_VI_NAME_AND_SOURCE_NATAL_PROFILE",
+        "note": "T1 names the Vietnamese star; no Han spelling or alias is asserted.",
+        "evidence": [
+          {
+            "source": "C_DUONG",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "b545a7df9bded8a259891d49bd92e5f1b92a7631c231ec39ba01e459b7d5900e"
+          },
+          {
+            "source": "C_PLACE_DUONG",
+            "startLine": 1,
+            "endLine": 7,
+            "lfSha256": "f8d3dc3a5340bf3f6d78e1509ae19673243682dfab04d84087919522f8811cba"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "C_DUONG",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "b545a7df9bded8a259891d49bd92e5f1b92a7631c231ec39ba01e459b7d5900e"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "BOUNDED_GENERAL_ENTRY_CORE",
+        "evidence": [
+          {
+            "source": "C_DUONG",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "3576f396cb3f8061ecfffa103568eac26ac486fd1d39abe46947ce05c01f7e83"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "dignity_career_property",
+          "labelVi": "Uy nghi, công danh và nhà đất theo nguồn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "C_DUONG",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "e2b9d1f2607ce56c3ea34f02986e72c4dfd923ce433d79e1f4b8eeeb3f5874dc"
+            }
+          ]
+        },
+        {
+          "key": "arrest_imprisonment_with_ho",
+          "labelVi": "Bắt giữ, tù đày trong điều kiện nguồn nêu",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "C_DUONG",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "4af77924533231f8a5d98962d655f13bae29adefd27df91548bab7463ca38027"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "ho_same_palace",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Hổ"
+          ],
+          "sourceRelation": "đồng cung",
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "C_DUONG",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "4af77924533231f8a5d98962d655f13bae29adefd27df91548bab7463ca38027"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_PALACE_OR_INTERACTION_EXECUTOR",
+          "evidence": [
+            {
+              "source": "C_DUONG",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "4af77924533231f8a5d98962d655f13bae29adefd27df91548bab7463ca38027"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "HAN_NAME_NOT_ATTESTED_IN_RETAINED_T1",
+        "SINGLE_WORKING_EDITION_FAMILY",
+        "PDF_BYTES_NOT_INDEPENDENTLY_REHASHED_THIS_CAPTURE",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Theo mục riêng trong Tử Vi Đẩu Số Tân Biên, Đường Phù thuộc Mộc; lời luận nêu cả mặt thuận và điều kiện bất lợi.",
+        "favourableVi": "Nguồn gắn sao này với dáng đường bệ, vẻ uy nghi, thuận lợi khi cầu công danh và mua sắm nhà đất; nhà đất được luận theo hướng cao đẹp, rộng rãi.",
+        "unfavourableVi": "Trong trường hợp Hổ ở cùng cung, nguồn luận có việc bắt giữ, tù đày. Đây là lời bất lợi có điều kiện của sách, không phải kết luận về một cá nhân.",
+        "conditionsVi": "Giữ nguyên token Hổ và quan hệ cùng cung. Chưa biến câu này thành bộ luật phối sao; không áp lời bất lợi khi chỉ biết Đường Phù xuất hiện.",
+        "limitationsVi": [
+          "Giới hạn trong mục riêng của bản Tân Biên được lưu; chưa xác thực bản in cổ hoặc quyền sử dụng.",
+          "Không suy thêm phân loại cát/sát, Bắc/Nam Đẩu, độ sáng hay hóa khí; ngũ hành nêu theo nguồn, không theo màu giao diện.",
+          "Các nghĩa chung không thay cho diễn giải tại một cung; mọi điều kiện phối sao ở đây chỉ được mô tả, không được thực thi."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent1",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-c.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "SOURCE_PROFILE_VERIFIED_REUSED_F01",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-cohort-c.hoa_cai",
+      "starId": "hoa_cai",
+      "nameVi": "Hoa Cái",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "CATALOG_VI_NAME_AND_SOURCE_NATAL_PROFILE",
+        "note": "T1 names the Vietnamese star; no Han spelling or alias is asserted.",
+        "evidence": [
+          {
+            "source": "C_HOA",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "9d89f7fe65b7df532b9345e940ca8a420d7599fc8e02fecac8367b074fabf92c"
+          },
+          {
+            "source": "C_PLACE_HOA",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "263f36198f31394c4a1f07c6e0643f999084d12ce521a2f7c529512c8615ddc4"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Kim"
+          ],
+          "evidence": [
+            {
+              "source": "C_HOA",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "9d89f7fe65b7df532b9345e940ca8a420d7599fc8e02fecac8367b074fabf92c"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "BOUNDED_GENERAL_ENTRY_CORE",
+        "evidence": [
+          {
+            "source": "C_HOA",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "a474b18401086ca82223e09c77e56f71eedbff73933045e0857b6f11462443ac"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "dignity_status_career",
+          "labelVi": "Vẻ uy nghi, phú quý và công danh theo nguồn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "C_HOA",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "7a47d906bacdcec61a6a73fff2bdf9f38366201f1dba5aa6dc1b6a6cd6bd185d"
+            }
+          ]
+        },
+        {
+          "key": "sexual_character_under_source_condition",
+          "labelVi": "Nét dâm đãng trong điều kiện nguồn nêu",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "C_HOA",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "39bf800d017baf589da93bd06e6f7c134ec866edde7e411d37d43e23e4684b9e"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "moc_rieu_hoi_hop",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Mộc",
+            "Riêu"
+          ],
+          "sourceRelation": "hội hợp",
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION",
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "C_HOA",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "39bf800d017baf589da93bd06e6f7c134ec866edde7e411d37d43e23e4684b9e"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "key": "unresolved_tan_token",
+          "kind": "SOURCE_READING_UNCERTAINTY",
+          "affects": [],
+          "note": "The later source clause literally reads Tấn. It is not silently mapped to Tấu; the Mệnh clause is outside this bounded general core.",
+          "originalSource": {
+            "section": "3.44",
+            "pdfPage1Based": 45,
+            "webParserLinesInclusive": [
+              1368,
+              1368
+            ]
+          }
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "FORMATION_DEFERRED",
+          "sourceSection": "3.44",
+          "webParserLinesInclusive": [
+            1365,
+            1366
+          ],
+          "execution": "NONE"
+        },
+        {
+          "kind": "PALACE_CLAUSE_UNRESOLVED_TOKEN",
+          "sourceSection": "3.44",
+          "webParserLinesInclusive": [
+            1368,
+            1368
+          ],
+          "execution": "NONE"
+        }
+      ],
+      "gaps": [
+        "HAN_NAME_NOT_ATTESTED_IN_RETAINED_T1",
+        "SINGLE_WORKING_EDITION_FAMILY",
+        "PDF_BYTES_NOT_INDEPENDENTLY_REHASHED_THIS_CAPTURE",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Theo mục Hoa Cái trong Tử Vi Đẩu Số Tân Biên, sao thuộc Kim và được luận về vẻ uy nghi, phú quý, quyền thế, công danh; nguồn cũng có lời bất lợi có điều kiện.",
+        "favourableVi": "Phần nghĩa chung của nguồn nêu vẻ đẹp, phong thái uy nghi, phú quý và quyền thế, đồng thời luận thuận lợi cho việc cầu công danh.",
+        "unfavourableVi": "Khi gặp điều kiện hội hợp Mộc, Riêu mà nguồn nêu, sách gắn với nét dâm đãng. Giữ nguyên mặt bất lợi có điều kiện, không chuyển thành phán xét chắc chắn về một cá nhân.",
+        "conditionsVi": "Giữ nguyên các token Mộc, Riêu và quan hệ hội hợp; chưa quy dấu phẩy thành AND hay OR, chưa tự xác định phạm vi hội hợp. Không khái quát lời bất lợi thành bản tính vô điều kiện của Hoa Cái.",
+        "disputesVi": "Một câu Mệnh ở cuối mục có token Tấn chưa được xác định; không tự sửa thành Tấu. Các lời về tổ hợp Hổ, Long, Phượng và câu Mệnh được lưu riêng như chứng cứ tương lai, chưa thành nghĩa áp dụng hoặc quy tắc thực thi.",
+        "limitationsVi": [
+          "Ngũ hành Kim là thuộc tính được bản Tân Biên này nêu; không suy từ màu giao diện hay khẳng định đồng thuận mọi trường phái.",
+          "Trích lưu phần nghĩa chung và câu bất lợi; hai câu về tổ hợp và Mệnh có locator riêng, không bị coi là đã được chấp thuận cho P2/P3.",
+          "Bản nguồn chưa được xác thực lịch sử; chưa đối chiếu ảnh trong lần thu này, chưa xác định quyền và chưa có editorial review hợp lệ."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent1",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-c.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "SOURCE_PROFILE_VERIFIED_REUSED_F01",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ]
+}
