@@ -19,9 +19,9 @@ const ids=['thien_thuong','thien_su'];
 test('C2 registration preserves exact source-ready identities, source revisions and digests',()=>{
  assert.equal(inputs.revisionProblem,null);
  assert.deepEqual(packet.records.slice(0,12),JSON.parse(read(basePath)).records);
- assert.equal(packet.records.length,15);
- assert.deepEqual(packet.records.slice(-2),addition.records);
- assert.equal(new Set(packet.records.map(r=>r.starId)).size,15);
+ assert.equal(packet.records.length,17);
+ assert.deepEqual(packet.records.slice(13,15),addition.records);
+ assert.equal(new Set(packet.records.map(r=>r.starId)).size,17);
  assert.equal(packet.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
 });
 
@@ -36,11 +36,11 @@ test('missing, altered or cross-record registration is refused before reading it
 });
 
 test('all C2 sources are mandatory and pinned; natal position cannot authorize a general meaning',()=>{
- for(const p of SUPPORTING_ADDITION_FILES.slice(3)){
+ for(const p of Object.values(addition.sourceFiles).map(source=>source.path)){
   assert.throws(()=>composeSupportingPacket(read(basePath),f=>f===p?null:read(f)),/SOURCE_MISSING/);
   assert.throws(()=>composeSupportingPacket(read(basePath),f=>f===p?read(f)+'changed':read(f)),/SOURCE_PIN/);
  }
- const [thuong,su]=packet.records.slice(-2);
+ const [thuong,su]=packet.records.slice(13,15);
  assert.equal(thuong.sourceDefinition.clause,'天傷乃上天虛耗之神');
  assert.equal(su.sourceDefinition.clause,'天使乃上天傳使之神');
  assert.equal(thuong.themes.find(t=>t.key==='adverse_allusion').conditional,true);
@@ -62,7 +62,7 @@ test('current-content bundles disclose real regression blockers and grant no app
   assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  }
  const a=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(a.stars.length,15);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assert.equal(a.stars.length,17);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 
 test('real HTTP exposes only withheld metadata, never new meaning, source or approval internals',async t=>{
