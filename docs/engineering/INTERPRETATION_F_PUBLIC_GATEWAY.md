@@ -46,9 +46,9 @@ explicit source-faithful, independently approved typed disclosure is implemented
 They are never promoted to APPLIES or filled with peer text. DOES_NOT_APPLY/EXCLUDED
 yield no applicable content; missing/unknown execution is undetermined.
 
-### Served under an owner-adopted decision (amendment, 2026-11-06)
+### Served under an owner-adopted decision (amendment, 2026-11-05 UTC)
 
-**Owner decision.** On 2026-11-06 the Owner chose, between a typed disclosure (a new
+**Owner decision.** On 2026-11-05 (UTC) the Owner chose, between a typed disclosure (a new
 public schema) and plain `APPLIES` with the dependency disclosed in reviewed prose,
 the latter ("Plain APPLIES + prose"). It is the only exception to the rule above.
 CONTESTED and UNRESOLVED results, and convention-dependent results of any record

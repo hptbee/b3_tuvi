@@ -72,7 +72,7 @@ export function deriveRef001CohortRecords(read){
 const COHORT_SCHEMAS=Object.freeze(['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2']);
 export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'})});
 const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
-function servedUnderOf(read,c,u,sources){
+export function servedUnderOf(read,c,u,sources){
  if(!exact(c.servedUnder,['decisions','adoptionRecordSha256']))throw Error();
  const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
  if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m)||new Set(map.map(m=>m.adoptionRecord)).size!==1)throw Error();

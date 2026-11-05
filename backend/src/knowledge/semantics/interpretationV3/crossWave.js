@@ -20,7 +20,7 @@
 //     (v3Release/v3Execution.js) evaluates released wave units through evaluateP2CrossWaveCells only after the release
 //     runtime has authorized the exact records under policy/3 and established a COMPUTED calendar. This module itself
 //     still grants no publication or interpretation authority.
-//   - Owner-adopted domain decisions: evaluateP2CrossWaveCells accepts an optional OWNER capability (domainContracts/authority.js).
+//   - Owner-adopted domain decisions: evaluateP2CrossWaveCells accepts an optional OWNER capability (minted by the authority module).
 //     Each whole-component batch is then evaluated by evaluateV3BatchUnderDomainContracts (domainContractBatch.js), which runs the
 //     unchanged Rule E machinery over the decision-adjusted intrinsic results, so cross-wave peers still apply. A forged or simulated
 //     capability fails the run (not_evaluable); a capability with no active decision is exactly the default evaluation.

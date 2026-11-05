@@ -89,7 +89,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
      try{actual=executor(chart,unitId,conversion.calendar.certainty,released.servedUnder?{underDecision:true}:{});}catch{actual=null;}
-     // A record served under an owner-adopted decision (owner choice 2026-11-06: presented as APPLIES, its dependency disclosed in
+     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
      // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
      if(released.servedUnder){
       if(servedUnderDecision(actual,unitId,released.servedUnder,capability))items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
