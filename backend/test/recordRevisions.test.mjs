@@ -17,6 +17,7 @@ import {
     RECORD_REVISIONS_SCHEMA, REVISION_REASONS as RR, applyRecordRevisions, effectiveLibraryText, recordLocatorIds, revisionFileNumber, revisionFilesProblem, revisionsDir
 } from '../src/knowledge/stars/recordRevisions.js';
 import { LIBRARIES, PATHS, REPO_ROOT, deriveRelease, effectivePacket, readInputs, serialize, syncAiLedger } from '../scripts/buildStarRelease.mjs';
+import {SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
 import { RELEASED_DIGEST, RELEASED_REPORT, RELEASED_STAR_IDS, removeApprovalsIn, withoutApprovals } from './fixtures/aiReleaseFixtures.mjs';
 
 const MAIN = LIBRARIES.starLibraryV2;
@@ -231,6 +232,7 @@ test('CLI (temporary copy): r1 makes the artifact and the ledger stale; --sync-l
     const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
     for (const lib of Object.values(LIBRARIES)) for (const rel of Object.values(lib.paths)) if (fs.existsSync(path.join(REPO_ROOT, rel))) put(rel, fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
     for (const [rel, text] of Object.entries(reports)) put(rel, text);
+    for (const rel of SUPPORTING_ADDITION_FILES) put(rel,fs.readFileSync(path.join(REPO_ROOT,rel),'utf8'));
     // Premise built in the copy: the committed approval (of the r2 digest) and its report are removed there.
     assert.deepEqual(removeApprovalsIn(tmp, MAIN), [RELEASED_REPORT]);
     const script = path.join(REPO_ROOT, 'backend/scripts/buildStarRelease.mjs');

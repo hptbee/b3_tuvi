@@ -11,7 +11,7 @@ import { STAR_KNOWLEDGE_ENDPOINTS } from './useStarKnowledge';
 const COHORT = {
   loc_ton: 'Lộc Tồn', kinh_duong: 'Kình Dương', da_la: 'Đà La', hoa_tinh: 'Hỏa Tinh', linh_tinh: 'Linh Tinh',
   dia_khong: 'Địa Không', dia_kiep: 'Địa Kiếp', van_xuong: 'Văn Xương', van_khuc: 'Văn Khúc', thien_ma: 'Thiên Mã',
-  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật'
+  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', quoc_an: 'Quốc Ấn', thien_thuong: 'Thiên Thương', thien_su: 'Thiên Sứ'
 };
 const SCHEMA = 'b3.public-supporting-star-knowledge/1';
 const section = (key, titleVi, count = 1) => ({ key, titleVi, paragraphs: Array.from({ length: count }, (_, index) => `Đoạn giả lập ${key} ${index + 1}.`) });
@@ -54,7 +54,7 @@ it.each([undefined, null, {}, { sourceAuthentication: 'unverified' },
 });
 
 describe('supporting star identity', () => {
-  it('exports exactly the frozen pilot cohort with catalog display names', () => {
+  it('exports exactly the registered cohort with catalog display names', () => {
     expect(SUPPORTING_STARS).toEqual(COHORT);
     expect(Object.isFrozen(SUPPORTING_STARS)).toBe(true);
   });
