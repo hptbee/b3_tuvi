@@ -46,6 +46,53 @@ explicit source-faithful, independently approved typed disclosure is implemented
 They are never promoted to APPLIES or filled with peer text. DOES_NOT_APPLY/EXCLUDED
 yield no applicable content; missing/unknown execution is undetermined.
 
+### Served under an owner-adopted decision (amendment, 2026-11-06)
+
+**Owner decision.** On 2026-11-06 the Owner chose, between a typed disclosure (a new
+public schema) and plain `APPLIES` with the dependency disclosed in reviewed prose,
+the latter ("Plain APPLIES + prose"). It is the only exception to the rule above.
+CONTESTED and UNRESOLVED results, and convention-dependent results of any record
+without a declaration, are unchanged.
+
+A record is presented as `APPLIES` on a chart only when all of these hold:
+
+1. **Declared and reviewed.** Its editorial cohort uses schema
+   `b3.v3-wave-editorial-candidates/2`, and its candidate carries `servedUnder`:
+   - `decisions`: the exact owner decision keys;
+   - `adoptionRecordSha256`: the pinned adoption record.
+
+   The declaration is part of `editorialDefinition`, so it is bound into
+   `contentDigest` and shown to the registered editorial reviewer.
+   - The source unit must be `READY_PENDING_DECISION`.
+   - Each of its blockers must map to exactly the declared decisions
+     (`V3_DECISION_FOR_BLOCKER`, `v3Inputs.js`).
+   - The adoption record must be pinned in `adoptionPins.json` and cited by the cohort.
+2. **Released.** The record passes every policy/3 gate at that exact digest, as any
+   other record.
+3. **Active.** The decision is active from the accepted base pinned in code
+   (`V3_DOMAIN_AUTHORITY_BASE`, `v3Runtime.js`). The capability is loaded once, through
+   `makeTrustedBase`. Missing Git, a shallow or rewritten history, a base that is not an
+   ancestor of `origin/main` or `HEAD`, or any record or pin problem leaves it absent.
+   Declared records are then never served; nothing else changes. A simulated capability
+   is refused.
+4. **Lifted exactly.** On that chart, the record is evaluated with the cross-wave peer
+   context under the owner capability (`evaluateP2CrossWaveCells` with `capability`).
+   The result must meet all of these:
+   - it is `APPLIES_UNDER_CONVENTION`;
+   - it is lifted (`domainContracts.lifted`) in owner mode;
+   - it has no flags or reasons;
+   - its decisions equal the declaration;
+   - no decisive convention is left (`conventions` is empty).
+
+Any other result of a declared record is undetermined, unless it is a
+convention-free `DOES_NOT_APPLY` or `EXCLUDED`. The public schema
+(`b3.v3-public-interpretations/2`) and the frontend adapter are unchanged. The
+dependency is disclosed only in the record's own reviewed Vietnamese text: the
+condition says when the reading is given, and the caution says why.
+
+Undeclared records are evaluated exactly as before. They never use the owner
+capability.
+
 **Version 2 (`b3.v3-public-interpretations/2`, 2026-11-01).** Version 1 carried at
 most one item and failed closed when several released records matched one
 selection. Several released Phá Quân × Mệnh records share one cell, so version 2
