@@ -464,10 +464,11 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     const V3_APPLICABILITY = path.join(V3_ROOT, 'applicability.js');
     for (const entryFile of entries) for (const file of reachableFiles(entryFile, { skip: new Set([V3_RUNTIME]) })) assert.ok(!file.startsWith(`${V3_ROOT}${path.sep}`), `private V3 module ${file} is reachable from ${entryFile}`);
     // Additive Sprint F contract: reuse only the source-pinned P2 intrinsic evaluator and Rule E, never P3/P4/P5
+    // (domainContractBatch.js: the owner-only cross-wave entry of the gateway amendment of 2026-11-05),
     // synthesis or authenticated local-preview transports. Pin the complete evaluator closure, not the namespace.
     const v3Closure = [...reachableFiles(V3_RUNTIME, { skip: new Set([RUNTIME]) })];
     assert.deepEqual(v3Closure.filter(f => f.startsWith(`${V3_ROOT}${path.sep}`)).map(f => path.relative(V3_ROOT, f).replaceAll('\\', '/')).sort(), [
-        'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'contextualMigration.js', 'crossWave.js', 'migration.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2Preparation.js', 'peers.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js'
+        'alternatives.js', 'applicability.js', 'applicabilityReport.js', 'contextualMigration.js', 'crossWave.js', 'domainContractBatch.js', 'migration.js', 'natalRelationUnit.js', 'p2Corpus.js', 'p2Encoding.js', 'p2ExecutionPlan.js', 'p2Integration.js', 'p2Preparation.js', 'peers.js', 'reviewedPacket.js', 'reviewedV2.js', 'validate.js', 'wave1Sources.js', 'wave2Sources.js'
     ]);
     assert.deepEqual(v3Closure.filter(f => MARK.test(f)).map(f => path.relative(SEM, f).replaceAll('\\', '/')).sort(), ['contextualLeaves.js', 'profiles/tu-hoa-school-tables.v1.json']);
     assert.deepEqual(v3Closure.filter(f => NEVER_SERVED.test(f)).map(f => path.relative(BACKEND, f).replaceAll('\\', '/')).sort(), [

@@ -93,6 +93,34 @@ condition says when the reading is given, and the caution says why.
 Undeclared records are evaluated exactly as before. They never use the owner
 capability.
 
+**Without the capability.** If the owner capability cannot be loaded, declared
+records are removed from the authorized set before any request. Every selection then
+behaves exactly as it would without them: no spurious `not_evaluable`.
+
+**With the capability.** On a co-hosted chart a declared record is UNRESOLVED. Its
+selection is then `not_evaluable`, as for any released record that cannot be
+determined.
+
+**Reachability.** Through `crossWave.js`, the server can now reach
+`domainContractBatch.js` and its D-1 and D-3 hooks. Those hooks are built only for
+active decisions, and the published capability carries only `MDC-D8A/1#D8A-SOLO`.
+Exact pins are in:
+- `domainContractsTrust.test.mjs`, the production-reachability test;
+- `contextualResolver.test.mjs`, the V3 closure;
+- `brightnessProfiles.test.mjs`, which allows the profiles module only through
+  `d1Brightness.js`.
+
+**Deployment blocker (Docker DEFERRED, not fixed here).** The documented image omits
+three things this path needs:
+- root `scripts/`, which holds the trust adapter;
+- `.git` and the `git` binary;
+- `docs/planning/` and the new editorial cohorts.
+
+In such an image the adapter fails to load (the runtime survives, because the import
+is optional) and the capability is absent, so the declared records are not
+authorized. The V3 library also needs its cohort inputs copied. Resolve both before
+any packaged release; nothing here claims a deployed release.
+
 **Version 2 (`b3.v3-public-interpretations/2`, 2026-11-01).** Version 1 carried at
 most one item and failed closed when several released records matched one
 selection. Several released Phá Quân × Mệnh records share one cell, so version 2

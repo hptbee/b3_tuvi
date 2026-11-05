@@ -32,9 +32,9 @@ const flat=map=>[...map.values()].flatMap(set=>[...set]).sort();
 
 test('the committed packet has several records to separate',()=>{
  assert.ok(records.length>=3);assert.equal(real.revisionProblem,null);
- // Committed revisions (REVISIONS-2/3/4) supersede digests of exactly seven records (two Pha Quan, Vu Khuc 03a, Cu Mon 06, Thien Tuong 04c, Tham Lang/Phuc Duc 2 and Thien Tuong/Quan Loc 5 via REVISIONS-6), each under its own record.
+ // Committed revisions (REVISIONS-2/3/4) supersede digests of exactly eight records (two Pha Quan, Vu Khuc 03a, Cu Mon 06, Thien Tuong 04c, Tham Lang/Phuc Duc 2 and Thien Tuong/Quan Loc 5 via REVISIONS-6, Thien Luong 02 via REVISIONS-7), each under its own record.
  assert.deepEqual([...real.supersededByRecord].map(([id,set])=>[id,set.size]).sort(),
-  [['v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM',2],['v3u-TTM6bWVuaDpjdV9tb246MDY',1],['v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI',1],['v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ',1],['v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh',2],['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ',1],['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy',2]]);
+  [['v3u-TTM6bWVuaDp0aGllbl90dW9uZzowNGM',2],['v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg',1],['v3u-TTM6bWVuaDpjdV9tb246MDY',1],['v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI',1],['v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ',1],['v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh',2],['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ',1],['v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy',2]]);
  for(const [id,set] of real.supersededByRecord)assert.ok(!set.has(records.find(r=>r.starId===id).contentDigest),'the current digest is never superseded');
 });
 

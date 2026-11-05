@@ -2,7 +2,7 @@
 // Tests compare the committed state against it so any new release, or a lost one, is a visible test change.
 // Order is the committed artifact order: Vu Khuc / Thien Di first, then the six Pha Quan x Menh wave units, then the two Vu Khuc x Menh units (03a, 04a), then Cu Mon x Menh 04/05/06 and Thien Tuong x Menh 04c, then Liem Trinh x Menh 08a (09 held) and Thai Am x Menh 05a/05b, then Tu Vi x Menh 09/19b and Thien Phu x Menh 05/06a/06b (wave 2f), then the Ref001 co-host records.
 export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
-'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI': '28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21',
+    'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjI': '28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21',
     'v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy': 'c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95',
     'v3u-UDI6dGhpZW5fbHVvbmc6bm9fYm9jOjI': '898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682',
     'v3u-UDI6dGhpZW5fdHVvbmc6cXVhbl9sb2M6NQ': '75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0',
@@ -27,6 +27,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDU': 'd6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae',
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh': '7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2',
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi': '01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15',
+    'v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh': '8f16ae437727f79ad2342ce5db8937bfb391181b495ee3c8636a35d74999a030',
+    'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg': '811549910f93542c873f7069871ff1f92aee97803851a08fe79879d1a6c6f3dd',
+    'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E': 'd56d8984011bb24f8cf729c273d9230f3dc36363451c0ec7b80d403be95505d0',
+    'v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ': 'cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e',
     'v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy': 'cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab',
     'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM': '18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b',
     'v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1': 'cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2'

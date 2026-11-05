@@ -7,7 +7,10 @@ import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
 import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
 import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/authority.js';
-import {makeTrustedBase} from '../../../../scripts/trust/oa1-adapter.mjs';
+// The trust adapter lives under the repository's scripts/, which a packaged image may omit (DEPLOYMENT.md). Loaded
+// once and optionally: when it is absent, no domain capability exists and declared records are not authorized.
+let makeTrustedBase=null;
+try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs'));}catch{makeTrustedBase=null;}
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
@@ -21,6 +24,7 @@ export const V3_DOMAIN_AUTHORITY_BASE='b2fe16ff473ddc32d0e680a6d1e5101077cd2efb'
  */
 export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE){
  try{
+  if(typeof makeTrustedBase!=='function')return null;
   const loaded=loadDomainContractAuthority(root,now,{trustedBase:makeTrustedBase({repoRoot:root,revision})});
   const report=inspectAuthority(loaded.capability);
   return report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision?loaded.capability:null;
@@ -53,8 +57,10 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
    const servedUnder=record.editorialDefinition.servedUnder;
    authorized.set(id,freeze({...JSON.parse(canonicalJson(item)),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
  }catch{/* malformed/missing/stale evidence always means no permission */}
- // The capability is needed only when some authorized record declares a decision.
+ // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
+ // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
  const capability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
+ if(!capability)for(const [id,r] of authorized)if(r.servedUnder)authorized.delete(id);
  return createV3Interpreter(authorized.values(),{root,executorFactory,capability});
 }
 /**

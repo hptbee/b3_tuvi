@@ -78,11 +78,16 @@ test('declaration: the cohort pin and the declaration rules refuse every missing
     for (const [label, cand, unit, src] of bad) assert.throws(() => servedUnderOf(read, cand, unit, src), undefined, label);
 });
 
-test('real HTTP-equivalent runtime: committed artifact never serves an unreviewed declared record', () => {
-    const runtime = createV3ReleaseRuntime(inputs, fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'), {root});
+test('committed runtime: the four reviewed declared records are authorized only with the owner capability', () => {
+    const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
+    const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
+    const released = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released').length;
+    assert.equal(on.releasedCount(), released);
+    // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
+    assert.equal(off.releasedCount(), released - DECLARED.length);
     for (const id of DECLARED) for (const w of witnesses(id)) {
-        const dto = runtime.interpret({...w.cast, name: ''}, {starId: id.split(':')[2], palaceId: 'menh'});
-        assert.deepEqual(dto.interpretations.filter(i => DECLARED.some(d => d.split(':')[2] === i.starId && i.palace === 'menh')).length, 0, `${id} ${w.id}`);
+        const dto = off.interpret({...w.cast, name: ''}, {starId: id.split(':')[2], palaceId: 'menh'});
+        assert.equal(dto.availability, 'no_applicable', `${id} ${w.id}`);
     }
 });
 
