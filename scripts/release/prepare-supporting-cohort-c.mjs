@@ -11,7 +11,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const same=(a,b)=>canonicalJson(a)===canonicalJson(b);
 const digest=v=>sha256Hex(canonicalJson(v));
-const SOURCE_PIN='44ebc52b9b97698e27a46e923ef92b688033ed0168bf9259206af50db5724d86';
+const SOURCE_PIN='00fa7847d608dba86f5c8b0ae8f7b513ed3341fd46eeab056801bf53b4a985e4';
 const SIDECAR_PINS={"acquisition.json":"d9415e633d0647ea063cf2d3a74b2961e57aca12ff061eab55ec7701587718e4","blocked.authored.json":"ae9f2b46e09478f6710f83a255f67286d89b784ac7457b49bf4f9f99fc40dec8","future-context.authored.json":"16c2c8508373a91bd2ff4fbb38d6e9221430f442b46c29ccfa340a47d9a04a47"};
 const CLAIM_PINS={duong_phu:'bf7d0cbc5271c29e9f44a734da68033ac02ef12f02e92c7e82b731552ef699c8',hoa_cai:'290ac7a8709eeac4a11de765b1a62619a7c085541e175309322e537df5439377'};
 export function prepareSupportingCohortC(input=parseStrictJson(read(DIR+'/candidates.authored.json')),reader=read){
