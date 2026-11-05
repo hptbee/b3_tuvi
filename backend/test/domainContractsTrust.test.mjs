@@ -109,7 +109,7 @@ function goodBase(rec, over = {}) {
 const codesOf = (list) => list.map((p) => p.code).sort();
 
 test('trusted base: strict JSON pins reject JS/comment/string decoys, duplicates and expressions', () => {
-    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), []);
+    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21']); // the owner D-8a record pin
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
     assert.deepEqual(parseAdoptionPins(JSON.stringify([a,b])), [a,b]);
     for (const text of [null,'{}','[1]',JSON.stringify([a,a]),JSON.stringify(['A'.repeat(64)]),
@@ -144,10 +144,10 @@ test('trusted base: a complete base passes; every missing conjunct is its own pr
 
 });
 
-test('trusted base: a head-only record and a perfect injected base still cannot activate (empty frozen head pin); the real repository stays closed', () => {
+test('trusted base: a head-only unpinned record and a perfect injected base still cannot activate; the real repository stays closed until the D-8a record is on an accepted base', () => {
     const rec = record();
     const head = { [adoptionPathFor(D8.id)]: rec, [DECISION_SPEC.path]: SPEC_TEXT, [D8.docPath]: readRepo(D8.docPath) };
-    // a perfect trusted base and an accepted immutable history are still not enough: the head pin list is the frozen empty constant
+    // a perfect trusted base and an accepted immutable history are still not enough: this D-8 record is not in the frozen head pin list
     const r = resolveDomainContractAuthority({ readText: (p) => head[p] ?? null, now: NOW, trustedBase: goodBase(rec) });
     assert.deepEqual(r.report.contracts['MDC-D8/1'].problems.map((p) => p.code), ['ADOPTION_RECORD_NOT_TRUSTED']);
     assert.equal(r.report.adopted, false);
@@ -163,14 +163,16 @@ test('trusted base: a head-only record and a perfect injected base still cannot 
     const a = resolveDomainContractAuthority({ readText: () => null, now: NOW, trustedBase: { ...goodBase(rec), readText: () => { consulted = true; return null; } } });
     for (const c of CONTRACTS) assert.deepEqual(a.report.contracts[c.id].problems.map((p) => p.code), ['ADOPTION_RECORD_ABSENT']);
     assert.equal(consulted, false);
-    // the real repository: no record, nothing pinned, closed with and without a trusted base
+    // the real repository: only the pinned D-8a record exists. It stays closed without a trusted base, and with a base that
+    // does not carry the record (the injected D-8 base here); it can activate only from an accepted base that contains it.
     for (const opts of [undefined, { trustedBase: goodBase(rec) }]) {
         const real = loadDomainContractAuthority(root, NOW, opts);
         assert.equal(real.report.adopted, false);
         assert.equal(activeDecisions(real.capability).size, 0);
+        assert.equal(real.report.contracts['MDC-D8A/1'].adopted, false);
     }
-    assert.equal(TRUSTED_ADOPTION_RECORD_SHA256.length, 0);
-    for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), false, `${adoptionPathFor(c.id)} must not exist`);
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21']);
+    for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), c.id === 'MDC-D8A/1', adoptionPathFor(c.id));
 });
 
 // ---- Tu Hoa runtime casting consistency --------------------------------------------------------------------------
