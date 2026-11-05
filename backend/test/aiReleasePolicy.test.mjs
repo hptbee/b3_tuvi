@@ -31,6 +31,8 @@ const STAR = 'da_la';
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 const evalSup = (options = {}, texts = {}) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, options), ...texts });
 const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).reasons;
+// The frozen, unapproved C2 Thương draft has one known blocked disclaimer. No detector bypass.
+const committedRegression = r => r.starId === 'thien_thuong' ? [REASONS.REGRESSION_PREDICTION] : [];
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const readReportsFor = (root) => readReports(LIBRARIES.starLibraryV2, root);
 
@@ -72,8 +74,8 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
                 assert.deepEqual(r.reasons, [], r.starId);
                 assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: true }, r.starId);
             } else {
-                assert.deepEqual(r.reasons, [rejectedNow.has(r.starId) ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION], r.starId);
-                assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: false }, r.starId);
+                assert.deepEqual(r.reasons, [...committedRegression(r), rejectedNow.has(r.starId) ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION], r.starId);
+                assert.deepEqual(r.checks, { integrity: true, regression: r.starId !== 'thien_thuong', aiVerification: false }, r.starId);
             }
             assert.deepEqual(r.provenance, { sourceAuthentication: 'unverified' });
             assert.equal(r.rightsStatus, 'UNRESOLVED');
@@ -82,7 +84,7 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         const unapproved = library.evaluator.evaluate(withoutApprovals(inputs));
         assert.deepEqual(unapproved.fileReasons, []);
         assert.deepEqual(unapproved.eligibleStarIds, []);
-        for (const r of unapproved.records) assert.deepEqual(r.reasons, [REASONS.AI_NO_DECISION], r.starId);
+        for (const r of unapproved.records) assert.deepEqual(r.reasons, [...committedRegression(r), REASONS.AI_NO_DECISION], r.starId);
     }
 });
 
@@ -302,7 +304,7 @@ test('revision 3: an escalation-tier review must state its escalationReason', ()
     assert.deepEqual(withDelegated(DELEGATED_PROFILE, { report: (r) => { r.escalationReason = '<todo>'; } }), [REASONS.AI_REPORT_PLACEHOLDER]);
 });
 
-test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 13, 161 withheld)', async () => {
+test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 15, 161 withheld)', async () => {
     const { contextualAiReleaseEvaluator } = await import('../src/knowledge/contextualRelease/contextualReleasePolicy.js');
     const { CONTEXTUAL_LIBRARY, deriveContextualRelease, readContextualInputs } = await import('../scripts/buildContextualRelease.mjs');
     const registered = aiReviewersText([DELEGATED_PROFILE]);
@@ -315,7 +317,10 @@ test('revision 3: one profile serves all three libraries; registration alone rel
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
         assert.equal(evaluation.records.length, count, label);
-        assert(evaluation.records.every((r) => [REASONS.AI_NO_DECISION, REASONS.AI_REJECTED].includes(r.reasons.join())), label);
+        for (const r of evaluation.records) {
+            assert.deepEqual(r.reasons.slice(0,-1),committedRegression(r),r.starId);
+            assert.ok([REASONS.AI_NO_DECISION,REASONS.AI_REJECTED].includes(r.reasons.at(-1)),r.starId);
+        }
     }
     const candidates = deriveContextualRelease({ ...contextual, aiReviewers: registered }, { now }).artifact.candidates;
     assert.equal(candidates.length, 161);
@@ -440,9 +445,9 @@ test('regression validation: certain predictions, raw ids and markup are caught 
     assert.deepEqual(mainResult.reasons, [REASONS.REGRESSION_PREDICTION]);
     assert.deepEqual(regressionReasons(mainServedTexts({ paragraphs: ['Đoạn sạch.'], facts: { themes: [{ labelVi: 'nhãn pha_quan' }] } })), [REASONS.REGRESSION_RAW_ID]);
     assert.deepEqual(supportingServedTexts({ sections: [{ titleVi: 'Tổng quan', paragraphs: ['a'] }], facts: { classification: { groupVi: 'b' }, aliases: ['c'], attributes: { element: { valuesVi: ['d'] }, transformation: { termVi: 'e' } }, themes: [{ labelVi: 'f' }] } }), ['Tổng quan', 'a', 'b', 'c', 'd', 'e', 'f']);
-    // The committed packets are clean.
+    // All prior content stays clean; the unapproved C2 disclaimer remains blocked.
     for (const [packet, served] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
-        for (const r of JSON.parse(packet).records) assert.deepEqual(regressionReasons(served(r.publicContent)), [], r.starId);
+        for (const r of JSON.parse(packet).records) assert.deepEqual(regressionReasons(served(r.publicContent)), committedRegression(r), r.starId);
     }
 });
 
@@ -484,12 +489,12 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     for (const code of [0x00ad, 0x061c, 0x2028, 0x2029, 0x200e, 0x200f, 0x202a, 0x202e, 0x2066, 0x2069, 0x180e, 0xfeff]) {
         assert.deepEqual(textRegressionReasons(`Đoạn${String.fromCharCode(code)}văn.`), [REASONS.REGRESSION_MARKUP], code.toString(16));
     }
-    // The 575 committed served strings (tu_vi.r1 and r2 applied) stay clean (0 false positives).
+    // Existing clean strings stay clean; the unapproved C2 disclaimer stays blocked.
     let served = 0;
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
-        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
+        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 575, "the committed served strings (tu_vi.r1 and tu_vi.r2 applied: one more string than the raw packet, 0 regression hits)");
+    assert.equal(served, 606, "all committed strings, including one blocked Thương disclaimer");
 });
 
 test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
@@ -520,12 +525,12 @@ test('regression (review pass 2): the reader-addressed triple, framed or not, in
     // A correctly accented homograph is never read as its stripped twin ("bản" is not "bạn", "chi" is a branch).
     assert.equal(readerAddressedTriple('Bản chép không ghi tuổi.'), false);
     assert.equal(readerAddressedTriple('Đương số thuộc chi Dần, tuổi Dần.'), false);
-    // 0 false positives over the 575 committed served strings.
+    // All served strings retain their expected result, including the one blocked C2 disclaimer.
     let served = 0;
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
-        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), [], `${r.starId}: ${t.slice(0, 60)}`); }
+        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 575, "the committed served strings (tu_vi.r1 and tu_vi.r2 applied: one more string than the raw packet, 0 regression hits)");
+    assert.equal(served, 606, "all committed strings, including one blocked Thương disclaimer");
 });
 
 test('a report still holding a template placeholder is refused (AI_REPORT_PLACEHOLDER)', () => {
@@ -658,7 +663,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 13 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 15 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');

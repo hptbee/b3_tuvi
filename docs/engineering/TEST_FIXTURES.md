@@ -521,3 +521,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 - `b19d19RuleIdentities.test.mjs`: literal Hợi/Canh versus Dậu/Canh predicate separation and malformed-fact synthetic negatives; source-comparative operands, not publication authorization.
 - `b19d19Successor.test.mjs`: engineering registration/provenance and synthetic mutation regressions. Only the effective 04a is READY; original research and 04b/13b remain unchanged. No registered editorial decision is fabricated.
 - `b19d19Preparation.integration.test.mjs`: its historical fixture status strings are retained as baseline observations; active 04a expectations now follow the merged two-clause domain disposition. Both genders, wrong stem, Dậu and the male SHOWN_TOGETHER unresolved peer are exercised against the real evaluator. Actual public HTTP remains withheld pending the registered editorial review. No expert goldens or source authentication are claimed.
+
+## Supporting C2 additive registration
+
+`supportingC2Registration.test.mjs` uses the frozen C2 source-ready identities as source-comparative integrity references and actual HTTP as engineering regression evidence. Missing/changed sources, swapped identities and base mutations are synthetic controls, not alternative historical readings. It preserves the real Thiên Thương regression blocker and zero-decision states; no expert golden, registered editorial approval, source authentication or publication is inferred.
