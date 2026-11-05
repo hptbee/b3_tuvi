@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "29b53b5e9120c5a6669aaf8b80838a78658fc5f7f0797288215de93a6536fcee",
-    "aiLedgerSha256": "d364b7eca45f32ed13dc71fcb4e267f4389f1c01f6995231f90095f12ab5eaeb",
+    "aiLedgerSha256": "ccabbf79c317ede424d3add25909fc58549a58872b767e3254e2acd6d07a9ce1",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "b5b269214520987130ad589314a8d3fa3fc2fb02601c046b59fbfc4661d231c7"
+    "reportsSha256": "a681b0e1677a241040e091d6298688a36e38957786289cf1d2200b462bb0036e"
   },
   "candidates": [
     {
@@ -535,23 +535,130 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0dV92aTowOQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong bảng các cung của sao Tử Vi: ở cung Tí, “Nhâm Quý sinh nhân bất nại cửu”, nghĩa là Tử Vi thủ Mệnh ở Tí, người sinh năm Nhâm hoặc năm Quý thì không bền lâu. Theo sách, đây là lời bất lợi."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Tử Vi ở cung Mệnh; cung Mệnh ở Tí; và năm sinh (theo âm lịch) có thiên can Nhâm hoặc Quý. Theo cách an sao, ở Tí Tử Vi luôn đứng một mình, không có chính tinh nào đồng cung. Lời này chỉ được đưa ra như một kết luận trên lá số nữ sinh năm Nhâm: trên lá số nam và trên lá số năm Quý, sách có lời ngược chiều cho cùng trường hợp nên lời này không được đưa ra như một kết luận (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng, Tứ Hóa hay cung Thân.",
+        "cautionVi": "“Không bền lâu” là cách nói truyền thống, mang tính biểu tượng; sách không nói rõ điều gì không bền, bền đến đâu hay vào lúc nào. Đây không phải lời dự đoán chắc chắn về địa vị, của cải hay đời sống của người có lá số.",
+        "sourceExplanationVi": "Câu này là vế sau của dòng cung Tí trong bảng các cung của mục sao Tử Vi, quyển 2. Cùng dòng, vế trước viết: ở Tí, người sinh năm Đinh, Kỷ, Canh là quý cách; hai vế dành cho năm sinh khác nhau. Dòng cung Tí không ghi chữ miếu, vượng hay hãm cho vị trí này. Lời luận ở đây chỉ dựa vào vế dành cho năm Nhâm, Quý.",
+        "relationNoticeVi": "Bài phú cho nam mệnh viết: Tử Vi là sao đứng đầu trên trời, Mệnh và Thân gặp nhau thì phúc và tài hưng thịnh; nếu gặp Thiên Tướng và sao phụ tá hội trong cung thì phú quý song toàn, danh thơm truyền xa. Với nam mệnh, các lời tốt ấy ngược chiều với lời trên và sách không nói lời nào được ưu tiên, nên trên lá số nam lời trên không được đưa ra như một kết luận. Đoạn văn xuôi đầu mục viết Tử Vi cùng Lộc Tồn thì “kỳ đặc” (khác thường, tốt); người sinh năm Quý có Lộc Tồn ở Tí, cùng cung với Tử Vi, nên trên lá số năm Quý hai lời ngược chiều và lời trên cũng không được đưa ra như một kết luận. Cũng đoạn ấy tả người có Tử Vi ở Mệnh: trung hậu, lão thành, khiêm cung, cương trực; nếu Thiên Phủ, Thiên Tướng, Tả Phù, Hữu Bật, Thái Dương, Thái Âm, Văn Xương, Văn Khúc hội ở tam hợp thì giàu lớn, quý lớn; không ở miếu địa, không có Tả Hữu thì là “cô quân”, cũng hợp đời thanh nhàn tu hành; cùng Phá Quân thì làm chức lại nhỏ; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xung hợp mà nhiều sao tốt thì cũng phát tài, người thường thì tốt; nữ mệnh hội sao tốt thì thanh tú, vượng phu ích tử. Bài phú cho nam mệnh còn viết: Tử Vi thủ Mệnh là tốt nhất, nhưng gặp hai sát tinh thì thọ không dài, gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chỉ hợp cửa chùa; cùng Thất Sát mà gặp các sát ấy thì phần nhiều không quý, cô độc, có hình thương. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Tử Vi, bảng các cung, dòng cung Tí.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0dV92aToxOWI",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "menh",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong bài phú cho nam mệnh của sao Tử Vi: “nhược phùng Tham Lang tại Mão Dậu, vi thần thất nghĩa bất tương ứng”, nghĩa là Tử Vi thủ Mệnh nếu gặp Tham Lang ở Mão hoặc Dậu thì làm bề tôi mà mất nghĩa, không tương ứng với bề trên. Theo sách, đây là lời bất lợi."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nam mệnh; Tử Vi và Tham Lang cùng ở cung Mệnh; và cung Mệnh ở Mão hoặc Dậu. Theo cách an sao, Tham Lang chỉ ở Mão hoặc Dậu khi đồng cung với Tử Vi, nên “gặp Tham Lang ở Mão, Dậu” ở đây là hai sao cùng cung Mệnh. Bài phú này thuộc phần dành cho nam mệnh, nên lời trên không áp dụng cho lá số nữ.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là một hình ảnh đạo đức truyền thống trong thơ phú cổ, không phải lời phán xét về nhân cách hay hành vi của một người cụ thể, cũng không phải lời dự đoán chắc chắn.",
+        "sourceExplanationVi": "Câu này là vế sau của một bài thơ bốn câu trong phần phú cho nam mệnh của mục sao Tử Vi, quyển 2. Vế trước viết: Tử Vi ở Thìn, Tuất gặp Phá Quân thì giàu mà không quý, có danh hão; vế ấy dành cho vị trí khác. Lời luận ở đây chỉ dựa vào vế nói về Tham Lang ở Mão, Dậu.",
+        "relationNoticeVi": "Bảng các cung ghi Tử Vi ở Mão, Dậu cùng Tham Lang, người sinh năm Ất, Tân, Giáp, Canh thì quý mà không bền lâu. Mục sao Tham Lang ghi Tham Lang ở Mão, Dậu cùng Tử Vi, thấy Hỏa Tinh thì quý, người sinh năm Ất, Tân, Kỷ hợp, là cách tài quan. Đoạn văn xuôi đầu mục Tử Vi viết Tử Vi cùng Lộc Tồn thì “kỳ đặc”. Các lời ấy nói về địa vị, của cải, không nói về đạo nghĩa, nên được nêu cùng lời trên chứ không thay thế hay làm nhẹ lời trên. Bài phú cho nam mệnh còn viết: Tử Vi là sao đứng đầu, Mệnh Thân gặp nhau thì phúc tài hưng thịnh, gặp Thiên Tướng và sao phụ tá thì phú quý song toàn; Tử Vi thủ Mệnh là tốt nhất, nhưng gặp hai sát tinh thì thọ không dài, gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chỉ hợp cửa chùa; cùng Thất Sát mà gặp các sát ấy thì phần nhiều không quý. Đoạn văn xuôi tả người có Tử Vi ở Mệnh là trung hậu, khiêm cung, cương trực. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Tử Vi, phú cho nam mệnh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDU",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "d6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Phủ: “Mệnh tọa Dần Ngọ Tuất Hợi Mão Mùi, lục Kỷ sinh nhân quý cách”, nghĩa là Thiên Phủ thủ Mệnh, Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão hoặc Mùi, người sinh năm Kỷ là quý cách. Theo sách, đây là lời tốt."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão hoặc Mùi; và năm sinh (theo âm lịch) có thiên can Kỷ. Lời này chỉ được đưa ra như một kết luận khi không có lời ngược chiều nào của sách cho cùng lá số (xem phần dưới): trong cung Mệnh, cung xung chiếu và hai cung tam hợp không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh; trong cung Mệnh không có Địa Không, Địa Kiếp; và lời bất lợi của sao đồng cung không áp dụng. Với người sinh năm Kỷ, Kình Dương ở Mùi và Đà La ở Tị, nên khi Mệnh ở Hợi, Mão hoặc Mùi lời trên không bao giờ được đưa ra như một kết luận; khi Mệnh ở Ngọ (đồng cung Vũ Khúc) cũng vậy. Trên lá số nam, mọi trường hợp đã xét đều gặp ít nhất một lời ngược chiều, nên trên thực tế lời này chỉ được đưa ra trên lá số nữ.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Quý cách” là cách gọi truyền thống về một cách cục tốt, mang tính biểu tượng; sách không nói rõ về chức vị hay mức độ. Đây không phải lời dự đoán chắc chắn về địa vị hay đời sống của người có lá số.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Chữ “lục Kỷ” chỉ sáu năm Kỷ trong vòng sáu mươi năm, tức mọi năm có can Kỷ. Ở Dần, Thiên Phủ đồng cung với Tử Vi; ở Ngọ, với Vũ Khúc; ở Tuất, với Liêm Trinh. Bảng các cung cũng ghi người sinh năm Kỷ là cách tài quan khi Thiên Phủ cùng Tử Vi ở Dần, Thân và khi cùng Vũ Khúc ở Tí, Ngọ; dòng Thìn, Tuất cùng Liêm Trinh không nhắc năm Kỷ. Lời luận ở đây chỉ dựa vào câu văn xuôi nói trên.",
+        "relationNoticeVi": "Cũng đoạn văn xuôi ấy viết: Thiên Phủ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì “hiếu trá” (ưa dối trá). Bài phú cho nam mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì làm người gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ hợp người hưởng phúc nơi cửa chùa. Bài phú cho nữ mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La xung hội thì tính tình tầm thường, nhiều trắc trở, lục thân trái nghịch, khó có con, chỉ hợp cửa chùa làm ni. Các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên khi có các sao ấy lời trên không được đưa ra như một kết luận. Về Địa Không, Địa Kiếp: câu ấy nằm trong phú cho nam mệnh; có thể đọc là chỉ áp cho nam hay cho mọi lá số, việc này chưa được quyết, nên trên lá số nữ có Địa Không hoặc Địa Kiếp ở Mệnh lời trên cũng không được đưa ra như một kết luận. Ở Dần, Ngọ, Tuất, Thiên Phủ luôn đồng cung với Tử Vi, Vũ Khúc, Liêm Trinh, và mục của các sao ấy có lời bất lợi cho cung Mệnh: mục Tử Vi viết không ở miếu địa, không có Tả Phù, Hữu Bật thì là “cô quân”; mục Vũ Khúc viết ở hãm địa, lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cục, phá nhà bại tổ; bài phú nam mệnh của Liêm Trinh viết Liêm Trinh tọa Mệnh ở cung nhàn, gặp Tham Lang, Phá Quân, Kình Dương, Hỏa Tinh, Hóa Kỵ thì dù có tài quan cũng không đẹp. Khi lời nào trong số đó có thể áp dụng, lời trên không được đưa ra như một kết luận. Cũng đoạn ấy viết: ở Tị, Dậu, Sửu, người sinh năm Ất, Bính, Mậu, Tân là văn võ tài quan cách; ở Hợi, Mão, Mùi, Thìn, Dậu, người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối; các lời ấy dành cho năm sinh khác. Đoạn văn xuôi còn tả người có Thiên Phủ ở Mệnh: mặt vuông tròn, tính ôn hòa, thông minh, học rộng, giải được tai ách; thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; nữ mệnh thanh bạch, khéo léo, vượng phu ích tử. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Phủ: “nhược cư Tị Dậu Sửu cung, Ất Bính Mậu Tân sinh nhân, văn võ tài quan cách”, nghĩa là Thiên Phủ thủ Mệnh ở Tị, Dậu hoặc Sửu, người sinh năm Ất, Bính, Mậu hoặc Tân là cách văn võ tài quan. Theo sách, đây là lời tốt."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Tị, Dậu hoặc Sửu; và năm sinh (theo âm lịch) có thiên can Ất, Bính, Mậu hoặc Tân. Lời này chỉ được đưa ra như một kết luận khi trong cung Mệnh, cung xung chiếu và hai cung tam hợp không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, và trong cung Mệnh không có Địa Không, Địa Kiếp, vì sách có lời bất lợi cho các trường hợp ấy (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Văn võ tài quan cách” là cách gọi truyền thống về một cách cục tốt về tài lộc và quan chức, mang tính biểu tượng; sách không nói rõ mức độ hay thời điểm. Đây không phải lời dự đoán chắc chắn về của cải, chức vị hay đời sống của người có lá số.",
+        "sourceExplanationVi": "Câu này là vế đầu của một câu trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Cùng câu, vế sau viết: Mệnh ở Hợi, Mão, Mùi, Thìn, Dậu, người sinh năm Giáp, Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối; Dậu có trong cả hai vế nhưng hai vế dành cho năm sinh khác nhau. Bảng các cung ghi Thiên Phủ ở Dậu là vượng địa, người sinh năm Ất, Bính, Tân là cách tài quan; ở Tị là đắc địa, người sinh năm Ất, Bính, Mậu, Tân là cách tài quan; ở Sửu, Mùi là miếu địa, thêm sao tốt thì là cách tài quan. Các dòng ấy cùng chiều với lời trên. Lời luận ở đây chỉ dựa vào câu văn xuôi nói trên.",
+        "relationNoticeVi": "Cũng đoạn văn xuôi ấy viết: Thiên Phủ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì “hiếu trá” (ưa dối trá). Bài phú cho nam mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hội ở tam phương thì làm người gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt, chỉ hợp người hưởng phúc nơi cửa chùa. Bài phú cho nữ mệnh viết: Hỏa Tinh, Linh Tinh, Kình Dương, Đà La xung hội thì tính tình tầm thường, nhiều trắc trở, lục thân trái nghịch, khó có con, chỉ hợp cửa chùa làm ni. Các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên khi có các sao ấy lời trên không được đưa ra như một kết luận. Về Địa Không, Địa Kiếp: câu ấy nằm trong phú cho nam mệnh; có thể đọc là chỉ áp cho nam hay cho mọi lá số, việc này chưa được quyết, nên trên lá số nữ có Địa Không hoặc Địa Kiếp ở Mệnh lời trên cũng không được đưa ra như một kết luận. Đoạn văn xuôi còn ghi: Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi, người sinh năm Kỷ là quý cách; và tả người có Thiên Phủ ở Mệnh: mặt vuông tròn, tính ôn hòa, thông minh, học rộng, giải được tai ách; thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; nữ mệnh thanh bạch, khéo léo, vượng phu ích tử. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Phủ: “như Hợi Mão Mùi Thìn Dậu cung an mệnh giả, Giáp Canh sinh nhân bất quý, tiên đại hậu tiểu, hữu thủy vô chung”, nghĩa là Thiên Phủ thủ Mệnh, Mệnh an ở Hợi, Mão, Mùi, Thìn hoặc Dậu, người sinh năm Giáp hoặc năm Canh thì không quý, trước lớn sau nhỏ, có đầu không có cuối. Theo sách, đây là lời bất lợi."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Thiên Phủ ở cung Mệnh; cung Mệnh ở Hợi, Mão, Mùi, Thìn hoặc Dậu; và năm sinh (theo âm lịch) có thiên can Giáp hoặc Canh. Lời này chỉ được đưa ra như một kết luận trên lá số nam có Mệnh ở Hợi, Mão hoặc Dậu: ở Thìn, ở Mùi và trên lá số nữ, sách có lời ngược chiều cho cùng trường hợp nên lời này không được đưa ra như một kết luận (xem phần dưới).",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Không quý, trước lớn sau nhỏ, có đầu không có cuối” là cách nói truyền thống, mang tính biểu tượng; sách không nói rõ về mặt nào hay vào lúc nào. Đây không phải lời dự đoán chắc chắn về địa vị, của cải hay đời sống của người có lá số.",
+        "sourceExplanationVi": "Câu này là vế sau của một câu trong đoạn văn xuôi đầu mục sao Thiên Phủ, quyển 2. Cùng câu, vế trước viết: ở Tị, Dậu, Sửu, người sinh năm Ất, Bính, Mậu, Tân là văn võ tài quan cách; Dậu có trong cả hai vế nhưng hai vế dành cho năm sinh khác nhau. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp, Canh.",
+        "relationNoticeVi": "Bảng các cung của mục Thiên Phủ ghi Thiên Phủ ở Thìn, Tuất là miếu địa, cùng Liêm Trinh, người sinh năm Giáp, Canh, Nhâm là cách tài quan; bảng của mục Liêm Trinh cũng ghi Liêm Trinh ở Thìn, Tuất cùng Thiên Phủ, người sinh năm Giáp, Canh là cách tài quan. Với người sinh năm Giáp, Canh có Mệnh ở Thìn, các lời ấy ngược chiều với lời trên; sách không nói lời nào được ưu tiên, nên ở Thìn lời trên không được đưa ra như một kết luận. Bảng cũng ghi Thiên Phủ ở Sửu, Mùi là miếu địa, thêm sao tốt thì là cách tài quan; sách không nói rõ sao tốt là những sao nào, nên ở Mùi lời trên cũng không được đưa ra như một kết luận. Đoạn văn xuôi viết cho nữ mệnh: thanh bạch, khéo léo, vượng phu ích tử; bài phú cho nữ mệnh viết: thêm Tử Vi chiếu từ tam hợp thì được vua phong tặng. Các lời ấy ngược chiều với lời trên trên lá số nữ, nên trên lá số nữ lời trên không được đưa ra như một kết luận. Đoạn văn xuôi còn viết: Thiên Phủ thích Tử Vi, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn, Thiên Khôi, Thiên Việt, Hóa Quyền, Hóa Lộc, ở miếu vượng thì ắt đỗ đạt cao; bài phú cho nam mệnh viết: thêm Hóa Quyền, Hóa Lộc, Thiên Khôi, Văn Xương, Tả Phù, Hữu Bật hội thì lên rất cao. Các lời ấy có điều kiện riêng chưa xác định được, được nêu cùng lời trên chứ không được tính trừ vào lời trên. Đoạn văn xuôi cũng ghi người sinh năm Kỷ có Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi là quý cách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì ưa dối trá. Bài phú cho nam mệnh viết: các sát ấy hội ở tam phương thì gian trá, nhiều lao lực; Địa Không, Địa Kiếp đồng cung thì không tốt. Những lời ấy có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Thiên Phủ, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0dV92aTowOQ",
+  "reviewedDigest": "3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:04:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the second clause of J2:128 (壬癸生人不耐久) faithfully, with a correct Hán-Việt reading (Nhâm Quý sinh nhân bất nại cửu) and a correct gloss (không bền lâu). The quotation is short and is not reproduction at length. The detail field correctly reports the sibling clause (丁己庚生人貴格) and correctly says that the Tí row carries no 廟/旺/陷 grade, unlike the other rows in J2:129-134. Reading the seat-table row as Tử Vi thủ Mệnh follows the usual convention for these tables and matches the encoding.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2-128"
+        },
+        {
+          "severity": "LOW",
+          "text": "Two clauses are left out of the J2:139 paraphrase in the relation notice: 欺人 (deceiving or bullying others) and the closing 若是空門為吉利 (favourable if in religious life). Before the paraphrase is reused elsewhere, both should be restored for completeness, since policy forbids dropping moral readings. This does not block the record: Tử Vi at Tí never shares the palace with Thất Sát, J2:139 cannot apply to this unit's condition, and the notice says that those readings are judged separately and are not released here.",
+          "locator": "publicContent.relationNoticeVi; J2-139"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J2:127 summary leaves out the physical description, 為官祿主 and 其威製七殺降火鈴. None of these bears on the polarity or applicability of this unit. The kept items (trung hậu, lão thành, khiêm cung, cương trực; the tam hợp grading 巨富大貴; 孤君/僧道; 胥吏; the Kình Đà Hỏa Linh with many auspicious stars clause; 女命會吉清秀旺夫益子) are rendered accurately, favourable and unfavourable alike.",
+          "locator": "publicContent.relationNoticeVi; J2-127"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition is exactly as stated: Tử Vi in Mệnh, Mệnh at Tí, birth stem Nhâm or Quý. No brightness, Tứ Hóa or Thân operand is invented, and the exclusion text truthfully says that the source gives none. The statement that Tử Vi stands alone at Tí agrees with standard star placement (Thiên Phủ is then at Thìn). The serving restriction is coherent. Lộc Tồn sits at Tí for a Quý stem (at Hợi for Nhâm), so on a Quý chart 與祿存同奇特 is a live opposite reading. The male verse J2:136 is a live opposite reading on male charts. That leaves only female Nhâm charts for a conclusion. The female verses J2:141-142 concern Thân and Phu palaces and do not touch this condition.",
+          "locator": "publicContent.conditionVi; definition.condition; J2-127; J2-140-142"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity is kept: the clause is labelled bất lợi and is not softened. The caution says that what does not last is unstated in the source. This is accurate: 不耐久 has no subject, and the text does not narrow it to wealth, status or longevity. Opposing favourable readings are disclosed, not netted, and the notice states that this reading neither weakens nor replaces them.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "命身相遇 (J2:136) is rendered as \"Mệnh và Thân gặp nhau\". The verse more naturally means that Tử Vi is met in the Mệnh or Thân palace; the Vietnamese could be read as Mệnh and Thân sharing one palace. Suggested wording: \"Tử Vi gặp ở Mệnh hay Thân\". Similarly, \"(khác thường, tốt)\" for 奇特 is an acceptable contextual gloss, but \"tốt\" is the editor's word. Neither changes the polarity or the conclusion.",
+          "locator": "publicContent.relationNoticeVi; J2-135-137; J2-127"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both live peers are disclosed neutrally, and the text states that the book gives no precedence: the male verse on male charts and 與祿存同奇特 on Quý charts. Conditional readings of the same section are listed and marked as judged separately. Missing evidence (what does not last, how far, when) is acknowledged. The disclosure is a paraphrase and does not quote any unreleased peer record verbatim.",
+          "locator": "publicContent.relationNoticeVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction. The caution explicitly frames 不耐久 as traditional symbolism, not a certain prediction about status, wealth or life. 壽不長 in the notice is attributed to the verse and given no personal timing. There is no scientific or diagnostic claim.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution correctly names Toàn Thư, the iztro transcription, quyển 2, the Tử Vi section and the Tí row. The source disclosure states that the text has not been collated against the original woodblock edition. Source authentication and rights remain UNRESOLVED and are not claimed. Quotation is limited to one short clause.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of M3:menh:tu_vi:09 (J2:128, 壬癸生人不耐久). The Vietnamese text is faithful to the clause. It keeps the three stated conditions exactly and keeps the unfavourable polarity unsoftened, without naming what does not last. The serving limit to female Nhâm charts is correct: Lộc Tồn is at Tí for Quý, and the male verse J2:136 conflicts on male charts. Opposite and sibling readings are disclosed neutrally, with no certain prediction, and provenance and rights stay UNRESOLVED. Only LOW and INFO findings: the J2:139 paraphrase leaves out 欺人 and 若是空門為吉利 (not applicable at Tí), and the rendering of 命身相遇 is slightly ambiguous. Approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0dV92aToxOWI",
+  "reviewedDigest": "c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:04:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The gloss renders 不相應 as 'không tương ứng với bề trên'. 'với bề trên' is not in the clause; it is a reasonable reading given 為臣 (as a minister), but it narrows the meaning a little. It does not change the meaning or the polarity.",
+          "locator": "publicContent.paragraphs[0]; J2-138"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice paraphrases J2:274 without its opening 利益 ('a beneficial seat'), and paraphrases J2:136 without 播令名 ('good name spreads'). Neither omission changes the point the notice makes (these favourable status grades sit beside the moral verse), and both lines are paraphrased fairly elsewhere in the notice.",
+          "locator": "publicContent.relationNoticeVi; J2-274; J2-135-137"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Hán-Việt transliteration 'nhược phùng Tham Lang tại Mão Dậu, vi thần thất nghĩa bất tương ứng' matches 若逢貪狼在卯酉，為臣失義不相應 exactly. The quotation is short and the rest of the text is paraphrase.",
+          "locator": "publicContent.paragraphs[0]; J2-138"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The three conditions are kept: male chart (header J2:135 紫微入男命), Tử Vi with Tham Lang in Mệnh, and Mệnh at Mão or Dậu. The text correctly says there is no stem, brightness or Tứ Hóa operand. I checked the star-placement claim: Tham Lang sits two palaces after Thiên Phủ, and Thiên Phủ mirrors Tử Vi on the Dần–Thân axis. So Tham Lang is at Mão or Dậu only when Tử Vi shares that palace, which means the same_palace reading of 逢 adds no condition. Excluding female charts rests on the male-verse header and is attributed to it ('Bài phú này thuộc phần dành cho nam mệnh').",
+          "locator": "publicContent.conditionVi; definition.condition; J2-135-137; J2-138"
+        },
+        {
+          "severity": "INFO",
+          "text": "The first couplet of J2:138 (Thìn/Tuất with Phá Quân) is correctly described as a different seat and is not encoded.",
+          "locator": "publicContent.sourceExplanationVi; J2-138"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The relation notice sums up J2:139 as 'cùng Thất Sát mà gặp các sát ấy thì phần nhiều không quý'. It leaves out the harsher 欺人孤獨更刑傷 and the closing 若是空門為吉利. That verse concerns the Tử Vi–Thất Sát seat (Tỵ/Hợi), which can never coincide with this unit's Mão/Dậu condition, and the notice says these readings are considered separately. The omission does not touch this unit's own polarity, but the summary is selective.",
+          "locator": "publicContent.relationNoticeVi; J2-139"
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse moral image (為臣失義) is kept at full strength and labelled bất lợi. The cautionVi frames it as a traditional image, not a certain judgement of a person. This follows Rule D and Rule G and does not weaken the reading.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms are kept (thủ Mệnh, bề tôi, mất nghĩa, phú quý song toàn, cửa chùa, cách tài quan). 'không tương ứng' is a fairly literal calque but is understandable.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The same-seat readings that point the other way are disclosed neutrally beside the adverse verse and are said not to replace or soften it: J2:130 貴不耐久 for the stems Ất, Tân, Giáp, Canh; J2:274 見火星貴 and 乙辛己 財官格; and J2:127 與祿存同奇特. The favourable temperament prose of J2:127 (忠厚老成，謙恭耿直) also contrasts with 失義 and is disclosed. The notice uses one two-character quoted term ('kỳ đặc') from a peer line; this is minimal and acceptable under the serving rule against quoting unreleased peers.",
+          "locator": "publicContent.relationNoticeVi; J2-127; J2-129-134; J2-274"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no certain prediction and no scientific or diagnostic claim. The one B3-authored mechanical statement, about Tham Lang's placement, is correct and labelled 'Theo cách an sao'. 'Theo sách, đây là lời bất lợi' attributes the polarity classification to the book, which is justified by the wording 失義.",
+          "locator": "publicContent.conditionVi; publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Toàn Thư, iztro transcription, quyển 2, Tử Vi section, male verse) matches the citations. The source disclosure states that the edition has not been checked against the original woodblock text, and nothing claims the source is authenticated or the rights are cleared. Both statuses stay UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review: the reading faithfully renders J2:138's second couplet 若逢貪狼在卯酉，為臣失義不相應 under its male-verse header. The conditions (male chart; Tử Vi and Tham Lang together in Mệnh at Mão or Dậu) are complete, and none is invented; the same-palace reading was checked against star-placement rules. The adverse moral polarity is kept unsoftened, and the caution follows Rule D and Rule G. Favourable same-seat status readings (J2:127, J2:130, J2:274) are disclosed neutrally beside it. Provenance is attributed and stays unresolved. The three LOW findings are minor gloss additions and selective summaries in the relation notice; they do not block. Approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

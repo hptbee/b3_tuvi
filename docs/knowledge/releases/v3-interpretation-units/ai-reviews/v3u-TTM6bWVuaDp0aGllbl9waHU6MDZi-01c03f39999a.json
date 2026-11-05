@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
+  "reviewedDigest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:04:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph gives an accurate Hán Việt reading of the pinned clause 如亥卯未辰酉宮安命者，甲庚生人不貴，先大後小，有始無終 and a faithful Vietnamese gloss (không quý; trước lớn sau nhỏ; có đầu không có cuối). The quotation is one short clause, not a long copy. detailVi reproduces the preceding half-sentence correctly (Tị, Dậu, Sửu; Ất, Bính, Mậu, Tân; văn võ tài quan cách), and it correctly says that Dậu appears in both halves with disjoint stems.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi; J2-237"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relationNoticeVi joins two separate source sentences with a semicolon, and it reverses their source order: 'người sinh năm Kỷ có Mệnh ở Dần, Ngọ, Tuất, Hợi, Mão, Mùi là quý cách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội hợp thì ưa dối trá'. In J2:237, 羊陀火鈴會合好詐 is a separate general sentence that comes before 命坐寅午戌亥卯未，六己生人貴格, and it is not limited to Kỷ births. A reader could take the malefic reading as applying only to Kỷ births. The notice says these readings are judged separately and are not netted, so this unit's own reading is unaffected. Splitting the two sentences would remove the ambiguity.",
+          "locator": "publicContent.relationNoticeVi; J2-237"
+        },
+        {
+          "severity": "INFO",
+          "text": "The J2:224 Liêm Trinh row is rendered without its brightness grade 利益 ('Liêm Trinh ở Thìn, Tuất cùng Thiên Phủ, người sinh năm Giáp, Canh là cách tài quan'). The disclosure keeps the substance and the favourable polarity. The grade is not needed to show the conflict.",
+          "locator": "publicContent.relationNoticeVi; J2-224"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditionVi keeps all three operands the source states, matching definition.condition: Thiên Phủ in Mệnh; Mệnh at Hợi, Mão, Mùi, Thìn or Dậu (branchIds 12, 4, 8, 5, 10); birth stem Giáp or Canh. It invents no condition. The added restriction (served as a conclusion only on male charts at Hợi, Mão or Dậu) is clearly presented as a serving restriction caused by contested peers, not as a source condition. This is consistent with the LIVE_PEER relations: at Thìn, J2:242 and J2:224 (Giáp/Canh favourable); at Mùi, J2:243 (加吉星, undefined set); on female charts, the female prose and verse. At Hợi, Mão and Dậu the seat-table rows (J2:239, J2:241) and the Kỷ clause have disjoint stems, so the restriction is complete. The '(theo âm lịch)' gloss on the birth stem is a standard reading of 生人 and adds no operand.",
+          "locator": "publicContent.conditionVi; definition.condition; J2-237; J2-238-243"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable polarity is kept at full strength ('không quý, trước lớn sau nhỏ, có đầu không có cuối'; 'Theo sách, đây là lời bất lợi'). It is not euphemised. The cautionVi frames it as traditional symbolism without weakening it. Favourable peers are disclosed without being netted against this reading.",
+          "locator": "publicContent.paragraphs[0]; cautionVi; polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The repeated word in 'Các lời ấy ngược chiều với lời trên trên lá số nữ' reads awkwardly; 'đối với lá số nữ' or a reordered clause would read better. The Vietnamese is otherwise accurate and natural, and it keeps the classical terms (thủ Mệnh, miếu địa, tài quan cách, vượng phu ích tử, tam hợp).",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The notice discloses the conflicts at Thìn (J2:242, J2:224), at Mùi (J2:243 with an undefined 吉星) and on female charts (the female prose and the 紫微三合照 verse) neutrally. It says 'sách không nói lời nào được ưu tiên' and does not resolve them. The generic favourable readings (J2:237 喜…必中高第; J2:245 附鳳攀龍) are shown together and not netted. The undefined 吉星 gap is acknowledged.",
+          "locator": "publicContent.relationNoticeVi; definition.lineage.unit.relations"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some unfavourable sibling readings are summarised incompletely. The male verse line 空劫同垣不為佳，只宜空門享福人 is rendered only as 'Địa Không, Địa Kiếp đồng cung thì không tốt', which leaves out the 只宜空門 (monastic) clause. The unfavourable female verse (J2:249 火鈴羊陀來沖會…六親相背子難招，只好空門為尼計) and the female clause 遇紫微左右同垣極美 are not mentioned. This does not block: female charts are never served this reading as a conclusion, and the notice states that the separately-conditioned readings are judged separately and not replaced. A fuller summary would make the Rule E balance more visible.",
+          "locator": "publicContent.relationNoticeVi; J2-244-246; J2-247-249; J2-237"
+        },
+        {
+          "severity": "INFO",
+          "text": "The R5 co-host Liêm Trinh peers at Thìn (M3:menh:liem_trinh:03a, :04, :10a, :14a, :14b, :15a, :22, :24, :27) are not listed one by one in public text. Only J2:224 is paraphrased. This is acceptable because Thìn is already withheld as a conclusion, and the serving rules forbid quoting unreleased peers.",
+          "locator": "publicContent.relationNoticeVi; servingRules"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no claim beyond the sources and gives no medical, mortality or fertility content. The cautionVi says explicitly that this is not a certain prediction about status, wealth or life, and that the source does not say in which respect or at what time.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is correct (Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, mục Thiên Phủ, opening prose). The sourceDisclosureVi states that the transcription has not been checked against the original woodblock edition. sourceAuthentication and rights stay UNRESOLVED in the definition and in every citation, and nothing claims authentication or cleared rights. The quotation is a single short clause; everything else is paraphrase.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Independent default-tier review: approved. The Vietnamese reading is faithful to J2:237 (甲庚生人不貴，先大後小，有始無終). It keeps all three source conditions (Thiên Phủ in Mệnh; Hợi, Mão, Mùi, Thìn or Dậu; Giáp or Canh stem) and the unfavourable polarity at full strength. It withholds the conclusion at Thìn, at Mùi and on female charts, where opposite-polarity peers apply, and it discloses those peers neutrally without netting. It makes no certain prediction and keeps provenance and rights UNRESOLVED. There are no HIGH or MEDIUM findings. LOW findings: one ambiguous juxtaposition that could tie 羊陀火鈴會合好詐 to Kỷ births; incomplete summaries of some unfavourable sibling verse clauses (只宜空門; the female malefic verse); and a repeated word, 'trên trên'.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
