@@ -1,0 +1,89 @@
+// Static validator for the Quan Lộc batch-1 editorial cohort (quan-loc-batch1-cohort). Pure over parsed inputs so tests can
+// mutate them. It checks scope, pins, source spans, editorial guardrails (attribution, polarity, no certain prediction, no
+// cross-palace inference, no copied sentences) and the sentence map. It never writes, registers, reviews or approves anything.
+//   node scripts/release/validate-quan-loc-cohort.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
+
+export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
+export const COHORT_ID='quan-loc-batch1-cohort';
+export const COHORT_PATH='docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json';
+export const PACKET_PATH='docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json';
+// Other authored editorial text this cohort must not copy sentences from.
+export const OTHER_COHORTS=Object.freeze(['docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',
+ 'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json','docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json']);
+const NAMES=Object.freeze({that_sat:'Thất Sát',vu_khuc:'Vũ Khúc',liem_trinh:'Liêm Trinh',tham_lang:'Tham Lang',thai_am:'Thái Âm',thien_dong:'Thiên Đồng',thai_duong:'Thái Dương',tu_vi:'Tử Vi',thien_phu:'Thiên Phủ'});
+const BOOK='Tử Vi Đẩu Số Toàn Thư';
+const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
+const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
+const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
+const NEUTRAL_FORBIDDEN=/(cát|hung|tốt|xấu|quý|hiển|đạt|bất lợi|thành công|thất bại)/iu;
+const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3)/u;
+const sentences=t=>String(t).split(/(?<=[.;])\s+/u).map(s=>s.trim()).filter(s=>s.length>=40);
+const strings=v=>typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(strings):v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
+
+/** @returns string[] problem codes (empty when valid). */
+export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,others=[]}){
+ const problems=[],bad=(code,detail='')=>problems.push(detail?`${code}:${detail}`:code);
+ if(cohort?.schema!=='b3.v3-wave-editorial-candidates/1'||cohort.cohortId!==COHORT_ID)bad('COHORT_IDENTITY');
+ if(cohort?.author?.registeredEditorialReview!==false||cohort.author?.kind!=='ai-agent')bad('AUTHOR_CLAIM');
+ for(const k of ['approval','approved','decision','reviewer','release','attestation'])if(Object.hasOwn(cohort??{},k)||(cohort?.candidates??[]).some(c=>Object.hasOwn(c,k)))bad('FORBIDDEN_RECORD_KEY',k);
+ if(cohort?.unitsRef?.path!==PACKET_PATH||cohort.unitsRef.sha256!==packetSha256)bad('PACKET_PIN');
+ const ids=(cohort?.candidates??[]).map(c=>c.unitId);
+ if(JSON.stringify(ids)!==JSON.stringify(QUAN_LOC_BATCH1_UNIT_IDS))bad('UNIT_SCOPE');
+ const sources=new Map((cohort?.sources??[]).map(s=>[s.id,s]));
+ if(sources.size!==(cohort?.sources??[]).length)bad('DUPLICATE_SOURCE');
+ for(const s of sources.values()){
+  if(s.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
+   if(s.startLine!==s.endLine||sourceLines[s.startLine-1]!==s.original||sha256Hex(s.original)!==s.sha256||s.sourceAuthentication!=='UNRESOLVED'||s.rights!=='UNRESOLVED')bad('SOURCE_SPAN',s.id);
+  }else if(s.hashMethod!=='FULL_FILE_BYTES'||!/^[0-9a-f]{64}$/u.test(s.sha256))bad('SOURCE_METHOD',s.id);
+ }
+ const known=new Set(others.flatMap(strings).flatMap(sentences));
+ for(const c of cohort?.candidates??[]){
+  const u=packet.units.find(x=>x.unitId===c.unitId),e=c.editorial;
+  if(!u){bad('UNIT_MISSING',c.unitId);continue;}
+  if(u.encodeStatus!=='READY'||u.blockers.length||u.palace!=='quan_loc'||u.exclusion!==null||u.conventions.length||u.alternatives.length)bad('SOURCE_UNIT_NOT_PLAIN',c.unitId);
+  if(c.scope!=='STAR_PLACEMENT'||c.anchors?.hostStarId!==u.starId||c.anchors.functionPalaceId!=='quan_loc'||c.anchors.cohostMode!=='ALL_OF'
+   ||JSON.stringify(c.anchors.cohostStarIds)!==JSON.stringify([u.cohostStarId]))bad('ANCHORS',c.unitId);
+  const span=sources.get('J2-'+u.locator.line);
+  if(!span||!span.original.includes(u.clause)||sha256Hex(span.original)!==u.locator.lfLineSha256)bad('CLAUSE_NOT_IN_SPAN',c.unitId);
+  if(!e||JSON.stringify(Object.keys(e).sort())!==JSON.stringify([...EDITORIAL_FIELDS].sort())||e.paragraphs.length!==1){bad('EDITORIAL_SHAPE',c.unitId);continue;}
+  const texts=[...e.paragraphs,...EDITORIAL_FIELDS.filter(f=>f!=='paragraphs').map(f=>e[f])];
+  if(texts.some(t=>typeof t!=='string'||!t.trim()))bad('EDITORIAL_EMPTY',c.unitId);
+  const all=texts.join('\n');
+  if(PRIVATE.test(all))bad('PRIVATE_TEXT',c.unitId);
+  if(CERTAIN.test(all))bad('CERTAIN_PREDICTION',c.unitId);
+  if(OTHER_PALACES.test(all))bad('CROSS_PALACE',c.unitId);
+  if(!e.paragraphs[0].includes(BOOK)||!e.attributionVi.includes(BOOK))bad('ATTRIBUTION',c.unitId);
+  if(!e.paragraphs[0].includes('Quan Lộc')||!e.conditionVi.includes('Quan Lộc'))bad('PALACE_CONDITION',c.unitId);
+  for(const star of [u.starId,u.cohostStarId])if(!e.paragraphs[0].includes(NAMES[star])||!e.conditionVi.includes(NAMES[star]))bad('STAR_CONDITION',`${c.unitId}:${star}`);
+  if(!e.cautionVi.includes('không phải'))bad('CAUTION_NEGATION',c.unitId);
+  if(!/chưa được xác (thực|nhận)|chưa được xác/u.test(e.sourceDisclosureVi))bad('DISCLOSURE',c.unitId);
+  if(u.valence==='FAVOURABLE'&&(!FAVOUR.test(e.paragraphs[0])||/(hung|bất lợi)/iu.test(e.paragraphs[0])))bad('POLARITY',c.unitId);
+  if(u.valence==='NEUTRAL'&&(NEUTRAL_FORBIDDEN.test(e.paragraphs[0])||!/trung tính/u.test(e.cautionVi)))bad('POLARITY_NEUTRAL',c.unitId);
+  if(!['FAVOURABLE','NEUTRAL'].includes(u.valence))bad('UNEXPECTED_VALENCE',c.unitId);
+  for(const t of texts)for(const s of sentences(t))if(known.has(s))bad('COPIED_SENTENCE',`${c.unitId}:${s.slice(0,30)}`);
+  const map=c.sentenceMap??[];
+  if(map.length!==EDITORIAL_FIELDS.length||new Set(map.map(m=>m.field)).size!==EDITORIAL_FIELDS.length)bad('SENTENCE_MAP',c.unitId);
+  for(const m of map){
+   if(!EDITORIAL_FIELDS.includes(m.field)||m.sha256!==digestOf(e[m.field]))bad('SENTENCE_MAP_DIGEST',`${c.unitId}:${m.field}`);
+   if(!m.sourceIds.length||m.sourceIds.some(id=>!sources.has(id))||!m.sourceIds.includes('J2-'+u.locator.line)||!m.sourceIds.includes('P2-PACKET'))bad('SENTENCE_MAP_SOURCES',`${c.unitId}:${m.field}`);
+  }
+ }
+ return problems;
+}
+
+export function loadInputs(root=ROOT){
+ const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+ const cohort=JSON.parse(lf(COHORT_PATH)),packetText=lf(PACKET_PATH),source=cohort.sources.find(s=>s.id.startsWith('J2-'));
+ return {cohort,packet:JSON.parse(packetText),packetSha256:sha256Hex(packetText),sourceLines:lf(source.path).split('\n'),others:OTHER_COHORTS.map(p=>JSON.parse(lf(p)))};
+}
+if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
+ const problems=validateQuanLocCohort(loadInputs());
+ console.log(`quan-loc batch-1 cohort: ${QUAN_LOC_BATCH1_UNIT_IDS.length} units, problems ${problems.length}`);
+ for(const p of problems)console.log('  FAIL',p);
+ process.exit(problems.length?1:0);
+}
