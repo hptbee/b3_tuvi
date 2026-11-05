@@ -35,10 +35,11 @@ test('independent recomputation of the headline counts from the raw observation'
     for (const id of releasedCells) assert.equal(ledger.cells.find((c) => c.cellId === id).state, 'RELEASED', id);
     assert.equal(summary.byState.VERIFIED, [...verifiedCells].filter((id) => !releasedCells.has(id)).length);
     assert.equal(summary.cells, 168);
-    // menh:thien_dong: 25 wave 2e successor units (compiled, none verified); the 33 legacy candidates are still counted apart.
+    // menh:thien_dong: 25 wave 2e units (compiled, none verified in the pinned observation); 04a is released by the pinned artifact.
+    // The 33 legacy candidates are still counted apart.
     const td = ledger.cells.find((c) => c.cellId === 'menh:thien_dong');
-    assert.deepEqual(td.counts, { authored: 25, compiled: 25, verified: 0, released: 0 });
-    assert.equal(td.state, 'COMPILED');
+    assert.deepEqual(td.counts, { authored: 25, compiled: 25, verified: 0, released: 1 });
+    assert.equal(td.state, 'RELEASED');
     assert.equal(td.legacyMigratedCandidates.count, 33);
     assert.equal(ledger.cells.find((c) => c.cellId === 'tai_bach:that_sat').state, 'SOURCE_LIMITED');
 });

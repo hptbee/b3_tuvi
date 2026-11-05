@@ -1,6 +1,12 @@
 # Tử Vi current status
 
-> **LATEST CANONICAL STATUS — 2026-11-04, `main` `f961e5fd` after #373–#377:** V3 has **23 RELEASED / 30 registered candidates, seven WITHHELD** (six pre-existing Mệnh successors, one **newly registered** Thất Sát×Thiên Di :5). Distinct major-star×functional-palace cells **12/168 RELEASED** and **6/14 Mệnh stars** with a public contextual unit. General star knowledge **1/14 major, 0/12 supporting RELEASED**. The frozen [P2 ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) reports **27/168 authored-or-better** at its research checkpoint: 12 RELEASED cells, two VERIFIED-only, 13 COMPILED-only, one SOURCE_LIMITED, 140 NO_UNIT. It predates the one new registered candidate but the cell release count has not changed.
+> **LATEST CANONICAL STATUS — 2026-11-05, base `main` `674313a2` (after #381) plus branch `claude/menh-p0-withheld`:**
+> - **Verified post-#381 baseline (`674313a2`):** V3 **28 RELEASED / 30**, 2 WITHHELD (`M3:menh:thien_dong:04a`, `P2:that_sat:thien_di:5`, both `AI_NO_DECISION`); **8/14** Mệnh stars; **14/168** cells; [ledger v10](../knowledge/research/v3-p2-cell-coverage-ledger-v10/README.md).
+> - **This branch (merging publishes):** both withheld units were genuinely reviewed: rejected once on served-text defects, revised (`REVISIONS-7.json`), then approved by fresh independent `claude-opus-editorial` sessions ([release record](../engineering/release-preparation/menh-p0-withheld/RELEASE_RECORD.md)). Result: **30/30 RELEASED**, none withheld; **9/14** Mệnh stars (Thiên Đồng added); **16/168** cells (adds `menh:thien_dong`, `thien_di:that_sat`); [ledger v11](../knowledge/research/v3-p2-cell-coverage-ledger-v11/README.md).
+> - **Remaining five Mệnh stars** (Thiên Cơ, Thái Dương, Tham Lang, Thiên Lương, Thất Sát): **0 VERIFIED Mệnh units**; every candidate needs an owner domain decision that is not adopted (0 adopted; adoption pins empty). Single-decision unlocks: **D-8a** (Tham Lang `05a`, Thiên Lương `02`/`07a`, Thất Sát `19`), **D-8 REG** (Thiên Cơ `03a`/`03c`, Thiên Lương `04`, Thất Sát `04`), **D-1** (Tham Lang `10`). See [next-cohort assessment](../knowledge/research/v3-m3-menh-next-cohort-assessment/README.md). No decision is simulated or adopted here.
+> - Older checkpoints below (23/30, 28/30, 12/168, 14/168, 6/14, 8/14) are historical.
+
+> **HISTORICAL (superseded 2026-11-05) CANONICAL STATUS — 2026-11-04, `main` `f961e5fd` after #373–#377:** V3 has **23 RELEASED / 30 registered candidates, seven WITHHELD** (six pre-existing Mệnh successors, one **newly registered** Thất Sát×Thiên Di :5). Distinct major-star×functional-palace cells **12/168 RELEASED** and **6/14 Mệnh stars** with a public contextual unit. General star knowledge **1/14 major, 0/12 supporting RELEASED**. The frozen [P2 ledger v9](../knowledge/research/v3-p2-cell-coverage-ledger-v9/summary.generated.json) reports **27/168 authored-or-better** at its research checkpoint: 12 RELEASED cells, two VERIFIED-only, 13 COMPILED-only, one SOURCE_LIMITED, 140 NO_UNIT. It predates the one new registered candidate but the cell release count has not changed.
 >
 > **Merged PR delta:** #373 **canonically registered** exactly `P2:that_sat:thien_di:5`, still WITHHELD/AI_NO_DECISION, with private Claude current-digest handoff. Other prepared P2 candidates `that_sat:thien_di:2`, `thai_am:phu_mau:5` and `cu_mon:dien_trach:3` remain unregistered. #374 added source/identity and placement checks for **Hình, Diêu/Riêu, Đào Hoa, Hồng Loan, Hỷ** without new formula/default. #377 authored **five PRIVATE drafts** (Hình, Diêu, Hỷ with bounded retained original-text cores; Đào/Hồng SOURCE_LIMITED), **zero** new canonical supporting records or public meanings. #376 prepared **registered canonical Văn Xương/Khúc editorial intake**, without a genuine eligible reviewer run or publication. #281's Lưu Hà default decision remains merged.
 >
@@ -123,9 +129,9 @@ Tested main `77d177701838a17403b82dc969936e7708c8481b`, with test/config correct
 | General major-star knowledge | **1/14** (`tu_vi`) |
 | General supporting-star V1 | **0/12** (12 registered records, all withheld) |
 | Legacy contextual records | **0/161** |
-| **V3 contextual records** | **23/30**, seven WITHHELD |
-| **Distinct released V3 main-star×palace cells** | **12/168** |
-| Mệnh major stars with a released V3 reading | **6/14** |
+| **V3 contextual records** | **30/30** on branch `claude/menh-p0-withheld` (28/30 on `main` `674313a2`) |
+| **Distinct released V3 main-star×palace cells** | **16/168** (14/168 on `main` `674313a2`) |
+| Mệnh major stars with a released V3 reading | **9/14** (8/14 on `main` `674313a2`) |
 | Public formation / palace synthesis / temporal interpretation | **0 / 0 / 0** |
 
 **Technical evidence vs release:** #356's real-chart HTTP→React exercises cover all 23 already released records. #373 registered a guarded private unit and passed targeted tests; #374 reported 43/43, #377 32/32, #376 44/44 focused tests on their PR trees. These focused local runs do not prove a clean full backend/frontend suite on merged `f961e5fd`. Registered editorials, independent original-image authentication and rights remain distinct from pinned source hashes and test PASS. Hosted CI, Docker/deployment and M0/M1 remain DEFERRED.
@@ -242,9 +248,9 @@ These documents keep their wording; this file wins.
 | --- | --- | --- |
 | Located major-star×palace source passages | 168 cells | **167/168**, Thất Sát×Tài Bạch SOURCE_LIMITED in frozen research v9 |
 | Authored-or-better major-star×palace cells | 168 | **27/168** in frozen v9 (12 released, two VERIFIED-only, 13 COMPILED-only) |
-| **Released major-star×functional-palace cells** | 168 | **12/168**, six Mệnh plus six outside |
+| **Released major-star×functional-palace cells** | 168 | **16/168**, nine Mệnh plus seven outside (branch `claude/menh-p0-withheld`) |
 | **V3 contextual records** | 30 canonical candidates | **23 RELEASED / seven WITHHELD**; six Mệnh + one Thất Sát×Thiên Di :5 |
-| Main stars with any public contextual Mệnh record | 14 | **6/14** |
+| Main stars with any public contextual Mệnh record | 14 | **9/14** (branch `claude/menh-p0-withheld`) |
 | General star knowledge | 14 major; 12 supporting V1 | **1/14 major, 0/12 supporting** RELEASED |
 | Canonically registered additional non-Mệnh P2 | 1 from #373 | **Thất Sát/Thiên Di :5** registered WITHHELD; :2, Thái Âm/Phụ Mẫu :5 and Cự Môn/Điền Trạch :3 remain unregistered |
 | Supporting-star meaning draft cohort | 5 new private proposals from #377 | **Five AUTHORED private proposals**, three bounded original-text cores, two SOURCE_LIMITED; **zero canonical registrations or public meaning releases** |
