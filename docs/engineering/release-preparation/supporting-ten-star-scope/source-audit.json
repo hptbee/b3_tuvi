@@ -1,0 +1,375 @@
+{
+  "schema": "b3.supporting-eight-star-source-scope/1",
+  "baseMain": "674313a2c6fb73733ffe709b09a4a7d65ba60940",
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+  "sourceTextIncluded": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "sources": {
+    "T1_THAI_TOA": {
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "pdfPages1Based": [
+        43
+      ],
+      "startHeading": "3.34",
+      "endHeadingExclusive": "3.35",
+      "sectionLfSha256": "4e1ad84d03fa9fdb92ed0bc90e06219e24aeb5eadd312dfe67b7390b94a68302",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "originalTextIncluded": false,
+      "headerLfSha256": "8b727bdcb30f92c84f9f2fa4a855dd2ad686068d2562f6dc1a2dfad732aedf40"
+    },
+    "T1_QUAN_PHUC": {
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "pdfPages1Based": [
+        45
+      ],
+      "startHeading": "3.46",
+      "endHeadingExclusive": "3.47",
+      "sectionLfSha256": "559d1292826d62cf2d1ea606339cceff0eee5717abd11a995190ac61647c5fe7",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "originalTextIncluded": false,
+      "headerLfSha256": "155d14ca90e3b0b87047d25876081e19841b901c9ddc0830956ea5746ff97ce7"
+    },
+    "T1_GIAI": {
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "pdfPages1Based": [
+        45
+      ],
+      "startHeading": "3.47",
+      "endHeadingExclusive": "3.48",
+      "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "originalTextIncluded": false,
+      "placementScope": {
+        "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt",
+        "startLine": 8,
+        "endLine": 13,
+        "lfSha256": "8e25fd5c9dd01669f853a65075c549b9148208ca47aaa4d8859fb3bba8f69dc0"
+      },
+      "headerLfSha256": "0fd8a3f3df2577077da45153f72ed665a6c89532c75327fbdecc96ede2410864"
+    },
+    "T1_QUANG_QUY": {
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "pdfPages1Based": [
+        43,
+        44
+      ],
+      "startHeading": "3.35",
+      "endHeadingExclusive": "3.36",
+      "sectionLfSha256": "fb5f2a31d7a529267ddb21998519d4ae507f52f44402df7dc9442ce663bb5e28",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "originalTextIncluded": false,
+      "headerLfSha256": "4f5a6efdd91ff61256856f5e4a684e32f71c376343e56c085f113ec3a2647837"
+    },
+    "T1_TAI": {
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "pdfPages1Based": [
+        46
+      ],
+      "startHeading": "3.56",
+      "endHeadingExclusive": null,
+      "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "originalTextIncluded": false,
+      "clauses": [
+        {
+          "index": 1,
+          "lfSha256": "a36ea3ae657f36cb0525890b313fb1f793ec8b320742aeeee84627c96e9c38cc"
+        },
+        {
+          "index": 2,
+          "lfSha256": "30694105c858eba3e15b08eb86b1fc2e2b0771b0a761164b9f20e0508edf519c"
+        },
+        {
+          "index": 3,
+          "lfSha256": "dde6fde566216817808c4ec79e9a9541ad88cf370f2a2b1633ef2bfa26da2d1f"
+        },
+        {
+          "index": 4,
+          "lfSha256": "603a312a09d62fb0c3761e0020731e732acbf82eca96beb7fb110cc241a18f15"
+        },
+        {
+          "index": 5,
+          "lfSha256": "08dc902b57c10dbd6361191522992625b3c19678915510cd79b518aac44731e2"
+        }
+      ],
+      "headerLfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+    }
+  },
+  "records": [
+    {
+      "starId": "thien_quan",
+      "nameVi": "Thiên Quan",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_QUAN_PHUC",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_GENERAL_ATTRIBUTION",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "tianguan",
+        "nameHan": "天官",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#thien_quan"
+      },
+      "scopedSourceSpellings": [
+        {
+          "spellingVi": "Thiên Quan Qúy Nhân",
+          "source": "T1_QUAN_PHUC",
+          "pdfPage1Based": 45,
+          "section": "3.46",
+          "sectionLfSha256": "559d1292826d62cf2d1ea606339cceff0eee5717abd11a995190ac61647c5fe7",
+          "scope": "SOURCE_SPELLING_NOT_GLOBAL_ALIAS"
+        }
+      ],
+      "sourceHeaderElement": {
+        "valueVi": "Hỏa",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_QUAN_PHUC",
+        "headerLfSha256": "155d14ca90e3b0b87047d25876081e19841b901c9ddc0830956ea5746ff97ce7"
+      }
+    },
+    {
+      "starId": "thien_phuc",
+      "nameVi": "Thiên Phúc",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_QUAN_PHUC",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_GENERAL_ATTRIBUTION",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "tianfu",
+        "nameHan": "天福",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#thien_phuc"
+      },
+      "scopedSourceSpellings": [
+        {
+          "spellingVi": "Thiên Phúc Qúy Nhân",
+          "source": "T1_QUAN_PHUC",
+          "pdfPage1Based": 45,
+          "section": "3.46",
+          "sectionLfSha256": "559d1292826d62cf2d1ea606339cceff0eee5717abd11a995190ac61647c5fe7",
+          "scope": "SOURCE_SPELLING_NOT_GLOBAL_ALIAS"
+        }
+      ],
+      "sourceHeaderElement": {
+        "valueVi": "Thổ",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_QUAN_PHUC",
+        "headerLfSha256": "155d14ca90e3b0b87047d25876081e19841b901c9ddc0830956ea5746ff97ce7"
+      }
+    },
+    {
+      "starId": "tam_thai",
+      "nameVi": "Tam Thai",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_THAI_TOA",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_CORE_AND_PRINTED_INCOMPLETE_PHRASE",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "santai",
+        "nameHan": "三台",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#tam_thai"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Thủy",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_THAI_TOA",
+        "headerLfSha256": "8b727bdcb30f92c84f9f2fa4a855dd2ad686068d2562f6dc1a2dfad732aedf40"
+      }
+    },
+    {
+      "starId": "bat_toa",
+      "nameVi": "Bát Tọa",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_THAI_TOA",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_CORE_AND_PRINTED_INCOMPLETE_PHRASE",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "bazuo",
+        "nameHan": "八座",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#bat_toa"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Mộc",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_THAI_TOA",
+        "headerLfSha256": "8b727bdcb30f92c84f9f2fa4a855dd2ad686068d2562f6dc1a2dfad732aedf40"
+      }
+    },
+    {
+      "starId": "giai_than",
+      "nameVi": "Giải Thần",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_GIAI",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_FAVOURABLE_CORE_INDIVIDUAL_ADVERSE_CLAUSE",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "jieshen",
+        "nameHan": "解神",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#giai_than"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Mộc",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_GIAI",
+        "headerLfSha256": "0fd8a3f3df2577077da45153f72ed665a6c89532c75327fbdecc96ede2410864"
+      }
+    },
+    {
+      "starId": "thien_tai",
+      "nameVi": "Thiên Tài",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_TAI",
+      "meaning": "AUTHORED_GENERAL_PROSE",
+      "blocker": "CANONICAL_SOURCE_CAPTURE_AND_SERIAL_INTEGRATION_PENDING",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "tiancai",
+        "nameHan": "天才",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#thien_tai"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Thổ",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_TAI",
+        "headerLfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+      }
+    },
+    {
+      "starId": "an_quang",
+      "nameVi": "Ân Quang",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "PREVIOUSLY_PLACEMENT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_QUANG_QUY",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_FULL_CROSSPAGE_ENTRY",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "engguang",
+        "nameHan": "恩光",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#an_quang"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Mộc",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_QUANG_QUY",
+        "headerLfSha256": "4f5a6efdd91ff61256856f5e4a684e32f71c376343e56c085f113ec3a2647837"
+      }
+    },
+    {
+      "starId": "thien_quy",
+      "nameVi": "Thiên Quý",
+      "nameHan": null,
+      "hanIdentity": "NOT_ORIGINAL_T1_ATTESTATION",
+      "aliases": [],
+      "placement": "SOURCE_AMBIGUOUS_NOT_VERIFIED",
+      "placementCredit": "NO_NEW_VERIFICATION",
+      "source": "SOURCE_LOCATED",
+      "sourceRef": "T1_QUANG_QUY",
+      "meaning": "SOURCE_LIMITED",
+      "blocker": "SHARED_ENTRY_AND_PLACEMENT_AMBIGUITY",
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "publication": "WITHHELD",
+      "modernNameCorrespondence": {
+        "dictionaryKey": "tiangui",
+        "nameHan": "天貴",
+        "scope": "MODERN_BILINGUAL_NAME_KEY_ONLY_NOT_T1_HAN_OR_PLACEMENT_PROOF",
+        "evidenceRef": "modern-names.json#thien_quy"
+      },
+      "sourceHeaderElement": {
+        "valueVi": "Thổ",
+        "scope": "SOURCE_HEADER_ATTRIBUTE_ONLY",
+        "sourceRef": "T1_QUANG_QUY",
+        "headerLfSha256": "4f5a6efdd91ff61256856f5e4a684e32f71c376343e56c085f113ec3a2647837"
+      }
+    }
+  ],
+  "limitations": [
+    "One modern Vietnamese source family; no independent corroboration",
+    "Metadata locates original PDF; it is not a transcription or canonical review source span",
+    "No Han or alias mapping adopted from source title/name similarity",
+    "Thiên Quý remains unverified, not part of the verified placement count"
+  ],
+  "nameDictionary": {
+    "path": "modern-names.json",
+    "fileLfSha256": "e15c3c19e5f50ddba21eff72178003cf7c838daf2473be04cc929c3481c58b7d",
+    "scope": "MODERN_NAMES_ONLY_NOT_A_MEANING_WITNESS"
+  },
+  "integrationBase": "5a375402af5a88aab0e7c30c386e01a9c8b66e47",
+  "dependencyPR": 382
+}

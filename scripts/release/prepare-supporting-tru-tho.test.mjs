@@ -15,8 +15,8 @@ test('altered source, identity, attributes, invented adverse claims and promotio
   const p=structuredClone(proposal);edit(p);assert.throws(()=>prepareSupportingTruTho(p),/SUPPORTING_TRU_THO_/);
  }
 });
-test('no public record or canonical identity is created by proposal preparation',()=>{
- for(const id of IDS){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id),null);}
+test('historical private preparation grants no public content to the now-registered identities',()=>{
+ for(const id of IDS){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id).publication.state,'withheld');assert.equal(Object.hasOwn(defaultSupportingStarRelease.entry(id),'content'),false);}
 });
 test('editorial changes invalidate content digest without changing the source identity',()=>{
  const before=prepareSupportingTruTho(),edited=structuredClone(proposal);

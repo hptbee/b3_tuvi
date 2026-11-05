@@ -17,11 +17,11 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const frozenPath='docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json';
 const frozen=JSON.parse(read(frozenPath)),inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet);
-const record=packet.records.at(-1);
+const record=packet.records.find(r=>r.starId==='quoc_an');
 
 test('one additive canonical record preserves all frozen records and source definitions exactly',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);
- assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an']);
+ assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho']);
  assert.deepEqual(packet.records.slice(0,12),frozen.records);
  for(const [key,value] of Object.entries(frozen.sourceFiles))assert.deepEqual(packet.sourceFiles[key],value);
  assert.equal(record.recordId,'supporting-stars-v1.quoc_an');
@@ -54,11 +54,11 @@ test('canonical review bundle has actual current digest, cited text and no regis
  assert.deepEqual(b.currentEvaluation.reasons,['AI_NO_DECISION']);
  assert.equal(b.currentEvaluation.checks.integrity,true);assert.equal(b.currentEvaluation.checks.regression,true);
  assert.match(b.reportTemplate.decision,/^</);
- const ledger=JSON.parse(inputs.aiLedger),entry=ledger.entries.at(-1);
+ const ledger=JSON.parse(inputs.aiLedger),entry=ledger.entries.find(e=>e.starId==='quoc_an');
  assert.equal(entry.starId,'quoc_an');assert.deepEqual(entry.aiVerification,[]);
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  const artifact=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(artifact.stars.length,13);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assert.equal(artifact.stars.length,17);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-blessing-1/handoff.json'));
  assert.equal(intake.contentDigest,b.contentDigest);assert.equal(intake.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
 });

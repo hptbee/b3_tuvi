@@ -1,0 +1,62 @@
+{
+  "schema": "b3.supporting-canonical-cohort-handoff/1",
+  "baseMain": "674313a2c6fb73733ffe709b09a4a7d65ba60940",
+  "records": [
+    {
+      "starId": "thien_tru",
+      "recordId": "supporting-stars-v1.thien_tru",
+      "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+      "sourceRevision": "e65b7686eeae7d370fbd8ced79d91b411b679134defb958d56c9acca791df2ae",
+      "editorialVersion": "supporting-tru-tho-proposal.1",
+      "canonicalBundleSha256": "f3b21b41cfde0b1642adfc63a46a06633ffdb1e3e08ee55c554dceb8f77d2292",
+      "lfFileSha256": "f3c63f37929eecb2489ec42e1ab004ac19747e83e84c0b9cf67ebc494081836b",
+      "privateBundle": ".b3/ai-review/supporting/thien_tru.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "registeredReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "thien_tho",
+      "recordId": "supporting-stars-v1.thien_tho",
+      "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1",
+      "sourceRevision": "8e5b4f09f4fd480ac6159a95c9406e49c21103758385347b5fd2a134f6e4ef97",
+      "editorialVersion": "supporting-tru-tho-proposal.1",
+      "canonicalBundleSha256": "b10ce12a72c0d77b754550c088b568c393145a2012a3a77aa446f0cb1c378a67",
+      "lfFileSha256": "fde149287839769d2ff0ecd50f48733636c82c09ee05742aab9f5e1e3f243e83",
+      "privateBundle": ".b3/ai-review/supporting/thien_tho.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "registeredReview": "NOT_PERFORMED",
+      "publication": "WITHHELD"
+    }
+  ],
+  "canonicalBefore": 15,
+  "canonicalAfter": 17,
+  "releasedBefore": 0,
+  "releasedAfter": 0,
+  "editorialApproval": "NONE",
+  "integrationBase": "b3866a865370b570284564ef9075a434e118c036",
+  "dependencyPR": 384,
+  "canonicalAtMain": 13
+}

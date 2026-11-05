@@ -1,0 +1,300 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_tai"
+  ],
+  "publicationIdentity": null,
+  "sourceAudit": "source-audit.json",
+  "records": [
+    {
+      "recordId": "proposal.supporting-ten.thien_tai",
+      "starId": "thien_tai",
+      "nameVi": "Thiên Tài",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_SOURCE_IDENTITY",
+        "evidence": [
+          {
+            "source": "T1_TAI",
+            "pdfPage1Based": 46,
+            "section": "3.56",
+            "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "evidence": [
+          {
+            "source": "T1_TAI",
+            "pdfPage1Based": 46,
+            "section": "3.56",
+            "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "mitigate_bad",
+          "labelVi": "Giảm tác động bất lợi của sao xấu",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 1,
+              "clauseLfSha256": "a36ea3ae657f36cb0525890b313fb1f793ec8b320742aeeee84627c96e9c38cc"
+            }
+          ]
+        },
+        {
+          "key": "reduce_good",
+          "labelVi": "Giảm tác động thuận lợi của sao tốt",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 2,
+              "clauseLfSha256": "30694105c858eba3e15b08eb86b1fc2e2b0771b0a761164b9f20e0508edf519c"
+            }
+          ]
+        },
+        {
+          "key": "bright_sun_or_moon",
+          "labelVi": "Che khuất ánh sáng của Nhật hoặc Nguyệt đang sáng khi đồng cung",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 3,
+              "clauseLfSha256": "dde6fde566216817808c4ec79e9a9541ad88cf370f2a2b1633ef2bfa26da2d1f"
+            }
+          ]
+        },
+        {
+          "key": "dim_sun_or_moon",
+          "labelVi": "Làm rõ ánh sáng của Nhật hoặc Nguyệt mờ khi đồng cung",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 4,
+              "clauseLfSha256": "603a312a09d62fb0c3761e0020731e732acbf82eca96beb7fb110cc241a18f15"
+            }
+          ]
+        },
+        {
+          "key": "triple_suu_mui",
+          "labelVi": "Tài, Nhật, Nguyệt cùng cung Sửu hoặc Mùi: tăng vẻ tốt đẹp",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 5,
+              "clauseLfSha256": "08dc902b57c10dbd6361191522992625b3c19678915510cd79b518aac44731e2"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "mitigate_bad",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Other stars described as dark/bad; reduce their adverse influence.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 1,
+              "clauseLfSha256": "a36ea3ae657f36cb0525890b313fb1f793ec8b320742aeeee84627c96e9c38cc"
+            }
+          ]
+        },
+        {
+          "key": "reduce_good",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Other stars described as bright/good; reduce their favourable influence.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 2,
+              "clauseLfSha256": "30694105c858eba3e15b08eb86b1fc2e2b0771b0a761164b9f20e0508edf519c"
+            }
+          ]
+        },
+        {
+          "key": "bright_sun_or_moon",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Same palace with bright Sun OR bright Moon, not necessarily both.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 3,
+              "clauseLfSha256": "dde6fde566216817808c4ec79e9a9541ad88cf370f2a2b1633ef2bfa26da2d1f"
+            }
+          ]
+        },
+        {
+          "key": "dim_sun_or_moon",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Same palace with dark Sun OR dark Moon, not necessarily both.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 4,
+              "clauseLfSha256": "603a312a09d62fb0c3761e0020731e732acbf82eca96beb7fb110cc241a18f15"
+            }
+          ]
+        },
+        {
+          "key": "triple_suu_mui",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Explicit Tài+Sun+Moon triple same palace at Sửu/Mùi; no automatic precedence rule.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+              "clauseIndex": 5,
+              "clauseLfSha256": "08dc902b57c10dbd6361191522992625b3c19678915510cd79b518aac44731e2"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "executable_brightness_rules",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+            }
+          ]
+        },
+        {
+          "kind": "automatic_clause_precedence",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+            }
+          ]
+        },
+        {
+          "kind": "global_strength_ranking",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+            }
+          ]
+        },
+        {
+          "kind": "cross_palace_and_temporal_synthesis",
+          "evidence": [
+            {
+              "source": "T1_TAI",
+              "pdfPage1Based": 46,
+              "section": "3.56",
+              "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NO_ORIGINAL_HAN_ATTESTATION",
+        "SINGLE_MODERN_SOURCE",
+        "CANONICAL_REVIEW_SOURCE_CAPTURE_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Tân Biên xếp Thiên Tài vào hành Thổ và mô tả tác động thay đổi theo sao gặp cùng trạng thái sáng, tối của chúng. Vì nguồn nêu cả chiều thuận và nghịch, không gộp thành một nhận định tốt hoặc xấu chung.",
+        "favourableVi": [
+          "Theo mục này, khi gặp các sao bị mô tả là mờ và xấu, Thiên Tài làm nhẹ mặt bất lợi của chúng.",
+          "Nếu tọa cùng Nhật hoặc Nguyệt đang mờ, nguồn cho rằng Thiên Tài giúp ánh sáng của sao ấy rõ hơn.",
+          "Nguồn nêu riêng trường hợp Thiên Tài, Nhật và Nguyệt đều ở một cung Sửu hoặc Mùi: hai sao Nhật, Nguyệt được tăng thêm vẻ sáng đẹp."
+        ],
+        "unfavourableVi": [
+          "Đối với các sao được mô tả sáng và tốt, nguồn lại luận Thiên Tài làm suy giảm mặt thuận lợi của chúng.",
+          "Khi ở cùng cung với Nhật hoặc Nguyệt đang sáng, Thiên Tài được luận là che khuất ánh sáng của sao đó. Điều này không đòi hỏi cả Nhật và Nguyệt cùng hiện diện như trường hợp riêng tại Sửu, Mùi."
+        ],
+        "conditionsVi": [
+          "Giữ đủ năm trường hợp của mục nguồn: sao mờ/xấu; sao sáng/tốt; đồng cung với một trong hai sao Nhật, Nguyệt đang sáng; đồng cung với một trong hai sao ấy đang mờ; và bộ ba Tài, Nhật, Nguyệt cùng cung Sửu hoặc Mùi.",
+          "Các mô tả sáng, mờ và ảnh hưởng tốt, xấu chưa được đổi thành bảng độ sáng hay điều kiện máy tính. Trường hợp bộ ba được giữ riêng; chưa áp đặt thứ tự ưu tiên hoặc loại bỏ các câu còn lại."
+        ],
+        "limitationsVi": "Đây là cách luận trong một mục Tân Biên, chưa phải kết quả áp vào lá số. Chưa đối chiếu nguồn độc lập hoặc xác thực bản in và tình trạng quyền. Không suy thêm nhóm sao, tên Hán, hóa khí hoặc các phối hợp ngoài mục nguồn. Không đánh giá tổng cát hung và không tự động triển khai tương tác hay vận hạn.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-thien-tai-proposal.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ]
+}
