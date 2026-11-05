@@ -1,9 +1,12 @@
+import {appendPreparedTruTho} from './supportingPreparedAdditions.js';
 // Shared by canonical build/review tools and trusted-base ledger validation.
 // This adds a record; it never revises a historical record or grants a review.
 import {parseStrictJson} from './starReleaseGates.js';
 import {canonicalJson, sha256Hex} from './starContent.js';
 import {buildSupportingPublicContent, contentDigestOf, supportingPublicContentProblems, SUPPORTING_STAR_IDS} from './supportingStarContent.js';
-import {SUPPORTING_ADDITION_IDS, SUPPORTING_ADDITION_PATH, SUPPORTING_ADDITION_SHA256, SUPPORTING_ADDITION_SOURCE} from './supportingRegistrations.js';
+import {SUPPORTING_ADDITION_IDS, SUPPORTING_ADDITION_PATH, SUPPORTING_ADDITION_SHA256, SUPPORTING_ADDITION_SOURCE, SUPPORTING_C2_PATH, SUPPORTING_C2_SHA256, SUPPORTING_C2_SOURCE_IDS} from './supportingRegistrations.js';
+
+import {C2_IDS, deriveC2Records} from './supportingAdditionContent.js';
 
 const fail = message => {throw new Error(`SUPPORTING_ADDITION_${message}`);};
 const same = (a,b) => canonicalJson(a) === canonicalJson(b);
@@ -14,7 +17,7 @@ export function composeSupportingPacket(rawPacket, read) {
     const text = read(SUPPORTING_ADDITION_PATH)?.replace(/\r\n/g,'\n');
     if (typeof text !== 'string' || sha256Hex(text) !== SUPPORTING_ADDITION_SHA256) fail('REGISTRATION_PIN');
     const addition = parseStrictJson(text);
-    if (addition.schema !== 'b3.supporting-addition/1' || !same(addition.records?.map(r=>r.starId),SUPPORTING_ADDITION_IDS)
+    if (addition.schema !== 'b3.supporting-addition/1' || !same(addition.records?.map(r=>r.starId),SUPPORTING_ADDITION_IDS.slice(0,1))
         || !same(Object.keys(addition.sourceFiles ?? {}),['T1_QA']) || Object.hasOwn(base.sourceFiles ?? {},'T1_QA')) fail('COHORT');
     const source = addition.sourceFiles.T1_QA;
     // Check the whitelist before requesting any source read.
@@ -40,5 +43,15 @@ export function composeSupportingPacket(rawPacket, read) {
         return {...record,sourceFamilies:[source.family],sourceRevision,editorialVersion:editorial.version,
             publicContent,contentDigest:contentDigestOf(publicContent)};
     });
-    return JSON.stringify({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles},records:[...base.records,...records]},null,2)+'\n';
+    const c2Text = read(SUPPORTING_C2_PATH)?.replace(/\r\n/g,'\n');
+    if (typeof c2Text !== 'string' || sha256Hex(c2Text) !== SUPPORTING_C2_SHA256) fail('C2_REGISTRATION_PIN');
+    const c2 = parseStrictJson(c2Text);
+    if (c2.schema !== 'b3.supporting-star-additions/1' || c2.libraryId !== base.libraryId || c2.version !== 1
+        || c2.basePacketLfSha256 !== sha256Hex(rawPacket.replace(/\r\n/g,'\n'))
+        || !same(c2.records?.map(r=>r.starId), C2_IDS) || !same(Object.keys(c2.sourceFiles ?? {}), SUPPORTING_C2_SOURCE_IDS)
+        || Object.keys(c2.sourceFiles).some(id=>Object.hasOwn(base.sourceFiles ?? {},id)||Object.hasOwn(addition.sourceFiles,id))) fail('C2_COHORT');
+    const authored = c2.records.map(({publicContent,contentDigest,editorialVersion,sourceRevision,...record})=>record);
+    const c2Records = deriveC2Records(authored,c2.sourceFiles,read);
+    if (!same(c2.records,c2Records)) fail('C2_DERIVATION');
+    return appendPreparedTruTho({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles,...c2.sourceFiles},records:[...base.records,...records,...c2Records]},read);
 }

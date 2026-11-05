@@ -1,0 +1,87 @@
+{
+  "repository": "https://github.com/SylarLong/iztro",
+  "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "licence": "MIT",
+  "family": "MODERN_IZTRO_NAME_DICTIONARY_NOT_MEANING_WITNESS",
+  "files": {
+    "zh": {
+      "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/src/i18n/locales/zh-TW/star.ts",
+      "sha256": "319a90e1752e45cf7da911d41e7ccf35b9defb8cec0e39294ef9f4a86b10f062"
+    },
+    "vi": {
+      "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/src/i18n/locales/vi-VN/star.ts",
+      "sha256": "5733ac862f38dc80af54e84321af04794381c976cd2946eeea12a92fe74cfb04"
+    }
+  },
+  "rows": [
+    {
+      "starId": "thien_quan",
+      "dictionaryKey": "tianguan",
+      "nameVi": "Thiên Quan",
+      "nameHan": "天官",
+      "zhLine": 37,
+      "viLine": 37
+    },
+    {
+      "starId": "thien_phuc",
+      "dictionaryKey": "tianfu",
+      "nameVi": "Thiên Phúc",
+      "nameHan": "天福",
+      "zhLine": 38,
+      "viLine": 38
+    },
+    {
+      "starId": "tam_thai",
+      "dictionaryKey": "santai",
+      "nameVi": "Tam Thai",
+      "nameHan": "三台",
+      "zhLine": 52,
+      "viLine": 52
+    },
+    {
+      "starId": "bat_toa",
+      "dictionaryKey": "bazuo",
+      "nameVi": "Bát Tọa",
+      "nameHan": "八座",
+      "zhLine": 53,
+      "viLine": 53
+    },
+    {
+      "starId": "giai_than",
+      "dictionaryKey": "jieshen",
+      "nameVi": "Giải Thần",
+      "nameHan": "解神",
+      "zhLine": 34,
+      "viLine": 34
+    },
+    {
+      "starId": "thien_tai",
+      "dictionaryKey": "tiancai",
+      "nameVi": "Thiên Tài",
+      "nameHan": "天才",
+      "zhLine": 56,
+      "viLine": 56
+    },
+    {
+      "starId": "an_quang",
+      "dictionaryKey": "engguang",
+      "nameVi": "Ân Quang",
+      "nameHan": "恩光",
+      "zhLine": 54,
+      "viLine": 54
+    },
+    {
+      "starId": "thien_quy",
+      "dictionaryKey": "tiangui",
+      "nameVi": "Thiên Quý",
+      "nameHan": "天貴",
+      "zhLine": 55,
+      "viLine": 55
+    }
+  ],
+  "limitations": [
+    "Name correspondence only, not original T1 Han attestation",
+    "Monthly 解神 and year-based Giải Thần not collapsed",
+    "Modern Thiên Quý correspondence does not settle placement ambiguity"
+  ]
+}

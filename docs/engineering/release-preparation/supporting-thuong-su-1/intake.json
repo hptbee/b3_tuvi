@@ -1,0 +1,57 @@
+{
+  "schema": "b3.supporting-canonical-review-handoff/1",
+  "baseMain": "674313a2c6fb73733ffe709b09a4a7d65ba60940",
+  "records": [
+    {
+      "starId": "thien_thuong",
+      "recordId": "supporting-stars-v1.thien_thuong",
+      "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+      "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
+      "editorialVersion": "supporting-stars-c2.1",
+      "canonicalBundleSha256": "92460c42e3ac9c8f6a0af9c86d2137ea526c5398c843689a6a796ff1ada2dbc2",
+      "localBundle": ".b3/ai-review/supporting/thien_thuong.json",
+      "publication": "WITHHELD",
+      "registeredReview": "NOT_PERFORMED",
+      "editorialApproval": "NONE",
+      "releasePermission": "NONE",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "currentEvaluation": {
+        "reasons": [
+          "REGRESSION_PREDICTION",
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": false,
+          "aiVerification": false
+        }
+      }
+    },
+    {
+      "starId": "thien_su",
+      "recordId": "supporting-stars-v1.thien_su",
+      "contentDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99",
+      "sourceRevision": "38e4fc3b40ced5f026c6aeb09580a2561df7e0192d6c203beb5e85bb64d7476a",
+      "editorialVersion": "supporting-stars-c2.1",
+      "canonicalBundleSha256": "25c39fab1032827ff1cab90925bf13feb686dd97302bc8e2a3ad184ae16a1e72",
+      "localBundle": ".b3/ai-review/supporting/thien_su.json",
+      "publication": "WITHHELD",
+      "registeredReview": "NOT_PERFORMED",
+      "editorialApproval": "NONE",
+      "releasePermission": "NONE",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      }
+    }
+  ]
+}
