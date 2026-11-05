@@ -33,8 +33,8 @@ test('successor cannot change semantics, peers, unrelated blockers, evidence sha
 test('canonical release withholds the new digest without an eligible independent editorial decision',()=>{
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
- // 30 since #373 (P2:that_sat:thien_di:5); the released set follows the committed fixture.
- assert.equal(artifact.candidates.length,30);
+ // 30 since #373 (P2:that_sat:thien_di:5), 37 with the seven withheld Quan Lộc batch-1 records; the released set follows the committed fixture.
+ assert.equal(artifact.candidates.length,37);
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
  assert.deepEqual(target,{candidateId:target.candidateId,publication:'withheld'});
  const result=evaluation.records.find(r=>r.starId===target.candidateId);

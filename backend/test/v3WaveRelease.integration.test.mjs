@@ -154,7 +154,7 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: the 23 earlier releases preserved and the five Wave 2f units released; two candidates withheld', () => {
-    assert.equal(artifact.candidates.length, 30);
+    assert.equal(artifact.candidates.length, 37, '30 earlier candidates plus the seven Quan Lộc batch-1 candidates, all of the latter withheld');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
