@@ -15,6 +15,7 @@ import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.
 const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/b19d19-real-casts.json',import.meta.url),'utf8'));
 const root=fileURLToPath(new URL('../../',import.meta.url)),w1=loadP2Wave1(root),w2=loadP2Wave2(root,w1);
 const id=n=>`M3:menh:thien_dong:${n}`;
+const released04a=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8')).candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
 test('Hợi/Canh prose and Dậu/Canh context remain distinct; male and female unresolved peers survive',()=>{
  assert.equal(checkPreparation().valid,true);
  for(const f of fixture.cases){
@@ -56,7 +57,7 @@ test('published matching stage uses the same successor and fails closed on uncer
   assert.equal(execute(normalizedChart,id('04a'),'UNCERTAIN'),null,f.id);
  }
 });
-test('real mounted HTTP never promotes the preparation or copies private peer/source details',async t=>{
+test('real mounted HTTP serves the released 04a only on Hợi/Canh prose charts and never copies private peer/source details',async t=>{
  const server=createApp({publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
  await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
  t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -64,7 +65,11 @@ test('real mounted HTTP never promotes the preparation or copies private peer/so
   const response=await fetch(`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:f.input})});
   assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
   const body=await response.json();assert.equal(body.schema,'b3.v3-public-chart-readings/2');
-  assert.ok(!body.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId==='thien_dong'));
+   const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
+  if(f.proseNecessaryMatch){
+   assert.equal(td.length,1,f.id);assert.equal(td[0].selection.palaceId,'menh',f.id);assert.equal(td[0].availability,'released',f.id);
+   assert.deepEqual(td[0].interpretations.map(i=>i.paragraphs),[released04a.publicContent.paragraphs],f.id);
+  }else assert.ok(!td.some(r=>r.availability==='released'),f.id);
   assert.deepEqual(body.formations,{availability:'withheld',interpretation:null,method:'NONE'});
   assert.doesNotMatch(JSON.stringify(body),/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|sourceRevision|"input"|"name"/u);
  }
