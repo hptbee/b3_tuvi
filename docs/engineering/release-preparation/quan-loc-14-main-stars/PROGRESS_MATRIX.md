@@ -57,14 +57,29 @@ Seven co-host units are AUTHORED, COMPILED, VERIFIED (42 engine-cast witnesses) 
 
 | Unit | Source | State |
 | --- | --- | --- |
-| P2:that_sat:quan_loc:1 (武曲同權貴) | J2:753 | VERIFIED, unreleased |
-| P2:that_sat:quan_loc:2 (廉貞同功名顯達) | J2:753 | VERIFIED, unreleased |
-| P2:liem_trinh:quan_loc:1 (貪狼同鬧中權貴) | J2:744 | VERIFIED, unreleased |
-| P2:liem_trinh:quan_loc:2 (七殺同軍旅出身) | J2:744 | VERIFIED, unreleased |
-| P2:thai_am:quan_loc:1 (天同同文武皆宜) | J2:746 | VERIFIED, unreleased |
-| P2:thai_duong:quan_loc:1 (太陰同貴顯) | J2:740 | VERIFIED, unreleased |
-| P2:tu_vi:quan_loc:1 (天府同權貴名利兩全) | J2:738 | VERIFIED, unreleased |
+| P2:that_sat:quan_loc:1 (武曲同權貴) | J2:753 | **BLOCKED / SOURCE_LIMITED**; engine-VERIFIED but not a release candidate |
+| P2:that_sat:quan_loc:2 (廉貞同功名顯達) | J2:753 | VERIFIED, unreleased; source/domain review PASS |
+| P2:liem_trinh:quan_loc:1 (貪狼同鬧中權貴) | J2:744 | **BLOCKED / SOURCE_LIMITED**; engine-VERIFIED but not a release candidate |
+| P2:liem_trinh:quan_loc:2 (七殺同軍旅出身) | J2:744 | VERIFIED, unreleased; source/domain review PASS |
+| P2:thai_am:quan_loc:1 (天同同文武皆宜) | J2:746 | **BLOCKED / SOURCE_LIMITED**; engine-VERIFIED but not a release candidate |
+| P2:thai_duong:quan_loc:1 (太陰同貴顯) | J2:740 | VERIFIED, unreleased; PASS_WITH_NOTES (R-GRADE undecided; J2:746 陷地 disclosed) |
+| P2:tu_vi:quan_loc:1 (天府同權貴名利兩全) | J2:738 | **BLOCKED / SOURCE_LIMITED**; engine-VERIFIED but not a release candidate |
 
 Not authored: Thiên Cơ J2:739 天梁同文武之材 — followed by a 陷宮 tail whose attachment is the open EX-1 / B3-ADJ-v1-016 question; SOURCE_LIMITED/BLOCKED pending that decision.
+
+### Source/domain review disposition (two independent advisory reviews)
+
+Four of the seven are BLOCKED / SOURCE_LIMITED and are not release candidates. They stay registered WITHHELD and are never served.
+
+| Unit | State | Exact blocking clauses | Convention decision that unblocks it |
+| --- | --- | --- | --- |
+| P2:that_sat:quan_loc:1 | BLOCKED / SOURCE_LIMITED | J2:742 Vũ Khúc entry, Vũ-Sát variant 七殺同橫立功名, with the end tail 陷宮及陀鈴劫忌功名無分 | EX-1 / CO-1 attachment (D-8, D-8a) and R-GRADE (DSP-37; D-1, D-3) |
+| P2:liem_trinh:quan_loc:1 | BLOCKED / SOURCE_LIMITED | J2:747 Tham Lang entry 陷宮貪汙之官，加羊陀空劫平常 | CO-1 and EX-1 (D-8, D-8a) and R-GRADE (D-1, D-3) |
+| P2:thai_am:quan_loc:1 | BLOCKED / SOURCE_LIMITED | 陷 clauses J2:746 (陷地氣高橫破難顯達) and J2:743 (太陰同，陷宮胥更論); legacy CSI-v2-thien_dong-quan_loc-05 is OPERAND_BRIGHTNESS | R-GRADE brightness profile (D-1, D-3) and CO-1 (D-8) |
+| P2:tu_vi:quan_loc:1 | BLOCKED / SOURCE_LIMITED | omits the Thiên Phủ entry J2:745 無羊陀火鈴空耗全美 and the end 見空劫平常; legacy CSI-v1-tu_vi-quan_loc-03 carries those arms | EX-1 / CO-1 (D-8, D-8a) |
+
+Cause: `exclusion: null` silently takes the alternative of the retained, un-adopted conventions CO-1, EX-1 and R-GRADE(DSP-37) in `docs/knowledge/research/v3-domain-rulings-p1/conventions.json`. Unblocking needs an owner decision on those conventions, then a re-encoded unit and a fresh review.
+
+Remaining candidates (still unreleased, still need a registered AI editorial review of the exact digest): P2:that_sat:quan_loc:2 (PASS), P2:liem_trinh:quan_loc:2 (PASS), P2:thai_duong:quan_loc:1 (PASS_WITH_NOTES: R-GRADE undecided; Thái Âm entry 陷地 clause J2:746 disclosed in Vietnamese).
 
 Open questions for review: seat-grade openings not encoded as gates; mid-entry malefic clauses not taken as exclusions (legacy CSI-v1-tu_vi-quan_loc-03 differs); no P1 relations yet for these units.

@@ -25,7 +25,7 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
  "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
  // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
- "21f4d0491a14a483df649998d35b292ad14505e574cf609051496be47fa442d7","8030db34fff12ffbd77b81b8706b3863e813b470add602f91c7648c77f8da0ea","b52b0a13bc9c60392a50bee4b935eb86d5b4fa593b557fe3e54b8f48e92b43b5","02d86d9d8bc5a1b97d16623cb3fc9381ceee9857f5e29bf052b92661badcea7e","e728e3be0e9fcb56b8e198e2f87426cb6a16f62c214a63515d0de7bcdd5c573f","c4352b8a5d1b39bace0280bb378a2b6ca2fd0fb0441a46c89865a16c41ebd0ca","a64298e00af9a1bcd6caaf84f53534beabdacae716cca80f1e024d88af190bbc"]);
+ "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","4dbba4f56ca64ac8fb15f50dcf3bb0812fb19adf3c62b1903cb6a37248cb81db","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","3b4176461185b5bc1e39b4ff79e7fea67959cf1ddc84228e765cc81b71413b7a","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

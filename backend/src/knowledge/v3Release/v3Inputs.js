@@ -92,7 +92,7 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'p2-palaces-cohort-1':{ids:['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3'],lines:[828,776,768]},
  'p2-palaces-cohort-2':{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
  // Quan Lộc batch 1: its own frozen units packet (not the Ref001 star-specs) and the cell-dispute signals attached as disclosure.
- 'quan-loc-batch1-cohort':{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738],
+ 'quan-loc-batch1-cohort':{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747],
   units:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
   disputes:{'P2:thai_am:quan_loc:1':['CSI-D-052'],'P2:thai_duong:quan_loc:1':['CSI-D-056'],'P2:tu_vi:quan_loc:1':['CSI-D-053']}}
 });
@@ -118,8 +118,8 @@ export function deriveRegisteredPalaceRecords(read){
 export const V3_QUAN_LOC_BATCH1_REGISTRATION=Object.freeze({
  cohortId:'quan-loc-batch1-cohort',
  cohort:'docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json',
- cohortSha256:'33cad5ba5874e0e48a7c8d37e07e426f934555506c1911f37907042d069df2d1',
- contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'423fb8a83c91636b25ba47a25e9f49d60352459725c5bbca5f0fa13e11bf885d','P2:that_sat:quan_loc:2':'d3405947b61b3956795ab69559cf358405560df98bf660a677a37420573702e6','P2:liem_trinh:quan_loc:1':'5d1d32da5c7fc1137c18c611902ddeb5cfa1a5302e83a9c62cf5846bfd6ec3b5','P2:liem_trinh:quan_loc:2':'7da5112cc72aedcbe9b26d91f72493f3fca581ab4efc3899295b612ca51a54e1','P2:thai_am:quan_loc:1':'e41fab3a5f0c8aaa3f6396339692ae2aab8e59b3c4d3cc0948c15541a8b5f6cd','P2:thai_duong:quan_loc:1':'470f9765898ca4937f32834add4187f3e1a8e83f8a107451cf4e24595a692f94','P2:tu_vi:quan_loc:1':'29ebc9a7b46900b363ec0598dee8877cebea38666ac16f365ccc5bad4f282599'})
+ cohortSha256:'8e9e3f5b5cc89fda2f69fdf5701190c27c20ef3fed822957557c18d942636044',
+ contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'49cba4a0838caee884297f0b4e831e0a70aa457e6f4dec3640b5db94a85998bf','P2:that_sat:quan_loc:2':'12e9401ef09f2887102206e2e6f424674195a9f819635401673eaa71130f82fd','P2:liem_trinh:quan_loc:1':'474754df16790bda0165daaec0a400c6d9164db122e713f880e883f416ea7f35','P2:liem_trinh:quan_loc:2':'01f49af3761ca2dbcb546d3b1ddc65eb4375270de7a5eb939b2e63e9210e5bae','P2:thai_am:quan_loc:1':'1f6071daeeb151ba88cc40d6957ab323a66e4743a1249d8b7a915b2c6b361407','P2:thai_duong:quan_loc:1':'5d92607772d2174bbd7adb555831f613cd2964f3bc5f2d967f964b5c2e3fb396','P2:tu_vi:quan_loc:1':'8be09164be3261da4e648620411cde1ffd4f8763e2d9bb884f10f5ebecc24cc8'})
 });
 export function deriveQuanLocBatch1Records(read){
  const pin=V3_QUAN_LOC_BATCH1_REGISTRATION;

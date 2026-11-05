@@ -26,7 +26,7 @@ export const QUAN_LOC_COHORT='quan-loc-batch1-cohort';
 const COHORTS=Object.freeze({
  'p2-palaces-cohort-1':{ids:IDS,lines:[828,776,768]},
  [TRAVEL_COHORT]:{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
- [QUAN_LOC_COHORT]:{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738]},
+ [QUAN_LOC_COHORT]:{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const rawRead=(root,p)=>{
@@ -157,7 +157,7 @@ export function run(args){
   console.log(JSON.stringify(result));return result;
  }
  const root=ROOT,summary=preparationSummary(root,cohort),data=serialized(summary),target=path.join(root,selected.dir,'prepared-records.generated.json');
- if(args[0]==='--check'){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==data)fail('STALE_PREPARATION');}
+ if(args[0]==='--check'){let current=null;try{current=read(root,selected.dir+'/prepared-records.generated.json');}catch{}if(current!==data)fail('STALE_PREPARATION');}
  if(args[0]==='--write'){checkAncestors(path.dirname(target));if(fs.existsSync(target)){const stat=fs.lstatSync(target);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)fail('UNSAFE_GENERATED_OUTPUT');}fs.writeFileSync(target,data);}
  if(args[0]==='--write-bundles')console.log(writeDraftBundles(root,preparePalaceCohort(root,cohort).records,cohort));
  console.log(JSON.stringify(summary));return summary;
