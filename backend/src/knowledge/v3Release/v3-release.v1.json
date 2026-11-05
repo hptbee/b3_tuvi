@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "3b758e876bd384baa80ff8dab45706b3ddc72a0400e3c34836f58bc00d7ee99d",
-    "aiLedgerSha256": "6c17bd0bd267b3faef18b50ff746832a896d390adf326d3c81c9d90df84233cb",
+    "aiLedgerSha256": "4d550d9123e04253338983dfd62c9bb2b2dc6d0151f59958147c29a0c58147c1",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "a681b0e1677a241040e091d6298688a36e38957786289cf1d2200b462bb0036e"
+    "reportsSha256": "2f73b56b42d600b440b7c3f9520ec67d441cc99ce0e585a493f1bbc53fd0a51f"
   },
   "candidates": [
     {
@@ -755,7 +755,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thất Sát có câu “Liêm Trinh đồng, công danh hiển đạt”. Theo nghĩa chữ: Thất Sát đồng cung với Liêm Trinh tại Quan Lộc thì sách luận là công danh rạng rỡ, thành đạt."
+        ],
+        "conditionVi": "Thất Sát và Liêm Trinh cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Cùng dòng còn có phần mở đầu về thế sáng của Thất Sát và những câu khác với điều kiện riêng; chúng được xét riêng, B3 chưa lấy làm điều kiện của câu này và chưa có quyết định nào về việc đó.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về công danh, không phải lời hứa hay dự đoán chắc chắn về thành tựu của người xem. Câu không nói thành đạt ở mức nào, khi nào hay trong lĩnh vực nào; không dùng nó để lấn át các câu khác trong cùng mục.",
+        "sourceExplanationVi": "Câu gốc nói: Liêm Trinh (廉貞), đồng (同, cùng cung), công danh (功名) hiển đạt (顯達, rạng rỡ và thành đạt). Cách đọc dừng ở nghĩa chữ của câu, không suy thêm điều gì ngoài đó.",
+        "relationNoticeVi": "Cùng một cặp Thất Sát và Liêm Trinh ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
@@ -763,7 +786,30 @@
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Liêm Trinh có câu “Thất Sát đồng, quân lữ xuất thân”. Theo nghĩa chữ: Liêm Trinh đồng cung với Thất Sát tại Quan Lộc thì sách nói đến việc xuất thân hay khởi đầu từ quân ngũ, binh nghiệp."
+        ],
+        "conditionVi": "Liêm Trinh và Thất Sát cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Phần mở đầu mục (廉貞入廟, Liêm Trinh nhập miếu) và các câu khác trong cùng dòng được xét riêng; B3 không coi phần mở đầu đó là điều kiện cổng của câu này. Lý do: theo các bảng độ sáng thông dụng, Liêm Trinh không ở miếu tại hai cung Sửu và Mùi, mà cặp Liêm Trinh và Thất Sát đồng cung chỉ xuất hiện ở hai cung ấy; nếu đặt điều kiện nhập miếu thì câu này gần như không bao giờ áp dụng được. Có nên coi phần mở đầu là điều kiện hay không vẫn là câu hỏi chưa được quyết định, vì quy ước độ sáng chưa được thông qua; B3 cũng chưa quyết định việc gắn các câu khác trong dòng vào câu này.",
+        "cautionVi": "Câu này chỉ nêu nguồn gốc, xuất thân (quân lữ), không nêu tốt hay xấu, thành hay bại; vì vậy B3 đọc nó ở sắc thái trung tính. Đây không phải lời khuyên theo nghề quân, cũng không phải dự đoán chắc chắn về nghề của người xem.",
+        "sourceExplanationVi": "Câu gốc nói: Thất Sát (七殺), đồng (同, cùng cung), quân lữ (軍旅, quân ngũ), xuất thân (出身, xuất thân hoặc buổi đầu bước vào sự nghiệp). Cách đọc dừng ở nghĩa chữ, không gắn thêm đánh giá cát hay hung.",
+        "relationNoticeVi": "Cùng một cặp Liêm Trinh và Thất Sát ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
