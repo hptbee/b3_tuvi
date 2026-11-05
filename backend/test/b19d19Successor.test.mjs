@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {loadWave2Sources,applyWave2UnitSuccessors,WAVE2_UNIT_SUCCESSOR_PATH} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
 import {wave2Pins} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
 import {compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const original=read('docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json');
@@ -32,10 +33,11 @@ test('successor cannot change semantics, peers, unrelated blockers, evidence sha
 test('canonical release withholds the new digest without an eligible independent editorial decision',()=>{
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
- assert.equal(artifact.candidates.length,24);
+ // 30 since #373 (P2:that_sat:thien_di:5); the released set follows the committed fixture.
+ assert.equal(artifact.candidates.length,30);
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
  assert.deepEqual(target,{candidateId:target.candidateId,publication:'withheld'});
  const result=evaluation.records.find(r=>r.starId===target.candidateId);
  assert.deepEqual(result.reasons,['AI_NO_DECISION']);
- assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,23);
+ assert.deepEqual(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId),[...V3_COMMITTED_RELEASED]);
 });
