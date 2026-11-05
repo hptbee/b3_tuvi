@@ -1,0 +1,326 @@
+[
+  {
+    "recordId": "supporting-stars-v1.thien_thuong",
+    "starId": "thien_thuong",
+    "nameVi": "Thiên Thương",
+    "nameHan": "天傷",
+    "sourceSpellings": [
+      "天傷"
+    ],
+    "aliases": [],
+    "identity": {
+      "status": "profile_verified",
+      "note": "Exact modern bilingual key, Qing individually named definition, and T1 fixed natal functional-palace rule; not historical authentication.",
+      "evidence": [
+        {
+          "source": "C2-NAMES-zh-TW",
+          "startLine": 1,
+          "endLine": 6,
+          "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+        },
+        {
+          "source": "C2-NAMES-vi-VN",
+          "startLine": 1,
+          "endLine": 6,
+          "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+        },
+        {
+          "source": "C2-T1-PALACE",
+          "startLine": 1,
+          "endLine": 3,
+          "lfSha256": "a5525c46c815429dc1e933064df58d919598b78d461948e405f541a27e37e4c7"
+        },
+        {
+          "source": "C2-Q-SHANG-SHI",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+        }
+      ]
+    },
+    "classification": {
+      "value": "unclassified",
+      "groupVi": null,
+      "disputed": false,
+      "confidence": "LOW",
+      "note": "No independently attested formal cát/sát/group classification is invented from the name or catalog colour."
+    },
+    "attributes": {},
+    "sourceFamilies": [
+      "QING_QUANSHU",
+      "TAN_BIEN",
+      "MODERN_IZTRO",
+      "MING_NAJ"
+    ],
+    "sourceDefinition": {
+      "scope": "GENERAL_INDIVIDUAL",
+      "clause": "天傷乃上天虛耗之神",
+      "evidence": [
+        {
+          "source": "C2-Q-SHANG-SHI",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+        }
+      ]
+    },
+    "themes": [
+      {
+        "key": "symbolic_depletion",
+        "labelVi": "Biểu tượng hư hao trong định nghĩa nguồn",
+        "polarity": "unfavourable",
+        "conditional": false,
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-SHI",
+            "startLine": 3,
+            "endLine": 3,
+            "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+          }
+        ],
+        "confidence": "MEDIUM"
+      },
+      {
+        "key": "adverse_allusion",
+        "labelVi": "Điển cố bất lợi khi thêm ác diệu",
+        "polarity": "unfavourable",
+        "conditional": true,
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-ADVERSE",
+            "startLine": 536,
+            "endLine": 537,
+            "lfSha256": "ec21db82bddc03de911c96fe22e68b6fe2ace9ebdcb00a833a44e04dea9fed3c"
+          }
+        ],
+        "confidence": "MEDIUM"
+      }
+    ],
+    "conditions": [
+      {
+        "key": "added_evil_asterisms",
+        "kind": "source_condition",
+        "summaryEn": "Qing 傷使 clause explicitly names 天傷 plus 惡曜. Preserve the historical allusions; source set/scope not turned into an executable combination or a personal event.",
+        "polarity": "unfavourable",
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-ADVERSE",
+            "startLine": 536,
+            "endLine": 537,
+            "lfSha256": "ec21db82bddc03de911c96fe22e68b6fe2ace9ebdcb00a833a44e04dea9fed3c"
+          },
+          {
+            "source": "C2-M-SHANG-ADVERSE",
+            "startLine": 24,
+            "endLine": 25,
+            "lfSha256": "e7b7d2bd8ab0ae9e87ddc9e2956d03d7bcdd846ec03d0d3df9ab29d8459a0590"
+          }
+        ]
+      }
+    ],
+    "disputedReadings": [
+      {
+        "id": "shang-spelling-and-scope",
+        "kind": "source_note",
+        "affects": [],
+        "note": "天殤 in the Qing attribute table is not globally aliased to 天傷. No element is inferred here from catalog colour or that disputed spelling. Qing/Ming adverse sentence is under shared 傷使 heading, but names 天傷; do not transfer it to 天使.",
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-SHI",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5853230d9e472d9d6989a54060caf3bcfdae9e30dca1c211a7d04af65bc7a803"
+          },
+          {
+            "source": "C2-Q-SHANG-ADVERSE",
+            "startLine": 536,
+            "endLine": 537,
+            "lfSha256": "ec21db82bddc03de911c96fe22e68b6fe2ace9ebdcb00a833a44e04dea9fed3c"
+          },
+          {
+            "source": "C2-M-SHANG-ADVERSE",
+            "startLine": 24,
+            "endLine": 25,
+            "lfSha256": "e7b7d2bd8ab0ae9e87ddc9e2956d03d7bcdd846ec03d0d3df9ab29d8459a0590"
+          },
+          {
+            "startLine": 93,
+            "endLine": 93,
+            "lfSha256": "f1bb92d8e8711d0287e3c132e4995950802c742d8e4050ed46c94b17a6cc797c",
+            "source": "C2-Q-SPELLING"
+          }
+        ]
+      }
+    ],
+    "excludedScopes": [
+      {
+        "kind": "PAIR_TEMPORAL_CONTEXT_NOT_GENERAL_OR_EXECUTABLE",
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-SHI",
+            "startLine": 3,
+            "endLine": 5,
+            "lfSha256": "335c0dc3eabfdb61547c563361527c2ed3b6efb3a5f3f81ada7ce32053a02e2e"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      "SOURCE_AUTHENTICATION_UNRESOLVED",
+      "RIGHTS_UNRESOLVED",
+      "REGISTERED_EDITORIAL_REVIEW_PENDING"
+    ],
+    "editorial": {
+      "overviewVi": "Trong đoạn hỏi–đáp Toàn Thư được lưu, Thiên Thương được định nghĩa riêng là thần hư hao trên trời. Đây là biểu tượng truyền thống của nguồn, không phải suy đoán thương tích từ chữ Thương.",
+      "favourableVi": "Chưa có nghĩa thuận riêng của Thiên Thương trong phần định nghĩa này. Không tự lấy lời giảm họa ở đoạn luận hạn chung để gán thành khả năng cứu giải của sao.",
+      "unfavourableVi": "Giữ nguyên nét hư hao trong định nghĩa. Một câu nguồn khác ghi Thiên Thương thêm ác diệu, dùng điển cố Trọng Ni tuyệt lương và Đặng Thông vong. Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem.",
+      "conditionsVi": "Câu thêm ác diệu phải được đọc đúng điều kiện; chưa định nghĩa tập sao hay tạo bộ luật tổ hợp. An ở Nô Bộc là quy tắc vị trí, không tự biến lời định nghĩa chung thành kết luận về cung hoặc một người.",
+      "disputesVi": "Câu bất lợi nằm dưới tiêu đề chung Thương–Sứ nhưng nêu đích danh Thiên Thương, nên không chuyển sang Thiên Sứ. Chữ 天殤 ở bảng thuộc tính còn là khác biệt tên nguồn; chưa dùng làm alias hay căn cứ bổ sung ngũ hành.",
+      "limitationsVi": [
+        "Chỉ luận biểu tượng và câu có chủ thể riêng; các câu hạn chung được lưu làm bối cảnh, không được triển khai.",
+        "Bản Minh đối chiếu là AI chép ảnh, chưa được xác thực độc lập với ảnh gốc.",
+        "Nguồn chưa xác thực lịch sử và quyền sử dụng vẫn UNRESOLVED.",
+        "Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt."
+      ],
+      "method": "source_visible_bounded_editorial",
+      "author": "codex-agent2",
+      "sourceTextVisibleToAuthor": true,
+      "version": "supporting-stars-c2.1"
+    },
+    "status": {
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "sourceReview": "engineering_source_review_not_registered_editorial",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "interpretationStatus": "unreviewed",
+      "secondReview": "pending"
+    }
+  },
+  {
+    "recordId": "supporting-stars-v1.thien_su",
+    "starId": "thien_su",
+    "nameVi": "Thiên Sứ",
+    "nameHan": "天使",
+    "sourceSpellings": [
+      "天使"
+    ],
+    "aliases": [],
+    "identity": {
+      "status": "profile_verified",
+      "note": "Exact modern bilingual key, Qing individually named definition, and T1 fixed natal functional-palace rule; not historical authentication.",
+      "evidence": [
+        {
+          "source": "C2-NAMES-zh-TW",
+          "startLine": 1,
+          "endLine": 6,
+          "lfSha256": "9cea2192f6b71b36e09c489dc9bcc3d095188e8ff6a88492a4ac7ba156781f18"
+        },
+        {
+          "source": "C2-NAMES-vi-VN",
+          "startLine": 1,
+          "endLine": 6,
+          "lfSha256": "2b96e9325c7e8b93bd382ee28253d96b1d5cc0c124a390fea9f7c7508cd0e791"
+        },
+        {
+          "source": "C2-T1-PALACE",
+          "startLine": 1,
+          "endLine": 3,
+          "lfSha256": "a5525c46c815429dc1e933064df58d919598b78d461948e405f541a27e37e4c7"
+        },
+        {
+          "source": "C2-Q-SHANG-SHI",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+        }
+      ]
+    },
+    "classification": {
+      "value": "unclassified",
+      "groupVi": null,
+      "disputed": false,
+      "confidence": "LOW",
+      "note": "No independently attested formal cát/sát/group classification is invented from the name or catalog colour."
+    },
+    "attributes": {},
+    "sourceFamilies": [
+      "QING_QUANSHU",
+      "TAN_BIEN",
+      "MODERN_IZTRO"
+    ],
+    "sourceDefinition": {
+      "scope": "GENERAL_INDIVIDUAL",
+      "clause": "天使乃上天傳使之神",
+      "evidence": [
+        {
+          "source": "C2-Q-SHANG-SHI",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+        }
+      ]
+    },
+    "themes": [
+      {
+        "key": "symbolic_messenger",
+        "labelVi": "Biểu tượng truyền sứ theo định nghĩa nguồn",
+        "polarity": "neutral",
+        "conditional": false,
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-SHI",
+            "startLine": 3,
+            "endLine": 3,
+            "lfSha256": "31a2818e959ae2d080bf799fda11ab6dd6f82f7abaca8550ee429291993278cb"
+          }
+        ],
+        "confidence": "MEDIUM"
+      }
+    ],
+    "conditions": [],
+    "disputedReadings": [],
+    "excludedScopes": [
+      {
+        "kind": "PAIR_TEMPORAL_CONTEXT_NOT_GENERAL_OR_EXECUTABLE",
+        "evidence": [
+          {
+            "source": "C2-Q-SHANG-SHI",
+            "startLine": 3,
+            "endLine": 5,
+            "lfSha256": "335c0dc3eabfdb61547c563361527c2ed3b6efb3a5f3f81ada7ce32053a02e2e"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      "SOURCE_AUTHENTICATION_UNRESOLVED",
+      "RIGHTS_UNRESOLVED",
+      "REGISTERED_EDITORIAL_REVIEW_PENDING"
+    ],
+    "editorial": {
+      "overviewVi": "Toàn Thư định nghĩa riêng Thiên Sứ là thần truyền sứ trên trời. Bản nháp chỉ giữ vai trò biểu tượng được nguồn nêu, không hiểu thành sứ giả của cái chết.",
+      "favourableVi": "Phần định nghĩa riêng chưa ghi một tác dụng thuận độc lập. Không bịa khả năng cứu giải hoặc may mắn từ tên sao.",
+      "unfavourableVi": "Không có căn cứ trong câu định nghĩa riêng để kết luận tổn thương, bệnh hay tử vong. Những lời bất lợi ở phần luận hạn chung không được tự chia thành tính chất riêng của Thiên Sứ.",
+      "conditionsVi": "Vị trí cố định ở Tật Ách là quy tắc an sao, không phải một chẩn đoán hoặc dự báo y khoa. Không chuyển câu nêu đích danh Thiên Thương sang Thiên Sứ.",
+      "disputesVi": [],
+      "limitationsVi": [
+        "Phạm vi nội dung nhỏ: một định nghĩa biểu tượng trung tính; chưa nhận thêm nghĩa khi nguồn chưa đủ.",
+        "Không dùng cùng tên trong ngữ cảnh thời vận hay một cung để suy rộng thành sự kiện cá nhân.",
+        "Nguồn chưa xác thực lịch sử và quyền sử dụng vẫn UNRESOLVED.",
+        "Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt."
+      ],
+      "method": "source_visible_bounded_editorial",
+      "author": "codex-agent2",
+      "sourceTextVisibleToAuthor": true,
+      "version": "supporting-stars-c2.1"
+    },
+    "status": {
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "sourceReview": "engineering_source_review_not_registered_editorial",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "interpretationStatus": "unreviewed",
+      "secondReview": "pending"
+    }
+  }
+]

@@ -1,3 +1,5 @@
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
+import {SUPPORTING_ADDITION_PATH,SUPPORTING_ADDITION_SOURCE} from '../src/knowledge/stars/supportingRegistrations.js';
 // Supporting Star Knowledge V1 release: the legacy V1 gate evaluator under the supporting library profile
 // (starReleaseGates.js createReleaseEvaluator, kept as history), the artifact build under release policy V2
 // (buildStarRelease.mjs, aiReleasePolicy.js) and the runtime (supportingStarRelease.js). Packet, ledgers, reviewers,
@@ -12,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { SUPPORTING_STAR_IDS, SUPPORTING_STAR_PROFILE, contentDigestOf, supportingPublicContentProblems } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, SUPPORTING_STAR_PROFILE, contentDigestOf, supportingPublicContentProblems } from '../src/knowledge/stars/supportingStarContent.js';
 import {
     GATES, REASONS, STAR_LIBRARY_V2_PROFILE, createReleaseEvaluator, evaluateStarRelease, readLedger, starLibraryV2Evaluator, supportingStarEvaluator
 } from '../src/knowledge/stars/starReleaseGates.js';
@@ -243,7 +245,7 @@ test('ledger sync: creates entries from the packet, never drops an entry or touc
     const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'da_la'); });
     assert.equal(syncSupportingLedger(PACKET, missingOne).entries.length, SUPPORTING_STAR_IDS.length);
     const short = syntheticPacket(); short.records.pop();
-    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for huu_bat/);
+    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for quoc_an/);
     assert.deepEqual(supportingLedgerDrift(PACKET, approved), []);
     assert.match(supportingLedgerDrift(PACKET, edit((l) => { l.entries[1].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
     assert.match(supportingLedgerDrift(PACKET, null).join('\n'), /supporting-stars-v1: packet or ledger missing/);
@@ -355,7 +357,10 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.match(result.stderr, /FAIL missing docs\/knowledge\/research\/supporting-stars-v1\/SUPPORTING_STARS\.json/);
         assert.equal(fs.existsSync(path.join(tmp, SUPPORTING_PATHS.aiLedger)), false, 'nothing written');
         // With a (synthetic) packet: --sync-ledger creates the AI ledger with no decision and UNRESOLVED statuses; no V1 ledger is created.
-        put(SUPPORTING_PATHS.packet, PACKET);
+        const rawSupporting = JSON.stringify({...JSON.parse(PACKET),records:JSON.parse(PACKET).records.filter(r=>r.starId!=='quoc_an')});
+        const CLI_PACKET = composeSupportingPacket(rawSupporting,p=>fs.readFileSync(path.join(REPO_ROOT,p),'utf8'));
+        for (const p of [SUPPORTING_ADDITION_PATH,SUPPORTING_ADDITION_SOURCE]) put(p,fs.readFileSync(path.join(REPO_ROOT,p),'utf8'));
+        put(SUPPORTING_PATHS.packet, rawSupporting);
         const mainAiBefore = fs.readFileSync(path.join(tmp, PATHS.aiLedger), 'utf8');
         result = run('--sync-ledger');
         assert.equal(result.status, 0, result.stderr);
@@ -372,9 +377,9 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.equal(run('--write').status, 0);
         result = run('--check');
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 12 withheld; b3-release-policy\/3\)/);
+        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 13 withheld; b3-release-policy\/3\)/);
         // A valid fixture AI approval in the copy: --write releases it; the internal rights status appears in the report only.
-        const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
+        const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, CLI_PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);
         put(PATHS.aiReviewers, texts.aiReviewers);
         for (const [rel, text] of Object.entries(texts.reports)) put(rel, text);

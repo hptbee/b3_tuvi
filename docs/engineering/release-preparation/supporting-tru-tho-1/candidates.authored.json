@@ -1,0 +1,292 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_tru",
+    "thien_tho"
+  ],
+  "publicationIdentity": null,
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "extractor": "pypdf 6.10.0; headings to next heading; section.strip; retained text rstrip per line and one LF",
+  "sources": {
+    "THIEN_TRU": {
+      "path": "docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tru.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "fresh_pdf_text_extraction",
+      "fileLfSha256": "20d83999d42964c8fdc1b0445edca4d339de402ffccd44258f183afeaf715416",
+      "pdfPage1Based": 45,
+      "section": "3.45",
+      "sectionLfSha256": "b9e58e09817be32833fa82ff027b967352347fa0e17d4e108a821b6232bf508b",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "THIEN_THO": {
+      "path": "docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tho.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "fresh_pdf_text_extraction",
+      "fileLfSha256": "198895a66e021a28092f7c3817be86a77730ec21b7c09c8dc4531d12a3876a17",
+      "pdfPage1Based": 44,
+      "section": "3.41",
+      "sectionLfSha256": "7672004b7a97b40a6a7c2835a3620e6520ddf63919c8d21bc685bfce64df1c55",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-tru-tho.thien_tru",
+      "starId": "thien_tru",
+      "nameVi": "Thiên Trù",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_SOURCE_IDENTITY",
+        "note": "Vietnamese source names engine identity; no original Han/alias attestation asserted.",
+        "evidence": [
+          {
+            "source": "THIEN_TRU",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "evidence": [
+          {
+            "source": "THIEN_TRU",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "THIEN_TRU",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "food_preference",
+          "labelVi": "Khuynh hướng ăn uống, thích rượu thịt",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "THIEN_TRU",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+            }
+          ]
+        },
+        {
+          "key": "wealth_and_emoluments",
+          "labelVi": "Gia tăng tài lộc",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "THIEN_TRU",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "unsupported_individual_prediction",
+          "evidence": [
+            {
+              "source": "THIEN_TRU",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+            }
+          ]
+        },
+        {
+          "kind": "interactions_formations_temporal",
+          "evidence": [
+            {
+              "source": "THIEN_TRU",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "2a63316f8f6bc1f9edf7a55573d8c3a31d3eeca4fbb8f18579b4bc71cbf6fe27"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "SINGLE_MODERN_SOURCE",
+        "HAN_IDENTITY_NOT_ATTESTED",
+        "NO_CANONICAL_REGISTRATION"
+      ],
+      "editorial": {
+        "overviewVi": "Theo Tân Biên, Thiên Trù thuộc Thổ; nguồn mô tả khuynh hướng hay ăn uống, thích rượu thịt và gia tăng tài lộc.",
+        "favourableVi": "Nguồn luận gia tăng tài lộc.",
+        "unfavourableVi": "Mục trích này không nêu luận hung hoặc điều kiện bất lợi; không suy ra rằng sao miễn trừ mọi bất lợi trong các nguồn khác.",
+        "conditionsVi": "Mục riêng được trích không đặt điều kiện theo cung, sao đi cùng hay độ sáng. Không tự bổ sung tương tác hoặc điều kiện áp dụng.",
+        "limitationsVi": "Chỉ trình bày mục riêng trong Tân Biên. Chưa đối chiếu nguồn độc lập, xác thực bản in hoặc tình trạng quyền. Không gán nhóm sao, hóa khí, Bắc/Nam Đẩu hay tên Hán chưa được mục trích chứng thực. Không phải luận đoán cá nhân.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-tru-tho-proposal.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-tru-tho.thien_tho",
+      "starId": "thien_tho",
+      "nameVi": "Thiên Thọ",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_SOURCE_IDENTITY",
+        "note": "Vietnamese source names engine identity; no original Han/alias attestation asserted.",
+        "evidence": [
+          {
+            "source": "THIEN_THO",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "evidence": [
+          {
+            "source": "THIEN_THO",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "THIEN_THO",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "gentle_charitable",
+          "labelVi": "Điềm đạm, hòa nhã, nhân hậu, từ thiện",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "THIEN_THO",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+            }
+          ]
+        },
+        {
+          "key": "blessing_longevity",
+          "labelVi": "Gia tăng phúc thọ theo cách luận truyền thống",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "THIEN_THO",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "unsupported_individual_prediction",
+          "evidence": [
+            {
+              "source": "THIEN_THO",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+            }
+          ]
+        },
+        {
+          "kind": "interactions_formations_temporal",
+          "evidence": [
+            {
+              "source": "THIEN_THO",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "5e0f7c1b4aeb759c68e53a446ba5c333f5f89595ccdd9bd0f62a85513d97d743"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "SINGLE_MODERN_SOURCE",
+        "HAN_IDENTITY_NOT_ATTESTED",
+        "NO_CANONICAL_REGISTRATION"
+      ],
+      "editorial": {
+        "overviewVi": "Theo Tân Biên, Thiên Thọ thuộc Thổ; nguồn mô tả tính điềm đạm, hòa nhã, nhân hậu, từ thiện và gia tăng phúc thọ.",
+        "favourableVi": "Nguồn luận gia tăng phúc thọ theo quan niệm truyền thống; đây không phải dự báo tuổi thọ của người đọc.",
+        "unfavourableVi": "Mục trích này không nêu luận hung hoặc điều kiện bất lợi; không suy ra rằng sao miễn trừ mọi bất lợi trong các nguồn khác.",
+        "conditionsVi": "Mục riêng được trích không đặt điều kiện theo cung, sao đi cùng hay độ sáng. Không tự bổ sung tương tác hoặc điều kiện áp dụng.",
+        "limitationsVi": "Chỉ trình bày mục riêng trong Tân Biên. Chưa đối chiếu nguồn độc lập, xác thực bản in hoặc tình trạng quyền. Không gán nhóm sao, hóa khí, Bắc/Nam Đẩu hay tên Hán chưa được mục trích chứng thực. Không phải luận đoán cá nhân.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-tru-tho-proposal.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ]
+}

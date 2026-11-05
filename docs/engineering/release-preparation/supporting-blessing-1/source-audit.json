@@ -1,0 +1,57 @@
+{
+  "schema": "b3.supporting-source-audit/1",
+  "baseMain": "6cbc5404",
+  "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "extractor": "pypdf 6.10.0 extract_text; CRLF to LF; exact headings substring; strip; UTF8 no trailing LF",
+  "edition": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, web PDF; original printing not authenticated",
+  "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "placement": "EXISTING_PR_282_NOT_NEW",
+  "sections": [
+    {
+      "starIds": [
+        "tam_thai",
+        "bat_toa"
+      ],
+      "pdfPage1Based": 43,
+      "section": "3.34",
+      "nextHeading": "3.35",
+      "sectionLfSha256": "4e1ad84d03fa9fdb92ed0bc90e06219e24aeb5eadd312dfe67b7390b94a68302",
+      "state": "SOURCE_LIMITED_SHARED_DEFECTIVE_TEXT"
+    },
+    {
+      "starIds": [
+        "quoc_an"
+      ],
+      "pdfPage1Based": 44,
+      "section": "3.39",
+      "nextHeading": "3.40",
+      "sectionLfSha256": "a84e0f908d844e186ffd2a355b341cbceccf76bcad50f1f20acf4592923b3ee0",
+      "state": "STANDALONE_CORE"
+    },
+    {
+      "starIds": [
+        "thien_quan",
+        "thien_phuc"
+      ],
+      "pdfPage1Based": 45,
+      "section": "3.46",
+      "nextHeading": "3.47",
+      "sectionLfSha256": "559d1292826d62cf2d1ea606339cceff0eee5717abd11a995190ac61647c5fe7",
+      "state": "SOURCE_LIMITED_SHARED_ATTRIBUTION"
+    },
+    {
+      "starIds": [
+        "giai_than"
+      ],
+      "pdfPage1Based": 45,
+      "section": "3.47",
+      "nextHeading": "3.48",
+      "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "state": "SOURCE_LIMITED_SHARED_CORE_AND_IDENTITY"
+    }
+  ],
+  "retainedExcerptNormalization": "strip trailing whitespace per line, preserve line breaks, append one LF; section pins above retain original extractor spacing"
+}

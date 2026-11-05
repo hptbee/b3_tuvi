@@ -1,0 +1,35 @@
+{
+  "schema": "b3.supporting-canonical-review-handoff/1",
+  "baseMain": "6cbc5404cce16790d04871e99fcc88aff20505f3",
+  "starId": "quoc_an",
+  "recordId": "supporting-stars-v1.quoc_an",
+  "contentDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8",
+  "sourceRevision": "200e82dbca002eeec3e9902cd4cba85387cf47758b5a4ae886370833f2aad6e9",
+  "editorialVersion": "supporting-quoc-an.editorial.1",
+  "canonicalBundleSha256": "1da473c80ef00ef87ef593508ef66bc813f8239b91434f50388db18900b85abb",
+  "lfFileSha256": "53c368ce7957f2922629dadf7658c37bc346c91497d83a3c1aceef21b63d99b3",
+  "localBundle": ".b3/ai-review/supporting/quoc_an.json",
+  "publication": "WITHHELD",
+  "registeredReview": "NOT_PERFORMED",
+  "editorialApproval": "NONE",
+  "releasePermission": "NONE",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "currentEvaluation": {
+    "reasons": [
+      "AI_NO_DECISION"
+    ],
+    "checks": {
+      "integrity": true,
+      "regression": true,
+      "aiVerification": false
+    }
+  },
+  "limitations": [
+    "Single modern Vietnamese source, original printing not authenticated",
+    "No original Han attestation in this entry; no global alias",
+    "Tuần/Triệt connective kept as prose, no executable AND/OR",
+    "Existing 12 records and reviews unchanged; existing placement oracle reused"
+  ],
+  "regenerate": "node scripts/release/prepare-ai-review.mjs --library supporting --star quoc_an"
+}

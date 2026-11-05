@@ -1,5 +1,13 @@
 # Supporting Star Knowledge V1
 
+**Additive cohort note (2026-11-04):** the frozen research packet retains its
+historical 12 records. Current canonical tooling composes one bounded Quốc Ấn
+addition, giving 13 canonical records, all WITHHELD. See the
+[registration and exact-digest review handoff](../engineering/release-preparation/supporting-blessing-1/README.md).
+`SUPPORTING_STAR_IDS` remains the historical export for frozen tools;
+`CANONICAL_SUPPORTING_STAR_IDS` defines the current runtime cohort. Existing
+content/review/release gates and the public `/1` contract remain unchanged.
+
 **Current status (2026-11-04, main `f961e5fd`):** Canonical general supporting-star knowledge has **12 records, 0/12 RELEASED**. Publication follows [Release governance V2](RELEASE_GOVERNANCE_V2.md), `b3-release-policy/3`, current-content exact digests and eligible registered AI editorial review, not the superseded four-human-gate design below. PR #376 prepared **registered, canonical current-digest Văn Xương/Văn Khúc review intake**, but no eligible review or approval has been performed. PR #372 contains one PRIVATE, noncanonical Khôi–Việt pair proposal, `BLOCKED_PAIR_CONTRACT`; PRs #374/#377 verified/biên soạn **five PRIVATE** Thiên Hình/Diêu, Đào Hoa, Hồng Loan and Thiên Hỷ records (two source-limited). The five and the Khôi–Việt pair are **not** additional registered library records. The 14-main-star `/api/stars` contract is separate.
 
 ## 1. Scope

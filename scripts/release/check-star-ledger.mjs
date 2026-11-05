@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {composeSupportingPacket} from '../../backend/src/knowledge/stars/supportingAdditions.js';
 // Base-anchored append-only check for the star release governance files (CI research job).
 //   node scripts/release/check-star-ledger.mjs
 // Trust root: the merge-base of the change, resolved exactly as scripts/research/validate-research.mjs does
@@ -349,6 +350,8 @@ export function checkStarLedger({
         contextualPacket: deriveContextualPacket(lf(read(CONTEXTUAL_PROFILE_PATH)), lf(read(CONTEXTUAL_EDITORIAL_PATH))).packetText, contextualAiLedger: lf(read(CONTEXTUAL_AI_LEDGER_PATH)),v3AiLedger:lf(read(V3_AI_LEDGER_PATH))
     };
     const reports = Object.fromEntries(Object.entries(headReports).filter(([, text]) => text !== null));
+    try { head.supportingPacket = composeSupportingPacket(head.supportingPacket, p => symlinkedUnder(process.cwd(), p) ? null : lf(read(p))); }
+    catch (error) { dirProblems.push(error.message); head.supportingPacket = '{}'; }
     // Per-record revisions: base files immutable, head files applied so record digests are the EFFECTIVE ones.
     const revisionProblems = [];
     const supersededByLedger = new Map();

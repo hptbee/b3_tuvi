@@ -134,6 +134,7 @@ export const unitTests = [
     'test/supportingIdentityPlacement.test.mjs',
     'test/supportingMeaningHandoff.test.mjs',
     'test/supportingRegisteredReviewIntake.test.mjs',
+    'test/supportingQuocAnRegistration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',

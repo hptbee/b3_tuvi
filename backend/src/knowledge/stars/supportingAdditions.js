@@ -1,0 +1,44 @@
+// Shared by canonical build/review tools and trusted-base ledger validation.
+// This adds a record; it never revises a historical record or grants a review.
+import {parseStrictJson} from './starReleaseGates.js';
+import {canonicalJson, sha256Hex} from './starContent.js';
+import {buildSupportingPublicContent, contentDigestOf, supportingPublicContentProblems, SUPPORTING_STAR_IDS} from './supportingStarContent.js';
+import {SUPPORTING_ADDITION_IDS, SUPPORTING_ADDITION_PATH, SUPPORTING_ADDITION_SHA256, SUPPORTING_ADDITION_SOURCE} from './supportingRegistrations.js';
+
+const fail = message => {throw new Error(`SUPPORTING_ADDITION_${message}`);};
+const same = (a,b) => canonicalJson(a) === canonicalJson(b);
+export function composeSupportingPacket(rawPacket, read) {
+    if (rawPacket === null) return null;
+    const base = parseStrictJson(rawPacket);
+    if (base.libraryId !== 'supporting-stars-v1' || !same(base.records?.map(r=>r.starId), SUPPORTING_STAR_IDS)) fail('BASE_COHORT');
+    const text = read(SUPPORTING_ADDITION_PATH)?.replace(/\r\n/g,'\n');
+    if (typeof text !== 'string' || sha256Hex(text) !== SUPPORTING_ADDITION_SHA256) fail('REGISTRATION_PIN');
+    const addition = parseStrictJson(text);
+    if (addition.schema !== 'b3.supporting-addition/1' || !same(addition.records?.map(r=>r.starId),SUPPORTING_ADDITION_IDS)
+        || !same(Object.keys(addition.sourceFiles ?? {}),['T1_QA']) || Object.hasOwn(base.sourceFiles ?? {},'T1_QA')) fail('COHORT');
+    const source = addition.sourceFiles.T1_QA;
+    // Check the whitelist before requesting any source read.
+    if (source.path !== SUPPORTING_ADDITION_SOURCE) fail('SOURCE_PATH');
+    const original = read(source.path)?.replace(/\r\n/g,'\n');
+    if (typeof original !== 'string' || sha256Hex(original) !== source.fileLfSha256) fail('SOURCE_PIN');
+    const visit = value => {
+        if (!value || typeof value !== 'object') return;
+        if (Object.hasOwn(value,'source')) {
+            if (value.source !== 'T1_QA' || !Number.isInteger(value.startLine) || !Number.isInteger(value.endLine)
+                || value.startLine < 1 || value.endLine < value.startLine || value.endLine > original.trimEnd().split('\n').length
+                || sha256Hex(original.split('\n').slice(value.startLine-1,value.endLine).join('\n')) !== value.lfSha256) fail('LOCATOR');
+        }
+        Object.values(value).forEach(visit);
+    };
+    const records = addition.records.map(record => {
+        if (record.recordId !== `supporting-stars-v1.${record.starId}` || base.records.some(r=>r.starId===record.starId)) fail('IDENTITY');
+        visit(record);
+        const publicContent = buildSupportingPublicContent(record);
+        if (supportingPublicContentProblems(publicContent).length) fail('CONTENT');
+        const {editorial,...claims} = record;
+        const sourceRevision = sha256Hex(canonicalJson({record: {...claims,themes: claims.themes.map(({labelVi,...t})=>t)},sourceFiles:addition.sourceFiles}));
+        return {...record,sourceFamilies:[source.family],sourceRevision,editorialVersion:editorial.version,
+            publicContent,contentDigest:contentDigestOf(publicContent)};
+    });
+    return JSON.stringify({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles},records:[...base.records,...records]},null,2)+'\n';
+}
