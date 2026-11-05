@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
+  "reviewedDigest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-02T15:00:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "paragraphs",
+          "message": "The clause 若居巳酉丑宮 does not repeat 命 itself; reading it as Thiên Phủ thủ Mệnh is supported by the preceding 命坐… sentence and the second half 宮安命者 of the same sentence on J2:237. Acceptable."
+        },
+        {
+          "severity": "INFO",
+          "field": "detailVi",
+          "message": "Seat-table summary is accurate to J2:239/241/243 (Dậu 旺地 乙丙辛; Tị 得地 乙丙戊辛; Sửu/Mùi 入廟 加吉星). The Sửu row's extra 加吉星 condition and the Dậu row's silence on Mậu are visible from the listed stems/conditions; the reading is correctly based on the prose clause only."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "conditionVi",
+          "message": "Star, palace, branches (Tị, Dậu, Sửu) and stems (Ất, Bính, Mậu, Tân) are kept exactly and match the encoded condition; no sex, brightness or Tứ Hóa condition is invented, as exclusionVi states. The malefic/Không-Kiếp serving gate is presented as a consequence of contrary readings, not as a source exclusion, and is equal to or broader than the LIVE_PEER triggers (fail-closed)."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "message": "Renderings 好詐 = hiếu trá (ưa dối trá), 奸詐多勞碌 = gian trá, nhiều lao lực, 性格庸常多蹇昧 = tính tình tầm thường, nhiều trắc trở, 六親相背子難招 = lục thân trái nghịch, khó có con, 只好空門為尼計 = chỉ hợp cửa chùa làm ni are accurate and keep strength. The physiognomy summary omits 容紅齒白 and 機變, which is acceptable for a context note."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "message": "Contrary prose (羊陀火鈴會合好詐), male verse (三方會, 空劫同垣) and female verse (來沖會) are disclosed neutrally with no precedence claimed; the open DSP-58 sex-scope question for 空劫 is stated as undecided. The 甲庚 不貴 second half of the same sentence is disclosed in detailVi."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "field": "relationNoticeVi",
+          "message": "The only quotations are the target clause (one short Hán-Việt clause) and the two-syllable term 'hiếu trá' from a peer reading; all other peer content is paraphrased. Attribution to the iztro transcription of Toàn Thư quyển 2 is correct; source authentication is disclosed as unverified and rights are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of M3:menh:thien_phu:06a. The Vietnamese faithfully renders J2:237 若居巳酉丑宮，乙丙戊辛生人，文武財官格 as a favourable traditional-symbolic grade, keeping the star, Mệnh, the three seats and the four birth stems exactly, without inventing sex, brightness or Tứ Hóa conditions. Contrary readings (好詐; male 三方會 and 空劫同垣; female 來沖會 incl. 六親相背子難招) are disclosed at full strength and neutrally, the DSP-58 scope dispute is shown as open, the same-sentence 甲庚 不貴 half and the seat-table rows are disclosed accurately, the caution avoids any certain prediction, and provenance/rights are left unresolved. Only INFO findings; approved.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5) of parent session 7fdb6650-b369-44a2-b154-7f054e713775; API request ids are not visible inside the reviewer session; the host transcript records them.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

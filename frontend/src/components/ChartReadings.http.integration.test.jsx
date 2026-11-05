@@ -121,12 +121,17 @@ const otherCases=[
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
  ['Tử Vi 19b',birth(3,3,1973,22,1),['19b'],false,'released','tu_vi'],
- ['Tử Vi contested',birth(16,1,1994,2,-1),[],false,'not_evaluable','tu_vi'],
+ ['Tử Vi contested (Quý stem)',birth(16,1,1994,2,-1),[],false,'not_evaluable','tu_vi'],
+ ['Tử Vi contested (male chart)',birth(3,8,2002,14,1),[],false,'not_evaluable','tu_vi'],
  ['Tử Vi conditions absent',birth(24,3,2000,6,-1),[],false,'no_applicable','tu_vi'],
  ['Thiên Phủ 05',birth(23,12,1999,4,-1),['05'],false,'released','thien_phu'],
  ['Thiên Phủ 06a',birth(17,10,1986,18,1),['06a'],false,'released','thien_phu'],
  ['Thiên Phủ 06b',birth(3,9,1980,18,1),['06b'],false,'released','thien_phu'],
- ['Thiên Phủ contested',birth(22,9,1979,22,-1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ 05 contested (female 空劫, DSP-58 guard)',birth(22,9,1979,22,-1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ 06a contested (female 空劫, DSP-58 guard)',birth(22,7,2011,20,-1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ 06b contested at Thìn',birth(15,1,1985,18,1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ 06b contested at Mùi',birth(11,9,2020,2,1),[],false,'not_evaluable','thien_phu'],
+ ['Thiên Phủ 06b contested (female)',birth(15,12,2024,18,-1),[],false,'not_evaluable','thien_phu'],
  ['Thiên Phủ conditions absent',birth(10,12,2001,10,-1),[],false,'no_applicable','thien_phu']
 ];
 // Released Ref001 co-host units outside Mệnh, engine casts checked by the backend wave regression
@@ -141,12 +146,12 @@ const palaceCases=[
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
- const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases.filter(row=>!['tu_vi','thien_phu'].includes(row[5])),...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
+ const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(29);expect(committedReleasedCount).toBe(23);
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId).sort()).toEqual(['M3:menh:tu_vi:09','M3:menh:tu_vi:19b','M3:menh:thien_phu:05','M3:menh:thien_phu:06a','M3:menh:thien_phu:06b','M3:menh:thien_dong:04a'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')).sort());
+ expect(artifact.candidates).toHaveLength(30);expect(committedReleasedCount).toBe(28);
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId).sort()).toEqual(['M3:menh:thien_dong:04a','P2:that_sat:thien_di:5'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')).sort());
 });
-it.each([...phaCases,...otherCases.map(row=>['tu_vi','thien_phu'].includes(row[5])?[row[0],row[1],[],false,'no_applicable',row[5]]:row),...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
+it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
  const response=await remote('/api/charts/generate',options);expect(response.status).toBe(200);
  const chart=await response.json(),calls=[];let batch,analysisBody;

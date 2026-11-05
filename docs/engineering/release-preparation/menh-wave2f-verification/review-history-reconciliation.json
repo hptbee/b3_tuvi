@@ -1,0 +1,606 @@
+{
+  "schema": "b3.engineering-review-history-reconciliation/1",
+  "date": "2026-11-05",
+  "parentSession": "7fdb6650-b369-44a2-b154-7f054e713775",
+  "leadAgentId": "a3f321b7c27b5d74e",
+  "leadTranscriptSha256": "2a4d74010cef88d6b6bb30b23c7b4b911d726ee142eab43ed664eff9fd594210",
+  "providerAuthentication": "NOT_VERIFIED",
+  "policyMdSha256": "29e6f88abde54f59a680837b9353409a4c25d800dee62583ea010e90936707dc",
+  "policyMdIsCurrent": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+  "round1RefusalEvidence": {
+    "leadToolUseAt": "2026-11-02T15:01:49.851Z",
+    "resultAt": "2026-11-02T15:01:50.991Z",
+    "command": "node scripts/release/record-ai-review.mjs --library v3 <scratchpad>/review-<unit>/report.json (5 units)",
+    "output": "FAIL Report refused: AI_REPORT_MALFORMED (x5)",
+    "cause": "every finding object used keys other than the required {severity,text,locator} (round 1 used e.g. field/note/severity/span); verified now with readReport() from backend/src/knowledge/stars/aiReleasePolicy.js",
+    "rerunPreparedAt": "2026-11-02T15:02:08.592Z",
+    "rerunPreparation": "bundle.json and policy.md copied unchanged to review2-<unit>/; round-1 report renamed report.unrecorded-shape.json",
+    "promptChange": "round-2 brief spells out the exact finding key set {severity,text,locator} and states that a HIGH or MEDIUM finding blocks (round 1 deferred to the bundle rubric for finding shape and blocking severities); the provenanceEvidence sentence is identical in both rounds; neither brief names an earlier verdict, finding or reviewer"
+  },
+  "units": [
+    {
+      "unitId": "M3:menh:tu_vi:09",
+      "starId": "v3u-TTM6bWVuaDp0dV92aTowOQ",
+      "contentDigest": "3684c8027ee25dfed99412e8590e575a2db56f343ab90f1ebeb7c42bbf48b335",
+      "bundleSha256": "1a9e290fb0dd28726882b1762807ff711c38af8b8f1e04cbea7dd6c763e5dca6",
+      "bundleIdenticalAcrossRoundsAndCurrentCanonical": true,
+      "round1": {
+        "reviewerAgentId": "a0beba54071728c3c",
+        "hostTranscript": "agent-a0beba54071728c3c.jsonl",
+        "transcriptSha256": "521433db6124ede34ab2fd5d9b13c74ae5e1b6cb95c1b7d4e2ad16f487392025",
+        "transcriptMetaSha256": "8f5d887c2ce6cfa4ee08f4794cc03ff3d275426f7ac9729f06f4fe7c2dc3c002",
+        "transcriptPrefixSha256": "72f902a44870e458dea32587cb0a9bf4181b131ece4db75667b127c15869f3f8",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T14:58:27.877Z",
+          "end": "2026-11-02T15:01:04.062Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJHKLELibf9mdmBzubZ",
+          "req_011CgeJPGSkmszdqbvh6Z4G1",
+          "req_011CgeJRsqJTz3w3hChwEp31",
+          "req_011CgeJTkkDdAT91GPoMVmvU"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "61cef1eb495d0b83b1964c398b9d010602c9de0925a4e02627b1c517a53e6892",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:00:24Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "fda2686d26ac6cad81106dbc2adecdb1b1000864d413a0e1695ebffc2bc0dad5",
+        "writtenBytesSha256": "fda2686d26ac6cad81106dbc2adecdb1b1000864d413a0e1695ebffc2bc0dad5",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:00:24Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "REFUSED_UNRECORDED",
+        "refusal": "AI_REPORT_MALFORMED",
+        "archivedPath": "docs/engineering/release-preparation/menh-wave2f-verification/first-round-unrecorded-reports/v3u-TTM6bWVuaDp0dV92aTowOQ-3684c8027ee2.round1-unrecorded.json"
+      },
+      "round2": {
+        "reviewerAgentId": "aae6abafe26fb4d4b",
+        "hostTranscript": "agent-aae6abafe26fb4d4b.jsonl",
+        "transcriptSha256": "627bacdd942a7e2b32d6ae33206dfd3cc9d147ab04a450a061403da2d045f86a",
+        "transcriptMetaSha256": "600f354545acdca40ab3cc27538292b0334e3690e7e157302bd4d8fca39d4e27",
+        "transcriptPrefixSha256": "a292ac6e7922e54a0942b976125a3a006ab86054a23c464cdc5e122bd1bb4d2d",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T15:02:52.429Z",
+          "end": "2026-11-02T15:04:41.512Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJcoywiDvcZ6ptGZQDc",
+          "req_011CgeJfncQyBr4EFFw77qEj",
+          "req_011CgeJhtMkfV8mL3YDhhEtF",
+          "req_011CgeJjzFmGqroJ162bNynB"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "e5118f737a892a8b37b8926e0064dfe30b1a8aa061185628570d2bc78d762d67",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:04:01Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "fa74b916c4e6720341bb80f9eba25b4bbb517e9546a3adacbe2c94e45ae7487d",
+        "writtenBytesSha256": "fa74b916c4e6720341bb80f9eba25b4bbb517e9546a3adacbe2c94e45ae7487d",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:04:01Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "RECORDED",
+        "recordedPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0dV92aTowOQ-3684c8027ee2.json"
+      }
+    },
+    {
+      "unitId": "M3:menh:tu_vi:19b",
+      "starId": "v3u-TTM6bWVuaDp0dV92aToxOWI",
+      "contentDigest": "c90316f4cf46fd98612999f89bd5a088b61bdc2beee7cb2a393d45e9a05fe212",
+      "bundleSha256": "8588e2b09c78778ea71092b1d2ee60b8c96e4f5f0d6d3f79aa4bae45de6dd5c6",
+      "bundleIdenticalAcrossRoundsAndCurrentCanonical": true,
+      "round1": {
+        "reviewerAgentId": "a6d263ab2aade8a30",
+        "hostTranscript": "agent-a6d263ab2aade8a30.jsonl",
+        "transcriptSha256": "9b27f1973cf03c043a751a7c22a2f9f42854820d3c76797ebbbd1a3b8b3b0a2f",
+        "transcriptMetaSha256": "484ef6d6cbf322f9df931e37ae0b6d9fc64bca8663ff09bbe39020215a69a8ef",
+        "transcriptPrefixSha256": "c870bbf572e39989749d2dcf19c73c02b9c71f4102165a6ddb082f39e8d3eff1",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T14:58:27.887Z",
+          "end": "2026-11-02T15:01:03.666Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJHKTfjgkNayFo4kh2Q",
+          "req_011CgeJPJ6EWxmcHLQwmLWk7",
+          "req_011CgeJSAgphMYgcuXiTkTnH",
+          "req_011CgeJTqAsyMuzMN6V1tJfp"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "d7eec5aec4c2e2005ba600b0672db41f30578973d3f087856958772cdca4d25c",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:00:28Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "cc1d64f2e5a007576bca32fae3369d2f4e65bd70d7823feff75d0246fcddd570",
+        "writtenBytesSha256": "cc1d64f2e5a007576bca32fae3369d2f4e65bd70d7823feff75d0246fcddd570",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:00:28Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "REFUSED_UNRECORDED",
+        "refusal": "AI_REPORT_MALFORMED",
+        "archivedPath": "docs/engineering/release-preparation/menh-wave2f-verification/first-round-unrecorded-reports/v3u-TTM6bWVuaDp0dV92aToxOWI-c90316f4cf46.round1-unrecorded.json"
+      },
+      "round2": {
+        "reviewerAgentId": "ab82ed178685adfe6",
+        "hostTranscript": "agent-ab82ed178685adfe6.jsonl",
+        "transcriptSha256": "448842076d155cd16ef8c03359eb0cd6b01e714d46f845b8757017c4f6af1ec2",
+        "transcriptMetaSha256": "e05f37ecc6ea3ddbd6db9aa1565fbb038f6adb24fd157afaa194d6efc244837e",
+        "transcriptPrefixSha256": "ef845cca7c37f9467e7a4ce6d014a5a9c4ea851a73afea8549bbe6e6eacdb17a",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T15:02:52.436Z",
+          "end": "2026-11-02T15:04:45.952Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJcoyw9qgVeEHFTS9xu",
+          "req_011CgeJfnbBERxE4TXu13zP4",
+          "req_011CgeJiHnAKSYj9RymRE7z3",
+          "req_011CgeJkLoHS64s7bCNVJm9T"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "88cc85efd2b1857c91e8457e1d458ff0b54bfa78767cf470b17538ae971174fe",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:04:07Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "10b79c98c1af70c85c767b186c0a6a77323065030a26acce84334e27abf4be5c",
+        "writtenBytesSha256": "10b79c98c1af70c85c767b186c0a6a77323065030a26acce84334e27abf4be5c",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:04:07Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "RECORDED",
+        "recordedPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0dV92aToxOWI-c90316f4cf46.json"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:05",
+      "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDU",
+      "contentDigest": "d6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae",
+      "bundleSha256": "309e4eeb16fd2a23e1dbdb8c59de362d17134a8ea069fa1799c9d369a6a22904",
+      "bundleIdenticalAcrossRoundsAndCurrentCanonical": true,
+      "round1": {
+        "reviewerAgentId": "a89c36f99fb3e3e68",
+        "hostTranscript": "agent-a89c36f99fb3e3e68.jsonl",
+        "transcriptSha256": "255575da001e3eb328f87eaa827497517ae923c1726ce4107a601b1fd61fb9a1",
+        "transcriptMetaSha256": "b93a0ef67051ea70e4ad4435b9e426d93bb0884abc70c2034b8b9080b44cd15c",
+        "transcriptPrefixSha256": "159ed12cb49d735caf50dbe3ea484492ddf1816d2f95b7056098230875f558d6",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T14:58:27.895Z",
+          "end": "2026-11-02T15:01:34.840Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJHKiYvn6J8VEWyCrUq",
+          "req_011CgeJPGDcwyoATD8avRohw",
+          "req_011CgeJR7jgwY7CbXEFaUbKW",
+          "req_011CgeJTx5qqBxXgmLNb97yi",
+          "req_011CgeJW464Zap6zHRPJa6RR"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "0b3d2e1375a032ac9e7d2722eab58a30bb14dd507d6b39381b0e560dead47b27",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1094"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:00:52Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "7e53042de1a337898fc841fe83859086b60f3b96f3ab11fd39c17530ee0fe6b0",
+        "writtenBytesSha256": "7e53042de1a337898fc841fe83859086b60f3b96f3ab11fd39c17530ee0fe6b0",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:00:52Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "REFUSED_UNRECORDED",
+        "refusal": "AI_REPORT_MALFORMED",
+        "archivedPath": "docs/engineering/release-preparation/menh-wave2f-verification/first-round-unrecorded-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDU-d6265b876749.round1-unrecorded.json"
+      },
+      "round2": {
+        "reviewerAgentId": "a1a16d666cecb6954",
+        "hostTranscript": "agent-a1a16d666cecb6954.jsonl",
+        "transcriptSha256": "bf9e84397d6e7f28e504a2eab536756e3e526d48b80d17222d89bc9b84e87005",
+        "transcriptMetaSha256": "8bee8dc7984b2d62c077b3f96bf56fb6675febed904901f3d4f1d048e8ae380b",
+        "transcriptPrefixSha256": "89fe15fef1c16e59a6f1329db7ab1fd3a3294401f3e4e65a99e840cc59388dcd",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T15:02:52.444Z",
+          "end": "2026-11-02T15:05:35.072Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJcp97p7CnZnZNQZq6J",
+          "req_011CgeJfnp5Ja8GaRV5A6utB",
+          "req_011CgeJhuwVqXYP7qtT8nQ3L",
+          "req_011CgeJkvkx68ik6x4jxvsK7",
+          "req_011CgeJodiMSG2YWYQKxCK7D"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "2a0b1d69cbbde76a97f6c34fd947a6f2914061fb47659cd961bee5bfbb12def9",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1094"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:04:42Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "18a23a25074a236ba67ac954bad7fd461b4ea2a76852eb366e759b8e19c92110",
+        "writtenBytesSha256": "18a23a25074a236ba67ac954bad7fd461b4ea2a76852eb366e759b8e19c92110",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:04:42Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "RECORDED",
+        "recordedPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9waHU6MDU-d6265b876749.json"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:06a",
+      "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh",
+      "contentDigest": "7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2",
+      "bundleSha256": "512a9d765d03983c51f9148784726c4cc9bad9adf08fbd96065170624510cc6f",
+      "bundleIdenticalAcrossRoundsAndCurrentCanonical": true,
+      "round1": {
+        "reviewerAgentId": "a6f9cd162c268640e",
+        "hostTranscript": "agent-a6f9cd162c268640e.jsonl",
+        "transcriptSha256": "86588b918cb7e7c2fe9136b700232500ae1219e382300408507350fc8b01985c",
+        "transcriptMetaSha256": "f214e30b3a830d41084957368d36814f0b7bfb9d54a9d09b1185bb388800aee0",
+        "transcriptPrefixSha256": "a7bad842af68ed0990ff96b4568536a073c75823293c32edd0db84c7d600ce40",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T14:58:27.905Z",
+          "end": "2026-11-02T15:01:12.491Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJHKp19XSp8nhBQWhyP",
+          "req_011CgeJPGHavTH3gLwDESLRj",
+          "req_011CgeJR7ambQButF3gr8paM",
+          "req_011CgeJSzwU5Q4EJKor1uSYs",
+          "req_011CgeJUQMeY8He38igtPN1V"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "cc88fcf18a4df902ec4d96e050d39ab39f268c1e07435b1bf347260b755aa5e7",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1080"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:00:39Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "e627976950b54c480bdb715039a687e630fbbcc00311b76c2b8ff33db5ac2590",
+        "writtenBytesSha256": "e627976950b54c480bdb715039a687e630fbbcc00311b76c2b8ff33db5ac2590",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:00:39Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "REFUSED_UNRECORDED",
+        "refusal": "AI_REPORT_MALFORMED",
+        "archivedPath": "docs/engineering/release-preparation/menh-wave2f-verification/first-round-unrecorded-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh-7a21c6c90bb1.round1-unrecorded.json"
+      },
+      "round2": {
+        "reviewerAgentId": "a1499610dbd266257",
+        "hostTranscript": "agent-a1499610dbd266257.jsonl",
+        "transcriptSha256": "c1a087f1fcf64504bec02ff835d0f010a951fa55f18ddb34e5546b0948a23839",
+        "transcriptMetaSha256": "704fd2149a97b16c940e02d7c21ff476a40f3ac9a310a7a586890d82506cfa8e",
+        "transcriptPrefixSha256": "d318c360180bd8a7346d4ad68a0e6604393ec0923b773af3ea6962f567af1fd3",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T15:02:52.453Z",
+          "end": "2026-11-02T15:05:17.593Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJcp7sNpw23iN8eifnv",
+          "req_011CgeJfnYSsPnpvkVVpsFoU",
+          "req_011CgeJhuw1PfCLef9AHf6Ez",
+          "req_011CgeJk3ErRkDHtgaYHjnmg",
+          "req_011CgeJnJEZ21ze5g5CBEj4R"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "991c3dc4f2b6d0f7b9d76cc91bd23fcd44853ac4d8c14840f2526465ee2e61ce",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1080"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:04:30Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "2464aa5b6f5055c21cb84a29f7f681beb2d0e0fa43da7ea5d8ba043efcae99be",
+        "writtenBytesSha256": "2464aa5b6f5055c21cb84a29f7f681beb2d0e0fa43da7ea5d8ba043efcae99be",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:04:30Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "RECORDED",
+        "recordedPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh-7a21c6c90bb1.json"
+      }
+    },
+    {
+      "unitId": "M3:menh:thien_phu:06b",
+      "starId": "v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi",
+      "contentDigest": "01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15",
+      "bundleSha256": "b1c9b5d9ea4dfd826da410aca6ccf6c186df5bd73781221301d7a69c7f4ebbd1",
+      "bundleIdenticalAcrossRoundsAndCurrentCanonical": true,
+      "round1": {
+        "reviewerAgentId": "a672c7c937ac064c7",
+        "hostTranscript": "agent-a672c7c937ac064c7.jsonl",
+        "transcriptSha256": "b2c57dc176b1ea8cd1cd868b291c298baf33eeb52ab8a4a1453eee122155ef32",
+        "transcriptMetaSha256": "f242d312ea6ec88682709e45fcc2646ac120e4a8068608c6cfee3738bd35cc21",
+        "transcriptPrefixSha256": "77c3a3bef6f8dfbaa1d88942eab0a7adf72e081d904351ec670ff353d403e463",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T14:58:27.913Z",
+          "end": "2026-11-02T15:01:19.545Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJHKmGngMMyA1aFRb6R",
+          "req_011CgeJPGPHPS7YPRJAzxmeC",
+          "req_011CgeJRAJiu7MA2e5wKR8aT",
+          "req_011CgeJTJYPRPVEoirgLxVVQ",
+          "req_011CgeJUxqmCegNUUHpjFYfF"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "0c8d9708c8710287791cf39cd21de19c493ac7e007ae04f92fde9b3a11aa6831",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1088"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:00:43Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "ffe83a2b850a62be12a38c038ee62b4568411367141c8b425163501867df975d",
+        "writtenBytesSha256": "ffe83a2b850a62be12a38c038ee62b4568411367141c8b425163501867df975d",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:00:43Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "REFUSED_UNRECORDED",
+        "refusal": "AI_REPORT_MALFORMED",
+        "archivedPath": "docs/engineering/release-preparation/menh-wave2f-verification/first-round-unrecorded-reports/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi-01c03f39999a.round1-unrecorded.json"
+      },
+      "round2": {
+        "reviewerAgentId": "a742a58e568616303",
+        "hostTranscript": "agent-a742a58e568616303.jsonl",
+        "transcriptSha256": "7385bc4794e2ed330eebbaa48aa61f23a057220c03bc509b3bdffd3006de6890",
+        "transcriptMetaSha256": "c6c23c7cbd5be1249652f31702d967b7b761cfdaf53768a841256878f407a814",
+        "transcriptPrefixSha256": "41ef2335e141d7a6c23811c7f7df69f5c8b4334e13db1a3eee152c49597dea94",
+        "hostRecordedModel": [
+          "claude-opus-5-5"
+        ],
+        "sessionId": "7fdb6650-b369-44a2-b154-7f054e713775",
+        "window": {
+          "start": "2026-11-02T15:02:52.464Z",
+          "end": "2026-11-02T15:05:18.271Z"
+        },
+        "requestIdsFromHostTranscript": [
+          "req_011CgeJcpD5oMmfUoqNfo49g",
+          "req_011CgeJfnfQ9TguCFj47JcAX",
+          "req_011CgeJhv4SgHq1JaWGCJjgH",
+          "req_011CgeJkBNFpKvjQ8of95JdC",
+          "req_011CgeJnYaFt3HWQrCRXsB2f"
+        ],
+        "requestIdStatus": "from host transcript, not confirmed with the provider",
+        "promptSha256": "458a26ccaf3d4e0fa8a011d6e8d8ffa8486f1de5c1fb03cb82d24da8ff8689a5",
+        "toolCalls": [
+          "Read",
+          "Read",
+          "Read",
+          "Bash",
+          "Write",
+          "SubagentHandback"
+        ],
+        "filesRead": [
+          "bundle.json",
+          "policy.md",
+          "bundle.json@1088"
+        ],
+        "shellCommands": [
+          "date -u +%Y-%m-%dT%H:%M:%SZ"
+        ],
+        "dateOutput": "2026-11-02T15:04:32Z",
+        "reviewedAtEqualsDateOutput": true,
+        "reportSha256": "5da74abf97661c5e22e92ab56ef58b19ae2eeca9daf0966ec3b18c8f1ac86681",
+        "writtenBytesSha256": "5da74abf97661c5e22e92ab56ef58b19ae2eeca9daf0966ec3b18c8f1ac86681",
+        "decision": "approved",
+        "reviewedAt": "2026-11-02T15:04:32Z",
+        "dimensionsAllPass": true,
+        "reportBytesEqualTranscriptWrite": true,
+        "status": "RECORDED",
+        "recordedPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi-01c03f39999a.json"
+      }
+    }
+  ],
+  "domainReReview": {
+    "units": [
+      "M3:menh:thien_phu:05",
+      "M3:menh:thien_phu:06a"
+    ],
+    "verdicts": {
+      "M3:menh:thien_phu:05": "JUSTIFIED",
+      "M3:menh:thien_phu:06a": "JUSTIFIED"
+    },
+    "highOrMedium": 0,
+    "reviewerAgentId": "a276e806644cd72b8",
+    "hostTranscript": "agent-a276e806644cd72b8.jsonl",
+    "transcriptSha256": "2bb32d0d747745f73a3bc5047ff52c89227cf3cc75e92da910e242ec63bbf787",
+    "hostRecordedModel": [
+      "claude-opus-5-5"
+    ],
+    "window": {
+      "start": "2026-11-05T11:10:42.502Z",
+      "end": "2026-11-05T11:14:46.635Z"
+    },
+    "requestIdsFromHostTranscript": [
+      "req_011CgjgLgbpZftngxXbN6dNf",
+      "req_011CgjgN6Qpk1P6zKmUkNJTz",
+      "req_011CgjgPGy6qPKRwV47YLKMM",
+      "req_011CgjgQMvmTEH2uUbCMoThK",
+      "req_011CgjgS33GaBTr5Psfv7hFL",
+      "req_011CgjgT9DNzM12hX1WADdyV",
+      "req_011CgjgUVVJUB2XFiB5rN3Uz",
+      "req_011CgjgVb9A4T6VmePCnYF56",
+      "req_011CgjgXqzv4zCW84GCk65vd",
+      "req_011CgjgZ9QTEjtf5Zg2hTaiV",
+      "req_011Cgjgby6RXzoJE72gxcYfK"
+    ],
+    "requestIdStatus": "from host transcript, not confirmed with the provider",
+    "toolCalls": [
+      "Read",
+      "Grep",
+      "Grep",
+      "Read",
+      "Read",
+      "Grep",
+      "Read",
+      "Grep",
+      "Read",
+      "Grep",
+      "Grep",
+      "Read",
+      "Read",
+      "Grep",
+      "SubagentHandback"
+    ],
+    "scope": "read-only: derived-juan2.txt, units.src.mjs, wave2f-units.json, wave2f README.md, thien-phu editorial candidates.authored.json; Grep calls were rooted in the wave2f packet directory, the thien-phu editorial file and derived-juan2.txt",
+    "isEditorialApproval": false
+  },
+  "policyMdSha256Note": "29e6f88a... is the sha256 of the CRLF working copy given to the reviewers; with CRs stripped it equals the committed LF blob of docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md (sha256 cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624).",
+  "policyMdLfSha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624"
+}

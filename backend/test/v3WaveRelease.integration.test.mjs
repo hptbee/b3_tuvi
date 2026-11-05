@@ -115,7 +115,11 @@ const TP_CASES = Object.freeze([
     ['06b', input(3, 9, 1980, 18, 1), 'released', false, ['06b']],
     ['06b, second witness', input(21, 8, 1994, 10, 1), 'released', false, ['06b']],
     ['06b, third witness', input(6, 4, 1964, 12, 1), 'released', false, ['06b']],
-    ['05 withheld by the DSP-58 ALL_CHARTS guard (contested)', input(22, 9, 1979, 22, -1), 'not_evaluable', false, []],
+    ['05 withheld by the DSP-58 ALL_CHARTS guard (female 空劫, contested)', input(22, 9, 1979, 22, -1), 'not_evaluable', false, []],
+    ['05 contested by the male 空劫 verse', input(9, 11, 1999, 2, 1), 'not_evaluable', false, []],
+    ['06a withheld by the DSP-58 ALL_CHARTS guard (female 空劫, contested)', input(22, 7, 2011, 20, -1), 'not_evaluable', false, []],
+    ['06a contested by the male 空劫 verse', input(4, 12, 1995, 4, 1), 'not_evaluable', false, []],
+    ['06b contested (female, 2014-07-21)', input(21, 7, 2014, 5, -1), 'not_evaluable', false, []],
     ['05 contested by the Vu Khuc co-host', input(13, 7, 2009, 2, -1), 'not_evaluable', false, []],
     ['06b contested at Thin (MX-05)', input(15, 1, 1985, 18, 1), 'not_evaluable', false, []],
     ['06b contested (female, 2024-12-15)', input(15, 12, 2024, 18, -1), 'not_evaluable', false, []],
@@ -149,14 +153,14 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: existing 23 releases preserved; all five Wave 2f candidates withheld pending review-history verification', () => {
-    assert.equal(artifact.candidates.length, 29);
+test('committed artifact: the 23 earlier releases preserved and the five Wave 2f units released; two candidates withheld', () => {
+    assert.equal(artifact.candidates.length, 30);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    // The five WIP review claims are unverified: source eligibility cannot authorize publication.
-    assert.equal(V3_COMMITTED_RELEASED.length, 23);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, (/M3:menh:(?:tu_vi|thien_phu):/.test(id)||id==='M3:menh:thien_dong:04a') ? 'withheld' : 'released', id);
+    // The five Wave 2f approvals are recorded after the first-round review history was reconciled (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md).
+    assert.equal(V3_COMMITTED_RELEASED.length, 28);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
@@ -210,7 +214,7 @@ test('real HTTP: Cu Mon and Thien Tuong / Menh serve each applicable released un
     assert.match(body.interpretations[0].cautionVi, /không phải lời dự đoán/u);
 });
 
-test('real HTTP: Liem Trinh, Thai Am, Tu Vi and Thien Phu / Menh serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
+test('real HTTP: Liem Trinh and Thai Am / Menh serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
     const h = await host(t);
     for (const [selection, unitOf, cases] of [[LT_SELECTION, ltUnit, LT_CASES], [TA_SELECTION, taUnit, TA_CASES]]) {
         for (const [label, birth, availability, undetermined, served] of cases) {
@@ -227,22 +231,24 @@ test('real HTTP: Liem Trinh, Thai Am, Tu Vi and Thien Phu / Menh serve each appl
     }
 });
 
-test('Wave 2f canonical permission stays closed for every source witness; isolated synthetic permission tests exact source execution', async t => {
-    const canonical = await host(t);
-    const ids=WAVE_UNIT_IDS.filter(id=>/^M3:menh:(?:tu_vi|thien_phu):/.test(id));
-    const seed=artifact.candidates.find(c=>c.publication==='released');
-    // No report/ledger is forged: these in-memory permissions test transport only.
-    const rows=ids.map(id=>({...seed,...candidate(id),publication:'released',provenance:seed.provenance}));
-    const synthetic=await host(t,createV3Interpreter(rows));
-    for(const [selection,unitOf,cases] of [[TV_SELECTION,tvUnit,TV_CASES],[TP_SELECTION,tpUnit,TP_CASES]]){
-        for(const [label,birth,availability,undetermined,served] of cases){
-            const actual=await canonical.post('',{input:birth,selection});
-            assert.equal(actual.body.availability,'no_applicable',label);assert.deepEqual(actual.body.interpretations,[],label);privacy(actual.text,label);
-            const hit=await synthetic.post('',{input:birth,selection});
-            assert.equal(hit.body.availability,availability,label);assert.equal(hit.body.undetermined,undetermined,label);assert.equal(hit.body.interpretations.length,served.length,label);
-            hit.body.interpretations.forEach((item,i)=>{const {provenance,...content}=item;assert.deepEqual(content,{...candidate(unitOf(served[i])).publicContent,applicability:'APPLIES'},label);assert.deepEqual(provenance,seed.provenance);});privacy(hit.text,label);
+test('real HTTP: Tu Vi and Thien Phu / Menh (Wave 2f) serve each applicable released unit; contested, non-applicable and uncertain cases fail closed', async t => {
+    const h = await host(t);
+    for (const [selection, unitOf, cases] of [[TV_SELECTION, tvUnit, TV_CASES], [TP_SELECTION, tpUnit, TP_CASES]]) {
+        for (const [label, birth, availability, undetermined, served] of cases) {
+            const {text, body} = await h.post('', {input: birth, selection});
+            assert.deepEqual(Object.keys(body).sort(), ['availability', 'interpretations', 'schema', 'selection', 'undetermined'], label);
+            assert.equal(body.schema, 'b3.v3-public-interpretations/2', label);
+            assert.equal(body.availability, availability, label);
+            assert.equal(body.undetermined, undetermined, label);
+            assert.deepEqual(body.selection, selection, label);
+            assert.equal(body.interpretations.length, served.length, label);
+            body.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(unitOf(served[i])), label + ': item ' + i));
+            privacy(text, label);
         }
     }
+    // The unfavourable Tu Vi reading is served whole, as the book's saying, never as a certain prediction.
+    const {body} = await h.post('', {input: TV_CASES[0][1], selection: TV_SELECTION});
+    assert.match(body.interpretations[0].cautionVi, /dự đoán/u);
 });
 
 test('real HTTP: Thien Luong / No Boc serves the released Ref001 co-host unit only with Thien Co in the palace', async t => {

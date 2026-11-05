@@ -1,5 +1,7 @@
 # Tử Vi / Thiên Phủ × Mệnh: independent takeover verification
 
+> **Superseded (2026-11-05), pending merge.** The first-round history this README names as the remaining blocker is now reconstructed from the host transcripts. Round 1 decided `approved` on all five records, `record-ai-review.mjs` refused every report with `AI_REPORT_MALFORMED` (finding key shape), and round 2 re-sent byte-identical bundles. The round-2 approvals are recorded in [M3_MENH_TU_VI_THIEN_PHU_RELEASE.md](../../M3_MENH_TU_VI_THIEN_PHU_RELEASE.md), with the audit in [review-history-reconciliation.json](review-history-reconciliation.json). The status below is kept as it was written.
+
 Research: [#361](https://github.com/hptbee/b3_tuvi/pull/361), `6cb144af313ec4856a149dc44e1fd43a585ddd9c`, still unmerged. Preserved release WIP: `c7a251331f0f096c9e0c043c62e604d810b835c0`. Main baseline independently tested: `a8817dac02ff61bddfecbedaacdedd09b434c88e`. This branch retains those commits and existing definitions; it does not restart the implementation or modify #360.
 
 **Publication BLOCKED, not rejected.** Main remains **6/14 Mệnh stars, 12/168 cells, 23 released records**. This branch has 28 registered records, of which the five Wave 2f candidates remain WITHHELD / AI_NO_DECISION. They are mechanically VERIFIED source units, not five newly released interpretations. No owner decision or reviewer registration is changed.
