@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {validateQuanLocCohort,loadInputs,COHORT_PATH,PACKET_PATH,ROOT} from './validate-quan-loc-cohort.mjs';
+import {validateQuanLocCohort,loadInputs,COHORT_PATH,PACKET_PATH,ROOT,BLOCKED_UNIT_IDS} from './validate-quan-loc-cohort.mjs';
 import {preparePalaceCohort,preparationSummary,verifyQuanLocCohort,QUAN_LOC_COHORT,run} from './prepare-p2-palace-cohort.mjs';
 import {buildV3Bundle} from './prepare-ai-review.mjs';
 import {readV3Inputs,deriveV3Release,readV3Text,V3_LIBRARY} from '../../backend/scripts/buildV3Release.mjs';
@@ -93,16 +93,16 @@ test('tampering with the cohort, packet, source line or pinned inputs fails the 
     }
     assert.throws(()=>deriveQuanLocBatch1Records(p=>p===COHORT_PATH?read(p).replace('Quan Lộc','Quan Lộc '):read(p)),/V3_QUAN_LOC_COHORT_PIN/);
     // A sibling-only or reordered cohort cannot register: ids and digests are pinned as a set.
-    assert.throws(()=>derivePreparedPalaceCohort(p=>p===COHORT_PATH?read(p).replace('"P2:tu_vi:quan_loc:1"','"P2:tu_vi:quan_loc:9"'):read(p),QUAN_LOC_COHORT),/P2_COHORT_/);
+    assert.throws(()=>derivePreparedPalaceCohort(p=>p===COHORT_PATH?read(p).replace('"P2:tu_vi:quan_loc:1"','"P2:tu_vi:quan_loc:9"'):read(p),QUAN_LOC_COHORT),/^Error: P2_COHORT_IDENTITY$/);
     let outside=false;
     assert.throws(()=>derivePreparedPalaceCohort(p=>{
         if(p==='/etc/passwd'){outside=true;throw Error('outside');}
         if(p==='docs/knowledge/research/contextual-stars-v2/SPECS.json'){const d=JSON.parse(read(p));d.sources.J2.path='/etc/passwd';return JSON.stringify(d);}
         return read(p);
-    },QUAN_LOC_COHORT));
+    },QUAN_LOC_COHORT),/^Error: P2_COHORT_SOURCE_SCOPE$/);
     assert.equal(outside,false);
     // The Quan Lộc source packet is selectable only through the named cohort; the earlier cohorts still read the Ref001 packet.
-    assert.throws(()=>derivePreparedPalaceCohort(read,'quan-loc-unknown'),/UNKNOWN_COHORT/);
+    assert.throws(()=>derivePreparedPalaceCohort(read,'quan-loc-unknown'),/^Error: P2_COHORT_UNKNOWN_COHORT$/);
     assert.equal(derivePreparedPalaceCohort(read,'p2-palaces-cohort-1').records.length,2);
 });
 
@@ -150,7 +150,7 @@ test('generated preparation and engineering verification are current, withheld a
         assert.ok(u.witnessOutcomes.filter(o=>o.role.startsWith('positive')).every(o=>o.actual==='APPLIES'));
     }
     assert.equal(run(['--check','--cohort='+QUAN_LOC_COHORT]).publication,'WITHHELD');
-    assert.throws(()=>run(['--check-verification','--cohort=nope']),/UNKNOWN_COHORT|VERIFICATION_SCOPE/);
+    assert.throws(()=>run(['--check-verification','--cohort=nope']),/^Error: P2_COHORT_UNKNOWN_COHORT$/);
 });
 
 test('the published executor cannot yet execute these units, so they fail closed even if a review were recorded', () => {
@@ -158,4 +158,15 @@ test('the published executor cannot yet execute these units, so they fail closed
     const positive=unitsSource.units[0].witnesses.find(w=>w.role==='positive_a');
     assert.ok(positive);
     for(const id of QUAN_LOC_BATCH1_UNIT_IDS)assert.equal(execute(normalizedChartOf(positive.cast),id,'COMPUTED'),null,id);
+});
+
+test('the release artifact is checked through decoded tokens: the seven units are withheld and the four blocked units can never be candidates', () => {
+    assert.deepEqual(validateQuanLocCohort(valid()),[]);
+    assert.deepEqual(BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
+    const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
+    const flip=id=>x=>{x.artifact.candidates.find(c=>c.candidateId===tokenOf(id)).publication='released';};
+    has(mutated(flip('P2:tu_vi:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
+    has(mutated(flip('P2:thai_duong:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
+    has(mutated(x=>{x.artifact.candidates=x.artifact.candidates.filter(c=>c.candidateId!==tokenOf('P2:that_sat:quan_loc:2'));}),'ARTIFACT_UNIT_MISSING');
+    has(mutated(x=>{x.artifact.candidates[0].candidateId='v3u-!!';}),'ARTIFACT_TOKEN');
 });

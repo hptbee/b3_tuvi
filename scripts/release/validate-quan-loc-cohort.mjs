@@ -5,12 +5,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {digestOf,EDITORIAL_FIELDS,QUAN_LOC_BATCH1_UNIT_IDS,unitIdOf} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 
 export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const COHORT_ID='quan-loc-batch1-cohort';
 export const COHORT_PATH='docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json';
+export const ARTIFACT_PATH='backend/src/knowledge/v3Release/v3-release.v1.json';
+// Four units failed the source/domain review: exclusion:null silently takes the alternative of conventions CO-1, EX-1 and R-GRADE
+// that the project has not adopted. They stay registered WITHHELD and must never become release candidates.
+export const BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
 export const PACKET_PATH='docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json';
 // Other authored editorial text this cohort must not copy sentences from.
 export const OTHER_COHORTS=Object.freeze(['docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',
@@ -26,7 +30,7 @@ const sentences=t=>String(t).split(/(?<=[.;])\s+/u).map(s=>s.trim()).filter(s=>s
 const strings=v=>typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(strings):v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 
 /** @returns string[] problem codes (empty when valid). */
-export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,others=[]}){
+export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,others=[],artifact}){
  const problems=[],bad=(code,detail='')=>problems.push(detail?`${code}:${detail}`:code);
  if(cohort?.schema!=='b3.v3-wave-editorial-candidates/1'||cohort.cohortId!==COHORT_ID)bad('COHORT_IDENTITY');
  if(cohort?.author?.registeredEditorialReview!==false||cohort.author?.kind!=='ai-agent')bad('AUTHOR_CLAIM');
@@ -40,6 +44,17 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
   if(s.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){
    if(s.startLine!==s.endLine||sourceLines[s.startLine-1]!==s.original||sha256Hex(s.original)!==s.sha256||s.sourceAuthentication!=='UNRESOLVED'||s.rights!=='UNRESOLVED')bad('SOURCE_SPAN',s.id);
   }else if(s.hashMethod!=='FULL_FILE_BYTES'||!/^[0-9a-f]{64}$/u.test(s.sha256))bad('SOURCE_METHOD',s.id);
+ }
+ // The release artifact stores base64url tokens (v3u-...), so a plain-text search for a unit id can never match. Decode every token.
+ if(artifact!==undefined){
+  const decoded=new Map();
+  for(const c of artifact?.candidates??[]){try{decoded.set(unitIdOf(c.candidateId),c);}catch{bad('ARTIFACT_TOKEN',String(c?.candidateId));}}
+  for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
+   const c=decoded.get(id);
+   if(!c)bad('ARTIFACT_UNIT_MISSING',id);
+   else if(c.publication!=='withheld')bad(BLOCKED_UNIT_IDS.includes(id)?'BLOCKED_UNIT_NOT_WITHHELD':'UNIT_IN_RELEASE_ARTIFACT',id);
+  }
+  for(const id of decoded.keys())if(/^P2:[a-z_]+:quan_loc:d+$/u.test(id)&&packet?.units?.some(u=>u.unitId===id)&&!QUAN_LOC_BATCH1_UNIT_IDS.includes(id))bad('ARTIFACT_FOREIGN_UNIT',id);
  }
  const known=new Set(others.flatMap(strings).flatMap(sentences));
  for(const c of cohort?.candidates??[]){
@@ -79,7 +94,7 @@ export function validateQuanLocCohort({cohort,packet,packetSha256,sourceLines,ot
 export function loadInputs(root=ROOT){
  const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
  const cohort=JSON.parse(lf(COHORT_PATH)),packetText=lf(PACKET_PATH),source=cohort.sources.find(s=>s.id.startsWith('J2-'));
- return {cohort,packet:JSON.parse(packetText),packetSha256:sha256Hex(packetText),sourceLines:lf(source.path).split('\n'),others:OTHER_COHORTS.map(p=>JSON.parse(lf(p)))};
+ return {cohort,artifact:JSON.parse(lf(ARTIFACT_PATH)),packet:JSON.parse(packetText),packetSha256:sha256Hex(packetText),sourceLines:lf(source.path).split('\n'),others:OTHER_COHORTS.map(p=>JSON.parse(lf(p)))};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  const problems=validateQuanLocCohort(loadInputs());
