@@ -143,6 +143,33 @@ In summary, CONTESTED charts are never served:
 
 The uncertain calendar case 1967-07-07 h18 is `not_evaluable` and never reaches the executor. Responses carry no `P2M3:`/`M3:` id, digest, reviewer, model or path.
 
+## Verification (local, 2026-11-05; not hosted CI)
+
+All commands were run from the repository root on this branch, based on `main` `6cbc5404`. Main has not moved since.
+
+| Check | Result |
+| --- | --- |
+| `node backend/scripts/buildV3Release.mjs --check` | exit 0: 28 released, 2 withheld (`AI_NO_DECISION`) |
+| `node scripts/release/check-star-ledger.mjs` | PASS, base `6cbc5404` |
+| Tử Vi and Thiên Phủ editorial validators, plus their tests | OK; tests 2/2 + 2/2 |
+| Ledger v10: `build-ledger.mjs --check`, `validate-ledger.mjs`, `node --test validate-ledger.test.mjs` | exit 0; OK; 10/10 |
+| `RESEARCH_CI_BASE=6cbc5404cce16790d04871e99fcc88aff20505f3 node scripts/research/validate-research.mjs` | 0 problems, 2 packet checks, base-anchored |
+| `node scripts/research/freeze-research.mjs --check` | 0 would-add, 0 changed, 0 blob mismatches. Ledger v10 adds 8 entries; no existing entry changed |
+| `node --test backend/test/v3WaveRelease.integration.test.mjs` | 14/14 |
+| Every registered backend file (canonical `runTests.mjs` registry, 4 workers, serial files last, continuing past failures) | 289/304 PASS |
+| `npx vitest run` (frontend) | 73 files, 1243 tests PASS, including `ChartReadings.http.integration` 47/47 |
+| `npm run lint` / `npm run build` (frontend) | exit 0; the built JS holds no unit id, digest, session or agent id (`P2M3:` and `ai-reviews` occur only inside the privacy-filter regex) |
+| `node scripts/check-doc-links.mjs`; `git diff --check` | PASS |
+| Docker, browser E2E, hosted CI | NOT_RUN. HTTP and component coverage is used because no browser-only risk was identified. No image or deployment claim is made |
+
+**The 15 backend failures are not caused by this change.** Each fails on an untouched `main` `6cbc5404` checkout with the same failing subtest and the same assertion output, after the same LF normalisation and `npm ci`:
+- `knowledgeProjectionTrust`, `knowledgeProjectionV2`, `knowledgeProjectionV2Supporting`, `conditionalFoundation.integration`, `knowledgeProjectOperations.integration` and `fixtureClasses`: fixture `git commit` calls hit this machine's global commit signing (key passphrase).
+- `p2TravelCohortPreparation`: a POSIX file mode, 0600, is asserted on Windows.
+- `supportingPairProposal`: symlink and hardlink handling on Windows.
+- `m2VuKhucFixtures`, `productChartReadings` (synthetic approval of all records), `unifiedEvidence` and `unifiedEvidenceV2` (Rule E literals), `unifiedEvidenceV2Regression` (Wave2f checkpoint), `v3PublicGateway` (image allowlist misses `DR-B19D19-LAYER.final-disposition.md`) and `backendHardening` (static import guard): these fail identically on `main`.
+
+A Windows checkout with `core.autocrlf=true` writes CRLF working copies. Full-file-byte source pins then fail until the working copies are rewritten as LF. This produces no Git diff.
+
 ## Research packets
 
 - New [ledger v10](../knowledge/research/v3-p2-cell-coverage-ledger-v10/README.md): the same builder as v9, with blob-bound pins against this release artifact. v8 (unmerged WIP snapshot) and v9 (withheld state) are unchanged.
