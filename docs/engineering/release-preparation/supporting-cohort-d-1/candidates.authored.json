@@ -1,0 +1,579 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thieu_duong",
+    "tue_pha",
+    "dieu_khach"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "D_TUE_PHA": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+      "startLine": 1,
+      "endLine": 3,
+      "fileLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+      "lfSha256": "3b359f4e64f6a088d46bde73f64b2b997c749290e5ac546eb9b25337079e4116",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "web_pdf_parsed_text_capture",
+      "pdfPage1Based": 48,
+      "section": "3.62",
+      "webParserLineMap": [
+        1465,
+        1466,
+        1467
+      ]
+    },
+    "D_DIEU_KHACH": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "fileLfSha256": "40b60d74176b1a47219a7092a5b85cf6007d63576f19dfb3bd2d2dc634caeeeb",
+      "lfSha256": "d624f26eb3047e97715e2f6a7def56788036fd1e3f97fb82d482f1acd8007364",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "web_pdf_parsed_text_capture",
+      "pdfPage1Based": 48,
+      "section": "3.64",
+      "webParserLineMap": [
+        1473,
+        1474,
+        1475,
+        1476,
+        1477
+      ]
+    },
+    "D_NATAL_RING": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+      "startLine": 1,
+      "endLine": 6,
+      "fileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8",
+      "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "retained_working_edition"
+    },
+    "D_THIEU_DUONG": {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt",
+      "startLine": 1,
+      "endLine": 1,
+      "fileLfSha256": "f532773389f27d16b81400dbd412281f461bb9b3572dd7a7107ed660dd117b11",
+      "lfSha256": "939714fb64705ee10949978ba4d4740929c23bfabc2a9de08cfcf40d5a7d27ee",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN_SINGLE_WITNESS",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfBytesIndependentlyRehashedThisSession": false,
+      "imageVerification": "NOT_PERFORMED_THIS_SESSION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "witnessKind": "web_pdf_parsed_text_capture",
+      "pdfPage1Based": 47,
+      "section": "3.59",
+      "webParserLineMap": [
+        1447
+      ],
+      "captureScope": "FIRST_COMPLETE_SENTENCE_ONLY_OF_PARSER_LINE",
+      "excludedFollowingText": "Second-sun comparison and shared/Khoa clauses are not part of this bounded retained sentence."
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-cohort-d.thieu_duong",
+      "starId": "thieu_duong",
+      "nameVi": "Thiếu Dương",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "CATALOG_VI_NAME_AND_NATAL_RING_POSITION",
+        "note": "Not Thái Dương, not an annual 太陽 alias; only original Vietnamese subject is asserted.",
+        "evidence": [
+          {
+            "source": "D_THIEU_DUONG",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "939714fb64705ee10949978ba4d4740929c23bfabc2a9de08cfcf40d5a7d27ee"
+          },
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {},
+      "sourceDefinition": {
+        "scope": "BOUNDED_INDIVIDUAL_CONDITIONAL_CLAUSE",
+        "evidence": [
+          {
+            "source": "D_THIEU_DUONG",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "939714fb64705ee10949978ba4d4740929c23bfabc2a9de08cfcf40d5a7d27ee"
+          }
+        ]
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "anchor": "BIRTH_YEAR_BRANCH_THAI_TUE",
+        "offset": 1,
+        "direction": "FORWARD_BOTH_SEXES",
+        "evidence": [
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "favourable_with_bright_nhat_same_palace",
+          "labelVi": "Tốt đẹp khi gặp Nhật sáng sủa cùng cung theo nguồn",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "D_THIEU_DUONG",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "939714fb64705ee10949978ba4d4740929c23bfabc2a9de08cfcf40d5a7d27ee"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "nhat_bright_same_palace",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Nhật"
+          ],
+          "requirements": [
+            "SOURCE_NHAT_BRIGHT",
+            "SAME_PALACE"
+          ],
+          "sourceRequiresBoth": true,
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "D_THIEU_DUONG",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "939714fb64705ee10949978ba4d4740929c23bfabc2a9de08cfcf40d5a7d27ee"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "SHARED_THIEU_CORE_NOT_INDIVIDUALLY_ALLOCATED",
+          "sourceSection": "3.59",
+          "webParserLinesInclusive": [
+            1444,
+            1446
+          ],
+          "execution": "NONE"
+        },
+        {
+          "kind": "SOURCE_DISJUNCTIVE_KHOA_CLAUSE_CAPTURE_PENDING",
+          "sourceSection": "3.59",
+          "webParserLinesInclusive": [
+            1449,
+            1451
+          ],
+          "execution": "NONE"
+        }
+      ],
+      "gaps": [
+        "ONLY_INDIVIDUALLY_NAMED_NHAT_CLAUSE_RETAINED",
+        "HAN_NAME_UNASSERTED",
+        "NO_BRIGHTNESS_PROFILE_ADOPTION",
+        "PDF_BYTES_NOT_REHASHED_THIS_CAPTURE",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bản Tân Biên có câu nêu riêng Thiếu Dương khi gặp Nhật sáng sủa ở cùng cung. Hồ sơ này chỉ giữ nghĩa có điều kiện đó, không nhận toàn bộ lời chung của mục Thiếu Dương–Thiếu Âm.",
+        "favourableVi": "Trong đúng trường hợp Nhật sáng sủa và đồng cung mà nguồn nêu, Thiếu Dương được luận là rực rỡ, tốt đẹp. Không bỏ một trong hai yêu cầu.",
+        "unfavourableVi": "Câu riêng này không nêu nghĩa bất lợi; không suy rằng thiếu điều kiện sẽ tự động có kết quả xấu.",
+        "conditionsVi": "Giữ cả yêu cầu Nhật sáng sủa và cùng cung. Chưa gắn một bảng độ sáng hoặc quy tắc nhận dạng để tự áp vào lá số; không đổi điều kiện này thành xung chiếu.",
+        "limitationsVi": [
+          "Đây là sao Thiếu Dương trong vòng natal theo chi năm sinh, không phải chính tinh Thái Dương hay biến thể lưu niên.",
+          "Câu riêng không chứng minh nghĩa chung của từng sao trong tiêu đề đôi; câu Khoa có chủ thể lựa chọn được lưu riêng, chưa đưa vào nghĩa này.",
+          "Không suy thêm ngũ hành, phân loại hoặc alias từ tên/màu sao. Bản số hóa chưa được xác thực lịch sử, đối chiếu ảnh trong lần thu này hoặc xác định quyền sử dụng."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-cohort-d.tue_pha",
+      "starId": "tue_pha",
+      "nameVi": "Tuế Phá",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "CATALOG_VI_NAME_AND_NATAL_RING_POSITION",
+        "note": "Vietnamese original entry and natal ring source; Han spelling/aliases unasserted.",
+        "evidence": [
+          {
+            "source": "D_TUE_PHA",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "78ea337626b73610ab8e3833487469e535014ab0b1b4030aadb85828e01223af"
+          },
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "D_TUE_PHA",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "78ea337626b73610ab8e3833487469e535014ab0b1b4030aadb85828e01223af"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "BOUNDED_INDIVIDUAL_GENERAL_CORE",
+        "evidence": [
+          {
+            "source": "D_TUE_PHA",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "3b359f4e64f6a088d46bde73f64b2b997c749290e5ac546eb9b25337079e4116"
+          }
+        ]
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "anchor": "BIRTH_YEAR_BRANCH_THAI_TUE",
+        "offset": 6,
+        "direction": "FORWARD_BOTH_SEXES",
+        "evidence": [
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "contrariness_dissipation",
+          "labelVi": "Ngang ngược, phá tán theo nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "D_TUE_PHA",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "aa1d72a75b1528656f7c7d2e0a5dd490cb266e7a898cab63f230890bfc1a3b8d"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "menh_than_dental_clause",
+          "kind": "SOURCE_PROSE_ONLY_CONTEXTUAL",
+          "sourceTokens": [
+            "Mệnh",
+            "Thân"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION",
+          "bodyNotFunctionalPalace": true,
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "D_TUE_PHA",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "cd6506cc6099f0c93bb3d35319267b755c1ddbf8f0e66f1134cd522db59d9ea0"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "PALACE_AND_BODY_DENTAL_CLAUSE_NOT_GENERAL_OR_DIAGNOSTIC",
+          "execution": "NONE",
+          "evidence": [
+            {
+              "source": "D_TUE_PHA",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "cd6506cc6099f0c93bb3d35319267b755c1ddbf8f0e66f1134cd522db59d9ea0"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "HAN_NAME_NOT_ATTESTED_IN_T1",
+        "SINGLE_WORKING_EDITION_FAMILY",
+        "PDF_BYTES_NOT_REHASHED_THIS_CAPTURE",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Trong mục riêng của Tử Vi Đẩu Số Tân Biên, Tuế Phá thuộc Hỏa và được luận theo nét bất lợi về tính ngang ngược, phá tán.",
+        "favourableVi": "Mục trích không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung khả năng cứu giải hay kết quả tốt.",
+        "unfavourableVi": "Nguồn gắn Tuế Phá với tính ngang ngược và sự phá tán. Giữ nguyên mặt bất lợi này, không suy thành một tổn thất có mức độ hoặc sự kiện chắc chắn.",
+        "conditionsVi": "Nguồn còn có câu về răng xấu, hay đau khi Tuế Phá tọa thủ tại vị trí Mệnh, Thân được nêu. Đây là lời luận có bối cảnh riêng, không phải nghĩa chung vô điều kiện, chẩn đoán hay dự báo cá nhân. Chưa quy dấu phẩy thành AND/OR và không đồng nhất Thân với một cung chức năng độc lập.",
+        "limitationsVi": [
+          "Chỉ thuộc phạm vi bản Tân Biên và sao natal theo chi năm sinh; không chuyển sang Tuế Phá lưu niên.",
+          "Không suy phân loại cát/sát, độ sáng, hóa khí hoặc ngũ hành từ màu giao diện; Hỏa là thuộc tính nguồn nêu.",
+          "Bản chép số hóa chưa được xác thực lịch sử hoặc đối chiếu ảnh trong lần thu này; quyền và editorial review còn chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-cohort-d.dieu_khach",
+      "starId": "dieu_khach",
+      "nameVi": "Điếu Khách",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "CATALOG_VI_NAME_AND_NATAL_RING_POSITION",
+        "note": "Vietnamese original entry and natal ring source; Han spelling/aliases unasserted.",
+        "evidence": [
+          {
+            "source": "D_DIEU_KHACH",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "52f9c219fe0fed14f936f20eafbd6102528033ec1c904e073b29af3eef61f39a"
+          },
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "D_DIEU_KHACH",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "52f9c219fe0fed14f936f20eafbd6102528033ec1c904e073b29af3eef61f39a"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "BOUNDED_INDIVIDUAL_GENERAL_CORE",
+        "evidence": [
+          {
+            "source": "D_DIEU_KHACH",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "d624f26eb3047e97715e2f6a7def56788036fd1e3f97fb82d482f1acd8007364"
+          }
+        ]
+      },
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_TANBIEN",
+        "yearDriver": "BIRTH_YEAR_BRANCH",
+        "anchor": "BIRTH_YEAR_BRANCH_THAI_TUE",
+        "offset": 10,
+        "direction": "FORWARD_BOTH_SEXES",
+        "evidence": [
+          {
+            "source": "D_NATAL_RING",
+            "startLine": 1,
+            "endLine": 6,
+            "lfSha256": "2f0d5aad1f8d1dadb6f6ee382f0b2fa25fe2ca0a865e213f9095001bd5eff336"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "adverse_character_health_misfortune",
+          "labelVi": "Lời luận bất lợi về tính cách, đau yếu và tai họa",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "D_DIEU_KHACH",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "63e03cdbded599aea3925e840f6abeb1c84a377ba2f7e5606aa77456515868a8"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "tang_hinh_text_uncertainty",
+          "kind": "SOURCE_PROSE_ONLY",
+          "sourceTokens": [
+            "Tang",
+            "Hình"
+          ],
+          "connective": "UNRESOLVED_SOURCE_PUNCTUATION",
+          "meaning": "UNRESOLVED_TEXTUAL_NEGATION",
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "D_DIEU_KHACH",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "7e6932e43c48cd702d02857009f26afcadbfecfcb581404c39015ff74bcb3bf9"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "key": "khong_su_chang_lanh",
+          "kind": "SOURCE_READING_UNCERTAINTY",
+          "affects": [],
+          "note": "The retained tail literally contains không sự chẳng lành; neither silently emend to những nor assert a favourable negation. Only the unambiguous general core is paraphrased as a meaning.",
+          "evidence": [
+            {
+              "source": "D_DIEU_KHACH",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "7e6932e43c48cd702d02857009f26afcadbfecfcb581404c39015ff74bcb3bf9"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "DISPUTED_TANG_HINH_CONDITION_NOT_EXECUTABLE",
+          "execution": "NONE",
+          "evidence": [
+            {
+              "source": "D_DIEU_KHACH",
+              "startLine": 4,
+              "endLine": 5,
+              "lfSha256": "7e6932e43c48cd702d02857009f26afcadbfecfcb581404c39015ff74bcb3bf9"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "HAN_NAME_NOT_ATTESTED_IN_T1",
+        "SINGLE_WORKING_EDITION_FAMILY",
+        "PDF_BYTES_NOT_REHASHED_THIS_CAPTURE",
+        "IMAGE_VERIFICATION_NOT_PERFORMED",
+        "SOURCE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Mục Điếu Khách trong Tử Vi Đẩu Số Tân Biên nêu thuộc Hỏa, với những lời luận bất lợi về tính cách và tai họa; một câu phối sao còn có chữ nghĩa chưa rõ.",
+        "favourableVi": "Phần nghĩa riêng được giữ không có lời thuận rõ ràng; không suy lợi ích từ tên sao hoặc câu phủ định đang có vấn đề.",
+        "unfavourableVi": "Nguồn nêu tính khinh người, khoe khoang, lời nói thiếu thận trọng và ham chơi; đồng thời gắn với bệnh tật, đau yếu, tai nạn và tang thương theo quan niệm truyền thống. Không chuyển các lời này thành sự kiện chắc chắn của một cá nhân.",
+        "conditionsVi": "Câu gặp Tang, Hình còn giữ cụm phủ định bất thường trong bản đọc, rồi liệt kê tai nạn xe cộ, ngã, bệnh tật và tang thương. Chưa đủ căn cứ xác định đúng cách khẳng định hay phủ định của câu; không tự sửa chữ, không áp điều kiện này như một quy tắc.",
+        "disputesVi": "Cụm không sự chẳng lành được giữ như vấn đề văn bản. Chưa có đối chiếu ảnh hoặc chứng cứ để đổi thành một câu thuận, một câu bất lợi chắc chắn hay một từ khác.",
+        "limitationsVi": [
+          "Chỉ diễn đạt phần nghĩa chung có câu chữ rõ; điều kiện Tang/Hình được ghi nhận cùng vấn đề văn bản, chưa được giải nghĩa để áp vào lá số.",
+          "Điếu Khách ở đây là sao của vòng natal Thái Tuế theo năm sinh, không phải biến thể lưu niên hay suy luận từ tên gọi.",
+          "Nguồn là một họ bản làm việc; xác thực lịch sử, quyền sử dụng và review editorial vẫn chưa được hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-agent2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-cohort-d.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ]
+}

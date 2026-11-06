@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -25,5 +25,31 @@ export const SUPPORTING_TRU_THO_SOURCES = Object.freeze({
     THIEN_TRU:'docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tru.txt',
     THIEN_THO:'docs/engineering/release-preparation/supporting-tru-tho-1/evidence/thien_tho.txt'
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...PRIOR_SUPPORTING_ADDITION_FILES,
+const THROUGH_TRU_THO_FILES = Object.freeze([...PRIOR_SUPPORTING_ADDITION_FILES,
     SUPPORTING_TRU_THO_PATH,...Object.values(SUPPORTING_TRU_THO_SOURCES)]);
+
+// Only the source-ready natal Đại Hao record is registered from this proposal.
+export const SUPPORTING_DAI_HAO_PATH = 'docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json';
+export const SUPPORTING_DAI_HAO_SHA256 = 'd5418d10a0c1aec880e535c09fab170c415f3d84e2bb1228db35e2ddc78116fb';
+export const SUPPORTING_DAI_HAO_SOURCES = Object.freeze({
+    'Q-HAO':'docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt',
+    'T1-BAC':'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt'
+});
+const THROUGH_DAI_HAO_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);
+
+// Cohort C: explicit two-record source-ready registry; eight shared-source siblings stay out.
+export const SUPPORTING_COHORT_C = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json',
+    sha256:'12173a4bf0be1a1550187b36551a9038ec9155cf06f98b817357ce5b90ef7ad3',
+    ids:Object.freeze(['duong_phu','hoa_cai']),
+    prefix:'proposal.supporting-cohort-c.',
+    sources:Object.freeze({"C_DUONG": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/duong-phu.txt", "C_HOA": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/hoa-cai-core.txt", "C_PLACE_DUONG": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt", "C_PLACE_HOA": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-hoa-cai.txt"})
+});
+// Cohort D: bounded individually attributable clauses; other seven identities are not registered here.
+export const SUPPORTING_COHORT_D = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json',
+    sha256:'3b371e3bf3129d02090b6f56f670ae242824973d09ebecd85db65acde8fdef83',
+    ids:Object.freeze(['thieu_duong','tue_pha','dieu_khach']),
+    sources:Object.freeze({"D_TUE_PHA": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt", "D_DIEU_KHACH": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt", "D_NATAL_RING": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt", "D_THIEU_DUONG": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt"})
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources)])]);

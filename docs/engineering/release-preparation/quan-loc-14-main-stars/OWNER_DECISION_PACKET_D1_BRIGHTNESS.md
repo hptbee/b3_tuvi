@@ -77,3 +77,10 @@ Method: read the committed profile files in `backend/src/data/brightness-profile
 - This branch is 28 commits behind `origin/main`. Sections 3 and the matrix still say D-8a is open. On main, the owner adopted **D-8a (M3-DFR-D8A/1, statements S1 and S2)** on 2026-11-05 (`docs/planning/adoption/M3-D8A.adoption.json`). I have not read S1/S2 or re-evaluated any Quan Lộc unit under it; treat every "needs D-8a" cell in this packet and the matrix as stale until that is done.
 - D-1 itself is still only a proposal (`M3-D1-D6.adoption.proposed.json`, status not adopted; the draft recommends the W2 same-profile binding, i.e. D1-B in this packet, with the reviewer prerequisite R6 for the W2 profile approval).
 - D-8 (CO-1/EX-1) and D-3 are still `PROPOSED_NOT_ADOPTED` in the files I saw.
+
+## 9. Re-evaluation after merging main (2026-11-06)
+
+- Merged `origin/main` (5c30b488) into this branch. Conflicts were in the release artifact and three fixtures; the artifact was regenerated with `buildV3Release.mjs --write`.
+- **What D-8a is.** `MDC-D8A/1` is the SCOPE-1 decision (does an opening clause apply when another main star co-hosts the palace). Adopted statements S1 and S2: on a solo-host chart SCOPE-1 is non-decisive; on a co-hosted chart it stays UNRESOLVED.
+- **Effect on Quan Lộc.** The matrix and this packet used "D-8/D-8a" for the EX-1 tail attachment and CO-1, which belong to D-8 (not adopted), not to D-8a. The Quan Lộc P2 units are already co-host clauses, so SCOPE-1 does not unblock them. I found no Quan Lộc unit whose remaining blocker is D-8a alone. The "D-8a" wording in the matrix is a mislabel for D-8 (EX-1/CO-1) and should be read that way.
+- **Consequence of the merge.** Main released `M3:menh:thien_dong:04a`. My `V3_PUBLIC_RIGHTS_WORDING` gate withholds it again because its public text states the rights status (OD-REL-03). Released count on this branch is therefore 29, not main's 30, until 04a's wording is fixed by the Mệnh session. The owner should decide before merge whether to keep the gate (recommended) or fix 04a first.

@@ -30,14 +30,17 @@ test('successor cannot change semantics, peers, unrelated blockers, evidence sha
   s=>s.units[0].status.rights='CLEARED',s=>s.units[0].nodes=[],s=>s.extra=true];
  for(const mutate of mutations){const changed=structuredClone(successor);mutate(changed);assert.throws(()=>applyWave2UnitSuccessors([original],changed));}
 });
-test('canonical release withholds the new digest without an eligible independent editorial decision',()=>{
+test('canonical release serves the revised digest only after a recorded rejection and a fresh independent approval',()=>{
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
- // 30 since #373 (P2:that_sat:thien_di:5), 37 with the seven withheld Quan Lộc batch-1 records; the released set follows the committed fixture.
+ // 30 on main (incl. #373 that_sat:thien_di:5), 37 with the seven withheld Quan Lộc batch-1 records; the released set follows the committed fixture.
  assert.equal(artifact.candidates.length,37);
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
- assert.deepEqual(target,{candidateId:target.candidateId,publication:'withheld'});
- const result=evaluation.records.find(r=>r.starId===target.candidateId);
- assert.deepEqual(result.reasons,['AI_NO_DECISION']);
+ assert.equal(target.publication,'withheld'); // main released it; the V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withholds it until its public wording is fixed
+ assert.equal(target.contentDigest,'ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b');
+ assert.deepEqual(evaluation.records.find(r=>r.starId===target.candidateId).reasons,['V3_PUBLIC_RIGHTS_WORDING']);
+ const ledger=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===target.candidateId);
+ assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.profileId,d.reviewedDigest.slice(0,12)]),
+  [['rejected','claude-opus-editorial','231e8db46fc2'],['approved','claude-opus-editorial','ffd4ac612b20']]);
  assert.deepEqual(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId),[...V3_COMMITTED_RELEASED]);
 });

@@ -1,0 +1,41 @@
+{
+  "schema": "b3.supporting-source-capture/1",
+  "baseMain": "2118c710",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "captureMethod": "WEB_PDF_PARSED_TEXT_LF_NO_TYPO_CORRECTION",
+  "observedDate": "2026-11-05",
+  "parsedPages": 277,
+  "parsedLines": 9861,
+  "fullPdfBytesRehashed": false,
+  "imageVerification": "NOT_PERFORMED",
+  "historicalPdfSha256MetadataOnly": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "excerpts": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/duong-phu.txt",
+      "captureLfSha256": "f14541a19f7dc567f6b148bbf0bb72594aca89ac4a1f61e1a848fc9be2a274b7",
+      "sourcePage": 44,
+      "sourceSection": "3.40",
+      "sourceLineMap": [
+        1349,
+        1350,
+        1351,
+        1352
+      ]
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-cohort-c-1/evidence/hoa-cai-core.txt",
+      "captureLfSha256": "763fdc564a59c6c459bdea4fdbb1adb2f79d84fcf409bea97699112e38fcbced",
+      "sourcePage": 45,
+      "sourceSection": "3.44",
+      "sourceLineMap": [
+        1362,
+        1363,
+        1364,
+        1367
+      ]
+    }
+  ],
+  "notice": "Hashes bind retained text captures, not unacquired PDF bytes or authenticated original print. Hoa Cái capture explicitly omits the source-defined formation/Mệnh clauses; their locators and limitations are preserved separately, not reinterpreted."
+}

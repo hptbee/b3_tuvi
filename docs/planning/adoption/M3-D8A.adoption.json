@@ -1,0 +1,27 @@
+{
+  "id": "M3-D8A.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "docs/planning/m3-domain-decisions.v1.json",
+    "specSha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a",
+    "decisionId": "M3-DFR-D8A/1",
+    "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D8A.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1",
+    "S2"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "2026-11-05T14:56:30Z",
+  "reviewedCommit": "7957930652239e5a18b902e44f3afea771c46c8d",
+  "ownerStatement": {
+    "kind": "owner-written-decision",
+    "text": "ADOPT M3-DFR-D8A/1 at 7957930652239e5a18b902e44f3afea771c46c8d: S1, S2."
+  },
+  "answers": {}
+}

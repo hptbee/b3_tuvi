@@ -1,5 +1,5 @@
 /* global Buffer */
-// Actual mounted backend and strict public client. The preparation is not a publication grant.
+// Actual mounted backend and strict public client. 04a is released only on its own reviewed digest; the Dậu/Canh Q&A context is never published.
 import {beforeAll,afterAll,afterEach,it,expect,vi} from 'vitest';
 import {cleanup,render,screen,within} from '@testing-library/react';
 import {fork} from 'node:child_process';
@@ -9,6 +9,7 @@ import {readFileSync} from 'node:fs';
 import ChartReadings from './ChartReadings';
 import {loadChartReadings} from '../tuvi/useChartReadings';
 import {API_BASE} from '../apiBase';
+const released04a=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8')).candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
 const fixture=JSON.parse(readFileSync(new NodeURL('../../../backend/test/fixtures/b19d19-real-casts.json',import.meta.url),'utf8'));
 let child,host;
 const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
@@ -25,7 +26,7 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it.each(fixture.cases)('B19D19 stays unpublished through HTTP/client/React: $id',async f=>{
+it.each(fixture.cases)('B19D19: only the reviewed Hợi/Canh prose reading is published through HTTP/client/React: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json(),menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
@@ -35,10 +36,17 @@ it.each(fixture.cases)('B19D19 stays unpublished through HTTP/client/React: $id'
  });
  const resource=await loadChartReadings(f.input);expect(resource.status).toBe('available');
  expect(calls).toEqual([`${API_BASE}/api/released-interpretations/v3/chart`]);
- expect(body.palaces.flatMap(p=>p.readings).some(r=>r.selection.starId==='thien_dong')).toBe(false);
+ const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.availability==='released');
  render(<ChartReadings resource={resource}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
- expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
- expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
+ if(f.proseNecessaryMatch){
+  expect(td).toHaveLength(1);
+  const region=within(panel).getByRole('region',{name:/Thiên Đồng tại cung Mệnh/});
+  for(const text of [...released04a.publicContent.paragraphs,released04a.publicContent.conditionVi,released04a.publicContent.attributionVi])expect(region.textContent).toContain(text);
+ }else{
+  expect(td).toHaveLength(0);
+  expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
+ }
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
 },15000);

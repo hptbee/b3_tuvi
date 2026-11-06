@@ -1,0 +1,132 @@
+{
+  "schema": "b3.supporting-private-source-locators/1",
+  "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "witnessKind": "WEB_PARSED_TEXT_LOCATORS_NOT_EXECUTABLE_RULES",
+  "records": [
+    {
+      "starId": "duong_phu",
+      "kind": "SOURCE_SAME_PALACE_CONDITION",
+      "section": "3.40",
+      "page": 44,
+      "parserLines": [
+        1352,
+        1352
+      ],
+      "sourceTokens": [
+        "Hổ"
+      ],
+      "relation": "đồng cung",
+      "polarity": "unfavourable",
+      "classification": "FUTURE_P2_OPERANDS_UNBOUND",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "hoa_cai",
+      "kind": "SOURCE_FORMATION_REFERENCE",
+      "section": "3.44",
+      "page": 45,
+      "parserLines": [
+        1365,
+        1366
+      ],
+      "sourceTokens": [
+        "Hổ",
+        "Long",
+        "Phượng",
+        "Tứ Linh"
+      ],
+      "relation": "SOURCE_GROUPING_NO_BOOLEAN_OR_GEOMETRY_INFERRED",
+      "polarity": "favourable",
+      "classification": "P3_DEFERRED",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "hoa_cai",
+      "kind": "SOURCE_RELATION_CONDITION",
+      "section": "3.44",
+      "page": 45,
+      "parserLines": [
+        1367,
+        1367
+      ],
+      "sourceTokens": [
+        "Mộc",
+        "Riêu"
+      ],
+      "relation": "hội hợp",
+      "polarity": "unfavourable",
+      "classification": "RELATION_AND_TOKEN_BINDINGS_UNRESOLVED",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "hoa_cai",
+      "kind": "SOURCE_PALACE_CLAUSE",
+      "section": "3.44",
+      "page": 45,
+      "parserLines": [
+        1368,
+        1368
+      ],
+      "sourceTokens": [
+        "Cái",
+        "Tấn"
+      ],
+      "palace": "menh",
+      "relation": "tọa thủ đồng cung",
+      "polarity": "favourable",
+      "classification": "FUTURE_P2_BLOCKED_UNRESOLVED_TAN_TOKEN",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "long_tri",
+      "kind": "SOURCE_PALACE_LOCATOR",
+      "section": "11.2.27",
+      "page": 187,
+      "parserLines": [
+        6605,
+        6609
+      ],
+      "palace": "tat_ach",
+      "classification": "FUTURE_P2_SOURCE_ONLY",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "hoa_cai",
+      "kind": "SOURCE_PALACE_LOCATOR",
+      "section": "11.2.37",
+      "page": 188,
+      "parserLines": [
+        6641,
+        6643
+      ],
+      "palace": "tat_ach",
+      "classification": "FUTURE_P2_SOURCE_ONLY",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "limits": "No 10x12 matrix, natal-to-temporal transfer, inferred composite, formation approval or public prediction. Missing operand bindings remain unresolved."
+}
