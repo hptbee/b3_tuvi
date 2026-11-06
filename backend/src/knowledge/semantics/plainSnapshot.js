@@ -43,7 +43,9 @@ export function snapshotData(value, limits = {}) {
         if (type !== 'object' || types.isProxy(v)) throw new Error('invalid');
         if (path !== null && path.has(v)) { truncated = true; return null; }
         const isArr = Array.isArray(v);
-        if (isArr ? Object.getPrototypeOf(v) !== Array.prototype : !isPlainRecord(v)) throw new Error('invalid');
+        // Non-null object and non-Proxy are already established above.
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) throw new Error('invalid');
         if (isArr && v.length > maxKeys) throw new Error('limit');
         const own = Reflect.ownKeys(v);
         const n = own.length;
