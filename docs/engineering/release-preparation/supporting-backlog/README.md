@@ -32,3 +32,11 @@ npm run docs:links
 ```
 
 The deterministic check reconstructs the matrix, verifies exact catalog partitions, canonical/artifact ID agreement, runtime withholding and all recorded file hashes, then rejects any stale matrix bytes. `--write` explicitly refreshes the snapshot after inspecting upstream changes. Its PASS means repository inventory consistency only. Source authentication, rights, source-profile adoption and exact-current editorial approval remain separate. No browser, full backend suite, hosted CI or deployment claim is made for this documentation-only inventory.
+
+On a branch with additive registration, keep this historical main snapshot unchanged and check the branch separately:
+
+```sh
+node docs/engineering/release-preparation/supporting-backlog/build.mjs --overlay docs/engineering/release-preparation/supporting-five-canonical/intake.json
+```
+
+That intake exists on the separate three-star registration branch. The explicit overlay verifies the pinned historical matrix, unchanged catalog identities, all 21 baseline content digests, current composed canonical IDs, exact added IDs and intake content/source/editorial bindings. Both the actual artifact and runtime must still withhold every record. Output distinguishes `baselineCanonical:21` from `branchCanonical:24` when Hình/Diêu/Hỷ are added; it makes no merged-main claim. Overlay mode never rewrites the matrix and does not verify unrelated baseline file hashes against changed branch files. Without additions, `--overlay` alone checks the baseline identities and actual withholding. A publication or revision to an existing baseline digest requires a separate reviewed protocol rather than this additive overlay. The original command remains the strict baseline reconstruction check.

@@ -7,6 +7,11 @@ import { listCatalogStars } from '../../../../backend/src/engine/starCatalog.js'
 import { CANONICAL_SUPPORTING_STAR_IDS } from '../../../../backend/src/knowledge/stars/supportingStarContent.js';
 import { defaultSupportingStarRelease } from '../../../../backend/src/knowledge/stars/supportingStarRelease.js';
 
+if (process.argv.includes('--overlay')) {
+  await import('./overlay.mjs');
+  process.exit(0);
+}
+
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const target = fileURLToPath(new URL('matrix.generated.json', import.meta.url));
 const prep = 'docs/engineering/release-preparation/';
