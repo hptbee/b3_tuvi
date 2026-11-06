@@ -1,0 +1,318 @@
+{
+  "schema": "b3.p2-quan-loc-r2-witness-verification/1",
+  "publication": "WITHHELD",
+  "releasePermission": "NONE",
+  "evidenceClass": "ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN",
+  "witnessInputsSha256": "225797e55afc0178d5213ccb1cb9a467c9b0f844f585435bd5e02d70560c1663",
+  "registryUnits": [
+    "P2:that_sat:quan_loc:1",
+    "P2:that_sat:quan_loc:2 (successor of f6c323a62eb8)",
+    "P2:liem_trinh:quan_loc:1",
+    "P2:liem_trinh:quan_loc:2",
+    "P2:thai_am:quan_loc:1",
+    "P2:thai_duong:quan_loc:1",
+    "P2:tu_vi:quan_loc:1"
+  ],
+  "counts": {
+    "cases": 14,
+    "failures": 0
+  },
+  "observations": [
+    {
+      "id": "P2:that_sat:quan_loc:2#positive_a",
+      "expected": "APPLIES",
+      "actual": "APPLIES",
+      "conventions": [],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#positive_b",
+      "expected": "APPLIES",
+      "actual": "APPLIES",
+      "conventions": [],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#excluded_hoa_tinh",
+      "expected": "EXCLUDED",
+      "actual": "EXCLUDED",
+      "conventions": [
+        "CO-1"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#excluded_minor_malefic",
+      "expected": "EXCLUDED",
+      "actual": "EXCLUDED",
+      "conventions": [
+        "CO-1"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#unresolved_kinh_duong",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "conventions": [
+        "CO-1",
+        "R-GRADE"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "unresolved": [
+        "exclusion:$.items[3].items[1]"
+      ],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#unresolved_linh_tinh",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "conventions": [
+        "CO-1",
+        "R-GRADE"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "unresolved": [
+        "exclusion:$.items[5].items[1]"
+      ],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#unresolved_da_la",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "conventions": [
+        "CO-1"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "R-GRADE"
+      ],
+      "unresolved": [
+        "exclusion:$.items[4].items[1]"
+      ],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#unresolved_huu_bat",
+      "expected": "UNRESOLVED",
+      "actual": "UNRESOLVED",
+      "conventions": [
+        "CO-1",
+        "R-GRADE"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "unresolved": [
+        "exclusion:$.items[2].items[1]"
+      ],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#under_convention_opposite",
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "actual": "APPLIES_UNDER_CONVENTION",
+      "conventions": [
+        "B3-ADJ-v1-016"
+      ],
+      "nonDecisiveConventions": [
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#negative_host_only",
+      "expected": "DOES_NOT_APPLY",
+      "actual": "DOES_NOT_APPLY",
+      "conventions": [],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "DOES_NOT_APPLY"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#negative_cohost_opposite",
+      "expected": "DOES_NOT_APPLY",
+      "actual": "DOES_NOT_APPLY",
+      "conventions": [],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "DOES_NOT_APPLY"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#negative_host_absent",
+      "expected": "DOES_NOT_APPLY",
+      "actual": "DOES_NOT_APPLY",
+      "conventions": [],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "CO-1",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "DOES_NOT_APPLY"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#former_positive_b",
+      "expected": "EXCLUDED",
+      "actual": "EXCLUDED",
+      "conventions": [
+        "CO-1"
+      ],
+      "nonDecisiveConventions": [
+        "B3-ADJ-v1-016",
+        "R-GRADE"
+      ],
+      "unresolved": [],
+      "peers": [
+        {
+          "unitId": "P2:liem_trinh:quan_loc:2",
+          "peerEffect": "SHOWN_TOGETHER",
+          "live": false,
+          "result": "APPLIES"
+        }
+      ],
+      "cellDisputes": []
+    },
+    {
+      "id": "P2:that_sat:quan_loc:2#uncertain",
+      "expected": "NOT_EVALUABLE",
+      "calendarCertainty": "BOUNDARY_UNCERTAIN",
+      "state": "not_evaluable"
+    }
+  ],
+  "limitation": "Verified against the existing execution contract on engine casts: not source authentication, an independent golden placement table, editorial approval or release."
+}

@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
+import { quanLocR2Family } from './quanLocSuccessors.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -52,7 +53,10 @@ const fail = code => { throw Error(code); };
 function checkedContext(input) {
     const c = snap(input), { raw, source } = c;
     const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null;
-    const family3=raw&&!family?quanLocFamily(raw.unitId):null, registration=family??family3??{...pins,packetRef};
+    // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
+    // so the batch-1 bytes still resolve to the batch-1 registration.
+    const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
+    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, registration=family??family3??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
@@ -63,7 +67,7 @@ function checkedContext(input) {
     if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
     if(family3 && (raw.palace!=='quan_loc' || !family3.stars.includes(raw.starId)))fail('QUAN_LOC_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family.
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:0};
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:0,quanLocR2:!!familyR2};
 }
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
@@ -84,7 +88,8 @@ function compile(c) {
         if (matches.length !== 1 || matches[0].op !== node.op) fail('INVALID_NODE_MAPPING');
         const record = matches[0]; visited.add(`${side}:${path}`);
         if ([...record.conventions, ...(record.withinConventions ?? [])].some(id => !known.has(id))) fail('UNKNOWN_CONVENTION');
-        let exclusionLines=c.wave1&&side==='exclusion'?(r.exclusionSourceLines??r.exclusionRule?.included??[]):[];
+        // A Quan Lộc r2 successor cites the supporting-star entries its CO-1 exclusion arms come from (one locator per line).
+        let exclusionLines=(c.wave1||c.quanLocR2)&&side==='exclusion'?(r.exclusionSourceLines??r.exclusionRule?.included??[]):[];
         // Wave2 catalogs list several arms per source line; evidence is one locator per distinct line.
         if(c.wave===2)exclusionLines=exclusionLines.filter((ref,i,all)=>all.findIndex(x=>x.line===ref.line)===i);
         const evidence=exclusionLines.length?exclusionLines.map(ref=>{
