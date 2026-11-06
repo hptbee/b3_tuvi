@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -129,4 +129,20 @@ export const SUPPORTING_LOC_RING_3 = Object.freeze({
     "quan_phu_1ee7"
   ]
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources)])]);
+export const SUPPORTING_Y_KIEP = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-y-kiep-1/candidates.authored.json",
+  "sha256": "131646865ec1e59feb88494ea3b83223cdac27df8a692db2c7eb5458f6e84c53",
+  "ids": [
+    "thien_y",
+    "kiep_sat"
+  ],
+  "recordPrefix": "proposal.supporting-y-kiep.",
+  "sources": {
+    "YK1-T1-Y": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/thien-y.txt",
+    "YK1-T1-KIEP": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+    "YK1-P-Y": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt",
+    "YK1-P-KIEP": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-kiep-pha.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY"
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources)])]);

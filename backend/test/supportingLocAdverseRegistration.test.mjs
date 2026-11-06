@@ -14,13 +14,13 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileS
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['phi_liem','hi_than','phuc_binh','benh_phu'];
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,30);for(const d of [SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3])for(const id of Object.keys(d.sources))delete p.sourceFiles[id];return p;};
 test('four exact individual clauses append after unchanged30 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,34);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,36);
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,30))),'9f7164468d4b83a641ccd5e38e3efa2e7bf669c2f8409e7bd0ee2d14c8e54003');
- assert.equal(appendPreparedSupportingCohort(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_2)),read,SUPPORTING_LOC_RING_3),inputs.packet);
- assert.deepEqual(packet.records.slice(-4).map(r=>[r.starId,r.sourceDefinition.clause]),[['phi_liem','飛廉屬火主孤'],['hi_than','喜神屬火主喜氣'],['phuc_binh','伏兵屬火主口舌'],['benh_phu','病符主病']]);
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_2)),read,SUPPORTING_LOC_RING_3)).records,packet.records.slice(0,34));
+ assert.deepEqual(packet.records.slice(30,34).map(r=>[r.starId,r.sourceDefinition.clause]),[['phi_liem','飛廉屬火主孤'],['hi_than','喜神屬火主喜氣'],['phuc_binh','伏兵屬火主口舌'],['benh_phu','病符主病']]);
  for(const id of ['tuong_quan','quan_phu_1ee7'])assert.ok(!packet.records.some(r=>r.starId===id));
  assert.deepEqual(packet.records.find(r=>r.starId==='benh_phu').attributes,{});
- assert.deepEqual(packet.records.slice(-4).map(r=>r.themes[0].polarity),['unfavourable','favourable','unfavourable','unfavourable']);
+ assert.deepEqual(packet.records.slice(30,34).map(r=>r.themes[0].polarity),['unfavourable','favourable','unfavourable','unfavourable']);
  for(const d of [SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3]){assert.ok(SUPPORTING_ADDITION_FILES.includes(d.path));for(const p of Object.values(d.sources))assert.ok(SUPPORTING_ADDITION_FILES.includes(p));}
  assert.throws(()=>appendPreparedSupportingCohort(before(),read,{...SUPPORTING_LOC_RING_2,registeredIds:['tuong_quan']}),/SOURCE_READINESS/);
  for(const registeredIds of [[],['phi_liem','phi_liem'],['not_catalogued']])assert.throws(()=>appendPreparedSupportingCohort(before(),read,{...SUPPORTING_LOC_RING_2,registeredIds}),/SELECTION/);
