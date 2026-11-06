@@ -1,0 +1,44 @@
+{
+  "schema": "b3.quan-loc-relation-successors/1",
+  "about": "Reviewed additive relation successor for the Quan Lộc batch-1 registration. The frozen P1 relation registry is never edited: a successor appends one unordered pair in the in-memory Quan Lộc registry only, as a SHOWN_TOGETHER row (never a live peer, never an exclusion, never a score). The row is research/engineering (AI domain analysis); it is not an owner decision, an editorial review or a release permission.",
+  "reviewState": "PROPOSED_NOT_REVIEWED",
+  "successors": [
+    {
+      "id": "QL1-REL-001",
+      "op": "add",
+      "left": "P2:liem_trinh:quan_loc:2",
+      "right": "P2:that_sat:quan_loc:2",
+      "type": null,
+      "status": "COMPATIBLE_NO_RELATION",
+      "peerEffect": "SHOWN_TOGETHER",
+      "anchors": {
+        "functionPalace": "quan_loc",
+        "stars": [
+          "liem_trinh",
+          "that_sat"
+        ]
+      },
+      "scope": "CONDITIONAL: Thất Sát with Liêm Trinh in the same Quan Lộc. The same chart pair is read from two entries (Thất Sát and Liêm Trinh); both clauses hold together.",
+      "evidence": [
+        {
+          "source": "J2",
+          "startLine": 753,
+          "endLine": 753,
+          "quote": "廉貞同功名顯達",
+          "lfSha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50"
+        },
+        {
+          "source": "J2",
+          "startLine": 744,
+          "endLine": 744,
+          "quote": "七殺同軍旅出身",
+          "lfSha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c"
+        }
+      ],
+      "rationale": "Both clauses are conditioned on the same placement (Thất Sát and Liêm Trinh together in Quan Lộc) and are read from the two entries of that pair. 'Công danh hiển đạt' (a favourable outcome statement) and 'quân lữ xuất thân' (an origin statement, neutral) are compatible: neither negates the other, neither names the other as its condition or exception, so a qualifies relation would read a dependency the text does not state. Opposite or different valence is not contradiction.",
+      "verdict": "COMPATIBLE: no relation type; where the pair holds both readings apply and are shown together with their full text (SHOWN_TOGETHER); neither is CONTESTED, neither is netted, and no score or combined verdict is produced.",
+      "ownerDecision": null,
+      "rulingRef": null
+    }
+  ]
+}

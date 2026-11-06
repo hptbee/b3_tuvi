@@ -1,0 +1,138 @@
+{
+  "schema": "b3.p2-cohort-engineering-verification/1",
+  "cohortId": "quan-loc-batch2-cohort",
+  "publication": "WITHHELD",
+  "releasePermission": "NONE",
+  "sourcePacketSha256": "974863d4d9f1340095d9d3596d28c1b6c04a09a519b277f41d3704db17ca7ef6",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "witnessInputsSha256": "225797e55afc0178d5213ccb1cb9a467c9b0f844f585435bd5e02d70560c1663",
+  "witnessVerificationSha256": "a81fb55cb33f63ca5c5c1f6617d4aa24a475a95524ac353eb14e665d4c4a89c9",
+  "evidenceClass": "ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN",
+  "casesChecked": 14,
+  "uncertaintyGuard": "NOT_EVALUABLE",
+  "units": [
+    {
+      "unitId": "P2:that_sat:quan_loc:2",
+      "sourceReady": true,
+      "engineeringVerification": "VERIFIED",
+      "contentDigest": "6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d",
+      "sourceRevision": "94d55005486c7a31db8b9f08b1299690ea8a880843fdf0aed2126cea6613ac5d",
+      "editorialVersion": "18261330e97fdf5b7ad295668d575bce74639deaf0df313a5e1cb525f9008ae9",
+      "registered": true,
+      "supersedes": "f6c323a62eb8fd80ef610a82dec3c5e367c6058cfc2bc6b6e7e3cb79485d2225",
+      "witnessOutcomes": [
+        {
+          "role": "positive_a",
+          "expected": "APPLIES",
+          "actual": "APPLIES",
+          "conventions": []
+        },
+        {
+          "role": "positive_b",
+          "expected": "APPLIES",
+          "actual": "APPLIES",
+          "conventions": []
+        },
+        {
+          "role": "excluded_hoa_tinh",
+          "expected": "EXCLUDED",
+          "actual": "EXCLUDED",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "role": "excluded_minor_malefic",
+          "expected": "EXCLUDED",
+          "actual": "EXCLUDED",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "role": "unresolved_kinh_duong",
+          "expected": "UNRESOLVED",
+          "actual": "UNRESOLVED",
+          "conventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "role": "unresolved_linh_tinh",
+          "expected": "UNRESOLVED",
+          "actual": "UNRESOLVED",
+          "conventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "role": "unresolved_da_la",
+          "expected": "UNRESOLVED",
+          "actual": "UNRESOLVED",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "role": "unresolved_huu_bat",
+          "expected": "UNRESOLVED",
+          "actual": "UNRESOLVED",
+          "conventions": [
+            "CO-1",
+            "R-GRADE"
+          ]
+        },
+        {
+          "role": "under_convention_opposite",
+          "expected": "APPLIES_UNDER_CONVENTION",
+          "actual": "APPLIES_UNDER_CONVENTION",
+          "conventions": [
+            "B3-ADJ-v1-016"
+          ]
+        },
+        {
+          "role": "negative_host_only",
+          "expected": "DOES_NOT_APPLY",
+          "actual": "DOES_NOT_APPLY",
+          "conventions": []
+        },
+        {
+          "role": "negative_cohost_opposite",
+          "expected": "DOES_NOT_APPLY",
+          "actual": "DOES_NOT_APPLY",
+          "conventions": []
+        },
+        {
+          "role": "negative_host_absent",
+          "expected": "DOES_NOT_APPLY",
+          "actual": "DOES_NOT_APPLY",
+          "conventions": []
+        },
+        {
+          "role": "former_positive_b",
+          "expected": "EXCLUDED",
+          "actual": "EXCLUDED",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "role": "uncertain",
+          "expected": "NOT_EVALUABLE",
+          "actual": "not_evaluable",
+          "conventions": []
+        }
+      ],
+      "cellDisputeIds": [],
+      "nonComputableAlternatives": [
+        "SCH.BRIGHTNESS (profile or table not approved: D-1 / D-3)",
+        "RU.UNDEFINED_SET (吉星 not defined: J2:761)"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "limitation": "Verified against the existing execution contract on engine casts, not an independent golden placement table, source authentication, editorial approval or public release."
+}

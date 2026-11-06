@@ -486,6 +486,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 
 ## M3 domain-contract runtime (authority-gated, M3-DFR/1)
 
+- `menh05aDecisionReadiness.test.mjs`: Menh 05a (Tham Lang) D-8a decision readiness. Engine-cast and synthetic cases keep the unresolved solo-scope readings, written-sex and missing-host negatives, the same-source adverse continuation and the draft Vietnamese handoff unresolved, and preserve the canonical release artifact. It adopts no decision and releases nothing.
 - `domainContractsUnit.test.mjs`: synthetic test case plus source-comparative literals. Gate closure (no adoption record, empty frozen trust list, proposal / ADOPT_WITH_CHANGES / partial-statement / changed-document records, environment variables, forged and simulated capabilities), D-8 blocker groups and registry-alternative classification (literal ids from the decision spec, checked against the raw research units), joint agreement bounds, D-1 contest / day-night / attribution cells, D-3 disputed Tu Hoa cells (literals typed from the spec, not computed by the code under test), D-8a SCOPE-1 shape mutations, and static isolation scans of backend/src. No expert-verified golden case; no wave loading.
 - `domainContractsTrust.test.mjs`: synthetic test case plus property/invariant test. It covers:
   - one adoption-record schema across the decision spec `adoptionRecordContract`, the four proposal templates and the runtime keys;
