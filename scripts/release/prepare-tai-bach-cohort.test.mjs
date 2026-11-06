@@ -74,10 +74,14 @@ for(const w of witnesses.filter(w=>w.unitId)){
  }
 });
 
-test('release state: Tử Vi :1 released at the reviewed digest, Thiên Phủ :1 withheld after a recorded rejection',()=>{
+test('release state: Tử Vi :1 released at the reviewed digest; Thiên Phủ :1 released only at its REVISIONS-9 successor digest',()=>{
  assert.equal(releasedOf('P2:tu_vi:tai_bach:1').publication,'released');
  assert.equal(releasedOf('P2:tu_vi:tai_bach:1').contentDigest,records[0].contentDigest);
- assert.equal(releasedOf('P2:thien_phu:tai_bach:1').publication,'withheld');
+ const tp=releasedOf('P2:thien_phu:tai_bach:1');
+ assert.equal(tp.publication,'released');
+ assert.equal(tp.contentDigest,'348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409');
+ assert.notEqual(tp.contentDigest,records[1].contentDigest,'the rejected base digest is never served');
+ assert.doesNotMatch(tp.publicContent.relationNoticeVi,/bảo thủ|phú túc/u);
 });
 
 test('actual chart-readings HTTP: a Tài Bạch chart with no main star (VCD) shows no Tài Bạch unit',async t=>{

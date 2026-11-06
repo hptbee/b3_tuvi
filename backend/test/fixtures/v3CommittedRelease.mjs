@@ -36,6 +36,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1': 'cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2',
     'v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ': 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e',
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b',
+    // Thien Phu / Tai Bach 1: REVISIONS-9 successor of the rejected c96b5559 digest, approved by a fresh review.
+    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE': '348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.

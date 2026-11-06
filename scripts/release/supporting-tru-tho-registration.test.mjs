@@ -23,7 +23,7 @@ test('canonical addition preserves all 15 prior identities, digests, decisions a
  assert.equal(sha256Hex(canonicalJson(JSON.parse(texts.aiLedger).entries.slice(0,15))),baseline.priorLedgerEntriesSha256);
  const artifact=deriveSupportingStarRelease(texts).artifact;
  assert.equal(sha256Hex(canonicalJson(artifact.stars.slice(0,15))),baseline.priorArtifactEntriesSha256);
- assert.equal(packet.records.length,17);assert.equal(artifact.stars.length,17);
+ assert.equal(packet.records.length,39);assert.equal(artifact.stars.length,39);
  for(const old of JSON.parse(read(basePath)).records)assert.deepEqual(packet.records.find(r=>r.starId===old.starId),old);
  for(const p of prepared.records){
   const actual=packet.records.find(r=>r.starId===p.starId);
