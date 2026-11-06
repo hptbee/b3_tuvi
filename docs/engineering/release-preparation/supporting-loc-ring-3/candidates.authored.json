@@ -1,0 +1,288 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "benh_phu",
+    "quan_phu_1ee7"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": "Reuses frozen LF text only. One individually authored Bệnh Phù clause; Quan Phủ identity remains blocked. Modern keyed names are name mappings sharing iztro repository ancestry with the Qing transcription; F01 research disposition is not a classical witness. No new remote acquisition, image verification, historical authentication or school adoption.",
+  "sources": {
+    "LR3-Q-BENH": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 109,
+      "endLine": 109,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "LR3-Q-QUAN": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 110,
+      "endLine": 110,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "LR3-T1-BAC": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+      "startLine": 1,
+      "endLine": 12,
+      "fileLfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+      "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "LR3-M-ZH": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+      "startLine": 87,
+      "endLine": 91,
+      "fileLfSha256": "319a90e1752e45cf7da911d41e7ccf35b9defb8cec0e39294ef9f4a86b10f062",
+      "lfSha256": "937c19427a5d00569b4a441475695f78735ece1b3d5258b8ed75b24fc03119c9",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "LR3-M-VI": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
+      "startLine": 87,
+      "endLine": 91,
+      "fileLfSha256": "5733ac862f38dc80af54e84321af04794381c976cd2946eeea12a92fe74cfb04",
+      "lfSha256": "452f188ef2678410a6d37d49047b8eb1562b6efb2812aa94dbc373b0b38f4e06",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "LR3-F01-DISPUTE": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/SOURCE_RULES.md",
+      "startLine": 25,
+      "endLine": 25,
+      "fileLfSha256": "540777e5f52034256fb3ee22859eb68c1f03e1636027b4544bf687d2327b287c",
+      "lfSha256": "64878b4e306c0b46944449352f2d77c29044bfc0755a49ecbc44925ade72b3f8",
+      "family": "EXISTING_F01_RESEARCH_DISPOSITION",
+      "witnessKind": "retained_research_identity_limitation_not_classical_witness",
+      "editionId": "v3-f01-supporting-placement-audit",
+      "sourceAuthentication": "NOT_A_HISTORICAL_WITNESS",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-loc-ring-3.benh_phu",
+      "starId": "benh_phu",
+      "nameVi": "Bệnh Phù",
+      "nameHan": "病符",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Qing 病符, modern keyed bingfu Chinese/Vietnamese name correspondence and natal T1 Bệnh Phù ordinal8; catalog resolves benh_phu. No temporal alias.",
+        "evidence": [
+          {
+            "source": "LR3-Q-BENH",
+            "startLine": 109,
+            "endLine": 109,
+            "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+          },
+          {
+            "source": "LR3-T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "LR3-M-ZH",
+            "startLine": 87,
+            "endLine": 91,
+            "lfSha256": "937c19427a5d00569b4a441475695f78735ece1b3d5258b8ed75b24fc03119c9"
+          },
+          {
+            "source": "LR3-M-VI",
+            "startLine": 87,
+            "endLine": 91,
+            "lfSha256": "452f188ef2678410a6d37d49047b8eb1562b6efb2812aa94dbc373b0b38f4e06"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "LR3-Q-BENH",
+            "startLine": 109,
+            "endLine": 109,
+            "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+          }
+        ]
+      },
+      "attributes": {},
+      "sourceDefinition": {
+        "clause": "病符主病",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "LR3-Q-BENH",
+            "startLine": 109,
+            "endLine": 109,
+            "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 8,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "LR3-T1-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "illness_symbolism",
+          "labelVi": "Chủ bệnh theo câu nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "LR3-Q-BENH",
+              "startLine": 109,
+              "endLine": 109,
+              "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "LR3-Q-BENH",
+              "startLine": 109,
+              "endLine": 109,
+              "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+            },
+            {
+              "source": "LR3-T1-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        },
+        {
+          "kind": "ELEMENT_NOT_STATED_IN_RETAINED_CLAUSE",
+          "evidence": [
+            {
+              "source": "LR3-Q-BENH",
+              "startLine": 109,
+              "endLine": 109,
+              "lfSha256": "74da8b8a83b36caad2b5307df91fd92a17168e1b527621de6b2896f6f396c7b9"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh” (病符主病). Câu bảng được giữ không ghi hành của sao.",
+        "favourableVi": "Câu được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
+        "unfavourableVi": "Nguồn ghi “chủ bệnh” (主病), giữ ý nghĩa bất lợi về bệnh tật theo quy thuộc truyền thống. Đây là lời quy thuộc Tử Vi truyền thống; không có căn cứ chẩn đoán sức khỏe cá nhân từ câu này.",
+        "conditionsVi": "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được giữ riêng; không dùng vị trí để tạo thêm kết luận sức khỏe.",
+        "limitationsVi": [
+          "Chỉ giữ ý nghĩa “chủ bệnh” của câu riêng; không bổ sung loại bệnh, bộ phận cơ thể, mức độ, thời điểm hoặc điều trị.",
+          "Không có hành trong câu nguồn; không suy Thổ hay Mộc từ màu giao diện hoặc nguồn không được trích.",
+          "Chưa mở rộng sang cung, tổ hợp, vận hạn; xác thực bản cổ, quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-loc-ring-3",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-loc-ring-3.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "blockedRecords": [
+    {
+      "starId": "quan_phu_1ee7",
+      "nameVi": "Quan Phủ",
+      "candidateNameHan": "官府",
+      "identityStatus": "SOURCE_AMBIGUOUS_T1_FINAL_RING_MEMBER",
+      "retainedClause": "官府主官符",
+      "candidateOrdinal": 11,
+      "evidence": [
+        {
+          "source": "LR3-Q-QUAN",
+          "startLine": 110,
+          "endLine": 110,
+          "lfSha256": "499e9c1da550f1ff29405e3bbee9dc10ab9b49bc43a7d03b521596cb45683d40"
+        },
+        {
+          "source": "LR3-T1-BAC",
+          "startLine": 1,
+          "endLine": 12,
+          "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+        },
+        {
+          "source": "LR3-M-ZH",
+          "startLine": 87,
+          "endLine": 91,
+          "lfSha256": "937c19427a5d00569b4a441475695f78735ece1b3d5258b8ed75b24fc03119c9"
+        },
+        {
+          "source": "LR3-M-VI",
+          "startLine": 87,
+          "endLine": 91,
+          "lfSha256": "452f188ef2678410a6d37d49047b8eb1562b6efb2812aa94dbc373b0b38f4e06"
+        },
+        {
+          "source": "LR3-F01-DISPUTE",
+          "startLine": 25,
+          "endLine": 25,
+          "lfSha256": "64878b4e306c0b46944449352f2d77c29044bfc0755a49ecbc44925ade72b3f8"
+        }
+      ],
+      "sourceProfile": "T1_TANBIEN",
+      "generalMeaning": null,
+      "status": "BLOCKED_IDENTITY",
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Qing names 官府 and modern keyed guanfu maps 官府 to Quan Phủ; T1 natal last member literally says Quan Phù, also a distinct Thái Tuế name. No authenticated alias equivalence established. Exact catalog IDs quan_phu_1ee7 and quan_phu_f9 remain distinct; ordinal or coincident branch cannot settle identity. No general 官府主官符 meaning is mapped to the catalog record in this batch.",
+      "nextEvidence": "Independently inspectable source-scoped identity adjudication for the T1 final-ring name against 官府 and the two catalog IDs, with explicit original-edition/working-edition limits. Do not silently correct T1 Quan Phù."
+    }
+  ]
+}

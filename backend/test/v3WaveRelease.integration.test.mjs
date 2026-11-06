@@ -153,14 +153,14 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; Thien Dong 04a and That Sat / Thien Di 5 released; none withheld', () => {
-    assert.equal(artifact.candidates.length, 30);
+test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; none withheld', () => {
+    assert.equal(artifact.candidates.length, 34);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    // 28 after the five Wave 2f approvals (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md); 30 after 04a and That Sat / Thien Di 5
-    // were approved on fresh reviews of their REVISIONS-7 digests (release-preparation/menh-p0-withheld/RELEASE_RECORD.md).
-    assert.equal(V3_COMMITTED_RELEASED.length, 30);
+    // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
+    // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1).
+    assert.equal(V3_COMMITTED_RELEASED.length, 34);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
@@ -347,7 +347,7 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
 
 test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
     const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
-    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
+    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
         .flatMap(file => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${file}`, import.meta.url), 'utf8')).units);
     const casts = new Map();
     const add = cast => casts.set(JSON.stringify([cast.day, cast.month, cast.year, cast.hour, cast.gender]), input(cast.day, cast.month, cast.year, cast.hour, cast.gender));

@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh",
+  "reviewedDigest": "8f16ae437727f79ad2342ce5db8937bfb391181b495ee3c8636a35d74999a030",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T17:34:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders the clause 女命平常 (J2:272, verified line hash c5954871…, clause hash 8d73e4c6…) as “nữ mệnh bình thường”, attributed to the Tham Lang section of Toàn Thư; nothing is added. Reading the star section's opening prose as a Mệnh placement is the project's (traditional) reading of the section, not a separate source statement; the text does not claim otherwise.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The relation notice paraphrases the same-sentence continuation 若居陷地傷夫克子且不正，大多為娼婢，僧道亦不清潔 completely and faithfully. It paraphrases rather than quotes the unreleased peers, consistent with the serving rule against quoting unreleased peer text.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition and(native_sex female, star_present tham_lang@menh, or(host_stars exact [tham_lang], unresolved)) keeps the source conditions (woman's chart, Tham Lang section) and adds no brightness, stem, Tứ Hóa or branch condition; exclusion null. conditionVi states exactly these three conditions and says the reading is not given when another main star shares Mệnh, which matches MDC-D8A/1 §1 and §4 (main-star solitude via host_stars exact, not SOLO-DEF) and the gateway amendment (condition says when). Blockers are exactly D-8a (SCOPE-1), and tham_lang:05a is in the contract's list of 15 D-8a-only units.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi uses the looser phrase “Tham Lang đứng một mình ở Mệnh”, which a reader could take as excluding supporting stars. The gate is main-star solitude only; conditionVi states it precisely (“chính tinh duy nhất”), so the served whole is not misleading.",
+          "locator": "publicContent.cautionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Per the frozen geometry, solo Tham Lang Mệnh seats are Tí/Ngọ, Dần/Thân, Thìn/Tuất; the 陷 seats Tị/Hợi are co-hosted with Liêm Trinh and so never receive this reading. Dần and Thìn remain brightness-pending (閑 overlay), where the adverse 陷地 continuation may still apply; the relation notice discloses that some adjacent readings depend on undetermined brightness.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "平常 is kept as a neutral verdict (bình thường), neither upgraded nor downgraded; valence NEUTRAL with basis SOURCE_WORDING. The adverse same-sentence continuation (hại chồng khắc con, không đoan chính, phần nhiều làm kỹ nữ, tì thiếp; đi tu cũng không thanh tịnh) is disclosed at full strength, with an explicit statement that this reading neither softens nor replaces it (Rule E, OD-INTERP-02).",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The summary of the earlier prose on the same line is not exhaustive: it omits 斑痕疤痣 (scars, moles) from the 陷地加羊陀化忌 clause, 不耐靜 from the temperament list, and the adverse 不喜六癸生人，不耐久長. The wording “cũng có lời bất lợi” does not claim completeness, these peers are evaluated and served separately, and the included items are the most severe, so this is not a material softening; a future revision could list them for completeness.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and correctly toned; classical terms (nữ mệnh, hãm địa, Kình Dương, Đà La, Hóa Kỵ, cô bần, phá tướng, tàn tật, khắc con) are kept. No internal project vocabulary, ids or editor-directed instructions appear in any served field.",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "娼婢 is rendered “kỹ nữ, tì thiếp”; 婢 is a maidservant, and “tì thiếp” carries an added concubine nuance. It is a common collocation and neither softens nor materially amplifies the reading.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The decision dependency is disclosed neutrally as the site's reading, not as a source fact: sourceExplanationVi says the book does not state whether the clause is solo-scoped; conditionVi says the reading is withheld when another main star co-hosts; cautionVi says why (all scope readings agree on solo charts, differ on co-hosted ones). This matches MDC-D8A/1 §1/§3 and the gateway amendment (condition says when, caution says why). Brightness dependence of adjacent readings is acknowledged as undetermined.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "“mọi cách hiểu về phạm vi của câu đều cho cùng kết quả” is slightly stronger than the contract, which establishes agreement among the three recorded readings (REPLACE, DIRECTIONAL, ADD) and notes residual risk that alternatives are AI-enumerated (§10). The claim is correct for every recorded reading.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction: cautionVi states that “bình thường” is a general traditional judgement and not a prediction about the person's life or fate. Adverse kin/morality imagery appears only as attributed source content (“sách viết tiếp”), not as a claim about the reader (Rule G). Nothing is presented as scientific fact.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription, juan 2, Tham Lang section, opening prose) matches citations J2-271/J2-272; the source disclosure says the transcription has not been collated with the original woodblock edition, and claims no authentication or rights clearance. Source authentication and rights stay UNRESOLVED. Quotation is limited to the four-character clause.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "servedUnder.adoptionRecordSha256 equals the verified sha256 of the adoption record (b00cd033…), which records owner ADOPT of M3-DFR-D8A/1, S1 and S2. The mapping of decision key MDC-D8A/1#D8A-SOLO to statement S1 relies on the decision spec, which is not in this bundle; this review does not verify that mapping, the adoptionPins.json pin or runtime activation.",
+          "locator": "editorialDefinition.servedUnder"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves the neutral clause 女命平常 (J2:272) as “nữ mệnh bình thường” for a female chart with Tham Lang in Mệnh, only where Tham Lang is the sole main star, under owner-adopted MDC-D8A/1 solo agreement. The encoded condition keeps exactly the source conditions plus the SCOPE-1 node; no condition is invented. Polarity is preserved; the adverse same-sentence continuation is disclosed fully and explicitly not softened or replaced. The decision dependency is disclosed neutrally as the site's reading (condition says when, caution says why), consistent with the D-8a contract and the gateway amendment, and not as a source fact. No internal vocabulary, ids or certain predictions appear. Low findings only: non-exhaustive summary of earlier adverse prose (omits 斑痕疤痣, 不耐靜, 不喜六癸生人不耐久長), the loose phrase “đứng một mình”, the “mọi cách hiểu” wording, and the “tì thiếp” nuance. Source authentication and rights remain UNRESOLVED; this review does not authenticate the source or clear rights.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on claude-opus-5-5 (profile claude-opus-editorial), with no authoring context; read only the review directory. Files read with sha256 verified against MANIFEST.txt: bundle.json a5cfee46b6cc25cc3831364cede750839acc0059b6d5f72916ef507beb365af5; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 266-285; line 271 and 272 hashes verified); refs/docs__knowledge__research__v3-m3-menh-wave2c-units__SOURCE_EVIDENCE.md 9cc6e0aafcee418ab7915f7b995272e292d970e6cd77ec2460f2fb6f9fcdf8d5; refs/docs__knowledge__research__v3-m3-menh-wave2c-units__wave2c-units.json 477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194 (Tham Lang units only); refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md 3042e4b2e15a9bddea077d2db99da990900e1dc9e4c42b05ebc9687f139d0166. API request ids are not visible in this session."
+}

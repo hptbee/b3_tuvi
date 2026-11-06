@@ -29,7 +29,13 @@ export const V3_WAVE_COHORTS=Object.freeze([
   `${R}v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json`,'f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d',WAVE_UNIT_IDS.slice(16,18)),
  cohortOf(`${R}v3-m3-menh-thien-phu-editorial/candidates.authored.json`,'4ea9aaefdd0c0bab360752933ba54e92dc60a3a03e6096033abe2c74996bd47d',
   `${R}v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json`,'f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d',WAVE_UNIT_IDS.slice(18,21)),
- cohortOf('docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json','05ca2f5c242c6d9caf6e27e8435f41abe98d87a89ca2685c2cfbf1e7354ed906','backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json','81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177',WAVE_UNIT_IDS.slice(21,22))]);
+ cohortOf('docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json','05ca2f5c242c6d9caf6e27e8435f41abe98d87a89ca2685c2cfbf1e7354ed906','backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json','81a75069c4248b7a87040f557e5f64f67cef3d86529356ef50f809a014da6177',WAVE_UNIT_IDS.slice(21,22)),
+ cohortOf(`${R}v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json`,'57f59a64d5730ac807deed8b1b43208258c05413b7543919210a986efcde5cd9',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(22,23)),
+ cohortOf(`${R}v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json`,'3a47a1b1bd147bbae7a161ea298b5658efe15e8808d0a8aa86d79e8e05dc0712',
+  `${R}v3-m3-menh-wave2a-units/wave2a-units.json`,'ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee',WAVE_UNIT_IDS.slice(23,25)),
+ cohortOf(`${R}v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json`,'5f9d525206fbaca3c7784c2aa37b87ade3358bcaaec5d628a3dcc442ad42845f',
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(25,26))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
 const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};
@@ -58,18 +64,36 @@ export function deriveRef001CohortRecords(read){
  if(V3_REF001_COHORTS.flatMap(c=>c.unitIds).join('|')!==REF001_COHORT_UNIT_IDS.join('|'))throw Error();
  return V3_REF001_COHORTS.flatMap(pin=>cohortRecords(read,pin));
 }
+// Cohort schema /2 (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted decision"): a candidate whose source unit is
+// READY_PENDING_DECISION carries `servedUnder`, the reviewed, digest-bound declaration of the exact owner decision(s) it may be served
+// under. Each source blocker maps to exactly one decision key; the declaration must name exactly those decisions and cite the pinned
+// owner adoption record. A declaration grants nothing by itself: the runtime still needs the decision to be
+// active from the accepted base, the evaluated result lifted by exactly those decisions and no decisive convention left.
+const COHORT_SCHEMAS=Object.freeze(['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2']);
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'})});
+const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
+export function servedUnderOf(read,c,u,sources){
+ if(!exact(c.servedUnder,['decisions','adoptionRecordSha256']))throw Error();
+ const d=c.servedUnder,map=u.blockers.map(b=>V3_DECISION_FOR_BLOCKER[b]);
+ if(u.encodeStatus!=='READY_PENDING_DECISION'||!u.blockers.length||map.some(m=>!m)||new Set(map.map(m=>m.adoptionRecord)).size!==1)throw Error();
+ const keys=[...new Set(map.map(m=>m.decision))].sort();
+ if(!Array.isArray(d.decisions)||d.decisions.length!==keys.length||d.decisions.some((x,i)=>x!==keys[i]))throw Error();
+ const pins=lfRead(read,ADOPTION_PINS);if(pins===null||!parseStrictJson(pins).includes(d.adoptionRecordSha256))throw Error();
+ if(![...sources.values()].some(r=>r.path===map[0].adoptionRecord&&r.hashMethod==='FULL_FILE_BYTES'&&r.sha256===d.adoptionRecordSha256))throw Error();
+ return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256:d.adoptionRecordSha256});
+}
 function cohortRecords(read,pin){
  const cohortText=lfRead(read,pin.cohort),unitsText=lfRead(read,pin.units);
  if(sha256Hex(cohortText)!==pin.cohortSha256||sha256Hex(unitsText)!==pin.unitsSha256)throw Error();
- const cohort=parseStrictJson(cohortText),units=parseStrictJson(unitsText);
- if(!exact(cohort,['schema','cohortId','about','author','unitsRef','sources','candidates'])||cohort.schema!=='b3.v3-wave-editorial-candidates/1'
+ const cohort=parseStrictJson(cohortText),units=parseStrictJson(unitsText),v2=cohort.schema===COHORT_SCHEMAS[1];
+ if(!exact(cohort,['schema','cohortId','about','author','unitsRef','sources','candidates'])||!COHORT_SCHEMAS.includes(cohort.schema)
   ||cohort.unitsRef?.path!==pin.units||cohort.unitsRef?.sha256!==pin.unitsSha256||!Array.isArray(cohort.candidates)||cohort.candidates.length!==pin.unitIds.length
   ||!Array.isArray(cohort.sources)||new Set(cohort.sources.map(s=>s?.id)).size!==cohort.sources.length)throw Error();
  const sources=new Map(cohort.sources.map(s=>[s.id,verifySpan(read,s)]));
  return pin.unitIds.map((id,i)=>{
   const c=cohort.candidates[i],found=units.units.filter(u=>u.unitId===id);if(found.length!==1)throw Error();const u=found[0];
-  if(!exact(c,['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
-   ||u.encodeStatus!=='READY'||u.blockers.length||(u.status??REF001_STATUS).sourceAuthentication!=='UNRESOLVED'||(u.status??REF001_STATUS).rights!=='UNRESOLVED'
+  if(!exact(c,v2?['unitId','scope','anchors','editorialVersion','editorial','sentenceMap','servedUnder']:['unitId','scope','anchors','editorialVersion','editorial','sentenceMap'])||c.unitId!==id||c.scope!=='STAR_PLACEMENT'
+   ||(!v2&&(u.encodeStatus!=='READY'||u.blockers.length))||(u.status??REF001_STATUS).sourceAuthentication!=='UNRESOLVED'||(u.status??REF001_STATUS).rights!=='UNRESOLVED'
    ||!exact(c.anchors,['hostStarId','functionPalaceId','cohostStarIds','cohostMode'])||c.anchors.hostStarId!==u.starId||c.anchors.functionPalaceId!==u.palace
    ||!Array.isArray(c.anchors.cohostStarIds)||new Set(c.anchors.cohostStarIds).size!==c.anchors.cohostStarIds.length
    ||c.anchors.cohostStarIds.some(s=>s===u.starId||!namedStars([u.condition,u.exclusion]).has(s))
@@ -83,7 +107,8 @@ function cohortRecords(read,pin){
    condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
    attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,nature:u.nature??null},sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',
    lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:(units.relations??ref001Relations(read)).filter(r=>r.left===id||r.right===id),...successorLineage(read,id)}};
-  return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap});
+  const servedUnder=v2?servedUnderOf(read,c,u,sources):null;
+  return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,sentenceMap:c.sentenceMap,...(servedUnder?{servedUnder}:{})});
  });
 }
 

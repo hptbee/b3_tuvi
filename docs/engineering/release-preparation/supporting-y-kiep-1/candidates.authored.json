@@ -1,0 +1,403 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_y",
+    "kiep_sat"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": "Parent freshly observed parsed remote PDF text; author retains exact transmitted excerpt bytes and coordinates, without rehashing PDF bytes or inspecting images. Existing F01 natal placement files reused unchanged. Authentication and rights unresolved.",
+  "sources": {
+    "YK1-T1-Y": {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/thien-y.txt",
+      "startLine": 1,
+      "endLine": 2,
+      "fileLfSha256": "7ec33089b0f7872adfc8d330750e7fc08d8abb3b1895aafe87eab77435217a4b",
+      "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb",
+      "family": "T1_TANBIEN",
+      "witnessKind": "parent_observed_web_pdf_parsed_text",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "YK1-T1-KIEP": {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+      "startLine": 1,
+      "endLine": 4,
+      "fileLfSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+      "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e",
+      "family": "T1_TANBIEN",
+      "witnessKind": "parent_observed_web_pdf_parsed_text",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "YK1-P-Y": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt",
+      "startLine": 17,
+      "endLine": 22,
+      "fileLfSha256": "f54500e57a620b49971734a96551aa5d9942134d86aee00a38dec6465fd190d9",
+      "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "YK1-P-KIEP": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-kiep-pha.txt",
+      "startLine": 1,
+      "endLine": 13,
+      "fileLfSha256": "51ea24592ac66007a390cb7b6b28a707c629500561ea22348494d2c76c80ada7",
+      "lfSha256": "0f4d8809b0b5a4563d134b6c9e2bf8f8da018a778edb30cbf00a74afe2c33bef",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-y-kiep.thien_y",
+      "starId": "thien_y",
+      "nameVi": "Thiên Y",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_NAMED_INDIVIDUAL",
+        "note": "Exact Vietnamese individual heading and independent retained natal placement passage match actual catalog identity. T1 does not supply Han; nameHan null, aliases empty.",
+        "evidence": [
+          {
+            "source": "YK1-T1-Y",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+          },
+          {
+            "source": "YK1-P-Y",
+            "startLine": 17,
+            "endLine": 22,
+            "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "YK1-T1-Y",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "YK1-T1-Y",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "INDIVIDUAL_GENERAL_PLUS_SEPARATE_CONTEXT_WHERE_PRESENT",
+        "evidence": [
+          {
+            "source": "YK1-T1-Y",
+            "startLine": 1,
+            "endLine": 2,
+            "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+          }
+        ],
+        "clause": "Sạch sẽ, cẩn thận, cứu giải bệnh tật."
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "evidence": [
+          {
+            "source": "YK1-P-Y",
+            "startLine": 17,
+            "endLine": 22,
+            "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806"
+          }
+        ],
+        "anchor": "LUNAR_BIRTH_MONTH",
+        "rule": "COLOCATE_WITH_THIEN_RIEU_SUU_MONTH1_FORWARD",
+        "leapMonthConvention": "UNRESOLVED_SOURCE_SILENT"
+      },
+      "themes": [
+        {
+          "key": "cleanliness",
+          "labelVi": "Sạch sẽ",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "YK1-T1-Y",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+            }
+          ]
+        },
+        {
+          "key": "carefulness",
+          "labelVi": "Cẩn thận",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "YK1-T1-Y",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+            }
+          ]
+        },
+        {
+          "key": "illness_relief",
+          "labelVi": "Cứu giải bệnh tật theo nguồn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "YK1-T1-Y",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_INTERPRETATION_EXECUTION_NO_TEMPORAL_IMPORT",
+          "evidence": [
+            {
+              "source": "YK1-T1-Y",
+              "startLine": 1,
+              "endLine": 2,
+              "lfSha256": "e6249c352b8ab2baa6c7726c8c1ce20ad8075ba06fe383f32107cea2758ecafb"
+            },
+            {
+              "source": "YK1-P-Y",
+              "startLine": 17,
+              "endLine": 22,
+              "lfSha256": "39299335bff1385c63bba8a90075a2a5061c9b65154e382670b2aff5736db806"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "HAN_NOT_SUPPLIED_BY_RETAINED_T1"
+      ],
+      "editorial": {
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-y-kiep",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-y-kiep.1",
+        "limitationsVi": [
+          "Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.",
+          "Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+        ],
+        "overviewVi": "Tân Biên ghi Thiên Y thuộc Thủy.",
+        "favourableVi": "Tân Biên ghi tính cẩn thận, sạch sẽ. Nguồn còn nêu cứu giải bệnh tật.",
+        "unfavourableVi": "Đoạn được giữ không nêu nghĩa hung riêng.",
+        "conditionsVi": "Đoạn nghĩa không nêu điều kiện cung hoặc sao đi cùng."
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-y-kiep.kiep_sat",
+      "starId": "kiep_sat",
+      "nameVi": "Kiếp Sát",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_NAMED_INDIVIDUAL",
+        "note": "Exact Vietnamese individual heading and independent retained natal placement passage match actual catalog identity. T1 does not supply Han; nameHan null, aliases empty.",
+        "evidence": [
+          {
+            "source": "YK1-T1-KIEP",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+          },
+          {
+            "source": "YK1-P-KIEP",
+            "startLine": 1,
+            "endLine": 13,
+            "lfSha256": "0f4d8809b0b5a4563d134b6c9e2bf8f8da018a778edb30cbf00a74afe2c33bef"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "YK1-T1-KIEP",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "YK1-T1-KIEP",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "INDIVIDUAL_GENERAL_PLUS_SEPARATE_CONTEXT_WHERE_PRESENT",
+        "evidence": [
+          {
+            "source": "YK1-T1-KIEP",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+          }
+        ],
+        "clause": "Sát phạt giết chóc, gây tai họa. Chủ sự đâm chém, mổ cắt, châm chích."
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "evidence": [
+          {
+            "source": "YK1-P-KIEP",
+            "startLine": 1,
+            "endLine": 13,
+            "lfSha256": "0f4d8809b0b5a4563d134b6c9e2bf8f8da018a778edb30cbf00a74afe2c33bef"
+          }
+        ],
+        "anchor": "BIRTH_YEAR_BRANCH_TRIAD",
+        "rule": "TY_THAN_THIN_TO_TY_5_TY_DAU_SUU_TO_DAN_2_DAN_NGO_TUAT_TO_HOI_11_HOI_MAO_MUI_TO_THAN_8"
+      },
+      "themes": [
+        {
+          "key": "severe_adversity",
+          "labelVi": "Sát phạt, tai họa theo nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "YK1-T1-KIEP",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+            }
+          ]
+        },
+        {
+          "key": "cutting_piercing",
+          "labelVi": "Đâm chém, mổ cắt, châm chích theo nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "YK1-T1-KIEP",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_INTERPRETATION_EXECUTION_NO_TEMPORAL_IMPORT",
+          "evidence": [
+            {
+              "source": "YK1-T1-KIEP",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+            },
+            {
+              "source": "YK1-P-KIEP",
+              "startLine": 1,
+              "endLine": 13,
+              "lfSha256": "0f4d8809b0b5a4563d134b6c9e2bf8f8da018a778edb30cbf00a74afe2c33bef"
+            }
+          ]
+        },
+        {
+          "kind": "DIA_KIEP_COMPARISON_NOT_ALIAS_SEPARATE_PRIVATE_CONTEXT_ONLY",
+          "evidence": [
+            {
+              "source": "YK1-T1-KIEP",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "HAN_NOT_SUPPLIED_BY_RETAINED_T1"
+      ],
+      "editorial": {
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-y-kiep",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-y-kiep.1",
+        "limitationsVi": [
+          "Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.",
+          "Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+        ],
+        "overviewVi": "Tân Biên ghi Kiếp Sát thuộc Hỏa.",
+        "favourableVi": "Đoạn được giữ không nêu nghĩa cát riêng.",
+        "unfavourableVi": "Nguồn nêu sát phạt giết chóc, tai họa; đâm chém, mổ cắt, châm chích.",
+        "conditionsVi": "Riêng khi tọa Mệnh hoặc Tật Ách, nguồn so sánh với Địa Kiếp, gọi “Địa Kiếp thứ hai”; đây là so sánh có điều kiện, không phải bí danh."
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "blockedRecords": []
+}
