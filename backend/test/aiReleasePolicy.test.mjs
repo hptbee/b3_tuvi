@@ -45,6 +45,22 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
     entry(STAR).aiVerification.push(d);
 };
 
+// Supporting-stars-v1 approvals committed with the supporting editorial release (review digests are pinned literals).
+const SUPPORTING_RELEASED = Object.freeze({
+    hoa_tinh: ['59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hoa_tinh-59da670ffa31.json'],
+    dia_kiep: ['e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_kiep-e0685b378f2b.json'],
+    van_khuc: ['bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_khuc-bc69d9fa93e5.json'],
+    thien_ma: ['92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_ma-92486ac0e6b1.json'],
+    quoc_an: ['43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/quoc_an-43091cda885d.json'],
+    thien_tru: ['947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tru-947aa6d54804.json'],
+    thien_tho: ['bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tho-bde5dc232525.json'],
+    duong_phu: ['30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/duong_phu-30343ed9f797.json'],
+    tue_pha: ['60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/tue_pha-60262409fce5.json'],
+    thien_y: ['ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_y-ad64e4521aa3.json'],
+    kiep_sat: ['e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kiep_sat-e7688d06d9c5.json'],
+});
+const SUPPORTING_RELEASED_IDS = Object.keys(SUPPORTING_RELEASED);
+
 test('committed state: the registered AI profiles, one approval (tu_vi at its r2 digest), every status UNRESOLVED, every other record withheld', () => {
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         assertCommittedRegistry(assert, inputs.aiReviewers);
@@ -54,8 +70,8 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         // every committed report is referenced by one decision.
         const decisions = ledger.entries.flatMap((e) => e.aiVerification.map((d) => ({ starId: e.starId, ...d })));
         const approvals = decisions.filter((d) => d.decision !== 'rejected');
-        const released = library === MAIN ? RELEASED_STAR_IDS : [];
-        assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), library === MAIN ? [['tu_vi', 'approved', RELEASED_DIGEST, RELEASED_PROFILE_ID, RELEASED_REPORT]] : [], 'exactly one committed approval');
+        const released = library === MAIN ? RELEASED_STAR_IDS : SUPPORTING_RELEASED_IDS;
+        assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), library === MAIN ? [['tu_vi', 'approved', RELEASED_DIGEST, RELEASED_PROFILE_ID, RELEASED_REPORT]] : Object.entries(SUPPORTING_RELEASED).map(([starId, [digest, report]]) => [starId, 'approved', digest, RELEASED_PROFILE_ID, report]), 'exactly the committed approvals');
         assert.deepEqual(Object.keys(inputs.reports).sort(), decisions.map((d) => d.reportPath).sort(), 'every committed report is referenced by a committed decision');
         assert.deepEqual(ledger.entries.map((e) => e.starId), library.starIds);
         for (const e of ledger.entries) {
@@ -70,7 +86,7 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         const rejectedNow = new Set(ledger.entries.filter((e) => e.aiVerification.at(-1)?.decision === 'rejected' && e.aiVerification.at(-1)?.reviewedDigest === e.contentDigest).map((e) => e.starId));
         for (const r of evaluation.records) {
             if (released.includes(r.starId)) {
-                assert.equal(r.contentDigest, RELEASED_DIGEST);
+                assert.equal(r.contentDigest, library === MAIN ? RELEASED_DIGEST : SUPPORTING_RELEASED[r.starId][0]);
                 assert.deepEqual(r.reasons, [], r.starId);
                 assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: true }, r.starId);
             } else {
@@ -312,7 +328,7 @@ test('revision 3: one profile serves all three libraries; registration alone rel
     const contextual = readContextualInputs();
     // Registration alone, over a clean ledger (the committed main ledger with its one approval removed, in memory):
     // every record of every library withheld.
-    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, readSupportingInputs(), SUPPORTING_STAR_IDS.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
+    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, withoutApprovals(readSupportingInputs()), SUPPORTING_STAR_IDS.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
         const evaluation = evaluator.evaluate({ ...texts, aiReviewers: registered, now });
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
@@ -678,15 +694,15 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 37 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(11 released, 26 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
         assert.equal(artifact.policy, 'b3-release-policy/3');
         const records = new Map(JSON.parse(inputs.packet).records.map((r) => [r.starId, r]));
-        const released = library === MAIN ? RELEASED_STAR_IDS : [];
+        const released = library === MAIN ? RELEASED_STAR_IDS : SUPPORTING_RELEASED_IDS;
         assert.deepEqual(artifact.stars, library.starIds.map((starId) => (released.includes(starId)
-            ? { starId, publication: 'released', contentDigest: RELEASED_DIGEST, publicContent: records.get(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
+            ? { starId, publication: 'released', contentDigest: library === MAIN ? RELEASED_DIGEST : SUPPORTING_RELEASED[starId][0], publicContent: records.get(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
             : { starId, publication: 'withheld' })));
         // With the approval removed (in memory), the same build releases nothing.
         assert.deepEqual(deriveRelease(library, withoutApprovals(inputs)).artifact.stars, library.starIds.map((starId) => ({ starId, publication: 'withheld' })));

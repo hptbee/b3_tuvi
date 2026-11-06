@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_khuc",
+  "reviewedDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:56:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The following statements match the cited lines: element 水 and 北斗 and 科甲 (W2 L82, L403; W1_K L140); 與文昌逢吉主科第; 單居身命更逢惡殺 無名便佞; 與貪狼火星同垣三合 將相之命; 武貞羊殺破狼居陷地喪命夭折; 同梁武曲會旺宮聰明果決 / 羊陀火鈴沖破只宜空門; 暗痣/斑痕 (W2 L403); 午戌 巨門羊陀沖破 夭折 水大驚險 and 亥卯未 旺地 梁相 聰明博學 / 殺沖破只宜僧道 (WS1X L6); and the 二曲 and 昌曲 lines (IZ3 L356-370).",
+          "locator": "W2:403-403, WS1X:6-6, IZ3:356-370"
+        },
+        {
+          "severity": "LOW",
+          "text": "將相之材 (IZ3 L356) is rendered 'bậc tướng tài'. This loses the explicit 'minister' (相) half, which 'tướng soái, công khanh' elsewhere keeps.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview's 'khi đơn độc gặp sát tinh' omits the palace condition 身命. The unfavourable section restores it ('đơn thủ Thân, Mệnh').",
+          "locator": "sections[0].paragraphs[0]; W2:403-403"
+        },
+        {
+          "severity": "LOW",
+          "text": "'cùng Lương, Tướng mà bị phá' does not name the breaker 殺 (WS1X L6: 殺沖破).",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The severe readings (喪命夭折, 水大驚險, 無名便佞, 只宜空門) are kept at full strength. The overview's 'thậm chí gắn với dấu hiệu yểu chiết' is a hedge, but the unfavourable section states 'chủ mất mạng, yểu chiết' directly.",
+          "locator": "sections[0], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The brightness dispute (IZ3 L355 identical to Văn Xương's table, probably a copy, labelled as inference; against the Ming table and the W2/WS1 lines: 亥卯未 旺, 午戌 陷) is shown neutrally. The non-independence of the two Qing digitisations is disclosed.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Smaller variants are not surfaced. The Qing annotation to 二曲廟垣 reads 文曲宜子午酉 where the Ming reads 子卯酉 (IZ3 L356 / W1_D L162). The Ming Miếu list (子辰巳酉丑) differs from W2 (申子辰 得地, 寅 和平). The public text does not assert Miếu branches, so no stated claim is contradicted.",
+          "locator": "IZ3:356-356; W1_D:161-162; W2:404-407"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The longevity and danger readings are framed as traditional notions, not predictions, both in the unfavourable section and in the limitations. The Lục cát grouping is labelled as Vietnamese practice.",
+          "locator": "sections[2], sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Ming table is attributed as AI-transcribed, and the alternative from 'một bản khác' (WS1) is attributed. The content is paraphrase only. It makes no claim of authentication or rights clearance.",
+          "locator": "sections[2], sections[3], sections[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Every publicContent statement for Văn Khúc was checked against the cited W2 (L82, L85, L403-407), W1_K, WS1X L6, W1_D, IZ3 (L355-370) and IZ1F lines, the claims and the brightness dispute. The element, dipper, favourable and unfavourable readings, their conditions (身命 alone with malefics, 陷地 with 武貞羊殺破狼, 午戌 struck by 巨羊陀, 旺宮/亥卯未 companions) and the full-strength early-death readings are faithful. The brightness dispute is presented neutrally, with its non-independence noted. Only LOW issues were found: 將相 is compressed, the overview omits 身命, a breaker is unnamed, and minor annotation and brightness variants are not surfaced. The record is approved.",
+  "provenanceEvidence": "Claude Code session subagent a3fb4d3ad7d7e1b5f (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

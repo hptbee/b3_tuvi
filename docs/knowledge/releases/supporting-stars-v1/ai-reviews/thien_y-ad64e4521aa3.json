@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_y",
+  "reviewedDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:53:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element Thủy matches YK1-T1-Y:1 ('Thiên Y (Thủy)'). The meanings 'sạch sẽ, cẩn thận, cứu giải bệnh tật' match YK1-T1-Y:2 in full. Adding 'tính' frames the first two as character traits, which is a fair reading of the source.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The meaning clause has no palace or co-star condition. The content states this and does not import the Thiên Riêu co-location from the placement rule (YK1-P-Y:22) as an interpretive condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three source meanings are favourable and are kept as favourable without amplification. The unfavourable section correctly says the retained passage gives no unfavourable meaning.",
+          "locator": "sections[1].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The phrase 'review editorial' is English jargon in reader-facing text. 'Thực thi diễn giải' is engineering wording. Both are understandable but not natural Vietnamese.",
+          "locator": "sections[4].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Gaps (authentication, rights, missing Han name) are acknowledged and no dispute is evident. The statements 'biên soạn riêng tư' and 'review editorial chưa hoàn tất' will be inaccurate once the record is published after AI verification.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'Cứu giải bệnh tật' is attributed to the source ('Nguồn còn nêu'). It is not presented as medical efficacy, and the limitations explicitly exclude diagnosis and treatment decisions.",
+          "locator": "sections[1].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tân Biên matches the T1_TANBIEN citation. The short source phrase is reused, not copied at length. Authentication and rights are stated as incomplete.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every publicContent statement against YK1-T1-Y:1-2 and the placement rule YK1-P-Y:17-22. The element and all three favourable meanings match the source exactly and keep their polarity. No condition is invented and no medical claim is made beyond an attributed traditional reading. Gaps are acknowledged. The only findings are LOW: wording issues and status statements that will go stale on publication. Approved.",
+  "provenanceEvidence": "Claude Code session subagent a4b9d35509cfc738e (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

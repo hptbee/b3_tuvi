@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tho",
+  "reviewedDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thổ (THIEN_THO:1) and the traits điềm đạm, hòa nhã, nhân hậu, từ thiện, gia tăng phúc thọ (THIEN_THO:2) are all reproduced faithfully; no statement goes beyond the two cited lines. The source line is short and is restated, not copied at length.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source states no palace, co-star or brightness condition; the content records none and explicitly declines to invent any.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The trait theme gentle_charitable (nhân hậu, từ thiện) is tagged polarity neutral and the 'Ý nghĩa cát' section mentions only phúc thọ. The source presents these virtues approvingly; tagging them neutral slightly understates them, but they remain stated verbatim in the overview, so nothing is omitted or reversed.",
+          "locator": "facts.themes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The 'Ý nghĩa hung' section correctly states the excerpt gives no unfavourable reading without claiming the star is free of all adverse readings elsewhere; no amplification or softening.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; classical term phúc thọ is kept."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes recorded; gaps (single modern source, Hán identity not attested, no canonical registration) are acknowledged in the limitations section, which also declines to assign group, hóa khí, Bắc/Nam Đẩu or Hán name.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The longevity reading is framed as a traditional view and explicitly 'không phải dự báo tuổi thọ của người đọc'; no certain mortality or personal prediction.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên (sourceId thai-thu-lang-tan-bien, section 3.41); authentication and rights are stated as not verified and remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every publicContent statement and fact against THIEN_THO:1-2 (Tân Biên §3.41: 'Thiên Thọ (Thổ) - Điềm đạm, hòa nhã, nhân hậu, từ thiện, gia tăng phúc thọ'). Element, traits and the longevity/blessing reading are faithful, unconditional as in the source, framed as traditional and not a personal prediction, with gaps and unresolved provenance acknowledged. Only a LOW note that the virtue theme is tagged neutral. Approved.",
+  "provenanceEvidence": "Claude Code session subagent a93f0b147861bf5bf (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

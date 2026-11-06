@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tru",
+  "reviewedDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:01:47Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All statements map to THIEN_TRU L1-2 (Tân Biên §3.45): element Thổ, 'Hay ăn uống, thích rượu thịt', 'Gia tăng tài lộc'. Nothing is added; the short source phrases are reused but are not copying at length.",
+          "locator": "THIEN_TRU:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source states no palace, co-star or brightness condition; the content records that and invents none."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The eating/drinking trait is classed neutral. The source gives it no explicit polarity, so neutral avoids inventing a moral judgement; it is presented without euphemism ('thích rượu thịt' kept). Wealth increase is correctly favourable.",
+          "locator": "facts.themes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The unfavourable section correctly says the excerpt has no hung reading and explicitly does not infer immunity from adverse readings in other sources."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single source; limitations state no independent cross-check and no attested group, hóa khí, dipper or Han name, matching claims.gaps."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the source; explicitly not a personal prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên (sourceId thai-thu-lang-tan-bien); public text says print authentication and rights status are not verified, consistent with UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thiên Trù public content, facts and themes against the only cited span THIEN_TRU L1-2 (Tân Biên §3.45). Element, the eating/drinking tendency and the wealth-increase reading are faithful; no conditions or unfavourable readings are invented, the absence of a hung reading is stated without implying immunity, and limitations and unresolved provenance are disclosed. Approved.",
+  "provenanceEvidence": "Claude Code session subagent a7ed3ae76aa8ca112 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

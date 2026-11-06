@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tue_pha",
+  "reviewedDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:56:14Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Overview and unfavourable readings match D_TUE_PHA:1-2 ('Tuế Phá (Hỏa)', 'Ngang ngược, phá tán'); the dental clause matches D_TUE_PHA:3 ('răng xấu, hay đau'). Nothing interpretive is added and nothing is copied at length.",
+          "locator": "sections[0..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The scope sentence 'sao natal theo chi năm sinh' (placement by year branch) is not stated in the cited lines. It is a scope note, not a reading, and is correct for the Thái Tuế ring, but it has no citation in this bundle.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Mệnh, Thân seated (tọa thủ) condition of the dental clause is kept, kept separate from the unconditional theme, and the comma is explicitly left unresolved rather than turned into AND/OR. Thân is not treated as a functional palace. No condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable polarity of 'ngang ngược, phá tán' is kept without euphemism. The health clause 'răng xấu, hay đau' is kept verbatim and not softened. The favourable section correctly says that no favourable reading is in the source.",
+          "locator": "sections[1..3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Engineering jargon and English show up in reader-facing Vietnamese: 'AND/OR', 'cung chức năng độc lập', 'natal', 'editorial review', 'màu giao diện'. The meaning is accurate but the register is not natural. Wording such as 'tọa thủ tại vị trí Mệnh, Thân được nêu' is also awkward.",
+          "locator": "sections[3].paragraphs[0]; sections[4]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The bundle records no disputes. The limitations section discloses the single witness, missing image verification and unresolved authentication and rights, consistent with claims.gaps.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'quyền và editorial review còn chưa hoàn tất' will be partly stale once this record passes AI editorial verification and is published. The rights part stays true. The lead should consider wording it as a status that does not go stale.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction or diagnosis. The dental clause is explicitly framed as a contextual classical statement, not a diagnosis or personal forecast, and is still shown.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Tân Biên (sourceId thai-thu-lang-tan-bien, §3.62). Authentication and rights are stated as not established, not claimed. The content is a paraphrase, and the short quoted phrases are minimal.",
+          "locator": "sections[0]; sections[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Each publicContent statement was checked against D_TUE_PHA lines 1-3 (Hỏa element, 'ngang ngược, phá tán', and the Mệnh/Thân dental clause). Element, theme polarity and the conditional dental clause are kept faithfully, with the condition left unexecuted and the connective unresolved. No softening, invention or certain prediction was found. Only LOW findings remain: an uncited scope note on year-branch placement, engineering jargon in reader-facing Vietnamese, and a review-status sentence that will go stale. Approved.",
+  "provenanceEvidence": "Claude Code session subagent ad7586a05320c972d (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

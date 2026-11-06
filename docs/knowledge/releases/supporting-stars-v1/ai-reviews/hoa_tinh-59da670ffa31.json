@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_tinh",
+  "reviewedDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "W2 L479 says 只宜過房由外家寄養. The content renders it as 'làm con nuôi nhà khác', which loses 外家 (the maternal family as fosterer). The kin meaning (adoption or fostering out, or taking other parents) is kept.",
+          "locator": "W2:479-479; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview's 'chỉ trong vài tổ hợp ... mới thành cách giàu sang' slightly widens the source's single exception. W2 L479 says 惟 (only) for the 財官格 with Tham Lang. The other favourable combinations (火鈴相遇, 旺宮福論, 羊火同宮) are not 財官格.",
+          "locator": "W2:479-479; sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'cùng độ với Tham Lang nhập Miếu hoặc ở đất Vượng' can be misread as two separate combinations. In 惟貪狼廟旺同度, 廟旺 is a single condition on the co-degree with Tham Lang. The favourable section states it correctly ('cùng độ với Tham Lang ở Miếu, Vượng').",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The birth-direction, year-branch triad, palace-table, flank (吉多尚可, 惟夾忌), Thiên Di and Kình co-palace conditions match the cited lines."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable readings are kept at source strength: 諸宮不美, the injuries to lips/teeth/limbs, 繈褓災厄, 孤克, 下局, the adoption remedy, the flank 敗局 and the Kình+Hỏa/Linh 下格. Both the mitigating and the aggravating parts of the flank note are rendered."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Bản đời Thanh còn chia theo tam hợp chi năm sinh' singles out W2 as 'the Qing version', but one of the 'hai bản khác' keyed to palaces (IZ3 L484) is also a Qing-family transcription, and the other (W1_E L149) is AI-only Ming. The wording implies an era split that is not the actual split.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The disputes over the brightness axis (native vs palace), the star-class label and Kình+Hỏa are shown neutrally. The missing placement counting, the absent transformation and the unused 火星柔弱 note are disclosed."
+        },
+        {
+          "severity": "LOW",
+          "text": "The exclusion of the IZ3 L490 note (陷地下賤，貧窮夭折) as women-only rests on reading 女人 as governing the whole note, which is a parse choice. It is disclosed in the limitations, so it is not hidden.",
+          "locator": "IZ3:490-490; sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the sources, and the injury and isolation readings are framed as views of the classical texts."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The content is paraphrase only and the AI-only Ming material is labelled. No authentication or rights clearance is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "I checked the Hỏa Tinh publicContent and facts sentence by sentence against W2 L90/L479-480, IZ3 L469/L473/L478/L484-490, W1_E L149-157, W1_K L147 and IZ1F L17, together with the claims, excluded scopes, gaps and the three disputes. The star block is rendered faithfully, with conditions and polarity preserved: 性剛強出眾, the injuries, 諸宮不美, the sole Tham Lang 廟旺 exception, the birth-direction and year rules, and the Kình co-palace infancy calamity with its adoption remedy. The triad, palace-table, Hỏa-Linh, flank, Thiên Di and Tứ sát conditions are also faithful. The brightness-axis and Kình+Hỏa disagreements are shown neutrally. Only LOW issues remain: 外家 is lost, the overview's 'vài tổ hợp' wording is loose, its Tham Lang phrase is ambiguous, and the Qing/Ming labelling of the triad versions is imprecise. Decision: approved.",
+  "provenanceEvidence": "Claude Code session subagent a7caf7d4840dee141 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
