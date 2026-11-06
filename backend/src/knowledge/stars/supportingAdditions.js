@@ -1,3 +1,5 @@
+import {appendPreparedSupportingCohort} from './supportingPreparedCohort.js';
+import {SUPPORTING_FIVE_CORE} from './supportingRegistrations.js';
 import {appendPreparedCohortD} from './supportingCohortDAddition.js';
 import {appendPreparedDaiHao} from './supportingDaiHaoAddition.js';
 import {appendPreparedTruTho,appendPreparedCohortC} from './supportingPreparedAdditions.js';
@@ -58,5 +60,5 @@ export function composeSupportingPacket(rawPacket, read) {
     const prepared = appendPreparedTruTho({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles,...c2.sourceFiles},records:[...base.records,...records,...c2Records]},read);
     const withDaiHao = appendPreparedDaiHao(JSON.parse(prepared),read);
     const withCohortC = appendPreparedCohortC(JSON.parse(withDaiHao),read);
-    return appendPreparedCohortD(JSON.parse(withCohortC),read);
+    return appendPreparedSupportingCohort(JSON.parse(appendPreparedCohortD(JSON.parse(withCohortC),read)),read,SUPPORTING_FIVE_CORE);
 }
