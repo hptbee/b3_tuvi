@@ -9,10 +9,10 @@ export const DIR='docs/engineering/release-preparation/supporting-loc-ring-2';
 export const IDS=Object.freeze(['tuong_quan','phi_liem','hi_than','phuc_binh']);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
-const sourceDefinitions='983864edcc205f872eb359f0c765c854a04d4d1108f1ef23a16751d446d8753d';
+const sourceDefinitions='13b231f793c6bb12e368c70863341b42f795373ed5535f66c5bab9ca8fb7af33';
 const blockedDefinitions='4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945';
 // Immutable, source-scoped claim definitions. Editorial words stay separate and change the content digest.
-const claimDefinitions=Object.freeze({"tuong_quan": "3ecc5bc32a15690bba34efd9196e1613c7d54684e8d269e7dffd73d8074e45a3", "phi_liem": "2193776ca6d3339f5f9abe333f6d4ce9bb7da196f682a3abc3dca173f2eea3f4", "hi_than": "5a7a30aeb19b769dbbab15466be8eb22940bda03917ea298bbf886f3cacc3f50", "phuc_binh": "f83731fe9f4b1b9660f00855892ef9863455cd686eed325264fc1e2897bf4509"});
+const claimDefinitions=Object.freeze({"tuong_quan":"4cb0915f9872acd479de5576fca985e002c4006d6b3a554936d1b8cd7d694b7f","phi_liem":"f9929fb0d260c66827e96dd33edf6c4deeb6db0c3ad8a11b0939d7c2e658f187","hi_than":"4f50bdc14fc2f7352c755c668ddd0f570d81e3c3ec2408e27b9b2264e1e3a860","phuc_binh":"570a8304d96e7c70217574e8ac907b421eff26b9f51efe6f2471e8ef3ae86892"});
 const digest=v=>sha256Hex(canonicalJson(v));
 export function prepareSupportingLocRingTwo(input=parseStrictJson(read(DIR+'/candidates.authored.json')),reader=read){
  const fail=s=>{throw Error('SUPPORTING_LOC_RING_TWO_'+s);};

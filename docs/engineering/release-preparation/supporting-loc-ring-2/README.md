@@ -37,3 +37,11 @@ Focused tests distinguish source-comparative literal clauses and keyed name mapp
 Next evidence: collate **欠合** against an inspectable original edition or attributable commentary before completing Tướng Quân meaning; independently review each current-digest Vietnamese paraphrase; inspect complete individual natal entries for contextual/adverse variants; settle rights and historical authentication. Any later canonical registration and eligible editorial review are separate gates. No review has been performed in this cohort.
 
 Local verification: **5/5 focused tests PASS**, generated handoff check PASS, reused F01 source/hand/inventory checks PASS, documentation link tests and full scan PASS. No eligible editorial review or publication approval occurred.
+
+## Canonical integration boundary
+
+The source-only preparation above is a non-granting historical proposal stage. The cumulative canonical follow-up after [#401](https://github.com/hptbee/b3_tuvi/pull/401) registers **only Phi Liêm, Hỉ Thần and Phục Binh** from this exact pinned packet. Tướng Quân stays private, SOURCE_LIMITED, with the complete 欠合/欠和 uncertainty; it is not in the canonical identity list. The fixed descriptor selects the three eligible identities and requires their explicit bounded-source-ready disposition. Tests reject an attempt to register Tướng Quân through that selector.
+
+Source keys `LR2-BAC` preserve the original source bytes while avoiding collision with an older canonical definition. The packet's remaining source metadata stays private; neither the blocked Tướng Quân draft nor its source text is a public fallback. All meanings preserve the original favourable/adverse polarity. There is no executable combination, annual profile, diagnosis, synthesis or permission inference.
+
+The fourth source-ready record in this integration is [Bệnh Phù](../supporting-loc-ring-3/README.md). The four canonical current-content identities, digests and bundle hashes are in its [intake](../supporting-loc-ring-3/intake.json). All remain WITHHELD, with empty review decisions and unresolved source authentication/rights. No registered editorial review was executed. Independent source/domain reviews found no HIGH/MEDIUM; engineering review and exact test evidence are recorded in the PR. Neither constitutes a registered release approval.

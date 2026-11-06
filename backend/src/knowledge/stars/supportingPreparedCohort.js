@@ -9,7 +9,7 @@ export function appendPreparedSupportingCohort(packet,read,descriptor){
  if(typeof text!=='string'||sha256Hex(text)!==descriptor.sha256)fail('REGISTRATION_PIN');
  const addition=parseStrictJson(text);
  if(addition.schema!=='b3.supporting-star-cohort-proposal/1'||addition.scope!=='GENERAL_PRIVATE_PROPOSALS'||addition.publicationIdentity!==null
-  ||!same(addition.cohort,descriptor.ids)||!same(addition.records?.map(r=>r.starId),descriptor.ids)
+  ||!same(addition.cohort,descriptor.cohortIds??descriptor.ids)||!same(addition.records?.map(r=>r.starId),descriptor.ids)
   ||!same(Object.keys(addition.sources??{}),Object.keys(descriptor.sources)))fail('COHORT');
  const originals={};
  for(const [id,path]of Object.entries(descriptor.sources)){
@@ -27,7 +27,10 @@ export function appendPreparedSupportingCohort(packet,read,descriptor){
   }
   Object.values(value).forEach(visit);
  };
- const records=addition.records.map(prepared=>{
+ const selected=descriptor.registeredIds??descriptor.ids;
+ if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!descriptor.ids.includes(id)))fail('SELECTION');
+ const records=addition.records.filter(r=>selected.includes(r.starId)).map(prepared=>{
+  if(descriptor.requiredMeaning&&prepared.status?.meaning!==descriptor.requiredMeaning)fail('SOURCE_READINESS');
   if(prepared.recordId!==descriptor.recordPrefix+prepared.starId||packet.records.some(r=>r.starId===prepared.starId))fail('IDENTITY');visit(prepared);
   const record={...prepared,recordId:'supporting-stars-v1.'+prepared.starId,status:{...prepared.status,canonicalRegistration:'REGISTERED_WITHHELD'}};
   const publicContent=buildSupportingPublicContent(record);if(supportingPublicContentProblems(publicContent).length)fail('CONTENT');

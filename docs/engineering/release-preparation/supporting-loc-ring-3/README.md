@@ -34,3 +34,18 @@ Tests cover source-comparative literal clauses, keyed identities, retained ordin
 Next: independent source/domain review of Bệnh Phù's bounded paraphrase and missing element; separate identity adjudication of T1's final member with inspectable edition evidence. Only after applicable source and editorial gates may a future serialized canonical registration be considered. No canonical/shared files, earlier wave files or release artifacts change here. Full backend runtime CI/browser tests are outside this private preparation change; no full F01 PASS is claimed because its historical engine input-pin mismatch remains.
 
 Local results: **5/5 focused tests PASS**, generated handoff check PASS, reused F01 source/hand/inventory checks PASS, documentation link tests and full scan PASS (1,406 Markdown files). Independent source/domain/editorial review remains pending.
+
+## Canonical Bệnh Phù, blocked Quan Phủ
+
+The proposal-stage metadata above remains distinct from canonical registration. The additive integration after [#401](https://github.com/hptbee/b3_tuvi/pull/401), base `3e43411bec669ec4028eef01d172a6ac6bf35991`, adds **Bệnh Phù only** from this packet and Phi Liêm/Hỉ Thần/Phục Binh from the preceding packet. Canonical cohort matching distinguishes the packet's two investigated identities from its one authored record. Quan Phủ remains BLOCKED_IDENTITY and unregistered; no modernization of the printed Quan Phù subject is assumed. Tướng Quân also stays unregistered/source-limited in the other packet.
+
+[Canonical current-content intake](intake.json) binds all four records, exact source revisions, editorial versions, content digests and private review-bundle hashes. Each independently evaluates as **AI_NO_DECISION / WITHHELD**, integrity and regression valid. Zero registered reviews or publication decisions were created. Source authentication and rights remain UNRESOLVED. Future eligible registered reviewers must inspect their exact bundles, not the historical private handoff.
+
+```sh
+node scripts/release/prepare-ai-review.mjs --library supporting --star phi_liem
+node scripts/release/prepare-ai-review.mjs --library supporting --star hi_than
+node scripts/release/prepare-ai-review.mjs --library supporting --star phuc_binh
+node scripts/release/prepare-ai-review.mjs --library supporting --star benh_phu
+```
+
+The cumulative branch contains 34 canonical supporting records and zero RELEASED; main counts are reported independently until merges. All prior 30 records and ledger/artifact entries are preserved. Backend tests separately validate both source-defined natal sequence directions, absent Bệnh Phù element, adverse polarity, forced blocked selection, source pins, duplicate identities, current-digest intake and actual HTTP withholding. React tests use the real HTTP response and existing disclosure; no private draft is a fallback. No Docker, hosted CI, deployment or browser E2E claim.

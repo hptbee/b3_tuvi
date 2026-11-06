@@ -29,14 +29,14 @@ test('name correspondence pins distinguish natal Fly Lian and Xi Shen without gu
 test('pinned source attribution, natal scope and meaningful adverse claims reject synthetic mutations',()=>{
  assert.equal(prepareSupportingLocRingTwo().records.length,4);
  assert.throws(()=>prepareSupportingLocRingTwo(input,()=> 'changed'),/SOURCE_PIN/);
- for(const mutate of [p=>p.sources['M-ALIASES'].startLine=21,p=>p.sources['Q-phi_liem'].family='INDEPENDENT_CORROBORATION',p=>p.sources['T1-BAC'].sourceAuthentication='AUTHENTICATED',p=>p.sources['M-VI'].path='../../secret']){const p=structuredClone(input);mutate(p);assert.throws(()=>prepareSupportingLocRingTwo(p),/SOURCE_DEFINITION/);}
+ for(const mutate of [p=>p.sources['M-ALIASES'].startLine=21,p=>p.sources['Q-phi_liem'].family='INDEPENDENT_CORROBORATION',p=>p.sources['LR2-BAC'].sourceAuthentication='AUTHENTICATED',p=>p.sources['M-VI'].path='../../secret']){const p=structuredClone(input);mutate(p);assert.throws(()=>prepareSupportingLocRingTwo(p),/SOURCE_DEFINITION/);}
  for(const mutate of [p=>p.records[1].nameHan='蜚廉',p=>p.records[1].nameHan='飛簾',p=>p.records[2].starId='thien_hy',p=>p.records[2].nameHan='天喜',p=>p.records[0].sourceDefinition.clause='將軍屬木主威猛',p=>p.records[0].disputedReadings=[],p=>p.records[3].themes[0].polarity='favourable',p=>p.records[1].placement.origin='ANNUAL',p=>p.records[2].placement.ordinal=6,p=>p.records[0].status.meaning='VERIFIED',p=>p.records[3].status.publication='RELEASED']){const p=structuredClone(input);mutate(p);assert.throws(()=>prepareSupportingLocRingTwo(p),/IDENTITY|CLAIM_DEFINITION/);}
 });
 test('private content digests bind rewording independently of source revision and cannot authorize publication',()=>{
  const before=prepareSupportingLocRingTwo(),p=structuredClone(input);p.records[3].editorial.limitationsVi.push('Cần đối chiếu nguyên bản.');const after=prepareSupportingLocRingTwo(p);
  assert.notEqual(before.records[3].contentDigest,after.records[3].contentDigest);assert.equal(before.records[3].sourceRevision,after.records[3].sourceRevision);
  for(const r of after.records){assert.equal(r.publicationIdentity,null);assert.equal(r.publication,'WITHHELD');assert.equal(r.editorialReview,'NOT_PERFORMED');assert.equal(r.canonicalRegistration,'NOT_REGISTERED');assert.equal(r.releasePermission,'NONE');assert.equal(r.rights,'UNRESOLVED');}
- for(const id of IDS){assert.ok(!CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ for(const id of IDS){if(id==='tuong_quan'){assert.ok(!CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id),null);}else{assert.ok(CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id).publication.state,'withheld');}}
  assert.equal(after.newCanonicalRecords+after.newEditorialApprovals+after.newReleased,0);
  p.publicationIdentity='supporting-stars-v1.phuc_binh';assert.throws(()=>prepareSupportingLocRingTwo(p),/IDENTITY/);
  p.publicationIdentity=null;p.records[1].editorial.overviewVi='Bạn chắc chắn sẽ chết sớm.';assert.throws(()=>prepareSupportingLocRingTwo(p),/REGRESSION/);

@@ -143,6 +143,7 @@ export const unitTests = [
     'test/supportingCohortDRegistration.test.mjs',
     'test/supportingFiveRegistration.test.mjs',
     'test/supportingLocRingRegistration.test.mjs',
+    'test/supportingLocAdverseRegistration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
