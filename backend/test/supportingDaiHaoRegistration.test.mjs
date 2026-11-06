@@ -14,10 +14,10 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),record=packet.records.find(r=>r.starId==='dai_hao');
 const original=JSON.parse(read(SUPPORTING_DAI_HAO_PATH)).records.find(r=>r.starId==='dai_hao');
-const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,p.records.findIndex(r=>r.starId==='dai_hao'));for(const key of Object.keys(SUPPORTING_DAI_HAO_SOURCES))delete p.sourceFiles[key];for(const key of ['D_TUE_PHA','D_DIEU_KHACH','D_NATAL_RING','D_THIEU_DUONG'])delete p.sourceFiles[key];return p;};
+const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,p.records.findIndex(r=>r.starId==='dai_hao'));for(const key of Object.keys(SUPPORTING_DAI_HAO_SOURCES))delete p.sourceFiles[key];for(const key of ['D_TUE_PHA','D_DIEU_KHACH','D_NATAL_RING','D_THIEU_DUONG','C_DUONG','C_HOA','C_PLACE_DUONG','C_PLACE_HOA'])delete p.sourceFiles[key];return p;};
 
 test('only the source-ready individual natal Đại Hao record is registered, preserving original adverse prose',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,21);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,23);
  assert.equal(record.recordId,'supporting-stars-v1.dai_hao');assert.equal(record.nameHan,'大耗');assert.deepEqual(record.aliases,[]);
  assert.deepEqual(record.editorial,original.editorial);assert.deepEqual(record.themes,original.themes);assert.deepEqual(record.conditions,[]);
  assert.equal(record.sourceDefinition.clause,'大耗退祖');assert.equal(record.placement.origin,'NATAL');assert.equal(record.placement.ordinal,9);
@@ -49,7 +49,7 @@ test('canonical current-content bundles and empty decisions never release new co
  }
  const b=buildBundle('supporting','dai_hao',{root});assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
  const ledger=JSON.parse(inputs.aiLedger);assert.deepEqual(ledger.entries.at(-1).aiVerification,[]);
- const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,21);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,23);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 
 test('Thương proposal fixes only the false-positive disclaimer; canonical digest/gates remain unchanged',()=>{
