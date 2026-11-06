@@ -1,0 +1,55 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 24,
+    "totalCells": 168,
+    "registeredRecords": 50,
+    "releasedRecords": 42,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "bf69c00699a5ff3719adfcbaa912daa8ba504f540ed131301b76d2c28fef00ad",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:pha_quan:tai_bach:1",
+      "token": "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ",
+      "contentDigest": "a07d6f06759beb8a4560357ad19600de8023313e113c2d729a002ed85a3caa4a",
+      "sourceRevision": "c344ec652ae9b55242b995a739bc2b357fe6a3577fbeb182c0136d00673e09e1",
+      "editorialVersion": "f2eecd733b74ccca606321029ebcad531273cc0a9198221ab3697d586e9e808a",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:pha_quan:tai_bach:2",
+      "token": "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
+      "contentDigest": "08926d179c6ad6534651b9e0c51e3ec46a4c76d421e359216ab8139bc6c5468b",
+      "sourceRevision": "3c754b410c71c890838cd06bbde7bd4c650ef73cadf5fa9e3a787e2859e5dbb1",
+      "editorialVersion": "4ad1641926facdd2b9a36b200f281c8fb4f39a00030a1878a7d408da8ced3998",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:tu_vi:tai_bach:3",
+      "token": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw",
+      "recordId": "v3-interpretation-units.v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw",
+      "contentDigest": "3fa0ab03c35b11106b49d5406dc0f1fbab84c82f00da74a436882f07f68cd706",
+      "sourceRevision": "db4f48d188b0ecaf729bb1a044847b5ec8c74f904fa1cf151fb80c9fc599b798",
+      "editorialVersion": "9c0e9bbdd385fda932f5a012dcc0555c5a7444058cde1c20109b46d5d689b145",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

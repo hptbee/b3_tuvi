@@ -12,7 +12,7 @@ const json=p=>JSON.parse(read(p));
 const R='docs/knowledge/research/';
 export const TAI_BACH_REFS={
     p1Ref:`${R}v3-domain-rulings-p1/conventions.json`,p2Ref:`${R}v3-p2-ref001-star-specs/p2-conventions.json`,specsRef:`${R}contextual-stars-v2/SPECS.json`,
-    families:[{id:'taibach1',packetRef:`${R}v3-p2-tai-bach-units/tai-bach-units.json`},{id:'taibach2',packetRef:`${R}v3-p2-tai-bach-units-2/tai-bach-units-2.json`}],
+    families:[{id:'taibach1',packetRef:`${R}v3-p2-tai-bach-units/tai-bach-units.json`},{id:'taibach2',packetRef:`${R}v3-p2-tai-bach-units-2/tai-bach-units-2.json`},{id:'taibach3',packetRef:`${R}v3-p2-tai-bach-units-3/tai-bach-units-3.json`}],
 };
 const source=json(TAI_BACH_REFS.specsRef).sources.J2;
 const families=TAI_BACH_REFS.families.map(f=>{

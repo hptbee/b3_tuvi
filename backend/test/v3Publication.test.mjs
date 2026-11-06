@@ -104,6 +104,9 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read(quanLocCohort)).sources)put(ref.path,read(ref.path));
  // Its r2 successor cohort (P2:that_sat:quan_loc:2) and every cited source are mandatory derivation inputs as well.
  for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
+ // Tài Bạch batch 3 (Phá Quân entry and its Tử Vi pair): Phá Quân :1, Phá Quân :2, Tử Vi :3.: its pinned cohort file and every cited source.
+ const tb3Cohort='docs/engineering/release-preparation/tai-bach-batch3-cohort/candidates.authored.json';put(tb3Cohort,read(tb3Cohort));
+ for(const ref of JSON.parse(read(tb3Cohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));

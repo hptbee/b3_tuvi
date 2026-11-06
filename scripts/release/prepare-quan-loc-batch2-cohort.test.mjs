@@ -56,7 +56,7 @@ test('the successor record replaces the batch-1 record in place under the same i
 test('registration is withheld and additive: 35 released records byte-identical, nothing reviewed, approved or released', () => {
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
-    assert.equal(Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length,39); // 35 plus the four Tai Bach batch-2 releases
+    assert.equal(Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length,42); // 35 plus the four Tai Bach batch-2 releases
     assert.equal(artifact.candidates.find(c=>c.candidateId===TOKEN).publication,'withheld');
     assert.deepEqual(evaluation.records.find(r=>r.starId===TOKEN).reasons,['AI_NO_DECISION']);
     const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===TOKEN);

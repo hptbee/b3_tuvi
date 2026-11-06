@@ -166,12 +166,16 @@ const palaceCases=[
  ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:1'],false,'released','thien_co','tai_bach'],
  ['Thiên Đồng alone at Tài Bạch',birth(10,4,1960,2,1),['P2:thien_dong:tai_bach:1'],false,'released','thien_dong','tai_bach'],
  ['Cự Môn alone at Tài Bạch',birth(28,3,1960,14,1),['P2:cu_mon:tai_bach:1'],false,'released','cu_mon','tai_bach'],
+ // Tài Bạch batch 3 (engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-3).,
+ ['Phá Quân at Tý in Tài Bạch',birth(1,1,1960,18,-1),['P2:pha_quan:tai_bach:1'],false,'released','pha_quan','tai_bach'],
+ ['Phá Quân + Tử Vi at Tài Bạch',birth(4,4,1960,22,-1),['P2:pha_quan:tai_bach:2'],false,'released','pha_quan','tai_bach'],
+ ['Tử Vi + Phá Quân at Tài Bạch (solo opening undetermined under SCOPE-1)',birth(4,4,1960,22,-1),['P2:tu_vi:tai_bach:3'],true,'released','tu_vi','tai_bach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(47);expect(committedReleasedCount).toBe(39);
+ expect(artifact.candidates).toHaveLength(50);expect(committedReleasedCount).toBe(42);
  expect(new Set(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId))).toEqual(new Set(['M3:menh:thien_dong:04a','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url'))));
 
 });

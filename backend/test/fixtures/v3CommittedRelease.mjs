@@ -42,7 +42,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg': '19441fa07f56ab981e08db8d29d86e1a5d76c1b677fb2bab42d81d9e0b548510',
     'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ': '487c4b3b13c6c22e4ad6200bb70696d3a424b46ee754c204fbba06f682a66b96',
     'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox': 'c0d7c43edca7bf49afe6d1979a240fa081396ba958c87165e28e265cfc5f7713',
-    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE': '3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3'
+    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE': '3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3',
+    // Tài Bạch batch 3 (Phá Quân entry and its Tử Vi pair): Phá Quân :1, Phá Quân :2, Tử Vi :3.
+    'v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6MQ': 'a07d6f06759beb8a4560357ad19600de8023313e113c2d729a002ed85a3caa4a',
+    'v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg': '08926d179c6ad6534651b9e0c51e3ec46a4c76d421e359216ab8139bc6c5468b',
+    'v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw': '3fa0ab03c35b11106b49d5406dc0f1fbab84c82f00da74a436882f07f68cd706'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.

@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "3fa0ab03c35b11106b49d5406dc0f1fbab84c82f00da74a436882f07f68cd706",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:20:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:634 破軍同先難後易 as 'tiên nan hậu dị' (trước khó, sau dễ), faithful to the clause; only short terms are quoted, no lengthy reproduction."},
+        {"severity": "INFO", "text": "Exclusion prose matches the encoded tree and cited lines J2:652-660 (加空劫極貧; 家忌 / 耗忌 open readings; hãm-brightness arms for Văn Xương, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh)."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is Tử Vi plus Phá Quân same palace in Tài Bạch, as the source states; the Sửu/Mùi note matches engineObservedBranchIds [2,8]. No age, sex, brightness or Tứ Hóa condition is invented, and detailVi says so explicitly."},
+        {"severity": "LOW", "text": "J2:653 Văn Xương 陷地將同陀火鈴空 is encoded and described by the brightness (hãm) leaf alone, which is broader than the source's hãm-plus-malefics wording; this errs toward withholding and so does not over-serve, but the prose simplifies the source condition."},
+        {"severity": "INFO", "text": "The opposite-palace Không/Kiếp case is described as withheld; in the definition this comes from the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative (UNRESOLVED), not the primary tree. The prose is consistent only if convention alternatives withhold at runtime, as the alternatives model implies."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Mixed polarity kept: both 'tiên nan' and 'hậu dị' are stated with equal weight; adverse co-host tail 極貧 is rendered at full strength ('cực nghèo'), not softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is accurate and natural; classical terms (tiên nan hậu dị, gia Không Kiếp cực bần, gia kỵ, hao kỵ, hãm) are preserved and glossed."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Gaps acknowledged: undefined meaning of 家忌 / 耗忌, unapproved brightness table, and the opposite-palace convention are each disclosed. The scope reading that 加羊陀火鈴空劫不旺 qualifies the Tử Vi opening and not this clause is stated openly in detailVi."},
+        {"severity": "INFO", "text": "The parallel Phá Quân entry clause (紫微同先去後生) is disclosed in relationNoticeVi as same-direction and not netted, without quoting an unreleased peer."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi states it is not a guarantee or certain prediction about wealth or timing; no scientific or personal certain claim is made."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Tài Bạch, Tử Vi line is correct; source disclosure states the transcription is not collated with the original woodblock; sourceAuthentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. The single paragraph faithfully renders 破軍同先難後易 with both halves of its mixed polarity, keeps the source condition (Tử Vi with Phá Quân in Tài Bạch, Sửu/Mùi), and the exclusion prose matches the encoded withholding arms with open readings and unapproved brightness disclosed. One LOW note: the Văn Xương arm is described and encoded by hãm brightness alone, broader than the source's hãm-plus-malefics wording, which only withholds more.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

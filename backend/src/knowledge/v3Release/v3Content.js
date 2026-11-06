@@ -64,8 +64,10 @@ export function requiredPairPeerOf(unitId){
 // Tài Bạch batch 2 (tai-bach-batch2-cohort): four solo entry openings with a six-malefic exclusion and the CO-1 supporting-star arms.
 export const TAI_BACH_BATCH2_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:2','P2:thien_co:tai_bach:1','P2:thien_dong:tai_bach:1','P2:cu_mon:tai_bach:1']);
 // Every registered Tài Bạch unit (evaluated by the Tài Bạch family registry, wave 4).
-export const TAI_BACH_UNIT_IDS=Object.freeze([...TAI_BACH_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS]);
+// Tài Bạch batch 3 (tai-bach-batch3-cohort), registered WITHHELD until each record's own registered review.
+export const TAI_BACH_BATCH3_UNIT_IDS=Object.freeze(['P2:pha_quan:tai_bach:1','P2:pha_quan:tai_bach:2','P2:tu_vi:tai_bach:3']);
+export const TAI_BACH_UNIT_IDS=Object.freeze([...TAI_BACH_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH3_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH3_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -93,7 +95,8 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thai_am:quan_loc:1':['thai_am','quan_loc',['thien_dong'],'favourable'],'P2:thai_duong:quan_loc:1':['thai_duong','quan_loc',['thai_am'],'favourable'],
  'P2:tu_vi:quan_loc:1':['tu_vi','quan_loc',['thien_phu'],'favourable'],
  'P2:tu_vi:tai_bach:2':['tu_vi','tai_bach',[],'favourable'],'P2:thien_co:tai_bach:1':['thien_co','tai_bach',[],'mixed'],
- 'P2:thien_dong:tai_bach:1':['thien_dong','tai_bach',[],'mixed'],'P2:cu_mon:tai_bach:1':['cu_mon','tai_bach',[],'mixed']});
+ 'P2:thien_dong:tai_bach:1':['thien_dong','tai_bach',[],'mixed'],'P2:cu_mon:tai_bach:1':['cu_mon','tai_bach',[],'mixed'],
+ 'P2:pha_quan:tai_bach:1':['pha_quan','tai_bach',[],'favourable'],'P2:pha_quan:tai_bach:2':['pha_quan','tai_bach',['tu_vi'],'mixed'],'P2:tu_vi:tai_bach:3':['tu_vi','tai_bach',['pha_quan'],'mixed']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));

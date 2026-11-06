@@ -1,0 +1,57 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46dGFpX2JhY2g6Mg",
+  "reviewedDigest": "08926d179c6ad6534651b9e0c51e3ec46a4c76d421e359216ab8139bc6c5468b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:18:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:652 紫微同先去後生 as 'tiên khứ hậu sinh' (wealth first goes out, later is produced); faithful paraphrase, only the short clause is quoted. Exclusion prose tracks J2:652 加空劫極貧 and J2:653-660 supporting-star adverse clauses as encoded."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is Phá Quân with Tử Vi co-located in Tài Bạch (ALL_OF), matching the source; the Sửu/Mùi note is a structural fact consistent with engineObservedBranchIds. No age, sex, brightness or Tứ Hóa condition invented, and detailVi states the source gives none. Brightness, 家忌 and 耗忌 operands are left UNRESOLVED and disclosed as blocking display, not guessed."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "MIXED polarity kept: both the earlier loss and the later gain are stated with equal weight; the adverse 'cực nghèo' (極貧) tail is rendered at full strength in exclusionVi."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Open conventions are disclosed neutrally: tail scope of 加空劫 (EX-1), opposite-palace Không/Kiếp (B3-ADJ-v1-016), undefined 家忌/耗忌, and unapproved brightness table. Relation notice discloses the same-direction Tử Vi entry clause without quoting it or netting."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Toàn Thư iztro transcription, quyển 2, Tài Bạch, Phá Quân line is correct; source authentication disclosed as not collated; rights and authentication remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Independent review of P2:pha_quan:tai_bach:2 (紫微同先去後生). The Vietnamese faithfully paraphrases the mixed loss-then-gain reading, keeps the co-host condition exactly, renders the 極貧 tail and supporting-star adverse arms at full strength as exclusions, discloses unresolved operands and conventions, attributes correctly and makes no certain prediction. All dimensions PASS; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
