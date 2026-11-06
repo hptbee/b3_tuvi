@@ -91,36 +91,54 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
 // Literal engine-cast witnesses shared with the backend contract regression, never synthetic approvals.
 const birth=(day,month,year,hour,gender)=>({day,month,year,hour,gender});
 const phaCases=[
- ['04a only',birth(17,11,1995,18,-1),['04a'],false,'released'],
- ['04a then 07',birth(22,11,1996,20,-1),['04a','07'],false,'released'],
- ['05 then 10a',birth(6,1,1974,14,1),['05','10a'],false,'released'],
- ['10a then 12',birth(27,3,1996,6,1),['10a','12'],false,'released'],
+ // Phá Quân Mệnh 02/03/24a are served under D-8a only when Phá Quân is the sole main star in Mệnh; a co-hosted chart leaves them UNRESOLVED.
+ ['04a only (Tử Vi co-hosts: 02/03 UNRESOLVED)',birth(17,11,1995,18,-1),['04a'],true,'released'],
+ ['04a then 07 (Tử Vi co-hosts: 02/03 UNRESOLVED)',birth(22,11,1996,20,-1),['04a','07'],true,'released'],
+ ['05 then 10a (Phá Quân sole: D-8a 02 and 03 also served)',birth(6,1,1974,14,1),['05','10a','02','03'],false,'released'],
+ ['10a then 12 (Phá Quân sole: D-8a 02 and 03 also served)',birth(27,3,1996,6,1),['10a','12','02','03'],false,'released'],
  ['14 with convention-dependent sibling',birth(26,8,1964,21,1),['14'],true,'released'],
- ['10a with contested sibling',birth(12,9,1974,16,1),['10a'],true,'released'],
+ ['10a with contested sibling (Phá Quân sole: D-8a 02 and 03 also served)',birth(12,9,1974,16,1),['10a','02','03'],true,'released'],
  ['only convention-dependent',birth(21,8,1993,17,1),[],false,'not_evaluable'],
  ['star outside Menh',birth(10,3,1993,12,1),[],false,'no_applicable'],
- ['uncertain calendar',birth(7,7,1967,18,1),[],false,'not_evaluable']
+ ['uncertain calendar',birth(7,7,1967,18,1),[],false,'not_evaluable'],
+ // Literal D-8a witnesses (units files, ENGINE_CAST): solo-host positives and a co-hosted UNRESOLVED.
+ ['D-8a 02 and 03 solo (24a contested keeps the chart undetermined)',birth(3,6,1964,22,-1),['05','10a','02','03'],true,'released'],
+ ['D-8a 02, 03 and 24a solo female',birth(17,2,2003,12,-1),['02','03','24a'],false,'released'],
+ ['D-8a 02 and 03 co-hosted: UNRESOLVED',birth(24,4,1986,22,1),[],false,'not_evaluable']
 ].map(row=>[...row,'pha_quan']);
 // Literal source-scoped outcomes independently checked by the backend wave regression.
 const otherCases=[
- ['Vũ Khúc two readings',birth(19,3,1969,16,1),['03a','04a'],false,'released','vu_khuc'],
+ // Tham Lang co-hosts, so the D-8a Vũ Khúc 02 is UNRESOLVED and the chart is undetermined.
+ ['Vũ Khúc two readings',birth(19,3,1969,16,1),['03a','04a'],true,'released','vu_khuc'],
  ['Vũ Khúc convention sibling',birth(10,1,1960,4,1),['03a'],true,'released','vu_khuc'],
- ['Vũ Khúc contested',birth(24,5,2004,14,-1),[],false,'not_evaluable','vu_khuc'],
- ['Vũ Khúc conditions absent',birth(17,3,1998,4,-1),[],false,'no_applicable','vu_khuc'],
+ // Vũ Khúc sole in Mệnh: only the D-8a 02 is served; 03a stays contested, so the chart is undetermined (was not_evaluable).
+ ['Vũ Khúc contested',birth(24,5,2004,14,-1),['02'],true,'released','vu_khuc'],
+ // The D-8a 02 is UNRESOLVED here (SCOPE-1), so never a settled negative.
+ ['Vũ Khúc conditions absent',birth(17,3,1998,4,-1),[],false,'not_evaluable','vu_khuc'],
+ ['Vũ Khúc 02 solo (D-8a)',birth(10,9,2015,8,-1),['02'],false,'released','vu_khuc'],
  ['Cự Môn 04',birth(14,5,1987,2,1),['04'],false,'released','cu_mon'],
  ['Cự Môn 05 adverse',birth(13,12,1978,0,1),['05'],false,'released','cu_mon'],
- ['Cự Môn 06 cohost',birth(23,12,2024,18,-1),['06'],false,'released','cu_mon'],
+ // Thiên Cơ co-hosts, so the D-8a Cự Môn 08d is UNRESOLVED and the chart is undetermined.
+ ['Cự Môn 06 cohost',birth(23,12,2024,18,-1),['06'],true,'released','cu_mon'],
+ ['Cự Môn 08d solo female (D-8a)',birth(1,6,1975,10,-1),['08d'],false,'released','cu_mon'],
  ['Cự Môn near miss',birth(15,2,1960,22,1),[],false,'no_applicable','cu_mon'],
- ['Thiên Tướng 04c',birth(18,6,1987,12,-1),['04c'],false,'released','thien_tuong'],
- ['Thiên Tướng conditions absent',birth(10,2,1997,20,-1),[],false,'no_applicable','thien_tuong'],
+ // Liêm Trinh co-hosts, so the D-8a Thiên Tướng 02 is UNRESOLVED and the chart is undetermined.
+ ['Thiên Tướng 04c',birth(18,6,1987,12,-1),['04c'],true,'released','thien_tuong'],
+ ['Thiên Tướng 02 solo (D-8a)',birth(3,9,1961,18,-1),['02'],false,'released','thien_tuong'],
+ ['Thiên Tướng conditions absent',birth(10,2,1997,20,-1),[],false,'not_evaluable','thien_tuong'],
  ['Liêm Trinh 08a',birth(12,9,1964,14,1),['08a'],false,'released','liem_trinh'],
  ['Liêm Trinh 09 conditions absent',birth(12,2,1966,3,1),[],false,'no_applicable','liem_trinh'],
  ['Liêm Trinh 09',birth(3,9,1976,0,1),['09'],false,'released','liem_trinh'],
- ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
- ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
- ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
- ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
- ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
+ // Thái Âm sole in Mệnh: the D-8a 02 is also served.
+ ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b','02'],false,'released','thai_am'],
+ // Thái Âm sole: only the D-8a 02 is served; 05 stays contested (was not_evaluable).
+ ['Thái Âm contested',birth(13,4,1988,0,1),['02'],true,'released','thai_am'],
+ // Thái Âm sole: only the D-8a 02 applies (was no_applicable).
+ ['Thái Âm conditions absent',birth(10,9,1991,12,-1),['02'],false,'released','thai_am'],
+ ['Thái Âm 02 solo (D-8a)',birth(22,4,2018,22,-1),['02'],false,'released','thai_am'],
+ // Thiên Đồng 04a is WITHHELD on main (V3_PUBLIC_RIGHTS_WORDING gate): nothing is served and it is no longer a witness.
+ ['Thiên Đồng 04a Hợi Canh (withheld)',birth(23,2,2000,5,-1),[],false,'no_applicable','thien_dong'],
+ ['Thiên Đồng 04a male peer (withheld)',birth(23,2,2000,5,1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
@@ -165,9 +183,9 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(36);expect(committedReleasedCount).toBe(35);
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual(['v3u-'+Buffer.from('P2:thien_phu:tai_bach:1').toString('base64url')]);
-
+ expect(artifact.candidates).toHaveLength(50);expect(committedReleasedCount).toBe(41);
+ // Withheld on main: Thiên Đồng 04a (rights wording), the Tài Bạch Thiên Phủ unit and the Quan Lộc batch.
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['M3:menh:thien_dong:04a','P2:thien_phu:tai_bach:1','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
