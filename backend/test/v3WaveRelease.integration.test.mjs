@@ -153,14 +153,15 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: the 23 earlier releases preserved and the five Wave 2f units released; two candidates withheld', () => {
+test('committed artifact: every earlier release preserved; Thien Dong 04a and That Sat / Thien Di 5 released; none withheld', () => {
     assert.equal(artifact.candidates.length, 30);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    // The five Wave 2f approvals are recorded after the first-round review history was reconciled (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md).
-    assert.equal(V3_COMMITTED_RELEASED.length, 28);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
+    // 28 after the five Wave 2f approvals (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md); 30 after 04a and That Sat / Thien Di 5
+    // were approved on fresh reviews of their REVISIONS-7 digests (release-preparation/menh-p0-withheld/RELEASE_RECORD.md).
+    assert.equal(V3_COMMITTED_RELEASED.length, 30);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {

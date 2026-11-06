@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+  "reviewedDigest": "d708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T13:01:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the clause 紫微同在外多遂誌 from J2:700 (七殺 entry under 遷移宮) as 'đồng cung Tử Vi thì tại ngoại đa toại chí, tức ra ngoài nhiều phần được toại chí'. This matches the source; only the eight-character clause is quoted. The J2:700 line hash (a0f845c0...) was recomputed and matches, and the unit in star-specs.json (units/22, P2:that_sat:thien_di:5) matches the bundle definition.",
+          "locator": "publicContent.paragraphs[0]; J2:700"
+        },
+        {
+          "severity": "INFO",
+          "text": "exclusionVi paraphrases the tail 加羊陀火鈴空劫又操心不寧或流蕩天涯 correctly: the six stars are named correctly (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), and the outcome is rendered as 'lo nghĩ không yên hoặc phiêu bạt khắp nơi'. 'phiêu bạt khắp nơi' is a slightly freer rendering of 流蕩天涯 ('lưu lạc chân trời') but keeps its meaning and strength.",
+          "locator": "publicContent.exclusionVi; J2:700 tail"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition is exactly what the source states: Thất Sát is the host of Thiên Di (function palace), and Tử Vi is in the same palace (same_palace [that_sat, tu_vi], cohostMode ALL_OF). This follows 紫微同 in the Thất Sát entry. No branch, stem, sex, brightness or Tứ Hóa condition is invented. conditionVi states the co-star and same-palace requirement and limits the scope to being away from home (在外).",
+          "locator": "definition.condition; publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The exclusion is a host-presence OR over the six tail stars. This follows EX-1 (an end-of-entry tail covers the co-host sub-clauses) and B3-ADJ-v1-016 (host palace as a sufficient gate). Here the tail directly follows the 紫微同 sub-clause, so the pair-level and entry-level readings give the same exclusion. HOST_PLUS_OPPOSITE is kept as an alternative that evaluates as UNRESOLVED and is not applied silently. exclusionVi describes the encoded gate accurately: 'Khi một trong các sao ấy ở cùng cung Thiên Di thì không áp dụng lời cát lợi này.'",
+          "locator": "definition.exclusion; conventions EX-1, B3-ADJ-v1-016"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable clause keeps its moderate strength: 多遂誌 becomes 'nhiều phần được toại chí', which is neither amplified nor made certain. The adverse tail is not omitted or softened. It is stated in exclusionVi, and cautionVi says the favourable line does not erase the unfavourable malefic reading in the same entry (Rule E).",
+          "locator": "publicContent.paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate, and it keeps the classical terms (toại chí, tại ngoại, đồng cung, sát tinh). The editor-directed wording that the previous review flagged is gone: all fields are neutral statements to the reader. No internal ids, convention codes or project vocabulary appear in the served text.",
+          "locator": "publicContent (all fields)"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi's second sentence ('Sắc thái cát lợi của câu này không cho thấy câu nào trội hơn hay mâu thuẫn với câu nào') is somewhat abstract and does not name the sentences it compares. It is accurate and neutral, so this is a stylistic note only.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open attachment question (whether the tail covers only the Tử Vi sub-clause or the whole entry) is disclosed neutrally in plain words, without choosing a side. The HOST_PLUS_OPPOSITE reading is disclosed as 'cũng có cách đọc xét cả sát tinh ở cung đối diện'. sourceExplanationVi acknowledges that the source gives no condition on age, sex, brightness or Tứ Hóa.",
+          "locator": "publicContent.exclusionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "EX-1 also records a generated NO_TAIL (neutralize) alternative, in which the tail would not act on this candidate. The served text does not mention it. Because the tail immediately follows the 紫微同 clause, this reading has weak textual support for this unit, and the pair-level and entry-level readings agree. The omission does not misstate the encoding.",
+          "locator": "definition.alternatives[0] (EX-1 NO_TAIL)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The bundle lists no relations or cell disputes for this unit. CSI-D-042 in relations.json concerns the Vũ Khúc and Thất Sát pair (J2:691 and J2:700), not the Tử Vi sub-clause. relationNoticeVi correctly says that the Tử Vi entry (J2:688) has its own lines, without quoting an unreleased peer.",
+          "locator": "relations.json CSI-D-042; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the source, and nothing is presented as scientific fact. cautionVi rules out a certain prediction: it does not guarantee success away from home and does not encourage risk. The record contains no medical, mortality or fertility content.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution names Tử Vi Đẩu Số Toàn Thư, the iztro transcription of juan 2, the Thiên Di (遷移宮) section and the Thất Sát line, which is consistent with J2:700. sourceDisclosureVi says the transcription has not been checked against the original woodblock edition. Source authentication and rights stay UNRESOLVED in the definition and citations and are not claimed. Only a short clause is quoted.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi; definition.sourceAuthentication/rights"
+        },
+        {
+          "severity": "INFO",
+          "text": "The sentenceMap sha256 values could not be reproduced as plain UTF-8 sha256 of each field, because the hashing method is not documented in the bundle. The publicContent fields are identical to editorialDefinition.editorial (detailVi = sourceExplanationVi). The reviewer did not independently recompute contentDigest.",
+          "locator": "editorialDefinition.sentenceMap"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves the favourable co-host clause 紫微同在外多遂誌 from the Thất Sát entry of the Juan 2 Thiên Di section (J2:700). The condition is exactly what the source states: Thất Sát and Tử Vi in the same function palace, Thiên Di. The exclusion is the entry's tail 加羊陀火鈴空劫 as a host-presence gate, following EX-1 and B3-ADJ-v1-016. The served Vietnamese describes this exclusion accurately. It also states the adverse tail outcome without softening and discloses two open questions neutrally: whether the tail attaches to the sub-clause or the whole entry, and the opposite-palace reading. The favourable strength (多) is not amplified, the caution rules out a certain prediction, no internal vocabulary or editor-directed instructions remain, and the attribution and unverified-source disclosure are present. Low findings only: the NO_TAIL alternative is not disclosed but has weak support here, and one sentence of the relation notice is abstract. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context and no access to earlier review sessions. Only files in the review directory were read, and each sha256 was verified against MANIFEST.txt: bundle.json fd1f76343dc281683c1bbc4f4d6384a8a5442a4177b12292eb83cb89d1fd8ce3; derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (line 700 LF hash recomputed: a0f845c065defaa32f3c3983b9b05f1750428c091021894d14cce6d2c64ca126); star-specs.json 8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb; relations.json e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362; conventions.json 87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe; p2-conventions.json 57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; contract.authored.json ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7. API request ids are not visible inside this session."
+}

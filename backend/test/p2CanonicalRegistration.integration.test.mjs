@@ -20,7 +20,9 @@ const id = 'P2:that_sat:thien_di:5', token = tokenOf(id);
 const inputs = readV3Inputs(), records = JSON.parse(inputs.packet).records;
 const record = records.find(r => r.starId === token);
 const witnesses = JSON.parse(fs.readFileSync(root + 'docs/engineering/release-preparation/p2-palaces-cohort-2/witnesses.authored.json')).cases.filter(c => c.unitId === id);
+// The prepared (base) digest was rejected; REVISIONS-7 revised its text to the released digest.
 const digest = '0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b';
+const releasedDigest = 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e';
 
 test('exactly one prepared record registers; all four prepared digests and existing releases are preserved', () => {
     assert.equal(inputs.revisionProblem, null);
@@ -31,24 +33,28 @@ test('exactly one prepared record registers; all four prepared digests and exist
         '4103cbdeef4af8ba5065183fda98912a36c05e3f1889f784574494cec321a1a5',
         '38cbf3b4193d4a57f1f764024c376e5978714df7a29e2a59463ac649b7893407', digest
     ]);
-    assert.deepEqual(record, prepared[3]);
-    assert.equal(record.sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
+    // Only the Vietnamese editorial text and its derived identity differ from the prepared record.
+    assert.deepEqual(record.definition, prepared[3].definition);
+    assert.equal(record.contentDigest, releasedDigest);
+    assert.equal(record.sourceRevision, prepared[3].sourceRevision);
+    assert.equal(prepared[3].sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
     assert.deepEqual(prepared.slice(0, 3).map(r => V3_UNIT_IDS.includes(r.definition.unitId)), [false, false, false]);
     const {artifact, evaluation} = deriveV3Release(inputs);
     assert.equal(artifact.candidates.length, 30);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
-    assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, ['AI_NO_DECISION']);
-    assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification, []);
+    assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, []);
+    assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),
+        [['rejected', 'claude-opus-editorial', digest], ['approved', 'claude-opus-editorial', releasedDigest]]);
 });
 
-test('canonical bundle is exact, intact and unapproved; siblings and tampered sources cannot register', () => {
+test('canonical bundle is exact, intact and approved at the released digest; siblings and tampered sources cannot register', () => {
     const b = buildV3Bundle(token, {root});
-    assert.equal(b.contentDigest, digest);
+    assert.equal(b.contentDigest, releasedDigest);
     assert.deepEqual(b.definition, record.definition);
     assert.ok(b.citations.every(c => !c.unavailable));
     assert.equal(b.currentEvaluation.checks.integrity, true);
-    assert.equal(b.currentEvaluation.checks.aiVerification, false);
-    assert.deepEqual(b.currentEvaluation.reasons, ['AI_NO_DECISION']);
+    assert.equal(b.currentEvaluation.checks.aiVerification, true);
+    assert.deepEqual(b.currentEvaluation.reasons, []);
     for (const other of ['P2:thai_am:phu_mau:5', 'P2:cu_mon:dien_trach:3', 'P2:that_sat:thien_di:2']) assert.throws(() => buildV3Bundle(tokenOf(other), {root}), /not intact/);
     const cohort = 'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json';
     for (const file of [cohort, 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json']) {
@@ -92,9 +98,17 @@ async function host(t, runtime) {
     };
 }
 
-test('actual public API keeps the registered draft private; synthetic permission exercises real dispatch only', async t => {
+test('actual public API serves the approved record only for the positive cast; synthetic permission exercises real dispatch', async t => {
     const canonical = await host(t, defaultV3Release);
-    for (const c of witnesses) assert.deepEqual((await canonical(c.input)).interpretations, []);
+    for (const c of witnesses) {
+        const dto = await canonical(c.input);
+        if (c.role === 'positive') {
+            assert.equal(dto.availability, 'released', c.id);
+            const {applicability, provenance, ...content} = dto.interpretations[0];
+            assert.equal(applicability, 'APPLIES'); assert.ok(provenance);
+            assert.deepEqual(content, record.publicContent);
+        } else assert.deepEqual(dto.interpretations, [], c.id);
+    }
     const synthetic = aiFixtureTexts(V3_LIBRARY, inputs.packet, {approve: [token]});
     const {artifact} = deriveV3Release(synthetic);
     const runtime = createV3ReleaseRuntime(synthetic, JSON.stringify(artifact), {root});
