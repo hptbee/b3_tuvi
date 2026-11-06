@@ -128,3 +128,24 @@ plus E2E (about 2.5 minutes) when browser scope is selected.
 Expected (estimate until measured on GitHub): complete run critical path (Windows backend) about 890 s -> roughly 400-450 s, ubuntu backend
 about 640 s -> roughly 300 s; E2E job about 560 s worst case -> about 150 s; frontend-only PR without browser scope is unchanged at about 1.5 minutes.
 The 5 minute target is plausible for PRs that do not touch backend, and not guaranteed for backend-affecting PRs on Windows.
+
+## Backend test scheduling (measured-duration order)
+
+`backend/scripts/runTests.mjs` runs the concurrent phase (`TEST_JOBS>1`) in longest-measured-file-first order, using
+`backend/scripts/testDurations.json` (schema `b3.test-durations/1`, milliseconds per registered file).
+
+- Scheduling only. The set of files, their exit-code handling, fail-fast, the serial-only phase for wall-clock-budget tests and
+  the `B3_TEST_EXECUTION_REPORT` inventory check are unchanged. A missing, malformed or wrong-schema manifest degrades to
+  registry order; a file with no measurement runs first (it may be heavy). Staleness can only cost time, never coverage.
+- Why it matters: two files (`v3WaveRelease.integration`, `domainContracts.integration`) take 6-7 minutes each, in the
+  registry's second half, so they used to start late and set the tail of the run. Starting them first lets the short files fill the
+  other workers. Simulated on measured durations at 4 workers: 729 s -> 648 s for the concurrent phase.
+- Refresh the manifest after a large change in test cost (order only; no correctness impact):
+
+  ```bash
+  cd backend && TEST_JOBS=auto B3_TEST_EXECUTION_REPORT=../.b3-tmp/evidence.json B3_TEST_TIMINGS_REPORT=scripts/testDurations.json node scripts/runTests.mjs all
+  ```
+
+  The timings file is written only when the concurrent phase passed, so a failing run cannot record partial times.
+- Test-cost floor: total CPU is about 2650 s, so four workers cannot go below about 660 s. Further gains need less work per
+  test (the hot spots are `visit`/`copy`/`canonicalJson` in application code, deliberately untouched here), not more scheduling.
