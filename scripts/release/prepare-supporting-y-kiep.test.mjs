@@ -38,7 +38,7 @@ test('source, observation map and private contextual-comparison mutations fail c
 test('concise drafts create no canonical publication permission and rewording changes exact content digest',()=>{
  const h=prepareSupportingYKiep();assert.deepEqual(h.cohort,IDS);assert.equal(h.newCanonicalRecords+h.newEditorialApprovals+h.newReleased,0);
  for(const r of h.records){assert.equal(r.publication,'WITHHELD');assert.equal(r.editorialReview,'NOT_PERFORMED');assert.equal(r.publicationIdentity,null);assert.equal(r.releasePermission,'NONE');}
- for(const id of IDS){assert.ok(!CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ for(const id of IDS){assert.ok(CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id).publication.state,'withheld');assert.equal(Object.hasOwn(defaultSupportingStarRelease.entry(id),'content'),false);}
  for(const r of input.records){const sourceParaphrase=['overviewVi','favourableVi','unfavourableVi','conditionsVi'].map(k=>r.editorial[k]).join(' ');assert.ok(sourceParaphrase.split(/\s+/u).length<90);}
  const p=structuredClone(input);p.records[0].editorial.limitationsVi.push('Chưa hoàn tất đối chiếu.');const revised=prepareSupportingYKiep(p);assert.notEqual(h.records[0].contentDigest,revised.records[0].contentDigest);assert.equal(h.records[0].sourceRevision,revised.records[0].sourceRevision);
  p.records[1].editorial.unfavourableVi='Bạn chắc chắn sẽ chết sớm.';assert.throws(()=>prepareSupportingYKiep(p),/REGRESSION/);

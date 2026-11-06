@@ -1,0 +1,46 @@
+{
+  "schema": "b3.supporting-current-content-intake/1",
+  "baseline": "023263dc788abbaa87e3c8086c1dbdf59fbbc504",
+  "records": [
+    {
+      "starId": "thien_y",
+      "recordId": "supporting-stars-v1.thien_y",
+      "sourceRevision": "d1c42c400727e115076b63022d75f1136f3fceec29e6fa7c9011a9ac0c689563",
+      "editorialVersion": "supporting-y-kiep.1",
+      "contentDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00",
+      "canonicalBundleSha256": "2bd8f3bbf8bdbe9f6087093b34d5ce0b7c1f49b6d93859f25460b892468af074",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "REVIEW_NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "kiep_sat",
+      "recordId": "supporting-stars-v1.kiep_sat",
+      "sourceRevision": "c58fc917f9e1392cd2abdd92a7b85fb62d63181503e33345677a83a30e4443bd",
+      "editorialVersion": "supporting-y-kiep.1",
+      "contentDigest": "e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7",
+      "canonicalBundleSha256": "23cb9ae3e4a4f0f66640a40ed63b15bdd4c6baa5569ac8d6b324f80e412e9bbb",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "REVIEW_NOT_PERFORMED",
+      "publication": "WITHHELD"
+    }
+  ]
+}
