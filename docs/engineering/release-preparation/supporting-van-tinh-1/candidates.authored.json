@@ -1,0 +1,249 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "van_tinh"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": "Parent freshly observed parsed remote PDF; exact transmitted excerpt retained without whole-PDF byte rehash or image authentication. Existing F01 accepted natal identity binding and birth-stem passage reused unchanged, not a new identity decision.",
+  "sources": {
+    "VT1-T1-MEANING": {
+      "path": "docs/engineering/release-preparation/supporting-van-tinh-1/evidence/van-tinh.txt",
+      "startLine": 1,
+      "endLine": 3,
+      "fileLfSha256": "8c7811e9e847aac4d962a44e40eecba8456f555d382f6dabfa4cf01bf4285e2a",
+      "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7",
+      "family": "T1_TANBIEN",
+      "witnessKind": "parent_observed_web_pdf_parsed_text",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "VT1-T1-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-stem.txt",
+      "startLine": 11,
+      "endLine": 15,
+      "fileLfSha256": "ccf0e58a3e67812f01d5f3df83e1369e0e927c958480235f33d590f85c18e40d",
+      "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "VT1-F01-IDENTITY": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/rules.authored.json",
+      "startLine": 354,
+      "endLine": 358,
+      "fileLfSha256": "2521ee333ff8cd6aac8c3c002058345863c90ab3b781d9e187ff2387b5d91fd8",
+      "lfSha256": "6181228c0355957b30f70e55083df5855d13e346e016d43ff56327f8a17efb66",
+      "family": "EXISTING_F01_RESEARCH_BINDING",
+      "witnessKind": "existing_f01_identity_binding_not_new_classical_witness",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-van-tinh.van_tinh",
+      "starId": "van_tinh",
+      "nameVi": "Văn Tinh",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "EXISTING_F01_NATAL_IDENTITY_BINDING_REUSED",
+        "sourceNameVi": "Lưu Niên Văn Tinh",
+        "note": "Reuses existing F01 identityBindings: T1 §8.33 explicitly uses birth-year stem for natal van_tinh. The individual T1 §3.43 source heading retains the same original name. No viewed-year/annual meaning or alias capability inferred; Han not supplied.",
+        "evidence": [
+          {
+            "source": "VT1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+          },
+          {
+            "source": "VT1-T1-PLACEMENT",
+            "startLine": 11,
+            "endLine": 15,
+            "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e"
+          },
+          {
+            "source": "VT1-F01-IDENTITY",
+            "startLine": 354,
+            "endLine": 358,
+            "lfSha256": "6181228c0355957b30f70e55083df5855d13e346e016d43ff56327f8a17efb66"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "VT1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "Thông minh, chuộng bằng sắc. Lợi ích cho việc học hành thi cử, cầu công danh.",
+        "scope": "INDIVIDUAL_GENERAL_T1_NATAL_IDENTITY_BINDING",
+        "evidence": [
+          {
+            "source": "VT1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM",
+        "rule": "T1_SECTION_8_33_TEN_STEM_TABLE",
+        "evidence": [
+          {
+            "source": "VT1-T1-PLACEMENT",
+            "startLine": 11,
+            "endLine": 15,
+            "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "intelligence",
+          "labelVi": "Thông minh",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            }
+          ]
+        },
+        {
+          "key": "credentials",
+          "labelVi": "Chuộng bằng sắc",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            }
+          ]
+        },
+        {
+          "key": "study_examination",
+          "labelVi": "Học hành, thi cử",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            }
+          ]
+        },
+        {
+          "key": "career_aspiration",
+          "labelVi": "Cầu công danh",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_VIEWED_YEAR_ANNUAL_PERIOD_OR_EXECUTABLE_INTERPRETATION",
+          "evidence": [
+            {
+              "source": "VT1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7"
+            },
+            {
+              "source": "VT1-T1-PLACEMENT",
+              "startLine": 11,
+              "endLine": 15,
+              "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e"
+            },
+            {
+              "source": "VT1-F01-IDENTITY",
+              "startLine": 354,
+              "endLine": 358,
+              "lfSha256": "6181228c0355957b30f70e55083df5855d13e346e016d43ff56327f8a17efb66"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "HAN_NOT_SUPPLIED_BY_RETAINED_T1"
+      ],
+      "editorial": {
+        "overviewVi": "Văn Tinh: Hỏa theo Tân Biên.",
+        "favourableVi": "Nguồn nêu thông minh, chuộng bằng sắc; lợi cho học hành, thi cử, cầu công danh.",
+        "unfavourableVi": "Đoạn giữ không nêu nghĩa hung.",
+        "conditionsVi": "Chưa bổ sung điều kiện.",
+        "limitationsVi": [
+          "Tên nguồn là Lưu Niên Văn Tinh; quy chiếu về Văn Tinh dùng binding natal đã có của F01 theo Can năm sinh. Không suy ra khả năng luận năm đang xem hoặc hạn.",
+          "Bản này là biên soạn riêng tư; chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân.",
+          "Chưa xác thực bản cổ hoặc ảnh; quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-van-tinh",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-van-tinh.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "blockedRecords": []
+}
