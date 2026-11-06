@@ -1,0 +1,81 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+  "reviewedDigest": "3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:47:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2-646 (巨門白手生財成家，宜鬧中取，氣高之人橫破) accurately; short quotation in Hán-Việt only, no lengthy copying. Exclusion clause correctly cites the closing 加羊陀火鈴空劫破財多端 of J2-647."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo-Cự Môn branches (Tý, Thìn, Tỵ, Ngọ, Tuất, Hợi) match standard placement; pair lines with Thái Dương, Thiên Cơ, Thiên Đồng are correctly excluded. Treating the J2-647 sát/không-kiếp clause and the Xương/Khúc/Phụ/Bật/Lộc Tồn lines as non-display exclusions, and withholding on opposite-palace-only sát as convention-dependent, is conservative and invents no favourable condition."
+        },
+        {
+          "severity": "LOW",
+          "text": "Whether the J2-647 closing sát clause scopes to the whole Cự Môn entry or only the last pair is ambiguous; the record applies it broadly, which only narrows display and is acceptable."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both the favourable (tay trắng làm ra của, thành gia) and unfavourable (khí cao chi nhân hoạnh phá) clauses are kept with equal weight; polarity mixed is correct; the adverse sát reading is stated in the exclusion."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"phá bại bất ngờ\" for 橫破 is acceptable; \"hoạnh phá\" carries a sense of sudden/unexpected ruin. Otherwise natural and correctly toned."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unevaluable character predicate (khí cao) is disclosed as not chart-computable; unresolved brightness/hao/kỵ conditions and opposite-palace convention are acknowledged; unverified transcription disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư (iztro transcription, juan 2, Tài Bạch, Cự Môn line) is correct; citations record sourceAuthentication and rights as UNRESOLVED and nothing claims otherwise."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Faithful, conditioned rendering of the Toàn Thư solo Cự Môn Tài Bạch line with both polarities preserved, conservative exclusions, and honest disclosures; only LOW/INFO notes.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

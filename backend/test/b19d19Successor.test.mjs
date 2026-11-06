@@ -34,7 +34,7 @@ test('canonical release serves the revised digest only after a recorded rejectio
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
  // 30 on main before the Tai Bach batch, 36 on main with it; 43 with the seven withheld Quan Loc batch-1 records. The released set follows the committed fixture.
- assert.equal(artifact.candidates.length,43);
+ assert.equal(artifact.candidates.length,47); // plus the four Tai Bach batch-2 solo openings
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
  assert.equal(target.publication,'withheld'); // main released it; the V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withholds it until its public wording is fixed
  assert.deepEqual(evaluation.records.find(r=>r.starId===target.candidateId).reasons,['V3_PUBLIC_RIGHTS_WORDING']);
