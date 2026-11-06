@@ -1,5 +1,7 @@
 # Supporting Star Knowledge V1
 
+**Current canonical audit (`3e543071`, 2026-11-06):** 79 catalog supporting identities; **36 canonical records, 0 RELEASED / 36 WITHHELD**. The original twelve remain frozen; additive registrations compose the current cohort. **35 REVIEW_READY**, Thiên Thương **REGRESSION_BLOCKED**; no eligible editorial review has been performed for these digests. See the [complete release-readiness matrix and handoff](../engineering/release-preparation/supporting-release-audit/README.md). Older counts below are historical snapshots, not the current cohort.
+
 **Additive cohort note (2026-11-04):** the frozen research packet retains its
 historical 12 records. Current canonical tooling composes one bounded Quốc Ấn
 addition, giving 13 canonical records, all WITHHELD. See the

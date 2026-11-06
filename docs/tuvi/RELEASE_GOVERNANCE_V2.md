@@ -77,7 +77,7 @@ A rejected record is revised without reassembling its frozen packet. The packet 
     - nothing but `REVISIONS-<n>.json` may sit in the directory;
     - a symlinked directory is refused.
   - **Both libraries.** The main and supporting libraries follow the same convention. None ships a revision file yet.
-- **What one revision does.** It patches one record's Vietnamese wording: `summaryVi`, `explainerVi`, `limitationsVi` and the labels of existing theme keys. Nothing else is ever patched.
+- **What one revision does.** It patches one record's Vietnamese wording: for main stars, `summaryVi`, `explainerVi`, `limitationsVi`; for supporting stars, the existing `overviewVi`, `favourableVi`, `unfavourableVi`, `conditionsVi`, `disputesVi`, `limitationsVi` section fields. Both allow labels of existing theme keys. Structured source claims, conditions, polarity, evidence and decisions are never patched. Supporting sections use the existing supporting content derivation and schema; no approval or prediction-detector exemption is supplied by a revision.
   - **Base.** `base` must equal the record as it stands, and a later revision chains to the previous one.
   - **Motivation.** `motivatedBy` names the committed AI review report and decision that prompted it. The decision must be recorded in the AI ledger, or the revision is an orphan and the check fails.
   - **Citations.** `citationsUsed` may list only locators the record already cites.

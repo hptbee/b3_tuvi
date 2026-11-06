@@ -20,8 +20,9 @@
  *   - base equals the record as it stands (the packet record, or the output of the previous revision of that star);
  *   - editorialVersion is `<base.editorialVersion>+<revisionId>`;
  *   - motivatedBy names a committed AI review report of that record at base.contentDigest, with its decision;
- *   - patch carries only summaryVi, explainerVi, limitationsVi and themeLabelsVi (labels of EXISTING theme keys);
- *     attributes, theme keys and polarity, disputes, gaps and status are never patched;
+ *   - main patches carry summaryVi, explainerVi, limitationsVi and themeLabelsVi; supporting patches carry only
+ *     the existing Vietnamese section fields and themeLabelsVi. Structured claims, evidence, polarity, gaps and
+ *     status are never patched. Every changed digest needs its own genuine editorial review before publication;
  *   - citationsUsed are locator ids (<source>:<startLine>-<endLine>) already cited by the record: no new citation;
  *   - the patched publicContent passes the shape checks.
  * The revised record gets editorialVersion as above, sourceRevision = sha256(base.sourceRevision + '\n' +
@@ -31,11 +32,13 @@
 import { buildPublicContent, canonicalJson, contentDigestOf, publicContentProblems, sha256Hex } from './starContent.js';
 import { aiReportPath, readReport } from './aiReleasePolicy.js';
 import { parseStrictJson } from './starReleaseGates.js';
+import { SUPPORTING_LIBRARY_ID, SECTION_FIELDS, buildSupportingPublicContent, supportingPublicContentProblems } from './supportingStarContent.js';
 
 export const RECORD_REVISIONS_SCHEMA = 'b3.star-record-revisions/1';
 export const REVISION_KEYS = Object.freeze(['revisionId', 'starId', 'base', 'editorialVersion', 'motivatedBy', 'patch', 'citationsUsed', 'rationale', 'author']);
 export const REVISION_BASE_KEYS = Object.freeze(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']);
 export const PATCH_KEYS = Object.freeze(['summaryVi', 'explainerVi', 'limitationsVi', 'themeLabelsVi']);
+export const SUPPORTING_PATCH_KEYS = Object.freeze([...Object.values(SECTION_FIELDS), 'themeLabelsVi']);
 export const REVISION_REASONS = Object.freeze({
     REVISIONS_MALFORMED: 'REVISIONS_MALFORMED', REVISION_MALFORMED: 'REVISION_MALFORMED', REVISION_DUPLICATE: 'REVISION_DUPLICATE',
     REVISION_UNKNOWN_STAR: 'REVISION_UNKNOWN_STAR', REVISION_BASE_STALE: 'REVISION_BASE_STALE', REVISION_VERSION_INVALID: 'REVISION_VERSION_INVALID',
@@ -110,7 +113,7 @@ function revisionShape(rev) {
         && typeof rev.base.editorialVersion === 'string' && typeof rev.editorialVersion === 'string'
         && exactKeys(rev.motivatedBy, ['reportPath', 'reviewedDigest', 'decision']) && typeof rev.motivatedBy.reportPath === 'string'
         && DIGEST.test(rev.motivatedBy.reviewedDigest ?? '') && ['approved', 'rejected'].includes(rev.motivatedBy.decision)
-        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_]+:\d+-\d+$/.test(c))
+        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_-]+:\d+-\d+$/.test(c))
         && new Set(rev.citationsUsed).size === rev.citationsUsed.length
         && Array.isArray(rev.rationale) && rev.rationale.length > 0 && rev.rationale.every((x) => exactKeys(x, ['finding', 'change']) && text(x.finding, 2000) && text(x.change, 2000))
         && exactKeys(rev.author, ['kind', 'agent', 'model', 'method']) && rev.author.kind === 'ai-agent' && typeof rev.author.agent === 'string' && SLUG.test(rev.author.agent)
@@ -136,14 +139,19 @@ function applyOne(record, rev, { libraryId, reports }) {
     // Patch: whitelisted keys only, existing theme keys only.
     const patch = rev.patch;
     const keys = Object.keys(patch);
-    if (keys.length === 0 || !keys.every((key) => PATCH_KEYS.includes(key))) fail(R.REVISION_PATCH_NOT_ALLOWED, `${rev.revisionId}: patch keys must be among ${PATCH_KEYS.join(', ')}`);
+    const supporting = libraryId === SUPPORTING_LIBRARY_ID;
+    const allowed = supporting ? SUPPORTING_PATCH_KEYS : PATCH_KEYS;
+    if (keys.length === 0 || !keys.every((key) => allowed.includes(key))) fail(R.REVISION_PATCH_NOT_ALLOWED, `${rev.revisionId}: patch keys must be among ${allowed.join(', ')}`);
     const themeKeys = record.themes.map((t) => t.key);
     const patchOk = (patch.summaryVi === undefined || text(patch.summaryVi, 4000))
         && (patch.explainerVi === undefined || textList(patch.explainerVi, 4000, 24))
-        && (patch.limitationsVi === undefined || textList(patch.limitationsVi, 4000, 24))
+        && (supporting || patch.limitationsVi === undefined || textList(patch.limitationsVi, 4000, 24))
         && (patch.themeLabelsVi === undefined || (isObject(patch.themeLabelsVi) && Object.keys(patch.themeLabelsVi).length > 0
             && Object.entries(patch.themeLabelsVi).every(([k, v]) => themeKeys.includes(k) && text(v, 200))));
     if (!patchOk) fail(R.REVISION_PATCH_INVALID, `${rev.revisionId}: patch values invalid, or a theme key the record does not have`);
+    if (supporting && keys.some(key => key !== 'themeLabelsVi' && !(text(patch[key], 4000) || textList(patch[key], 4000, 8)))) {
+        fail(R.REVISION_PATCH_INVALID, `${rev.revisionId}: supporting sections must be text or bounded paragraph arrays`);
+    }
     const cited = recordLocatorIds(record);
     const unknown = rev.citationsUsed.filter((c) => !cited.has(c));
     if (unknown.length) fail(R.REVISION_CITATION_UNKNOWN, `${rev.revisionId}: ${unknown.join(', ')} not cited by the record`);
@@ -151,7 +159,9 @@ function applyOne(record, rev, { libraryId, reports }) {
     const next = JSON.parse(JSON.stringify(record));
     if (patch.summaryVi !== undefined) { next.editorial.summaryVi = patch.summaryVi; next.editorial.wordingSha256 = sha256Hex(patch.summaryVi); }
     if (patch.explainerVi !== undefined) next.editorial.explainerVi = [...patch.explainerVi];
-    if (patch.limitationsVi !== undefined) next.limitationsVi = [...patch.limitationsVi];
+    if (supporting) {
+        for (const field of Object.values(SECTION_FIELDS)) if (Object.hasOwn(patch, field)) next.editorial[field] = structuredClone(patch[field]);
+    } else if (patch.limitationsVi !== undefined) next.limitationsVi = [...patch.limitationsVi];
     if (patch.themeLabelsVi !== undefined) {
         for (const theme of next.themes) if (Object.hasOwn(patch.themeLabelsVi, theme.key)) theme.labelVi = patch.themeLabelsVi[theme.key];
         if (isObject(next.editorial.themeLabelsVi)) for (const [k, v] of Object.entries(patch.themeLabelsVi)) next.editorial.themeLabelsVi[k] = v;
@@ -159,8 +169,8 @@ function applyOne(record, rev, { libraryId, reports }) {
     next.editorialVersion = rev.editorialVersion;
     next.sourceRevision = sha256Hex(`${rev.base.sourceRevision}\n${sha256Hex(canonicalJson(rev))}`);
     let content;
-    try { content = buildPublicContent(next); } catch { fail(R.REVISION_CONTENT_INVALID, `${rev.revisionId}: public content cannot be derived`); }
-    const problems = publicContentProblems(content);
+    try { content = supporting ? buildSupportingPublicContent(next) : buildPublicContent(next); } catch { fail(R.REVISION_CONTENT_INVALID, `${rev.revisionId}: public content cannot be derived`); }
+    const problems = supporting ? supportingPublicContentProblems(content) : publicContentProblems(content);
     if (problems.length) fail(R.REVISION_CONTENT_INVALID, `${rev.revisionId}: ${problems.join('; ')}`);
     next.publicContent = content;
     next.contentDigest = contentDigestOf(content);

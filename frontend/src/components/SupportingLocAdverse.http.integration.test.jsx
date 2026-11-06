@@ -2,15 +2,14 @@
 // Actual canonical HTTP -> strict supporting client -> existing React selected-star disclosure.
 import {beforeAll,afterAll,it,expect} from 'vitest';
 import http from 'node:http';
-import {createRequire} from 'node:module';
+import {startSupportingHost} from '../test/supportingHost';
 import {render,screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
-const {createApp}=createRequire(import.meta.url)('../../../backend/src/app.js');
-let server,url;
-beforeAll(async()=>{server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});url=`http://127.0.0.1:${server.address().port}`;});
-afterAll(async()=>{if(server)await new Promise(resolve=>server.close(resolve));});
+let host,url;
+beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;});
+afterAll(async()=>{await host?.close();});
 it.each([['phi_liem','Phi Liêm'],['hi_than','Hỉ Thần'],['phuc_binh','Phục Binh'],['benh_phu','Bệnh Phù']])('keeps canonical %s withheld through real HTTP and React',async(starId,name)=>{
  const responses=[];
  const client=createStarKnowledgeClient({fetcher:(endpoint,options)=>new Promise((resolve,reject)=>{const request=http.request(endpoint,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>{const text=Buffer.concat(chunks).toString();responses.push(JSON.parse(text));resolve(new Response(text,{status:response.statusCode,headers:response.headers}));});});request.on('error',reject);request.end();}),endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
