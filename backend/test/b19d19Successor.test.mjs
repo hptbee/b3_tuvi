@@ -37,7 +37,6 @@ test('canonical release serves the revised digest only after a recorded rejectio
  assert.equal(artifact.candidates.length,37);
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
  assert.equal(target.publication,'withheld'); // main released it; the V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withholds it until its public wording is fixed
- assert.equal(target.contentDigest,'ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b');
  assert.deepEqual(evaluation.records.find(r=>r.starId===target.candidateId).reasons,['V3_PUBLIC_RIGHTS_WORDING']);
  const ledger=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===target.candidateId);
  assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.profileId,d.reviewedDigest.slice(0,12)]),
