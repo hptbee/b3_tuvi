@@ -1,0 +1,494 @@
+{
+  "schema": "b3.p2-tai-bach-units/1",
+  "about": "Tài Bạch (財帛宮) batch 1: own-entry same-palace co-host clauses of Juan 2 (J2:635, J2:643). AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a release. Frozen Ref001 packets are unchanged.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": "witness-inputs.json"
+  },
+  "counts": {
+    "units": 2,
+    "witnesses": 8,
+    "notAuthored": 3
+  },
+  "units": [
+    {
+      "unitId": "P2:tu_vi:tai_bach:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "tu_vi",
+      "palace": "tai_bach",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 635,
+        "lfLineSha256": "d1e0b4b557ff6d2eda12f85511e3e0f036ab3c02ac8d59c2c8d9abad591edc17"
+      },
+      "clause": "天府同富足終身保守",
+      "gloss": "With Thiên Phủ, ample wealth kept and conserved for life.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "same_palace",
+            "target": "tai_bach",
+            "starIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "thien_phu",
+      "engineObservedBranchIds": [
+        3,
+        9
+      ],
+      "notes": "Own-entry pair clause (host = entry star). No seat-grade, Tứ Hóa or age operand: the clause states none. No exclusion: the entry has no end-of-entry malefic tail. 加羊陀火鈴空劫不旺 (J2:634) qualifies the opening 紫微豐足倉箱. 加左右為財富之官 that follows is a separate favourable arm, not a gate. 保守 (conserving, keeping) is kept. The same chart pair is read from the Thiên Phủ entry by P2:thien_phu:tai_bach:1 (紫微同巨積, same direction): shown separately per selected star, never netted.",
+      "witnesses": [
+        {
+          "id": "positive",
+          "kind": "ENGINE_CAST",
+          "role": "positive",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 14,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "benh_phu",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "thanh_long",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Host and co-host share Tài Bạch: the clause holds (no exclusion is stated)."
+        },
+        {
+          "id": "positive_with_malefic",
+          "kind": "ENGINE_CAST",
+          "role": "positive_with_malefic",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 14,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "hoa_tinh",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Host and co-host share Tài Bạch with a malefic present: the clause states no exclusion, so it still holds."
+        },
+        {
+          "id": "negative_wrong_cohost",
+          "kind": "ENGINE_CAST",
+          "role": "negative_wrong_cohost",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 20,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 12,
+            "stars": [
+              "tu_vi",
+              "that_sat",
+              "hi_than",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "duong_phu",
+              "thai_tue",
+              "hoa_tinh"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeStars": [
+              "thien_phu",
+              "luc_si",
+              "thien_ma",
+              "tam_thai",
+              "da_la",
+              "tue_pha",
+              "thien_hu"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "The host is in Tài Bạch with another main star, not the named co-host: the clause does not apply."
+        },
+        {
+          "id": "negative_solo_host",
+          "kind": "ENGINE_CAST",
+          "role": "negative_solo_host",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 28,
+            "hour": 8,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "tu_vi",
+              "van_xuong",
+              "phong_cao",
+              "thien_tho",
+              "thien_phuc",
+              "phuc_binh",
+              "tue_pha",
+              "hoa_tinh",
+              "linh_tinh",
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "tham_lang",
+              "tuong_quan",
+              "thai_tue"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "The host is alone among main stars in Tài Bạch: the clause does not apply."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:thien_phu:tai_bach:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "thien_phu",
+      "palace": "tai_bach",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 643,
+        "lfLineSha256": "887e7a0246d3379d9ba85cc1441f00ee3450a16089d16bab0996005ffd546060"
+      },
+      "clause": "紫微同巨積",
+      "gloss": "With Tử Vi, great accumulation.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "thien_phu"
+          },
+          {
+            "op": "same_palace",
+            "target": "tai_bach",
+            "starIds": [
+              "thien_phu",
+              "tu_vi"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "tu_vi",
+      "engineObservedBranchIds": [
+        3,
+        9
+      ],
+      "notes": "Own-entry pair clause (host = entry star). No seat-grade, Tứ Hóa or age operand: the clause states none. No exclusion: the entry has no end-of-entry malefic tail. The Thiên Phủ entry is J2:643 only; 見羊陀火鈴空劫有成敗 qualifies the opening 天府富足. The same chart pair is read from the Tử Vi entry by P2:tu_vi:tai_bach:1 (天府同富足終身保守, same direction): shown separately per selected star, never netted.",
+      "witnesses": [
+        {
+          "id": "positive",
+          "kind": "ENGINE_CAST",
+          "role": "positive",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 14,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "benh_phu",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "thanh_long",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Host and co-host share Tài Bạch: the clause holds (no exclusion is stated)."
+        },
+        {
+          "id": "positive_with_malefic",
+          "kind": "ENGINE_CAST",
+          "role": "positive_with_malefic",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 14,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "hoa_tinh",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Host and co-host share Tài Bạch with a malefic present: the clause states no exclusion, so it still holds."
+        },
+        {
+          "id": "negative_wrong_cohost",
+          "kind": "ENGINE_CAST",
+          "role": "negative_wrong_cohost",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "thien_phu",
+              "vu_khuc",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "hoa_loc",
+              "phi_liem",
+              "hoa_tinh",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "thien_quy",
+              "luu_ha"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "The host is in Tài Bạch with another main star, not the named co-host: the clause does not apply."
+        },
+        {
+          "id": "negative_solo_host",
+          "kind": "ENGINE_CAST",
+          "role": "negative_solo_host",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 16,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "thien_phu",
+              "tau_thu",
+              "tang_mon",
+              "hoa_tinh"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "that_sat",
+              "liem_trinh",
+              "thien_giai",
+              "hoa_cai",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "bach_ho",
+              "dia_kiep",
+              "thien_khoc"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "The host is alone among main stars in Tài Bạch: the clause does not apply."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ],
+  "notAuthored": [
+    {
+      "star": "tu_vi",
+      "cohost": "thien_tuong",
+      "line": 634,
+      "clause": "天相同財帛蓄積",
+      "reason": "Fails closed on every chart. Under CO-1 the co-host Thiên Tướng entry tail 加羊陀火鈴空劫耗忌，成敗無積聚 (J2:648) withholds it. 忌 is Hóa Kỵ, and no Tứ Hóa profile is adopted (D-3): the Hóa Kỵ operand evaluates UNRESOLVED (TU_HOA_BINDING_UNRESOLVED) on every chart, and an engine-cast positive (1960-04-01 16h, female) is UNRESOLVED with CO-1 decisive. 耗 is also open (大耗, 小耗 or 破軍化耗). Dropping 忌/耗 to make it executable is not allowed. Unblock: a D-3 Tứ Hóa adoption and a 耗 ruling."
+    },
+    {
+      "star": "thien_tuong",
+      "cohost": "tu_vi",
+      "line": 648,
+      "clause": "紫微同財氣橫進",
+      "reason": "Fails closed on every chart for the same reason: the entry's own EX-1 tail 加羊陀火鈴空劫耗忌 names 忌 (Hóa Kỵ, UNRESOLVED without a D-3 adoption) and the open 耗. The engine-cast positive (1960-04-01 16h, female) is UNRESOLVED with EX-1 decisive. Unblock: D-3 and a 耗 ruling."
+    },
+    {
+      "star": "that_sat",
+      "reason": "No Thất Sát entry exists in J2:633-662: a Thất Sát selection in Tài Bạch has no own-entry reading."
+    }
+  ]
+}

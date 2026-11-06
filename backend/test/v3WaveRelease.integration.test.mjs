@@ -153,12 +153,15 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; Thien Dong 04a and That Sat / Thien Di 5 released; every Quan Lộc candidate withheld', () => {
-    assert.equal(artifact.candidates.length, 37, '30 main candidates plus the seven Quan Lộc batch-1 candidates, none released');
+test('committed artifact: every earlier release preserved; That Sat / Thien Di 5 and the four D-8a units released; Thien Dong 04a (rights-wording gate), Thien Phu / Tai Bach 1 and every Quan Loc candidate withheld', () => {
+    assert.equal(artifact.candidates.length, 43, '36 candidates on main plus the seven Quan Loc batch-1 candidates, none released');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    assert.equal(V3_COMMITTED_RELEASED.length, 29, '30 on main minus M3:menh:thien_dong:04a, held by the V3_PUBLIC_RIGHTS_WORDING gate');
+    // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
+    // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
+    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a.
+    assert.equal(V3_COMMITTED_RELEASED.length, 34, '35 on main minus M3:menh:thien_dong:04a, held by the V3_PUBLIC_RIGHTS_WORDING gate');
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
@@ -345,7 +348,7 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
 
 test('differential: the published executor row equals the full Wave1+Wave2 cross-wave cell for every witness cast and case input', () => {
     const wave1 = loadP2Wave1(root), wave2 = loadP2Wave2(root, wave1), registries = [wave1.registry, wave2.registry];
-    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
+    const units = ['v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'v3-m3-menh-wave1b-units/wave1b-units.json', 'v3-m3-menh-wave2a-units/wave2a-units.json', 'v3-m3-menh-wave2b-units/wave2b-units.json', 'v3-m3-menh-wave2c-units/wave2c-units.json', 'v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json','v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json']
         .flatMap(file => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${file}`, import.meta.url), 'utf8')).units);
     const casts = new Map();
     const add = cast => casts.set(JSON.stringify([cast.day, cast.month, cast.year, cast.hour, cast.gender]), input(cast.day, cast.month, cast.year, cast.hour, cast.gender));

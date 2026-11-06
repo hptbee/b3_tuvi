@@ -1,0 +1,2003 @@
+{
+ "schema": "b3.tai-bach-units-triage/1",
+ "scope": "RESEARCH_ONLY",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "status": "Research triage only. Not editorial verification, not authored, not compiled, not registered, not released.",
+ "source": {
+  "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "lines": [
+   633,
+   662
+  ],
+  "section": "財帛宮",
+  "witness": "Quanshu 紫微斗數全書 J2 (iztro mirror transcription)",
+  "authenticated": false,
+  "located": true,
+  "verified": false
+ },
+ "provenance": "Deduplicated from four independent research agents (A-D) by an independent audit (H); H is authoritative where agents disagree. Each clause is kept once under its entry host (ruling R1).",
+ "decisionKey": {
+  "D-1/Q-BR-01": "Brightness (入廟/陷宮/廟旺/陷地) table; docs/engineering/BRIGHTNESS_ADJUDICATION.md:43 open",
+  "D-3": "Tứ Hóa reading of 化吉 / 權祿",
+  "D-8": "Source-scoped conventions: undefined 吉/貴 star sets, 左右 conjunction (DSP-12)",
+  "CO-1-RELATION": "Opposite-direction reciprocal between two entries; needs a relation/CO-1 ruling (R-P2-4 style)",
+  "ALIAS-HAO-THIENKHONG": "耗 / 天空 / 空亡 alias mapping undefined (also touches D-04 空劫 identity)",
+  "ENTRY-TAIL-ATTACHMENT": "End-of-entry tail is EX-1 ENTRY_LEVEL, NOT_COMPUTABLE_YET (conventions.json:324-360)",
+  "D-04": "Owner register D-04 (OPEN): identity of 空劫 (Địa Không/Địa Kiếp vs Tuần/Triệt)",
+  "D-05": "Owner register D-05 (OPEN): co-host scope of the 不旺 qualifier",
+  "NOT_CHART_FACT": "Condition is a personality/occupation fact, not computable from a chart (source limitation, no decision can unlock)",
+  "SOURCE_TEXT_LIMITED": "Source wording limits encoding (variant, 生 vs 同, age gate); see note"
+ },
+ "counts": {
+  "units": 75,
+  "byDisposition": {
+   "EXECUTABLE_NOW": 29,
+   "SOURCE_LIMITED": 12,
+   "BLOCKED": 34
+  }
+ },
+ "units": [
+  {
+   "unitId": "TB-J2-tu_vi-L634-1",
+   "host": "tu_vi",
+   "cohost": null,
+   "branchCondition": "solo (host_stars exact)",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 634
+   },
+   "verbatim": "紫微豐足倉箱",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening; solo-host only (readings cannot differ); co-hosted=UNRESOLVED SCOPE-1; exclusion 羊陀火鈴空劫 from following qualifier, host+opposite fail-closed",
+   "claimedBy": [
+    "A:A-TV-01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L634-2",
+   "host": "tu_vi",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 634
+   },
+   "verbatim": "加羊陀火鈴空劫不旺",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail: EX-1 ENTRY_LEVEL NOT_COMPUTABLE_YET conventions.json:360",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04",
+    "D-05"
+   ],
+   "note": "keep as exclusion of L634 opening",
+   "claimedBy": [
+    "A:A-TV-02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L634-3",
+   "host": "tu_vi",
+   "cohost": "pha_quan",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 634
+   },
+   "verbatim": "破軍同先難後易",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "own-entry pair; reciprocal L652 紫微同先去後生 same direction -> CO-1 non-decisive",
+   "claimedBy": [
+    "A:A-TV-03:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L634-4",
+   "host": "tu_vi",
+   "cohost": "thien_tuong",
+   "branchCondition": "Thìn/Tuất",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 634
+   },
+   "verbatim": "天相同財帛蓄積",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "own-entry pair; reciprocal L648 favourable",
+   "claimedBy": [
+    "A:A-TV-04:SOURCE_READY",
+    "C:TB-TUONG-06:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L635-1",
+   "host": "tu_vi",
+   "cohost": "thien_phu",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 635
+   },
+   "verbatim": "天府同富足終身保守",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "own-entry pair; reciprocal L643 favourable; keep 保守",
+   "claimedBy": [
+    "A:A-TV-05:SOURCE_READY",
+    "B:TB:thien_phu:05:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L635-2",
+   "host": "tu_vi",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 635
+   },
+   "verbatim": "加左右為財富之官",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "attachment 天府同-vs-entry; DSP-12 左右 conj/disj",
+   "blockerDecisions": [
+    "D-8",
+    "ENTRY-TAIL-ATTACHMENT"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TV-06:SOURCE_LIMITED",
+    "B:TB:thien_phu:06:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tu_vi-L635-3",
+   "host": "tu_vi",
+   "cohost": "that_sat",
+   "branchCondition": "Tỵ/Hợi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 635
+   },
+   "verbatim": "七殺同加吉財帛橫發",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "吉 star set undefined",
+   "blockerDecisions": [
+    "D-8"
+   ],
+   "note": "no Thất Sát entry: attaches to tu_vi only",
+   "claimedBy": [
+    "A:A-TV-07:BLOCKED",
+    "D:D-TB-TS-01:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_co-L636-1",
+   "host": "thien_co",
+   "cohost": null,
+   "branchCondition": "solo",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 636
+   },
+   "verbatim": "天機勞心費力生財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only",
+   "claimedBy": [
+    "A:A-TC-01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_co-L636-2",
+   "host": "thien_co",
+   "cohost": "cu_mon",
+   "branchCondition": "Mão/Dậu",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 636
+   },
+   "verbatim": "巨門同鬧中求取",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L647 mixed, compatible",
+   "claimedBy": [
+    "A:A-TC-02:SOURCE_READY",
+    "C:TB-CU-09:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_co-L636-3",
+   "host": "thien_co",
+   "cohost": "thien_luong",
+   "branchCondition": "Thìn/Tuất",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 636
+   },
+   "verbatim": "天梁同機關巧計生外財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "CO-1/relation ruling: reciprocal L650 發財不多 runs against",
+   "blockerDecisions": [
+    "CO-1-RELATION"
+   ],
+   "note": "EX-1 tail is its exclusion",
+   "claimedBy": [
+    "A:A-TC-03:SOURCE_READY",
+    "C:TB-LUONG-06:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_co-L636-4",
+   "host": "thien_co",
+   "cohost": "thai_am",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 636
+   },
+   "verbatim": "太陰同陷宮成敗",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01 brightness",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TC-04:BLOCKED",
+    "B:TB:thai_am:07:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_co-L636-5",
+   "host": "thien_co",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 636
+   },
+   "verbatim": "加羊陀火鈴空劫一生有成有敗",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail EX-1",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TC-05:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_duong-L637-1",
+   "host": "thai_duong",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 637
+   },
+   "verbatim": "太陽入廟豐足",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TD-01:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_duong-L637-2",
+   "host": "thai_duong",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 637
+   },
+   "verbatim": "陷宮勞碌不遂",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TD-02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_duong-L637-3",
+   "host": "thai_duong",
+   "cohost": "thai_am",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 637
+   },
+   "verbatim": "太陰同加左右吉星發財不小",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "DSP-12 左右 + 吉星 set",
+   "blockerDecisions": [
+    "D-8"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TD-03:BLOCKED",
+    "B:TB:thai_am:08:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_duong-L637-4",
+   "host": "thai_duong",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 637
+   },
+   "verbatim": "祿存同操心得財玫大富",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "minor-star companion; 玫 likely corrupt for 致: preserve, flag variant",
+   "claimedBy": [
+    "A:A-TD-04:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_duong-L637-5",
+   "host": "thai_duong",
+   "cohost": "cu_mon",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 637
+   },
+   "verbatim": "巨門同早年成敗中未充盈",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "CO-1 vs L647 favourable whose trigger needs Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "CO-1-RELATION"
+   ],
+   "note": "A calls mixed; adverse, do not soften",
+   "claimedBy": [
+    "A:A-TD-05:SOURCE_LIMITED",
+    "C:TB-CU-08:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-1",
+   "host": "vu_khuc",
+   "cohost": null,
+   "branchCondition": "solo (Thìn/Tuất)",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "武曲豐足",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only; EX-1 tail L639 exclusion",
+   "claimedBy": [
+    "A:A-VK-01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-2",
+   "host": "vu_khuc",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "化吉有巨萬家資",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "化吉 undefined",
+   "blockerDecisions": [
+    "D-3"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-VK-02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-3",
+   "host": "vu_khuc",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "無吉加鬧中進財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "吉 set undefined",
+   "blockerDecisions": [
+    "D-8"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-VK-03:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-4",
+   "host": "vu_khuc",
+   "cohost": "pha_quan",
+   "branchCondition": "Tỵ/Hợi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "破軍同東來西去先無後有",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L652 same 東來西去",
+   "claimedBy": [
+    "A:A-VK-04:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-5",
+   "host": "vu_khuc",
+   "cohost": "thien_tuong",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "天相同財帛豐盈",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L648 四殺-gated, not opposite; EX-1 tail exclusion",
+   "claimedBy": [
+    "A:A-VK-05:SOURCE_READY",
+    "C:TB-TUONG-07:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L638-6",
+   "host": "vu_khuc",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 638
+   },
+   "verbatim": "遇貴生財成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "貴 set undefined",
+   "blockerDecisions": [
+    "D-8"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-VK-06:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L639-1",
+   "host": "vu_khuc",
+   "cohost": "that_sat",
+   "branchCondition": "Mão/Dậu",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 639
+   },
+   "verbatim": "七殺同白手生財成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "no Thất Sát entry; EX-1 tail exclusion",
+   "claimedBy": [
+    "A:A-VK-07:SOURCE_READY",
+    "D:D-TB-TS-02:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L639-2",
+   "host": "vu_khuc",
+   "cohost": "tham_lang",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 639
+   },
+   "verbatim": "貪狼同三十年後方發財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "age-gated (temporal clause contract)",
+   "claimedBy": [
+    "A:A-VK-08:SOURCE_LIMITED",
+    "C:TB-THAM-04:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-vu_khuc-L639-3",
+   "host": "vu_khuc",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 639
+   },
+   "verbatim": "加羊陀火鈴不聚極怕空亡",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail; 空亡 alias",
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "C wrongly attaches to tham_lang",
+   "claimedBy": [
+    "A:A-VK-09:BLOCKED",
+    "C:TB-THAM-05:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_dong-L640-1",
+   "host": "thien_dong",
+   "cohost": null,
+   "branchCondition": "solo",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 640
+   },
+   "verbatim": "天同白手生財晚發",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only",
+   "claimedBy": [
+    "B:TB:thien_dong:01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_dong-L640-2",
+   "host": "thien_dong",
+   "cohost": "cu_mon",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 640
+   },
+   "verbatim": "巨門同財氣進退",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L647 compatible",
+   "claimedBy": [
+    "B:TB:thien_dong:02:SOURCE_LIMITED",
+    "C:TB-CU-10:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_dong-L640-3",
+   "host": "thien_dong",
+   "cohost": "thien_luong",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 640
+   },
+   "verbatim": "天梁同財大旺",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L649 favourable; ambiguous tail -> fail-closed UNRESOLVED when 四殺空劫 present",
+   "claimedBy": [
+    "B:TB:thien_dong:03:SOURCE_READY",
+    "C:TB-LUONG-07:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_dong-L640-4",
+   "host": "thien_dong",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 640
+   },
+   "verbatim": "加四殺空劫或九流人生財成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "polarity/attachment ambiguous; 九流人 not a chart fact",
+   "blockerDecisions": [
+    "NOT_CHART_FACT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:thien_dong:04:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L641-1",
+   "host": "liem_trinh",
+   "cohost": null,
+   "branchCondition": "Dần/Thân (solo)",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 641
+   },
+   "verbatim": "廉貞在申寅宮鬧中生財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "branch-keyed opening",
+   "claimedBy": [
+    "B:TB:liem_trinh:01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L641-2",
+   "host": "liem_trinh",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 641
+   },
+   "verbatim": "陷宮先難後易",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:liem_trinh:02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L641-3",
+   "host": "liem_trinh",
+   "cohost": "tham_lang",
+   "branchCondition": "Tỵ/Hợi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 641
+   },
+   "verbatim": "貪狼生橫發橫破",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "生 not 同: variant needed",
+   "claimedBy": [
+    "B:TB:liem_trinh:03:SOURCE_LIMITED",
+    "C:TB-THAM-06:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L641-4",
+   "host": "liem_trinh",
+   "cohost": "tham_lang?",
+   "branchCondition": "Tỵ/Hợi?",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 641
+   },
+   "verbatim": "見羊火極生橫進之財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "attachment to 貪狼 sub-clause",
+   "claimedBy": [
+    "B:TB:liem_trinh:04:SOURCE_LIMITED",
+    "C:TB-THAM-06:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L642-1",
+   "host": "liem_trinh",
+   "cohost": "that_sat",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 642
+   },
+   "verbatim": "七殺同鬧中取",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT"
+   ],
+   "note": "end tail 耗劫天空 alias unresolved",
+   "claimedBy": [
+    "B:TB:liem_trinh:05:SOURCE_READY",
+    "D:D-TB-TS-03:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L642-2",
+   "host": "liem_trinh",
+   "cohost": "thien_tuong",
+   "branchCondition": "Tý/Ngọ",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 642
+   },
+   "verbatim": "天相同富足倉箱",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT"
+   ],
+   "note": "EX-1 tail exclusion uses 耗/天空 aliases (undefined)",
+   "claimedBy": [
+    "B:TB:liem_trinh:06:SOURCE_READY",
+    "C:TB-TUONG-08:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-liem_trinh-L642-3",
+   "host": "liem_trinh",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 642
+   },
+   "verbatim": "如耗劫天空常在官府中破財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "耗/天空 alias",
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:liem_trinh:07:BLOCKED",
+    "C:TB-TUONG-09:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_phu-L643-1",
+   "host": "thien_phu",
+   "cohost": null,
+   "branchCondition": "solo",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 643
+   },
+   "verbatim": "天府富足",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only; exclusion 羊陀火鈴空劫 (following qualifier)",
+   "claimedBy": [
+    "B:TB:thien_phu:01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_phu-L643-2",
+   "host": "thien_phu",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 643
+   },
+   "verbatim": "見羊陀火鈴空劫有成敗",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail; zone",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:thien_phu:02:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_phu-L643-3",
+   "host": "thien_phu",
+   "cohost": "tu_vi",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 643
+   },
+   "verbatim": "紫微同巨積",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L635 favourable",
+   "claimedBy": [
+    "A:A-TV-X1:SOURCE_LIMITED",
+    "B:TB:thien_phu:03:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_phu-L643-4",
+   "host": "thien_phu",
+   "cohost": "liem_trinh|vu_khuc",
+   "branchCondition": "Thìn/Tuất|Tý/Ngọ",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 643
+   },
+   "verbatim": "廉貞武曲同加權祿為富奢翁",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "D-3",
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "grouped disjunctive + Hóa Quyền/Lộc gate; attaches to thien_phu only",
+   "claimedBy": [
+    "A:A-VK-X1:BLOCKED",
+    "B:TB:liem_trinh:08:BLOCKED",
+    "B:TB:thien_phu:04:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-1",
+   "host": "thai_am",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "太陰入廟富足倉箱",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:thai_am:01:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-2",
+   "host": "thai_am",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "陷宮成敗不聚",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "B:TB:thai_am:02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-3",
+   "host": "thai_am",
+   "cohost": "thai_duong",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "太陽同先少後多",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L637 左右-gated favourable, not opposite",
+   "claimedBy": [
+    "A:A-TD-X1:SOURCE_LIMITED",
+    "B:TB:thai_am:03:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-4",
+   "host": "thai_am",
+   "cohost": "thien_co",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "天機同白手生財成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "CO-1 via L636 太陰同陷宮成敗; trigger needs Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "CO-1-RELATION"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TC-X1:SOURCE_LIMITED",
+    "B:TB:thai_am:04:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-5",
+   "host": "thai_am",
+   "cohost": "thien_dong",
+   "branchCondition": "Tý/Ngọ",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "天同同財旺生身",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "no reciprocal; B double-counts under thien_dong",
+   "claimedBy": [
+    "B:TB:thien_dong:05:SOURCE_READY",
+    "B:TB:thai_am:05:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thai_am-L644-6",
+   "host": "thai_am",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 644
+   },
+   "verbatim": "祿存兼左右同主大富",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "D-8"
+   ],
+   "note": "DSP-12 左右",
+   "claimedBy": [
+    "B:TB:thai_am:06:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tham_lang-L645-1",
+   "host": "tham_lang",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 645
+   },
+   "verbatim": "貪狼廟旺橫發",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-THAM-01a:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tham_lang-L645-2",
+   "host": "tham_lang",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 645
+   },
+   "verbatim": "陷地貧窮",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-THAM-01b:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tham_lang-L645-3",
+   "host": "tham_lang",
+   "cohost": "tu_vi",
+   "branchCondition": "Mão/Dậu",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 645
+   },
+   "verbatim": "紫微同守現成，家計自後更豐盈",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "tu_vi entry lists no 貪狼同; own-entry clause governs pair",
+   "claimedBy": [
+    "A:A-TV-X2:SOURCE_LIMITED",
+    "C:TB-THAM-02:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-tham_lang-L645-4",
+   "host": "tham_lang",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 645
+   },
+   "verbatim": "見火星三十年前成敗，三十年後橫發",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "age-gated temporal",
+   "claimedBy": [
+    "C:TB-THAM-03:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L646-1",
+   "host": "cu_mon",
+   "cohost": null,
+   "branchCondition": "solo",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 646
+   },
+   "verbatim": "巨門白手生財成家，宜鬧中取",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only; EX-1 tail L647",
+   "claimedBy": [
+    "C:TB-CU-01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L646-2",
+   "host": "cu_mon",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 646
+   },
+   "verbatim": "氣高之人橫破",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "personality not chart fact",
+   "blockerDecisions": [
+    "NOT_CHART_FACT"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-CU-02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L647-1",
+   "host": "cu_mon",
+   "cohost": "thai_duong",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 647
+   },
+   "verbatim": "太陽同入廟守見成家計",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01 + CO-1 vs L637",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "CO-1-RELATION"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TD-X2:BLOCKED",
+    "C:TB-CU-03:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L647-2",
+   "host": "cu_mon",
+   "cohost": "thien_co",
+   "branchCondition": "Mão/Dậu",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 647
+   },
+   "verbatim": "天機同財氣生身，所作不一",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L636 compatible",
+   "claimedBy": [
+    "A:A-TC-X2:SOURCE_LIMITED",
+    "C:TB-CU-04:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L647-3",
+   "host": "cu_mon",
+   "cohost": "thien_dong",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 647
+   },
+   "verbatim": "天同同白手成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L640 mixed, not opposite; EX-1 tail exclusion",
+   "claimedBy": [
+    "B:TB:thien_dong:06:SOURCE_LIMITED",
+    "C:TB-CU-05:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L647-4",
+   "host": "cu_mon",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 647
+   },
+   "verbatim": "九流人吉",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "occupation not chart fact",
+   "blockerDecisions": [
+    "NOT_CHART_FACT"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-CU-06:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-cu_mon-L647-5",
+   "host": "cu_mon",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 647
+   },
+   "verbatim": "加羊陀火鈴空劫破財多端",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail EX-1",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-CU-07:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_tuong-L648-1",
+   "host": "thien_tuong",
+   "cohost": null,
+   "branchCondition": "solo",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 648
+   },
+   "verbatim": "天相富足",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "opening solo-only; EX-1 tail exclusion",
+   "claimedBy": [
+    "C:TB-TUONG-01:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_tuong-L648-2",
+   "host": "thien_tuong",
+   "cohost": "tu_vi",
+   "branchCondition": "Thìn/Tuất",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 648
+   },
+   "verbatim": "紫微同財氣橫進",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L634 favourable; EX-1 tail exclusion",
+   "claimedBy": [
+    "A:A-TV-X3:SOURCE_LIMITED",
+    "C:TB-TUONG-02:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_tuong-L648-3",
+   "host": "thien_tuong",
+   "cohost": "vu_khuc",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 648
+   },
+   "verbatim": "武曲同加四殺百工生財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": "四殺 + zone",
+   "claimedBy": [
+    "A:A-VK-X2:BLOCKED",
+    "C:TB-TUONG-03:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_tuong-L648-4",
+   "host": "thien_tuong",
+   "cohost": "liem_trinh",
+   "branchCondition": "Tý/Ngọ",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 648
+   },
+   "verbatim": "廉貞同商賈生財",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "chart-gated; reciprocal L642 favourable",
+   "claimedBy": [
+    "B:TB:liem_trinh:09:SOURCE_LIMITED",
+    "C:TB-TUONG-04:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_tuong-L648-5",
+   "host": "thien_tuong",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 648
+   },
+   "verbatim": "加羊陀火鈴空劫耗忌，成敗無積聚",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "耗忌 alias; standalone tail",
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-TUONG-05:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_luong-L649-1",
+   "host": "thien_luong",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 649
+   },
+   "verbatim": "天梁富足入廟上等富貴",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-LUONG-01:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_luong-L649-2",
+   "host": "thien_luong",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 649
+   },
+   "verbatim": "陷宮辛勤求財度日",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-LUONG-02:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_luong-L649-3",
+   "host": "thien_luong",
+   "cohost": "thien_dong",
+   "branchCondition": "Dần/Thân",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 649
+   },
+   "verbatim": "天同同白手生財勝祖",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L640 favourable; EX-1 tail exclusion",
+   "claimedBy": [
+    "B:TB:thien_dong:07:SOURCE_READY",
+    "C:TB-LUONG-03:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_luong-L650-1",
+   "host": "thien_luong",
+   "cohost": "thien_co",
+   "branchCondition": "Thìn/Tuất",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 650
+   },
+   "verbatim": "天機同勞心用力發財不多，更改方見成家",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "BLOCKED",
+   "blockerReason": "CO-1/relation vs L636 favourable",
+   "blockerDecisions": [
+    "CO-1-RELATION"
+   ],
+   "note": "",
+   "claimedBy": [
+    "A:A-TC-X3:SOURCE_LIMITED",
+    "C:TB-LUONG-04:SOURCE_READY"
+   ]
+  },
+  {
+   "unitId": "TB-J2-thien_luong-L650-2",
+   "host": "thien_luong",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 650
+   },
+   "verbatim": "加羊陀火鈴空劫，先難後易僅足度日",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail EX-1",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "",
+   "claimedBy": [
+    "C:TB-LUONG-05:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L651-1",
+   "host": "pha_quan",
+   "cohost": null,
+   "branchCondition": "Tý/Ngọ (solo)",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 651
+   },
+   "verbatim": "破軍在子午宮，多有金銀寶貝蓄積",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "branch-keyed; solo at Tý/Ngọ so CO-1 cannot fire; keep 多有; EX-1 tail 加空劫 exclusion fail-closed",
+   "claimedBy": [
+    "D:D-TB-PQ-01:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L651-2",
+   "host": "pha_quan",
+   "cohost": null,
+   "branchCondition": "Thìn/Tuất",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 651
+   },
+   "verbatim": "辰戌旺宮亦財盛",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "FAVOURABLE",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "旺宮 label vs Q-BR-01",
+   "claimedBy": [
+    "D:D-TB-PQ-02:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L651-3",
+   "host": "pha_quan",
+   "cohost": null,
+   "branchCondition": "brightness",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 651
+   },
+   "verbatim": "陷宮破不祖聚",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "Q-BR-01",
+   "blockerDecisions": [
+    "D-1/Q-BR-01"
+   ],
+   "note": "",
+   "claimedBy": [
+    "D:D-TB-PQ-03:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L652-1",
+   "host": "pha_quan",
+   "cohost": "vu_khuc",
+   "branchCondition": "Tỵ/Hợi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 652
+   },
+   "verbatim": "武曲同守巳亥宮，東來西去",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L638 same direction; unfavourable so tail is not its exclusion",
+   "claimedBy": [
+    "A:A-VK-X3:SOURCE_LIMITED",
+    "D:D-TB-PQ-04:BLOCKED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L652-2",
+   "host": "pha_quan",
+   "cohost": "tu_vi",
+   "branchCondition": "Sửu/Mùi",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 652
+   },
+   "verbatim": "紫微同先去後生",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "EXECUTABLE_NOW",
+   "blockerReason": null,
+   "blockerDecisions": [],
+   "note": "reciprocal L634 same direction",
+   "claimedBy": [
+    "A:A-TV-X4:SOURCE_LIMITED",
+    "D:D-TB-PQ-05:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L652-3",
+   "host": "pha_quan",
+   "cohost": "liem_trinh",
+   "branchCondition": "Mão/Dậu",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 652
+   },
+   "verbatim": "廉貞同勞碌生財，先難後遂",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "MIXED",
+   "disposition": "SOURCE_LIMITED",
+   "blockerReason": null,
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT"
+   ],
+   "note": "tail 加空劫極貧 directly follows: pair-vs-entry attachment",
+   "claimedBy": [
+    "B:TB:liem_trinh:10:SOURCE_READY",
+    "D:D-TB-PQ-06:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "unitId": "TB-J2-pha_quan-L652-4",
+   "host": "pha_quan",
+   "cohost": null,
+   "branchCondition": "any",
+   "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 652
+   },
+   "verbatim": "加空劫極貧",
+   "verbatimLocated": true,
+   "sourceVerified": false,
+   "polarity": "UNFAVOURABLE",
+   "disposition": "BLOCKED",
+   "blockerReason": "standalone tail EX-1",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT",
+    "D-04"
+   ],
+   "note": "severe; never soften",
+   "claimedBy": [
+    "D:D-TB-PQ-07:BLOCKED"
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "id": "B:TB:thien_phu:07",
+   "quote": "紫府武曲居財帛更兼權祿富奢翁",
+   "claimedLine": 561,
+   "reason": "not in J2 財帛宮 L633-662 (wrong scope) or empty"
+  },
+  {
+   "id": "B:TB:thien_phu:08",
+   "quote": "日月夾財加吉曜不貴則富",
+   "claimedLine": 556,
+   "reason": "not in J2 財帛宮 L633-662 (wrong scope) or empty"
+  },
+  {
+   "id": "B:TB:thai_am:09",
+   "quote": "武曲太陰多居財賦之任",
+   "claimedLine": 560,
+   "reason": "not in J2 財帛宮 L633-662 (wrong scope) or empty"
+  },
+  {
+   "id": "D:D-TB-TS-00",
+   "quote": "",
+   "reason": "not in J2 財帛宮 L633-662 (wrong scope) or empty"
+  }
+ ],
+ "pairRulings": [
+  {
+   "pair": "tham_lang+vu_khuc",
+   "agentE": "A",
+   "auditH": "B",
+   "units": [
+    "vu_khuc@L639:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "thai_am+thien_dong",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "thai_am@L644:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "liem_trinh+tham_lang",
+   "agentE": "D",
+   "auditH": "B",
+   "units": [
+    "liem_trinh@L641:SOURCE_LIMITED",
+    "liem_trinh@L641:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "cu_mon+thien_co",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "thien_co@L636:EXECUTABLE_NOW",
+    "cu_mon@L647:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "that_sat+tu_vi",
+   "agentE": "B",
+   "auditH": "BLOCKED",
+   "units": [
+    "tu_vi@L635:BLOCKED(吉 star set undefined)"
+   ]
+  },
+  {
+   "pair": "thien_co+thien_luong",
+   "agentE": "A",
+   "auditH": "BLOCKED",
+   "units": [
+    "thien_co@L636:BLOCKED(CO-1/relation ruling: reciprocal L650 發財不多 runs against)",
+    "thien_luong@L650:BLOCKED(CO-1/relation vs L636 favourable)"
+   ]
+  },
+  {
+   "pair": "liem_trinh+thien_phu",
+   "agentE": "B",
+   "auditH": "B",
+   "units": [
+    "thien_phu@L643:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "thien_phu+tu_vi",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "tu_vi@L635:EXECUTABLE_NOW",
+    "thien_phu@L643:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "liem_trinh+thien_tuong",
+   "agentE": "A",
+   "auditH": "A-partial",
+   "units": [
+    "liem_trinh@L642:SOURCE_LIMITED",
+    "thien_tuong@L648:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "that_sat+vu_khuc",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "vu_khuc@L639:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thien_dong+thien_luong",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "thien_dong@L640:EXECUTABLE_NOW",
+    "thien_luong@L649:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thai_am+thai_duong",
+   "agentE": "A",
+   "auditH": "A-partial",
+   "units": [
+    "thai_duong@L637:BLOCKED(DSP-12 左右 + 吉星 set)",
+    "thai_am@L644:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thien_phu+vu_khuc",
+   "agentE": "B",
+   "auditH": "B",
+   "units": [
+    "thien_phu@L643:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "cu_mon+thien_dong",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "thien_dong@L640:EXECUTABLE_NOW",
+    "cu_mon@L647:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thien_tuong+tu_vi",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "tu_vi@L634:EXECUTABLE_NOW",
+    "thien_tuong@L648:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "liem_trinh+pha_quan",
+   "agentE": "A",
+   "auditH": "B",
+   "units": [
+    "pha_quan@L652:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "pha_quan+tu_vi",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "tu_vi@L634:EXECUTABLE_NOW",
+    "pha_quan@L652:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "cu_mon+thai_duong",
+   "agentE": "A",
+   "auditH": "BLOCKED",
+   "units": [
+    "thai_duong@L637:BLOCKED(CO-1 vs L647 favourable whose trigger needs Q-BR-01)",
+    "cu_mon@L647:BLOCKED(Q-BR-01 + CO-1 vs L637)"
+   ]
+  },
+  {
+   "pair": "tham_lang+tu_vi",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "tham_lang@L645:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thai_am+thien_co",
+   "agentE": "A",
+   "auditH": "BLOCKED",
+   "units": [
+    "thien_co@L636:BLOCKED(Q-BR-01 brightness)",
+    "thai_am@L644:BLOCKED(CO-1 via L636 太陰同陷宮成敗; trigger needs Q-BR-01)"
+   ]
+  },
+  {
+   "pair": "liem_trinh+that_sat",
+   "agentE": "A",
+   "auditH": "B",
+   "units": [
+    "liem_trinh@L642:SOURCE_LIMITED"
+   ]
+  },
+  {
+   "pair": "pha_quan+vu_khuc",
+   "agentE": "A",
+   "auditH": "A",
+   "units": [
+    "vu_khuc@L638:EXECUTABLE_NOW",
+    "pha_quan@L652:EXECUTABLE_NOW"
+   ]
+  },
+  {
+   "pair": "thai_duong+thien_luong",
+   "agentE": "C",
+   "auditH": "C",
+   "units": []
+  },
+  {
+   "pair": "thien_tuong+vu_khuc",
+   "agentE": "A",
+   "auditH": "A-partial",
+   "units": [
+    "vu_khuc@L638:EXECUTABLE_NOW",
+    "thien_tuong@L648:SOURCE_LIMITED"
+   ]
+  }
+ ],
+ "firstBatchCandidates": [
+  "P2:tu_vi:tai_bach L635 天府同富足終身保守 (cohost thien_phu)",
+  "P2:thien_phu:tai_bach L643 紫微同巨積 (cohost tu_vi)",
+  "P2:tu_vi:tai_bach L634 天相同財帛蓄積 (cohost thien_tuong)",
+  "P2:thien_tuong:tai_bach L648 紫微同財氣橫進 (cohost tu_vi, EX-1 tail exclusion)"
+ ]
+}

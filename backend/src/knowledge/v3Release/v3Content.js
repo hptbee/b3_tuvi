@@ -29,11 +29,15 @@ export const REF001_UNIT_IDS=Object.freeze([PILOT_UNIT_ID,'P2:vu_khuc:thien_di:2
 export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].map(n=>`P2M3:pha_quan:menh:${n}`),
  ...['03a','04a'].map(n=>`P2M3:vu_khuc:menh:${n}`),...['04','05','06'].map(n=>`M3:menh:cu_mon:${n}`),'M3:menh:thien_tuong:04c',
  ...['08a','09'].map(n=>`M3:menh:liem_trinh:${n}`),...['05a','05b'].map(n=>`M3:menh:thai_am:${n}`),
- ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`),'M3:menh:thien_dong:04a']);
+ ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`),'M3:menh:thien_dong:04a',
+ // Served only under the owner-adopted D-8a decision (cohort schema /2, servedUnder; INTERPRETATION_F_PUBLIC_GATEWAY.md).
+ 'M3:menh:tham_lang:05a',...['02','07a'].map(n=>`M3:menh:thien_luong:${n}`),'M3:menh:that_sat:19']);
 // Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
 // Bounded data-first registration. All newly registered records remain subject to the existing editorial gate.
 export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
+// Tài Bạch batch 1 (tai-bach-batch1-cohort): two own-entry co-host units (Tử Vi + Thiên Phủ read from both entries), registered WITHHELD; each needs its own registered review.
+export const TAI_BACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:1','P2:thien_phu:tai_bach:1']);
 // Quan Lộc batch-1 co-host units (quan-loc-batch1-cohort). Registered WITHHELD: no review, approval or release exists for them.
 export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 // Four units failed source/domain review (exclusion:null silently takes the alternative of unadopted conventions CO-1, EX-1, R-GRADE).
@@ -57,12 +61,14 @@ export function requiredPairPeerOf(unitId){
  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){if(unitId===a)return b;if(unitId===b)return a;}
  return null;
 }
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
  'P2:that_sat:thien_di:5':['that_sat','thien_di',['tu_vi'],'favourable'],
  'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
+ 'M3:menh:tham_lang:05a':['tham_lang','menh',[],'neutral'],'M3:menh:thien_luong:02':['thien_luong','menh',[],'favourable'],
+ 'M3:menh:thien_luong:07a':['thien_luong','menh',[],'neutral'],'M3:menh:that_sat:19':['that_sat','menh',[],'mixed'],
  [PILOT_UNIT_ID]:['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],'P2:vu_khuc:thien_di:2':['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],
  'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
  'P2M3:pha_quan:menh:04a':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:05':['pha_quan','menh',[],'favourable'],
@@ -77,6 +83,7 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'M3:menh:thien_phu:05':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06a':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06b':['thien_phu','menh',[],'unfavourable'],
  'P2:pha_quan:phu_the:2':['pha_quan','phu_the',['vu_khuc'],'unfavourable'],'P2:tham_lang:phuc_duc:3':['tham_lang','phuc_duc',['tu_vi'],'favourable'],
  'P2:liem_trinh:phuc_duc:5':['liem_trinh','phuc_duc',['pha_quan'],'unfavourable'],
+ 'P2:tu_vi:tai_bach:1':['tu_vi','tai_bach',['thien_phu'],'favourable'],'P2:thien_phu:tai_bach:1':['thien_phu','tai_bach',['tu_vi'],'favourable'],
  'P2:that_sat:quan_loc:1':['that_sat','quan_loc',['vu_khuc'],'favourable'],'P2:that_sat:quan_loc:2':['that_sat','quan_loc',['liem_trinh'],'favourable'],
  'P2:liem_trinh:quan_loc:1':['liem_trinh','quan_loc',['tham_lang'],'favourable'],'P2:liem_trinh:quan_loc:2':['liem_trinh','quan_loc',['that_sat'],'neutral'],
  'P2:thai_am:quan_loc:1':['thai_am','quan_loc',['thien_dong'],'favourable'],'P2:thai_duong:quan_loc:1':['thai_duong','quan_loc',['thai_am'],'favourable'],

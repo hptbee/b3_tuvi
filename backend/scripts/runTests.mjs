@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,7 +8,9 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/runTestsScheduling.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
+    'test/taiBachRegistration.test.mjs',
     'test/quanLocCohortPreparation.test.mjs',
     'test/quanLocBatch2CohortPreparation.test.mjs',
     'test/quanLocPublishedExecutor.test.mjs',
@@ -145,6 +148,10 @@ export const unitTests = [
     'test/supportingCohortCRegistration.test.mjs',
     'test/supportingCohortDPlacement.test.mjs',
     'test/supportingCohortDRegistration.test.mjs',
+    'test/supportingFiveRegistration.test.mjs',
+    'test/supportingLocRingRegistration.test.mjs',
+    'test/supportingLocAdverseRegistration.test.mjs',
+    'test/supportingYKiepRegistration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
@@ -373,7 +380,27 @@ export function jobCount(value) {
     return n;
 }
 
-export async function runPool(list, jobs, out = process.stdout, evidence = null) {
+// Scheduling only: longest measured file first (LPT) shortens the tail of the concurrent phase. The order never changes
+// WHICH files run (the evidence registry is still checked file-for-file); a missing, malformed or stale manifest degrades to
+// registry order. Files without a measurement run first, in registry order, because an unmeasured file may be heavy.
+// scripts/testDurations.json is regenerated from B3_TEST_TIMINGS_REPORT output (docs/engineering/CI_OPTIMIZATION.md).
+export const DURATIONS_PATH = path.join(root, 'scripts', 'testDurations.json');
+export function loadDurations(file = DURATIONS_PATH) {
+    try {
+        const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (parsed?.schema !== 'b3.test-durations/1' || typeof parsed.files !== 'object' || parsed.files === null) return {};
+        return Object.fromEntries(Object.entries(parsed.files).filter(([, ms]) => Number.isFinite(ms) && ms >= 0));
+    } catch { return {}; }
+}
+export function orderByDuration(list, durations = {}) {
+    const known = (file) => Object.hasOwn(durations, file);
+    const indexed = list.map((file, index) => ({ file, index }));
+    const unknown = indexed.filter(({ file }) => !known(file));
+    const measured = indexed.filter(({ file }) => known(file)).sort((a, b) => durations[b.file] - durations[a.file] || a.index - b.index);
+    return [...unknown, ...measured].map(({ file }) => file);
+}
+
+export async function runPool(list, jobs, out = process.stdout, evidence = null, timings = null) {
     const queue = [...list];
     let failed = null;
     const children = new Set();
@@ -381,6 +408,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null)
         while (!failed && queue.length) {
             const file = queue.shift();
             const token = evidence?.startFile(file);
+            const startedAt = Date.now();
             const code = await new Promise(resolve => {
                 const child = spawn('node', [file], { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
                 children.add(child);
@@ -394,6 +422,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null)
                 const finish = (status, signal = null) => {
                     if (settled) return;
                     settled = true;
+                    timings?.set(file, Date.now() - startedAt);
                     if (token != null) evidence.finishFile(token, { exitCode: status, signal });
                     if (failed && status !== 0) return resolve(status); // already reporting another failure
                     out.write(`--- ${file}${status === 0 ? '' : ' FAILED'}
@@ -426,7 +455,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (jobs === 1) for (const file of files) run('node', [file]);
     else {
         const alone = new Set(serialTests);
-        const failed = await runPool(files.filter(file => !alone.has(file)), jobs, process.stdout, executionEvidence);
+        const timings = process.env.B3_TEST_TIMINGS_REPORT ? new Map() : null;
+        const pooled = orderByDuration(files.filter(file => !alone.has(file)), loadDurations());
+        const failed = await runPool(pooled, jobs, process.stdout, executionEvidence, timings);
+        if (timings && !failed) fs.writeFileSync(process.env.B3_TEST_TIMINGS_REPORT, `${JSON.stringify({ schema: 'b3.test-durations/1', unit: 'ms', files: Object.fromEntries([...timings].sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 2)}
+`);
         if (failed) { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
         for (const file of files.filter(file => alone.has(file))) run('node', [file]);
     }

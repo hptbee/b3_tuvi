@@ -1,0 +1,32 @@
+{
+ "previousLedger": {
+  "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger/cell-ledger.generated.json",
+  "gitBlob": "57c0eacfd3089e114e4db611e122e261d31581f2",
+  "lfSha256": "221ccde434c76fe30d2b1b505f4c9c93aadc2482788aef3d60afe806536a9455"
+ },
+ "menhCoverageObservation": {
+  "path": "docs/planning/MENH_14_STAR_COVERAGE_2026-11.json",
+  "gitBlob": "ca7076a2b56ff0ef89623b41c86c454da12c149f",
+  "lfSha256": "3009ef049ef6a249374ef62c260fc5dc0f370c9d9b1157a58e8207b57846176f"
+ },
+ "v3Release": {
+  "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+  "gitBlob": "9675e1635c62358f9f1c9acefeb9b05d1339474a",
+  "lfSha256": "671ccc21d88b93608a066748cc46fc0a8706b495e9a1c0637f8bd8fe6733a98a"
+ },
+ "contextualRelease": {
+  "path": "backend/src/knowledge/contextualRelease/contextual-release.v1.json",
+  "gitBlob": "88daf58b33807b79f62497dc579da9937e10501b",
+  "lfSha256": "da8e1f70593ede78d29b44dd593c61335163f4c995664fc596987e0c5b702c58"
+ },
+ "wave2fUnits": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json",
+  "gitBlob": "bc243dd30d7b81479dc2898029971b9913b93705",
+  "lfSha256": "f8b504ff38d08c7946a1697113b2cb2b6510d048c032abcbfc55f0f74257b40d"
+ },
+ "taiBachUnits": {
+  "path": "docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json",
+  "gitBlob": "66b020d648164689c596cd6c76dc0bc7fde26d17",
+  "lfSha256": "85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755"
+ }
+}

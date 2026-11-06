@@ -64,7 +64,7 @@ test('registration is additive and withheld: every existing record is unchanged 
     assert.equal(inputs.revisionProblem,null);
     assert.equal(quan.length,7);
     const {artifact,evaluation}=deriveV3Release(inputs);
-    assert.equal(artifact.candidates.length,37);
+    assert.equal(artifact.candidates.length,43);// 36 on main (incl. the Tai Bach batch) plus the seven Quan Loc records
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
     const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf);
     // None of the seven is released. The Thất Sát:2 / Liêm Trinh:2 pair was released (commit 146cc699) and is held again: its approvals were removed

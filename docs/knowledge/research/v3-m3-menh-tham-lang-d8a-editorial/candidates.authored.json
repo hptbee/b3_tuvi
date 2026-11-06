@@ -1,0 +1,220 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-tham-lang-d8a-1",
+ "about": "Authored Vietnamese editorial content for Tham Lang × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+  "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194"
+ },
+ "sources": [
+  {
+   "id": "J2-271",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 271,
+   "endLine": 271,
+   "original": "貪狼",
+   "sha256": "111fd2cdaa3a957f1e090d6a2c05101e4b206012568c3000184b237b0ffbf6c7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Tham Lang)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-272",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 272,
+   "endLine": 272,
+   "original": "貪狼屬木，化桃花殺。貪狼入廟長聳肥胖，陷宮形小聲高而量大，性格不常，心多計較，作事急速不耐靜，作巧反拙，好賭博花酒。 陷地加羊陀化忌，則孤貧破相殘疾，斑痕疤痣。入廟多居武藝之中，遇火鈴喜戊己生人合局，不喜六癸生人，不耐久長。 女命平常，若居陷地傷夫克子且不正，大多為娼婢，僧道亦不清潔。",
+   "sha256": "c5954871301f4984c3c3401f4286d1cbd6594c9508552e4de35c16ccbe34f2b1",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Tham Lang section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W2C-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+   "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W2C-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/SOURCE_EVIDENCE.md",
+   "sha256": "9cc6e0aafcee418ab7915f7b995272e292d970e6cd77ec2460f2fb6f9fcdf8d5",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:tham_lang:05a",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tham_lang",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-tham-lang-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Tham Lang: “nữ mệnh bình thường”, nghĩa là với lá số nữ có Tham Lang ở cung Mệnh, sách xếp cách này ở mức bình thường."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Tham Lang ở cung Mệnh; và Tham Lang là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Bình thường” là lời đánh giá chung theo truyền thống, không chỉ rõ về mặt nào; đây không phải lời dự đoán về đời sống hay số phận của người có lá số. Việc chỉ đưa ra lời này khi Tham Lang đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+    "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Tham Lang, quyển 2, ngay trước vế nói về Tham Lang ở hãm địa cho nữ mệnh. Sách không nói câu này dành riêng cho trường hợp Tham Lang đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng câu, sách viết tiếp: nếu ở hãm địa thì hại chồng khắc con và không đoan chính, phần nhiều làm kỹ nữ, tì thiếp; đi tu cũng không thanh tịnh. Đoạn văn xuôi trước đó cũng có lời bất lợi chung cho Tham Lang: tính tình thất thường, tính toán nhiều, làm việc vội vàng, khéo quá hóa vụng, ham cờ bạc, hoa rượu; ở hãm địa thêm Kình Dương, Đà La, Hóa Kỵ thì cô bần, phá tướng, tàn tật. Những lời ấy có điều kiện riêng (có lời phụ thuộc vào độ sáng của sao, hiện chưa xác định được), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Tham Lang, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "7b80f509608ed24aeaf3dcd7673f48c48216bbae9aedcf7811a755103d71ca5c",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "c0eead39a8da6efe3f9baeefd54df42a2926eb0fe9284db69d63a7468731f79d",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "37507f4e4e0e7c060faa22220fffe5b780ee0e7917e8125e28e83657589efe8b",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "24ec5d58b852a72ac7c4f7429f646785685fc56bd01e2f4722f7e786377916eb",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "67a235f23f8c38533f4659da4bb6c752d46d9b5c446b1875f92e36c1a4332c91",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "27c4e80b2dfa6988bf71e1fda588763678842eddd0b154ac241731c6aeb1043f",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-271",
+      "J2-272",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

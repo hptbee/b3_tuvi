@@ -34,7 +34,11 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  // Exactly the committed release is released; every other record is withheld with no decision.
  assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // Thiên Phủ × Tài Bạch :1 carries a recorded rejection (no re-review); every other withheld record has no decision.
+ const REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE';
+ // M3:menh:thien_dong:04a is approved but held by the public rights-wording gate (its sourceDisclosureVi states a rights status).
+ const RIGHTS_HELD='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ';
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.starId===REJECTED?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair is held: its approvals were removed from this branch (CO-1 supporting-star arms missing), so both are AI_NO_DECISION.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
@@ -88,9 +92,13 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
  for(const c of [...V3_WAVE_COHORTS,...V3_REF001_COHORTS]){put(c.cohort,read(c.cohort));put(c.units,read(c.units));for(const ref of JSON.parse(read(c.cohort)).sources)put(ref.path,read(ref.path));}
   // The digest-bound lineage of a wave record also binds the reviewed relation successors that touch it.
- for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json'])put(p,read(p));
+ // A /2 cohort declaration is checked against the owner adoption pins.
+ for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json'])put(p,read(p));
  const preparedCohort=V3_PREPARED_PALACE_REGISTRATION.cohort;put(preparedCohort,read(preparedCohort));
  for(const ref of JSON.parse(read(preparedCohort)).sources)put(ref.path,read(ref.path));
+ // Tài Bạch batch 1: its own pinned cohort file and units packet.
+ const taiBachCohort='docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json';put(taiBachCohort,read(taiBachCohort));
+ for(const ref of JSON.parse(read(taiBachCohort)).sources)put(ref.path,read(ref.path));
  // Quan Lộc batch 1: registered WITHHELD; its cohort file and every cited source are mandatory derivation inputs too.
  const quanLocCohort=V3_QUAN_LOC_BATCH1_REGISTRATION.cohort;put(quanLocCohort,read(quanLocCohort));
  for(const ref of JSON.parse(read(quanLocCohort)).sources)put(ref.path,read(ref.path));

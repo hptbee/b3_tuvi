@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-06. **Status:** NO DECISION IS RECORDED HERE. This is a preparation packet by the Quan Lộc session (AI). The recommendation is an AI recommendation, not an owner decision. Nothing is adopted until the product owner records a decision through the lightweight procedure in AGENTS.md (decision record, affected pins, PR, independent check).
 
-Base text: [OWNER_DECISION_OPTIONS.md](../../knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md) section D-1. This packet adds only the Quan Lộc effect.
+Base text: [OWNER_DECISION_OPTIONS.md](../../../knowledge/research/v3-domain-rulings-p1/OWNER_DECISION_OPTIONS.md) section D-1. This packet adds only the Quan Lộc effect.
 
 ## 1. What D-1 decides
 

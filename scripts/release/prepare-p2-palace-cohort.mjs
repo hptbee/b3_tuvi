@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {parseStrictJson} from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson,RELEASE_POLICY} from '../../backend/src/knowledge/stars/starContent.js';
-import {V3_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {V3_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {derivePreparedPalaceCohort} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {loadP2ExecutionCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {createP2IntegrationFromCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Integration.js';
@@ -23,11 +23,13 @@ export const PREPARATION_DIR='docs/engineering/release-preparation/p2-palaces-co
 export const IDS=Object.freeze(['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3']);
 // Explicit cohorts only: callers cannot load arbitrary research ids or paths.
 export const TRAVEL_COHORT='p2-palaces-cohort-2';
+export const TAI_BACH_COHORT='tai-bach-batch1-cohort';
 export const QUAN_LOC_COHORT='quan-loc-batch1-cohort';
 export const QUAN_LOC_BATCH2_COHORT='quan-loc-batch2-cohort';
 const COHORTS=Object.freeze({
  'p2-palaces-cohort-1':{ids:IDS,lines:[828,776,768]},
  [TRAVEL_COHORT]:{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
+ [TAI_BACH_COHORT]:{ids:TAI_BACH_BATCH1_UNIT_IDS,lines:[635,643]},
  [QUAN_LOC_COHORT]:{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747]},
  [QUAN_LOC_BATCH2_COHORT]:{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763]},
 });
