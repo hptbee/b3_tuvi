@@ -533,3 +533,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 ## Supporting Cohort C
 
 `supportingCohortCPlacement.test.mjs` uses independently counted Tân Biên stem/triad literals against the actual engine for Đường Phù/Hoa Cái. This reuses the existing F01 source profiles; no formula or school is adopted. `supportingCohortCRegistration.test.mjs` pins the full18-record pre-C engineering baseline and source captures; metadata mutations are synthetic integrity controls. `SupportingCohortC.http.integration.test.jsx` exercises actual canonical HTTP, strict client and React withholding. None supplies an expert golden, registered editorial approval or publication permission.
+
+## Supporting Cohort D
+
+`supportingCohortDPlacement.test.mjs` compares actual engine placements against independently source-transcribed natal-ring offsets for ten assigned stars across all year branches, both sexes and first/last month/hour controls. It separately locks catalog Quan Phù/Phủ and star/palace/origin boundaries. `supportingCohortDRegistration.test.mjs` uses the pre-D18-record engineering checksum, exact source captures and synthetic mutation controls; it is not an expert natal golden or editorial verdict. `SupportingCohortD.http.integration.test.jsx` verifies actual canonical HTTP→strict client→React withholding, without synthetic publication approvals.

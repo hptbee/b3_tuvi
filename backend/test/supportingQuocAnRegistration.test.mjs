@@ -21,7 +21,7 @@ const record=packet.records.find(r=>r.starId==='quoc_an');
 
 test('one additive canonical record preserves all frozen records and source definitions exactly',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);
- assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai']);
+ assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach']);
  assert.deepEqual(packet.records.slice(0,12),frozen.records);
  for(const [key,value] of Object.entries(frozen.sourceFiles))assert.deepEqual(packet.sourceFiles[key],value);
  assert.equal(record.recordId,'supporting-stars-v1.quoc_an');
@@ -58,7 +58,7 @@ test('canonical review bundle has actual current digest, cited text and no regis
  assert.equal(entry.starId,'quoc_an');assert.deepEqual(entry.aiVerification,[]);
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  const artifact=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(artifact.stars.length,20);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assert.equal(artifact.stars.length,23);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-blessing-1/handoff.json'));
  assert.equal(intake.contentDigest,b.contentDigest);assert.equal(intake.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
 });

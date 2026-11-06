@@ -1,3 +1,4 @@
+import {appendPreparedCohortD} from './supportingCohortDAddition.js';
 import {appendPreparedDaiHao} from './supportingDaiHaoAddition.js';
 import {appendPreparedTruTho,appendPreparedCohortC} from './supportingPreparedAdditions.js';
 // Shared by canonical build/review tools and trusted-base ledger validation.
@@ -56,5 +57,6 @@ export function composeSupportingPacket(rawPacket, read) {
     if (!same(c2.records,c2Records)) fail('C2_DERIVATION');
     const prepared = appendPreparedTruTho({...base,sourceFiles:{...base.sourceFiles,...addition.sourceFiles,...c2.sourceFiles},records:[...base.records,...records,...c2Records]},read);
     const withDaiHao = appendPreparedDaiHao(JSON.parse(prepared),read);
-    return appendPreparedCohortC(JSON.parse(withDaiHao),read);
+    const withCohortC = appendPreparedCohortC(JSON.parse(withDaiHao),read);
+    return appendPreparedCohortD(JSON.parse(withCohortC),read);
 }

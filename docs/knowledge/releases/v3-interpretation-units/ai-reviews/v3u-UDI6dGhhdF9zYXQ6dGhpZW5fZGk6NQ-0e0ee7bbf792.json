@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+  "reviewedDigest": "0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T12:55:36Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J2:700 (in the 遷移宮 section opening at J2:687) reads 七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。 The clause 紫微同在外多遂誌, its LF hash a0f845c0… and the full-file hash b824c61e… were verified. The favourable paragraph, the Hán-Việt quote and the exclusion paraphrase of the tail are all supported by that line. Nothing is invented and nothing is copied at length.",
+          "locator": "definition.clause; citations[J2-700]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paragraph renders 多遂誌 as 'thường có nhiều việc được như ý', which is a little broader than 遂誌 (fulfilling one's aspirations). The source explanation keeps 'đa toại chí' and 'nhiều phần toại ý', so the meaning is still recoverable. 'ra ngoài nhiều phần toại chí' would sit closer to the source.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition is star_present(thien_di, that_sat) AND same_palace(thien_di, [that_sat, tu_vi]), with cohostMode ALL_OF. This matches 紫微同 in Thất Sát's Thiên Di entry exactly: the co-star and the same-palace requirement are kept. No branch, brightness, sex, age, stem or Tứ Hóa condition is invented. conditionVi states the same requirement and limits the reading to the away-from-home domain.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The exclusion is any of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không or Địa Kiếp present in Thiên Di, which matches 羊陀火鈴空劫 (Thiên Không is not included, consistent with B3-ADJ-v1-016). Under EX-1 the end-of-entry tail excludes this sub-clause. Because the tail directly follows 紫微同在外多遂誌, the PAIR_LEVEL reading would attach it here too, so the chosen attachment does not over-reach. The encoding matches the sibling co-host units P2:that_sat:thien_di:2 and :4 in star-specs.json.",
+          "locator": "definition.exclusion; definition.conventions"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable clause keeps its favourable polarity, without amplification, and is framed as a conditional classical reading. The adverse tail is rendered faithfully in exclusionVi as 'lại lo nghĩ không yên hoặc phiêu bạt khắp nơi' (操心不寧 / 流蕩天涯), and cautionVi tells the reader not to use the favourable line to set aside the adverse malefic reading. Nothing is softened. The adverse tail is encoded separately as the UNFAVOURABLE unit P2:that_sat:thien_di:3.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The served text contains instructions addressed to an editor or encoder rather than statements for the reader. (1) sourceExplanationVi, second sentence: 'Không thêm điều kiện tuổi, giới tính, độ sáng hoặc Tứ Hóa vào câu; giữ cả câu sát tinh cuối mục và các cách đọc về phạm vi gắn câu.' ('Do not add age/sex/brightness/Tứ Hóa conditions to the sentence; keep both the malefic sentence and the attachment-scope readings.') (2) relationNoticeVi, first sentence: 'Giữ riêng lời luận trong mục Thất Sát và các câu về Tử Vi theo đúng nguồn.' (3) To a lesser degree, exclusionVi: 'Giữ điều kiện này khi xét câu cát lợi.' A reader cannot act on these instructions, and they expose the authoring process. Correction: restate each as a reader-facing fact, for example 'Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa; cuối mục còn có câu bất lợi về sát tinh.' and 'Lời luận này thuộc mục Thất Sát; mục Tử Vi cùng cung có những câu riêng.'",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "'phạm vi gắn câu' / 'cách gắn câu' is opaque, process-like wording for a reader. Plainer wording would be 'câu sát tinh áp dụng cho riêng vế này hay cho cả mục'.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Two open questions are disclosed neutrally rather than resolved by assertion: the B3-ADJ-v1-016 alternative (host plus opposite palace, which is UNRESOLVED) and the EX-1 alternatives (PAIR_LEVEL, NO_TAIL, ENTRY_LEVEL). The disclosure is the clause 'phạm vi cùng cung hay hội từ đối cung và cách gắn câu còn có cách đọc khác'. It is terse and does not say that, under the chosen reading, malefics only in the opposite palace do not withhold this text. That is acceptable but could be clearer. relations and cellDisputes are empty for this unit; CSI-D-042 concerns the Vũ Khúc pair, not Tử Vi. SCOPE-1 bears on the base opening unit, not on this co-host variant.",
+          "locator": "publicContent.exclusionVi; definition.alternatives"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text has no certain personal prediction. It is attributed ('Toàn Thư luận…'), and cautionVi says it does not guarantee success abroad or encourage risk. Nothing is presented as scientific fact.",
+          "locator": "publicContent.paragraphs; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution 'Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Thất Sát' is correct (遷移宮 section, J2:700). sourceDisclosureVi states that the transcription has not been collated against the original woodblock edition. sourceAuthentication and rights remain UNRESOLVED and are not claimed. The only reproduction is a short seven-character Hán-Việt quote.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The source reading is sound. The condition (Thất Sát and Tử Vi in the same Thiên Di palace) and the exclusion (any of the six malefics 羊陀火鈴空劫 in the host) match J2:700 exactly, with nothing invented. The favourable polarity and the adverse tail are preserved, and the open attachment and opposite-palace readings are disclosed neutrally. There is no certain prediction, and the attribution and unresolved statuses are correct. One dimension fails: vietnamese_accuracy (MEDIUM). The served sourceExplanationVi and relationNoticeVi, and to a lesser degree exclusionVi, contain editor-directed instructions ('Không thêm điều kiện … vào câu; giữ cả câu sát tinh …', 'Giữ riêng lời luận …', 'Giữ điều kiện này …') instead of reader-facing statements. Correction: rewrite those sentences as neutral facts for the reader without changing any condition, polarity or disclosure, then regenerate the digest and request a new review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Read only the review directory. Files read, with sha256 verified by sha256sum: bundle.json ab17ed264699e3288f9d95433903e8b6e822b443538e8928afdb5594d6958b83; derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 688/691/700 LF hashes also verified); star-specs.json 8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb; relations.json e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362; conventions.json 87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe; p2-conventions.json 57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; contract.authored.json ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7; MANIFEST.txt (all entries match). API request ids are not visible inside this session."
+}
