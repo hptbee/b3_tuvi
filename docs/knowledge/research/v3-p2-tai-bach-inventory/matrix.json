@@ -1,0 +1,3296 @@
+{
+ "schema": "b3.tai-bach-coverage-matrix/1",
+ "scope": "RESEARCH_ONLY",
+ "method": "NONE",
+ "releaseAuthority": "NONE",
+ "source": {
+  "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "lines": [
+   633,
+   662
+  ],
+  "section": "財帛宮",
+  "witness": "Quanshu 紫微斗數全書 J2 (iztro mirror transcription)",
+  "authenticated": false,
+  "located": true,
+  "verified": false
+ },
+ "columns": [
+  "validConfig",
+  "sourceLocated",
+  "sourceVerified",
+  "authored",
+  "compiled",
+  "realChartVerified",
+  "registered",
+  "approved",
+  "released",
+  "disposition",
+  "blockerDecisions"
+ ],
+ "dispositionRule": "EXECUTABLE_NOW = at least one unit could be authored under existing gates; SOURCE_LIMITED = source wording limits encoding; BLOCKED = an open decision gates every unit. Dispositions are research triage only.",
+ "metrics": {
+  "starCells": {
+   "total": 14,
+   "sourceLocated": 13,
+   "sourceVerified": 0,
+   "released": 0,
+   "byDisposition": {
+    "EXECUTABLE_NOW": 12,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 1
+   }
+  },
+  "singleStarPatterns": {
+   "patterns": 14,
+   "branchCells": 72,
+   "released": 0,
+   "byDisposition": {
+    "EXECUTABLE_NOW": 9,
+    "SOURCE_LIMITED": 3,
+    "BLOCKED": 2
+   }
+  },
+  "pairPatterns": {
+   "patterns": 24,
+   "branchCells": 48,
+   "released": 0,
+   "byDisposition": {
+    "EXECUTABLE_NOW": 13,
+    "SOURCE_LIMITED": 7,
+    "BLOCKED": 4
+   },
+   "fullyA": 10,
+   "partialA": 3
+  },
+  "vcd": {
+   "configs": 24,
+   "statusExecutable": 24,
+   "borrowingBlocked": 24,
+   "released": 0
+  },
+  "clauseUnits": {
+   "total": 75,
+   "byDisposition": {
+    "EXECUTABLE_NOW": 29,
+    "SOURCE_LIMITED": 12,
+    "BLOCKED": 34
+   },
+   "rejected": 4
+  },
+  "publicUnits": 0
+ },
+ "stars": [
+  {
+   "star": "cu_mon",
+   "validBranches": [
+    "Hợi",
+    "Ngọ",
+    "Thìn",
+    "Tí",
+    "Tị",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-12",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-03",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-06",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Tí": {
+     "solar": "1960-01-08",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tị": {
+     "solar": "1960-01-02",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-18",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "20/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 3,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 4
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 3
+   },
+   "soloUnitIds": [
+    "TB-J2-cu_mon-L646-1",
+    "TB-J2-cu_mon-L646-2",
+    "TB-J2-cu_mon-L647-4",
+    "TB-J2-cu_mon-L647-5"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "liem_trinh",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-19",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "21/12"
+    },
+    "Thân": {
+     "solar": "1960-01-04",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 4,
+    "BLOCKED": 2
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-liem_trinh-L641-1",
+    "TB-J2-liem_trinh-L641-2",
+    "TB-J2-liem_trinh-L642-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "pha_quan",
+   "validBranches": [
+    "Dần",
+    "Ngọ",
+    "Thân",
+    "Thìn",
+    "Tí",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-05",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-12",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Thân": {
+     "solar": "1960-01-08",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-24",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "26/12"
+    },
+    "Tí": {
+     "solar": "1960-01-01",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-02",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 3,
+    "SOURCE_LIMITED": 2,
+    "BLOCKED": 2
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-pha_quan-L651-1",
+    "TB-J2-pha_quan-L651-2",
+    "TB-J2-pha_quan-L651-3",
+    "TB-J2-pha_quan-L652-4"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "thai_am",
+   "validBranches": [
+    "Dậu",
+    "Hợi",
+    "Mão",
+    "Thìn",
+    "Tị",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-12",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-14",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Mão": {
+     "solar": "1960-01-03",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-01",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tị": {
+     "solar": "1960-01-03",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-06",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "8/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 3
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-thai_am-L644-1",
+    "TB-J2-thai_am-L644-2",
+    "TB-J2-thai_am-L644-6"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "D-8"
+   ],
+   "note": null
+  },
+  {
+   "star": "thai_duong",
+   "validBranches": [
+    "Hợi",
+    "Ngọ",
+    "Thìn",
+    "Tí",
+    "Tị",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-04",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-18",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-12",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Tí": {
+     "solar": "1960-01-04",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tị": {
+     "solar": "1960-01-16",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-03",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "5/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 4
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-thai_duong-L637-1",
+    "TB-J2-thai_duong-L637-2",
+    "TB-J2-thai_duong-L637-4"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": null
+  },
+  {
+   "star": "tham_lang",
+   "validBranches": [
+    "Dần",
+    "Ngọ",
+    "Thân",
+    "Thìn",
+    "Tí",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-01",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-07",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Thân": {
+     "solar": "1960-01-16",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-02",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Tí": {
+     "solar": "1960-01-05",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-12",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "14/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 2
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-tham_lang-L645-1",
+    "TB-J2-tham_lang-L645-2",
+    "TB-J2-tham_lang-L645-4"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "D-1/Q-BR-01",
+    "SOURCE_TEXT_LIMITED"
+   ],
+   "note": null
+  },
+  {
+   "star": "that_sat",
+   "validBranches": [
+    "Dần",
+    "Ngọ",
+    "Thân",
+    "Thìn",
+    "Tí",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-09",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "11/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-02",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Thân": {
+     "solar": "1960-01-01",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-08",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tí": {
+     "solar": "1960-01-17",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "19/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-07",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "soloUnitIds": [],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "NO_SOURCE_ENTRY"
+   ],
+   "note": "No own entry in J2 L633-662 (audit H3); selecting this star shows the neutral unavailable message."
+  },
+  {
+   "star": "thien_co",
+   "validBranches": [
+    "Hợi",
+    "Mùi",
+    "Ngọ",
+    "Sửu",
+    "Tí",
+    "Tị"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-07",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-12",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-06",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-01",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tí": {
+     "solar": "1960-01-26",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "28/12"
+    },
+    "Tị": {
+     "solar": "1960-01-08",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "10/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 3
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "soloUnitIds": [
+    "TB-J2-thien_co-L636-1",
+    "TB-J2-thien_co-L636-5"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "thien_dong",
+   "validBranches": [
+    "Dậu",
+    "Hợi",
+    "Mão",
+    "Thìn",
+    "Tị",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-01",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-02",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Mão": {
+     "solar": "1960-01-09",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "11/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-20",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "22/12"
+    },
+    "Tị": {
+     "solar": "1960-01-24",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "26/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-10",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "12/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 3,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "soloUnitIds": [
+    "TB-J2-thien_dong-L640-1",
+    "TB-J2-thien_dong-L640-4"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "thien_luong",
+   "validBranches": [
+    "Hợi",
+    "Mùi",
+    "Ngọ",
+    "Sửu",
+    "Tí",
+    "Tị"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-05",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-04",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-10",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-11",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "13/12"
+    },
+    "Tí": {
+     "solar": "1960-01-14",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Tị": {
+     "solar": "1960-01-10",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "12/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 4
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 3
+   },
+   "soloUnitIds": [
+    "TB-J2-thien_luong-L649-1",
+    "TB-J2-thien_luong-L649-2",
+    "TB-J2-thien_luong-L650-2"
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-04",
+    "D-1/Q-BR-01",
+    "ENTRY-TAIL-ATTACHMENT"
+   ],
+   "note": null
+  },
+  {
+   "star": "thien_phu",
+   "validBranches": [
+    "Dậu",
+    "Hợi",
+    "Mão",
+    "Mùi",
+    "Sửu",
+    "Tị"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-10",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-08",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Mão": {
+     "solar": "1960-01-02",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-18",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-04",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tị": {
+     "solar": "1960-02-16",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "20/1"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 1
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "soloUnitIds": [
+    "TB-J2-thien_phu-L643-1",
+    "TB-J2-thien_phu-L643-2"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "thien_tuong",
+   "validBranches": [
+    "Dậu",
+    "Hợi",
+    "Mão",
+    "Mùi",
+    "Sửu",
+    "Tị"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-18",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-18",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Mão": {
+     "solar": "1960-01-06",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-03",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-08",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tị": {
+     "solar": "1960-01-06",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "8/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 3,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 1
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "soloUnitIds": [
+    "TB-J2-thien_tuong-L648-1",
+    "TB-J2-thien_tuong-L648-5"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "tu_vi",
+   "validBranches": [
+    "Ngọ",
+    "Tí"
+   ],
+   "witnesses": {
+    "Ngọ": {
+     "solar": "1960-01-14",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Tí": {
+     "solar": "1960-01-23",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "25/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 4,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 3
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 2
+   },
+   "soloUnitIds": [
+    "TB-J2-tu_vi-L634-1",
+    "TB-J2-tu_vi-L634-2",
+    "TB-J2-tu_vi-L635-2"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  },
+  {
+   "star": "vu_khuc",
+   "validBranches": [
+    "Thìn",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Thìn": {
+     "solar": "1960-01-16",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-04",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "entryUnits": {
+    "EXECUTABLE_NOW": 4,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 4
+   },
+   "soloUnits": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 4
+   },
+   "soloUnitIds": [
+    "TB-J2-vu_khuc-L638-1",
+    "TB-J2-vu_khuc-L638-2",
+    "TB-J2-vu_khuc-L638-3",
+    "TB-J2-vu_khuc-L638-6",
+    "TB-J2-vu_khuc-L639-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [],
+   "note": null
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "cu_mon+thai_duong",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-06",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Thân": {
+     "solar": "1960-01-18",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "20/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "BLOCKED",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 2
+   },
+   "unitIds": [
+    "TB-J2-thai_duong-L637-5",
+    "TB-J2-cu_mon-L647-1"
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "CO-1-RELATION",
+    "D-1/Q-BR-01"
+   ]
+  },
+  {
+   "pair": "cu_mon+thien_co",
+   "validBranches": [
+    "Dậu",
+    "Mão"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-16",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Mão": {
+     "solar": "1960-01-01",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thien_co-L636-2",
+    "TB-J2-cu_mon-L647-2"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "cu_mon+thien_dong",
+   "validBranches": [
+    "Mùi",
+    "Sửu"
+   ],
+   "witnesses": {
+    "Mùi": {
+     "solar": "1960-01-07",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-05",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "7/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thien_dong-L640-2",
+    "TB-J2-cu_mon-L647-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "liem_trinh+pha_quan",
+   "validBranches": [
+    "Dậu",
+    "Mão"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-06",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Mão": {
+     "solar": "1960-01-24",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "26/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-pha_quan-L652-3"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "ENTRY-TAIL-ATTACHMENT"
+   ]
+  },
+  {
+   "pair": "liem_trinh+tham_lang",
+   "validBranches": [
+    "Hợi",
+    "Tị"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-06",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Tị": {
+     "solar": "1960-01-01",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "D",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 2,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-liem_trinh-L641-3",
+    "TB-J2-liem_trinh-L641-4"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ]
+  },
+  {
+   "pair": "liem_trinh+that_sat",
+   "validBranches": [
+    "Mùi",
+    "Sửu"
+   ],
+   "witnesses": {
+    "Mùi": {
+     "solar": "1960-01-10",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-14",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-liem_trinh-L642-1"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT"
+   ]
+  },
+  {
+   "pair": "liem_trinh+thien_phu",
+   "validBranches": [
+    "Thìn",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Thìn": {
+     "solar": "1960-01-03",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-14",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "B",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thien_phu-L643-4"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "D-3",
+    "SOURCE_TEXT_LIMITED"
+   ]
+  },
+  {
+   "pair": "liem_trinh+thien_tuong",
+   "validBranches": [
+    "Ngọ",
+    "Tí"
+   ],
+   "witnesses": {
+    "Ngọ": {
+     "solar": "1960-01-04",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tí": {
+     "solar": "1960-01-11",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "13/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A-partial",
+   "partial": true,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-liem_trinh-L642-2",
+    "TB-J2-thien_tuong-L648-4"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [
+    "ALIAS-HAO-THIENKHONG",
+    "ENTRY-TAIL-ATTACHMENT"
+   ]
+  },
+  {
+   "pair": "pha_quan+tu_vi",
+   "validBranches": [
+    "Mùi",
+    "Sửu"
+   ],
+   "witnesses": {
+    "Mùi": {
+     "solar": "1960-01-06",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-26",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "28/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-tu_vi-L634-3",
+    "TB-J2-pha_quan-L652-2"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "pha_quan+vu_khuc",
+   "validBranches": [
+    "Hợi",
+    "Tị"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-10",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Tị": {
+     "solar": "1960-01-20",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "22/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-vu_khuc-L638-4",
+    "TB-J2-pha_quan-L652-1"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thai_am+thai_duong",
+   "validBranches": [
+    "Mùi",
+    "Sửu"
+   ],
+   "witnesses": {
+    "Mùi": {
+     "solar": "1960-01-05",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-07",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A-partial",
+   "partial": true,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "unitIds": [
+    "TB-J2-thai_duong-L637-3",
+    "TB-J2-thai_am-L644-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [
+    "D-8"
+   ]
+  },
+  {
+   "pair": "thai_am+thien_co",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-08",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Thân": {
+     "solar": "1960-01-14",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "BLOCKED",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 2
+   },
+   "unitIds": [
+    "TB-J2-thien_co-L636-4",
+    "TB-J2-thai_am-L644-4"
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "CO-1-RELATION",
+    "D-1/Q-BR-01"
+   ]
+  },
+  {
+   "pair": "thai_am+thien_dong",
+   "validBranches": [
+    "Ngọ",
+    "Tí"
+   ],
+   "witnesses": {
+    "Ngọ": {
+     "solar": "1960-01-01",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tí": {
+     "solar": "1960-01-02",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thai_am-L644-5"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thai_duong+thien_luong",
+   "validBranches": [
+    "Dậu",
+    "Mão"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-20",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "22/12"
+    },
+    "Mão": {
+     "solar": "1960-01-11",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "13/12"
+    }
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "C",
+   "classAuditH": "C",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "NO_PAIR_CLAUSE_IN_SOURCE"
+   ]
+  },
+  {
+   "pair": "tham_lang+tu_vi",
+   "validBranches": [
+    "Dậu",
+    "Mão"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-14",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Mão": {
+     "solar": "1960-01-08",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "10/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-tham_lang-L645-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "tham_lang+vu_khuc",
+   "validBranches": [
+    "Mùi",
+    "Sửu"
+   ],
+   "witnesses": {
+    "Mùi": {
+     "solar": "1960-01-01",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-02",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-vu_khuc-L639-2"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ]
+  },
+  {
+   "pair": "that_sat+tu_vi",
+   "validBranches": [
+    "Hợi",
+    "Tị"
+   ],
+   "witnesses": {
+    "Hợi": {
+     "solar": "1960-01-01",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tị": {
+     "solar": "1960-01-04",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "B",
+   "classAuditH": "BLOCKED",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 1
+   },
+   "unitIds": [
+    "TB-J2-tu_vi-L635-3"
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-8"
+   ]
+  },
+  {
+   "pair": "that_sat+vu_khuc",
+   "validBranches": [
+    "Dậu",
+    "Mão"
+   ],
+   "witnesses": {
+    "Dậu": {
+     "solar": "1960-01-22",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "24/12"
+    },
+    "Mão": {
+     "solar": "1960-01-04",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-vu_khuc-L639-1"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thien_co+thien_luong",
+   "validBranches": [
+    "Thìn",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Thìn": {
+     "solar": "1960-01-04",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-01",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "BLOCKED",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 2
+   },
+   "unitIds": [
+    "TB-J2-thien_co-L636-3",
+    "TB-J2-thien_luong-L650-1"
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "CO-1-RELATION"
+   ]
+  },
+  {
+   "pair": "thien_dong+thien_luong",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-04",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Thân": {
+     "solar": "1960-01-22",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "24/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thien_dong-L640-3",
+    "TB-J2-thien_luong-L649-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thien_phu+tu_vi",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-03",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thân": {
+     "solar": "1960-01-12",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "14/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-tu_vi-L635-1",
+    "TB-J2-thien_phu-L643-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thien_phu+vu_khuc",
+   "validBranches": [
+    "Ngọ",
+    "Tí"
+   ],
+   "witnesses": {
+    "Ngọ": {
+     "solar": "1960-01-05",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Tí": {
+     "solar": "1960-01-07",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "B",
+   "classAuditH": "B",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 0,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-thien_phu-L643-4"
+   ],
+   "disposition": "SOURCE_LIMITED",
+   "blockerDecisions": [
+    "D-3",
+    "SOURCE_TEXT_LIMITED"
+   ]
+  },
+  {
+   "pair": "thien_tuong+tu_vi",
+   "validBranches": [
+    "Thìn",
+    "Tuất"
+   ],
+   "witnesses": {
+    "Thìn": {
+     "solar": "1960-01-10",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-05",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "7/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A",
+   "partial": false,
+   "units": {
+    "EXECUTABLE_NOW": 2,
+    "SOURCE_LIMITED": 0,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-tu_vi-L634-4",
+    "TB-J2-thien_tuong-L648-2"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": []
+  },
+  {
+   "pair": "thien_tuong+vu_khuc",
+   "validBranches": [
+    "Dần",
+    "Thân"
+   ],
+   "witnesses": {
+    "Dần": {
+     "solar": "1960-01-11",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "13/12"
+    },
+    "Thân": {
+     "solar": "1960-01-20",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "22/12"
+    }
+   },
+   "sourceLocated": true,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "classAgentE": "A",
+   "classAuditH": "A-partial",
+   "partial": true,
+   "units": {
+    "EXECUTABLE_NOW": 1,
+    "SOURCE_LIMITED": 1,
+    "BLOCKED": 0
+   },
+   "unitIds": [
+    "TB-J2-vu_khuc-L638-5",
+    "TB-J2-thien_tuong-L648-3"
+   ],
+   "disposition": "EXECUTABLE_NOW",
+   "blockerDecisions": [
+    "SOURCE_TEXT_LIMITED"
+   ]
+  }
+ ],
+ "vcd": [
+  {
+   "tuViBranch": "Dậu",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "thai_am",
+     "thien_co"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "16/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Dậu",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "tham_lang",
+     "tu_vi"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "16/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "cu_mon",
+     "thai_duong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-24",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "26/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "tham_lang",
+     "vu_khuc"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-20",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "22/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Thìn",
+   "oppositePhucDuc": {
+    "branch": "Tuất",
+    "majors": [
+     "thien_co",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-02-16",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "20/1"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Tí",
+   "oppositePhucDuc": {
+    "branch": "Ngọ",
+    "majors": [
+     "thai_am",
+     "thien_dong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-20",
+    "hour": 18,
+    "gender": 1,
+    "lunar": "22/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Mão",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "tham_lang",
+     "tu_vi"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "4/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Mão",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "thai_am",
+     "thien_co"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "4/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Mùi",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "thien_dong",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-10",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "12/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Mùi",
+   "taiBachBranch": "Tị",
+   "oppositePhucDuc": {
+    "branch": "Hợi",
+    "majors": [
+     "liem_trinh",
+     "tham_lang"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-12",
+    "hour": 8,
+    "gender": 1,
+    "lunar": "14/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Ngọ",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "thai_duong",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "10/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Ngọ",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "cu_mon",
+     "thien_dong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "16/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Sửu",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "thien_dong",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "4/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Sửu",
+   "taiBachBranch": "Hợi",
+   "oppositePhucDuc": {
+    "branch": "Tị",
+    "majors": [
+     "liem_trinh",
+     "tham_lang"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-03",
+    "hour": 20,
+    "gender": 1,
+    "lunar": "5/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Thìn",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "cu_mon",
+     "thien_co"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-04",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "6/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Thìn",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "thai_am",
+     "thai_duong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "4/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tí",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "thai_duong",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-05",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "7/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "tham_lang",
+     "vu_khuc"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "10/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Ngọ",
+   "oppositePhucDuc": {
+    "branch": "Tí",
+    "majors": [
+     "thai_am",
+     "thien_dong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 6,
+    "gender": 1,
+    "lunar": "10/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tí",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "cu_mon",
+     "thien_dong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-23",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "25/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "cu_mon",
+     "thai_duong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-06",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "8/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Tuất",
+   "oppositePhucDuc": {
+    "branch": "Thìn",
+    "majors": [
+     "thien_co",
+     "thien_luong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 22,
+    "gender": 1,
+    "lunar": "10/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tuất",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "cu_mon",
+     "thien_co"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-19",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "21/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  },
+  {
+   "tuViBranch": "Tuất",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "thai_am",
+     "thai_duong"
+    ]
+   },
+   "witness": {
+    "solar": "1960-01-17",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "19/12"
+   },
+   "sourceLocated": false,
+   "sourceVerified": false,
+   "authored": 0,
+   "compiled": 0,
+   "realChartVerified": false,
+   "registered": 0,
+   "approved": 0,
+   "released": 0,
+   "readings": [
+    {
+     "reading": "VCD status statement (no main star; borrowing unresolved)",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": []
+    },
+    {
+     "reading": "auxiliary-star occupant clauses J2:653-661",
+     "disposition": "EXECUTABLE_NOW",
+     "blockerDecisions": [],
+     "note": "separate supporting-star units; not counted here"
+    },
+    {
+     "reading": "main-star borrowing through Phúc Đức",
+     "disposition": "BLOCKED",
+     "blockerDecisions": [
+      "D-5 S3"
+     ]
+    }
+   ],
+   "disposition": "BLOCKED",
+   "blockerDecisions": [
+    "D-5 S3"
+   ]
+  }
+ ]
+}
