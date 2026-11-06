@@ -54,6 +54,11 @@ test('both pair records are withheld (held), with no decision on file, and every
   assert.equal(entry.contentDigest,record(id).contentDigest,id);assert.deepEqual(entry.aiVerification,[],id);
   assert.deepEqual(Object.keys(art.candidates.find(c=>c.candidateId===tokenOf(id))).sort(),['candidateId','publication'],'a withheld candidate carries no public content');
  }
+ // The current Thất Sát:2 record is its r2 successor (CO-1 supporting-star exclusion, a new digest); no decision on the held digest transfers.
+ const sat=record(THAT_SAT).definition;
+ assert.ok(sat.exclusion&&sat.exclusion.op==='or',"successor exclusion");assert.equal(sat.lineage.unit.supersedes.unitId,THAT_SAT);
+ assert.notEqual(record(THAT_SAT).contentDigest,'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0');
+ assert.equal(record(LIEM_TRINH).contentDigest,'6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d');
  for(const name of fs.readdirSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-reviews'))
   for(const id of [THAT_SAT,LIEM_TRINH])assert.ok(!name.startsWith(tokenOf(id)+'-'),'no approval report is on file for a held unit');
 });

@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -94,6 +94,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // Quan Lộc batch 1: registered WITHHELD; its cohort file and every cited source are mandatory derivation inputs too.
  const quanLocCohort=V3_QUAN_LOC_BATCH1_REGISTRATION.cohort;put(quanLocCohort,read(quanLocCohort));
  for(const ref of JSON.parse(read(quanLocCohort)).sources)put(ref.path,read(ref.path));
+ // Its r2 successor cohort (P2:that_sat:quan_loc:2) and every cited source are mandatory derivation inputs as well.
+ for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);

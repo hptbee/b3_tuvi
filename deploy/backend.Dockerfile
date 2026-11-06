@@ -76,6 +76,8 @@ COPY docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json docs/know
 COPY docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json /app/docs/engineering/release-preparation/p2-palaces-cohort-2/
 COPY docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-batch1-cohort/
 COPY docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json /app/docs/knowledge/research/v3-p2-quan-loc-units/
+COPY docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json /app/docs/knowledge/research/v3-p2-quan-loc-units-r2/
 COPY docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json /app/docs/knowledge/research/v3-p6-editorial-presentation/
 COPY docs/engineering/release-preparation/b19d19-layer/image-observation.json /app/docs/engineering/release-preparation/b19d19-layer/
 COPY docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/planning/adoption/

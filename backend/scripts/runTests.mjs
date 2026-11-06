@@ -9,6 +9,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const unitTests = [
     'test/p2TravelCohortPreparation.test.mjs',
     'test/quanLocCohortPreparation.test.mjs',
+    'test/quanLocBatch2CohortPreparation.test.mjs',
     'test/quanLocPublishedExecutor.test.mjs',
     'test/b19d19RuleIdentities.test.mjs',
     'test/b19d19Successor.test.mjs',

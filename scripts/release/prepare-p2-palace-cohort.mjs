@@ -16,6 +16,7 @@ import {hourBranchIndex} from '../../backend/src/engine/hourBranch.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release,V3_PATHS} from '../../backend/scripts/buildV3Release.mjs';
 import {BUNDLE_SCHEMA,RUBRIC,checkAncestors} from './prepare-ai-review.mjs';
 import {verify as verifyQuanLocWitnesses} from '../../docs/knowledge/research/v3-p2-quan-loc-units/tools/verify-witnesses.mjs';
+import {verify as verifyQuanLocR2Witnesses} from '../../docs/knowledge/research/v3-p2-quan-loc-units-r2/tools/verify-witnesses.mjs';
 import {AI_REVIEW_REPORT_SCHEMA,DIMENSIONS} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 export const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 export const PREPARATION_DIR='docs/engineering/release-preparation/p2-palaces-cohort-1';
@@ -23,10 +24,12 @@ export const IDS=Object.freeze(['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3']
 // Explicit cohorts only: callers cannot load arbitrary research ids or paths.
 export const TRAVEL_COHORT='p2-palaces-cohort-2';
 export const QUAN_LOC_COHORT='quan-loc-batch1-cohort';
+export const QUAN_LOC_BATCH2_COHORT='quan-loc-batch2-cohort';
 const COHORTS=Object.freeze({
  'p2-palaces-cohort-1':{ids:IDS,lines:[828,776,768]},
  [TRAVEL_COHORT]:{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
  [QUAN_LOC_COHORT]:{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747]},
+ [QUAN_LOC_BATCH2_COHORT]:{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const rawRead=(root,p)=>{
@@ -120,6 +123,25 @@ export function verifyQuanLocCohort(root=ROOT){
    sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'})),
   limitation:'Verified against the existing execution contract on engine casts, not an independent golden placement table, source authentication, editorial approval or public release.'};
 }
+/** Bounded engineering acceptance for the r2 successor (quan-loc-batch2-cohort), over the r2 packet witnesses; never publication permission. */
+export function verifyQuanLocBatch2Cohort(root=ROOT){
+ const prepared=preparePalaceCohort(root,QUAN_LOC_BATCH2_COHORT);
+ const {failures,doc}=verifyQuanLocR2Witnesses(root);
+ if(failures.length||doc.counts.cases!==14||doc.counts.failures!==0)fail('WITNESS_VERIFICATION');
+ const committed=read(root,'docs/knowledge/research/v3-p2-quan-loc-units-r2/witness-verification.json');
+ if(canonicalJson(parseStrictJson(committed))!==canonicalJson(doc))fail('WITNESS_VERIFICATION_STALE');
+ const byUnit=id=>doc.observations.filter(o=>o.id.startsWith(id+'#'));
+ return {schema:'b3.p2-cohort-engineering-verification/1',cohortId:QUAN_LOC_BATCH2_COHORT,publication:'WITHHELD',releasePermission:'NONE',
+  sourcePacketSha256:prepared.sourcePacketSha256,relationsSha256:prepared.relationsSha256,witnessInputsSha256:doc.witnessInputsSha256,witnessVerificationSha256:sha256Hex(committed),
+  evidenceClass:doc.evidenceClass,casesChecked:doc.counts.cases,uncertaintyGuard:'NOT_EVALUABLE',
+  units:prepared.records.map(r=>({unitId:r.definition.unitId,sourceReady:true,engineeringVerification:'VERIFIED',
+   contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,registered:V3_UNIT_IDS.includes(r.definition.unitId),
+   supersedes:r.definition.lineage.unit.supersedes.unitDigest,
+   witnessOutcomes:byUnit(r.definition.unitId).map(o=>({role:o.id.split('#')[1],expected:o.expected,actual:o.actual??o.state,conventions:o.conventions??[]})),
+   cellDisputeIds:r.definition.lineage.cellDisputes.map(d=>d.id),nonComputableAlternatives:r.definition.lineage.unit.notComputable,
+   sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED'})),
+  limitation:'Verified against the existing execution contract on engine casts, not an independent golden placement table, source authentication, editorial approval or public release.'};
+}
 export function proposedBundle(record){
  return {schema:BUNDLE_SCHEMA,notice:'DRAFT PROPOSAL ONLY. This preparation is not a canonical current-content review or publication permission. Before any registered review, use the canonical tool after registration and confirm identical digests; do not reuse a proposal approval.',
   policy:RELEASE_POLICY,libraryId:V3_LIBRARY.libraryId,starId:record.starId,recordId:record.recordId,contentDigest:record.contentDigest,
@@ -146,8 +168,8 @@ export function run(args){
  if(args.length<1||args.length>2||!['--check','--write','--write-bundles','--check-verification','--write-verification'].includes(args[0])||(args[1]&&!args[1].startsWith('--cohort=')))fail('USE_CHECK_WRITE_OR_WRITE_BUNDLES');
  const cohort=args[1]?.slice('--cohort='.length)??'p2-palaces-cohort-1',selected=config(cohort);
  if(args[0].endsWith('-verification')){
-  if(![TRAVEL_COHORT,QUAN_LOC_COHORT].includes(cohort))fail('VERIFICATION_SCOPE');
-  const result=cohort===QUAN_LOC_COHORT?verifyQuanLocCohort(ROOT):verifyTravelCohort(ROOT),text=serialized(result),target=path.join(ROOT,selected.dir,'verification.generated.json');
+  if(![TRAVEL_COHORT,QUAN_LOC_COHORT,QUAN_LOC_BATCH2_COHORT].includes(cohort))fail('VERIFICATION_SCOPE');
+  const result=cohort===QUAN_LOC_COHORT?verifyQuanLocCohort(ROOT):cohort===QUAN_LOC_BATCH2_COHORT?verifyQuanLocBatch2Cohort(ROOT):verifyTravelCohort(ROOT),text=serialized(result),target=path.join(ROOT,selected.dir,'verification.generated.json');
   if(args[0]==='--check-verification'&&read(ROOT,selected.dir+'/verification.generated.json')!==text)fail('STALE_VERIFICATION');
   if(args[0]==='--write-verification'){
    checkAncestors(path.dirname(target));

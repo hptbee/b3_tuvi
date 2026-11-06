@@ -25,7 +25,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
  "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
  // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
- "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","fa5680db4cfec9762419d11849a9788e2c53bd240a33f7cf17ff12167e02a193","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
+ // P2:that_sat:quan_loc:2 is bound to its r2 successor definition (quan-loc-batch2-cohort, CO-1 supporting-star exclusion); the batch-1
+ // definition fa5680db4cfec9762419d11849a9788e2c53bd240a33f7cf17ff12167e02a193 it supersedes is no longer a current definition.
+ "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","94d55005486c7a31db8b9f08b1299690ea8a880843fdf0aed2126cea6613ac5d","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

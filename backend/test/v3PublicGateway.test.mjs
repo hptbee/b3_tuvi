@@ -109,6 +109,8 @@ test('declared production image data supports canonical checks and real released
   'docs/engineering/release-preparation/b19d19-layer/image-observation.json',
   'docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md',
   'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',
+  'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',
   'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');

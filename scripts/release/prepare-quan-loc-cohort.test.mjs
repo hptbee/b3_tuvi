@@ -10,7 +10,7 @@ import {validateQuanLocCohort,loadInputs,COHORT_PATH,PACKET_PATH,ROOT,BLOCKED_UN
 import {preparePalaceCohort,preparationSummary,verifyQuanLocCohort,QUAN_LOC_COHORT,run} from './prepare-p2-palace-cohort.mjs';
 import {buildV3Bundle} from './prepare-ai-review.mjs';
 import {readV3Inputs,deriveV3Release,readV3Text,V3_LIBRARY} from '../../backend/scripts/buildV3Release.mjs';
-import {deriveV3Packet,deriveQuanLocBatch1Records,derivePreparedPalaceCohort,V3_QUAN_LOC_BATCH1_REGISTRATION} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,deriveQuanLocBatch1Records,derivePreparedPalaceCohort,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {QUAN_LOC_BATCH1_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,V3_UNIT_IDS,V3_RECORD_IDS,tokenOf,validPublicContent} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {createPublishedP2Executor} from '../../backend/src/knowledge/v3Release/v3Execution.js';
 import {normalizedChartOf} from '../../backend/src/routes/contextualRoutes.js';
@@ -53,7 +53,11 @@ test('records derive from the pinned cohort, match the source units and keep sou
     assert.deepEqual(Object.fromEntries(prepared.map(r=>[r.definition.unitId,r.definition.lineage.cellDisputes.map(x=>x.id)])),{
         'P2:that_sat:quan_loc:1':[],'P2:that_sat:quan_loc:2':[],'P2:liem_trinh:quan_loc:1':[],'P2:liem_trinh:quan_loc:2':[],
         'P2:thai_am:quan_loc:1':['CSI-D-052'],'P2:thai_duong:quan_loc:1':['CSI-D-056'],'P2:tu_vi:quan_loc:1':['CSI-D-053']});
-    assert.deepEqual(quan.map(r=>r.contentDigest),prepared.map(r=>r.contentDigest),'the canonical packet carries exactly the prepared records');
+    // The canonical packet carries the prepared batch-1 records, except P2:that_sat:quan_loc:2, which is replaced in place by its r2 successor
+    // (quan-loc-batch2-cohort, CO-1 supporting-star exclusion); the batch-1 record above is the superseded base and is never published.
+    const successor=V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find(s=>s.unitId==='P2:that_sat:quan_loc:2');
+    assert.equal(prepared.find(r=>r.definition.unitId===successor.unitId).contentDigest,successor.baseDigest);
+    assert.deepEqual(quan.map(r=>r.contentDigest),prepared.map(r=>r.definition.unitId===successor.unitId?successor.contentDigest:r.contentDigest));
 });
 
 test('registration is additive and withheld: every existing record is unchanged and nothing is reviewed or released', () => {

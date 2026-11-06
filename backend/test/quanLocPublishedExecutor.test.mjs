@@ -18,7 +18,9 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const lf=p=>fs.readFileSync(root+p,'utf8').replaceAll('\r\n','\n');
 const packet=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json'));
-const unit=id=>packet.units.find(u=>u.unitId===id);
+// P2:that_sat:quan_loc:2 executes its r2 successor encoding (CO-1 supporting-star exclusion), so its witnesses come from the r2 packet.
+const r2=JSON.parse(lf('docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json'));
+const unit=id=>r2.units.find(u=>u.unitId===id)??packet.units.find(u=>u.unitId===id);
 const witness=(id,role)=>unit(id).witnesses.find(w=>w.role===role);
 const chartOf=cast=>normalizedChartOf({...cast,name:''});
 const records=deriveQuanLocBatch1Records(p=>lf(p));
@@ -46,6 +48,17 @@ test('the published executor runs each candidate through the real evaluator: APP
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,'BOUNDARY_UNCERTAIN'),null,id);
   assert.equal(execute(chartOf(witness(id,'positive_a').cast),id,undefined),null,id);
  }
+});
+
+test('the executor runs the r2 successor of Thất Sát:2: the batch-1 positive_b chart (Kình Dương + Hỏa Tinh) is EXCLUDED under CO-1, never APPLIES', () => {
+ const old=packet.units.find(u=>u.unitId==='P2:that_sat:quan_loc:2').witnesses.find(w=>w.role==='positive_b');
+ const r=execute(chartOf(old.cast),'P2:that_sat:quan_loc:2','COMPUTED');
+ assert.equal(r.result,'EXCLUDED');assert.deepEqual(r.conventions,['CO-1']);
+ for(const w of r2.units[0].witnesses.filter(w=>/^(excluded|unresolved|under_convention)/u.test(w.role))){
+  const x=execute(chartOf(w.cast),'P2:that_sat:quan_loc:2','COMPUTED');assert.equal(x.result,w.expected,w.role);assert.notEqual(x.result,'APPLIES',w.role);
+ }
+ // The pair partner is unaffected by the successor: on the same chart it still APPLIES convention-free.
+ const l=execute(chartOf(old.cast),'P2:liem_trinh:quan_loc:2','COMPUTED');assert.equal(l.result,'APPLIES');assert.deepEqual(l.conventions,[]);
 });
 
 test('the Thất Sát + Liêm Trinh pair is evaluated with the reviewed SHOWN_TOGETHER relation: not live, not netted', () => {

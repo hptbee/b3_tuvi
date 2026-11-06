@@ -75,7 +75,9 @@ function waveRegistry(root){
  * are never executed. Built lazily once per executor so Ref001 and Menh paths pay nothing and cannot be affected.
  */
 function quanLocRegistry(root){
- const loaded=loadP2QuanLoc(root,{relationSuccessors:true}),cells=new Map();
+ // The r2 successor encodings (CO-1 supporting-star exclusion of P2:that_sat:quan_loc:2) replace their batch-1 units in place, so the
+ // executed definition is the one the release record carries (deriveQuanLocBatch1Records substitutes the same successor).
+ const loaded=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:true}),cells=new Map();
  for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');

@@ -98,6 +98,12 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
   units:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
   disputes:{'P2:thai_am:quan_loc:1':['CSI-D-052'],'P2:thai_duong:quan_loc:1':['CSI-D-056'],'P2:tu_vi:quan_loc:1':['CSI-D-053']},
   // Additive reviewed relation successor (SHOWN_TOGETHER pair Thất Sát + Liêm Trinh read from two entries); the frozen P1 registry is not edited.
+  relationSuccessors:{path:QUAN_LOC_RELATION_SUCCESSORS_PATH,sha256:'5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f'}},
+ // Quan Lộc batch 2: the r2 successor encoding of P2:that_sat:quan_loc:2 (CO-1 supporting-star exclusion), from its own frozen packet. The
+ // relation successor is resolved against the batch-1 unit ids (the pair partner P2:liem_trinh:quan_loc:2 lives in the batch-1 packet).
+ 'quan-loc-batch2-cohort':{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763],
+  units:{path:'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',sha256:'974863d4d9f1340095d9d3596d28c1b6c04a09a519b277f41d3704db17ca7ef6'},
+  relationUnits:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
   relationSuccessors:{path:QUAN_LOC_RELATION_SUCCESSORS_PATH,sha256:'5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
@@ -125,12 +131,36 @@ export const V3_QUAN_LOC_BATCH1_REGISTRATION=Object.freeze({
  cohortSha256:'93c10fc79e438d4218fc1791af68562ff85ea77943c12f46593645551926b341',
  contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b','P2:that_sat:quan_loc:2':'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0','P2:liem_trinh:quan_loc:1':'4442dcc34a0e71119f8edfe8dd76ab85097bc7a61a1f3f2d609069b23a31cb5d','P2:liem_trinh:quan_loc:2':'6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d','P2:thai_am:quan_loc:1':'a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928','P2:thai_duong:quan_loc:1':'925e1bd9c2761e3699ccb785c70a2fd0012f891debfcf7be75c272af4ded633c','P2:tu_vi:quan_loc:1':'a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6'})
 });
-export function deriveQuanLocBatch1Records(read){
+// Successor registration (quan-loc-batch2-cohort): the record of one batch-1 unit is replaced, in place and under the same id, by the record
+// of its r2 successor encoding. The batch-1 cohort file and digest pins above are unchanged and still verified; the base digest must match.
+// The successor is registered WITHHELD: no review, approval or release exists for it, and no decision on the base digest transfers.
+export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
+ cohortId:'quan-loc-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
+ cohortSha256:'b6cf7365e37d87834d33ebace5565840a9406acde590d3968f180f559e3a94e0',
+ unitId:'P2:that_sat:quan_loc:2',
+ baseDigest:'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0',
+ contentDigest:'6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d'
+})]);
+/** The batch-1 records exactly as first registered (before any successor). */
+export function deriveQuanLocBatch1BaseRecords(read){
  const pin=V3_QUAN_LOC_BATCH1_REGISTRATION;
  if(!equal(QUAN_LOC_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_QUAN_LOC_REGISTRY_SCOPE');
  if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_QUAN_LOC_COHORT_PIN');
  const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
  if(!equal(records.map(r=>r.definition.unitId),QUAN_LOC_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_QUAN_LOC_RECORD_IDENTITY');
+ return records;
+}
+/** The current Quan Lộc records: the batch-1 records with each registered successor substituted in place. */
+export function deriveQuanLocBatch1Records(read){
+ const records=[...deriveQuanLocBatch1BaseRecords(read)];
+ for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){
+  if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_QUAN_LOC_SUCCESSOR_COHORT_PIN');
+  const i=records.findIndex(r=>r.definition.unitId===pin.unitId),found=derivePreparedPalaceCohort(read,pin.cohortId).records;
+  if(i<0||records[i].contentDigest!==pin.baseDigest||found.length!==1||found[0].definition.unitId!==pin.unitId||found[0].contentDigest!==pin.contentDigest
+   ||found[0].definition.lineage.unit.supersedes?.unitId!==pin.unitId)throw Error('V3_QUAN_LOC_SUCCESSOR_IDENTITY');
+  records[i]=found[0];
+ }
  return records;
 }
 
@@ -174,7 +204,9 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  if(selected.relationSuccessors){
   const text=read(selected.relationSuccessors.path);
   if(sha256Hex(text)!==selected.relationSuccessors.sha256)fail('RELATION_SUCCESSOR_PIN');
-  const effective=applyQuanLocRelationSuccessors(relations,parseStrictJson(text),new Set(packet.units.map(x=>x.unitId)));
+  // A successor cohort resolves the relation rows against the batch-1 unit ids it shares (pinned), never against arbitrary ids.
+  const relationUnits=selected.relationUnits?(()=>{const t=read(selected.relationUnits.path);if(sha256Hex(t)!==selected.relationUnits.sha256)fail('RELATION_UNITS_PIN');return parseStrictJson(t).units;})():packet.units;
+  const effective=applyQuanLocRelationSuccessors(relations,parseStrictJson(text),new Set([...relationUnits,...packet.units].map(x=>x.unitId)));
   if(reviewedDigest(effective)!==quanLocRelationDigest())fail('RELATION_SUCCESSOR_BINDING');
   effectiveRelations=effective.relations;
  }
