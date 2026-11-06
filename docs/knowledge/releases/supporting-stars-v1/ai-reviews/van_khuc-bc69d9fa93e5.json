@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_khuc",
+  "reviewedDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"bậc tướng tài\" renders 將相之材 but drops the 相 (minister) half; \"bậc tài tướng soái, khanh tướng\" would be closer. The note's palace preference (文曲宜子午酉 in IZ3, 子卯酉 in W1_D) is also not carried; acceptable omission of a note but worth recording.",
+          "locator": "sections[1].paragraphs[0]; IZ3:356-356; W1_D:162-162"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Cùng Liêm Trinh ở Tị, Hợi thì hình phạt, khoe khoang\" omits 不善 from 遭刑不善且虛誇; the adverse sense is retained but one element is dropped.",
+          "locator": "sections[3].paragraphs[2]; IZ3:367-367"
+        },
+        {
+          "severity": "INFO",
+          "text": "\"không được trọng dụng\" is an interpretive gloss on 林泉冷淡 (reclusion, cold and lonely among forest and springs); defensible as meaning, not literal.",
+          "locator": "sections[3].paragraphs[1]; IZ1F:12-12"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview says \"khi đơn độc gặp sát tinh\" without the Thân/Mệnh condition of 單居身命更逢惡殺; the full condition is given correctly in the unfavourable section, so the overview is a compressed summary only.",
+          "locator": "sections[0].paragraphs[0]; W2:403-403"
+        },
+        {
+          "severity": "LOW",
+          "text": "Two breaking conditions are rendered generically as \"bị phá\": 杀冲破 (with Lương/Tướng, WS1X:6) and 殺羊沖破 (with Phá Quân at Dần/Mão, IZ3:369). The star-specific breakers (sát / Kình Dương) are not named; conventional Vietnamese usage of \"phá\" implies malefic breaking, so the meaning is not inverted, but naming them would be more exact.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are preserved at source strength: 無名便佞 (vô danh, xảo ngôn nịnh bợ), 喪命夭折 (mất mạng, yểu chiết), WS1X 水大惊险 (hiểm nạn sông nước), 只宜空門/僧道, 虛譽, 奔波. The longevity reading is kept and framed as traditional view, not removed.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "facts.themes clever_decisive_with_dong_liang_vu is labelled polarity neutral although its label \"thông minh quả quyết\" is the favourable branch (the adverse 空門 branch is separate); favourable/mixed would be more accurate for the label shown.",
+          "locator": "facts.themes[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Mixed spelling \"Tí\" alongside \"Tị\"; standard forms Tý/Tỵ (or consistent Tí/Tị) recommended. Classical terms (Miếu, Vượng, hãm, giáp Mệnh, thiên nhan, hóa cát) are kept appropriately.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Brightness dispute checked against IZ3:355 (廟巳酉丑 地申子辰 陷寅午戌, identical to 文昌), W1_D:161 (廟子辰巳酉丑 旺亥卯未 陷午戌) and W2:404-407; the description is accurate, the copying hypothesis is labelled as inference, and the non-independence of the two Qing digitisations is stated. The finer difference (Ming 子辰 廟 vs W2 申子辰 得地) is not spelled out but is covered by \"một cách phân khác\".",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Gaps (uncommitted Q&A opening, deferred Tứ Hóa role, 安命主 role) are acknowledged in Limitations. Gender, period and palace-specific verses are excluded scopes and are not mentioned publicly; acceptable as scope boundaries.",
+          "locator": "sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality/danger statements are attributed to the classical books and explicitly framed as traditional views, not predictions. No statement about release/review state; \"Chưa có phán quyết\" refers to the unresolved source dispute, not to publication status.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review or approval status appears in public text; no authentication claim. Attribution to Ming (AI-transcribed) and Qing witnesses matches source families; \"một bản khác\" for WS1X is correct (QING_WIKISOURCE witness distinct from W2). The Lục cát group is correctly flagged as Vietnamese practice not attested in the cited copies. No lengthy copying.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of all six public sections and the facts block against the retained source lines: W2:82/403/404-407 (element, dipper, 主科甲, 與文昌逢吉, 單居身命, 貪狼火星 將相, 陷地喪命夭折, 同梁武 旺宮 / 羊陀火鈴 空門, 旺暗痣陷斑痕, brightness lines), W1_K:140, WS1X:6 (午戌 巨門羊陀 夭折 水驚險; 亥卯未 梁相 博學; 僧道), IZ3:355-370 with W1_D:161-179 (二曲廟垣逢左右, 二曲旺宮, 昌曲夾命, 丑未卯酉 近天顏 在命兼化吉, 巳亥, 陷宮兇殺 = 羊陀空劫, 廉貞巳亥, 祿存, 破軍虎兔, 異痣) and IZ1F:12 (林泉冷淡). Conditions are kept with only minor compressions (overview omits Thân/Mệnh; two breakers rendered as generic \"bị phá\"; 不善 and 相 dropped), polarity and strength of adverse readings including the longevity and water-danger statements are preserved without euphemism and framed as traditional views, the brightness dispute is described accurately and neutrally with the copying inference labelled, gaps are acknowledged, and no rights, review or authentication status appears in public text. Only LOW/INFO observations remain; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_khuc digest bc69d9fa93e5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

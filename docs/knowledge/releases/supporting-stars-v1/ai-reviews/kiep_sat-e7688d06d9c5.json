@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kiep_sat",
+  "reviewedDigest": "e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:24Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Nguồn nêu sát phạt giết chóc, tai họa; đâm chém, mổ cắt, châm chích.' is near-verbatim with line 2 of YK1-T1-KIEP, but the span is a short list of classical terms and not copying at length. Element Hỏa (line 1) and the Mệnh/Tật Ách comparison with Địa Kiếp (lines 3-4) are supported.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'Địa Kiếp thứ hai' comparison is restricted to tọa thủ Mệnh or Tật Ách, exactly as lines 3-4 state ('hay' rendered as 'hoặc'), and explicitly not treated as an alias.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Severe adverse readings (sát phạt giết chóc, tai họa, đâm chém, mổ cắt, châm chích) kept at full strength; favourable section correctly states none.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Source says 'thường gọi là Địa Kiếp thứ hai' (commonly called); the content's 'gọi' drops 'thường'. Minor nuance.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text self-describes a private, unreviewed state: 'Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.' Both 'biên soạn riêng tư' and 'review editorial chưa hoàn tất' are false/stale once the record is released.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân' describes internal permission/execution state that is not meaningful to readers and may become stale. Keep only the health disclaimer ('không dùng để chẩn đoán hay quyết định điều trị') and a plain statement that this is general knowledge, not a personal prediction.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal rights and review status (OD-REL-03/04): 'xác thực, quyền sử dụng và review editorial chưa hoàn tất.' Rights/review status must never appear publicly; authentication is covered by the platform's canonical disclosure. Revision: delete sections[4].paragraphs[0].",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against Tân Biên YK1-T1-KIEP:1-4 (§3.53); the placement table YK1-P-KIEP:1-13 is cited only for an excluded scope and is not reflected in public text. Element Hỏa, the severe adverse readings and the Mệnh/Tật Ách 'Địa Kiếp thứ hai' comparison are faithful, correctly conditioned and polarity-preserving, with a health non-diagnosis disclaimer. Rejected because the limitations section publicly describes the record as a private compilation with rights and editorial review incomplete, which is prohibited internal status and false once released, and because 'Chưa cho phép thực thi diễn giải' exposes internal permission state. A revision should delete the first limitations paragraph and rephrase the second as a plain non-prediction/non-diagnosis note.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kiep_sat digest e7688d06d9c5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

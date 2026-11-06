@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"chức vị đến hàng thượng thư\" for 位至臺輔 / 位居台輔: 臺輔 denotes the chancellor / top-minister tier (tể phụ, tam công), above a board minister (thượng thư); slight understatement of rank.",
+          "locator": "sections[3].paragraphs[2]; IZ3:498-498; W1_E:167-167"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"tốt nhất khi bên Thái Dương, Thái Âm\" renders 喜居日月側 (likes to be beside Sun/Moon); \"tốt nhất\" is a mild amplification of 喜.",
+          "locator": "sections[3].paragraphs[2]; IZQA_AST:10"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Thiên Tướng note's 縱貴不久遠，前當主富 (even if noble not lasting; rather wealth) is omitted; the remaining grading (Sửu/Mùi/Hợi not noble; Mão/Dậu little satisfaction) is accurate.",
+          "locator": "sections[3].paragraphs[2]; IZ3:506-506"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview attaches \"ngay thẳng, khoan dung, thông văn học\" to the star generally, whereas the source conditions them on 入廟 (W2:428) and 守身命 (IZQA_AST:6). The favourable section states both conditions correctly, so this is an overview compression only.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Hữu, Tả ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời\" omits 三方次之 (the trine is next best).",
+          "locator": "sections[3].paragraphs[1]; IZ3:500-500"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "\"cùng Liêm Trinh thì thấp hèn như tù tội\" softens 若與廉貞並，惡賤遭鉗髡. The source states the person is base and actually suffers penal punishment (鉗髡: shackle collar and head-shaving); the Vietnamese turns this into a simile (\"như\" = like a convict) and drops 惡. This weakens an adverse fate/punishment reading, contrary to OD-INTERP-02. A faithful revision: \"cùng Liêm Trinh thì hung ác, thấp hèn, chịu hình phạt tù tội (gông cùm, cạo đầu)\", still attributed to the joint song.",
+          "locator": "sections[2].paragraphs[0]; IZQA_AST:9-9"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other adverse readings are preserved: 下局, 福薄 with 斑痕暗痣/傷殘帶疾, 離宗庶出, 遭刑盜, 二婚/兩妻, 遭傷作盜賊, 無爵更無名.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"Hồ sơ ghi sao hành Thủy\" refers to the record itself; \"Sách cổ ghi\" or \"Phần mô tả sao ghi\" reads more naturally for public text. Classical terms (tứ mộ, ly tông, giáp Mệnh, hạ cách) are kept well.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The element and dipper disputes are described without naming the alternatives (Thủy vs Thổ; Nam Bắc đẩu vs Bắc đẩu), so the reader cannot see what the other reading is. Naming them would make the neutral presentation complete.",
+          "locator": "sections[4].paragraphs[0]; W1_K:141-141; W2:83-83"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Không bản nào có bảng độ sáng cho Hữu Bật\" overstates the gap beyond the cited corpus; \"các bản được dẫn không có\" is what the evidence supports.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The gloss \"(thường hiểu là Kình Dương, Liêm Trinh, chưa xác nhận)\" for 刑囚 is not supported by a cited line; it is hedged as unconfirmed, which is acceptable, but it is an editorial addition.",
+          "locator": "sections[2].paragraphs[0]; IZQA_AST:11"
+        },
+        {
+          "severity": "INFO",
+          "text": "Health statements (tàn tật, bệnh tật) are attributed and framed as traditional views; no certain medical prediction. No release/review status statement.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Misattribution of the severity disagreement: \"Một bản khác ghi nhẹ hơn: gặp sát tinh thì chỉ phúc mỏng...\" and, in Disputes, \"trong khi một bản khác chỉ nói phúc mỏng\". Both sides come from the same Qing iztro transcription of the same work (W2:428 is the juan-2 star description; IZQA_AST:6 is the Q&A section; both sourceId ziwei-quanshu-iztro-transcription, family QING_IZTRO). Calling W2 \"một bản khác\" presents an intra-text tension between two passages as an edition variant. Revision: \"Phần mô tả sao trong cùng sách ghi nhẹ hơn...\" and \"trong khi phần mô tả sao chỉ nói phúc mỏng\".",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]; W2:428-428; IZQA_AST:6-6"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights, review/approval or authentication status appears in public text. The Lục cát group is correctly flagged as unattested in the cited copies; the joint 輔弼 song is disclosed as shared by the pair.",
+          "locator": "sections[0].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of all six public sections and the facts block against the retained lines: W2:428 (水, 南北斗, 善星佐帝令, 入廟 traits, 諸宮降福, 四墓, 紫府相昌曲 終身福厚, 諸殺 僅主福薄 斑痕暗痣傷殘帶疾, 僧道清潔), IZQA_AST:6 (帝極主宰, 守身命文墨精通, 紫府吉星 財官雙美, 羊陀火忌 下局, 僧道清閑), IZQA_AST:8-11 (joint song: 土/水, 失君無用, 夫妻 二婚/兩妻, 廉貞 惡賤遭鉗髡, 日月側, 閑位 無爵無名, 刑囚 遭傷作盜賊), IZ3:498-506 with W1_E:167-179, IZ1F:7, W1_K:141 and W2:83 for the disputes. Most content is faithful, conditions are largely kept, health and kin readings are preserved and framed as traditional, and no rights/review/authentication status appears. Rejected for two MEDIUM issues: the Liêm Trinh clause softens 惡賤遭鉗髡 into a simile (\"như tù tội\"), weakening an adverse punishment reading, and the severity disagreement is attributed to \"một bản khác\" although both passages are sections of the same Qing iztro transcription. A source-faithful revision should state the penal punishment directly and attribute W2:428 as the star-description passage of the same book; the LOW items (臺輔 rank, 喜 vs tốt nhất, naming dispute alternatives, corpus-bounded gap wording) are recommended but not blocking.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle huu_bat digest 85aa1fac4124 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_dieu",
+  "reviewedDigest": "69182ec8dbca4ab35f2e22c7b85246b95431abb281d21d93b22c62bdf000248b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:09:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Readings match Q-YAO L3-L10: 心性陰毒, 多疑恐, 風流多婢, 主淫; 入廟旺主富貴多奴; 居亥有學識; 會惡星破家敗產因色犯刑; 紫微吉星加剛柔相濟主風騷; 加紅鸞愈淫; 加刑刃主夭; the poem's 戌卯酉/雙魚 clause, 敗星 hardship, and 生旺地位登極品亦風騷. 號曰人間掃氣囂 and 戀色貪花 are not rendered explicitly; minor.",
+          "locator": "sections[1..3]; Q-YAO:1-10"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Thân–mệnh, miếu/vượng, Hợi, ác tinh, Hồng Loan, Hình/Nhận, bại tinh and Tử Vi/cát tinh conditions are kept clause by clause; the wine-and-pleasure-without-disaster clause is kept tied to the poem's branch list; 雙魚 is not mapped to Hợi; the temporal 臨限 marriage clause is excluded.",
+          "locator": "sections[1..3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (âm độc, đa nghi, chủ dâm, phá gia bại sản, vì sắc phạm hình, yểu with Hình/Nhận, 少年夭折 noted under disputes) are retained with source strength and attribution; favourable readings are not amplified.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text is full of engineering jargon and editorial notes-to-self that a reader cannot use: 'chỉ ghi nhận đối chiếu profile, không đổi parser' (overview), 'giữ nguyên mạch điều kiện ấy, không diễn thành tửu sắc luôn vô hại' and 'không tự giải Song Ngư thành Hợi' (favourable), 'Không thực thi tổ hợp hoặc thời vận' (conditions), 'trước khi đưa thêm vào record', 'giữ unresolved' (disputes), 'chưa là quyết định alias toàn cục', 'màu engine' (limitations). A revision should state the readings and genuine source limits in plain Vietnamese.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]; sections[3].paragraphs[0]; sections[4].paragraphs[0]; sections[5].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Unresolved terms 六合重逢, 雙魚, 善顏色, 性帚兇 and the Riêu/Diêu naming correspondence are acknowledged without guessing; Thiên Y is kept distinct. Wording should be made reader-facing (see vietnamese_accuracy).",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'Chưa có registered editorial review; nội dung chưa được phép công bố.' is a self-description of review/release state that becomes false the moment this record is released.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal review and rights/authentication status: 'Chưa có registered editorial review; nội dung chưa được phép công bố.' and 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED.' Under OD-REL-03/04 rights and review status must not appear in public content, and source-authentication disclosure is appended by the platform. Both sentences must be removed.",
+          "locator": "sections[5].paragraphs[3]; sections[5].paragraphs[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each of the six public sections against the retained Q-YAO L1-L10 question-and-answer text and poem, the T1 month rule L17-L22 and the modern name mappings. The meaning content is faithful, conditions are kept clause by clause, adverse readings including 夭 are preserved with attribution, and the undefined terms are acknowledged. Rejected because the limitations state review/release and rights/authentication status ('Chưa có registered editorial review; nội dung chưa được phép công bố', 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED'), which is forbidden in public text and false once released, and because the public Vietnamese is laden with internal jargon (profile, parser, record, unresolved, alias, engine).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_dieu digest 69182ec8dbca from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

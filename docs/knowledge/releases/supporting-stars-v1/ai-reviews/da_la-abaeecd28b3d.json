@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:06:48Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Favourable paragraph renders WS1X 武人横发高迁 as 'người theo võ phát đột ngột' and the overview hedges it further as 'có thể phát đột ngột'; the 高迁 (rise to high office) element and the source's unhedged wording are dropped.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]; WS1X:34-34"
+        },
+        {
+          "severity": "LOW",
+          "text": "W2 喜西北生人為福，及四墓生人又坐四墓宮，加吉星眾者為福 is two clauses; the Vietnamese 'người sinh phương tây bắc và người tuổi tứ mộ có Đà ở cung tứ mộ, lại gặp nhiều cát tinh' can be read as attaching the tứ mộ palace and many-auspicious-star conditions to north-west natives as well.",
+          "locator": "sections[1].paragraphs[0]; W2:467-467"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The character and life readings (心行不正, 暗泪长流, 性刚威猛, 作事进退, 横成横破, 飘荡不定) are stated in WS1X under the explicit condition 守身命 (Đà La guarding Thân/Mệnh). The overview ('Sách mô tả tính khí cứng cỏi, lòng dạ không ngay, đời sống bất ổn, dễ ly hương') and the unfavourable paragraph ('Sách mô tả lòng dạ và hành vi không ngay thẳng, nước mắt thầm rơi dai dẳng; tính cứng, dữ...') present them as unconditional traits of the star wherever it sits. A source-faithful revision should state that these readings apply when Đà La thủ Thân/Mệnh.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]; WS1X:34-34"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "In W2 the descriptive block opens with 入廟 (入廟身雄形粗，賦性剛強，破相氣高…), and the record's own claim marks the disfigurement theme conditional ('the W2 block opens the description with 入廟'). The public text says only 'một bản chép mở đầu phần mô tả bằng thân hình thô chắc, diện mạo có tì vết', which hides the 入廟 condition, so readers take 破相 as unconditional. Revision should state that this witness places the description under Đà La ở Miếu (and note the scope of 入廟 is uncertain).",
+          "locator": "sections[2].paragraphs[0]; publicContent.facts.themes[6]; W2:467-467"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "W2 若居陷地逢巨殺，必傷妻克子 carries 必 (certainly); 'thì hình khắc phối ngẫu và con cái' drops the intensifier, and WS1X 刑克招凶 is reduced to 'bị hại', losing the kin-harm (刑克) sense. Kin readings remain present, so not a material softening, but the revision should restore 刑克.",
+          "locator": "sections[3].paragraphs[2]; W2:467-467; WS1X:34-34"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "IZ3 非夭折而刑傷 is rendered 'nếu không yểu chiết cũng gặp hình thương'; this matches the conventional reading (非…則…), though 而 could also be read 'không phải yểu chiết mà là hình thương'.",
+          "locator": "sections[2].paragraphs[0]; IZ3:482-482"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes paragraph names the element disagreement but does not give the alternative value (火金 in W2 L467 and the 玉蟾 summary) while the overview states 'hành Kim'; showing both values would make the dispute visible to readers.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]; W2:89-89; W2:467-467; WS1X:36-36"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Bảng độ sáng đời Thanh có phân vị trí sáng và hãm riêng' does not state the positions (廟 辰戌丑未, 陷 寅申巳亥) although they are in the cited lines.",
+          "locator": "sections[3].paragraphs[1]; IZ3:481-481; W2:468-469"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, injury and early-death readings are framed as 'quan niệm của sách cổ, không phải lời tiên đoán'; no certain medical or mortality prediction is made.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Bảng độ sáng đời Minh cần người đối chiếu với ảnh gốc' and 'bản sau chỉ có bản chép của AI' are specific witness limitations, acceptable, but phrasing about needing human checking edges toward self-described verification state; prefer a plain source limitation (e.g. 'bảng đời Minh chỉ có trong một bản chép chưa rõ ở vị trí Tý, Tị').",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the six public sections and the facts block against the retained lines W2 L89, L467-469, WS1X L34 and L36, IZ3 L252, 370, 470, 473, 481, 482, 539, IZ1F L17, W1_E L146-147, W1_K L146 and the dispute records. Attributes (Kim, Bắc đẩu, hóa Kỵ distinguished from Tứ Hóa), Tứ sát/tam giáp membership, Tật Ách, vô chính diệu Mệnh, Tham Lang, Hỏa/Linh, Cự/sát at hãm, Nhật Nguyệt with Kỵ, Xương Khúc/Tả Hữu marks, hunchback and Tứ sát with cát/hung clauses are all supported, and adverse kin, health and longevity readings are retained with source framing. The record is rejected on conditional_applicability: the WS1X character readings are stated under 守身命 and the W2 description (including 破相, which the record's own claim marks conditional) under 入廟, but the public text presents them as unconditional star traits. A revision should restore those two conditions; the LOW observations (element alternative not shown, Qing brightness positions omitted, 必/刑克 intensity) should be addressed at the same time. No rights or review-state language appears in the public text.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle da_la digest abaeecd28b3d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

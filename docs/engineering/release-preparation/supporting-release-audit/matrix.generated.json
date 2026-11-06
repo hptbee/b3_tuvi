@@ -1,13 +1,13 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "3e543071340d287dc005212f98cf69e80dded7ee",
+  "acceptedMain": "39fe3770fb117166a75a39c0717f6d70a39b6f7d",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 36,
+  "canonical": 37,
   "released": 0,
   "classifications": {
     "REGRESSION_BLOCKED": 1,
-    "REVIEW_READY": 35
+    "REVIEW_READY": 36
   },
   "registeredReviewers": [
     {
@@ -82,6 +82,9 @@
       "benh_phu",
       "thien_y",
       "kiep_sat"
+    ],
+    [
+      "van_tinh"
     ]
   ],
   "records": [
@@ -4367,6 +4370,54 @@
         "path": ".b3/ai-review/supporting/kiep_sat.json",
         "canonicalJsonSha256": "23cb9ae3e4a4f0f66640a40ed63b15bdd4c6baa5569ac8d6b324f80e412e9bbb",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star kiep_sat"
+      },
+      "pr": null
+    },
+    {
+      "starId": "van_tinh",
+      "recordId": "supporting-stars-v1.van_tinh",
+      "sourceRevision": "e17aaf910d269d330dbb3cc85d1d18648ac69b07371a12a00f1fd0ef09f8a3e1",
+      "editorialVersion": "supporting-van-tinh.1",
+      "contentDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "VT1-T1-MEANING:1-3",
+            "path": "docs/engineering/release-preparation/supporting-van-tinh-1/evidence/van-tinh.txt",
+            "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7",
+            "checked": true
+          },
+          {
+            "key": "VT1-T1-PLACEMENT:11-15",
+            "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-stem.txt",
+            "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e",
+            "checked": true
+          },
+          {
+            "key": "VT1-F01-IDENTITY:354-358",
+            "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/rules.authored.json",
+            "lfSha256": "6181228c0355957b30f70e55083df5855d13e346e016d43ff56327f8a17efb66",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/van_tinh.json",
+        "canonicalJsonSha256": "180496c2182608c3c40a04c3dffb150be84a1d6ef7848050f7bbb971785e146f",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star van_tinh"
       },
       "pr": null
     }

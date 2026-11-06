@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "quoc_an",
+  "reviewedDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:05Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thổ, favourable exams/office/keeping position and the Tuần/Triệt adverse reading (obstruction, deadlock, failure, dismissal) all match T1_QA:1-4; paraphrased, no lengthy copying.",
+          "locator": "T1_QA:1-4"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition \"Tuần, Triệt án ngữ\" kept verbatim with the comma unresolved; the favourable reading is correctly unconditional.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse reading kept at full strength including \"bị bãi miễn chức vị\".",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"chưa quy dấu phẩy thành điều kiện đồng thời hay lựa chọn\" is engineering wording; a plainer phrasing would read better for the public.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single-source scope and absence of independent comparison acknowledged; no disputes in bundle.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights/authentication status: \"Chưa xác thực nguyên bản in hoặc tình trạng quyền\" (OD-REL-03/04 forbids rights status in public text; authentication is covered only by the platform disclosure). Revision: delete every statement of rights, review/approval or release state from public text, and drop author-written source-authentication wording (the platform appends the single canonical disclosure). Keep only genuine, specific source limitations.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed every public paragraph and facts entry of quoc_an (digest 43091cda885d) against the retained cited lines (T1_QA:1-4; lfSha256Matches true for all). Element, themes and conditions were checked line by line for fidelity, condition retention and polarity strength. Failing dimensions: provenance_and_rights_constraints. Decision rejected because public limitations text states rights/authentication status (\"tình trạng quyền\").",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle quoc_an digest 43091cda885d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
