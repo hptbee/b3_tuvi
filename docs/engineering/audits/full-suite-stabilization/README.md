@@ -1,0 +1,98 @@
+# Full-suite stabilization: execution record
+
+Implementation baseline: `7a96bc40476e66f70332186272d1f0774633adc6`
+(after #409/#410). #411 remained open and conflicting when inspected. Its files,
+editorial decisions, canonical interpretations, ledgers and frozen research are
+outside this diff. Docker validation is explicitly reactivated by this task.
+
+## Confirmed causes and bounded fixes
+
+| Reported file(s) | Cause | Correction / evidence |
+| --- | --- | --- |
+| knowledgeProjectionTrust; knowledgeProjectionV2; knowledgeProjectionV2Supporting; conditionalFoundation.integration; knowledgeProjectOperations.integration | Disposable Git repositories inherit user signing configuration; commits can invoke a passphrase tool. | Command-scoped `commit.gpgsign=false` only in synthetic repositories. Five files pass with signing explicitly enabled by process configuration. Existing trust/source/authorization assertions are retained. |
+| domainDecisionRecords.integration | Trusted historical text is canonical LF; a Windows working copy can contain CRLF. | Normalize expected working-copy text to the reader's existing contract; synthetic CRLF history regression verifies unchanged pins and accepted ancestry. No historical bytes or hashes rewritten. |
+| p2TravelCohortPreparation | POSIX 0600 bits and `/dev/null` file-link assumptions are not Windows contracts. | Keep exact 0600 checks on POSIX; assert Windows regular/writable-file semantics without claiming ACL privacy. Use an absolute Windows junction for real reparse-point rejection. |
+| supportingPairProposal | File-symlink privileges are unavailable on ordinary Windows accounts. | Windows junction controls retain redirection and genuine dangling-link rejection; hardlink checks remain. The dangling target is explicitly proven absent before writer rejection. |
+| starRuntimePackaging | Eight actual V3 inputs absent from COPY; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
+| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases. |
+| unifiedEvidence; unifiedEvidenceV2; unifiedEvidenceV2Regression | Nine existing remaining-Mệnh relation successors were absent from the old census/checkpoint. They were incorrectly attributed to Quan Lộc. | Independent graph traversal and hash-pinned nine-edge source; append a versioned checkpoint, preserve all historical fixtures. |
+
+The nine-edge [census evidence](census.json) and
+`node scripts/verification/unified-census.mjs` reconstruct 640 units,
+608→617 relations, 467→476 bound edges, 339→333 components and a largest component
+52→59. Missing edges stay 141 and distinct external identities 75. This uses
+source registration/preparation plus independent DFS, with no Unified/M6/planner
+imports. It grants no source/domain authority. Existing remaining-Mệnh guard
+regressions separately assert the nine UNRESOLVED LIVE_PEER additions.
+
+The fixed-fingerprint exporter produced four chart checkpoints. Relative to the
+preserved combined checkpoint, exactly `m3CrossWave`, `m6Successor`,
+`m6SuccessorClaims` and `publicationEligibility` change on every chart. All other
+fields, including `m3Applicability`, calendar, chart calculations, M5 and legacy
+layers, remain identical. The new test compares both the exact historical delta
+and the current exporter result; no original fixture was regenerated.
+
+## Complete inventory and failure semantics
+
+The first canonical full-backend attempt correctly failed fast at the #411-owned
+stale `v3PublicRightsWording` assertion (35 actual versus 29 expected). Its report
+contains six completed occurrences: three passed, one assertion failed and two
+children terminated on that failure, with 320 pending. This is **not a complete
+suite or coverage PASS**. Redundant overlapping exploratory runs were stopped;
+their partial failure logs are not acceptance evidence.
+
+`TEST_CONTINUE_ON_FAILURE=1` is a diagnostic option. Default fail-fast behavior
+is preserved. Collect-all executes every pooled file, then the existing isolated
+serial phase and final checks, preserving all failure statuses and nonzero exit.
+Failed execution reports remain invalid acceptance evidence even when all files
+have executed. Pool/CLI tests exercise later execution after failure, serial and
+final-check execution, both concurrency settings and exact failure exit codes.
+No assertion is skipped or disabled by this option.
+
+```sh
+TEST_CONTINUE_ON_FAILURE=1 TEST_JOBS=2 \
+ B3_TEST_EXECUTION_REPORT=/tmp/b3-complete-inventory.json \
+ B3_TEST_TIMINGS_REPORT=/tmp/b3-complete-timings.json \
+ npm run test:ci --prefix backend
+npm run test:ci --prefix frontend -- --maxWorkers=1 --minWorkers=1
+```
+
+The complete registry contains **326 occurrences**. Full-run outcomes, coverage,
+slow-file timings and remaining failures are pending at this checkpoint. The
+first overlapping frontend attempt exhibited unchanged five-second timeouts
+under contention and hook failures; these are recorded failures, not silently
+excluded tests. Full-suite/Windows/hosted PASS is not claimed.
+
+## Executed focused and image checks
+
+- Signing-sensitive files with signing enabled: **5/5 PASS**.
+- Trust/CRLF focused run: **27/27 PASS**.
+- Scheduling, collect-all CLI and execution-evidence tests: **13/13 PASS**.
+- Pair/reparse controls plus static image checks: **11/11 PASS**; pruned final
+  context rules separately **4/4 PASS**.
+- Updated synthetic image reconstruction and real execution: **1/1 selected
+  test PASS**; this is not the entire gateway file.
+- Independent fixed-fingerprint export completed. Independent source review
+  verified exact checkpoint output/delta; its focused delta test **1/1 PASS**.
+- Production backend image built with the Dockerfile's existing optional
+  `proxy_ca` secret and strict TLS. Initial build without the CA failed during
+  npm installation; TLS verification was never disabled. Final cached rebuild
+  produced image `sha256:46e84a3c51e56db34c6d6d4cac7f49ec6986e769ec0c1d790bd6e8ca4d161a98`.
+- Read-only local container with tmpfs `/tmp`: existing smoke **95/95 PASS**,
+  including sentinel log privacy. Additional actual HTTP checks verify released
+  Vũ Khúc/Thiên Di, six recent canonical supporting identities WITHHELD despite
+  query flags, closed metadata envelopes and three private paths returning 404.
+- Star/V3/contextual builders, trusted-main ledger, freeze and source validators
+  passed. Final post-documentation integrity verification remains pending.
+
+Native Windows execution and hosted CI are not verified locally. POSIX bits do
+not prove Windows ACL restrictions. The image deliberately lacks accepted Git
+history/capability for four D-8a declarations; packaging their source records
+never supplies authorization. No runtime trust bypass or new public release is
+introduced, and no deployment was performed.
+
+Independent engineering/security review and re-review found no remaining
+confirmed HIGH/MEDIUM issue after fixing dangling-link and cohort-whitelist
+controls. Independent census/checkpoint review found no HIGH/MEDIUM issue.
+These are AI engineering reviews, not editorial approval, source authentication,
+rights clearance or expert verification.
