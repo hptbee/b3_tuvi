@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hy",
+  "reviewedDigest": "67446beebb3d8cf13abc8e64215d7d0ff0b81cfb8e10eebce2ea21a659af0a1f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:53:01Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The only cited source (t1-hy-joy.txt:1-2) says Thiên Hỷ is 'Vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng'. The favourable paragraph renders this as 'biểu trưng nét hoà nhã và chuyện đáng mừng': it drops 'vui vẻ', drops 'may mắn' (good fortune) and the intensifier 'nhiều', and changes the agency from 'đem lại' (brings) to 'biểu trưng' (symbolises). The paraphrase is incomplete and does not faithfully render the cited line.",
+          "locator": "sections[1].paragraphs[0]; t1-hy-joy.txt:2"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The overview statement 'không phải tên mới của Hình và không nhận thay toàn bộ nghĩa Đào–Hồng' has no support in the cited lines. Those lines mention neither Thiên Hình nor Đào Hoa or Hồng Loan. To a reader it looks like an unexplained claim about other stars, perhaps an authoring note.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source line states no condition. The content invents none and states that other topics are not included.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The favourable reading is weaker than the source: 'đem lại nhiều sự may mắn đáng mừng' (brings much good fortune worth celebrating) becomes 'chuyện đáng mừng', and the theme label is 'Hoà nhã và chuyện đáng mừng'. Neither keeps the good-fortune meaning or its strength. The rubric forbids omitting meaning or changing its strength, favourable or not.",
+          "locator": "sections[1].paragraphs[0]; publicContent.facts.themes[0].labelVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The content says plainly that no unfavourable reading was found in the bounded passage and that none is borrowed from Diêu, Đào or Hồng. Nothing unfavourable is hidden.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Reader-facing text uses internal workflow language that is inaccurate or confusing on a published page: 'Bản nháp chỉ lấy mệnh đề chung được lưu' (calls the content a draft), 'hash PDF cũ chưa kiểm lại trong đợt này' (internal hash/batch jargon), and 'registered editorial review' (an untranslated English process term).",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[1]; sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Hình' in the overview is ambiguous (Thiên Hình is not named in full). 'Diêu' is an abbreviation that readers may not recognise.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes are recorded. The missing unfavourable evidence and the single-statement scope are stated, and source authentication and rights are recorded as unresolved.",
+          "locator": "sections[2]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The overview claim that Thiên Hỷ is 'không phải tên mới của Hình' and does not take over the whole Đào–Hồng meaning is a claim beyond the cited sources, which are silent on these stars.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The content explicitly declines to promise marriage, children or success. There is no certain fertility or other prediction.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations section states 'Chưa có registered editorial review; nội dung chưa được phép công bố'. If this text is published, the published page itself says it is not permitted to be published. This status statement contradicts publication and would be false or confusing once the record is released.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The citation's sourceClass is BOUNDED_TAN_BIEN_WEB_TEXT, but the limitation refers to 'Bản PDF làm việc' and an old PDF hash. The provenance described in the public text does not clearly match the cited evidence class.",
+          "locator": "sections[4].paragraphs[1]; citations[0].sourceDefinition.sourceClass"
+        },
+        {
+          "severity": "INFO",
+          "text": "Authentication and rights are recorded as UNRESOLVED and are not claimed. The excerpt is short and paraphrased.",
+          "locator": "sections[4].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every publicContent statement and the facts against the single cited line, t1-hy-joy.txt:1-2 ('Thiên Hỷ (Thủy) - Vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng'). The element Thủy and the favourable direction are supported, and no condition or unfavourable reading is invented. The record is rejected for four reasons. The favourable paraphrase drops 'vui vẻ' and the good-fortune meaning ('nhiều sự may mắn') and changes 'brings' to 'symbolises', which weakens the source. The overview makes claims about Thiên Hình and Đào–Hồng that no cited line supports. Reader-facing text carries internal draft and workflow language. The limitations section says the content is not permitted to be published, which contradicts publication.",
+  "provenanceEvidence": "Claude Code session subagent acc625f0d58972ff4 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

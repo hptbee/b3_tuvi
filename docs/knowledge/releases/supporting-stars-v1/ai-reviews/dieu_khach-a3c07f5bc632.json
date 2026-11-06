@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dieu_khach",
+  "reviewedDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:56:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The character traits (khinh người, khoe khoang, nói năng không cẩn thận, ham chơi) and the health/misfortune list (bệnh tật, đau yếu, tai nạn, tang thương) match D_DIEU_KHACH:2-3. The Tang/Hình enumeration (tai nạn xe cộ, ngã, bệnh tật, tang thương) matches D_DIEU_KHACH:4-5.",
+          "locator": "sections[2], sections[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sao của vòng natal Thái Tuế theo năm sinh' is not stated in the cited lines. It is a scope note with no citation in this bundle.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'Gặp Tang, Hình' co-star condition is kept and not executed. The connective is left unresolved. No condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The content says there is not enough basis to tell whether the Tang/Hình sentence is affirmative or negative ('Chưa đủ căn cứ xác định đúng cách khẳng định hay phủ định của câu'). The disputes section also lists 'một câu thuận' as one of the candidate readings. But D_DIEU_KHACH:4-5 reads 'gây ra không sự chẳng lành, như tai nạn xe cộ, ngã, bệnh tật, tang thương'. The verb 'gây ra' and the 'như …' list of accidents, falls, illness and mourning fix the sentence's polarity as adverse, whatever the corrupted word 'không' (most likely 'những') was. Only that one word is uncertain. Calling the polarity open weakens an adverse health/mourning reading under a co-star condition, against OD-INTERP-02. The fix: keep the word-level textual uncertainty but state the adverse polarity of the clause.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The source's 'Chủ bệnh tật, đau yếu, tai nạn, tang thương' ('Chủ' = governs/signifies) is rendered as 'gắn với … theo quan niệm truyền thống'. 'gắn với' is weaker than 'chủ'. On its own this is acceptable attribution framing, but together with the finding above it tilts toward softening.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "English and engineering terms appear in reader-facing text ('natal', 'review editorial', 'một họ bản làm việc'). 'Phần nghĩa riêng được giữ không có lời thuận rõ ràng' is awkward. The meaning is still accurate.",
+          "locator": "sections[1]; sections[5]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'không sự chẳng lành' reading problem is disclosed as a textual issue, not silently emended. Missing image verification, single witness and unresolved authentication and rights are acknowledged.",
+          "locator": "sections[4]; sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'review editorial vẫn chưa được hoàn tất' will be stale once this record passes AI editorial verification and is published.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction or diagnosis. The content explicitly does not turn the readings into certain events for an individual.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Tân Biên (§3.64, sourceId thai-thu-lang-tan-bien). Authentication and rights are stated as not complete, not claimed. The content is a paraphrase.",
+          "locator": "sections[0]; sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Each publicContent statement was checked against D_DIEU_KHACH lines 1-5. Element, character traits and the general health/misfortune readings are faithful, and the Tang/Hình condition is kept unexecuted. Rejected on polarity_preservation. The record treats the Tang/Hình clause's affirmative versus negative polarity as undetermined, even raising a possible favourable reading. The clause's own verb and its list of accidents, falls, illness and mourning make it unambiguously adverse; only the corrupted word 'không' is uncertain. This weakens an adverse health/mourning reading. Minor LOW findings concern 'gắn với' for 'chủ', an uncited scope note, jargon and stale review-status text.",
+  "provenanceEvidence": "Claude Code session subagent ad7586a05320c972d (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

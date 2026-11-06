@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "linh_tinh",
+  "reviewedDigest": "321cbd5dc24411586450c17a82635d3c0b78c5aa40f58ab53ad60f0e2ebb715c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:18:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The dispute paragraph says the Qing brightness table is 'giống hệt bảng của Hỏa Tinh nên có lẽ là chép lại'; the Hỏa Tinh table is not among this bundle's cited lines, though the sentence is explicitly marked as conjecture ('đây chỉ là suy đoán').",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "W2 L91/L485, IZ3 L470-490, W1_E L151-157 and IZ1F L17 are rendered faithfully, including 夭折破相延壽 and 離祖重拜父母.",
+          "locator": "sections[0..3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions kept exactly: 寅午戌人 quyền quý; đông nam vs tây bắc hạn vận; 入廟 + Tham/Vũ → uy trấn biên cương, thêm Tử Phủ Tả Hữu → không quý cũng giàu; 陷地 → yểu/phá tướng diên thọ/ly tổ; Hỏa Linh kẹp Mệnh with 吉多尚可 and 夾忌尤凶; the female-only note to 擎羊火鈴為下格 is correctly kept out of the general reading.",
+          "locator": "sections[1..3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable (quyền chức, uy trấn biên cương, danh chấn, phúc ở cung Vượng) and unfavourable (tính độc, phá tướng, chết yểu, giàu sang không bền, cách bại, hạ cách) both kept at source strength.",
+          "locator": "sections[1..2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Phần hỏi đáp riêng về Linh Tinh trong một bản chép chưa được đưa vào các nguồn dẫn ở đây' and 'mới có bản chép bằng máy' are workflow-status phrasings that may go stale; understandable and not English/code.",
+          "locator": "sections[5].paragraphs[1..2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Qing vs Ming brightness and 助星/浮星 label disputes shown neutrally without choosing a side; the uncommitted WS1 Q&A and AI-only Ming table are acknowledged.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Longevity/injury statements carry an explicit not-diagnosis/not-prediction disclaimer; excluded heavy verses (điên cuồng, về suối vàng, chết nơi đường xa, hại chồng khắc con) are disclosed but not applied.",
+          "locator": "sections[2].paragraphs[0], sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution correct; Ming AI-only table labelled as unique; rights and woodblock collation stated as not established.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent, facts, claims, two disputes and all cited lines for Linh Tinh against rubric b3-ai-editorial-rubric/1. Readings trace faithfully to W2 L91/L485, IZ3 L470-490, W1_E and IZ1F L17; conditions (birth branch, direction, 入廟 with Tham/Vũ, 陷地, flanking) are kept exactly, polarity is preserved in both directions, the female-only note is correctly excluded, heavy excluded verses are disclosed, and rights/authentication remain unresolved. Only LOW findings: a flagged conjecture about the Qing table copying Hỏa Tinh's (uncited here) and stale-prone status wording. Approved.",
+  "provenanceEvidence": "Claude Code session subagent a735f1155ebbc8f92 (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

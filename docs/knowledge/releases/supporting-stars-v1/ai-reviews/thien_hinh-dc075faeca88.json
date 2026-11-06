@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "dc075faeca88bcf8fee3050140a5e93c28dc587f0550baf8fcbdf786b8e77dea",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:56:14Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "These match Q-HINH:3-7: 未必是兇星, 入廟名為天喜神 as an epithet, 不為僧道定主孤刑，不夭則貧, 昌曲吉星…獻策到王庭, 必遇文星成大業，掌握邊疆百萬兵, and 天哭二星皆同到，終是難逃有疾人.",
+          "locator": "sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The favourable 昌曲 clause '定然獻策到王庭' (certainly) is rendered 'có thể hiến kế' (may), which weakens the source's modality. This is understandable under the no-certain-prediction rule, but it is inconsistent: the adverse 定主孤刑 is rendered with 'chủ', which drops 定 without replacing it with 'có thể'.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Q-HINH:6 reads '刑居寅上並酉戌，更臨卯位自光明，必遇文星成大業，掌握邊疆百萬兵'. The achievement and military-command reading is qualified by Hình sitting in Dần/Dậu/Tuất/Mão. The content gives it only the literary-star condition: 'Bài ca gắn việc gặp văn tinh với thành tựu và quyền chỉ huy quân đội'. The conditions section lists mệnh–thân, nhập miếu, văn/cát tinh and Thiên Khốc but not the branch placement. The branches show up only in the disputes section, unlinked to this reading. That generalises a branch-qualified favourable reading. Even with the brightness table left unadopted, the content should say the reading belongs to the poem's branch-placement context.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The mệnh–thân condition, the 不為僧道 exception and the Thiên Khốc co-arrival are kept. Thiên Hỷ thần is correctly kept as an epithet and not made a separate star.",
+          "locator": "sections[0]; sections[2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Q-HINH:3 '父母兄弟不得全' (parents and siblings cannot be whole) is rendered 'cha mẹ anh em khó toàn' (hard to be whole). 'khó' weakens the source's 不得 into a difficulty. OD-INTERP-02 forbids weakening kin readings. A faithful rendering would be along the lines of 'cha mẹ anh em không được vẹn toàn'.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The adverse sentence '二限逢之主出家，官事牢獄失財' is withheld under the temporal-scope exclusion and is only alluded to as 'Phần nhị hạn được giữ làm nguồn'. The exclusion is documented in claims, but the reader is not told the withheld branch involves ordination, lawsuits, prison and loss of wealth. Consider naming the withheld topics neutrally.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Reader-facing text has English and engineering terms: 'Qing' (Vietnamese: Thanh), 'pin', 'predicate', 'facts', 'bản nháp nguồn', 'registered editorial review', 'UNRESOLVED'. The classical terms (cô hình, yểu, bần, nhập miếu, văn tinh) are kept correctly.",
+          "locator": "sections[3..5]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing 寅酉戌卯 versus Tân Biên Thân/Tuất grade difference is shown neutrally and no default table is chosen. 三不子兮 is left uninterpreted. The Hỏa attribute from T1 is disclosed as not adopted.",
+          "locator": "sections[4]; sections[5]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The public text says 'Chưa có registered editorial review; nội dung chưa được phép công bố.' This content is digest-bound and, under release governance V2, is published automatically once AI verification passes. The published page would then tell readers the content is not permitted to be published, a false status statement that contradicts itself. Gap statements in public content need to stay accurate at publication.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The longevity (yểu) and illness readings are framed as classical statements, not diagnosis or certain personal prediction, and are still shown.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview attributes the passage to 'Toàn Thư'. The bundle's source definition identifies it only as a QING_IZTRO_TRANSCRIPTION, family QING_IZTRO, and does not name Tử Vi Đẩu Số Toàn Thư. The 希夷先生曰 Q&A form is consistent with that work, but the bundle does not evidence the attribution.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Authentication and rights are recorded as UNRESOLVED, not claimed. Only the four-character phrase 三不子兮 is quoted directly; the rest is paraphrase.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Each publicContent statement was checked against Q-HINH lines 1-7, and the disputes against T1-OBS. The core readings are present and mostly faithful: not necessarily malefic, temple-auspicious, the 昌曲 counsel at court, the literary-star military achievement, the mệnh–thân cô hình/yểu/bần reading with the monk/Daoist exception, and the Thiên Khốc illness branch. Rejected for three MEDIUM defects. (1) The kin reading 父母兄弟不得全 is softened to 'khó toàn', against OD-INTERP-02. (2) The favourable achievement/military-command reading drops its 寅酉戌卯 branch context. (3) The public limitations say the content is not permitted for publication, which becomes false and self-contradictory once published. LOW findings cover modality drift on 定然, the unnamed withheld 二限 adverse topics, jargon, and the unevidenced 'Toàn Thư' attribution.",
+  "provenanceEvidence": "Claude Code session subagent ad7586a05320c972d (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -47,17 +47,28 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
 
 // Supporting-stars-v1 approvals committed with the supporting editorial release (review digests are pinned literals).
 const SUPPORTING_RELEASED = Object.freeze({
+    loc_ton: ['bf12dede09a215dfcdf4470de1ea40a4f108b28e9d496d2ab9a25a318f2d6561', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/loc_ton-bf12dede09a2.json'],
+    kinh_duong: ['7571e1e15459b325ca46fd6ccb836afbe6be9ec0414e8566dcc8d8f3a557bf7f', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-7571e1e15459.json'],
     hoa_tinh: ['59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hoa_tinh-59da670ffa31.json'],
+    linh_tinh: ['321cbd5dc24411586450c17a82635d3c0b78c5aa40f58ab53ad60f0e2ebb715c', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/linh_tinh-321cbd5dc244.json'],
+    dia_khong: ['cb79a96ddb0a64224d34f54f36ed7f3e3fb61116ad9d2bbe687cb36370c748bd', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_khong-cb79a96ddb0a.json'],
     dia_kiep: ['e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_kiep-e0685b378f2b.json'],
+    van_xuong: ['de320698b4f8a4d515bf12d0c1102b6b34d7d8e180599b9839f8b1f34248d0dd', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_xuong-de320698b4f8.json'],
     van_khuc: ['bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_khuc-bc69d9fa93e5.json'],
     thien_ma: ['92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_ma-92486ac0e6b1.json'],
     quoc_an: ['43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/quoc_an-43091cda885d.json'],
     thien_tru: ['947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tru-947aa6d54804.json'],
     thien_tho: ['bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tho-bde5dc232525.json'],
+    dai_hao: ['7c32a29a0ffe0bd16565f562b8c7d2e0e4cb9b2085af9cc75c4cd0159fcff438', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dai_hao-7c32a29a0ffe.json'],
     duong_phu: ['30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/duong_phu-30343ed9f797.json'],
+    hoa_cai: ['8b8082965742aead8d566e40b016d57a0faf6676d4d673f9368cfc939633d1da', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hoa_cai-8b8082965742.json'],
+    thieu_duong: ['b635b846ff6cac1fdbdf27920c47d25704325377e1d66e6962af22302f90d3f9', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thieu_duong-b635b846ff6c.json'],
     tue_pha: ['60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/tue_pha-60262409fce5.json'],
+    dieu_khach: ['e4f41471b7acfb8283b5465c403aaa5555e2acabd3ff931fd1ca4e566ed50d0b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dieu_khach-e4f41471b7ac.json'],
+    hi_than: ['e3c5b2120960af51af568d9be0346b78351afad1f5b1507676ebe1ac278c1105', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hi_than-e3c5b2120960.json'],
     thien_y: ['ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_y-ad64e4521aa3.json'],
     kiep_sat: ['e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kiep_sat-e7688d06d9c5.json'],
+    van_tinh: ['db61002e18d914ca2eb6b37e16a5bf7ed4b41e7039c5bf28e8853da76972db6f', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_tinh-db61002e18d9.json'],
 });
 const SUPPORTING_RELEASED_IDS = Object.keys(SUPPORTING_RELEASED);
 
@@ -100,7 +111,7 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         const unapproved = library.evaluator.evaluate(withoutApprovals(inputs));
         assert.deepEqual(unapproved.fileReasons, []);
         assert.deepEqual(unapproved.eligibleStarIds, []);
-        for (const r of unapproved.records) assert.deepEqual(r.reasons, [...committedRegression(r), REASONS.AI_NO_DECISION], r.starId);
+        for (const r of unapproved.records) assert.deepEqual(r.reasons, [...committedRegression(r), rejectedNow.has(r.starId) ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION], r.starId);
     }
 });
 
@@ -510,7 +521,7 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 933, "all committed strings, including one blocked Thương disclaimer");
+    assert.equal(served, 941, "all committed strings, including one blocked Thương disclaimer");
 });
 
 test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
@@ -546,7 +557,7 @@ test('regression (review pass 2): the reader-addressed triple, framed or not, in
     for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
     }
-    assert.equal(served, 933, "all committed strings, including one blocked Thương disclaimer");
+    assert.equal(served, 941, "all committed strings, including one blocked Thương disclaimer");
 });
 
 test('a standalone nonprediction disclaimer is allowed without exempting real predictions', () => {
@@ -694,7 +705,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(11 released, 26 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(22 released, 15 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "linh_tinh",
+  "reviewedDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the overview, 'ở đất hãm thì sách cổ gắn với hình thương' renders 破相 (a marred appearance) as hình thương (punishment-injury). The sections that follow render it correctly as 'mặt mang thương tích'.",
+          "locator": "W2:485-485; sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "These conditions are kept: the 寅午戌 natives, the south-east/north-west 限行 clauses, 入廟遇貪狼武曲, 更會紫府左右 and the 陷地 alternatives (夭折 / 破相延壽 / 離祖重拜父母)."
+        },
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph compresses the 陷地 reading to 'chủ yểu, thương tích ở mặt hoặc ly tổ', which loses the 破相延壽 relation (the injury takes the place of an early death). The unfavourable section renders it correctly.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The Hỏa-Linh flank reading is given asymmetrically. IZ3 L486 / W1_E L151 say 火鈴夾命為敗局 and add the note 吉多尚可，惟夾忌(尤凶). The content keeps the aggravating part ('nặng nhất khi giáp sao Kỵ') but leaves out the mitigating part (with many auspicious stars it is still acceptable) in both the unfavourable section and the conditions section. The unfavourable reading is amplified beyond the source's own qualification. The sibling Hỏa Tinh record renders both parts.",
+          "locator": "IZ3:486-486; W1_E:151-151; sections[2].paragraphs[0]; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate. 性毒形神破相 and 膽大出眾 are rendered well, and 威鎮邊夷 as 'uy trấn biên cương' is acceptable."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The brightness-table dispute is shown neutrally: a Qing table identical to Hỏa Tinh's, with copying marked as inference, against a distinct AI-only Ming table. The label dispute, the uncommitted WS1 Q&A and the women-only exclusion of the IZ3 L490 note are all disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nothing goes beyond the sources. The longevity and injury readings are attributed and framed as non-predictive."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The content is paraphrase only and the AI-only Ming material is labelled. No authentication or rights clearance is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "I checked the Linh Tinh publicContent and facts against W2 L91/L485, IZ3 L473/L485-490, W1_E L150-157, W1_K L147 and IZ1F L17, together with the claims, excluded scopes, gaps and disputes. The star block is faithful and keeps both polarities and their conditions: 性毒形神破相, 膽大出眾, the 寅午戌 authority, the south-east/north-west 限行 clauses, the 入廟 Tham/Vũ frontier awe, the Tử Phủ Tả Hữu 不貴即富 and the three 陷地 alternatives. One defect blocks approval. For the Hỏa-Linh flank pattern, the record keeps the aggravating note (惟夾忌) but leaves out the mitigating note in the same line (吉多尚可), which amplifies the unfavourable reading. Minor issues are the overview's 'hình thương' for 破相 and the compressed 陷地 sentence. Decision: rejected.",
+  "provenanceEvidence": "Claude Code session subagent a7caf7d4840dee141 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dieu_khach",
+  "reviewedDigest": "e4f41471b7acfb8283b5465c403aaa5555e2acabd3ff931fd1ca4e566ed50d0b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:17:09Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every reading in the public text maps to D_DIEU_KHACH lines 1-5: element Hỏa (line 1); khinh người, khoe khoang, nói năng không cẩn thận, ham chơi, chủ bệnh tật, đau yếu, tai nạn, tang thương (lines 2-3); the Tang, Hình clause with tai nạn xe cộ, ngã, bệnh tật, tang thương (lines 4-5). Nothing is added and nothing beyond short quoted phrases is copied. The source typo 'cẩn thân' is normalised to 'cẩn thận' without changing meaning.",
+          "locator": "D_DIEU_KHACH:1-5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Tang, Hình co-star condition is kept as stated; the text explicitly declines to decide whether both or either star is required and does not apply it to charts, consistent with the claim's connective UNRESOLVED_SOURCE_PUNCTUATION and operandBinding NOT_EXECUTABLE. No palace, brightness or other condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The public text affirms that the Tang, Hình sentence is unfavourable ('chữ đó không làm câu thành lời tốt'), whereas the structured condition records meaning UNRESOLVED_TEXTUAL_NEGATION and the dispute note says only the unambiguous core is paraphrased as meaning. The judgement is well grounded (the verb 'gây ra' and the listed examples are all adverse, and no favourable reading is asserted), the literal 'không' is retained, and the condition is not executed, so a reader sees no contradiction; but the structured record and prose differ in how settled they present the polarity.",
+          "locator": "sections[3].paragraphs[0]; $.claims.conditions[0].meaning"
+        },
+        {
+          "severity": "INFO",
+          "text": "All adverse character, health, accident and mourning readings are kept at source strength; no favourable reading is invented (favourable section states none exists).",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The explanation of the unclear word 'không' is repeated across overview, conditions, disputes and limitations; slightly redundant but accurate, natural and free of English or engineering wording.",
+          "locator": "sections[0], sections[3], sections[4], sections[5]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'không sự chẳng lành' reading uncertainty is shown neutrally, not silently emended to 'những'; unverified image comparison, single edition, unauthenticated provenance and undetermined rights are acknowledged.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health and mourning readings are framed as what the classical book says, with an explicit statement that they are not used to predict a specific person; no medical or mortality certainty.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Tân Biên; source authentication and rights are stated as not established, matching UNRESOLVED in the citation metadata. Paraphrase only.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Điếu Khách public text, facts and structured claims against D_DIEU_KHACH lines 1-5 (Tân Biên §3.64). All source readings are present at their original adverse strength, the Tang, Hình condition is preserved without binding or execution, the one-word textual uncertainty is shown, and rights/authentication remain unresolved. Only low-severity notes: the prose treats the Tang, Hình sentence as clearly unfavourable while the structured claim leaves its meaning formally unresolved, and the uncertainty explanation is repetitive. Approved.",
+  "provenanceEvidence": "Claude Code session subagent aa19dc74f18b580cc (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

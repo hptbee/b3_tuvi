@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "4ac47c888f44699fbc6d10bc31f8f5d9efdb185c97dce66a3c68dbc8754b55d3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:19:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview places \"bị Hỏa Tinh và Hóa Kỵ xung phá thì dù giàu sang cũng không lâu\" directly after \"Bài ca chung của Tả, Hữu nói ...\" joined by a semicolon, so it can read as part of the joint song; the source is IZQA_AST L3 prose, not the song.",
+          "locator": "sections[overview].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "守身命諸宮降福 is read as \"ở Thân, Mệnh thì đem phúc cho các cung\"; the line can also be read as blessing in Thân/Mệnh and in every palace. Acceptable interpretive choice, not flagged.",
+          "locator": "sections[favourable].paragraphs[0]; IZQA_AST:3"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other readings (善星佐帝令, 中局/下局, 離宗庶出, 遭刑盜 ambiguity, 鉗髡, 刑囚, 臺輔, 披羅衣紫, 夾命, 福厚, 衣祿豐盈, 福壽) match the cited lines."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"lời chú chỉ luận như vậy khi ba sao ở Mệnh\" adds \"chỉ\"; the Ming note reads 三星在命諸宮福壽全美, which does not clearly restrict to Mệnh.",
+          "locator": "sections[conditions].paragraphs[1]; W1_E:176"
+        },
+        {
+          "severity": "INFO",
+          "text": "Exception for 單守 (三方合紫微天相天府吉), 旺宮 for the mole, 三方次之, 三合沖照 for 紫府祿權 are kept."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The song clause 文人遇禹門 (favourable for scholars) is omitted while the song's unfavourable clauses are all shown.",
+          "locator": "sections[conditions].paragraphs[1]; IZQA_AST:10"
+        },
+        {
+          "severity": "INFO",
+          "text": "Heavy readings (ly tông, con dòng thứ, hình phạt, trộm cướp, gông, cạo đầu, yểu, thọ không dài, làm thiếp, two children who do not succeed) are stated without softening."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Reader-facing limitation says \"Cách viết Tả Phù là cách viết của phần mềm, Tả Phụ là cách đọc trong sách; đây là quyết định thuật ngữ, không phải dị bản.\" \"cách viết của phần mềm\" and \"quyết định thuật ngữ\" are engineering/internal workflow wording exposed to the reader (the claims note ties it to an internal decision record A5-T08), and calling Tả Phù merely the software spelling misdescribes a common Vietnamese reading of 左輔.",
+          "locator": "sections[limitations].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public unfavourable section presents the joint 輔弼 song's Phu Thê reading as a reading of Tả Phù (\"ở Phu Thê thì ắt hai lần kết hôn, hai vợ\", IZQA_AST L9/L11 主人定二婚 / 決定兩妻成), but the cited Phu Thê palace line W2 L595 (左輔右弼諧老, harmony into old age; with Kình/Đà/Hỏa/Linh/Không/Kiếp/Tham/Liêm 宜年長剛強之妻) states the opposite for the same palace. The record keeps the song's palace-specific spouse reading while excluding the palace-specific line as out of scope, and the disputes section does not list this conflict. A kin/marriage reading is thus shown one-sided and a source disagreement is hidden from the reader.",
+          "locator": "sections[unfavourable].paragraphs[0]; sections[disputes].paragraphs[0]; IZQA_AST:9-11 vs W2:595"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific or certain personal prediction; the dòng thứ, marriage and punishment readings are attributed with a non-prediction disclaimer. Lục cát is not asserted in public text."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the Q&A part and the separate description of Tử Vi Đẩu Số Toàn Thư, and to Ming/Qing copies, matches the citation families; rights and authentication stated as not established."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of ta_phu against W2, IZQA_AST, IZ3, W1_E, W1_D, W1_K, IZ1F lines and the structured claims. Most readings, conditions and the four listed Ming/Qing disputes are faithful. Rejected for two MEDIUM defects: the joint song's Phu Thê \"two marriages\" reading is shown while the cited Phu Thê line W2 L595 (左輔右弼諧老) says the opposite and the conflict is not disclosed; and the limitations expose engineering wording (\"cách viết của phần mềm\", \"quyết định thuật ngữ\") to readers.",
+  "provenanceEvidence": "Claude Code session subagent ac03a30108a5d347c (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

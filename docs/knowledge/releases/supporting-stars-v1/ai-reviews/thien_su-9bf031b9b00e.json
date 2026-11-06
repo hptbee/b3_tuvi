@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_su",
+  "reviewedDigest": "9bf031b9b00e5343baaa537c68d9f17b0cdb67c6dc7d0ca4c7fd4b39c4f09428",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:19:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "傳使之神 rendered \"thần truyền sứ mệnh\"; \"truyền sứ mệnh\" is slightly off (an envoy/messenger deity), though not misleading.",
+          "locator": "sections[overview].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Lines 3-5 (definition, 不問得地否, 吉多為福其禍稍輕, the star list, 官災喪亡破敗, the poem with 孔子在陳絕糧 and 石崇破家亡) are otherwise rendered accurately."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Overview generalises the source condition to \"không có cát tinh mà gặp hung tinh thì năm ấy xấu\". The source (C2-Q-SHANG-SHI L4) names a closed list: 巨門、羊陀、火鈴、忌、天機. \"hung tinh\" both widens the trigger to any malefic not in the list and implicitly labels Thiên Cơ and Cự Môn as hung tinh, which the source does not do. The detailed sections keep the exact list, so the overview contradicts them for a reader.",
+          "locator": "sections[overview].paragraphs[0]; C2-Q-SHANG-SHI:4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source says 其年必主官災喪亡破敗; the text drops 必 (\"sách luận năm ấy chủ ...\") and the overview reduces it to \"năm ấy xấu\". The full list of calamities is kept and attributed, so the weakening is minor.",
+          "locator": "sections[unfavourable].paragraphs[0]; sections[overview].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese; no English or engineering wording."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No source disagreement exists in the bundle; gaps (no placement, brightness or further properties; pair/period-only context) are stated."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality reading is attributed to the old book with an explicit non-prediction disclaimer; classification left unclassified rather than invented. Structured claims (neutral messenger theme, pair-temporal excluded scope) agree with the public limitations."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư consistent with QING_QUANSHU; authentication and rights stated as not established."
+        }
+      ]
+    }
+  },
+  "summary": "Checked thien_su public text against the three cited lines (C2-Q-SHANG-SHI L3-5) and the structured claims. Detail sections are faithful and keep the heavy period reading with attribution and disclaimer. Rejected for one MEDIUM defect: the overview turns the source's closed star list (Cự Môn, Kình, Đà, Hỏa, Linh, Kỵ, Thiên Cơ) into \"gặp hung tinh\", widening the condition and implicitly calling Thiên Cơ and Cự Môn hung tinh, contradicting the detail sections.",
+  "provenanceEvidence": "Claude Code session subagent ac03a30108a5d347c (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_tinh",
+  "reviewedDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:53:57Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The element Hỏa matches VT1-T1-MEANING:1. 'Thông minh, chuộng bằng sắc' matches line 2. 'Lợi cho học hành, thi cử, cầu công danh' matches line 3. The source heading names the star 'Lưu Niên Văn Tinh', and the content discloses this.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source meaning clause states no condition, and none is invented. The text 'Chưa bổ sung điều kiện' implies source conditions exist but were not yet added. The neutral statement used for other stars (the passage states no palace or co-star condition) would be more accurate.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text correctly refuses to infer a viewed-year or annual-period reading from the name 'Lưu Niên'. This is consistent with VT1-T1-PLACEMENT:12 (birth-year stem).",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All source meanings are favourable and are kept at the source's strength. The text correctly says no unfavourable meaning is stated.",
+          "locator": "sections[1].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "A reader-facing limitation contains internal engineering identifiers and English: 'quy chiếu về Văn Tinh dùng binding natal đã có của F01 theo Can năm sinh'. 'Binding natal' and 'F01' (an internal research-batch code) mean nothing to a Vietnamese reader, so the sentence is not accurate, natural Vietnamese. The intended meaning (the star is placed by birth-year stem as in Tân Biên §8.33, and the record maps the source name Lưu Niên Văn Tinh to Văn Tinh) is not communicated.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đoạn giữ không nêu nghĩa hung' is clipped ('Đoạn được giữ' is used elsewhere). 'Review editorial' is English jargon.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The gaps (authentication, rights, Han name) and the naming discrepancy (Lưu Niên Văn Tinh vs Văn Tinh) are acknowledged, and no dispute is evident. 'Biên soạn riêng tư' and 'review editorial chưa hoàn tất' will be stale on publication.",
+          "locator": "sections[4].paragraphs[1]; sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text makes no claim beyond the source and no certain prediction about exams or career. The benefit is attributed ('Nguồn nêu').",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tân Biên matches the T1_TANBIEN citation. VT1-F01-IDENTITY is correctly treated as an existing internal binding, not a classical witness. Authentication and rights are stated as incomplete.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every publicContent statement against VT1-T1-MEANING:1-3, VT1-T1-PLACEMENT:11-15 and VT1-F01-IDENTITY:354-358. The element and the favourable readings are faithful and keep their polarity. The text correctly avoids inferring an annual reading from the 'Lưu Niên' name and makes no unsupported prediction. Rejected on vietnamese_accuracy: the reader-facing limitation 'binding natal đã có của F01' uses internal engineering identifiers and English, and does not tell a Vietnamese reader what it means. Minor LOW wording issues are also noted ('Chưa bổ sung điều kiện', 'Đoạn giữ').",
+  "provenanceEvidence": "Claude Code session subagent a4b9d35509cfc738e (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

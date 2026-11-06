@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_dieu",
+  "reviewedDigest": "1faa7199120398d9e4ce5ab64ee1677b5d84e6a39be58016178eb00701540ab6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:17:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Readings from Q-YAO lines 3-10 (陰毒, 多疑恐, 風流多婢, 主淫; 入廟旺 富貴多奴; 居亥 學識; 會惡星 破家敗產 因色犯刑; 六合重逢 少年夭折; 紫微吉星 剛柔相濟 主風騷; 加紅鸞愈淫; 加刑刃主夭; poem lines on 戌卯酉/雙魚, 敗星, 戀色貪花, 生旺地 位登極品) are paraphrased accurately without lengthy copying. The Thiên Riêu = Thiên Diêu identification is supported by matching month rules in T1-MONTH 20-21 and MONTH-HINH-YAO 2540 and is scoped as such.",
+          "locator": "Q-YAO:3-10; T1-MONTH:20-21; MONTH-HINH-YAO:2540"
+        },
+        {
+          "severity": "LOW",
+          "text": "Small qualifiers are dropped: 生成 (by nature) in 福厚生成耽酒色 and 偶爾 (by chance) in 人身偶爾值天姚. No change of polarity, but slightly less exact.",
+          "locator": "Q-YAO:8-8; Q-YAO:10-10"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: 守身命 for temperament/desire, 入廟旺 for wealth and servants, 亥 for learning, 會惡星 for ruin and punishment, 敗星 for lifelong hardship, 戌卯酉 plus unresolved 雙魚 for the without-disaster line, 生旺地 for high rank. The text correctly notes that 加紅鸞愈淫 and 加刑刃主夭 follow the 紫微吉星 clause rather than the 惡星 clause and leaves their scope open; 六合重逢 is left unresolved; the 臨限 marriage clause is disclosed and excluded.",
+          "locator": "sections[3].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The unfavourable paragraph ends 'lời ấy không phải phán xét đạo đức'. The source itself makes moral-character statements (心性陰毒, 主淫, 愈淫); presenting them as not a moral judgement edges toward hedging a morality reading. Read together with 'không dùng để đoán định cho một người cụ thể' it is intended as a reader disclaimer, so it is a low-severity wording concern rather than a softening of the reading itself.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Adverse readings including 夭 (yểu, yểu chiết) and 破家敗產 are kept at source strength; favourable 富貴, 學識, 位登極品 are not amplified, and the wine/sex without-disaster line is qualified as position-bound.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Some reader-facing sentences are editorial-process wording ('giữ nguyên mức nặng nhẹ', 'Giữ nguyên thuật ngữ và điều kiện của nguồn', 'nằm ngoài phạm vi phần luận này'); acceptable Vietnamese but reads as editorial notes. Classical terms (phong tao, cương nhu tương tế, Hình, Nhận) are retained appropriately.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The poem's epithet 號曰人間掃氣囂 (line 9), attached to Thiên Diêu with 敗星, is silently omitted. It is an adverse characterisation of the person (掃 evokes the broom/sweeping ill-omen image), and its exact meaning is unclear, yet it is neither paraphrased nor listed among the unresolved phrases, while comparable obscure phrases in the same poem (雙魚, 性帚兇) and prose (善顏色, 六合重逢) are explicitly flagged. A reader is not told that an adverse source characterisation exists and is unresolved, contrary to the rule that missing evidence is acknowledged and that adverse fate/character readings are not omitted.",
+          "locator": "Q-YAO:9-9; sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other disputes are shown neutrally: 雙魚 not resolved to 亥, 六合重逢 not converted to a palace relation, Thiên Riêu identity limited to placement evidence, Thiên Y kept distinct, no element asserted.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality wording (少年夭折, 主夭) is kept as source wording, explicitly not turned into a forecast and not applied to an individual; no medical or scientific framing.",
+          "locator": "sections[4].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to the Qing transcription (Hy Di tiên sinh Q&A) and to Tân Biên for placement only; collation with originals and rights are stated as not established, consistent with UNRESOLVED metadata.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thiên Diêu public text, facts, alias claim and disputes against Q-YAO lines 1-10 and the placement sources. Most readings, conditions (including the careful scoping of the Hồng Loan and Hình/Nhận clauses), mortality caveats, alias limits and rights status are sound. However, the adverse poem epithet 號曰人間掃氣囂 is silently omitted and not flagged as unresolved, unlike every other obscure phrase in the passage (MEDIUM, disputes_and_gaps FAIL). Low-severity notes cover dropped qualifiers, a 'không phải phán xét đạo đức' hedge and editorial wording. Rejected.",
+  "provenanceEvidence": "Claude Code session subagent aa19dc74f18b580cc (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

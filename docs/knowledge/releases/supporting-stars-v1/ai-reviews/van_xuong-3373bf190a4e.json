@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_xuong",
+  "reviewedDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:56:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The following statements match the cited lines: element 金 and 南北斗 and 文魁之首 (W2 L81, L388; W1_K L137); 眉目清秀/相貌極俊麗/機巧多學多能; 會陽梁祿存財官昭卓富貴聲揚; 陷地先難後易; 巧藝之人; 陷地獨守加殺帶疾亦能延壽; 旺有暗痣陷有斑痕; the brightness table (IZ3 L349 / W1_D L154); and the 昌曲 lines IZ3 L352-370.",
+          "locator": "W2:388-388, IZ3:349-370"
+        },
+        {
+          "severity": "LOW",
+          "text": "The IZ3 L367 / W1_D L176 annotation (other palaces: 作事顛倒; at Tý/Thân: 貴吉多美) is not rendered. The core Liêm Trinh Tỵ/Hợi reading is kept.",
+          "locator": "sections[2].paragraphs[0]; IZ3:367-367"
+        },
+        {
+          "severity": "LOW",
+          "text": "'tức ẩn dật không được trọng dụng' is an interpretive gloss on 林泉冷淡 (IZ1F L12) that goes slightly beyond the text.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Cùng Vũ Khúc thì học rộng, giỏi nhiều việc' drops the positional condition. The annotation limits 文昌武曲為人多學多能 to 四墓, 卯酉, 巳亥 in Thân/Mệnh and says to judge by the 三方 科權祿 (IZ3 L350; Ming W1_D L155: 四墓卯酉巳亥身命論三方). The record's own condition summary keeps this restriction, but no public section states it, so the reading is generalised to every co-location with Vũ Khúc.",
+          "locator": "sections[1].paragraphs[0]; IZ3:350-350; W1_D:155-155"
+        },
+        {
+          "severity": "LOW",
+          "text": "'sao không lợi cho người mệnh Hỏa (nạp âm)' adds the qualifier 納音, which the verse (火生人不利, WS1X L4) does not state.",
+          "locator": "sections[3].paragraphs[0]; WS1X:4-4"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Gặp Phá Quân ở Dần, Mão mà lại bị phá' does not name the breakers 殺羊 (malefics, Kình Dương) that the source specifies (IZ3 L369).",
+          "locator": "sections[2].paragraphs[0]; IZ3:369-369"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable readings (illness when fallen and alone with malefics, empty fame, 遭刑 boastfulness, toil and wandering, cold seclusion) keep their strength. The 亦能延壽 qualifier is source-supported, not a softening.",
+          "locator": "sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural. Spelling of Tí/Tý and Tị/Tỵ varies across the library but is acceptable.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The dispute paragraph understates the recorded conflict. It names only Ngọ (verse 利午 vs table hãm) and says vaguely that 'một bản khác kèm điều kiện Thiên can'. The sharpest contradiction goes unmentioned: the verse dislikes Mão/Dậu (嫌卯酉, WS1X L4) while both tables put Dậu at Miếu (IZ3 L349, W1_D L154), and the conditions section states both without linking them. The paragraph also does not say that W2 L389 calls 寅午戌 得地 (for stated stems), which directly contradicts the tables' 陷 寅午戌. The reader is not shown what the alternatives actually say.",
+          "locator": "sections[4].paragraphs[0]; WS1X:4-4; IZ3:349-349; W2:389-389"
+        },
+        {
+          "severity": "INFO",
+          "text": "The gaps (no committed placement rule; deferred Tứ Hóa role; uncommitted WS1 Q&A) are disclosed in the limitations.",
+          "locator": "sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Lục cát grouping is labelled as Vietnamese practice, with its difference from the witnesses' 六夾 set noted. The text makes no certain prediction, and the limitations disclaim conclusions about a person's education.",
+          "locator": "sections[0], sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Ming/Qing variant 文武兼備 / 文正兼備 is attributed. The content is paraphrase only. It makes no claim of authentication or rights clearance.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Every publicContent statement for Văn Xương was checked against the cited W2 (L81, L85, L388-392), W1_K, WS1X, IZ3 (L130, L349-370, L498) and W1_D lines, the IZ1F line, the claims and the branch dispute. Most readings and their polarity are faithful. The record is rejected on two MEDIUM defects. First, the Vũ Khúc 多學多能 reading is published without its source restriction (四墓, 卯酉, 巳亥 in Thân/Mệnh, judged by the 三方; IZ3 L350 / W1_D L155). Second, the dispute paragraph does not show the actual conflict: the verse's 嫌卯酉 against the tables' Miếu at Dậu, and W2's 寅午戌 得地 against the tables' 陷 寅午戌. Minor issues: an added 納音 qualifier, an unnamed 殺羊 condition, and an omitted IZ3 L367 annotation.",
+  "provenanceEvidence": "Claude Code session subagent a3fb4d3ad7d7e1b5f (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

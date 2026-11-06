@@ -1,0 +1,131 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:01:47Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview 'gặp sát tinh thì phúc không bền' does not match either source: IZQA_AST L3 says Hỏa + Kỵ xung phá -> 'tuy phú quý bất cửu', while W2 L417 says Kình/Đà/Hỏa/Kỵ -> 中局 (middle grade), not 'không bền'. The later unfavourable section renders both correctly. (Condition aspect scored under conditional_applicability.)",
+          "locator": "sections[0].paragraphs[0]; IZQA_AST:3; W2:417"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chức vị đến hàng thượng thư' for 位至臺輔 understates the rank: 臺輔 denotes the chief-minister / tể phụ level rather than thượng thư.",
+          "locator": "sections[3].paragraphs[1]; IZ3:498"
+        },
+        {
+          "severity": "INFO",
+          "text": "All other statements (element, nam bắc đẩu with dispute, 18 chính diệu, character, Tử Phủ Lộc Quyền, Phủ Tướng Cơ Xương Tham Vũ + Hữu Bật, 中局/下局, ly tông thứ xuất, joint song readings, giáp Mệnh, Mệnh/Thiên Di, Tài/Quan, Khôi Việt, hidden mole, clergy) are supported by cited lines and paraphrased."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Overview generalises conditions beyond the sources: (a) 'gặp sát tinh thì phúc không bền' turns the specific condition 火忌沖破 (Hỏa Tinh + Hóa Kỵ; Hóa Kỵ is not a sát tinh) into any sát tinh, and attaches the 'không bền' outcome that W2 does not give for 羊陀火忌; (b) 'sao cần có chính tinh dẫn dắt' generalises 失君為無用 / 三合宜見君 (the ruler, i.e. Tử Vi, as the content itself says later) to any chính tinh.",
+          "locator": "sections[0].paragraphs[0]; IZQA_AST:3,8; W2:417"
+        },
+        {
+          "severity": "LOW",
+          "text": "'cùng Thiên Khôi, Thiên Việt thì có phúc và thọ' omits the note's locus '三星在命論宮' (the three stars in Mệnh). Also 'phúc dồi dào cả đời' at Mệnh/Thiên Di omits '三方次之'.",
+          "locator": "sections[3].paragraphs[1-2]; IZ3:500,505"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'惡賤遭鉗髡' is rendered 'thấp hèn, chịu hình như tù tội'; the 惡 (wicked/bad) element is dropped, slightly softening a morality reading.",
+          "locator": "sections[2].paragraphs[0]; IZQA_AST:9"
+        },
+        {
+          "severity": "LOW",
+          "text": "'遭刑盜' is rendered as 'chịu hình vì trộm cướp' (the native is a robber); the phrase can also be read as meeting punishment or robbery. The ambiguity is not noted.",
+          "locator": "sections[2].paragraphs[0]; IZ3:503"
+        },
+        {
+          "severity": "LOW",
+          "text": "Favourable '旺地封贈' (honours conferred in a vượng position, IZQA_AST L3) is omitted.",
+          "locator": "IZQA_AST:3"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural; classical terms (ly tông, con dòng thứ, giáp Mệnh, y lộc, cách trung bình/thấp) are kept. The 臺輔 rank rendering is noted under source_fidelity."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The record excludes the W2 male-native, female-native and hạn verses (W2 L418-426) and the palace-specific lines, which carry severe readings for this star (e.g. 'nếu không thương tàn thì chết yểu' under Liêm/Phá/Cự xung, 'thọ không dài' with Thất Sát/Phá Quân for women, 'tài phá nhân vong' in hạn). The limitations section does not tell the reader that sex-specific and hạn readings exist and are out of scope, so these longevity/injury readings are silently absent (OD-INTERP-02 'never hide').",
+          "locator": "sections[5]; claims.excludedScopes; W2:418-426"
+        },
+        {
+          "severity": "LOW",
+          "text": "Undisclosed witness variance: in the 左右同宮 note W1_E L170 has an extra '十[?]月生者未安命' absent from IZ3 L501, and W1_E L175 reads 財宮 where IZ3 L504 reads 財官. Neither is listed as a dispute.",
+          "locator": "IZ3:501,504; W1_E:170,175"
+        },
+        {
+          "severity": "INFO",
+          "text": "The two listed disputes (dipper; birth months in giáp Mệnh note) are shown neutrally and left unresolved."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Trong thực hành Việt Nam, sao thuộc nhóm Lục cát' is asserted without any cited source; the bundle admits it is not in any cited text (groupAttested false, confidence LOW). A claim beyond the sources needs either a cited Vietnamese-practice source or removal.",
+          "locator": "sections[0].paragraphs[0]; claims.classification"
+        },
+        {
+          "severity": "LOW",
+          "text": "Parenthetical '(thường hiểu là Kình Dương, Liêm Trinh, chưa xác nhận)' for 刑囚 is an uncited interpretive gloss, though hedged.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'một bản khác ghi gặp Kình, Đà, Hỏa, Kỵ...' presents W2 L417 as a different edition, but W2 and IZQA_AST share sourceId ziwei-quanshu-iztro-transcription (different passages of the same text). Should read as another passage, not another edition.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Neither the public content nor claims.gaps records that source authentication and rights are unresolved (the citations' sourceDefinition blocks also omit these fields). Nothing is claimed as resolved.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the Tả Phù record against the cited W2, IZQA_AST, IZ3, IZ1F, W1_D/E/H/K lines. Most readings, including the unfavourable ly tông, second-marriage, punishment and lower-grade readings, are faithful and well attributed, and the two recorded disputes are neutral. Rejected because the overview generalises conditions (Hỏa+Kỵ to any sát tinh with an unsupported 'không bền' outcome; Tử Vi to any chính tinh), the 'Lục cát' group is asserted without a cited source, and the excluded sex-specific and hạn verses carrying severe longevity/injury readings are not disclosed in limitations. Minor: 臺輔 rendering, dropped 惡, 'một bản khác' misattribution, undisclosed witness variants.",
+  "provenanceEvidence": "Claude Code session subagent a7ed3ae76aa8ca112 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

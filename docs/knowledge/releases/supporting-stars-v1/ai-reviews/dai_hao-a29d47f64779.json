@@ -1,0 +1,96 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dai_hao",
+  "reviewedDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Q-HAO:103 '大小耗屬火小耗錢財大耗退祖' supports: both Hao are Hỏa, and Đại Hao specifically 退祖. The Tiểu Hao clause (小耗錢財) is correctly not attributed to Đại Hao. The T1-BAC placement citation only supports the remark that a placement rule is recorded separately.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gloss of 退祖 as 'sự suy giảm cơ nghiệp tổ tiên' selects one reading (decline of the ancestral estate); the term can also be read as leaving/separating from the ancestral home (ly tổ). The source term is kept alongside the gloss, so the meaning is not lost, but the gloss is narrower than the term.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The table line states no palace, sex, brightness or co-star condition; none is invented and the placement rule is not used as an interpretive condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable 退祖 reading is preserved as hung. The caveat that the short line does not quantify losses is a scope limit, not a softening; the content also declines to amplify it into poverty or total loss. No favourable reading is invented.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Public Vietnamese text mixes English ('review editorial'), and 'Câu bảng được giữ' is stiff. Meaning is still clear.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes; gaps (unauthenticated edition, rights unresolved, no temporal/combination meaning) are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the source and no certain prediction; content explicitly refuses to turn the reading into a definite event or chart-wide conclusion."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public limitations paragraph states '... quyền sử dụng và review editorial vẫn chưa hoàn tất.' This publicContent is the exact text that would be published if this review approves it, and publication under b3-release-policy/3 requires a passed AI editorial verification. The released record would therefore assert to readers that editorial review is incomplete, which would be a false provenance/status statement. The rights clause is correct; the editorial-review clause must be removed or reworded (e.g. state that rights and source authentication remain unresolved) before approval.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to the Toàn Thư transcription (QING_QUANSHU family) is correct, and authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Checked all publicContent and facts against Q-HAO:103 and T1-BAC:1-12. The element (Hỏa), the separation from Tiểu Hao's 錢財 clause, the unfavourable 退祖 theme and the absence of invented conditions are all faithful, with polarity preserved and no certain prediction. Rejected on one concrete defect: the public limitations text says editorial review is not complete, a statement that would be false the moment the record is published under release policy 3. LOW notes cover the narrow gloss of 退祖 and English code-mixing.",
+  "provenanceEvidence": "Claude Code session subagent a93f0b147861bf5bf (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_khong",
+  "reviewedDigest": "cb79a96ddb0a64224d34f54f36ed7f3e3fb61116ad9d2bbe687cb36370c748bd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:18:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Core readings match W2 L506 (空亡之神, 性惡作事虛空, 不行正道, 成敗多端不聚財, 退祖榮昌, 空多不吉, 斷橋, 有吉禍輕, 四殺加少者平常/多者下賤), IZ3 L532/W1_H L18 (劫空夾命為敗局, 夾忌亦兇/尤凶 孤貧刑傷/刑尅), IZ3 L535 (劫空臨財福之鄉生來貧賤), IZ1F L20 and IZ3 L252; nothing is invented or copied at length.",
+          "locator": "sections[0..3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditions p1 says 'Cùng Địa Kiếp ở Tài Bạch hoặc Phúc Đức' (both stars together), while the unfavourable section says 'Kiếp, Không ở Tài Bạch hoặc Phúc Đức' and the claim reads Kiếp/Không; IZ3 L535 劫空臨財福之鄉 does not settle whether both are required. The two wordings differ slightly for the reader.",
+          "locator": "sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Renunciation verse kept conditional on 命坐地空 and the Tử Vi Mão/Dậu + Kiếp/Không + Tứ sát combination (IZ3 L252) is kept intact.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "退祖榮昌 is printed under 'Ý nghĩa cát' while the structured theme prosper_after_leaving_ancestry carries polarity neutral; the reading is favourable-with-a-kin-cost, so either placement is defensible, but text and fact tag differ.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The four-malefics blessing clause (W2 L509) is correctly not used as a favourable reading and is shown as a variant; heavy unfavourable readings (cách bại, cô độc, nghèo khó, hình thương, sinh ra nghèo hèn) are kept at full strength.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural reader-facing Vietnamese with classical terms kept (thần không vong, cầu gãy, Tứ sát, cách bại). 'mới có bản chép bằng máy' is a plain provenance disclosure, not engineering jargon.",
+          "locator": "sections[5]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 半天折翅 dispute (IZ3 L534 vs WS1X L40) is linked in claims to theme emptiness_spirit_broken_bridge, so the fact tag 'Thần không vong, cầu gãy' shows disputed=true although 斷橋/空亡之神 in W2 L506 are not contested; the dispute concerns a different image (cánh gãy). Public dispute text itself is accurate.",
+          "locator": "publicContent.facts.themes[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Three disputes (地空 vs 空鄉 opening line; 四殺 vs 文曲 second couplet; 劫空 vs 天空 for 半天折翅) are shown neutrally without choosing a side; element and 天空/地空 identity gaps acknowledged.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicit disclaimers: not a reading for any individual; no conclusion about religious path, wealth or longevity from one star. Excluded period/gender verses (including 壽命入泉鄉, 綠珠墜樓) are named, not hidden, and not applied.",
+          "locator": "sections[5].paragraphs[0..1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Qing/Ming attribution is correct; Ming AI-only witnesses are labelled; collation against woodblock originals and rights are stated as not established.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent, facts, claims, three disputes and 21 cited line sets for Địa Không against rubric b3-ai-editorial-rubric/1. Every reading traces to W2 L506/L509, IZ3 L252/L532/L535, W1_H, IZ1F L20 and the cited variants; conditions and unfavourable strength are preserved, the four-malefics blessing variant is correctly withheld, excluded heavy verses are disclosed, and rights/authentication stay unresolved. Only LOW structural mismatches remain (both-stars wording in one sentence, neutral-vs-favourable tag for 退祖榮昌, disputed flag on the broken-bridge theme). Approved.",
+  "provenanceEvidence": "Claude Code session subagent a735f1155ebbc8f92 (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

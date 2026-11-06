@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hi_than",
+  "reviewedDigest": "736a2b439466ccf1ad18db8312a10fc6ee981f84fb69d9b24925165fa0f117cf",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:34Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The overview states 'Nguồn tên hiện đại ghi Hỷ Thần'. None of the cited modern name sources contains the Vietnamese form Hỷ Thần: M-ZH:79-90 has only xishen: '喜神' and M-TIANXI:36 has only tianxi: '天喜'. The only cited line spelling 'Hỷ Thần' is the Tân Biên placement span LR2-BAC:11, which is not a modern name source (family T1_TANBIEN, retained working edition). The statement is therefore unsupported by the cited lines and attributes the spelling to the wrong source.",
+          "locator": "sections[0].paragraphs[0]; M-ZH:79-90; LR2-BAC:11"
+        },
+        {
+          "severity": "INFO",
+          "text": "Q-hi_than:107 reads 喜神屬火主喜氣; Hỏa and chủ hỷ khí are rendered faithfully. The 天喜 distinction is supported by M-TIANXI:36 and M-ZH:86 being separate keys.",
+          "locator": "Q-hi_than:107-107"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No palace, sex, brightness or co-star condition in the source; none invented; placement kept separate from interpretation.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable 主喜氣 kept without amplification; explicitly not expanded into marriage, childbirth or a specific event; the unfavourable section notes absence of evidence is not proof of a purely favourable star.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The record uses 'Hỉ Thần' as its name and 'hỷ khí' in the same sentence; hỉ/hỷ are orthographic variants of 喜, acceptable, but the mixed spelling within one paragraph is slightly inconsistent.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes recorded; the 天喜/喜神 name confusion is disclosed; gaps on authentication, rights and review are acknowledged.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No interpretive claim beyond the source and no certain prediction (marriage/fertility explicitly not inferred). The unsupported attribution of the spelling is a sourcing defect recorded under source_fidelity and provenance.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Attribution error: the Vietnamese spelling 'Hỷ Thần' is credited to the 'nguồn tên hiện đại' (iztro mapping, witnessKind pinned_software_name_mapping_only), whose cited lines give only Chinese characters; the spelling actually comes from the Tân Biên span. Policy requires statements to be attributed to their source. Rights and authentication are otherwise correctly left UNRESOLVED.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent against Q-hi_than:107 (喜神屬火主喜氣), LR2-BAC:1-12, M-TIANXI:36 and M-ZH:79-90. The interpretive content (Hỏa, chủ hỷ khí, favourable, no invented conditions, no marriage/childbirth extrapolation, distinct from Thiên Hỷ 天喜) is faithful. However the overview claims the modern name source writes 'Hỷ Thần', which none of the cited modern lines supports (they contain only 喜神 / 天喜); the Vietnamese spelling appears only in the Tân Biên span. This misattribution fails source_fidelity and provenance; rejected. Fix by attributing the spelling to Tân Biên or citing a modern Vietnamese locale line that actually contains it.",
+  "provenanceEvidence": "Claude Code session subagent ab7f2a9f9f84c9393 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

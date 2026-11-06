@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "464e002a9f4364cccd605007e1f4be493c38533f63de68bad7041558db4c2b85",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:18:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview asserts the 化氣為忌 'Kỵ' is not the Tứ Hóa Hóa Kỵ; this is an editorial gloss not stated in the cited lines (W2 L89/L467, WS1X L36), though it is hedged ('ở đây hiểu… theo cách hiểu ấy').",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Hy Di block (WS1X L34), W2 L467 block, IZ3 L481-482, IZ1F L17 and the 羊陀夾忌 example (IZ3 L476) used for the Tật Ách inference are rendered faithfully.",
+          "locator": "sections[2..3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Spouse-harm condition narrowed and made internally incoherent: conditions p2 says 'Gặp Thái Dương, Thái Âm và sao Kỵ thì nam khắc vợ, nữ khắc chồng; thêm Kỵ thì mắt cũng tổn'. Requiring a Kỵ star for the spouse reading makes the following 'thêm Kỵ' (加忌且損目, W2 L467) redundant, and it contradicts the shared Ngọc Thiềm line in this bundle (WS1X L36: 见日月女克夫，而夫克妇, no Kỵ condition) which the Kình Dương record applies unconditionally. The likely reading of 會日月忌宿 is meeting Sun/Moon (its dreaded lodgings) → spouse harm, with Kỵ added → eye damage. As published, a kin reading is conditioned on a star the sources do not require.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "僧道吉利 is presented in 'Ý nghĩa cát' as a general favourable reading for monks/Taoists; in W2 L467 it follows directly after 若居陷地逢巨殺… 傷殘帶疾 and may be scoped to that configuration (compare 否則為僧道 in the Kình block). The contextual dependency is not noted.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The W2 L467 trait list is said (correctly) to be ambiguous between 入廟-only and general, but in facts only the disfigurement theme is marked conditional; sudden_rise_sudden_ruin_drifting, leaves_ancestral_estate and wavering_no_completion, from the same span, are marked unconditional.",
+          "locator": "publicContent.facts.themes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings (lòng không ngay, lệ thầm, hại vợ khắc con, tàn tật, chết yểu hay hình thương, bệnh lao do tửu sắc) kept at source strength; the favourable note in IZ3 L482 (rời tổ lập nghiệp cũng tốt) and the văn nhân không bền counterweight are both kept.",
+          "locator": "sections[1..3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'mới có bản chép bằng máy, chưa được người đối chiếu' is status wording that will go stale; 'một giấc Nam Kha' in the limitations keeps the classical idiom but a modern reader may not realise it refers to death.",
+          "locator": "sections[4].paragraphs[0], sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element, 助星/浮星 label and Qing vs Ming brightness disputes shown neutrally; the absence of a Qing placement rule and the unrecorded bare-忌 clauses are acknowledged.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, injury, early-death and marriage statements are attributed to the old books with an explicit not-diagnosis/not-prediction disclaimer.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hy Di/Ngọc Thiềm attribution matches WS1X L34/L36; Ming AI-only witnesses labelled; rights and woodblock collation stated as not established.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent, facts, claims, three disputes and all cited lines for Đà La against rubric b3-ai-editorial-rubric/1. Most readings trace faithfully to W2 L89/L467-469, WS1X L34/L36, IZ3 L470-482 and IZ1F L17, with polarity, disputes, disclaimers and unresolved rights handled correctly. However the conditions section conditions the spouse-harm (khắc vợ/khắc chồng) reading on a Kỵ star, which the shared Ngọc Thiềm line WS1X L36 does not require and which makes the next clause 'thêm Kỵ thì mắt cũng tổn' redundant: a MEDIUM conditional-applicability defect on a kin reading. Additional LOW findings: 僧道吉利 shown out of context, inconsistent conditional flags on W2 L467 traits, an uncited gloss that 化忌 is not Hóa Kỵ, and stale-prone status wording. Rejected.",
+  "provenanceEvidence": "Claude Code session subagent a735f1155ebbc8f92 (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

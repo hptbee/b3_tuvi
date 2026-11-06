@@ -1,0 +1,115 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:01:47Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chức vị đến hàng thượng thư' for 位至臺輔 understates the rank (臺輔 = chief-minister / tể phụ level).",
+          "locator": "sections[3].paragraphs[2]; IZ3:498"
+        },
+        {
+          "severity": "INFO",
+          "text": "Core readings are supported: W2 L428 (Thủy, nam bắc đẩu thiện tinh, 入廟 character, 諸宮降福, 居四墓尤佳, Tử Phủ Tướng Xương Khúc 終身福厚, 僅主福薄亦不為兇 with 斑痕暗痣/傷殘帶疾, clergy), IZQA_AST L6 (守身命文墨精通, 紫府吉星同垣 財官雙美 文武雙全, 羊陀火忌 下局), joint IZ3/W1_E notes and the 輔弼 song."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Overview states the character and literary readings unconditionally ('gắn với tính ngay thẳng, khoan dung, thông văn học'), although the source conditions them on 入廟 (W2 L428) and 守身命 (IZQA_AST L6); the facts themselves mark these themes conditional:true. The favourable section keeps the conditions, but the summary paragraph generalises them.",
+          "locator": "sections[0].paragraphs[0]; facts.themes[1-2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'cùng Thiên Khôi, Thiên Việt thì có phúc và thọ' omits the note's locus 三星在命; 'phúc dồi dào cả đời' at Mệnh/Thiên Di omits 三方次之.",
+          "locator": "sections[3].paragraphs[1-2]; IZ3:500,505"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "For Hữu Bật with Thiên Tướng the content keeps 'Sửu, Mùi, Hợi thì không quý' but omits the adjoining unfavourable qualifier '縱貴不久遠' (even if noble, not lasting) and that Mão/Dậu are called 陷宮. Omitting an explicit adverse qualifier weakens the reading.",
+          "locator": "sections[3].paragraphs[2]; IZ3:506"
+        },
+        {
+          "severity": "LOW",
+          "text": "'惡賤遭鉗髡' rendered 'thấp hèn như tù tội' drops 惡; '遭刑盜' rendered 'chịu hình vì trộm cướp' without noting the alternative reading.",
+          "locator": "sections[2].paragraphs[0]; IZQA_AST:9; IZ3:503"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural; 'phúc mỏng, không đến mức xấu' fairly renders 僅主福薄亦不為兇, and 'vết, nốt ruồi, hoặc tàn tật, bệnh tật' renders 斑痕暗痣或傷殘帶疾 without softening."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The severity dispute is framed as an inter-edition conflict ('trong khi một bản khác chỉ nói phúc mỏng'), but W2 L428 and IZQA_AST L6 share sourceId ziwei-quanshu-iztro-transcription: it is an internal inconsistency between two passages of the same text. The dispute is real but misdescribed.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The excluded male, female and hạn verses (W2 L429-434, IZ3 L286) and palace-specific lines include severe readings (e.g. 'đới tật' with Kình Đà Không Kiếp, 'tảo tận gia tư ... gia phá chủ linh đinh' in hạn), yet the limitations do not tell the reader that sex-specific and hạn readings exist and are out of scope (OD-INTERP-02).",
+          "locator": "sections[5]; claims.excludedScopes; W2:429-434"
+        },
+        {
+          "severity": "INFO",
+          "text": "Element (Thủy vs Thổ), dipper and giáp-Mệnh birth-month disputes are listed neutrally and unresolved; the element dispute text does not name the two values, which slightly reduces clarity."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Trong thực hành Việt Nam sao thuộc nhóm Lục cát' is asserted with no cited source (groupAttested false, confidence LOW).",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'(thường hiểu là Kình Dương, Liêm Trinh, chưa xác nhận)' for 刑囚 is an uncited gloss, though hedged. Health readings are correctly framed as traditional belief, not diagnosis."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Neither the public content nor claims.gaps records that source authentication and rights are unresolved (sourceDefinition blocks also omit these fields). Nothing is claimed as resolved. The edition misattribution is scored under disputes_and_gaps.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the Hữu Bật record against the cited W2, IZQA_AST, IZ3, IZ1F and W1 lines. Most readings, including the health-related 傷殘帶疾 and the joint ly tông / two-marriage / punishment readings, are faithful and unsoftened. Rejected because the overview drops the 入廟 and 守身命 conditions, the Thiên Tướng note omits the adverse '縱貴不久遠', the severity dispute is misframed as between editions when both passages are from the same transcription, the excluded sex-specific and hạn verses with severe readings are not disclosed, and the 'Lục cát' group is asserted without a cited source.",
+  "provenanceEvidence": "Claude Code session subagent a7ed3ae76aa8ca112 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

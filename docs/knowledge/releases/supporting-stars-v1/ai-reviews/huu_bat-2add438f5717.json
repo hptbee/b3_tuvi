@@ -1,0 +1,97 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "2add438f5717d36aaa2181b1389bffd06a9d47ff53cd615b61a39f7344001973",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:19:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "有機謀 is rendered \"nhiều mưu kế\"; the source says only \"có mưu kế\".",
+          "locator": "sections[favourable].paragraphs[0]; W2:428"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other readings (入廟厚重清秀耿直, 寬恕好施濟, 居四墓尤佳, 守身命文墨精通, 下局 vs 福薄亦不為兇, 斑痕暗痣傷殘帶疾, 右弼天相 note, joint song clauses) match the cited lines."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"lời chú chỉ luận như vậy khi ba sao ở Mệnh\" adds a restriction not clear in W1_E L176 (三星在命諸宮福壽全美).",
+          "locator": "sections[conditions].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "入廟 for the character reading, 守身命 for letters, 同垣 for 紫府吉星, palace grading for 右弼天相 (丑未亥 / 卯酉陷) are kept."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The milder W2 reading and the harsher Q&A 下局 are both shown; heavy readings (thương tàn, bệnh tật, ly tông, hình phạt, trộm cướp, gông) are not softened; favourable counter-readings (女命 不為下賤, 旺夫益子) are also given."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese with classical terms kept; no English, engineering or stale workflow wording in public text."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public unfavourable section presents the joint 輔弼 song's Phu Thê reading as a reading of Hữu Bật (\"ở Phu Thê thì ắt hai lần kết hôn, hai vợ\", IZQA_AST L9/L11 主人定二婚 / 決定兩妻成), but the cited Phu Thê palace line W2 L595 (左輔右弼諧老, harmony into old age; with Kình/Đà/Hỏa/Linh/Không/Kiếp/Tham/Liêm 宜年長剛強之妻) states the opposite for the same palace. The record keeps the song's palace-specific spouse reading while excluding the palace-specific line as out of scope, and the disputes section does not list this conflict. A kin/marriage reading is thus shown one-sided and a source disagreement is hidden from the reader.",
+          "locator": "sections[unfavourable].paragraphs[0]; sections[disputes].paragraphs[0]; IZQA_AST:9-11 vs W2:595"
+        },
+        {
+          "severity": "INFO",
+          "text": "The five other listed disputes (element 水/土, severity 下局/福薄, dipper, birth months, Tài/Quan vs Tài only) are shown neutrally and marked unresolved."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health marks are stated as traditional belief; no certain personal or medical prediction; nothing beyond the cited lines."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution matches citation families; rights and authentication stated as not established."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of huu_bat against W2, IZQA_AST, IZ3, W1_E, W1_D, W1_K, IZ1F lines and the structured claims. Readings, conditions and the five listed disputes are faithful and neutrally presented. Rejected for one MEDIUM defect: the joint song's Phu Thê \"two marriages\" reading is published while the cited Phu Thê line W2 L595 (左輔右弼諧老) says the opposite, and that source conflict is not disclosed, so a marriage reading is one-sided.",
+  "provenanceEvidence": "Claude Code session subagent ac03a30108a5d347c (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

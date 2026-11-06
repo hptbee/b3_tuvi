@@ -1,0 +1,112 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_xuong",
+  "reviewedDigest": "de320698b4f8a4d515bf12d0c1102b6b34d7d8e180599b9839f8b1f34248d0dd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:19:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview says that in the cited copies \"nhóm cát tinh gồm một tập sao khác\"; the witnesses (IZ3 L539, W1_H L27) list 六夾 auspicious flanking configurations, not a defined cát-tinh group. Imprecise but disclosed as a terminology note, not a reading.",
+          "locator": "sections[overview].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"林泉冷淡\" is rendered literally as \"cảnh rừng suối lạnh lẽo, quạnh quẽ\"; faithful, but the reader is not told it denotes a withdrawn, unrecognised life.",
+          "locator": "sections[unfavourable].paragraphs[0]; IZ1F:12"
+        },
+        {
+          "severity": "INFO",
+          "text": "All other readings checked line by line against W2 L81/L388, WS1X L4, IZ3 L349-370, W1_D L154-179, IZ1F L12: wording, star lists (Kình, Đà, Không, Kiếp as 凶殺), Ming/Qing variants (文武兼備 vs 文正兼備; 餘宮 vs 貪多) are reproduced accurately and paraphrased, not copied at length."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The out-of-scope list says \"ở các cung khác gặp các sát tinh ấy thì nhiều tai họa, bại tổ nghiệp, thân tâm không yên, có hình khắc hoặc phải rời tổ, mang hai họ\", merging palace-specific lines (W2 L678, L780, L806, L836) without naming which palace each applies to. It is explicitly marked as out of scope, so not a published reading.",
+          "locator": "sections[limitations].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: 陷地獨守加殺; 凶殺即羊陀空劫; 寅卯 for Phá Quân with 殺羊沖破; 在命兼化吉者方論 for Sửu/Mùi with Mão/Dậu hour; 吉多方論 for the flank; Vũ Khúc annotation 四墓卯酉巳亥身命 with Qing 科權祿."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable and unfavourable readings keep their strength (hư danh, hình phạt, khoe khoang hư ảo, bôn ba, bệnh tật with 亦能延壽). Heavy excluded readings (yểu, kỹ nữ, tôi tớ, dâm,投河, one-child, hình khắc, two surnames) are named explicitly rather than hidden."
+        },
+        {
+          "severity": "LOW",
+          "text": "The excluded female verse summary omits the clause 偏房猶得主人輕 (W2 L398) and the 投河 line is rendered \"chết đuối\" rather than throwing oneself into a river; neither weakens the overall polarity.",
+          "locator": "sections[limitations].paragraphs[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"vai trò của sao trong Tứ Hóa thuộc phần nghiên cứu Tứ Hóa riêng, chưa ghi ở đây\" and \"phần hỏi đáp riêng ... chưa được đưa vào đây\" lean toward internal workflow phrasing, though they remain intelligible to a reader.",
+          "locator": "sections[limitations].paragraphs[1-2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Classical terms (khoa cử, văn tinh, tam đài, thiên nhan, Vượng địa, Miếu, đắc địa, hãm) are kept; no English or engineering terms in public text."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes section names the verse/table conflict at Dậu and Ngọ and the W2 寅午戌 得地 line, but not that W2 L392 (亥卯未宮利益) also conflicts with the verse 嫌卯酉 at Mão. Partly covered by the statement that stem-conditioned W2 lines are not presented.",
+          "locator": "sections[disputes].paragraphs[0]; W2:392"
+        },
+        {
+          "severity": "INFO",
+          "text": "Gaps (no placement rule, Tứ Hóa deferred, WS1 Q&A not included, Lục cát not attested) are acknowledged; dispute marked unresolved and its effect on hãm/Vượng readings is stated."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Lục cát membership is the only statement beyond the witnesses and is explicitly labelled Vietnamese practice, not attested (claims.groupAttested false). Health/longevity readings are attributed to the old books with a non-prediction disclaimer."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Ming/Qing copies and Tử Vi Đẩu Số Toàn Thư is consistent with the citation families; authentication and rights are stated as not established; no source is claimed authenticated."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence of van_xuong against the cited W2, W1_K, WS1X, IZ3, W1_D, IZ1F lines, plus facts and structured claims. Readings, conditions and Ming/Qing variants are faithful; the verse/table brightness conflict is shown as unresolved; heavy kin, longevity, morality and fertility readings outside scope are named, not hidden. Structured claims and public text agree. Only LOW findings (literal 林泉冷淡, a merged out-of-scope palace list, a Mão conflict not named, mild workflow phrasing). Approved.",
+  "provenanceEvidence": "Claude Code session subagent ac03a30108a5d347c (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

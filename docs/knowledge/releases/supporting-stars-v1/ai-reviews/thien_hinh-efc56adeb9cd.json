@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "efc56adeb9cdb11459fc4d0ae4d936f67513f35163a484184e1834fd95074626",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:17:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "昌曲吉星來湊合 is rendered 'Xương, Khúc và cát tinh cùng hội hợp', which can be read as Xương, Khúc plus other auspicious stars; the line more naturally names Xương, Khúc as the auspicious stars that gather. Minor widening of the co-star set.",
+          "locator": "Q-HINH:5-5; sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other readings (孤刑, 不夭則貧, 父母兄弟不得全, 二限 clause, 入廟則吉, 天喜神 epithet, 寅酉戌卯 brightness, 文星 great undertaking and military command, 為僧為道是孤身, 天哭 illness) are all supported by Q-HINH lines 1-7 and paraphrased without lengthy copying.",
+          "locator": "Q-HINH:1-7"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The conditions paragraph binds 'cha mẹ anh em không vẹn toàn' to 'Thiên Hình thủ mệnh, thân khi không làm tăng, đạo'. In the retained source the monk/Daoist exception governs 定主孤刑，不夭則貧 and is closed by a full stop; 父母兄弟不得全 is a new sentence conditioned only on 天刑守命身. Extending the 不為僧道 exception to the kin reading invents a condition and narrows (weakens) a family reading, contrary to OD-INTERP-02. The unfavourable paragraph's semicolon phrasing carries the same implication.",
+          "locator": "Q-HINH:3-3; sections[3].paragraphs[0]; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other conditions are kept: 入廟 for cát, 寅/酉/戌/卯 with 文星 for great undertaking and command, 天哭 co-arrival for illness; the 二限 clause is disclosed and excluded as temporal.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Polarity of each reading is kept (poem's 未必是兇星 dual framing, adverse 孤刑/夭/貧/kin/illness, favourable temple and literary readings), but the kin-reading scope narrowing recorded under conditional_applicability reduces how widely the adverse family reading applies.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The structured themes (facts.themes adverse_body_life: 'Cô hình, yểu hoặc bần') do not capture the kin reading 父母兄弟不得全 or the 天哭 illness reading that the public text states; no contradiction a reader sees, but the structured record under-represents adverse family and health content.",
+          "locator": "$.publicContent.facts.themes[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Reader-facing text contains editorial-process wording such as 'giữ nguyên điều kiện tăng, đạo' and 'nằm ngoài phạm vi phần luận này, vì phần này không luận vận hạn'; understandable Vietnamese but reads as editorial notes rather than interpretation.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing vs Tân Biên brightness-list difference (Thân vs Tuất) is shown neutrally with no default chosen; 三不子兮 is left uninterpreted; 天喜神 is correctly distinguished from Thiên Hỷ; omitted Tân Biên clauses (military, illness, other adverse) and the unadopted Hỏa element are acknowledged as gaps.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "定然 is explicitly framed as the source's idiom, not a certain prediction; 夭 and illness readings carry a not-for-individual-prediction statement; no scientific or diagnostic framing.",
+          "locator": "sections[1].paragraphs[0]; sections[2].paragraphs[0]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to the Qing transcription and the Hy Di tiên sinh Q&A; Tân Biên observations are labelled as summaries, not original text; collation with the woodblock original and usage rights are stated as not established.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thiên Hình public text, facts, claims and disputes against Q-HINH lines 1-7 and the T1 observation notes. Readings, polarity, brightness dispute, the 天喜神 epithet and rights/authentication status are handled well. However, the record attaches the monk/Daoist exception (不為僧道) to the kin reading 父母兄弟不得全, which the source states as a separate sentence under 守命身 only; this invents a condition and narrows a family reading (MEDIUM, conditional_applicability FAIL). Low-severity notes cover the Xương/Khúc rendering, editorial wording in reader text and themes under-representing kin/illness content. Rejected.",
+  "provenanceEvidence": "Claude Code session subagent aa19dc74f18b580cc (fresh review session of the revised record, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

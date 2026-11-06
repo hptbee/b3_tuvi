@@ -1,0 +1,106 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable section omits the clause 文人有聲名 (literati gain renown) from the same W2 L436 block whose other clauses are all rendered. This is a small favourable omission.",
+          "locator": "W2:436-436; sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text renders 喜紫府相同梁日月及武曲同宮為妙 as 'tốt nhất'. 為妙 means 'is excellent', not a superlative. This is a slight amplification.",
+          "locator": "W2:436-436; sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The overview's comparison with the Vietnamese 'mười bốn chính tinh' is editorial framing, not a source statement. It is acceptable as framing.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "IZ3 L476 / W1_E L138-139 is a note to 羊陀夾忌為敗局 about a Mệnh placed between Kình and Đà (example 安命在申宮). Its clause 若單守祿存無吉星同垣，亦有災殃之兇 concerns that Mệnh. The content gives it as 'Lộc Tồn đứng một mình, trong cung không có cát tinh nào, thì cũng mang tai họa' with no palace and no 羊陀夾忌 context, which generalises it to any palace. The leftover 'cũng' also no longer refers to anything.",
+          "locator": "IZ3:476-476; W1_E:138-139; sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "祿存子午位遷移身命逢之利祿宜 can be parsed two ways: Tý/Ngọ limited to Thiên Di, or Tý/Ngọ applying to Thiên Di, Thân and Mệnh alike. The content silently picks the first parse ('Ở Tí hoặc Ngọ tại cung Thiên Di, hay gặp ở Thân, Mệnh') and does not flag the ambiguity.",
+          "locator": "IZ3:510-510; W1_E:182-182; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The fact label for miser_when_alone reads 'Đơn thủ Mệnh'. The source and the claim say Mệnh or Thân (單守命身).",
+          "locator": "W2:436-436; facts.themes[4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable readings are kept at source strength: the 看財之奴 miser, 棄祖重拜父母 (kin), the 下局 when struck by Không/Kiếp/Hỏa/Linh, and 陷地減福. The Lộc-broken readings (吉也成凶) are also preserved."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "IZ3 reads 在命方可喜 and W1_E reads 在命亦可喜. The content follows 亦 ('ở Mệnh cũng tốt') without noting the variant. The limitations mention only one clause-level variant (重返/重逢).",
+          "locator": "IZ3:509-509; W1_E:181-181; sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The brightness dispute (十二宮中皆入廟 vs 陷地減福) is shown neutrally and marked unresolved. The missing stem→palace placement table, the withdrawn 天祿 alias and the AI-only status of the Ming notes are all disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The disputes paragraph asserts as fact 'Lộc Tồn thực ra chỉ đóng ở tám chi'. No cited line states this. The bundle's own gaps and the public limitations say that no cited witness gives the stem→palace table, so the star's positions are unverified ('vị trí sao chưa được kiểm chứng từ nguồn'). The assertion goes beyond the sources and contradicts the record's own limitation.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The content is paraphrase with no lengthy reproduction. The AI-only Ming readings are labelled as such. No authentication or rights clearance is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every sentence of the Lộc Tồn publicContent and facts against the cited IZ3, W2, W1_E, W1_C, W1_K and W1_G lines, and also checked the claims, excluded scopes, gaps and the brightness dispute. The core readings are faithful and keep both polarities. These are 司爵貴壽, 厚重多衣祿, 諸宮降福消災, the character description, the 看財之奴 miser when alone in Mệnh/Thân, 棄祖重拜父母 with malefics, the 下局 with Không/Kiếp/Hỏa/Linh and 陷地減福. Two defects block approval. First, the record asserts as fact that Lộc Tồn occupies only eight branches, which no cited line supports and which contradicts its own limitation that the star's placement is unverified. Second, the 羊陀夾忌 note about a Mệnh solely guarded by Lộc Tồn is generalised to any palace. There are also minor issues: an undisclosed parse of the Tý/Ngọ Thiên Di line, 'tốt nhất' for 為妙, the omitted 文人有聲名 and a Mệnh-only fact label. Decision: rejected.",
+  "provenanceEvidence": "Claude Code session subagent a7caf7d4840dee141 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

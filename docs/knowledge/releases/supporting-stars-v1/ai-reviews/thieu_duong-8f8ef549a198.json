@@ -1,0 +1,91 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thieu_duong",
+  "reviewedDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations paragraph asserts a placement/identity fact: 'Đây là sao Thiếu Dương trong vòng natal theo chi năm sinh'. The only cited line (D_THIEU_DUONG:1) is the interpretive sentence 'Thiếu Dương gặp Nhật sáng sủa đồng cung: rất rực rỡ tốt đẹp' and says nothing about a ring or about placement by year branch. No placement source is cited in the bundle, so this public statement is not supported by the cited source lines. A placement citation (as done for Đại Hao with T1-BAC) is needed, or the sentence must be removed.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitations mention a 'tiêu đề đôi' and a 'câu Khoa có chủ thể lựa chọn'; these lines are excluded and referenced only by locator, so the descriptions cannot be checked against cited text. They are meta-statements, not applied readings.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both requirements (Nhật sáng sủa and đồng cung) are kept together, not converted to xung chiếu, and the reading is not applied when either is missing.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source intensifier 'rất' is dropped: 'rất rực rỡ tốt đẹp' becomes 'rực rỡ, tốt đẹp'. Polarity is preserved, but the strength is slightly reduced.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Reader-facing Vietnamese uses English/engineering terms ('vòng natal', 'alias', 'màu sao'); 'natal' in particular should be a Vietnamese term.",
+          "locator": "sections[4].paragraphs[0]; sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes; the restriction to the single individually named clause, exclusion of the shared Thiếu Dương–Thiếu Âm core and of the Khoa clause, absent element/classification, and unresolved authentication/rights are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific or certain personal prediction; the explicit refusal to infer a bad outcome when the condition is absent is appropriate. (The uncited placement claim is recorded under source_fidelity.)"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên §3.59; authentication, image verification and rights are stated as not done and remain UNRESOLVED; the retained capture is a single short sentence."
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent and facts against D_THIEU_DUONG:1 (Tân Biên §3.59: 'Thiếu Dương gặp Nhật sáng sủa đồng cung: rất rực rỡ tốt đẹp'). The conditional favourable reading, the requirement that both conditions hold, the absence of any invented unfavourable reading, and the provenance limits are handled correctly. Rejected because the limitations state an uncited placement fact (Thiếu Dương in a ring placed by year branch) that no cited source line in the bundle supports. LOW notes: 'rất' dropped, English terms ('natal', 'alias') in reader text, and excluded-clause descriptions that cannot be checked.",
+  "provenanceEvidence": "Claude Code session subagent a93f0b147861bf5bf (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

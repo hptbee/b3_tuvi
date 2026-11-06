@@ -11,7 +11,7 @@ import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
 // Released stars (supporting editorial release): the committed artifact decides, so a test cannot drift from it.
 const ARTIFACT=JSON.parse(fs.readFileSync(new NodeURL('../../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url),'utf8'));
-const RELEASED=new Set(["thien_y", "kiep_sat"]);
+const RELEASED=new Set(ARTIFACT.stars.filter(s=>s.publication==='released').map(s=>s.starId));
 const committed=starId=>ARTIFACT.stars.find(s=>s.starId===starId);
 let host,url;
 beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;});

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_cai",
+  "reviewedDigest": "3d156d980f8e19194c8ee284c99f4d8d25366e53c5a47cd55cce6cf42cea9136",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Kim (C_HOA:1), the favourable reading (C_HOA:2-3: đẹp đẽ, bên ngoài có vẻ uy nghi, chủ phú quý quyền thế, lợi cầu công danh) and the conditional unfavourable reading (C_HOA:4) are supported by the cited lines."
+        },
+        {
+          "severity": "LOW",
+          "text": "The 'Khác biệt nguồn' section asserts that the source section contains a Mệnh clause with a 'Tấn' token and formation clauses involving Hổ, Long, Phượng. These lines (web parser 1365-1368) are referenced only by locator and their text is not included in the bundle's citations, so the description cannot be verified against cited source lines. It is a meta-statement, not an applied reading.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'bên ngoài có vẻ uy nghi' (outwardly appears dignified) is rendered 'phong thái uy nghi', dropping the 'outward appearance' nuance.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'Gặp Mộc, Riêu hội hợp' condition is kept with tokens and relation intact, the comma connective is left unresolved (not forced to AND/OR), and the adverse reading is not generalised to Hoa Cái's unconditional nature.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The morality reading 'có tính dâm đãng' is kept as hung and named explicitly (dâm đãng), not euphemised; 'gắn với nét dâm đãng' is equivalent in strength. Favourable phú quý/quyền thế/công danh reading kept."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Reader-facing text uses engineering/English vocabulary ('token', 'AND hay OR', 'màu giao diện', 'editorial review').",
+          "locator": "sections[3].paragraphs[0]; sections[5].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unresolved 'Tấn' token is shown neutrally and not silently corrected to Tấu; formation and Mệnh clauses are deferred and disclosed; gaps are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain judgment about an individual; the morality reading is framed as the source's conditional statement."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public limitations paragraph states '... chưa xác định quyền và chưa có editorial review hợp lệ.' This is the exact text that would be published on approval, and publication under b3-release-policy/3 requires a passed AI editorial verification; the released record would then tell readers there is no valid editorial review, which would be a false status statement. The rights and authentication clauses are correct; the editorial-review clause must be removed or reworded before approval.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Tân Biên §3.44 is correct; authentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Checked all publicContent and facts against C_HOA:1-4 (Tân Biên §3.44) and the recorded Tấn-token dispute. Element, favourable reading and the conditional morality reading with Mộc, Riêu hội hợp are faithful, unsoftened and correctly conditioned, and the Tấn uncertainty is handled neutrally. Rejected on one concrete defect: the public limitations text says there is no valid editorial review, which would be false once the record is published under release policy 3. LOW notes: the disputes section describes source lines that are not in the bundle's citations, 'bên ngoài có vẻ' is dropped, and engineering vocabulary appears in reader text.",
+  "provenanceEvidence": "Claude Code session subagent a93f0b147861bf5bf (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
