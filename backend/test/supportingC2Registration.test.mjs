@@ -19,9 +19,9 @@ const ids=['thien_thuong','thien_su'];
 test('C2 registration preserves exact source-ready identities, source revisions and digests',()=>{
  assert.equal(inputs.revisionProblem,null);
  assert.deepEqual(packet.records.slice(0,12),JSON.parse(read(basePath)).records);
- assert.equal(packet.records.length,30);
+ assert.equal(packet.records.length,34);
  assert.deepEqual(packet.records.slice(13,15),addition.records);
- assert.equal(new Set(packet.records.map(r=>r.starId)).size,30);
+ assert.equal(new Set(packet.records.map(r=>r.starId)).size,34);
  assert.equal(packet.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
 });
 
@@ -62,7 +62,7 @@ test('current-content bundles disclose real regression blockers and grant no app
   assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  }
  const a=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(a.stars.length,30);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assert.equal(a.stars.length,34);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 
 test('real HTTP exposes only withheld metadata, never new meaning, source or approval internals',async t=>{
