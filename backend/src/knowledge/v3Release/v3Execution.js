@@ -11,7 +11,8 @@ import {createP2Integration} from '../semantics/interpretationV3/p2Integration.j
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS} from './v3Content.js';
+import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
@@ -67,6 +68,20 @@ function waveRegistry(root){
  return {registries:families.map(f=>f.registry),cells};
 }
 /**
+ * Tài Bạch (non-Menh) batch-1 family. The loader compiles and prepares every unit of the pinned packet and registers them beside the
+ * complete Ref001/legacy corpus, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
+ * each unit is read from its own source unit. Built lazily once per executor so the Ref001 and Menh paths pay nothing.
+ */
+function taiBachRegistry(root){
+ const loaded=loadP2TaiBach(root),cells=new Map();
+ for(const id of TAI_BACH_BATCH1_UNIT_IDS){
+  const row=loaded.inventory.filter(i=>i.unitId===id);
+  if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
+  cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
+ }
+ return {registries:[loaded.registry],cells};
+}
+/**
  * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
  * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
  * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
@@ -75,6 +90,8 @@ function waveRegistry(root){
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
+ // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
+ let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
@@ -84,6 +101,12 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(underDecision&&(!capability||!WAVE_UNIT_IDS.includes(unitId)))return null;
   if(WAVE_UNIT_IDS.includes(unitId)){
    const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],underDecision?{calendarCertainty,capability}:{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(TAI_BACH_BATCH1_UNIT_IDS.includes(unitId)){
+   if(!taiBach)return null;
+   const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

@@ -2,7 +2,7 @@
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson} from '../stars/starContent.js';
 import {compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
@@ -115,7 +115,10 @@ function cohortRecords(read,pin){
 // Existing prepared cohorts, shared with the offline preparation tool. Not a public registration allowlist.
 const PREPARED_PALACE_SOURCES=Object.freeze({
  'p2-palaces-cohort-1':{ids:['P2:thai_am:phu_mau:5','P2:cu_mon:dien_trach:3'],lines:[828,776,768]},
- 'p2-palaces-cohort-2':{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]}
+ 'p2-palaces-cohort-2':{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
+ // Tài Bạch batch 1: its own frozen units packet (not the Ref001 star-specs).
+ 'tai-bach-batch1-cohort':{ids:TAI_BACH_BATCH1_UNIT_IDS,lines:[635,643],
+  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',sha256:'85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
 export const V3_PREPARED_PALACE_REGISTRATION=Object.freeze({
@@ -134,6 +137,23 @@ export function deriveRegisteredPalaceRecords(read){
  return found;
 }
 
+// Tài Bạch batch 1: two co-host units registered together WITHHELD. The complete cohort file and every digest are pinned; sibling
+// or changed text fails closed. Registration grants nothing: each record still needs its own registered AI editorial review.
+export const V3_TAI_BACH_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'tai-bach-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
+ cohortSha256:'fa7579cf64678bd8ec4c7eaf059b0c46640f951a718b7ca79e9b2499bfd02741',
+ contentDigests:Object.freeze({'P2:tu_vi:tai_bach:1':'56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b','P2:thien_phu:tai_bach:1':'c96b5559fedbe486a0531d02b69c9962ca35b3cf0ea55d130ea11dbf36d91b74'})
+});
+export function deriveTaiBachBatch1Records(read){
+ const pin=V3_TAI_BACH_BATCH1_REGISTRATION;
+ if(!equal(TAI_BACH_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_TAI_BACH_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_TAI_BACH_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),TAI_BACH_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_TAI_BACH_RECORD_IDENTITY');
+ return records;
+}
+
 export function derivePreparedPalaceCohort(readRaw,cohort){
  const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
 
@@ -143,12 +163,13 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  const semantic=semanticUnit;
  const selected=config(cohort);
  const c=parseStrictJson(read(selected.dir+'/candidates.authored.json'));
- const packet=parseStrictJson(read(V3_SOURCE_PATHS.units));
+ const unitsPin=selected.units??{path:V3_SOURCE_PATHS.units,sha256:V3_REF001_COHORTS[0].unitsSha256};
+ const packet=parseStrictJson(read(unitsPin.path));
  const source=parseStrictJson(read(V3_SOURCE_PATHS.sourceDescriptor)).sources.J2;
  if(source.path!==sourcePath)fail('SOURCE_SCOPE');
  const context={source,sourceText:read(source.path),p1Conventions:parseStrictJson(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),p2Conventions:parseStrictJson(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json'))};
  if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
- if(c.unitsRef.sha256!==V3_REF001_COHORTS[0].unitsSha256||c.unitsRef.path!=='docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json'||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
+ if(c.unitsRef.sha256!==unitsPin.sha256||c.unitsRef.path!==unitsPin.path||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
  if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
  const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
   'P1-CONVENTIONS':'docs/knowledge/research/v3-domain-rulings-p1/conventions.json',
@@ -242,7 +263,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read)]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }

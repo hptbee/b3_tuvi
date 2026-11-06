@@ -34,7 +34,9 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  // Exactly the committed release is released; every other record is withheld with no decision.
  assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // Thiên Phủ × Tài Bạch :1 carries a recorded rejection (no re-review); every other withheld record has no decision.
+ const REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE';
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.starId===REJECTED?!r.eligible&&r.reasons.length>0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
  assert.ok(record.publicContent.relationNoticeVi.includes('chưa thống nhất'));
@@ -90,6 +92,9 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json'])put(p,read(p));
  const preparedCohort=V3_PREPARED_PALACE_REGISTRATION.cohort;put(preparedCohort,read(preparedCohort));
  for(const ref of JSON.parse(read(preparedCohort)).sources)put(ref.path,read(ref.path));
+ // Tài Bạch batch 1: its own pinned cohort file and units packet.
+ const taiBachCohort='docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json';put(taiBachCohort,read(taiBachCohort));
+ for(const ref of JSON.parse(read(taiBachCohort)).sources)put(ref.path,read(ref.path));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
