@@ -38,10 +38,12 @@ test('proposal cannot expand canonical library, individual meanings or public ru
 });
 
 
+// Windows junctions exercise real reparse-point rejection without requiring file-symlink privilege.
+const linkForFixture=(target,link,directory=false,dangling=false)=>fs.symlinkSync(!dangling&&process.platform==='win32'&&!directory?path.dirname(target):target,link,process.platform==='win32'?'junction':directory?'dir':'file');
 test('handoff regeneration is repeatable and refuses symlink, dangling-link, hardlink and ancestor redirection',t=>{
  const root=copied(t),target=path.join(root,DIR,'handoff.generated.json');writeSupportingPairHandoff(root);const before=fs.readFileSync(target,'utf8');writeSupportingPairHandoff(root);assert.equal(fs.readFileSync(target,'utf8'),before);
- const external=path.join(root,'external.json');fs.writeFileSync(external,'untouched');fs.unlinkSync(target);fs.symlinkSync(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');
- fs.unlinkSync(target);const missing=path.join(root,'must-not-be-created.json');fs.symlinkSync(missing,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.existsSync(missing),false);
+ const external=path.join(root,'external.json');fs.writeFileSync(external,'untouched');fs.unlinkSync(target);linkForFixture(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');
+ fs.unlinkSync(target);const missing=path.join(root,'must-not-be-created.json');linkForFixture(missing,target,false,true);assert.ok(fs.lstatSync(target).isSymbolicLink());assert.equal(fs.existsSync(target),false);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.existsSync(missing),false);
  fs.unlinkSync(target);fs.linkSync(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');fs.unlinkSync(target);
- const dir=path.dirname(target),moved=dir+'-moved';fs.renameSync(dir,moved);fs.symlinkSync(moved,dir);assert.throws(()=>writeSupportingPairHandoff(root));
+ const dir=path.dirname(target),moved=dir+'-moved';fs.renameSync(dir,moved);linkForFixture(moved,dir,true);assert.throws(()=>writeSupportingPairHandoff(root));
 });
