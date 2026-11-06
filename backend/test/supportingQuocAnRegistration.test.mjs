@@ -21,7 +21,7 @@ const record=packet.records.find(r=>r.starId==='quoc_an');
 
 test('one additive canonical record preserves all frozen records and source definitions exactly',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);
- assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh']);
+ assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh','thien_tai','giai_than']);
  assert.deepEqual(packet.records.slice(0,12),frozen.records);
  for(const [key,value] of Object.entries(frozen.sourceFiles))assert.deepEqual(packet.sourceFiles[key],value);
  assert.equal(record.recordId,'supporting-stars-v1.quoc_an');
@@ -58,7 +58,7 @@ test('canonical review bundle has actual current digest, cited text and no regis
  assert.equal(entry.starId,'quoc_an');assert.deepEqual(entry.aiVerification,[]);
  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  const artifact=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(artifact.stars.length,37);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assert.equal(artifact.stars.length,39);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-blessing-1/handoff.json'));
  assert.equal(intake.contentDigest,b.contentDigest);assert.equal(intake.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
 });
@@ -77,7 +77,7 @@ test('canonical reader refuses a source reached through a symlink', {skip:proces
 
 test('actual HTTP with generated private bundle keeps new knowledge withheld and private',async t=>{
  const b=buildBundle('supporting','quoc_an',{root});writeBundle(root,'supporting','quoc_an',b);
- const server=createApp({publicRateLimit:{maxRequests:1000}}).listen(0,'127.0.0.1');
+ const server=createApp({publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
  await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
  t.after(()=>new Promise(resolve=>server.close(resolve)));
  const base=`http://127.0.0.1:${server.address().port}`;
@@ -89,5 +89,5 @@ test('actual HTTP with generated private bundle keeps new knowledge withheld and
  }
  const hidden=await fetch(base+'/.b3/ai-review/supporting/quoc_an.json');assert.equal(hidden.status,404);
  assert.ok(!(await hidden.text()).includes(record.contentDigest));
- for(const id of ['thien_quan','thien_phuc','tam_thai','bat_toa','giai_than'])assert.equal((await fetch(base+'/api/supporting-stars/'+id)).status,404);
+ for(const id of ['thien_quan','thien_phuc','tam_thai','bat_toa'])assert.equal((await fetch(base+'/api/supporting-stars/'+id)).status,404);
 });

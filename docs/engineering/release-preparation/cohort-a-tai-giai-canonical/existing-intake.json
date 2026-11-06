@@ -1,0 +1,69 @@
+{
+  "schema": "b3.cohort-a-existing-review-intake/1",
+  "baseMain": "39fe3770fb117166a75a39c0717f6d70a39b6f7d",
+  "records": [
+    {
+      "starId": "quoc_an",
+      "recordId": "supporting-stars-v1.quoc_an",
+      "contentDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8",
+      "sourceRevision": "200e82dbca002eeec3e9902cd4cba85387cf47758b5a4ae886370833f2aad6e9",
+      "editorialVersion": "supporting-quoc-an.editorial.1",
+      "bundleSha256": "1da473c80ef00ef87ef593508ef66bc813f8239b91434f50388db18900b85abb",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "reviewState": "REVIEW_NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "thien_tru",
+      "recordId": "supporting-stars-v1.thien_tru",
+      "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+      "sourceRevision": "e65b7686eeae7d370fbd8ced79d91b411b679134defb958d56c9acca791df2ae",
+      "editorialVersion": "supporting-tru-tho-proposal.1",
+      "bundleSha256": "f3b21b41cfde0b1642adfc63a46a06633ffdb1e3e08ee55c554dceb8f77d2292",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "reviewState": "REVIEW_NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "starId": "thien_tho",
+      "recordId": "supporting-stars-v1.thien_tho",
+      "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1",
+      "sourceRevision": "8e5b4f09f4fd480ac6159a95c9406e49c21103758385347b5fd2a134f6e4ef97",
+      "editorialVersion": "supporting-tru-tho-proposal.1",
+      "bundleSha256": "b10ce12a72c0d77b754550c088b568c393145a2012a3a77aa446f0cb1c378a67",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "reviewState": "REVIEW_NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ]
+}
