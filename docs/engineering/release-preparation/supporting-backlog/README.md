@@ -7,7 +7,7 @@ The committed artifact and actual runtime both confirm **21 canonical records, a
 | Current inventory disposition | Identities | Concrete next step |
 | --- | ---: | --- |
 | Canonical, withheld | 21 | Eligible exact-current-digest editorial review, with existing source/profile limits |
-| Five-star bounded local drafts | 5 | Inspect existing Hình, Diêu, Đào, Hồng, Hỷ handoff for additive withheld registration |
+| Five-star bounded local drafts | 5 | Hình, Diêu and Hỷ are registration candidates; Đào/Hồng remain source limited in their packet |
 | Cohort C source-ready drafts | 2 | Đường Phù and Hoa Cái stay with existing [PR #398](https://github.com/hptbee/b3_tuvi/pull/398) ownership |
 | Authored, locator only | 3 | Thái Tuế, Quan Phù and Thiếu Âm need exact local captures and span hashes |
 | Authored, remote hash locators | 1 | Thiên Tài needs canonical UTF-8 review spans; cohort A owns continuation |
@@ -39,4 +39,12 @@ On a branch with additive registration, keep this historical main snapshot uncha
 node docs/engineering/release-preparation/supporting-backlog/build.mjs --overlay docs/engineering/release-preparation/supporting-five-canonical/intake.json
 ```
 
-That intake exists on the separate three-star registration branch. The explicit overlay verifies the pinned historical matrix, unchanged catalog identities, all 21 baseline content digests, current composed canonical IDs, exact added IDs and intake content/source/editorial bindings. Both the actual artifact and runtime must still withhold every record. Output distinguishes `baselineCanonical:21` from `branchCanonical:24` when Hình/Diêu/Hỷ are added; it makes no merged-main claim. Overlay mode never rewrites the matrix and does not verify unrelated baseline file hashes against changed branch files. Without additions, `--overlay` alone checks the baseline identities and actual withholding. A publication or revision to an existing baseline digest requires a separate reviewed protocol rather than this additive overlay. The original command remains the strict baseline reconstruction check.
+That example applies only to a branch whose sole additions are Hình/Diêu/Hỷ. After other registrations land, supply every intake needed to cover the union of additions since the historical snapshot:
+
+```sh
+node docs/engineering/release-preparation/supporting-backlog/build.mjs --overlay docs/engineering/release-preparation/supporting-cohort-c-canonical/intake.json --overlay docs/engineering/release-preparation/supporting-five-canonical/intake.json --overlay docs/engineering/release-preparation/supporting-loc-ring-1/intake.json
+```
+
+The explicit overlay verifies the pinned historical matrix, unchanged catalog identities, all 21 baseline content digests by identity, current composed canonical IDs, exact intake-union coverage and intake content/source/editorial bindings. Each intake base SHA must resolve to an actual ancestor of branch HEAD; the cohort C handoff's historical `baseMain` field and its review-state spelling are supported explicitly. Missing, duplicate or stale coverage fails. Both actual artifact and runtime must still withhold every record. Output separates historical `baselineCanonical:21`, local tracking-ref `trackedMain` (including commit and ancestry), and `branchCanonical` (30 for C's two, five-star three and ring four additions). Tracking-ref observations are not a fresh remote fetch or deployment claim. Further additive cohorts require their own additional intake arguments.
+
+Overlay mode never rewrites the matrix and does not verify unrelated baseline file hashes against changed branch files. Added IDs in the report supersede their historical unregistered states for this branch only. The baseline's five-draft category does not make Đào/Hồng source ready; their underlying packet limitations remain authoritative. Without additions, `--overlay` alone checks baseline identities and actual withholding. A publication or revision to an existing baseline digest requires a separate reviewed protocol rather than this additive overlay. The original command remains the strict baseline reconstruction check.
