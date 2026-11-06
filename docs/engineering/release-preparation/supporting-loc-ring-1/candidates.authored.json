@@ -81,6 +81,19 @@
       "editionId": "tan-bien-retypeset-277-cover-1956",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
+    },
+    "MING-AI-THANH-LONG": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 155,
+      "endLine": 155,
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lfSha256": "1ce32f65c58b9dae73498339d44c5a277811d5821d86d43f56110679f05ceee4",
+      "family": "MING_NAJ_AI_TRANSCRIPTION_UNVERIFIED",
+      "witnessKind": "single_pass_ai_visual_transcription_not_reverified",
+      "editionId": "claimed-Ming-NAJ-子060-0001-volume3-crop-K",
+      "locator": "Retained AI transcription L155; claimed 冊1 frame84 R column4; no image reinspection in this batch",
+      "sourceAuthentication": "UNVERIFIED_AI_COMPARISON_ONLY",
+      "rights": "UNRESOLVED"
     }
   },
   "records": [
@@ -485,7 +498,30 @@
         }
       ],
       "conditions": [],
-      "disputedReadings": [],
+      "disputedReadings": [
+        {
+          "key": "element_qing_wood_vs_unverified_ming_water",
+          "affects": [
+            "element"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "Qing retained line says 青龍屬木主喜氣; held single-pass Ming AI transcription says 青龍屬水主喜氣. Keep Qing Mộc; comparison is unverified, not a historically adjudicated variant or authenticated image reading.",
+          "evidence": [
+            {
+              "source": "Q-thanh_long",
+              "startLine": 102,
+              "endLine": 102,
+              "lfSha256": "cfc077bd5ff47c38c5ccd47cdcdbf8c158968d4fe7c5f3dd7a226a68d435a7b5"
+            },
+            {
+              "source": "MING-AI-THANH-LONG",
+              "startLine": 155,
+              "endLine": 155,
+              "lfSha256": "1ce32f65c58b9dae73498339d44c5a277811d5821d86d43f56110679f05ceee4"
+            }
+          ]
+        }
+      ],
       "excludedScopes": [
         {
           "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
@@ -508,7 +544,8 @@
       "gaps": [
         "ORIGINAL_EDITION_UNAUTHENTICATED",
         "RIGHTS_UNRESOLVED",
-        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "UNVERIFIED_MING_AI_ELEMENT_COMPARISON_UNADJUDICATED"
       ],
       "editorial": {
         "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư ghi Thanh Long (青龍) thuộc Mộc, chủ hỷ khí, khí vui mừng (喜氣).",
@@ -518,12 +555,14 @@
         "limitationsVi": [
           "Chỉ biên soạn câu bảng cá biệt; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao.",
-          "Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất."
+          "Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.",
+          "So sánh hành Thủy chỉ dựa vào bản ghi AI một lượt đang lưu, không phải kiểm chứng ảnh hay phán quyết chọn dị bản."
         ],
         "method": "source_visible_bounded_editorial",
         "author": "codex-loc-ring",
         "sourceTextVisibleToAuthor": true,
-        "version": "supporting-loc-ring.1"
+        "version": "supporting-loc-ring.1",
+        "disputesVi": "Bản chép Toàn Thư đang dùng ghi Thanh Long thuộc Mộc (青龍屬木主喜氣). Một bản ghi AI một lượt, tự nhận chép từ bản Minh, được giữ tại dòng 155 lại ghi thuộc Thủy (青龍屬水主喜氣). Bản ghi AI này chưa được kiểm chứng lại với ảnh; chưa thể coi là dị bản lịch sử đã xác thực. Đề xuất giữ Mộc theo câu nguồn Thanh này và đánh dấu hành còn tranh chấp, chờ đối chiếu."
       },
       "status": {
         "source": "SOURCE_LOCATED",

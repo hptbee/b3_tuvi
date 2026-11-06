@@ -9,10 +9,10 @@ export const DIR='docs/engineering/release-preparation/supporting-loc-ring-1';
 export const IDS=Object.freeze(['bac_si','luc_si','thanh_long','tau_thu']);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
-const sourceDefinitions='fc4e417396a6e19e7c760a3989f47e2f2b527d3fe9db9a1b411543aa253d102b';
+const sourceDefinitions='06e1e20d06e76de2fc0a59e1853c8e84f4a36890f8d9665fb298dbe5e31f0e4e';
 const blockedDefinitions='4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945';
 // Immutable, source-scoped claim definitions. Editorial words stay separate and change the content digest.
-const claimDefinitions=Object.freeze({"bac_si": "0438cce8cee12eb6659f28834cfdaa2e18df67afe2c6e4c6e726d272859146b4", "luc_si": "987f63dae3502c5c9927f028ac37538858610638005eb38ca61707bbe1c34888", "thanh_long": "b18ecab5db43e7730a0a54828cd74b86943563684245b91975e051acd3b250c8", "tau_thu": "01868f284cf6be9a7a0d6ed01a3e6580242d36242555e515610dba3d8ef3b4eb"});
+const claimDefinitions=Object.freeze({"bac_si": "0438cce8cee12eb6659f28834cfdaa2e18df67afe2c6e4c6e726d272859146b4", "luc_si": "987f63dae3502c5c9927f028ac37538858610638005eb38ca61707bbe1c34888", "thanh_long": "57d6828069b72386c388b8140703a77752304972acd8f527056664418dd964bd", "tau_thu": "01868f284cf6be9a7a0d6ed01a3e6580242d36242555e515610dba3d8ef3b4eb"});
 const digest=v=>sha256Hex(canonicalJson(v));
 export function prepareSupportingLocRing(input=parseStrictJson(read(DIR+'/candidates.authored.json')),reader=read){
  const fail=s=>{throw Error('SUPPORTING_LOC_RING_'+s);};
@@ -36,7 +36,7 @@ export function prepareSupportingLocRing(input=parseStrictJson(read(DIR+'/candid
   const {editorial,...claims}=r;
   if(digest(claims)!==claimDefinitions[r.starId])fail('CLAIM_DEFINITION');
   visit(claims);
-  const allowed=['overviewVi','favourableVi','unfavourableVi','conditionsVi','limitationsVi','method','author','sourceTextVisibleToAuthor','version'];
+  const allowed=['overviewVi','favourableVi','unfavourableVi','conditionsVi','limitationsVi','method','author','sourceTextVisibleToAuthor','version',...(r.starId==='thanh_long'?['disputesVi']:[])];
   if(canonicalJson(Object.keys(editorial).sort())!==canonicalJson(allowed.sort())||editorial.method!=='source_visible_bounded_editorial'||editorial.author!=='codex-loc-ring'||editorial.sourceTextVisibleToAuthor!==true||editorial.version!=='supporting-loc-ring.1')fail('EDITORIAL_IDENTITY');
   const content=buildSupportingPublicContent(r);
   if(supportingPublicContentProblems(content).length)fail('CONTENT');

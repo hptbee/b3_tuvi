@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DIR,IDS,prepareSupportingLocRing} from './prepare-supporting-loc-ring.mjs';
 import {resolveStar} from '../../backend/src/engine/starCatalog.js';
-import {CANONICAL_SUPPORTING_STAR_IDS} from '../../backend/src/knowledge/stars/supportingStarContent.js';
+import {buildSupportingPublicContent,CANONICAL_SUPPORTING_STAR_IDS} from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import {defaultSupportingStarRelease} from '../../backend/src/knowledge/stars/supportingStarRelease.js';
 const text=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const input=JSON.parse(text(DIR+'/candidates.authored.json'));
@@ -41,4 +41,13 @@ test('editorial revision changes content digest without promoting private source
  assert.equal(after.newCanonicalRecords+after.newEditorialApprovals+after.newReleased,0);
  p.publicationIdentity='supporting-stars-v1.bac_si';assert.throws(()=>prepareSupportingLocRing(p),/IDENTITY/);
  p.publicationIdentity=null;p.records[0].editorial.overviewVi='Bạn chắc chắn sẽ chết sớm.';assert.throws(()=>prepareSupportingLocRing(p),/REGRESSION/);
+});
+
+test('held unverified Ming AI comparison makes Thanh Long element visibly disputed without overwriting Qing Moc',()=>{
+ const r=input.records[2],s=input.sources['MING-AI-THANH-LONG'];
+ assert.equal(text(s.path).split('\n')[154],'4 青龍屬水主喜氣　大小耗屬火小耗錢財大耗退祖');
+ assert.equal(s.sourceAuthentication,'UNVERIFIED_AI_COMPARISON_ONLY');
+ const content=buildSupportingPublicContent(r);assert.deepEqual(content.facts.attributes.element,{valuesVi:['Mộc'],disputed:true});
+ assert.ok(content.sections.some(s=>s.key==='disputes'&&s.paragraphs.some(t=>t.includes('Thủy')&&t.includes('chưa được kiểm chứng lại với ảnh'))));
+ for(const mutate of [p=>p.records[2].disputedReadings=[],p=>p.records[2].disputedReadings[0].affects=[],p=>p.records[2].attributes.element.values=['Thủy'],p=>p.sources['MING-AI-THANH-LONG'].sourceAuthentication='AUTHENTICATED']){const p=structuredClone(input);mutate(p);assert.throws(()=>prepareSupportingLocRing(p),/CLAIM_DEFINITION|SOURCE_DEFINITION/);}
 });
