@@ -179,16 +179,18 @@ flowchart LR
 
 ## 5. Owner decisions this roadmap needs
 
+**Status 2026-11-06:** **D-8a is adopted** (#391, `docs/planning/adoption/M3-D8A.adoption.json`, statements S1 + S2) and released the Tham Lang, Thiên Lương and Thất Sát Mệnh readings (#397). D-1, D-2, D-3, D-4, D-5, D-6, D-7 and D-8 REG remain open. See [CURRENT_STATUS](CURRENT_STATUS.md).
+
 These are the unresolved domain questions. They are kept separate from the confirmed mistakes in audit §2.
 
 | Id | Decision | Blocks | Evidence |
 | --- | --- | --- | --- |
-| **D-1** | Which brightness profile (if any) is approved for interpretation: T1, 全書/WQC, or school-selectable | P2 brightness-keyed units (e.g. Reference Chart 001 #4, #5, #11, #12) | Q-BR-01; A-30 |
+| **D-1** | Which brightness profile (if any) is approved for interpretation: T1, 全書/WQC, or school-selectable | P2 brightness-keyed units (e.g. Reference Chart 001 #4, #5, #11, #12) | Q-BR-01; A-30. **Status 2026-11-06: still open.** The source-grounded 168-cell matrix and the AI decision proposal (source-bound brightness, not adopted) are in [v3-d1-d6-brightness-authority](../knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md) (#285). |
 | **D-2** | How formation definition conflicts are ruled (source definition, runtime rule, or both as variants) | P3 | A-33, A-47 |
 | **D-3** | Tứ Hóa table per school (Canh, Tân, Nhâm variants) | Hóa-keyed units | A-31; DSP-01 |
 | **D-4** | Whether B3 adopts any source-stated synthesis method (reading order, natal vs hạn precedence) or stays with evidence dossiers only | P4/P5 verdicts | A-42 |
 | **D-5** | Whether, and under which school, vô chính diệu palaces borrow stars | P4 for VCD palaces | A-43 |
-| **D-6** | Whether to display unsourced engine facts (Hóa / Xương / Khúc brightness) | P6 | A-02 |
+| **D-6** | Whether to display unsourced engine facts (Hóa / Xương / Khúc brightness) | P6 | A-02. **Status 2026-11-06: still open**; proposed together with D-1 (hide the eight unsourced rows, label the 14 majors "theo Tân Biên"). |
 | **D-7** | Classical-only, or named modern temporal profiles | P7 | A-44 |
 | **D-8** | Whether the project coding conventions stay disclosed conventions, or are replaced by owner rulings. They are: the ML-1 quorum (DSP-59); the ML-1b zone (DSP-64 / OQ-ML1); the quorum and list readings (DSP-11, DSP-12); the sex-scoped counter-verse ruling (DSP-58); the reading of 祿 in 權祿 (DSP-65); host presence for bare 加 tails (B3-ADJ-v1-016); SI-1, RD-10, EX-1/2/4, CO-1 | Every result whose decisive conventions include them. In Reference Chart 001: Thiên Phủ/Mệnh -12 and v2-01, Thiên Tướng/Quan Lộc J2:751, Vũ Khúc/Thiên Di J2:691, Thái Âm/Phụ Mẫu J2:828 tail. | A-19; contract §5.2, §7.2 |
 

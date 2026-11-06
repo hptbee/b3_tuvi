@@ -20,7 +20,7 @@ test('mounted HTTP Reference 001 replays the calculation BASELINE and observes r
         assert.notEqual(normalizeStarKnowledge(r, r.starId).status, 'invalid_response');
         if (r.publication.state === 'withheld') assert.equal(Object.hasOwn(r, 'content'), false);
     }
-    assert.equal(result.supporting.stars.length, 12);
+    assert.equal(result.supporting.stars.length, 36);// 12 general records plus the 24 source-bound 2026-11 registrations, all withheld
     for (const r of result.supporting.stars) {
         assert.ok(['released', 'withheld'].includes(r.publication.state));
         if (r.publication.state === 'withheld') assert.equal(Object.hasOwn(r, 'content'), false);

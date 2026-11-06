@@ -119,8 +119,6 @@ const otherCases=[
  ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
  ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
- ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
- ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
  ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
@@ -165,9 +163,16 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(36);expect(committedReleasedCount).toBe(35);
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual(['v3u-'+Buffer.from('P2:thien_phu:tai_bach:1').toString('base64url')]);
+ expect(artifact.candidates).toHaveLength(43);expect(committedReleasedCount).toBe(34);
+ // Withheld: 04a (rights-wording gate), Thien Phu / Tai Bach 1 (rejected) and the seven Quan Loc batch-1 records (no decision).
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual(['M3:menh:thien_dong:04a','P2:thien_phu:tai_bach:1','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')));
 
+});
+it.each([['Hợi Canh',birth(23,2,2000,5,-1)],['male peer',birth(23,2,2000,5,1)]])('Thiên Đồng 04a %s: held by the rights-wording gate, so no Thiên Đồng reading is served',async(label,input)=>{
+ const response=await remote('/api/released-interpretations/v3/chart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input})});
+ expect(response.status).toBe(200);const batch=await response.json();
+ const thienDong=batch.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
+ expect(thienDong.some(r=>r.availability==='released')).toBe(false);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
