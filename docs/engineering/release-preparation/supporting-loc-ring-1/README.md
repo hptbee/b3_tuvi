@@ -33,3 +33,24 @@ Next: independently review each Vietnamese paraphrase against its exact clause, 
 Local results: focused proposal tests **5/5 PASS**, generated handoff check PASS, F01 source/hand/inventory checks PASS, documentation link tests and full link scan PASS (1,404 Markdown files). These are engineering and source-comparative checks; editorial review remains NOT_PERFORMED.
 
 LR01 correction: preserved the held Ming AI element comparison separately from the Qing claim, without promoting it to authenticated evidence or changing the chosen source value. Independent source review and image collation remain pending.
+
+## Additive canonical registration — current branch
+
+The source-only preparation statements above describe the private proposal stage. The canonical branch is stacked after [#399](https://github.com/hptbee/b3_tuvi/pull/399), tested base `81bd0b891c0a0b31bf534488feb52af02e70fcc7` (26 supporting records). It now adds these four exact source cores through the existing fixed-descriptor composer, without changing any of those 26 records, historical decisions or source bytes. Its source keys `LR1-BAC`/`LR1-BAC-ANCHOR` avoid collision with the already registered Đại Hao's source definition. The private handoff remains a non-granting proposal-stage snapshot; canonical identity/revision/digest and bundle hashes are in [intake.json](intake.json).
+
+All four current canonical checks pass integrity/regression; every record remains **WITHHELD / AI_NO_DECISION**, source authentication and rights UNRESOLVED. No registered reviewer was executed. There are 30 supporting records on this cumulative branch, zero released. Main counts must be read independently; unmerged registration is not main coverage.
+
+This is bounded general knowledge, not a complete interpretation of every source tradition. The one-line definitions support only intelligence, authority, joy or phúc/lộc as individually attributed themes; absence of an adverse theme in these excerpts does not establish universal favourable classification. The Thanh Long Mộc/Thủy disagreement remains visible and its unverified Ming comparison does not authorize a different engine default. Natal placement tests use the retained Tân Biên stem anchors, Bác Sĩ co-location and independent sequence order across both sex/direction branches. No new formula, interaction, temporal reading or synthesis is implemented.
+
+Generate each exact current private review bundle using the existing tool:
+
+```sh
+node scripts/release/prepare-ai-review.mjs --library supporting --star bac_si
+node scripts/release/prepare-ai-review.mjs --library supporting --star luc_si
+node scripts/release/prepare-ai-review.mjs --library supporting --star thanh_long
+node scripts/release/prepare-ai-review.mjs --library supporting --star tau_thu
+```
+
+The output is ignored local material. A genuine eligible registered editorial review is still required separately for each digest. Public HTTP and React tests expect only WITHHELD metadata; query flags cannot reveal these drafts.
+
+Independent source/domain review fixed one MEDIUM: the actual Thanh Long source-element variant was omitted initially. Its source pin, disputed element flag and visible source-qualified disclosure are now retained. Independent engineering/security review independently verified all previous record/ledger/artifact entries, empty new decisions, intake hashes, source copying/symlink rejection and withholding; no unresolved HIGH/MEDIUM. Neither review is an editorial release decision. Exact final tests and tested commit are recorded in the PR; no Docker, hosted CI, deployment or browser E2E claim.

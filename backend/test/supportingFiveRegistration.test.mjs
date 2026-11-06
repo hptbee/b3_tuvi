@@ -14,11 +14,11 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['thien_hinh','thien_dieu','thien_hy'];
 const proposal=JSON.parse(read(SUPPORTING_FIVE_CORE.path));
-const before=()=>{const p=structuredClone(packet);p.records=p.records.filter(r=>!ids.includes(r.starId));for(const id of Object.keys(SUPPORTING_FIVE_CORE.sources))delete p.sourceFiles[id];return p;};
+const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,23);for(const id of Object.keys(SUPPORTING_FIVE_CORE.sources))delete p.sourceFiles[id];return p;};
 test('three bounded original cores preserve all23 preceding records byte-equivalently and exclude limited Dao/Hong',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,26);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,30);
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,23))),'29b6cf6d4ab2c966b9b9f857f1bf60898109b859ff6db4714ec970f8f702d403');
- assert.equal(appendPreparedSupportingCohort(before(),read,SUPPORTING_FIVE_CORE),inputs.packet);
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_FIVE_CORE)).records,packet.records.slice(0,26));
  assert.deepEqual(proposal.records.map(r=>r.starId),ids);
  for(const id of ['dao_hoa','hong_loan'])assert.ok(!packet.records.some(r=>r.starId===id));
  const originals=prepareSupportingFive().prepared;
@@ -51,7 +51,7 @@ test('canonical evaluator and current-digest bundles verify integrity but grant 
   assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));assert.deepEqual(row.currentEvaluation,b.currentEvaluation);
   const entry=JSON.parse(inputs.aiLedger).entries.find(r=>r.starId===id);assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.rights,{status:'UNRESOLVED'});assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
  }
- const artifact=deriveSupportingStarRelease(inputs).artifact;assert.equal(artifact.stars.length,26);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ const artifact=deriveSupportingStarRelease(inputs).artifact;assert.equal(artifact.stars.length,30);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 test('real canonical HTTP only serves withheld metadata despite query toggles; private paths and aliases stay unavailable',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;

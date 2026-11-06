@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -59,4 +59,24 @@ export const SUPPORTING_FIVE_CORE = Object.freeze({
     recordPrefix:'proposal.supporting-five-canonical.',
     sources:Object.freeze({"MONTH-HINH-YAO": "docs/knowledge/research/fortune/modern-minor/review-context.txt", "T1-MONTH": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt", "Q-HINH": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt", "Q-YAO": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt", "modern-vi-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-vi-names.txt", "modern-zh-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-zh-names.txt", "t1-hy-joy.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/t1-hy-joy.txt", "T1-OBS": "docs/engineering/release-preparation/supporting-five-knowledge/evidence/t1-observations.txt"})
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources)])]);
+export const SUPPORTING_LOC_RING_1 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-loc-ring-1/candidates.authored.json",
+  "sha256": "62959027364de9373e191f57a894d3fad5992a70e16fbcf79babd778f806f4fc",
+  "ids": [
+    "bac_si",
+    "luc_si",
+    "thanh_long",
+    "tau_thu"
+  ],
+  "recordPrefix": "proposal.supporting-loc-ring.",
+  "sources": {
+    "Q-bac_si": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-luc_si": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-thanh_long": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-tau_thu": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "LR1-BAC": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+    "LR1-BAC-ANCHOR": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac-anchor.txt",
+    "MING-AI-THANH-LONG": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt"
+  }
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources)])]);

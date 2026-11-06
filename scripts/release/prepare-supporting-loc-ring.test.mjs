@@ -15,17 +15,17 @@ test('source-comparative literal table clauses and catalog identities stay separ
  for(const r of input.records){assert.equal(resolveStar(r.nameVi).starId,r.starId);assert.deepEqual(r.aliases,[]);assert.equal(r.themes[0].polarity,'favourable');assert.deepEqual(r.conditions,[]);}
 });
 test('source-comparative natal placement uses independently retained ring and distinct Bac Si anchor',()=>{
- assert.match(text(input.sources['T1-BAC-ANCHOR'].path),/An Lộc Tồn ở cung nào an Bác Sỹ ở cung đó/);
- assert.match(text(input.sources['T1-BAC'].path),/theo hàng Can của năm sinh/);
- assert.match(text(input.sources['T1-BAC'].path),/thứ tự Lực Sỹ,\nThanh Long, Tiểu Hao, Tướng Quân, Tấu Thư/);
+ assert.match(text(input.sources['LR1-BAC-ANCHOR'].path),/An Lộc Tồn ở cung nào an Bác Sỹ ở cung đó/);
+ assert.match(text(input.sources['LR1-BAC'].path),/theo hàng Can của năm sinh/);
+ assert.match(text(input.sources['LR1-BAC'].path),/thứ tự Lực Sỹ,\nThanh Long, Tiểu Hao, Tướng Quân, Tấu Thư/);
  assert.deepEqual(input.records.map(r=>r.placement.ordinal),[0,1,2,5]);
- assert.ok(input.records[0].placement.evidence.some(e=>e.source==='T1-BAC-ANCHOR'));
+ assert.ok(input.records[0].placement.evidence.some(e=>e.source==='LR1-BAC-ANCHOR'));
  assert.ok(!IDS.some(id=>id.startsWith('quan_phu')));
 });
 test('engineering integrity binds exact bytes, line spans, attribution, statuses and source-scoped claims',()=>{
  const h=prepareSupportingLocRing();assert.equal(h.records.length,4);assert.equal(new Set(h.records.map(r=>r.contentDigest)).size,4);
  assert.throws(()=>prepareSupportingLocRing(input,()=> 'changed source'),/SOURCE_PIN/);
- for(const mutate of [p=>p.sources['Q-bac_si'].startLine=99,p=>p.sources['T1-BAC'].sourceAuthentication='AUTHENTICATED',p=>p.sources['T1-BAC-ANCHOR'].path='../../secret',p=>p.sources['Q-thanh_long'].family='INDEPENDENT_SECOND_WITNESS']){
+ for(const mutate of [p=>p.sources['Q-bac_si'].startLine=99,p=>p.sources['LR1-BAC'].sourceAuthentication='AUTHENTICATED',p=>p.sources['LR1-BAC-ANCHOR'].path='../../secret',p=>p.sources['Q-thanh_long'].family='INDEPENDENT_SECOND_WITNESS']){
   const p=structuredClone(input);mutate(p);assert.throws(()=>prepareSupportingLocRing(p),/SOURCE_DEFINITION/);
  }
  for(const mutate of [p=>p.records[0].nameHan='士',p=>p.records[0].placement.ordinal=1,p=>p.records[0].placement.evidence.pop(),p=>p.records[2].attributes.element.values=['Thủy'],p=>p.records[1].themes[0].polarity='neutral',p=>p.records[3].conditions.push({palace:'quan_loc'}),p=>p.records[0].status.publication='RELEASED',p=>p.records[0].status.editorialReview='APPROVED']){
@@ -37,7 +37,7 @@ test('editorial revision changes content digest without promoting private source
  p.records[0].editorial.limitationsVi.push('Cần đối chiếu nguyên bản trước khi phê duyệt.');
  const after=prepareSupportingLocRing(p);assert.notEqual(before.records[0].contentDigest,after.records[0].contentDigest);assert.equal(before.records[0].sourceRevision,after.records[0].sourceRevision);
  for(const r of after.records){assert.equal(r.publicationIdentity,null);assert.equal(r.canonicalRegistration,'NOT_REGISTERED');assert.equal(r.editorialReview,'NOT_PERFORMED');assert.equal(r.publication,'WITHHELD');assert.equal(r.releasePermission,'NONE');assert.equal(r.sourceAuthentication,'UNRESOLVED');assert.equal(r.rights,'UNRESOLVED');}
- for(const id of IDS){assert.ok(!CANONICAL_SUPPORTING_STAR_IDS.includes(id));assert.equal(defaultSupportingStarRelease.entry(id),null);}
+ for(const id of IDS){assert.ok(CANONICAL_SUPPORTING_STAR_IDS.includes(id));const entry=defaultSupportingStarRelease.entry(id);assert.equal(entry.publication.state,'withheld');assert.equal(Object.hasOwn(entry,'content'),false);}
  assert.equal(after.newCanonicalRecords+after.newEditorialApprovals+after.newReleased,0);
  p.publicationIdentity='supporting-stars-v1.bac_si';assert.throws(()=>prepareSupportingLocRing(p),/IDENTITY/);
  p.publicationIdentity=null;p.records[0].editorial.overviewVi='Bạn chắc chắn sẽ chết sớm.';assert.throws(()=>prepareSupportingLocRing(p),/REGRESSION/);

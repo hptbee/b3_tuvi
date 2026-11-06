@@ -58,7 +58,7 @@
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
-    "T1-BAC": {
+    "LR1-BAC": {
       "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
       "startLine": 1,
       "endLine": 12,
@@ -70,7 +70,7 @@
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
     },
-    "T1-BAC-ANCHOR": {
+    "LR1-BAC-ANCHOR": {
       "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac-anchor.txt",
       "startLine": 1,
       "endLine": 2,
@@ -114,13 +114,13 @@
             "lfSha256": "c6c7bf51ed4b62380a5e609d504454b178b3380928ba053ab063750754c0fc2e"
           },
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
           },
           {
-            "source": "T1-BAC-ANCHOR",
+            "source": "LR1-BAC-ANCHOR",
             "startLine": 1,
             "endLine": 2,
             "lfSha256": "1a059cb51399f08685176fc55faf1b1b59c6589c543f4f6c0f242422bdcbe4df"
@@ -174,13 +174,13 @@
         "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
         "evidence": [
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
           },
           {
-            "source": "T1-BAC-ANCHOR",
+            "source": "LR1-BAC-ANCHOR",
             "startLine": 1,
             "endLine": 2,
             "lfSha256": "1a059cb51399f08685176fc55faf1b1b59c6589c543f4f6c0f242422bdcbe4df"
@@ -216,13 +216,13 @@
               "lfSha256": "c6c7bf51ed4b62380a5e609d504454b178b3380928ba053ab063750754c0fc2e"
             },
             {
-              "source": "T1-BAC",
+              "source": "LR1-BAC",
               "startLine": 1,
               "endLine": 12,
               "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
             },
             {
-              "source": "T1-BAC-ANCHOR",
+              "source": "LR1-BAC-ANCHOR",
               "startLine": 1,
               "endLine": 2,
               "lfSha256": "1a059cb51399f08685176fc55faf1b1b59c6589c543f4f6c0f242422bdcbe4df"
@@ -276,7 +276,7 @@
             "lfSha256": "bf01fd5c72039a02fd3a3b739cd9a4a50ff925d11d5defbbf37207af6a06f365"
           },
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -330,7 +330,7 @@
         "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
         "evidence": [
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -366,7 +366,7 @@
               "lfSha256": "bf01fd5c72039a02fd3a3b739cd9a4a50ff925d11d5defbbf37207af6a06f365"
             },
             {
-              "source": "T1-BAC",
+              "source": "LR1-BAC",
               "startLine": 1,
               "endLine": 12,
               "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -420,7 +420,7 @@
             "lfSha256": "cfc077bd5ff47c38c5ccd47cdcdbf8c158968d4fe7c5f3dd7a226a68d435a7b5"
           },
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -474,7 +474,7 @@
         "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
         "evidence": [
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -533,7 +533,7 @@
               "lfSha256": "cfc077bd5ff47c38c5ccd47cdcdbf8c158968d4fe7c5f3dd7a226a68d435a7b5"
             },
             {
-              "source": "T1-BAC",
+              "source": "LR1-BAC",
               "startLine": 1,
               "endLine": 12,
               "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -590,7 +590,7 @@
             "lfSha256": "de9fb0011f6fd66e25332fbcd3fad9ba39b4b748f0e39baa7380a4b186026dd7"
           },
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -644,7 +644,7 @@
         "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
         "evidence": [
           {
-            "source": "T1-BAC",
+            "source": "LR1-BAC",
             "startLine": 1,
             "endLine": 12,
             "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
@@ -680,7 +680,7 @@
               "lfSha256": "de9fb0011f6fd66e25332fbcd3fad9ba39b4b748f0e39baa7380a4b186026dd7"
             },
             {
-              "source": "T1-BAC",
+              "source": "LR1-BAC",
               "startLine": 1,
               "endLine": 12,
               "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
