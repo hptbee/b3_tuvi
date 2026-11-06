@@ -18,8 +18,9 @@ test('committed ledger regenerates exactly and validates', () => {
 });
 
 test('independent recomputation of the headline counts from the raw observation', () => {
-    const { menh, v3, w2f } = pinned();
+    const { menh, v3, w2f, tb } = pinned();
     const verifiedCells = new Set(menh.units.filter((u) => u.closed.verified).map((u) => `${u.palaceId}:${u.starId}`));
+    for (const u of tb.units) if (u.encodeStatus === 'READY' && u.witnesses.some((w) => w.role.startsWith('positive') && w.expected === 'APPLIES') && u.witnesses.some((w) => w.role.startsWith('negative') && w.expected === 'DOES_NOT_APPLY')) verifiedCells.add(`${u.palace}:${u.starId}`);
     assert.equal(menh.units.filter((u) => u.closed.verified).length, 17);
     for(const u of w2f.units)if(u.encodeStatus==='READY'&&u.witnesses.some(w=>w.kind==='ENGINE_CAST'&&w.expected==='APPLIES')&&u.witnesses.some(w=>w.kind==='ENGINE_CAST'&&w.expected==='DOES_NOT_APPLY'))verifiedCells.add(`${u.palace}:${u.starId}`);
     // RELEASED is data-driven from the committed release artifact, recomputed here independently of the builder.
