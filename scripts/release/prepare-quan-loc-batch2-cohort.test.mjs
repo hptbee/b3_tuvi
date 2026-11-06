@@ -53,10 +53,10 @@ test('the successor record replaces the batch-1 record in place under the same i
     assert.equal(records.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[PEER]);
 });
 
-test('registration is withheld and additive: 34 released records byte-identical, nothing reviewed, approved or released', () => {
+test('registration is withheld and additive: 35 released records byte-identical, nothing reviewed, approved or released', () => {
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
-    assert.equal(Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length,34);
+    assert.equal(Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length,35);
     assert.equal(artifact.candidates.find(c=>c.candidateId===TOKEN).publication,'withheld');
     assert.deepEqual(evaluation.records.find(r=>r.starId===TOKEN).reasons,['AI_NO_DECISION']);
     const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===TOKEN);
