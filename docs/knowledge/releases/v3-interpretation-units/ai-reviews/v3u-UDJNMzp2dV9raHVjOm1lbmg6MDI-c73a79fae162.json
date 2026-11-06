@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDI",
+  "reviewedDigest": "c73a79fae162478f406b650fb70ca8a513a004048300f49a04ce73a2a6116318",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:29:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders exactly the encoded clause 武曲性剛果決，心直無毒，形小聲高而量大，有毛發之異 (J2:183, LF line hash 29353035... recomputed and matching). Each element is present: 性剛果決 (cứng rắn, quả quyết), 心直無毒 (lòng ngay thẳng, không độc ác), 形小 (dáng nhỏ), 聲高 (tiếng nói cao), 量大 (độ lượng lớn), 有毛發之異 (tóc và lông có điểm khác thường). Nothing is added. The Hán-Việt quotation is one short sentence, not lengthy copying. The detail text accurately reports the preceding sentence 武曲金，北鬥化財，為財帛主.",
+          "locator": "paragraphs[0]; sourceExplanationVi; J2:183"
+        },
+        {
+          "severity": "LOW",
+          "text": "The source sentence sits in the star-general opening of the Vũ Khúc section and does not itself name Mệnh. The paragraph's 'nghĩa là người có Vũ Khúc ở cung Mệnh' folds the Mệnh placement into the gloss. That is the conventional reading of a star's temperament description (it describes the native whose Mệnh holds the star), and the encoding (star_present menh) and sourceExplanationVi ('phần mô tả tính tình, hình dáng ở đầu mục sao Vũ Khúc') are consistent with it. It is not a fidelity error, but the Mệnh scoping is a reading convention rather than words in the line.",
+          "locator": "paragraphs[0] 'nghĩa là người có Vũ Khúc ở cung Mệnh'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition is and(star_present menh vu_khuc, or(host_stars menh exact [vu_khuc], unresolved formation)). Under the declared servedUnder MDC-D8A/1#D8A-SOLO (adoption record sha256 b00cd033... verified, status ADOPTED, statements S1 and S2), the solo-host branch is MATCH and non-decisive, and a co-hosted Mệnh stays UNRESOLVED. conditionVi states exactly this: Vũ Khúc in Mệnh, and Vũ Khúc the only main star (chính tinh) there; with another main star the text is not given. It correctly uses main-star solitude (chính tinh), not absence of supporting stars, as the contract requires. 'không phân biệt nam nữ' is correct: the clause carries no sex gate. exclusionVi correctly says the clause gives no exclusion and no brightness or Tứ Hóa condition. No condition is invented and none is dropped. Witnesses in the frozen unit (pos_solo Thìn APPLIES; unres_cohost Sửu with Tham Lang UNRESOLVED; two negatives DOES_NOT_APPLY) agree with this reading.",
+          "locator": "conditionVi; exclusionVi; definition.condition; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The clause is a temperament and physique description without a cát/hung verdict word, and NEUTRAL is a defensible valence; the Vietnamese neither softens nor amplifies it. relationNoticeVi discloses every continuation clause of J2:183 at full strength and attached to its own condition: 甲己 福厚; 入廟與昌曲 出將入相, 武職最旺, 文人多學多能; 會貪遇火化吉 上格 and 丙丁庚辛壬癸 中格; 府相梁月祿馬 主貴, 西北 vs 東南; 陷地 巧藝/僧道; 廉破羊忌空劫沖破 下局, 破家敗祖; 女命 入廟權貴 and 陷地值殺 孤單, 刑夫克子, 兼且不正. The adverse readings (hạ cách, phá nhà bại tổ, cô đơn, hình khắc chồng, khắc con, không đoan chính) are stated without euphemism, consistent with Rule E and OD-INTERP-02, and the notice states the served text does not soften or replace them.",
+          "locator": "relationNoticeVi; J2:183"
+        },
+        {
+          "severity": "LOW",
+          "text": "'người sinh năm Giáp, Kỷ được phúc dày nhất' moves 最 from 喜 (most favoured) onto 福厚 (thickest fortune). The source says Giáp/Kỷ births are the most favourable, with thick fortune; the rendering slightly sharpens it into a superlative of fortune. Minor; meaning and polarity are preserved.",
+          "locator": "relationNoticeVi sentence 1 (最喜甲己生人福厚)"
+        },
+        {
+          "severity": "LOW",
+          "text": "The disclosure is limited to the opening prose line J2:183. The rest of the star section (J2:184-189 table rows, J2:190-195 入男命/入女命 verses, including the adverse J2:192 若加耗殺來沖破，任是財多畢竟空 and J2:195 衣祿滔滔終有破，不然壽夭或兇亡) is not mentioned. These are separate verses rather than continuation clauses of this sentence, they are separate units, and the served text is neutral and makes no favourable verdict that those adverse lines would qualify, so this is not a Rule E removal. Whether those adverse Mệnh verses are released for the same selection is outside this bundle.",
+          "locator": "relationNoticeVi scope vs J2:184-195"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'người theo nghề văn học nhiều biết nhiều' for 文人多學多能 is slightly unnatural; 'học nhiều, tài nhiều' or 'đa học đa năng' would read better, and 文人 is closer to 'người làm văn / người có học' than 'người theo nghề văn học'. Meaning is not distorted.",
+          "locator": "relationNoticeVi sentence 1 (文人多學多能)"
+        },
+        {
+          "severity": "INFO",
+          "text": "Classical terms are kept and correctly rendered: nhập miếu, hãm địa, thượng cách, trung cách, hạ cách, xung phá, ra làm tướng vào làm tướng quốc (出將入相), tăng đạo, phá nhà bại tổ, hình khắc chồng, khắc con; 月 = Thái Âm, 羊 = Kình Dương, 忌 = Hóa Kỵ, 空劫 = Địa Không, Địa Kiếp. The Hán-Việt transliteration of the clause is correct. Tone is neutral and natural.",
+          "locator": "paragraphs[0]; relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open SCOPE-1 dispute is disclosed accurately and neutrally: the book does not say whether the general opening covers a co-hosted Mệnh; the text is given only where all recorded readings agree (solo main star); and the caution labels this as the page's presentation rule, not the book's words. No reading is presented as the winner, consistent with MDC-D8A/1 §1 and the gateway 'Served under an owner-adopted decision' amendment (dependency disclosed in condition and caution prose). The cited D-8a contract file still carries its pre-adoption status line (RECOMMENDED_PENDING_OWNER_ADOPTION); the separate pinned adoption record (ADOPTED, S1, S2) supplies the adoption. The mapping from S1/S2 to the key MDC-D8A/1#D8A-SOLO is in the decision spec, which is not in the review directory and was not verified here.",
+          "locator": "conditionVi; cautionVi; sourceExplanationVi; D8A-CONTRACT; D8A-ADOPTION"
+        },
+        {
+          "severity": "INFO",
+          "text": "Source gap acknowledged: sourceDisclosureVi says the transcription has not been compared against the original block print. The contract's own limit (no SCOPE-1 witness line in the Mệnh section; cross-section inference) is not repeated in public text, which is acceptable because the public text makes no SCOPE-1 claim beyond 'sách không nói rõ'.",
+          "locator": "sourceDisclosureVi; D8A-CONTRACT §2"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the paragraph as a traditional description from the classical book, not a certain judgement of a specific person. No scientific, medical, mortality or fertility claim is made. No internal identifier, convention id, decision key, blocker name or editor-directed text appears in any served field.",
+          "locator": "cautionVi; all public fields"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, Vũ Khúc section, opening prose, matching citations J2-182 and J2-183 (line hashes recomputed and matching). sourceAuthentication and rights remain UNRESOLVED in the definition and citations; nothing in the served text claims authentication or cleared rights. No no-reproduction constraint is documented; the quotation is a single short sentence.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves the Vũ Khúc opening temperament clause (J2:183) for Mệnh, only when Vũ Khúc is the sole main star there, under the declared owner-adopted decision MDC-D8A/1#D8A-SOLO. The encoded condition (star_present plus the SCOPE-1 or-node) and the served conditionVi, exclusionVi and cautionVi agree exactly. The decision dependency is disclosed neutrally as a presentation rule without choosing a SCOPE-1 reading. The translation is faithful, the NEUTRAL polarity is preserved, and relationNoticeVi discloses every continuation clause of the same line, including all adverse ones (hạ cách, phá nhà bại tổ, cô đơn, hình khắc chồng, khắc con, không đoan chính), at full strength and attached to their own conditions. There is no internal vocabulary and no certain personal prediction. LOW findings only: the Mệnh scoping in 'nghĩa là' is a reading convention rather than words in the line; 'phúc dày nhất' slightly shifts the superlative of 最喜; 'nhiều biết nhiều' is unnatural for 多學多能; and the disclosure covers line J2:183 only, not the separate table and verse lines J2:184-195 (including adverse J2:192 and J2:195), which are other units. No source authentication or rights clearance is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context; separate from the authoring of the content. Only files inside the review directory were read. sha256 values recomputed and matching MANIFEST.txt: bundle.json 5b5efe9bf718e89adc2abb8128c1622835c5d10868858b58c3eaf3809781ca35; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (J2:182 line 4193046529567b96..., J2:183 line 29353035b3cd1d0a... recomputed); refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. API request ids are not visible to this session."
+}

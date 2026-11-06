@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGFpX2FtOjAy",
+  "reviewedDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:30:15Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The quoted clause matches J2:254 segment 太陰居命面方圓，心性溫和，清秀耿直聰明，花酒文章，博學橫立功名 (clause sha256 recomputed and equal; J2:253, 254, 256 LF line hashes recomputed and equal to the citations). Hán-Việt transliteration is correct (耿直 = cảnh trực, 橫立 = hoạnh lập). The detail field's identity sentence (Thủy, Nam Bắc Đẩu, hóa phú, mẫu tú, thê tinh, điền trạch chủ) matches the head of J2:254 and is presented as star identity, not as an occupancy reading. Only the one clause is quoted; nothing is copied at length.",
+          "locator": "paragraphs[0]; sourceExplanationVi; J2:253-254"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paraphrase adds two small glosses not in the wording: 'đầy đặn' for 方圓 and 'giỏi' before văn chương for 文章. It also renders 橫立功名 as 'lập nên công danh', dropping the nuance of 橫 (sudden or forceful rise). None changes the polarity or the condition; the Hán-Việt quote keeps the original wording visible.",
+          "locator": "paragraphs[0] (nghĩa là ...)"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source states only star (太陰) and palace (居命), with no sex, brightness, Tứ Hóa, stem or co-star condition. The encoding and(star_present menh thai_am, or(host_stars menh [thai_am] exact, unresolved formation)) keeps exactly that and leaves the SCOPE-1 node unresolved on co-hosted charts. Under the declared servedUnder MDC-D8A/1#D8A-SOLO (adoption record sha256 b00cd033... verified; statements S1, S2 ADOPTED by owner), the reading is served only when Thái Âm is the only main star in Mệnh, matching contract point 1 (main-star solitude via host_stars exact, not SOLO-DEF). conditionVi states both conditions, 'không phân biệt nam nữ' is correct (no sex condition in source), and the co-hosted case is stated as not given. exclusionVi correctly says the clause carries no exclusion, brightness or Tứ Hóa condition. No condition is invented or dropped.",
+          "locator": "definition.condition; conditionVi; exclusionVi; servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Served polarity MIXED matches the wording (花酒 beside 清秀耿直聰明 and 橫立功名); 'ham hoa rượu' keeps the unfavourable side without softening. The relation notice discloses every adverse continuation of J2:254 at full strength: 隨娘繼拜 (theo mẹ, con kế, con nuôi), 陷地化吉科權祿反以兇論 (luận là hung), 酒色邪淫，下賤夭折 (tửu sắc tà dâm, hạ tiện, yểu chiết), 傷夫克子，妾妓之流 (hại chồng, khắc con, ... kỹ nữ), and J2:256 孤寡不耐久 (cô quả, không bền lâu). Favourable continuations (合局, 上格, 次之, 合格, 化科權祿吉, 封贈夫人, 出外離祖則吉) are also disclosed, each attached to its own condition, and the notice states the served reading does not soften or replace any of them.",
+          "locator": "publicContent.polarity; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "妾妓之流 is rendered 'thuộc hạng thê thiếp, kỹ nữ'. 妾 is thiếp (concubine, secondary wife); 'thê thiếp' as a compound usually means wives and concubines together, so 'thê' slightly blurs the adverse sense. The juxtaposition with 'kỹ nữ' keeps the low-status reading clear, so the strength is not materially lost; 'hạng hầu thiếp, kỹ nữ' would be more exact.",
+          "locator": "relationNoticeVi (Riêng cho nữ mệnh ...)"
+        },
+        {
+          "severity": "LOW",
+          "text": "最喜 is rendered 'hợp nhất là', which reads unnaturally; 'tốt nhất là' or 'hay nhất là' is more idiomatic. 次之 as 'kém hơn' is acceptable (next in rank). Otherwise the Vietnamese is accurate and natural, and classical terms (hãm địa, hợp cách, thượng cách, Khoa Quyền Lộc, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, cô quả, yểu chiết) are kept.",
+          "locator": "relationNoticeVi (Sách cũng viết ...)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The SCOPE-1 decision dependency is disclosed neutrally: conditionVi says the book does not state whether the reading applies with another main star, cautionVi says the recorded scope readings agree only on solo-host charts and diverge on co-hosted charts, and labels this as a page presentation rule, not the book's words. No scope reading is chosen as winner and no unreleased peer text is quoted. Ambiguous attachments (出外離祖則吉 after the hãm clause; whose grade 入廟 is in 女命會太陽入廟; 若陷地) are kept as written without resolution.",
+          "locator": "conditionVi; cautionVi; sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice covers the whole J2:254 paragraph and the seat table (citing J2:256), but does not mention that the same star section also has male and female verse subsections (J2:259-266), including adverse lines that can concern a solo Thái Âm in Mệnh at a hãm seat (J2:263 陷地惡星中，陀火相逢定困窮; J2:266 克害夫君又夭壽). These are separate verse units, not continuations of the opening clause, and the notice does not claim to be exhaustive, so this is a completeness note rather than a Rule E breach; a one-line mention would close it.",
+          "locator": "relationNoticeVi; J2:259-266"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The sentence 'Theo sách, đây là lời có cả mặt tốt và mặt xấu' attributes the MIXED classification to the book. The book does not classify it; the mixed valence is an editorial reading of the wording (花酒 beside favourable traits). It is defensible as a description of what the wording contains, but Rule D prefers it to be marked as editorial (e.g. 'Lời sách có cả ...').",
+          "locator": "paragraphs[0] (last sentence)"
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi states this is traditional description, not a certain prediction about the person. No medical, mortality or fertility certainty; 'yểu chiết' appears only as reported classical text in the relation notice. No scientific claim.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Toàn Thư, electronic transcription, juan 2, Thái Âm section, opening prose) matches citation J2-254. sourceDisclosureVi says the transcription has not been collated against the original woodblock edition and claims no authentication. All citations carry sourceAuthentication and rights UNRESOLVED and the served text claims neither. No internal ids, unit tokens, file paths, digests or editor-directed text appear in the public fields. Sentence-map hashes were recomputed (compact JSON encoding of each field) and all eight match; publicContent equals the editorial definition (detailVi served as sourceExplanationVi). The contentDigest itself was not recomputed because its derivation method is not given in the bundle.",
+          "locator": "attributionVi; sourceDisclosureVi; sentenceMap; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The served Vietnamese faithfully renders the Thái Âm Mệnh opening clause of Toàn Thư J2:254 with its mixed polarity (花酒 kept as 'ham hoa rượu'). The encoded condition keeps only star and palace, leaves SCOPE-1 unresolved on co-hosted charts, and under the declared owner-adopted decision MDC-D8A/1#D8A-SOLO (adoption record hash verified) is served only when Thái Âm is the sole main star in Mệnh; conditionVi and cautionVi disclose this dependency neutrally as a page rule, not the book's words. The relation notice discloses every continuation clause of J2:254 and the adverse J2:256 seat row at full strength, each with its own condition (body palace, hãm địa with Hóa, Kình Đà Hỏa Linh, birth stems, Mệnh seat, female chart), and states the served reading does not soften or replace them. No internal vocabulary, no certain personal prediction, no authentication or rights claim. LOW findings only: minor paraphrase glosses (đầy đặn, giỏi, loss of 橫 nuance); 妾妓 as 'thê thiếp' slightly imprecise; 'hợp nhất là' for 最喜 unidiomatic; 'Theo sách' attributes the editorial mixed classification to the book; the notice does not mention the star section's male/female verse subsections (J2:259-266), which include adverse hãm-seat lines. None changes condition or polarity of the served reading.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files inside the review directory were read, and sha256 values were recomputed and match MANIFEST.txt: bundle.json b2e49ccc19c6b21d764dc0fe5bf0c69a5439b8be2c60e93196a5a5600cf38359; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 250-275 read; J2:253, 254, 256 line hashes verified); refs/docs__knowledge__research__v3-m3-menh-wave2c-units__SOURCE_EVIDENCE.md 9cc6e0aafcee418ab7915f7b995272e292d970e6cd77ec2460f2fb6f9fcdf8d5; refs/docs__knowledge__research__v3-m3-menh-wave2c-units__wave2c-units.json 477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194 (Thái Âm units and relations queried); refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. API request ids are not visible to this session."
+}
