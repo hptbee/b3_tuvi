@@ -1,6 +1,6 @@
 # Supporting-star backlog: all 79 catalog identities
 
-Current reconciliation: main `3e543071340d287dc005212f98cf69e80dded7ee` includes merged #398/#399/#401/#403/#404, so it has **36 canonical supporting records, zero released**. The immutable matrix below is the preceding `a21bd621` audit snapshot (21). The explicit overlay reconciles its rows with current canonical records and reports historical, tracked-main and working-branch counts separately; do not read the snapshot as a live release count.
+Current reconciliation: main `47e502fa8d5396bc55e036b4bbf71f8c86a1f6d3` includes merged #398/#399/#401/#403/#404, so it has **36 canonical supporting records, zero released**. The immutable matrix below is the preceding `a21bd621` audit snapshot (21). The explicit overlay reconciles its rows with current canonical records and reports historical, tracked-main and working-branch counts separately; do not read the snapshot as a live release count.
 
 Repository snapshot at main `a21bd621` (2026-11-06), with task ownership reservations recorded separately from repository facts. [The machine-readable matrix](matrix.generated.json) enumerates **79 supporting identities** from the actual engine catalog: 99 total minus 14 main stars, four transformations and two markers. It preserves the two different Quan Phù/Quan Phủ IDs. No interpretation, registration, editorial approval or release is added here.
 
@@ -63,7 +63,7 @@ Overlay mode never rewrites the matrix and does not verify unrelated baseline fi
 - [#401](https://github.com/hptbee/b3_tuvi/pull/401), stacked after #399: Bác Sĩ, Lực Sĩ, Thanh Long and Tấu Thư; four bounded individual Qing cores, all WITHHELD. Thanh Long's source Mộc/Thủy dispute is explicit, not resolved through UI color.
 - [#403](https://github.com/hptbee/b3_tuvi/pull/403) merged Phi Liêm, Hỉ Thần, Phục Binh and Bệnh Phù after source/domain and engineering checks. Tướng Quân remains SOURCE_LIMITED (欠合/欠和); Quan Phủ remains BLOCKED_IDENTITY against the T1 final Quan Phù spelling. Neither is automatically substituted or registered.
 
-These four implementation waves are now merged, while publication remains WITHHELD. The subsequent Văn Tinh follow-up is still a branch addition, not merged coverage. Apply every relevant explicit intake to validate a cumulative branch; incomplete coverage, duplicate identities, stale digest/revision, unrelated Git bases and publication promotion fail the inventory check. This read-only index is not a release evaluator or approval channel.
+These four implementation waves are now merged, while publication remains WITHHELD. The subsequent [Văn Tinh follow-up #408](https://github.com/hptbee/b3_tuvi/pull/408) is still a branch addition, not merged coverage. Apply every relevant explicit intake to validate a cumulative branch; incomplete coverage, duplicate identities, stale digest/revision, unrelated Git bases and publication promotion fail the inventory check. This read-only index is not a release evaluator or approval channel.
 
 ## Precise next source closures
 
