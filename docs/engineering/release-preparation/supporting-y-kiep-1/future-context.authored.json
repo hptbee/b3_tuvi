@@ -1,0 +1,31 @@
+{
+  "schema": "b3.supporting-private-source-locators/1",
+  "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "witnessKind": "PRIVATE_PROSE_CONDITION_NOT_EXECUTABLE_RULE",
+  "records": [
+    {
+      "starId": "kiep_sat",
+      "kind": "SOURCE_CONDITIONAL_COMPARISON",
+      "source": "YK1-T1-KIEP",
+      "startLine": 1,
+      "endLine": 4,
+      "lfSha256": "326370f52c0e2d7f746b5303b3ec0213589d529e97abfcfa8ea2ffd496b5b06e",
+      "pdfPage1Based": 46,
+      "parserLines": [
+        1406,
+        1407
+      ],
+      "conditionProse": "Tọa thủ cung Mệnh hay cung Tật Ách",
+      "comparisonTargetNameVi": "Địa Kiếp",
+      "comparisonProse": "có đặc tính như Địa Kiếp, thường gọi là Địa Kiếp thứ hai",
+      "alias": false,
+      "classification": "FUTURE_CONTEXT_OPERANDS_UNBOUND",
+      "execution": "NONE",
+      "interpretation": null,
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ]
+}
