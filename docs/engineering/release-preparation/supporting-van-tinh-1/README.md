@@ -30,3 +30,17 @@ Focused tests check exact source bytes, parsed observation coordinates, retained
 Local results: **4/4 focused tests PASS**, generated handoff check PASS, final F01 source/hand-control checks PASS, documentation link tests and full scan PASS. These are engineering/source-comparative checks, not independent editorial approval. Full frozen F01 PASS, runtime CI or browser verification is not claimed for this private preparation-only change.
 
 Next: independent source/domain review of the bounded meaning and reused natal identity binding; any canonical registration and eligible exact-digest editorial verification remain separate serialized work. Source authentication, rights and public permission stay unresolved.
+
+## Canonical follow-up on current main
+
+This source-only proposal stage is followed by an additive registration based on main `3e543071340d287dc005212f98cf69e80dded7ee`. Prior supporting PRs #399/#401/#403/#404 were merged independently; all 36 existing records, source revisions, digests and decisions are preserved. Văn Tinh is the sole addition, remains **WITHHELD / AI_NO_DECISION**, and has an empty editorial decision history. The branch has 37 canonical records and zero released. [Canonical intake](intake.json) supplies the exact identity, digest, source revision, editorial version and review-bundle hash.
+
+Independent source review reopened the remote parsed section and verified both complete individual clauses, source-only Hỏa and the already accepted natal name binding. Independent engineering review verified the unchanged 36 records/ledger/artifact entries, source-path pins, current bundle hash, copied-source reconstruction and symlink rejection. No HIGH/MEDIUM remains. These are engineering/source reviews, not historical source authentication, rights clearance or registered editorial approval.
+
+```sh
+node scripts/release/prepare-ai-review.mjs --library supporting --star van_tinh
+```
+
+No formula, annual capability, alias or public permission is added. The source name's existing birth-year-stem binding is reused rather than reopened as a false identity blocker. The generated private bundle stays ignored; a genuine registered editorial decision on this exact digest is still required.
+
+A test-only compatibility fix accompanies the real HTTP check. Independently tested main fails native synchronous app loading with `ERR_REQUIRE_ASYNC_MODULE`; its backend ESM graph now uses top-level await. A fixed-target native async import helper lets the supporting HTTP/React tests await that graph without transforming backend modules through Vitest. The same HTTP requests, real app, withholding and privacy assertions are preserved. Production/backend behavior is unchanged. Exact final tests, commit and any limits are reported in the PR. Hosted CI, Docker, deployment and browser E2E remain deferred.

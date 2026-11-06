@@ -14,9 +14,9 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileS
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['thien_y','kiep_sat'];
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,34);for(const id of Object.keys(SUPPORTING_Y_KIEP.sources))delete p.sourceFiles[id];return p;};
 test('two complete individual entries append after unchanged34 records; no Han/alias or medical claim is invented',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,36);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,37);
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,34))),'137cf629d94874232cb56a0187bd7711376b3a743e5e9bdb590604f962ca8243');
- assert.equal(appendPreparedSupportingCohort(before(),read,SUPPORTING_Y_KIEP),inputs.packet);
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_Y_KIEP)).records,packet.records.slice(0,36));
  for(const id of ids){const r=packet.records.find(r=>r.starId===id);assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);assert.deepEqual(r.conditions,[]);}
  const k=packet.records.find(r=>r.starId==='kiep_sat');assert.ok(k.themes.every(t=>t.polarity==='unfavourable'));assert.match(k.editorial.unfavourableVi,/sát phạt giết chóc.*đâm chém, mổ cắt, châm chích/);assert.match(k.editorial.conditionsVi,/Mệnh hoặc Tật Ách.*so sánh có điều kiện, không phải bí danh/);
  assert.equal(packet.records.find(r=>r.starId==='thien_y').placement.leapMonthConvention,'UNRESOLVED_SOURCE_SILENT');
