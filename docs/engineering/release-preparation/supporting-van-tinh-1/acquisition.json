@@ -1,0 +1,29 @@
+{
+  "schema": "b3.supporting-source-capture/1",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "observedDate": "2026-11-06",
+  "captureMethod": "PARENT_OBSERVED_WEB_PDF_PARSED_TEXT_LITERAL_LF_NO_TYPO_REPAIR",
+  "parentObservationRef": "turn900251view0",
+  "observer": "root agent observed remote parsed PDF; exact text and parser coordinates transmitted to author",
+  "pdfPages": 277,
+  "parserLines": 9861,
+  "fullPdfBytesRehashed": false,
+  "imageVerification": "NOT_PERFORMED",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "excerpts": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-van-tinh-1/evidence/van-tinh.txt",
+      "captureLfSha256": "8c7811e9e847aac4d962a44e40eecba8456f555d382f6dabfa4cf01bf4285e2a",
+      "pdfPage0Based": 44,
+      "pdfPage1Based": 45,
+      "section": "3.43",
+      "lineMap": [
+        1359,
+        1360,
+        1361
+      ]
+    }
+  ],
+  "notice": "Capture hashes establish retained LF excerpt integrity only. No whole-PDF byte rehash or image/original-edition authentication."
+}

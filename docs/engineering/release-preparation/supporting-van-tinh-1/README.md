@@ -1,0 +1,32 @@
+# Văn Tinh — one private bounded individual proposal
+
+Baseline `0a33cf89`. [One authored record](candidates.authored.json), [capture provenance](acquisition.json), [literal source capture](evidence/van-tinh.txt) and [generated handoff](handoff.generated.json) prepare natal `van_tinh`. The proposal remains **NOT_REGISTERED**, **WITHHELD**, editorial review **NOT_PERFORMED**, with no execution or release permission. No shared registry, ledger, runtime, formula, frontend, release artifact or prior-wave file changes.
+
+## Source identity is already bound for natal placement
+
+The actual catalog resolves Văn Tinh to `van_tinh`. The retained [F01 rules](../../../knowledge/research/v3-f01-final-placement-and-boundary-audit/rules.authored.json) L354–358 explicitly bind that ID to source name **Lưu Niên Văn Tinh**, on the basis that Tân Biên §8.33 uses the **birth-year stem**, with no viewed-year/annual meaning inferred. This exact existing `identityBindings` entry is pinned as research binding evidence, not a new classical witness or a new identity decision. The `VAN_TINH` family already names `N-T1-STEM` as its primary source.
+
+The [retained birth-stem placement passage](../../../knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-stem.txt) L11–15 preserves the original source name, explicit natal stem input and all ten table cells. Its complete LF file and exact span hashes are pinned. Earlier Lưu Hà/Thiên Trù sections are context in the retained file, not new meaning or identity evidence. [F01 source rules](../../../knowledge/research/v3-f01-final-placement-and-boundary-audit/SOURCE_RULES.md) disclose the same correspondence. The word “Lưu Niên” in the heading does not create an annual alias, annual execution capability, viewed-year operand or period interpretation.
+
+## Fresh meaning capture and observation limits
+
+The parent agent opened the [remote Tân Biên PDF](https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf) through parsed view `turn900251view0` and transmitted exact text from **PDF page44 zero based / page45 one based**, **§3.43**, **parser L1359–1361**. The retained three-line LF capture preserves the original heading and both complete source clauses. The acquisition record maps all three lines and pins capture bytes; the preparer independently binds this record to an immutable canonical hash.
+
+This observation reports 277 pages and 9,861 parser lines. The author did not rehash whole-PDF bytes, inspect rendered images or authenticate an original edition. Source/profile authentication and rights remain UNRESOLVED, within the retained `tan-bien-retypeset-277-cover-1956` working-edition scope. The source's Hỏa header alone supplies element. Han characters are not supplied; `nameHan: null`, `aliases: []` remain explicit.
+
+The general source paraphrase stays below45 whitespace words across overview/favourable/unfavourable/conditions, with generic scope/authentication/rights/review limitations separate. All favourable themes are retained. The captured section gives no adverse clause; none is invented. Classification remains unclassified and no palace, brightness, co-star or temporal condition is fabricated. Existing natal identity binding is reused without claiming new permission to execute interpretations.
+
+## Verification and next gate
+
+```sh
+node scripts/release/prepare-supporting-van-tinh.test.mjs
+node scripts/release/prepare-supporting-van-tinh.mjs --check
+npm run docs:links:test
+npm run docs:links
+```
+
+Focused tests check exact source bytes, parsed observation coordinates, retained binding, actual catalog identity, absent Han/aliases, source-only Hỏa, unknown unsupported scope and closed publication state. An independent literal ten-stem fixture checks the existing F01 reference derivation against all ten source cells, without using engine output. Synthetic mutations reject false image/PDF authentication, annual input substitution, invented aliases/Han, altered element/polarity and false editorial promotion. Editorial wording changes the content digest independently of the source revision.
+
+Local results: **4/4 focused tests PASS**, generated handoff check PASS, final F01 source/hand-control checks PASS, documentation link tests and full scan PASS. These are engineering/source-comparative checks, not independent editorial approval. Full frozen F01 PASS, runtime CI or browser verification is not claimed for this private preparation-only change.
+
+Next: independent source/domain review of the bounded meaning and reused natal identity binding; any canonical registration and eligible exact-digest editorial verification remain separate serialized work. Source authentication, rights and public permission stay unresolved.
