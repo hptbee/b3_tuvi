@@ -31,7 +31,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy': 'cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab',
     'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM': '18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b',
     'v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1': 'cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2',
-    'v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ': 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e'
+    'v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ': 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e',
+    'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b',
+    'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.

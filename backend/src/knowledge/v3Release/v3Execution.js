@@ -88,7 +88,8 @@ function taiBachRegistry(root){
  */
 export function createPublishedP2Executor(root){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
- let taiBach;// undefined: not built; null: build failed (fail closed, never retried)
+ // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
+ let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty)=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
@@ -101,7 +102,6 @@ export function createPublishedP2Executor(root){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(TAI_BACH_BATCH1_UNIT_IDS.includes(unitId)){
-   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}}
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
