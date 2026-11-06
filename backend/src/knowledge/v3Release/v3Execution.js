@@ -101,7 +101,7 @@ export function createPublishedP2Executor(root){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(TAI_BACH_BATCH1_UNIT_IDS.includes(unitId)){
-   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;}}
+   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}}
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
