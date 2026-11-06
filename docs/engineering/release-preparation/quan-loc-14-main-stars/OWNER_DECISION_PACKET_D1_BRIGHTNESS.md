@@ -53,3 +53,27 @@ D1-B. It is the only option that does not impose one school's grades on another 
 2. Activate the profile through the existing mechanism, in its own PR.
 3. Re-encode only the affected Quan Lộc units, with real engine witnesses (positive, negative, UNKNOWN).
 4. Fresh independent review of each unit (two independent reviewers for pair units), then registered approval and release only if the gates pass.
+
+## 7. Audit result (2026-11-06, read-only)
+
+Method: read the committed profile files in `backend/src/data/brightness-profiles/` (`w2-iztro-juan2.v1.json` = J2's own grades; `rt-engine-convention` = T1; `wqc-qing-ws2`). Branch index 1..12 = Tý..Hợi (Liêm Trinh 入廟 at 3 and 9 = Dần and Thân, 陷 at 6 and 12 = Tị and Hợi, which fits). No code was run against a chart; this is a table reading only.
+
+**Liêm Trinh (the blocker of `that_sat:quan_loc:2`).** Liêm–Thất Sát can only share a palace at Sửu (2) or Mùi (8). In every profile:
+
+| Profile | Liêm Trinh at Sửu | at Mùi | Opening 廉貞入廟 (J2:744) |
+| --- | --- | --- | --- |
+| W2 / J2 (D1-B) | 利 | 利 | **UNRESOLVED** (`LI_LIYI_OPEN`: 利 is not resolved against 利益; the D-1 adoption draft keeps 利 cells UNRESOLVED) |
+| T1 runtime (D1-C) | Đ (đắc) | Đ | NO_MATCH, so the opening does not fire and the unit can resolve |
+| WQC | 利益 | 利益 | Same open 利益 question |
+
+**Consequence: D1-B does not unblock `that_sat:quan_loc:2` or `liem_trinh:quan_loc:2`.** Both stay UNRESOLVED on every Liêm–Sát chart. Only D1-C (T1) would, and that is the option the AI recommendation rejects. A different route is a separate owner ruling on the reading of 利 (the `LI_LIYI_OPEN` item), which the D-1 draft leaves open.
+
+**Thái Âm (`thai_duong:1`, `thai_am:1`).** Thái Dương–Thái Âm sits at Sửu or Mùi. W2 gives Thái Âm 入 at Sửu (the 陷 clause is NO_MATCH, resolved) and 利 at Mùi (UNRESOLVED). So D1-B resolves the Sửu half only; these units still need CO-1.
+
+**Cells that D1-B leaves UNRESOLVED by themselves** (W2 UNRESOLVED / 閑 overlay), relevant to Quan Lộc hosts: Thiên Phủ at Tý and Ngọ; Thiên Lương at Tị and Hợi; Phá Quân at Tị and Hợi; Tử Vi at Tý, Mão and Dậu; plus every 利 cell and every 閑 overlay cell. 利 occurs for Liêm Trinh at 2, 5, 8, 11, Thiên Đồng at 3, Thiên Cơ at 5 and 11, Vũ Khúc at 4 and 10, Tham Lang at 4 and 10.
+
+## 8. Correction: main has moved (checked 2026-11-06, local `origin/main` 5c30b488; a fetch failed offline)
+
+- This branch is 28 commits behind `origin/main`. Sections 3 and the matrix still say D-8a is open. On main, the owner adopted **D-8a (M3-DFR-D8A/1, statements S1 and S2)** on 2026-11-05 (`docs/planning/adoption/M3-D8A.adoption.json`). I have not read S1/S2 or re-evaluated any Quan Lộc unit under it; treat every "needs D-8a" cell in this packet and the matrix as stale until that is done.
+- D-1 itself is still only a proposal (`M3-D1-D6.adoption.proposed.json`, status not adopted; the draft recommends the W2 same-profile binding, i.e. D1-B in this packet, with the reviewer prerequisite R6 for the W2 profile approval).
+- D-8 (CO-1/EX-1) and D-3 are still `PROPOSED_NOT_ADOPTED` in the files I saw.
