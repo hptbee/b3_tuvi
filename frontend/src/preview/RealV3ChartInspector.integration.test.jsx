@@ -14,7 +14,7 @@ beforeAll(async()=>{
   child=fork(fileURLToPath(new NodeURL('./test/realEvaluatorHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
   host=await new Promise((resolve,reject)=>{child.once('message',resolve);child.once('error',reject);child.once('exit',code=>reject(new Error(`Host exited ${code}`)));});
 },45000);
-afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.disconnect();await exited;}});
 afterEach(()=>{cleanup();vi.unstubAllEnvs();vi.unstubAllGlobals();});
 it('real whole chart → palace → star → back, all119 clauses, both polarities, disputed pair, NO_UNIT and cross-chart isolation',async()=>{
  vi.stubEnv('MODE','internal-preview');vi.stubGlobal('crypto',webcrypto);

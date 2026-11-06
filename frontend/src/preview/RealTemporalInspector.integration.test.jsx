@@ -19,7 +19,7 @@ beforeAll(async()=>{
  child=fork(fileURLToPath(new NodeURL('./test/realEvaluatorHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
  host=await new Promise((resolve,reject)=>{child.once('message',resolve);child.once('error',reject);child.once('exit',code=>reject(Error(`Host exited ${code}`)));});
 },45000);
-afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.disconnect();await exited;}});
 afterEach(()=>{cleanup();vi.useRealTimers();vi.unstubAllEnvs();vi.unstubAllGlobals();});
 const committed=record=>({chart:record.chart,input:record.input});
 const selected=(profile,age='13',date='',requestId=crypto.randomUUID())=>({kind:'temporal',chartId:'temporal-chart',requestId,period:makeTemporalPeriod(profile,age,date)});
