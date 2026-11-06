@@ -529,3 +529,7 @@ Anchor handling extends V3: `evaluateV3Batch` fails a whole batch with `RELATION
 ## Cohort B Đại Hao and proposed Thương correction
 
 `supportingDaiHaoRegistration.test.mjs` reuses the exact #383 bounded source draft as an integrity reference. Wrong/missing payloads, changed source bytes, duplicate identity and collisions are synthetic controls. The proposed Thương wording is not applied and still requires genuine review and support in the existing revision mechanism. Actual HTTP checks canonical withholding; no expert placement golden, new formula, registered editorial verdict or release is inferred. `SupportingCohortB.http.integration.test.jsx` uses the canonical backend and existing React component through real loopback HTTP, without synthetic approvals or a private-preview toggle.
+
+## Supporting Cohort D
+
+`supportingCohortDPlacement.test.mjs` compares actual engine placements against independently source-transcribed natal-ring offsets for ten assigned stars across all year branches, both sexes and first/last month/hour controls. It separately locks catalog Quan Phù/Phủ and star/palace/origin boundaries. `supportingCohortDRegistration.test.mjs` uses the pre-D18-record engineering checksum, exact source captures and synthetic mutation controls; it is not an expert natal golden or editorial verdict. `SupportingCohortD.http.integration.test.jsx` verifies actual canonical HTTP→strict client→React withholding, without synthetic publication approvals.
