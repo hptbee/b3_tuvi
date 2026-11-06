@@ -125,3 +125,26 @@ The id is kept, following the `M3:menh:thien_dong:04a` unit-successor precedent,
 - `P2:thien_tuong:quan_loc:5`: J2:758 右弼陷宮 and the 曲/輔/弼 + 空劫 arms; already self-flagged in its REVIEW_RECORD.
 - `P2:thien_tuong:quan_loc:3` (紫微同權貴): lacks the J2:758 arm that SPECS `CSI-v1-tu_vi-quan_loc-04` carries.
 - `P2:tham_lang:phuc_duc:3` (J2:800): ignores the co-host Tử Vi tail J2:790 and the Phúc Đức supporting-star clauses J2:811-814.
+
+## Final disposition of this session (2026-11-06)
+
+Released through all gates in this work: **none new**. Existing: Thiên Tướng `:5` (Ref001; flagged below). Released count on this branch: 28 (unchanged from main at branch start).
+
+| Unit | State | Reason / evidence |
+| --- | --- | --- |
+| P2:that_sat:quan_loc:2 (r2 successor, digest 6349d685…) | AUTHORED, VERIFIED (14/14 witnesses), WITHHELD, **BLOCKED** | Independent Opus review REJECTED: Liêm Trinh's own opening 廉貞入廟…不耐久 (J2:744) is a brightness leaf under R-GRADE/DSP-54 and runs against 功名顯達 under DSP-28; UNRESOLVED on every Liêm–Sát chart until D-1 (or a recorded domain ruling). The first (exclusion:null) version was withdrawn after CO-1 was shown to reach the supporting-star entries J2:755-763. |
+| P2:liem_trinh:quan_loc:2 (digest 6af9af25…) | AUTHORED, VERIFIED, WITHHELD, review approved by one Opus reviewer but **not recorded** | Pair-atomic with that_sat:2, which is blocked. The two reviewers disagree on whether Liêm Trinh's J2:744 opening is decisive, so the approval is not relied on; revisit with the D-1 / R-GRADE decision. |
+| P2:thai_duong:quan_loc:1 | BLOCKED | Thái Âm's J2:746 陷地 clause under CO-1/R-GRADE (see above). |
+| P2:that_sat:quan_loc:1, liem_trinh:quan_loc:1, thai_am:quan_loc:1, tu_vi:quan_loc:1 | BLOCKED | See batch-1 cohort README. |
+| P2:pha_quan:quan_loc:3 | AUTHORED, not registered, **BLOCKED on R2** | 紫微會三方文職諭 is always met (Tử Vi is always 三方 of Liêm Trinh) and may run against 文人不耐久; needs a recorded domain ruling. R1/R3/R4 encoded or disclosed. |
+
+Per-star: Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Lương, Thất Sát, Phá Quân have **no released Quan Lộc unit** and a precise BLOCKED / SOURCE_LIMITED disposition (analyses by independent reviewers for Vũ Khúc, Thiên Phủ, Thiên Đồng, Thiên Lương, Cự Môn, Phá Quân; batch-1 reviews for the others). Thiên Tướng `:5` is the only released unit.
+
+### Owner decisions that unblock the palace (shared by almost every blocked unit)
+1. D-1 / D-3: brightness profile (and Hóa Kỵ table) — R-GRADE leaves.
+2. D-8 / D-8a: EX-1 tail attachment (end-of-entry / mid-entry, pair vs entry level); B3-ADJ-v1-016.
+3. CO-1: formally adopt (it is retained, not owner-adopted) and fix its scope for supporting-star entries J2:755-763.
+4. DSP-48 / CSI-D-055 (run-together text), DSP-34, DSP-12, reading rulings for 及, 與安身, 加權祿, 紫微會三方 (R2).
+
+### Released units that may need the same audit (not touched)
+`P2:thien_tuong:quan_loc:5` (its own review record already calls exclusion:null a defect), `P2:thien_tuong:quan_loc:3`, `P2:tham_lang:phuc_duc:3`. `M3:menh:thien_dong:04a` has public rights wording in its candidate text (Mệnh session).
