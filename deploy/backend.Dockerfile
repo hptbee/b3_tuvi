@@ -84,6 +84,16 @@ COPY docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/plann
 COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
 
+# Exact adopted-domain and current Tài Bạch runtime inputs.
+COPY docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/
+COPY docs/planning/adoption/M3-D8A.adoption.json /app/docs/planning/adoption/
+COPY docs/planning/M3_DECISION_CONTRACT_D8A.md /app/docs/planning/
+COPY docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/
+COPY docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave2a-units/
+COPY docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/
+COPY docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json /app/docs/knowledge/research/v3-p2-tai-bach-units/
+
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.
 # Startup (connectDB) creates an empty SQLite schema at SQLITE_PATH and exits if it cannot. No mounted
 # route reads or writes it, so a tmpfs /tmp is enough; no persistent volume is needed.
