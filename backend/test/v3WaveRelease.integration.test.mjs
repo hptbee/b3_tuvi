@@ -153,14 +153,15 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; none withheld', () => {
-    assert.equal(artifact.candidates.length, 34);
+test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; only Thien Phu / Tai Bach 1 withheld', () => {
+    assert.equal(artifact.candidates.length, 36);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
-    // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1).
-    assert.equal(V3_COMMITTED_RELEASED.length, 34);
+    // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
+    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld).
+    assert.equal(V3_COMMITTED_RELEASED.length, 35);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
