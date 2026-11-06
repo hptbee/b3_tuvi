@@ -7,9 +7,9 @@ import {render,screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
-const {createApp}=createRequire(import.meta.url)('../../../backend/src/app.js');
+const loadApp=createRequire(import.meta.url)('../../../backend/test/fixtures/loadApp.cjs');
 let server,url;
-beforeAll(async()=>{server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});url=`http://127.0.0.1:${server.address().port}`;});
+beforeAll(async()=>{const {createApp}=await loadApp();server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});url=`http://127.0.0.1:${server.address().port}`;});
 afterAll(async()=>{if(server)await new Promise(resolve=>server.close(resolve));});
 it.each([['bac_si','Bác Sĩ'],['luc_si','Lực Sĩ'],['thanh_long','Thanh Long'],['tau_thu','Tấu Thư']])('keeps canonical %s withheld through real HTTP and React',async(starId,name)=>{
  const responses=[];
