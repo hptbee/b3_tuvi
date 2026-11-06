@@ -33,7 +33,7 @@ test('successor cannot change semantics, peers, unrelated blockers, evidence sha
 test('canonical release serves the revised digest only after a recorded rejection and a fresh independent approval',()=>{
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
- assert.equal(artifact.candidates.length,36);
+ assert.equal(artifact.candidates.length,43);
 
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
  assert.equal(target.publication,'released');

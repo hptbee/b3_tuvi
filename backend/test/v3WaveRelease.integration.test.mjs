@@ -37,24 +37,24 @@ const taUnit = n => `M3:menh:thai_am:${n}`;
 const input = (day, month, year, hour, gender) => ({day, month, year, hour, gender});
 // [input, availability, undetermined, served unit suffixes in artifact order]
 const CASES = Object.freeze([
-    ['04a only', input(17, 11, 1995, 18, -1), 'released', false, ['04a']],
-    ['04a then 07', input(22, 11, 1996, 20, -1), 'released', false, ['04a', '07']],
-    ['05 then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['05', '10a']],
-    ['10a then 12', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '12']],
+    ['04a only', input(17, 11, 1995, 18, -1), 'released', true, ['04a']],
+    ['04a then 07', input(22, 11, 1996, 20, -1), 'released', true, ['04a', '07']],
+    ['05 then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['05', '10a', '02', '03']],
+    ['10a then 12', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '12', '02', '03']],
     ['14 with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'released', true, ['14']],
-    ['10a with contested 05 (unreleased Van Khuc peer)', input(12, 9, 1974, 16, 1), 'released', true, ['10a']],
+    ['10a with contested 05 (unreleased Van Khuc peer)', input(12, 9, 1974, 16, 1), 'released', true, ['10a', '02', '03']],
     ['only convention-dependent 04a', input(21, 8, 1993, 17, 1), 'not_evaluable', false, []],
     ['Pha Quan not in Menh', input(10, 3, 1993, 12, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
 // Vu Khuc / Menh: verified real-chart outcomes. [label, input, availability, undetermined, served unit suffixes in artifact order]
 const VU_CASES = Object.freeze([
-    ['03a then 04a', input(19, 3, 1969, 16, 1), 'released', false, ['03a', '04a']],
+    ['03a then 04a', input(19, 3, 1969, 16, 1), 'released', true, ['03a', '04a']],
     ['03a with convention-dependent 04a', input(10, 1, 1960, 4, 1), 'released', true, ['03a']],
-    ['04a only', input(24, 3, 1965, 16, 1), 'released', false, ['04a']],
-    ['female chart: 03a contested by a live peer', input(24, 5, 2004, 14, -1), 'not_evaluable', false, []],
+    ['04a only', input(24, 3, 1965, 16, 1), 'released', true, ['04a']],
+    ['female chart: 03a contested by a live peer; only the D-8a 02 is served, the chart stays undetermined', input(24, 5, 2004, 14, -1), 'released', true, ['02']],
     ['04a excluded only under EX-1: undetermined, never a settled negative', input(17, 9, 2011, 16, 1), 'not_evaluable', false, []],
-    ['Vu Khuc in Menh, conditions not met', input(17, 3, 1998, 4, -1), 'no_applicable', false, []],
+    ['Vu Khuc in Menh, no settled unit: the D-8a 02 is undecided (SCOPE-1), so never a settled negative', input(17, 3, 1998, 4, -1), 'not_evaluable', false, []],
     ['Vu Khuc not in Menh', input(17, 6, 1984, 6, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -62,7 +62,7 @@ const VU_CASES = Object.freeze([
 const CU_CASES = Object.freeze([
     ['04', input(14, 5, 1987, 2, 1), 'released', false, ['04']],
     ['05 (the faithful, uneuphemised reading)', input(13, 12, 1978, 0, 1), 'released', false, ['05']],
-    ['06 (Kinh Duong co-host)', input(23, 12, 2024, 18, -1), 'released', false, ['06']],
+    ['06 (Kinh Duong co-host)', input(23, 12, 2024, 18, -1), 'released', true, ['06']],
     ['Cu Mon in Menh, conditions not met', input(24, 3, 1974, 12, 1), 'no_applicable', false, []],
     ['Cu Mon not in Menh', input(3, 2, 1978, 16, -1), 'no_applicable', false, []],
     ['near miss: Cu Mon in Menh at Mao with a Canh (non-Giap) stem', input(15, 2, 1960, 22, 1), 'no_applicable', false, []],
@@ -70,8 +70,8 @@ const CU_CASES = Object.freeze([
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
 const TT_CASES = Object.freeze([
-    ['04c', input(18, 6, 1987, 12, -1), 'released', false, ['04c']],
-    ['Thien Tuong in Menh, conditions not met', input(10, 2, 1997, 20, -1), 'no_applicable', false, []],
+    ['04c', input(18, 6, 1987, 12, -1), 'released', true, ['04c']],
+    ['Thien Tuong in Menh, no settled unit: the D-8a 02 is undecided (SCOPE-1), so never a settled negative', input(10, 2, 1997, 20, -1), 'not_evaluable', false, []],
     ['Thien Tuong not in Menh', input(3, 2, 1978, 16, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -84,11 +84,11 @@ const LT_CASES = Object.freeze([
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
 const TA_CASES = Object.freeze([
-    ['05a', input(12, 12, 1992, 10, -1), 'released', false, ['05a']],
-    ['05b', input(8, 5, 2005, 12, -1), 'released', false, ['05b']],
-    ['05a then 05b', input(27, 1, 1969, 4, 1), 'released', false, ['05a', '05b']],
-    ['05a contested by the Mao solitary-and-short-lived peer', input(13, 4, 1988, 0, 1), 'not_evaluable', false, []],
-    ['Thai Am in Menh, conditions not met', input(10, 9, 1991, 12, -1), 'no_applicable', false, []],
+    ['05a', input(12, 12, 1992, 10, -1), 'released', true, ['05a']],
+    ['05b', input(8, 5, 2005, 12, -1), 'released', false, ['05b', '02']],
+    ['05a then 05b', input(27, 1, 1969, 4, 1), 'released', false, ['05a', '05b', '02']],
+    ['05a contested by the Mao solitary-and-short-lived peer; only the D-8a 02 is served', input(13, 4, 1988, 0, 1), 'released', true, ['02']],
+    ['Thai Am in Menh, only the D-8a 02 applies', input(10, 9, 1991, 12, -1), 'released', false, ['02']],
     ['Thai Am not matching a released placement', input(12, 3, 2002, 14, -1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
 ]);
@@ -153,15 +153,15 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; only Thien Phu / Tai Bach 1 withheld', () => {
-    assert.equal(artifact.candidates.length, 36);
+test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the eleven D-8a units released; only Thien Phu / Tai Bach 1 withheld', () => {
+    assert.equal(artifact.candidates.length, 43);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
     // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
-    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld).
-    assert.equal(V3_COMMITTED_RELEASED.length, 35);
+    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld). 42 with the seven D-8a Menh records served under decision (Pha Quan 02/03/24a, Vu Khuc 02, Cu Mon 08d, Thien Tuong 02, Thai Am 02).
+    assert.equal(V3_COMMITTED_RELEASED.length, 42);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
@@ -336,7 +336,7 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
     assert.deepEqual(reading, single);
     assert.equal(reading.interpretations.length, 2);
     reading.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(['04a', '07'][i])));
-    assert.equal(reading.undetermined, false);
+    assert.equal(reading.undetermined, CASES[1][3]);
     assert.equal(body.synthesis.interpretation, null); assert.equal(body.formations.interpretation, null);
     privacy(text, 'chart readings');
     // Every reading anywhere in the chart is the single-selection answer for that star and palace.

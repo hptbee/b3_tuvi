@@ -45,14 +45,16 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc and Vu Khu
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
- // four records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,4);
+ // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,11);
  assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
    assert.equal(reading.selection.palaceId,p.palaceId);
    assert.deepEqual(reading,runtime.interpret(birth,reading.selection));
+   // A selection the executor cannot determine (e.g. the synthetically approved, really withheld P2:that_sat:thien_di:5) is listed as not released and serves nothing.
+   if(reading.availability!=='released'){assert.deepEqual(reading.interpretations,[]);assert.notEqual(reading.availability,'released');continue;}
    const c=reading.interpretations[0];assert.ok(c.paragraphs.length);assert.ok(c.cautionVi);assert.ok(c.conditionVi);assert.ok(c.exclusionVi);
   }
   assert.equal(body.synthesis.method,'NONE');assert.equal(body.synthesis.interpretation,null);
