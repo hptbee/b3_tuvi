@@ -60,6 +60,16 @@ test('declared production image data supports canonical checks and real released
  const os=await import('node:os'),path=await import('node:path');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-image-inputs-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const records=JSON.parse(real.packet).records,files=[
+  'backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
+  'docs/planning/adoption/M3-D8A.adoption.json',
+  'docs/planning/M3_DECISION_CONTRACT_D8A.md',
+  'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md',
+  'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',
+
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json',
@@ -125,7 +135,10 @@ test('declared production image data supports canonical checks and real released
  for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
  fs.mkdirSync(path.join(dir,'backend/src/knowledge/v3Release'),{recursive:true});fs.copyFileSync(path.join(root,V3_LIBRARY.paths.artifact),path.join(dir,V3_LIBRARY.paths.artifact));
  const imageInputs=readV3Inputs(V3_LIBRARY,dir);assert.equal(imageInputs.revisionProblem,null);assert.equal(imageInputs.packet,real.packet);
- const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length);
+ const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});const declaredReleased=records.filter(r=>r.editorialDefinition.servedUnder&&V3_COMMITTED_RELEASED.includes(r.starId));
+ assert.equal(declaredReleased.length,4);
+ assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
+ assert.equal(fs.existsSync(path.join(dir,'.git')),false);
  assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
  const data=readV3Inputs(V3_LIBRARY,dir);assert.equal(data.revisionProblem,null);
  const x=aiFixtureTexts(V3_LIBRARY,data.packet,{approve:[PILOT_TOKEN]}),a=deriveV3Release(x,{now:NOW}).artifact;
