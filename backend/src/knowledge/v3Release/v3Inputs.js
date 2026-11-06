@@ -35,7 +35,17 @@ export const V3_WAVE_COHORTS=Object.freeze([
  cohortOf(`${R}v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json`,'3a47a1b1bd147bbae7a161ea298b5658efe15e8808d0a8aa86d79e8e05dc0712',
   `${R}v3-m3-menh-wave2a-units/wave2a-units.json`,'ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee',WAVE_UNIT_IDS.slice(23,25)),
  cohortOf(`${R}v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json`,'5f9d525206fbaca3c7784c2aa37b87ade3358bcaaec5d628a3dcc442ad42845f',
-  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(25,26))]);
+  `${R}v3-m3-menh-wave2b-units/wave2b-units.json`,'93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230',WAVE_UNIT_IDS.slice(25,26)),
+ cohortOf(`${R}v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json`,'80f61d8d6f52267d514874a2fd01f243787bd08074bbd407df6fc7c479ea7b9e',
+  `${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(26,29)),
+ cohortOf(`${R}v3-m3-menh-vu-khuc-d8a-editorial/candidates.authored.json`,'5bebf7b67b69537e315b7967853889db8029dce9ef776b0abce80f64b7d783d6',
+  `${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,'1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda',WAVE_UNIT_IDS.slice(29,30)),
+ cohortOf(`${R}v3-m3-menh-cu-mon-d8a-editorial/candidates.authored.json`,'1be4ec14a11a981f8c2caad6dd587ef97807123269792a8ae3b2d89791dbc210',
+  `${R}v3-m3-menh-wave1b-units/wave1b-units.json`,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(30,31)),
+ cohortOf(`${R}v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json`,'89e8986a5bb607b8141759a5ec173638aa638ffc627df54af6f3f4dedb9bbfcf',
+  `${R}v3-m3-menh-wave1b-units/wave1b-units.json`,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(31,32)),
+ cohortOf(`${R}v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json`,'c942ddca59f6f8d77f7494c0d16d51975b32465d8762ead3349915ffd4030167',
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(32,33))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
 const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};
@@ -70,7 +80,9 @@ export function deriveRef001CohortRecords(read){
 // owner adoption record. A declaration grants nothing by itself: the runtime still needs the decision to be
 // active from the accepted base, the evaluated result lifted by exactly those decisions and no decisive convention left.
 const COHORT_SCHEMAS=Object.freeze(['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2']);
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'})});
+// Wave 1a writes the same SCOPE-1 blocker without its parenthetical ('D-8a'); both spellings name exactly D-8a.
+const D8A_SOLO=Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO});
 const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
 export function servedUnderOf(read,c,u,sources){
  if(!exact(c.servedUnder,['decisions','adoptionRecordSha256']))throw Error();

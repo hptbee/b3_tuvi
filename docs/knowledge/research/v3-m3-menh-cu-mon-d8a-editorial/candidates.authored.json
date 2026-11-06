@@ -1,0 +1,244 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-cu-mon-d8a-1",
+ "about": "Authored Vietnamese editorial content for Cự Môn × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+  "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b"
+ },
+ "sources": [
+  {
+   "id": "J2-291",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 291,
+   "endLine": 291,
+   "original": "巨門",
+   "sha256": "babdde5e699cc4fe416997edc3c4dea2769d2bb22c46e38bea2709e1143b34f9",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Cự Môn)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-292",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 292,
+   "endLine": 292,
+   "original": "巨門水，北鬥化暗，主是非。入廟身長肥胖敦厚清秀，不入廟五短瘦小，作事進退，多疑且多學少精，與人寡合，多是多非，奔波勞碌。 喜左右祿存六癸六辛生人，命坐子卯合局。六庚六丁生人，辰戌安命卻不富貴。 子午宮安命，丙戊生人孤寡夭折。六甲生人居卯宮雖入廟，與擎羊同度破局平常論。 身命居子午宮為石中隱玉格，更會科權祿，終身福厚，會羊陀火鈴化忌，若不夭折，男盜女娼。",
+   "sha256": "5986a3a4e413484d355c41e277ca6d4c7ef32149e73b4a9edbfbd538a45be4b7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "opening prose of the Cự Môn section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-293",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 293,
+   "endLine": 293,
+   "original": "女命入廟，六癸六辛生人享福，陷地傷夫克子，丁人遇極淫，此星在女命多有瑕玷。",
+   "sha256": "4cab2bfd4d5ddcf693224707f0da07a6b83fc651e5c8dbc7d202cdf167208e08",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart line of the Cự Môn section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W1B-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+   "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W1B-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md",
+   "sha256": "68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:cu_mon:08d",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "cu_mon",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-cu-mon-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Cự Môn: “thử tinh tại nữ mệnh đa hữu hà điếm”, nghĩa là với lá số nữ có Cự Môn ở cung Mệnh, sao này phần nhiều mang tì vết. Theo sách, đây là lời xấu."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Cự Môn ở cung Mệnh; và Cự Môn là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Tì vết” là lời phẩm bình theo quan niệm truyền thống của sách cổ, được giữ nguyên; đây không phải nhận xét chắc chắn về phẩm hạnh hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Cự Môn là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này là câu cuối của phần nói về nữ mệnh trong mục sao Cự Môn, quyển 2. Sách không nói câu này dành riêng cho trường hợp Cự Môn đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng câu, ngay trước đó sách viết: nữ mệnh nhập miếu, người sinh năm Quý, Tân thì hưởng phúc; ở hãm địa thì hại chồng, khắc con; người sinh năm Đinh gặp thì cực kỳ dâm. Đoạn văn xuôi trước đó cũng có lời chung cho Cự Môn: không nhập miếu thì người thấp bé, gầy nhỏ, làm việc tiến thoái thất thường, đa nghi, học nhiều mà ít tinh, ít hòa hợp với người, lắm thị phi, bôn ba lao lực; Mệnh ở Tý, Ngọ mà sinh năm Bính, Mậu thì cô quả, yểu chiết; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì nếu không yểu chiết, nam làm trộm cướp, nữ làm kỹ nữ. Đoạn ấy cũng có lời tốt: nhập miếu thì người cao, đầy đặn, đôn hậu, thanh tú; Thân, Mệnh ở Tý, Ngọ là cách “thạch trung ẩn ngọc”, hội thêm Khoa, Quyền, Lộc thì suốt đời phúc dày. Những lời ấy có điều kiện riêng (độ sáng của sao, năm sinh, các sao gặp gỡ, hoặc cung an Mệnh), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Cự Môn, phần nữ mệnh.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "1e9792806bb0ddb9e396528b40d99564d6c5bb27eb4e36e29b3d06f469ce3789",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "6d8f83e2aa5f0c3c3208bb884db89f9dd050a6beb6f11e231c5769aae014f198",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "97b3e69415f9b4153efa9c291e99850ef9772609023c14c1f387bd6e174a8f9b",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "b80a21edea89a8ef2ebd5f2b3d57194708a2375fc077f192e4decb1cb45898de",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "ebea5a63386680f618148b64aba910366b612f73efe947ae7e77be680753db29",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "365fb9147f6b730b423e9b831f44ec4f88822db601249497f3e17d330c5a1b6b",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-291",
+      "J2-292",
+      "J2-293",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}
