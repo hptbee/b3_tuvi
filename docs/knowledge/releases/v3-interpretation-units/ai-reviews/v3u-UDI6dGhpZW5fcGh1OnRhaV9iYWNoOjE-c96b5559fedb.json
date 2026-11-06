@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE",
+  "reviewedDigest": "c96b5559fedbe486a0531d02b69c9962ca35b3cf0ea55d130ea11dbf36d91b74",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T03:45:04Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders 紫微同巨積 (J2-643) faithfully as 'đồng cung Tử Vi thì “cự tích”, tức tích tụ được của cải lớn'; no invented content and no lengthy copying.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Thiên Phủ and Tử Vi co-located in Tài Bạch, possible only at Dần/Thân) matches the clause and definition; no age, sex, brightness or Tứ Hóa operand is invented; scope restricted to wealth.",
+          "locator": "publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Reading 見羊陀火鈴空劫有成敗 as qualifying only the opening 天府富足 and not the following 紫微同 clause is an editorial choice the punctuation permits but does not compel; it is stated as settled rather than as a reading choice.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (巨積, great accumulation) kept without amplification or softening.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "保守 in 終身保守 is rendered as 'bảo thủ', which in modern Vietnamese primarily means 'conservative / stubborn' (a character trait), whereas the source sense is 'keeps and preserves (wealth) for life'. Served to users this misstates the peer reading.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The relation notice quotes the peer Tử Vi-entry clause (J2-635, P2:tu_vi:tai_bach:1) verbatim in Vietnamese. The bundle's serving rules require the relation disclosure to preserve SCOPE-1 'without quoting an unreleased peer', and the peer is not shown as released. The notice should reference the existence of the peer reading without quoting it.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi states the reading is classical and not a guarantee of actual wealth; no certain personal prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư, iztro transcription juan 2, Tài Bạch, Thiên Phủ line is correct; source disclosure states the transcription is not collated with the original woodblock; no authentication or rights clearance claimed; no internal ids in served text.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The core reading of 紫微同巨積 is faithful in meaning, condition and favourable polarity, with correct attribution and caution. However, the relation notice quotes the peer Tử Vi-entry clause contrary to the serving rule against quoting an unreleased peer, and renders 保守 as 'bảo thủ', which misleads modern readers toward a character trait instead of preserving wealth. Revise relationNoticeVi to mention the peer reading without quoting it (or after the peer is released, use an accurate rendering such as 'giữ gìn được của cải suốt đời'). Optionally flag the malefic-clause scope reading as an editorial choice.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

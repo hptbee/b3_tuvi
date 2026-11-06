@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T03:45:06Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi describes the clause 加羊陀火鈴空劫不旺 and its attachment to 紫微豐足倉箱 (J2:634), which is not among the cited source lines; the claim is consistent with the lineage notes and with J2-635 (the entry ends with favourable arms only), so it is not blocking.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders 天府同富足終身保守 faithfully (giàu đủ trọn đời, giữ gìn được của cải); 保守 is kept; quotation is limited to the single clause.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Only the source-stated conditions (Tử Vi in Tài Bạch, co-located with Thiên Phủ) are encoded; no age, sex, brightness or Tứ Hóa operand is invented. The Dần/Thân note is a structural fact of the Tử Phủ pair, not an added gate, and matches engine-observed branches.",
+          "locator": "publicContent.conditionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity and strength (富足終身) preserved without amplification; the caution does not soften the reading and states that adverse readings elsewhere remain.",
+          "locator": "publicContent.polarity; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi quotes the peer Thiên Phủ-entry source clause 紫微同巨積 (as source text, not peer editorial content); serving rules forbid quoting an unreleased peer, and this is read as permissible because only the classical clause, not a peer reading, is cited. Same-direction relation is disclosed and not netted.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; cautionVi states it is a classical reading, not a guarantee of actual wealth.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư iztro transcription quyển 2, Tài Bạch, Tử Vi entry is correct; source disclosure states the transcription is not collated with the original; authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The served text faithfully renders 天府同富足終身保守 with its favourable polarity and source-stated co-host condition only, keeps 保守, adds no invented gates or certain predictions, attributes correctly and leaves authentication and rights unresolved. Two LOW notes: the exclusion text references an uncited adjacent line (J2:634), and the relation notice quotes the peer entry's source clause.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
