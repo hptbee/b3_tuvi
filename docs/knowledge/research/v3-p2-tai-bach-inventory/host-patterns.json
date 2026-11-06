@@ -1,0 +1,1665 @@
+{
+ "schema": "b3.tai-bach-host-patterns/1",
+ "scope": "RESEARCH_ONLY",
+ "palace": "tai_bach (function palace)",
+ "engine": "castLocalChart (backend/src/knowledge/semantics/interpretationV3/natalCast.js)",
+ "sample": {
+  "fromUtc": "1960-01-01",
+  "days": 731,
+  "hours": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22
+  ],
+  "genders": [
+   1,
+   -1
+  ]
+ },
+ "witnessRule": "first chart in sample order (day, hour, gender) producing the configuration; re-cast with castLocalChart to reproduce",
+ "casts": 17544,
+ "counts": {
+  "singles": 14,
+  "singleBranchCells": 72,
+  "pairs": 24,
+  "pairBranchCells": 48,
+  "vcdConfigs": 24
+ },
+ "singles": [
+  {
+   "stars": [
+    "cu_mon"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-12",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-03",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-06",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Tí": {
+     "solar": "1960-01-08",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tị": {
+     "solar": "1960-01-02",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-18",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "20/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-19",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "21/12"
+    },
+    "Thân": {
+     "solar": "1960-01-04",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "pha_quan"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-05",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-12",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Thân": {
+     "solar": "1960-01-08",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-24",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "26/12"
+    },
+    "Tí": {
+     "solar": "1960-01-01",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-02",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_am"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-12",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-14",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Mão": {
+     "solar": "1960-01-03",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-01",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tị": {
+     "solar": "1960-01-03",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-06",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "8/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_duong"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-04",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-18",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-12",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Tí": {
+     "solar": "1960-01-04",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tị": {
+     "solar": "1960-01-16",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-03",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "5/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "tham_lang"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-01",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-07",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Thân": {
+     "solar": "1960-01-16",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-02",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Tí": {
+     "solar": "1960-01-05",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-12",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "14/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "that_sat"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-09",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "11/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-02",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Thân": {
+     "solar": "1960-01-01",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-08",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tí": {
+     "solar": "1960-01-17",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "19/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-07",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_co"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-07",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-12",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "14/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-06",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-01",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tí": {
+     "solar": "1960-01-26",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "28/12"
+    },
+    "Tị": {
+     "solar": "1960-01-08",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "10/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_dong"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-01",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-02",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Mão": {
+     "solar": "1960-01-09",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "11/12"
+    },
+    "Thìn": {
+     "solar": "1960-01-20",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "22/12"
+    },
+    "Tị": {
+     "solar": "1960-01-24",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "26/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-10",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "12/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_luong"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-05",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-04",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Ngọ": {
+     "solar": "1960-01-10",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-11",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "13/12"
+    },
+    "Tí": {
+     "solar": "1960-01-14",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Tị": {
+     "solar": "1960-01-10",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "12/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_phu"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-10",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-08",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Mão": {
+     "solar": "1960-01-02",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "4/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-18",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-04",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tị": {
+     "solar": "1960-02-16",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "20/1"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_tuong"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-18",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Hợi": {
+     "solar": "1960-01-18",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "20/12"
+    },
+    "Mão": {
+     "solar": "1960-01-06",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Mùi": {
+     "solar": "1960-01-03",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-08",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Tị": {
+     "solar": "1960-01-06",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "8/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "tu_vi"
+   ],
+   "branches": {
+    "Ngọ": {
+     "solar": "1960-01-14",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Tí": {
+     "solar": "1960-01-23",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "25/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "vu_khuc"
+   ],
+   "branches": {
+    "Thìn": {
+     "solar": "1960-01-16",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-04",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "stars": [
+    "cu_mon",
+    "thai_duong"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-06",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Thân": {
+     "solar": "1960-01-18",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "20/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "cu_mon",
+    "thien_co"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-16",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "18/12"
+    },
+    "Mão": {
+     "solar": "1960-01-01",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "cu_mon",
+    "thien_dong"
+   ],
+   "branches": {
+    "Mùi": {
+     "solar": "1960-01-07",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "9/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-05",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "7/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh",
+    "pha_quan"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-06",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Mão": {
+     "solar": "1960-01-24",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "26/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh",
+    "tham_lang"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-06",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Tị": {
+     "solar": "1960-01-01",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh",
+    "that_sat"
+   ],
+   "branches": {
+    "Mùi": {
+     "solar": "1960-01-10",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-14",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh",
+    "thien_phu"
+   ],
+   "branches": {
+    "Thìn": {
+     "solar": "1960-01-03",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-14",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "liem_trinh",
+    "thien_tuong"
+   ],
+   "branches": {
+    "Ngọ": {
+     "solar": "1960-01-04",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tí": {
+     "solar": "1960-01-11",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "13/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "pha_quan",
+    "tu_vi"
+   ],
+   "branches": {
+    "Mùi": {
+     "solar": "1960-01-06",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "8/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-26",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "28/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "pha_quan",
+    "vu_khuc"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-10",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Tị": {
+     "solar": "1960-01-20",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "22/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_am",
+    "thai_duong"
+   ],
+   "branches": {
+    "Mùi": {
+     "solar": "1960-01-05",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-07",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_am",
+    "thien_co"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-08",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "10/12"
+    },
+    "Thân": {
+     "solar": "1960-01-14",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "16/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_am",
+    "thien_dong"
+   ],
+   "branches": {
+    "Ngọ": {
+     "solar": "1960-01-01",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tí": {
+     "solar": "1960-01-02",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thai_duong",
+    "thien_luong"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-20",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "22/12"
+    },
+    "Mão": {
+     "solar": "1960-01-11",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "13/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "tham_lang",
+    "tu_vi"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-14",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "16/12"
+    },
+    "Mão": {
+     "solar": "1960-01-08",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "10/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "tham_lang",
+    "vu_khuc"
+   ],
+   "branches": {
+    "Mùi": {
+     "solar": "1960-01-01",
+     "hour": 4,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Sửu": {
+     "solar": "1960-01-02",
+     "hour": 16,
+     "gender": 1,
+     "lunar": "4/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "that_sat",
+    "tu_vi"
+   ],
+   "branches": {
+    "Hợi": {
+     "solar": "1960-01-01",
+     "hour": 20,
+     "gender": 1,
+     "lunar": "3/12"
+    },
+    "Tị": {
+     "solar": "1960-01-04",
+     "hour": 8,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "that_sat",
+    "vu_khuc"
+   ],
+   "branches": {
+    "Dậu": {
+     "solar": "1960-01-22",
+     "hour": 0,
+     "gender": 1,
+     "lunar": "24/12"
+    },
+    "Mão": {
+     "solar": "1960-01-04",
+     "hour": 12,
+     "gender": 1,
+     "lunar": "6/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_co",
+    "thien_luong"
+   ],
+   "branches": {
+    "Thìn": {
+     "solar": "1960-01-04",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-01",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "3/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_dong",
+    "thien_luong"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-04",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "6/12"
+    },
+    "Thân": {
+     "solar": "1960-01-22",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "24/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_phu",
+    "tu_vi"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-03",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "5/12"
+    },
+    "Thân": {
+     "solar": "1960-01-12",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "14/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_phu",
+    "vu_khuc"
+   ],
+   "branches": {
+    "Ngọ": {
+     "solar": "1960-01-05",
+     "hour": 6,
+     "gender": 1,
+     "lunar": "7/12"
+    },
+    "Tí": {
+     "solar": "1960-01-07",
+     "hour": 18,
+     "gender": 1,
+     "lunar": "9/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_tuong",
+    "tu_vi"
+   ],
+   "branches": {
+    "Thìn": {
+     "solar": "1960-01-10",
+     "hour": 10,
+     "gender": 1,
+     "lunar": "12/12"
+    },
+    "Tuất": {
+     "solar": "1960-01-05",
+     "hour": 22,
+     "gender": 1,
+     "lunar": "7/12"
+    }
+   }
+  },
+  {
+   "stars": [
+    "thien_tuong",
+    "vu_khuc"
+   ],
+   "branches": {
+    "Dần": {
+     "solar": "1960-01-11",
+     "hour": 14,
+     "gender": 1,
+     "lunar": "13/12"
+    },
+    "Thân": {
+     "solar": "1960-01-20",
+     "hour": 2,
+     "gender": 1,
+     "lunar": "22/12"
+    }
+   }
+  }
+ ],
+ "vcd": [
+  {
+   "tuViBranch": "Dậu",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "thai_am",
+     "thien_co"
+    ]
+   },
+   "taiBachAuxStars": [
+    "co_than",
+    "hoa_tinh",
+    "quoc_an",
+    "thien_phuc",
+    "thieu_am",
+    "tuong_quan"
+   ],
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "16/12"
+   }
+  },
+  {
+   "tuViBranch": "Dậu",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "tham_lang",
+     "tu_vi"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "long_tri",
+    "quan_phu_f9",
+    "ta_phu",
+    "tieu_hao"
+   ],
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "16/12"
+   }
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "cu_mon",
+     "thai_duong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "co_than",
+    "hoa_tinh",
+    "quoc_an",
+    "thien_phuc",
+    "thieu_am",
+    "tuong_quan"
+   ],
+   "witness": {
+    "solar": "1960-01-24",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "26/12"
+   }
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "tham_lang",
+     "vu_khuc"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "tang_mon",
+    "tau_thu"
+   ],
+   "witness": {
+    "solar": "1960-01-20",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "22/12"
+   }
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Thìn",
+   "oppositePhucDuc": {
+    "branch": "Tuất",
+    "majors": [
+     "thien_co",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "benh_phu",
+    "hoa_cai",
+    "linh_tinh",
+    "long_tri",
+    "quan_phu_f9",
+    "quoc_an",
+    "ta_phu",
+    "thien_la",
+    "thien_quy",
+    "van_xuong"
+   ],
+   "witness": {
+    "solar": "1960-02-16",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "20/1"
+   }
+  },
+  {
+   "tuViBranch": "Hợi",
+   "taiBachBranch": "Tí",
+   "oppositePhucDuc": {
+    "branch": "Ngọ",
+    "majors": [
+     "thai_am",
+     "thien_dong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "dao_hoa",
+    "hoa_tinh",
+    "phi_liem",
+    "tam_thai",
+    "thien_dieu",
+    "thien_khoi",
+    "thien_khong",
+    "thien_y",
+    "thieu_duong"
+   ],
+   "witness": {
+    "solar": "1960-01-20",
+    "hour": 18,
+    "gender": 1,
+    "lunar": "22/12"
+   }
+  },
+  {
+   "tuViBranch": "Mão",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "tham_lang",
+     "tu_vi"
+    ]
+   },
+   "taiBachAuxStars": [
+    "dai_hao",
+    "dieu_khach",
+    "hoa_tinh",
+    "pha_toai",
+    "thien_quan",
+    "van_tinh"
+   ],
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "4/12"
+   }
+  },
+  {
+   "tuViBranch": "Mão",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "thai_am",
+     "thien_co"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bat_toa",
+    "hoa_tinh",
+    "kiep_sat",
+    "phuc_binh",
+    "phuc_duc",
+    "thien_duc",
+    "thien_hinh",
+    "thien_tru",
+    "thien_viet"
+   ],
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "4/12"
+   }
+  },
+  {
+   "tuViBranch": "Mùi",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "thien_dong",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "kiep_sat",
+    "phuc_binh",
+    "phuc_duc",
+    "thien_duc",
+    "thien_hinh",
+    "thien_tru",
+    "thien_viet"
+   ],
+   "witness": {
+    "solar": "1960-01-10",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "12/12"
+   }
+  },
+  {
+   "tuViBranch": "Mùi",
+   "taiBachBranch": "Tị",
+   "oppositePhucDuc": {
+    "branch": "Hợi",
+    "majors": [
+     "liem_trinh",
+     "tham_lang"
+    ]
+   },
+   "taiBachAuxStars": [
+    "da_la",
+    "hoa_tinh",
+    "luc_si",
+    "thien_hu",
+    "thien_ma",
+    "tue_pha"
+   ],
+   "witness": {
+    "solar": "1960-01-12",
+    "hour": 8,
+    "gender": 1,
+    "lunar": "14/12"
+   }
+  },
+  {
+   "tuViBranch": "Ngọ",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "thai_duong",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "dai_hao",
+    "dieu_khach",
+    "hoa_tinh",
+    "pha_toai",
+    "thien_quan",
+    "van_tinh"
+   ],
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "10/12"
+   }
+  },
+  {
+   "tuViBranch": "Ngọ",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "cu_mon",
+     "thien_dong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bach_ho",
+    "hoa_cai",
+    "hoa_tinh",
+    "kinh_duong",
+    "quan_phu_1ee7",
+    "thien_giai",
+    "thien_khoc"
+   ],
+   "witness": {
+    "solar": "1960-01-14",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "16/12"
+   }
+  },
+  {
+   "tuViBranch": "Sửu",
+   "taiBachBranch": "Dần",
+   "oppositePhucDuc": {
+    "branch": "Thân",
+    "majors": [
+     "thien_dong",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "co_than",
+    "hoa_tinh",
+    "quoc_an",
+    "thien_phuc",
+    "thieu_am",
+    "tuong_quan"
+   ],
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 14,
+    "gender": 1,
+    "lunar": "4/12"
+   }
+  },
+  {
+   "tuViBranch": "Sửu",
+   "taiBachBranch": "Hợi",
+   "oppositePhucDuc": {
+    "branch": "Tị",
+    "majors": [
+     "liem_trinh",
+     "tham_lang"
+    ]
+   },
+   "taiBachAuxStars": [
+    "duong_phu",
+    "giai_than",
+    "hi_than",
+    "hoa_tinh",
+    "huu_bat",
+    "phuong_cac",
+    "thai_tue",
+    "thien_quy"
+   ],
+   "witness": {
+    "solar": "1960-01-03",
+    "hour": 20,
+    "gender": 1,
+    "lunar": "5/12"
+   }
+  },
+  {
+   "tuViBranch": "Thìn",
+   "taiBachBranch": "Dậu",
+   "oppositePhucDuc": {
+    "branch": "Mão",
+    "majors": [
+     "cu_mon",
+     "thien_co"
+    ]
+   },
+   "taiBachAuxStars": [
+    "dai_hao",
+    "dieu_khach",
+    "hoa_tinh",
+    "pha_toai",
+    "thien_quan",
+    "van_tinh"
+   ],
+   "witness": {
+    "solar": "1960-01-04",
+    "hour": 0,
+    "gender": 1,
+    "lunar": "6/12"
+   }
+  },
+  {
+   "tuViBranch": "Thìn",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "thai_am",
+     "thai_duong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bach_ho",
+    "hoa_cai",
+    "hoa_tinh",
+    "kinh_duong",
+    "quan_phu_1ee7",
+    "thien_giai",
+    "thien_khoc"
+   ],
+   "witness": {
+    "solar": "1960-01-02",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "4/12"
+   }
+  },
+  {
+   "tuViBranch": "Tí",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "thai_duong",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "long_tri",
+    "quan_phu_f9",
+    "ta_phu",
+    "tieu_hao"
+   ],
+   "witness": {
+    "solar": "1960-01-05",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "7/12"
+   }
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Mùi",
+   "oppositePhucDuc": {
+    "branch": "Sửu",
+    "majors": [
+     "tham_lang",
+     "vu_khuc"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bach_ho",
+    "hoa_cai",
+    "hoa_tinh",
+    "kinh_duong",
+    "quan_phu_1ee7",
+    "thien_giai",
+    "thien_khoc"
+   ],
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 4,
+    "gender": 1,
+    "lunar": "10/12"
+   }
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Ngọ",
+   "oppositePhucDuc": {
+    "branch": "Tí",
+    "majors": [
+     "thai_am",
+     "thien_dong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bac_si",
+    "dia_giai",
+    "hoa_tinh",
+    "loc_ton",
+    "long_duc",
+    "luu_ha"
+   ],
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 6,
+    "gender": 1,
+    "lunar": "10/12"
+   }
+  },
+  {
+   "tuViBranch": "Tí",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "cu_mon",
+     "thien_dong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "an_quang",
+    "hoa_tinh",
+    "tang_mon",
+    "tau_thu",
+    "thien_quy"
+   ],
+   "witness": {
+    "solar": "1960-01-23",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "25/12"
+   }
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Thân",
+   "oppositePhucDuc": {
+    "branch": "Dần",
+    "majors": [
+     "cu_mon",
+     "thai_duong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "kiep_sat",
+    "phuc_binh",
+    "phuc_duc",
+    "thien_duc",
+    "thien_hinh",
+    "thien_tru",
+    "thien_viet"
+   ],
+   "witness": {
+    "solar": "1960-01-06",
+    "hour": 2,
+    "gender": 1,
+    "lunar": "8/12"
+   }
+  },
+  {
+   "tuViBranch": "Tị",
+   "taiBachBranch": "Tuất",
+   "oppositePhucDuc": {
+    "branch": "Thìn",
+    "majors": [
+     "thien_co",
+     "thien_luong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "benh_phu",
+    "dia_kiep",
+    "dia_vong",
+    "hoa_tinh",
+    "qua_tu",
+    "thien_hy",
+    "truc_phu"
+   ],
+   "witness": {
+    "solar": "1960-01-08",
+    "hour": 22,
+    "gender": 1,
+    "lunar": "10/12"
+   }
+  },
+  {
+   "tuViBranch": "Tuất",
+   "taiBachBranch": "Mão",
+   "oppositePhucDuc": {
+    "branch": "Dậu",
+    "majors": [
+     "cu_mon",
+     "thien_co"
+    ]
+   },
+   "taiBachAuxStars": [
+    "bat_toa",
+    "hoa_tinh",
+    "long_tri",
+    "quan_phu_f9",
+    "ta_phu",
+    "thien_quy",
+    "tieu_hao"
+   ],
+   "witness": {
+    "solar": "1960-01-19",
+    "hour": 12,
+    "gender": 1,
+    "lunar": "21/12"
+   }
+  },
+  {
+   "tuViBranch": "Tuất",
+   "taiBachBranch": "Sửu",
+   "oppositePhucDuc": {
+    "branch": "Mùi",
+    "majors": [
+     "thai_am",
+     "thai_duong"
+    ]
+   },
+   "taiBachAuxStars": [
+    "hoa_tinh",
+    "tang_mon",
+    "tau_thu"
+   ],
+   "witness": {
+    "solar": "1960-01-17",
+    "hour": 16,
+    "gender": 1,
+    "lunar": "19/12"
+   }
+  }
+ ]
+}

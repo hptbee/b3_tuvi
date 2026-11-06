@@ -1,0 +1,44 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal-handoff/1",
+  "cohort": [
+    "benh_phu",
+    "quan_phu_1ee7"
+  ],
+  "records": [
+    {
+      "starId": "benh_phu",
+      "proposalId": "proposal.supporting-loc-ring-3.benh_phu",
+      "contentDigest": "d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d",
+      "sourceRevision": "9fa15506bc8afbc85e55af84bf610d47edb61e33c4e41f3972f204b7d24ead84",
+      "editorialVersion": "supporting-loc-ring-3.1",
+      "placement": "SOURCE_PROFILE_AUDITED_REUSED_F01",
+      "source": "SOURCE_LOCATED",
+      "authoring": "AUTHORED",
+      "meaning": "BOUNDED_SOURCE_READY",
+      "technicalVerification": "PROPOSAL_INTEGRITY_ONLY",
+      "publicationIdentity": null,
+      "canonicalRegistration": "NOT_REGISTERED",
+      "editorialReview": "NOT_PERFORMED",
+      "releasePermission": "NONE",
+      "publication": "WITHHELD",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "blockedRecords": [
+    {
+      "starId": "quan_phu_1ee7",
+      "placement": "SOURCE_PROFILE_IDENTITY_AMBIGUOUS",
+      "source": "SOURCE_LOCATED_IDENTITY_UNRESOLVED",
+      "meaning": "BLOCKED_IDENTITY",
+      "generalMeaning": null,
+      "publication": "WITHHELD",
+      "editorialReview": "NOT_PERFORMED",
+      "blocker": "Qing names 官府 and modern keyed guanfu maps 官府 to Quan Phủ; T1 natal last member literally says Quan Phù, also a distinct Thái Tuế name. No authenticated alias equivalence established. Exact catalog IDs quan_phu_1ee7 and quan_phu_f9 remain distinct; ordinal or coincident branch cannot settle identity. No general 官府主官符 meaning is mapped to the catalog record in this batch.",
+      "nextEvidence": "Independently inspectable source-scoped identity adjudication for the T1 final-ring name against 官府 and the two catalog IDs, with explicit original-edition/working-edition limits. Do not silently correct T1 Quan Phù."
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0
+}

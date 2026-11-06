@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -52,4 +52,97 @@ export const SUPPORTING_COHORT_D = Object.freeze({
     ids:Object.freeze(['thieu_duong','tue_pha','dieu_khach']),
     sources:Object.freeze({"D_TUE_PHA": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt", "D_DIEU_KHACH": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt", "D_NATAL_RING": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt", "D_THIEU_DUONG": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt"})
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources)])]);
+export const SUPPORTING_FIVE_CORE = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-five-canonical/candidates.authored.json',
+    sha256:"4c24af64d977572c7d931a7e4ac638a9694872b041e7a577fad0b46a60c0cbf8",
+    ids:Object.freeze(["thien_hinh", "thien_dieu", "thien_hy"]),
+    recordPrefix:'proposal.supporting-five-canonical.',
+    sources:Object.freeze({"MONTH-HINH-YAO": "docs/knowledge/research/fortune/modern-minor/review-context.txt", "T1-MONTH": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt", "Q-HINH": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt", "Q-YAO": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt", "modern-vi-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-vi-names.txt", "modern-zh-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-zh-names.txt", "t1-hy-joy.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/t1-hy-joy.txt", "T1-OBS": "docs/engineering/release-preparation/supporting-five-knowledge/evidence/t1-observations.txt"})
+});
+export const SUPPORTING_LOC_RING_1 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-loc-ring-1/candidates.authored.json",
+  "sha256": "62959027364de9373e191f57a894d3fad5992a70e16fbcf79babd778f806f4fc",
+  "ids": [
+    "bac_si",
+    "luc_si",
+    "thanh_long",
+    "tau_thu"
+  ],
+  "recordPrefix": "proposal.supporting-loc-ring.",
+  "sources": {
+    "Q-bac_si": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-luc_si": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-thanh_long": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-tau_thu": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "LR1-BAC": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+    "LR1-BAC-ANCHOR": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac-anchor.txt",
+    "MING-AI-THANH-LONG": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt"
+  }
+});
+export const SUPPORTING_LOC_RING_2 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-loc-ring-2/candidates.authored.json",
+  "sha256": "358e702eb7f483db4109cbe8bc3a2611a93f1b9d1bbdd90c2a9e78c48f1c992d",
+  "ids": [
+    "tuong_quan",
+    "phi_liem",
+    "hi_than",
+    "phuc_binh"
+  ],
+  "recordPrefix": "proposal.supporting-loc-ring-2.",
+  "sources": {
+    "Q-tuong_quan": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-phi_liem": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-hi_than": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "Q-phuc_binh": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "LR2-BAC": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+    "M-ZH": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+    "M-VI": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
+    "M-ALIASES": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/starAliases.ts",
+    "M-TIANXI": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+    "MING-AI-TUONG-QUAN": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY",
+  "registeredIds": [
+    "phi_liem",
+    "hi_than",
+    "phuc_binh"
+  ]
+});
+export const SUPPORTING_LOC_RING_3 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-loc-ring-3/candidates.authored.json",
+  "sha256": "f6285b63af5ada2d31d2b632af95837ceb5d5e7f625da098ea22b0b994156ca3",
+  "ids": [
+    "benh_phu"
+  ],
+  "recordPrefix": "proposal.supporting-loc-ring-3.",
+  "sources": {
+    "LR3-Q-BENH": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "LR3-Q-QUAN": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "LR3-T1-BAC": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+    "LR3-M-ZH": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+    "LR3-M-VI": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
+    "LR3-F01-DISPUTE": "docs/knowledge/research/v3-f01-supporting-placement-audit/SOURCE_RULES.md"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY",
+  "cohortIds": [
+    "benh_phu",
+    "quan_phu_1ee7"
+  ]
+});
+export const SUPPORTING_Y_KIEP = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-y-kiep-1/candidates.authored.json",
+  "sha256": "131646865ec1e59feb88494ea3b83223cdac27df8a692db2c7eb5458f6e84c53",
+  "ids": [
+    "thien_y",
+    "kiep_sat"
+  ],
+  "recordPrefix": "proposal.supporting-y-kiep.",
+  "sources": {
+    "YK1-T1-Y": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/thien-y.txt",
+    "YK1-T1-KIEP": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+    "YK1-P-Y": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt",
+    "YK1-P-KIEP": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-kiep-pha.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY"
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources)])]);
