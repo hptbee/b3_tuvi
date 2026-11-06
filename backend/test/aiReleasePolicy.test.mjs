@@ -56,7 +56,10 @@ const SUPPORTING_RELEASED = Object.freeze({
     van_xuong: ['de320698b4f8a4d515bf12d0c1102b6b34d7d8e180599b9839f8b1f34248d0dd', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_xuong-de320698b4f8.json'],
     van_khuc: ['bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_khuc-bc69d9fa93e5.json'],
     thien_ma: ['92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_ma-92486ac0e6b1.json'],
+    ta_phu: ['fc4e402cf150d665e1af163cf21ce47bdbb7807a98fa38ceb562b495cdbde9b4', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/ta_phu-fc4e402cf150.json'],
+    huu_bat: ['1a806bef4757b6f23b0ec5ff6c35cce610a2dd36790450ce65304bd9714423c3', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/huu_bat-1a806bef4757.json'],
     quoc_an: ['43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/quoc_an-43091cda885d.json'],
+    thien_su: ['cddc5201f3a4340cacde8bac1fd8c0c526e0a6bc2597b98bcf2496bc6f88a2d6', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_su-cddc5201f3a4.json'],
     thien_tru: ['947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tru-947aa6d54804.json'],
     thien_tho: ['bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tho-bde5dc232525.json'],
     dai_hao: ['7c32a29a0ffe0bd16565f562b8c7d2e0e4cb9b2085af9cc75c4cd0159fcff438', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dai_hao-7c32a29a0ffe.json'],
@@ -65,6 +68,8 @@ const SUPPORTING_RELEASED = Object.freeze({
     thieu_duong: ['b635b846ff6cac1fdbdf27920c47d25704325377e1d66e6962af22302f90d3f9', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thieu_duong-b635b846ff6c.json'],
     tue_pha: ['60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/tue_pha-60262409fce5.json'],
     dieu_khach: ['e4f41471b7acfb8283b5465c403aaa5555e2acabd3ff931fd1ca4e566ed50d0b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dieu_khach-e4f41471b7ac.json'],
+    thien_hinh: ['1b06d943f11e92385f461ee96538f3ff821be7429a0a7efbd5810e050daf1537', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hinh-1b06d943f11e.json'],
+    thien_dieu: ['424dc98d9db7d89eeda48a6ea2774e32306396c5ca66e095d30a8d452643c2b6', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_dieu-424dc98d9db7.json'],
     hi_than: ['e3c5b2120960af51af568d9be0346b78351afad1f5b1507676ebe1ac278c1105', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hi_than-e3c5b2120960.json'],
     thien_y: ['ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_y-ad64e4521aa3.json'],
     kiep_sat: ['e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kiep_sat-e7688d06d9c5.json'],
@@ -705,7 +710,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(22 released, 15 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(27 released, 10 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');

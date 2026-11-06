@@ -1,0 +1,134 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "baa39df560d03c34449f7dc59f0034f567447506b92459163a15c57c8f4c9f5b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:37:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All substantive statements checked against the cited lines (W2 L89, L467-469; WS1X L34, L36; IZ3 L252, L370, L470, L473, L476, L481-482, L539; IZ1F L17; W1_E L146-147) and are supported. Paraphrase, not long reproduction.",
+          "locator": "sections[*]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The structured claim palace_tat_ach says 'with Kình in Tật Ách eyes dim and blind' (co-presence), while the public text argues the IZ1F L17 phrase 羊陀守疾厄 must mean either Đà La or Kình Dương in Tật Ách. Internal record mismatch; not reader-visible, the public reading is the defensible one.",
+          "locator": "claims.conditions[4]; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Structured claim with_sun_moon_ky commits to the 'and a Kỵ star' reading of 日月忌宿, while the public text presents both readings. Not reader-visible; public text is the more faithful rendering.",
+          "locator": "claims.conditions[7]; W2:467-467"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "IZ3 L470 羊陀鈴火守身命腰駝背曲之人 lists the four malefics without any word meaning 'all together'. The public text renders it 'Bốn sao Kình, Đà, Hỏa, Linh cùng thủ Thân, Mệnh thì lưng gù, còng' (structured claim: 'all guarding'), adding a conjunctive condition the source does not state and narrowing applicability. It also contradicts the article's own argument two sentences earlier that a phrase naming Kình and Đà together must be read as either star, since the two never share a palace. The condition should be kept as stated (these stars guarding Thân/Mệnh) or the ambiguity shown.",
+          "locator": "sections[3].paragraphs[2]; IZ3:470-470"
+        },
+        {
+          "severity": "LOW",
+          "text": "Public facts theme crooked_heart_hidden_tears has conditional=false although its own label and WS1X L34 attach it to 守身命; themes leaves_ancestral_estate and the W2 L467 traits are conditional=false while the public text says it is unclear whether the W2 traits apply only when 入廟 (disfigurement from the same block is marked conditional/disputed). Inconsistent flagging of the same block.",
+          "locator": "publicContent.facts.themes[1], [5], [6]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The note that 僧道吉利 may apply only to the 陷地逢巨殺 context is hedged as a possibility, not asserted; acceptable.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings (非夭折而刑傷, 必傷妻克子 背六親 傷殘帶疾, 二姓延生, 成痨, 疥疫, 眼目昏肓, 腰駝背曲) are kept at source strength; the unfavourable half of 文人不耐久 is kept beside the military rise. Excluded gender/period/palace verses are named with their heavy readings.",
+          "locator": "sections[2], sections[3], sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The WS1X L36 Ngọc Thiềm clauses built on 忌 (Đà's 化氣), e.g. 忌同日月則傷親損目 and 忌與殺暗同度招凌辱而生暗疾, are only disclosed as 'một số mệnh đề chỉ ghi chữ Kỵ trơn ... không được ghi nhận riêng' without naming their kin/health content, unlike the other exclusions which list their heavy readings. Partly covered by parallel W2 L467 and WS1X L34 statements; disclosure could be more explicit.",
+          "locator": "sections[5].paragraphs[3]; WS1X:36-36"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitations list of excluded verses names only the heavy readings; the favourable clauses of the excluded male verse (W2 L471 四墓, 紫微昌府合 財祿豐盈) and palace lines (W2 L658, L708, L812) are not mentioned. No softening, but the excluded material is described one-sidedly.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chữ Kỵ trơn' and 'không được ghi nhận riêng' read as editorial-process wording rather than natural reader-facing Vietnamese.",
+          "locator": "sections[5].paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'gặp thêm Hỏa, Linh, Không, Kiếp, Thiên Lộc lại không ở đất sinh vượng' merges Thiên Lộc into the list of added malefics; W2 L477 says 天祿不逢生旺地 as a separate condition.",
+          "locator": "sections[5].paragraphs[1]; W2:475-477"
+        },
+        {
+          "severity": "INFO",
+          "text": "'một giấc Nam Kha, tức là cái chết' glosses 一夢入南柯 with a definite meaning; common reading in 限 verses, but it is an interpretive gloss in an excluded-scope summary.",
+          "locator": "sections[5].paragraphs[1]; W2:476-476"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element (金 vs 火金), star-class label (助星 vs 浮星) and Qing vs Ming brightness are shown neutrally with no adjudication; the Ming table and placement rule are flagged as unverified transcriptions; missing Qing placement rule is acknowledged.",
+          "locator": "sections[4], sections[5].paragraphs[2-3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, injury, early-death and kin statements are framed as what the classical text records, with explicit disclaimers that they are not diagnosis or prediction; no scientific claim.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]; sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Tật Ách reasoning (Kình and Đà flank a palace, so cannot share one) is an editorial inference drawn from the IZ3 L476 example, which is otherwise cited only as an excluded formation. The inference is sound but is the editor's reasoning, not a source statement.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to Hy Di tiên sinh, Ngọc Thiềm tiên sinh, the star table or the Qing/Ming witnesses consistently with the cited lines. Text states the copies are not collated with the original woodblock and that usage rights are not established; nothing claims authentication or cleared rights.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all six public sections and the public facts of Đà La against every cited line, the structured claims, disputes and excluded scopes. Translation is largely faithful, unfavourable kin, health and longevity readings are preserved at source strength with appropriate disclaimers, and the three source disputes are shown neutrally. Rejected on conditional applicability: the IZ3 L470 hunchback statement is rendered as requiring all four malefics together ('cùng thủ'), a condition the source does not state and which contradicts the article's own either-star reading of the Kình/Đà Tật Ách phrase. Lesser issues: inconsistent conditional flags on facts themes, a vague disclosure of the excluded Ngọc Thiềm 忌 clauses, and minor structured-claim/public-text mismatches.",
+  "provenanceEvidence": "Claude Code session subagent a401454a76795e8a1 (fresh review session of the second revision, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

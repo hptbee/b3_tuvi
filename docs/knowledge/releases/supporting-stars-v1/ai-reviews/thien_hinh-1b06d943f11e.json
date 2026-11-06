@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "1b06d943f11e92385f461ee96538f3ff821be7429a0a7efbd5810e050daf1537",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:33:21Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All interpretive statements trace to Q-HINH lines 3, 5-7: 不為僧道定主孤刑，不夭則貧; 父母兄弟不得全; 二限逢之主出家，官事牢獄失財; 入廟則吉; 未必是兇星; 入廟名為天喜神; 昌曲吉星來湊合，定然獻策到王庭; 刑居寅上並酉戌，更臨卯位自光明，必遇文星成大業，掌握邊疆百萬兵; 為僧為道是孤身; 天哭二星皆同到，終是難逃有疾人. Paraphrase only, no lengthy copying.",
+          "locator": "Q-HINH:1-7"
+        },
+        {
+          "severity": "LOW",
+          "text": "Limitations cite 'ghi chép từ sách Tân Biên' (hành Hỏa; extra military/medical/adverse clauses; Thân/Tuất difference). T1-OBS is an AI remote observation of a PDF, not original text; the prose discloses it is a summary note, not verbatim, and uses it only to disclose gaps, not as interpretation. Acceptable, but 'ghi chép từ sách' slightly overstates how direct the note is.",
+          "locator": "sections[4]; sections[5].paragraphs[2-3]; T1-OBS:3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept: cô hình/yểu/bần tied to thủ mệnh, thân when not monk/Daoist; cát to nhập miếu; hiến kế to Xương, Khúc hội hợp; đại nghiệp/binh quyền to Dần, Dậu, Tuất, Mão plus văn tinh, with an explicit statement that it does not apply to all positions; tật bệnh to Thiên Khốc cùng đến; the vận hạn clause is disclosed but scoped out.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Treating 父母兄弟不得全 as a separate sentence under 天刑守命身 but outside the 不為僧道 condition is an editorial reading of transcription punctuation; it is the more conservative reading for a kin statement and the topic condition (thủ mệnh, thân) is kept, so no defect.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The facts chip 'Nhập miếu cùng văn/cát tinh: mưu lược và quyền võ' compresses the favourable conditions, whereas the prose ties quyền võ to Dần/Dậu/Tuất/Mão plus văn tinh and declines to adopt any brightness table. In the poem these four branches are the stated bright positions following the 入廟 line, so the chip is a fair summary rather than a contradiction a reader would see; noted for precision.",
+          "locator": "facts.themes[1]; sections[2]; sections[4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both polarities kept at source strength: 定主孤刑, 不夭則貧, kin not intact, solitary monk/Daoist body, 難逃有疾 are stated without euphemism; 定然 is kept as the source's own phrasing; 未必是兇星 is rendered 'chưa hẳn là hung tinh', not inflated into an auspicious classification (classification stays unclassified).",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurate, natural Vietnamese with classical terms (thủ mệnh, nhập miếu, cô hình, văn tinh) kept; the epithet 天喜神 is correctly explained as a name for Hình nhập miếu, not Thiên Hỷ.",
+          "locator": "sections[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chưa chọn bảng độ sáng nào làm mặc định' uses 'mặc định', a mildly technical word; understandable to readers and not workflow wording.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Qing/Tân Biên brightness difference (Thân/Tuất) is shown neutrally without choosing a side; 三不子兮 is left uninterpreted and explicitly not read as a statement about children; the un-retained Tân Biên military/medical/adverse clauses and the unadopted hành Hỏa are acknowledged as gaps.",
+          "locator": "sections[4]; sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The kin reading (父母兄弟不得全) appears in prose but not in any structured theme/condition label; this is an omission in the facts, not a contradiction, and the public text carries it in full.",
+          "locator": "claims.themes; sections[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Longevity and illness wording is attributed to the classical text and framed as not for predicting a specific person; 定然 is explicitly marked as the source's manner of speech. No certain medical or mortality prediction.",
+          "locator": "sections[1]; sections[2]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to a Qing transcription (Hy Di tiên sinh Q&A) and to Tân Biên notes is correct; T1-OBS's constraint against treating note-derived material as verified is respected (notes used only for disputes/gaps). The text states the transcription is not collated with the woodblock original and rights are not established; both remain UNRESOLVED.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the Thiên Hình public text, facts, structured claims and disputes against Q-HINH lines 1-7 and the T1-OBS observation note. Unfavourable readings (cô hình, yểu or bần when not monk/Daoist; kin not intact; solitary religious life; illness with Thiên Khốc) and favourable readings (nhập miếu cát, Xương Khúc hiến kế, branch-specific đại nghiệp and binh quyền with văn tinh) are faithful, keep source strength and conditions, disclose the vận hạn clause, and leave 三不子兮 and the brightness variant unresolved. Only LOW/INFO findings (compressed facts chip, kin not in structured labels, minor wording, note-derived gap disclosures). Approved.",
+  "provenanceEvidence": "Claude Code session subagent a94fa7a8d5fe894c6 (fresh review session of the second revision, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

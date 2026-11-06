@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "fc4e402cf150d665e1af163cf21ce47bdbb7807a98fa38ceb562b495cdbde9b4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:37:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements checked against W2 L83, L85, L416-417, L595; IZQA_AST L3, L8-11; IZ3 L498-505, L539; IZ1F L7; W1_D L24; W1_E L167-176; W1_K L141-143. All supported; paraphrased, not reproduced at length.",
+          "locator": "sections[*]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Structured claim zuoyou_liem_kinh fixes 遭刑盜 as 'punishment for robbery', while the public text shows both readings. Not reader-visible; the public text is the more faithful rendering.",
+          "locator": "claims.conditions zuoyou_liem_kinh; IZ3:503-503"
+        },
+        {
+          "severity": "INFO",
+          "text": "The second half of IZ3 L503 (左右昌曲逢羊陀當生暗痣) is not rendered; neutral-polarity omission.",
+          "locator": "IZ3:503-503"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Public facts theme assists_emperor_blessing ('ban phúc các cung') is conditional=false, but IZQA_AST L3 attaches 諸宮降福 to 守身命; the section text correctly says 'ở Thân, Mệnh thì đem phúc cho các cung'.",
+          "locator": "publicContent.facts.themes[0]; IZQA_AST:3-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Ở, giáp hay chiếu Tài Bạch, Quan Lộc' adds 'ở' to 財官兼夾拱; a reasonable but not certain reading of 兼.",
+          "locator": "sections[3].paragraphs[2]; IZ3:504-504"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions such as 三合沖照, 同垣, 陷地加巨門七殺天機, 身命無正曜 and the 三方 exception are kept; 旺地/旺宮 readings are given although no brightness table exists, which the limitations section discloses.",
+          "locator": "sections[1-3]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings (富貴不久, 中局/下局, 離宗庶出, 遭刑盜, 二婚/兩妻, 惡賤遭鉗髡, 遭傷作盜賊) are kept at source strength; excluded male/female/period/palace verses are summarised with both their heavy readings (傷殘/夭, 壽不長, 偏房, 財破人亡, 有也不成器, 早刑) and favourable ones.",
+          "locator": "sections[2]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'sao chủ tể ở ngôi cực' for 帝極主宰之星 is elliptical; 'ngôi đế cực' would carry the term more naturally.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Classical terms (tể phụ, Vũ Môn, ly tông, con dòng thứ, đeo gông, cạo đầu) are kept with brief glosses; no English or workflow wording in public text.",
+          "locator": "sections[*]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Five disagreements (dipper, flank-note months, extra Ming same-palace clause, 財官 vs 財宮, Phu Thê song vs palace line) are shown neutrally without adjudication; missing brightness table, missing placement rule and the joint nature of the song are acknowledged.",
+          "locator": "sections[4]; sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Structured disputes record only two of the five disagreements shown publicly (the 財宮 variant, the Ming same-palace clause and the Phu Thê conflict are not structured). Public text is complete; the record is under-structured.",
+          "locator": "disputes"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claims beyond sources; 刑囚 left unidentified in public text; marriage, birth-status and punishment readings framed as classical opinion, not prediction.",
+          "locator": "sections[2]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the star table, the Q&A section, the joint song, the commentary notes and Qing/Ming witnesses matches the cited lines. The text states the copies are not collated with the woodblock and rights are not established; the Tả Phù/Tả Phụ spelling is correctly described as not a source variant.",
+          "locator": "sections[5].paragraphs[3], [5]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all public sections and facts of Tả Phù against every cited line, the structured claims, disputes and excluded scopes. Favourable and unfavourable readings are faithful and at source strength, conditions are kept, school and witness disagreements are shown neutrally, and excluded verses are disclosed with both their heavy and favourable content. Only low-severity issues remain (a conditional flag on one facts theme, an elliptical rendering of 帝極主宰, a structured-claim reading narrower than the public text, and under-structured disputes). Approved.",
+  "provenanceEvidence": "Claude Code session subagent a401454a76795e8a1 (fresh review session of the second revision, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
