@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDhk",
+  "reviewedDigest": "e299e23e7ccfbd02fa8169a2c6f40cdc734a77ef539ad6bf0ef5478d4c3cae29",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:42:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause matches J2:293 (此星在女命多有瑕玷); the Hán-Việt reading 'thử tinh tại nữ mệnh đa hữu hà điếm' is character-exact and the gloss 'sao này phần nhiều mang tì vết' is faithful. The relation notice renders the whole natal block J2:292-306 in source order, including the identity line (化暗, 主是非), Ta/Huu/Loc Ton hop cuc, Canh/Dinh at Thin/Tuat, Binh/Mau at Ty/Ngo co qua yeu chiet, Giap at Mao with Kinh Duong pha cuc, the thach trung an ngoc sentence with its full malefic tail, the seat table J2:294-299, and the male and female verses J2:301-306. The han verses J2:307-310 are correctly identified as out of natal scope. Nothing is invented; the Chinese is not reproduced beyond the single quoted clause.",
+          "locator": "paragraphs[0]; relationNoticeVi; J2:291-306"
+        },
+        {
+          "severity": "LOW",
+          "text": "'người cao, đầy đặn' for 身長肥胖 renders 肥胖 (stout/fat) mildly; acceptable but slightly gentler than the source. It concerns a neutral physique line, not the served clause.",
+          "locator": "relationNoticeVi: 'Nhập miếu thì người cao, đầy đặn'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition and(native_sex female, star_present menh cu_mon, or(host_stars exact [cu_mon], unresolved formation)) keeps the source-stated sex gate (女命) and star/palace, invents no brightness, stem or Tứ Hóa condition, and leaves the SCOPE-1 node open; under servedUnder MDC-D8A/1#D8A-SOLO it is served only on solo-host Mệnh charts, as the D-8a contract S1 and the adopted record (sha256 b00cd033...) allow. conditionVi states the three conditions and says plainly that with another main star the statement is not shown because the book does not settle it. exclusionVi correctly reports no exclusion, brightness or Tứ Hóa condition in this clause.",
+          "locator": "definition.condition; conditionVi; exclusionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served reading is kept unfavourable (瑕玷 'tì vết', SOURCE_WORDING basis), without euphemism. Adverse adjacent and section readings are disclosed at full strength: 陷地傷夫克子 'hại chồng, khắc con', 丁人遇極淫 'cực kỳ dâm', 孤寡夭折, 若不夭折男盜女娼 'nam làm trộm cướp, nữ làm kỹ nữ', 唇齒有傷兼性猛, 主淫娼 ... 壽夭或兇亡 'yểu thọ hoặc chết dữ'. Favourable readings (享福, 福厚, 財官格, 簾卷珍珠坐繡房) are kept and not amplified. The caution frames 'tì vết' as a traditional judgement and not a certain verdict, which is the required non-prediction framing and does not weaken the reading (OD-INTERP-02).",
+          "locator": "paragraphs[0]; relationNoticeVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In 'Thích gặp Tả Phù, Hữu Bật, Lộc Tồn; người sinh năm Quý, Tân có Mệnh ở Tý hoặc Mão là hợp cục' the semicolon separates the liked stars from the stem/seat clause, which reads slightly toward one of two open groupings of 喜左右祿存六癸六辛生人，命坐子卯合局. It is a disclosure of another unit, not this unit's condition, and does not change the served reading.",
+          "locator": "relationNoticeVi: 'Thích gặp Tả Phù, Hữu Bật, Lộc Tồn;'"
+        },
+        {
+          "severity": "INFO",
+          "text": "Terminology and tone are accurate and natural: hóa khí là ám, chủ thị phi, nhập miếu, hãm địa, vượng địa, bình hòa, cách tài quan, thạch trung ẩn ngọc, dâm xướng, thị nữ, vợ lẽ, chết dữ. 'người sinh năm Đinh gặp' keeps the open operand of 遇.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The SCOPE-1 dependency is disclosed accurately and neutrally: the statement is shown only on solo Cự Môn Mệnh charts because all recorded readings of the clause's scope agree there and differ when another main star shares the palace; the cautionVi explicitly says this is the page's presentation rule, not the book's words. No reading (REPLACE/ADD/DIRECTIONAL) is presented as chosen. Other open readings are not silently resolved: 遇 in 丁人遇極淫 is left open, and the scope of the 會羊陀火鈴化忌 tail (only Thân/Mệnh at Tý/Ngọ or general) is stated as unsettled, which errs toward disclosure. The source disclosure states the transcription has not been collated with the original print.",
+          "locator": "cautionVi; sourceExplanationVi; relationNoticeVi; sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the sources and no certain personal prediction: all adverse kin, longevity and morality images are framed as what the book writes, and the caution denies a certain judgement of the native. 'Theo sách, đây là lời xấu' ties the polarity to the source wording 瑕玷 itself (valenceBasis SOURCE_WORDING) rather than to a B3 grade; no B3 brightness or other grading is attributed to the book. No internal ids, decision keys or editor-directed text appear in the served fields.",
+          "locator": "paragraphs[0]; cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, mục Cự Môn, phần nữ mệnh) matches J2:291-293. sourceAuthentication and rights remain UNRESOLVED in the definition and are not claimed. Only one short classical clause is quoted; the rest is Vietnamese paraphrase. servedUnder cites decision MDC-D8A/1#D8A-SOLO and adoption record sha256 b00cd033..., matching the supplied adoption file (status ADOPTED, S1 and S2). publicContent fields are identical to the editorialDefinition fields (sourceExplanationVi equals detailVi). The sentenceMap sha256 values could not be reproduced as plain UTF-8 sha256 of each field; the hashing method is not stated in the bundle, so this is recorded without severity weight, and contentDigest was taken from the bundle, not recomputed.",
+          "locator": "attributionVi; definition.sourceAuthentication; definition.rights; editorialDefinition.servedUnder; sentenceMap"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves J2:293 此星在女命多有瑕玷 for a female chart with Cự Môn as the only main star in Mệnh, unfavourable, under the owner-adopted D-8a solo-host decision. The sex and star/palace conditions are source-stated; no brightness, stem or Tứ Hóa condition is invented; the co-hosted case stays unresolved and is disclosed as not shown. The Vietnamese is accurate and the polarity is kept at full strength. The relation notice discloses the preceding clauses in the same sentence (入廟 Quý/Tân hưởng phúc; 陷地 hại chồng khắc con; Đinh cực kỳ dâm), the full opening prose including the 男盜女娼 / yểu chiết tail with its scope ambiguity, the seat table, and the male and female verses, including the adverse fallen-seat female verse, at full strength. The decision dependency is described neutrally as a presentation rule and not as the book's words. No internal vocabulary and no certain prediction. Only LOW points: a mild rendering of 肥胖 as 'đầy đặn', and a semicolon in the 喜左右祿存 disclosure that leans slightly toward one grouping. No HIGH or MEDIUM findings. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on model claude-opus-5-5 (profile claude-opus-editorial), with no authoring context, reading only the review directory. Files read and sha256 verified with sha256sum against MANIFEST.txt: bundle.json b07abec97ebca9032f3e24160786e91dc9263441977545757fb380bbfb5a0cfa; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 285-320 read); refs/docs__knowledge__research__v3-m3-menh-wave1b-units__SOURCE_EVIDENCE.md 68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313; refs/docs__knowledge__research__v3-m3-menh-wave1b-units__wave1b-units.json 63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b (cu_mon 02a-09 units read); refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21. The editorial policy file (cf165d06...) was sha256-verified against the manifest but its content was not read; the policy summary in the project instructions was applied. API request ids are not visible in this session."
+}
