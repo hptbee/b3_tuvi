@@ -10,6 +10,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const unitTests = [
     'test/runTestsScheduling.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
+    'test/taiBachRegistration.test.mjs',
     'test/b19d19RuleIdentities.test.mjs',
     'test/b19d19Successor.test.mjs',
     'test/b19d19Preparation.test.mjs',
@@ -143,6 +144,10 @@ export const unitTests = [
     'test/supportingCohortCRegistration.test.mjs',
     'test/supportingCohortDPlacement.test.mjs',
     'test/supportingCohortDRegistration.test.mjs',
+    'test/supportingFiveRegistration.test.mjs',
+    'test/supportingLocRingRegistration.test.mjs',
+    'test/supportingLocAdverseRegistration.test.mjs',
+    'test/supportingYKiepRegistration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',

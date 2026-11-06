@@ -1,0 +1,244 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-that-sat-d8a-1",
+ "about": "Authored Vietnamese editorial content for Thất Sát × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+  "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+ },
+ "sources": [
+  {
+   "id": "J2-360",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 360,
+   "endLine": 360,
+   "original": "七殺入女命吉兇訣",
+   "sha256": "e28d744643587e243d7b1e577847067797407f69b88810ac0c5a061585a977a0",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart verse heading of the Thất Sát section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-361",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 361,
+   "endLine": 361,
+   "original": "女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛。",
+   "sha256": "593fa3eed96db6c2305eaf1e6c5eaa3318077be404598b4bf87643b9fcbec22c",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "first female-chart verse of the Thất Sát section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-362",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 362,
+   "endLine": 362,
+   "original": "七殺孤星貪宿逢，火陀湊合非為貴，女人得此性不良，只好偏房為使婢。",
+   "sha256": "b06fef3a873f0200954e9c48536d4c3048a9cf9984ab89f07b18535cdd184ddf",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "second female-chart verse (bounded context, no borrowing)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W2B-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+   "sha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W2B-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/SOURCE_EVIDENCE.md",
+   "sha256": "25b44f3e3e91ccbb9d2ee076e7d8432a06af5ca07769ed2df5843cc328796b5f",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:that_sat:19",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "that_sat",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-that-sat-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong bài phú về Thất Sát cho nữ mệnh: “nữ mệnh sầu phùng Thất Sát tinh, tác sự quả đoán hựu thông minh, khí cao chí đại vô nam nữ, bất miễn hình phu lịch khổ tân”. Nghĩa là nữ mệnh ngại gặp Thất Sát: làm việc quả quyết lại thông minh, khí cao chí lớn, nhưng không có con trai con gái, khó tránh hình khắc chồng và trải nhiều cay đắng. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Thất Sát ở cung Mệnh; và Thất Sát là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Bài phú này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "Các lời về con cái, hôn nhân và gian khổ là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời dự đoán chắc chắn về con cái, hôn nhân hay đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của bài phú đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+    "detailVi": "Bài phú này là bài đầu trong phần “Thất Sát nhập nữ mệnh cát hung quyết”, quyển 2. “Vô nam nữ” ở đây chỉ con cái của người có lá số, không phải tên sao. Sách không nói bài phú dành riêng cho trường hợp Thất Sát đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Bài phú kế tiếp trong cùng phần viết: Thất Sát là cô tinh, gặp Tham Lang, lại hợp với Hỏa Tinh, Đà La thì không phải là quý; đàn bà có cách này tính không tốt, chỉ hợp làm vợ lẽ, tì thiếp. Lời ấy có điều kiện riêng về các sao gặp gỡ, hiện chưa xác định được, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời ấy.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thất Sát, bài phú cho nữ mệnh.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "6c2a3d3928f0371d4860f2afd5715e5df1a181f44f0699f7d91a421bec767944",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "37efc520103d888b380ea9a970bc04fff3ad5092a9aef4f0fa80515106d6b40a",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "3c89626e9d2028e6912174bc2bf5e806a8bacb212afb5d493faddad49bccafeb",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ecbc3b5f14b712937a6ddd4d2e404f0dc0fcd7b0d092af9ebcc8073eb985bfd8",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "e7a224d14fd968a5735f2df72d15164a8a7ca21789160df016c5ab0afbf00671",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "1c936c46dffce6c1c77e82b792e8066b24cae87401cd0cf2e99e5bdd962dadc0",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "279061515a9ff10dd2787bfc6c2874dd661a3d0a3374483f6d5bab541e70c4bf",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-360",
+      "J2-361",
+      "J2-362",
+      "W2B-UNITS",
+      "W2B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

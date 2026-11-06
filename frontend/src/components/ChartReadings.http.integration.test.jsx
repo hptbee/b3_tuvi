@@ -136,7 +136,17 @@ const otherCases=[
  ['Thiên Phủ 06b contested at Thìn',birth(15,1,1985,18,1),[],false,'not_evaluable','thien_phu'],
  ['Thiên Phủ 06b contested at Mùi',birth(11,9,2020,2,1),[],false,'not_evaluable','thien_phu'],
  ['Thiên Phủ 06b contested (female)',birth(15,12,2024,18,-1),[],false,'not_evaluable','thien_phu'],
- ['Thiên Phủ conditions absent',birth(10,12,2001,10,-1),[],false,'no_applicable','thien_phu']
+ ['Thiên Phủ conditions absent',birth(10,12,2001,10,-1),[],false,'no_applicable','thien_phu'],
+ // Served under the owner-adopted D-8a decision: only on a chart where the host is the only main star in Mệnh.
+ ['Tham Lang 05a solo female',birth(18,9,2011,22,-1),['05a'],false,'released','tham_lang'],
+ ['Tham Lang 05a co-hosted',birth(9,5,1963,16,-1),[],false,'not_evaluable','tham_lang'],
+ ['Tham Lang 05a male',birth(21,12,1975,8,1),[],false,'no_applicable','tham_lang'],
+ ['Thiên Lương 02 and 07a solo female',birth(18,9,2020,8,-1),['02','07a'],false,'released','thien_luong'],
+ ['Thiên Lương 02 solo male',birth(21,9,2017,4,1),['02'],false,'released','thien_luong'],
+ ['Thiên Lương co-hosted',birth(12,10,1981,14,-1),[],false,'not_evaluable','thien_luong'],
+ ['Thất Sát 19 solo female',birth(28,12,1978,16,-1),['19'],false,'released','that_sat'],
+ ['Thất Sát 19 co-hosted',birth(20,12,1988,18,-1),[],false,'not_evaluable','that_sat'],
+ ['Thất Sát 19 male',birth(18,9,1982,9,1),[],false,'no_applicable','that_sat']
 ];
 // Released Ref001 co-host units outside Mệnh, engine casts checked by the backend wave regression
 // (Tham Lang / Phúc Đức :2 and Liêm Trinh / Mệnh 09 above are engine casts found against the committed runtime).
@@ -148,13 +158,16 @@ const palaceCases=[
  ['Thiên Lương + Thiên Cơ at Nô Bộc',birth(5,4,1980,8,1),['P2:thien_luong:no_boc:2'],false,'released','thien_luong','no_boc'],
  ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc'],
  ['Thất Sát + Tử Vi at Thiên Di',birth(1,6,1960,14,1),['P2:that_sat:thien_di:5'],false,'released','that_sat','thien_di'],
+ ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],false,'released','tu_vi','tai_bach'],
+ ['Thiên Phủ + Tử Vi at Tài Bạch (withheld after rejection)',birth(7,1,1960,14,-1),[],false,'no_applicable','thien_phu','tai_bach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(30);expect(committedReleasedCount).toBe(30);
- expect(artifact.candidates.filter(c=>c.publication!=='released')).toEqual([]);
+ expect(artifact.candidates).toHaveLength(36);expect(committedReleasedCount).toBe(35);
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual(['v3u-'+Buffer.from('P2:thien_phu:tai_bach:1').toString('base64url')]);
+
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};

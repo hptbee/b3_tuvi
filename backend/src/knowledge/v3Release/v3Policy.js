@@ -20,10 +20,15 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // M3 Mệnh Wave 2f, Tử Vi (menh-tu-vi-1): 09, 19b; Thiên Phủ (menh-thien-phu-1): 05, 06a, 06b.
  "1f742aa16b0c98bc78e1e0e8586779ff8470f9e3b0c5b220eae24995a835d6a8","309295bce7e98e53197a40c40bf76db2a4c605744e3de72ab78f2303abc3255d","3fabce91ceaf450cf37ac2f57b0718215ae3a5c82689bb48b4db9bdaaf3c3989","b59769dec4de41cfed5a32608bf45305f8438c8419ecf092ab19246c18e85440","a83351021220bc4b3239aea0473390e9f5a8f1b50b425d3ffd5655c65f07abc0",
  "4b4d46fc6711112231cd50fc8289b1de0005a1193e8f08e0248c891db96e6f08",
+ // Served only under the owner-adopted D-8a decision (cohort schema /2): Tham Lang 05a; Thiên Lương 02, 07a; Thất Sát 19.
+ "81a269e4e876467086990e6e8660b754058c9fd0a29229143bf34e176c1b1451","048b3b1d012a8a89f3b880f25593f4a9630f3ff9a65c482cb44f1e43a811ba61",
+ "95e641b6d7175894b9aebdf1cae051c1d664982c53b8df42851dc75c11ffbe2e","7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
- "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460"]);
+ "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
+ // Tài Bạch batch 1 (tai-bach-batch1-cohort), registered WITHHELD in TAI_BACH_BATCH1_UNIT_IDS order. No editorial approval is supplied.
+ "1981d2ce5d3917195cc15b86878fc1c47fe5bbf02efbbc50ebfb149ed186178d","4118ef88b315a78be866edc0d9231d88e13569ea68455cb97e0cc7998b8007e8"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

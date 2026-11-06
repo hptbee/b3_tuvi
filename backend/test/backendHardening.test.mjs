@@ -276,7 +276,16 @@ try {
             "import {createP2Integration} from '../semantics/interpretationV3/p2Integration.js';",
             "import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';"
         ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation and the pinned Wave 1 and Wave 2 cross-wave cell evaluation of the released wave units');
-        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
+        // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
+        const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';
+        assert.deepEqual(semanticsLines(V3_INPUTS), ["import {compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';"], 'v3Inputs.js compiles frozen units only');
+        // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
+        const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
+        assert.deepEqual(semanticsLines(V3_RUNTIME), [
+            "import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';",
+            "import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/authority.js';"
+        ], 'the V3 gateway imports only the owner-capability loader and inspectors');
+        assert.deepEqual(importers.map(f => path.relative(srcRoot, f).replaceAll('\\', '/')).filter(f => !POLICY_IMPORTERS.includes(f) && f !== SERVED_CONTEXTUAL && f !== SERVED_V3 && f !== V3_INPUTS && f !== V3_RUNTIME), [], 'no additional semantic-engine importer bypasses the reviewed publication gateways');
         const rel = f => path.relative(srcRoot, f).replaceAll('\\', '/');
         const envReaders = files.filter(f => /process\.env/.test(readFileSync(f, 'utf8'))).map(rel).sort();
         assert.deepEqual(envReaders, ['db/sqlite.js', 'http/numerologyRateLimit.js', 'http/publicRateConfig.js', 'knowledge/projection/buildProjection.js'],

@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg",
+  "reviewedDigest": "811549910f93542c873f7069871ff1f92aee97803851a08fe79879d1a6c6f3dd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T17:40:11Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause matches J2:332 segment 厚重清秀，聰明耿直，心無私曲好濟施，有壽 (clauseSha256 and the LF line hashes for J2:331-333 recomputed and matching). Every element (厚重清秀, 聰明耿直, 心無私曲, 好濟施, 有壽) is rendered and nothing is added. The detail sentence correctly places the clause right after 天梁屬土，南鬥化蔭，主壽星. The encoded condition, exclusion, conventions and alternatives are identical to the frozen unit in wave2a-units.json. Quotation is limited to the one short clause in Hán-Việt; the rest is paraphrase.",
+          "locator": "paragraphs[0]; detailVi; J2:332"
+        },
+        {
+          "severity": "LOW",
+          "text": "detailVi paraphrases 南鬥化蔭 as 'hóa khí là ấm' and omits 南斗 (Nam Đẩu). This is accurate as far as it goes, and the sentence only situates the clause, but it is not complete.",
+          "locator": "detailVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source states only star (天梁) and the generic opening of its section, so the source conditions are star_present(menh, thien_luong). The SCOPE-1 node or(host_stars exact [thien_luong], unresolved) is marked PROJECT_CONVENTION, and under the servedUnder declaration (MDC-D8A/1#D8A-SOLO, adoption record sha256 b00cd033... verified, statements S1 and S2 ADOPTED) the record is served only where Thiên Lương is the only main star in Mệnh. conditionVi states exactly this ('chính tinh duy nhất', which means main-star solitude and not SOLO-DEF, as the contract requires) and says the reading is not given on co-hosted charts. exclusionVi correctly says there is no exclusion and no brightness or Tứ Hóa condition. The brightness-dependent 要入廟方富貴 and 陷地... clauses belong to other units and are disclosed separately, not merged into this condition. 'Không phân biệt nam nữ' adds no new condition: the generic opening carries no sex condition, and J2:333 is a separate female-chart line.",
+          "locator": "conditionVi; exclusionVi; definition.condition; servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The clause is wholly favourable (virtues plus 有壽), and it is presented as favourable without amplification ('Theo sách, đây là lời tốt'). Rule E: relationNoticeVi now discloses every adjacent and continuation clause of J2:332 and J2:333 at full strength, each with its own condition: 與天機同行居翰苑善談兵; 左右昌曲嘉會出將入相; 要入廟方富貴; 陷地遇火羊破局則下賤孤寡夭折 ('hèn kém, cô quả, yểu chiết'); 逢天機耗殺清閑僧道受製誥; 六壬生人亥卯未宮安命者富貴雙全; and the female line 有男子之誌, 入廟富貴, 陷地加殺傷夫克子又淫賤 ('hại chồng khắc con, lại dâm tiện'). None is dropped or attached to the wrong condition, and the notice states that the served reading neither softens nor replaces them. The defect named in the earlier rejection is fixed.",
+          "locator": "relationNoticeVi; J2:332; J2:333"
+        },
+        {
+          "severity": "LOW",
+          "text": "下賤 is rendered 'hèn kém'. That is acceptable, but slightly milder than the classical 'hạ tiện' / 'hèn hạ' (lowly, base). It is not a material softening, because 孤寡 and 夭折 are kept at full strength next to it.",
+          "locator": "relationNoticeVi, sentence 2"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the Hán-Việt transliteration, 好 in 好濟施 (verb, 'to be fond of') is conventionally read 'hiếu', not 'hảo'. 施 in the giving sense is usually 'thí' (as in bố thí), though 'thi' is a valid reading. The gloss that follows ('thích giúp đỡ, bố thí') conveys the right meaning.",
+          "locator": "paragraphs[0], quoted Hán-Việt"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đầy đặn' for 厚重 leans toward physical plumpness. 厚重 primarily means weighty, dignified and sincere, which 'chững chạc' already carries. 'Không thiên vị, quanh co' for 私曲 narrows 'selfish' to 'partial'; 'không vụ lợi, không quanh co' would be closer. Both readings are defensible and neither changes the polarity.",
+          "locator": "paragraphs[0], gloss"
+        },
+        {
+          "severity": "INFO",
+          "text": "The classical terms are kept: hàn uyển, xuất tướng nhập tướng, nhập miếu, hãm địa, phá cục, cô quả, yểu chiết, dâm tiện, phú quý song toàn. The register is natural and neutral.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The decision dependency is disclosed as the gateway amendment requires: the condition says when the reading is given, and the caution says why. The caution says the recorded interpretations of the clause's scope agree on solo-host charts and diverge on co-hosted ones, and labels this as the page's presentation rule, not the book's words. This matches MDC-D8A/1 §1 and §3: solo agreement among REPLACE, ADD and DIRECTIONAL, and co-hosted charts UNRESOLVED. It uses no internal ids, and 'đã được ghi nhận' honestly limits the claim to the recorded alternatives (contract §10 residual risk). The text does not claim the owner chose a reading, and it does not hide the open co-host question. The source-gap disclosure ('bản chép nguồn chưa được đối chiếu với bản khắc gốc') is present.",
+          "locator": "cautionVi; conditionVi; detailVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'Có thọ' is framed as a traditional image linked to 主壽星 and explicitly 'không phải lời dự đoán về tuổi thọ hay sức khỏe' (Rule G). The adverse kin and longevity terms in the relation notice are attributed to the book, not predicted of the reader. There are no scientific or diagnostic claims. The served text contains no internal vocabulary (no SCOPE-1, D-8a, unit ids, status codes) and no editor-directed instructions.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription, juan 2, Thiên Lương section, opening prose) matches the cited J2:331-333 (sourceId ziwei-quanshu-iztro-transcription, QING_IZTRO). The quotation is short and the rest is paraphrased. Source authentication and rights are recorded as UNRESOLVED and are not claimed. No reviewer or human approval is asserted in the public text.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Thiên Lương in Mệnh, generic opening clause 厚重清秀，聰明耿直，心無私曲好濟施，有壽 (J2:332), served only on charts where Thiên Lương is the only main star in Mệnh under MDC-D8A/1#D8A-SOLO. The adoption record (S1, S2 ADOPTED) and its sha256 were verified. The encoded condition matches the frozen unit and the D-8a contract. The Vietnamese condition and caution disclose the dependency neutrally, with no internal vocabulary, and match the gateway amendment ('Plain APPLIES + prose'). The relation notice now discloses all remaining clauses of J2:332 and the female line J2:333 at full adverse strength (下賤孤寡夭折; 傷夫克子又淫賤), each with its own condition, which fixes the earlier rejection. 有壽 is framed per Rule G. Only LOW findings remain: Hán-Việt readings hảo/thi (better hiếu/thí), 'đầy đặn' and 'thiên vị' as slightly narrow glosses of 厚重 and 私曲, 'hèn kém' for 下賤 slightly mild, and 南斗 omitted in the detail sentence. All seven dimensions PASS.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context and no access to earlier review reasoning beyond the revision rationale inside the bundle. I read only files in the review directory and recomputed each sha256 against MANIFEST.txt (all matched): bundle.json b05053b99e0f4e32520712990cbb191b4766cd9f997311e4d3e8da3136180a78; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/...derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (LF line hashes 331/332/333 also matched); refs/...SOURCE_EVIDENCE.md b117fb39baf18b69434c2358f6da89a2f60f69cd1223e6d3a424b954a525d294; refs/...wave2a-units.json ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md 3042e4b2e15a9bddea077d2db99da990900e1dc9e4c42b05ebc9687f139d0166. API request ids are not visible in this session."
+}

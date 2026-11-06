@@ -1,0 +1,41 @@
+{
+  "schema": "b3.supporting-source-capture/1",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "observedDate": "2026-11-06",
+  "captureMethod": "PARENT_OBSERVED_WEB_PDF_PARSED_TEXT_LITERAL_LF_NO_TYPO_REPAIR",
+  "parentObservationRef": "turn900251view0",
+  "observer": "root agent observed remote parsed PDF; exact text and parser coordinates transmitted to author",
+  "pdfPages": 277,
+  "parserLines": 9861,
+  "fullPdfBytesRehashed": false,
+  "imageVerification": "NOT_PERFORMED",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "excerpts": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/thien-y.txt",
+      "captureLfSha256": "7ec33089b0f7872adfc8d330750e7fc08d8abb3b1895aafe87eab77435217a4b",
+      "pdfPage0Based": 44,
+      "pdfPage1Based": 45,
+      "section": "3.49",
+      "lineMap": [
+        1384,
+        1385
+      ]
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/kiep-sat.txt",
+      "captureLfSha256": "024db155662a7dc099e0ee4f4b90c91628c43bfa0690243f43db42f4c92daa40",
+      "pdfPage0Based": 45,
+      "pdfPage1Based": 46,
+      "section": "3.53",
+      "lineMap": [
+        1404,
+        1405,
+        1406,
+        1407
+      ]
+    }
+  ],
+  "notice": "Hashes bind retained excerpt LF bytes only. No full-PDF rehash or image/original-edition authentication by author. Source/profile authentication and rights remain unresolved."
+}

@@ -1,0 +1,4625 @@
+{
+  "schema": "b3.supporting-backlog-inventory/1",
+  "baseline": "a21bd621",
+  "evidenceClass": "REPOSITORY_SNAPSHOT_NOT_EDITORIAL_APPROVAL",
+  "ownershipBasis": "Task coordination reservation, not repository authorship or release authority; PR398 reservation is supplied by the parent task.",
+  "scanScope": [
+    "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+    "docs/knowledge/research/supporting-stars-c2/ready-records.authored.json",
+    "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+    "docs/engineering/release-preparation/supporting-blessing-1/handoff.json",
+    "docs/engineering/release-preparation/supporting-blessing-1/registration.json",
+    "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+    "docs/engineering/release-preparation/supporting-cohort-b-2/intake.json",
+    "docs/engineering/release-preparation/supporting-cohort-b-2/thuong-correction.json",
+    "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+    "docs/engineering/release-preparation/supporting-cohort-c-1/acquisition.json",
+    "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/acquisition.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/future-context.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-canonical/intake.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json",
+    "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+    "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+    "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+    "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+    "docs/engineering/release-preparation/supporting-khoi-viet-c1/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-ten-star-scope/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+    "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+    "docs/engineering/release-preparation/supporting-ten-star-scope/thien-tai.authored.json",
+    "docs/engineering/release-preparation/supporting-thuong-su-1/intake.json",
+    "docs/engineering/release-preparation/supporting-tru-tho-1/candidates.authored.json",
+    "docs/engineering/release-preparation/supporting-tru-tho-1/handoff.generated.json",
+    "docs/engineering/release-preparation/supporting-tru-tho-canonical/baseline.json",
+    "docs/engineering/release-preparation/supporting-tru-tho-canonical/handoff.json",
+    "docs/engineering/release-preparation/supporting-xuong-khuc-b1/handoff.json",
+    "docs/engineering/release-preparation/supporting-xuong-khuc-b1/registered-review-intake.json"
+  ],
+  "catalogGroups": {
+    "chinh_tinh": 14,
+    "tu_hoa": 4,
+    "marker": 2,
+    "phu_tinh": 79
+  },
+  "totals": {
+    "catalog": 99,
+    "supporting": 79,
+    "canonical": 21,
+    "withheldCanonical": 21,
+    "released": 0
+  },
+  "stateCounts": {
+    "AUTHORED_BOUNDED_LOCAL_CORE": 5,
+    "AUTHORED_LOCATOR_ONLY": 3,
+    "AUTHORED_REMOTE_HASH_LOCATORS": 1,
+    "AUTHORED_SOURCE_LIMITED": 1,
+    "AUTHORED_SOURCE_READY_IN_EXISTING_COHORT_C": 2,
+    "CANONICAL_WITHHELD": 21,
+    "IDENTITY_DEFERRED": 1,
+    "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS": 22,
+    "PAIR_ONLY_CONTRACT_GAP": 2,
+    "SOURCE_LIMITED": 21
+  },
+  "ownershipCounts": {
+    "REMAINING_BACKLOG": 59,
+    "RESERVED_COHORT_A": 10,
+    "RESERVED_COHORT_C_PR398": 10
+  },
+  "limits": [
+    "Placement references are existing REF001 source-profile rows, not fresh audit results or universal verification.",
+    "Missing placement rows mean no REF001 row in the three selected audit arrays; they do not establish missing placement verification.",
+    "Packet references record historical claims verbatim and may predate canonical registration. Current runtime and registration take precedence.",
+    "No-draft status is limited to scanScope, not an assertion that no source or research exists elsewhere.",
+    "Source authentication, rights, exact-current editorial review and public release are separate gates."
+  ],
+  "rows": [
+    {
+      "starId": "kinh_duong",
+      "displayName": "Kình Dương",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/1"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "5a7c6d153d65cd9cbd33a311916443eae97f235b10eee3fef992da57d2e9db6a",
+            "contentDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "da_la",
+      "displayName": "Đà La",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/2"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "b564f43b4866ef39d4c7beaa59c20c8bb1cd023d5ab4277ddc3ae88776ac8532",
+            "contentDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "hoa_tinh",
+      "displayName": "Hỏa Tinh",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/3"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "f323d9d89189ebe585e627e980ce5770377d1501ac61ba9a8b2110d6f87ff77e",
+            "contentDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "linh_tinh",
+      "displayName": "Linh Tinh",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/4"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "af6bd8e9192e124aaa15896dc0434df2888487fa04ebfc3f8121076a35a89989",
+            "contentDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "dia_khong",
+      "displayName": "Địa Không",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/5"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "d78d4bf36f05d6852f7f92c268ab392a5da5cbd696cd603e06adb081bd611760",
+            "contentDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "dia_kiep",
+      "displayName": "Địa Kiếp",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/6"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "61d8fdfc62d6062a2a1b61ec18f3a0b2924dd877d2abacc481a224be30a71afa",
+            "contentDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_khong",
+      "displayName": "Thiên Không",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "IDENTITY_DEFERRED",
+      "stateEvidence": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/deferred/0"
+        }
+      ],
+      "nextAction": "Resolve classical 天空 versus engine year-based Thiên Không identity; retain owner/image-check boundary.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/74",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-THIEN-KHONG"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/deferred/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "dai_hao",
+      "displayName": "Đại Hao",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/17"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/21",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/33",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-2/intake.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "414d04906d8794a5096c7ab63e9f594918b098f236d7a29d4ac915ac831415e8",
+            "contentDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "meaning": "BOUNDED_SOURCE_READY",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "BOUNDED_SOURCE_READY",
+            "source": "SOURCE_LOCATED",
+            "technicalVerification": "PROPOSAL_INTEGRITY_ONLY",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "908b4f5525d3048941cec9f6cf479cfea148e3accebb9769f1ffee82bb4791fb",
+            "contentDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "tieu_hao",
+      "displayName": "Tiểu Hao",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Resolve terse individual source predicate before registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/15",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/27",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_SCOPE_AND_QING_PREDICATE_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "meaning": "SOURCE_LIMITED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "technicalVerification": "PROPOSAL_INTEGRITY_ONLY",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "2c66dbeab729ee4cd6cdd5e9314ae43143c0079d5cdd5fa8c7544bf41ec9cb81",
+            "contentDigest": "28583c54e7e54ecd1d9c02e5e9696aa065b14ee3dae5f004f42816fd9ecec2a7"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thai_tue",
+      "displayName": "Thái Tuế",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_LOCATOR_ONLY",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Acquire exact local source captures and span hashes before registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/0",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "blocker": "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": null,
+            "sourceSpanHash": null,
+            "proposedContentDigest": "9485810d4c4f281a78bf216bc502649a3799a0c897c7ea9297fa2290d7496f6b"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thieu_duong",
+      "displayName": "Thiếu Dương",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/18"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/1",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/handoff.generated.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "5e9d5d671fe81100fd856ca70b2e9992a1441a91ff6e0cdeef855f1f05c8c09f",
+            "contentDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-canonical/intake.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "1f72a6933467a38206614ff35cfd672bbe9ec959977d73ed19d6601eac8e48bc",
+            "contentDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "tang_mon",
+      "displayName": "Tang Môn",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/blockedRecords/0"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/2",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/contextualOnly/entries/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+          "pointer": "/blockedRecords/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SOURCE_LIMITED",
+            "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+            "generalMeaning": null,
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/blockedRecords/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED_ELEMENT_ONLY",
+            "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+            "generalMeaning": null,
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thieu_am",
+      "displayName": "Thiếu Âm",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_LOCATOR_ONLY",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/2"
+        }
+      ],
+      "nextAction": "Acquire exact local source captures and span hashes before registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/3",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "blocker": "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": null,
+            "sourceSpanHash": null,
+            "proposedContentDigest": "45eeb86b7a67a005baa1ad081cf477a2cc33f41bb7d1aaaef2a3f09d772dbbda"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "quan_phu_f9",
+      "displayName": "Quan Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_LOCATOR_ONLY",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Acquire exact local source captures and span hashes before registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/4",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "PLACEMENT_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "technicalVerification": "BLOCKED_REVIEW_EVIDENCE_CAPTURE",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "blocker": "EXACT_LOCAL_REVIEW_EVIDENCE_CAPTURE_REQUIRED",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": null,
+            "sourceSpanHash": null,
+            "proposedContentDigest": "3a48a57f943d8fd825cf38e19e6d202e6330c707861aa77ca29945b42af0bf2e"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "tu_phu",
+      "displayName": "Tử Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/5",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "SHARED_TU_TRUC_GENERAL_SUBJECT",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "tue_pha",
+      "displayName": "Tuế Phá",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/19"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/6",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/handoff.generated.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "029dbb222a3031be181a3b1f5a0a80cc503031843a60e0aa7267cfe731fef9be",
+            "contentDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-canonical/intake.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "117c3c379c40827d38519bda9af9f606b4fd75148ec4c2b196273f30d476e820",
+            "contentDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "long_duc",
+      "displayName": "Long Đức",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/2"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/7",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "SHARED_LONG_PHUC_GENERAL_AND_TU_DUC_SCOPE",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "bach_ho",
+      "displayName": "Bạch Hổ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/blockedRecords/1"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/8",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/contextualOnly/entries/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+          "pointer": "/blockedRecords/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SOURCE_LIMITED",
+            "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+            "generalMeaning": null,
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+          "pointer": "/blockedRecords/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED_ELEMENT_ONLY",
+            "blocker": "Retained individual table gives element only; natal individual general meaning not established. Temporal/combination clauses cannot be transferred.",
+            "generalMeaning": null,
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "phuc_duc",
+      "displayName": "Phúc Đức",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/3"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/9",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "SHARED_LONG_PHUC_GENERAL_AND_TU_DUC_SCOPE",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/7",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "dieu_khach",
+      "displayName": "Điếu Khách",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/20"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/10",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "SOURCE_PROFILE_VERIFIED_T1_NATAL",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/handoff.generated.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "15c3783c2415d624af91fbc4cf7adee2e15a8a2b429a0d24442a69aaf9817d40",
+            "contentDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/8",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-canonical/intake.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "8a878015c6e6b693768949f8d4b74a59ab643ec2cde742b72ce108b0a81945da",
+            "contentDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "truc_phu",
+      "displayName": "Trực Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/11",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-TUE"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "SHARED_TU_TRUC_GENERAL_SUBJECT",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/records/9",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "loc_ton",
+      "displayName": "Lộc Tồn",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/0"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "16089c4f6ce147e61efaca5e6767aa9537c32574fa51d3410660f44d03889376",
+            "contentDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "bac_si",
+      "displayName": "Bác Sĩ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/12",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/24",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "luc_si",
+      "displayName": "Lực Sĩ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/13",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/25",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "thanh_long",
+      "displayName": "Thanh Long",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/14",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/26",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "tuong_quan",
+      "displayName": "Tướng Quân",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/16",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/28",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "tau_thu",
+      "displayName": "Tấu Thư",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/17",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/29",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "phi_liem",
+      "displayName": "Phi Liêm",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/18",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/30",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "hi_than",
+      "displayName": "Hỉ Thần",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/19",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/31",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "benh_phu",
+      "displayName": "Bệnh Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/20",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/32",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "phuc_binh",
+      "displayName": "Phục Binh",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/22",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/34",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "quan_phu_1ee7",
+      "displayName": "Quan Phủ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH",
+        "SOURCE_AMBIGUOUS"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/23",
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/35",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-BAC",
+            "K-T1-BAC-ANCHOR",
+            "K-M-BAC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+          "pointer": "/separateCatalogIdentity",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "thien_khoi",
+      "displayName": "Thiên Khôi",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "PAIR_ONLY_CONTRACT_GAP",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+          "pointer": "/record"
+        }
+      ],
+      "nextAction": "Resolve pair representation without splitting shared attribution into individual meaning.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/optionalDecisions/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+          "pointer": "/record",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "status": {
+              "research": "AUTHORED",
+              "technicalVerification": "PENDING_CHECKS",
+              "editorialApproval": "NONE",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/handoff.generated.json",
+          "pointer": "",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "contractReadiness": "BLOCKED_PAIR_CONTRACT",
+            "technicalChecks": "SOURCE_HASH_AND_CONTENT_SHAPE_ONLY",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "caf3f45d0e0c25d69872cf20726f4147ce68e904cd86be74761f181bd5374c90",
+            "contentDigest": "9ae2b0b522d59d357fa7da0ec088905be9d4aee362d057d5a86eeb21aac4936a"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_viet",
+      "displayName": "Thiên Việt",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "PAIR_ONLY_CONTRACT_GAP",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+          "pointer": "/record"
+        }
+      ],
+      "nextAction": "Resolve pair representation without splitting shared attribution into individual meaning.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/optionalDecisions/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+          "pointer": "/record",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "status": {
+              "research": "AUTHORED",
+              "technicalVerification": "PENDING_CHECKS",
+              "editorialApproval": "NONE",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/handoff.generated.json",
+          "pointer": "",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "contractReadiness": "BLOCKED_PAIR_CONTRACT",
+            "technicalChecks": "SOURCE_HASH_AND_CONTENT_SHAPE_ONLY",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "caf3f45d0e0c25d69872cf20726f4147ce68e904cd86be74761f181bd5374c90",
+            "contentDigest": "9ae2b0b522d59d357fa7da0ec088905be9d4aee362d057d5a86eeb21aac4936a"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "van_xuong",
+      "displayName": "Văn Xương",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/7"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/7",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+            "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/handoff.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+            "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/registered-review-intake.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+            "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "van_khuc",
+      "displayName": "Văn Khúc",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/8"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/8",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "86ec7d8b1960ea648357d31bee3a354135085120a03f6390a969c49d26e47992",
+            "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/handoff.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "86ec7d8b1960ea648357d31bee3a354135085120a03f6390a969c49d26e47992",
+            "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/registered-review-intake.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "86ec7d8b1960ea648357d31bee3a354135085120a03f6390a969c49d26e47992",
+            "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "ta_phu",
+      "displayName": "Tả Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/10"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/optionalDecisions/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/10",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "4986dfffa1917d7510c7478ba8ebae1a8872e4284e83ba7af49a96ce31de2a48",
+            "contentDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "huu_bat",
+      "displayName": "Hữu Bật",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/11"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/optionalDecisions/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/11",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "d0c3b18b84902b94ecb94a7b86863783a0923e7b059ba97761a8b84156dfcd2c",
+            "contentDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "dao_hoa",
+      "displayName": "Đào Hoa",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_BOUNDED_LOCAL_CORE",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/2"
+        }
+      ],
+      "nextAction": "Inspect existing five-star handoff and exact sources for additive withheld registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/44",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-DAO"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "AUTHORED",
+            "blockers": [
+              "NOT_CANONICALLY_REGISTERED",
+              "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+              "SOURCE_AUTHENTICATION_UNRESOLVED",
+              "RIGHTS_UNRESOLVED",
+              "ORIGINAL_GENERAL_SOURCE_NOT_MATERIALIZED",
+              "SHARED_SOURCE_SCOPE_NOT_INDIVIDUALLY_RESOLVED",
+              "HAN_IDENTITY_NOT_GLOBALLY_ESTABLISHED"
+            ],
+            "technicalChecks": "HASH_AND_CONTENT_SHAPE_PASS",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "7d587073ff89130cbff9a8a099fe7f31ac7fe5fcd2c0baf15fcd14d3741e5e1e",
+            "contentDigest": "5c556fc974b86733edc91f71216df733d8e8c05da35012dc469489b848287ed3"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "hong_loan",
+      "displayName": "Hồng Loan",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_BOUNDED_LOCAL_CORE",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/3"
+        }
+      ],
+      "nextAction": "Inspect existing five-star handoff and exact sources for additive withheld registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH",
+        "SOURCE_AMBIGUOUS"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/45",
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "sourceRefs": [
+            "K-T1-HONG",
+            "K-M-HONG"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/47",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-HONG",
+            "K-M-HONG"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "AUTHORED",
+            "blockers": [
+              "NOT_CANONICALLY_REGISTERED",
+              "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+              "SOURCE_AUTHENTICATION_UNRESOLVED",
+              "RIGHTS_UNRESOLVED",
+              "ORIGINAL_GENERAL_SOURCE_NOT_MATERIALIZED",
+              "SHARED_SOURCE_SCOPE_NOT_INDIVIDUALLY_RESOLVED"
+            ],
+            "technicalChecks": "HASH_AND_CONTENT_SHAPE_PASS",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "3f08fb7c6b676e8ab819536c9189066af6d03f58ce99f93669079780e85bdfde",
+            "contentDigest": "dba17016e49c3cadb7cd6e404db0ed35c22729495e265e144839eda9b417bacc"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_hy",
+      "displayName": "Thiên Hỷ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_BOUNDED_LOCAL_CORE",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/4"
+        }
+      ],
+      "nextAction": "Inspect existing five-star handoff and exact sources for additive withheld registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH",
+        "SOURCE_AMBIGUOUS"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/46",
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "sourceRefs": [
+            "K-T1-HONG",
+            "K-M-HONG"
+          ]
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/48",
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-HONG",
+            "K-M-HONG"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "AUTHORED",
+            "blockers": [
+              "NOT_CANONICALLY_REGISTERED",
+              "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+              "SOURCE_AUTHENTICATION_UNRESOLVED",
+              "RIGHTS_UNRESOLVED"
+            ],
+            "technicalChecks": "HASH_AND_CONTENT_SHAPE_PASS",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "dd2c656c98daa7b064290a60d05e46c73aa6cfad73161d75b52b907397250c35",
+            "contentDigest": "da84145763bade47fde62f12b46eadfd3813e906a68e4c08a0991016b5146b0c"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_dieu",
+      "displayName": "Thiên Diêu",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_BOUNDED_LOCAL_CORE",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Inspect existing five-star handoff and exact sources for additive withheld registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/9",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "AUTHORED",
+            "blockers": [
+              "NOT_CANONICALLY_REGISTERED",
+              "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+              "SOURCE_AUTHENTICATION_UNRESOLVED",
+              "RIGHTS_UNRESOLVED"
+            ],
+            "technicalChecks": "HASH_AND_CONTENT_SHAPE_PASS",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "f20dc5efdfb8f2e2eeef2557a1b73f619b26567aff22446f566d0a12f9f1ace6",
+            "contentDigest": "736139993b75069ee4f344530e8fc8ba1b85fa41f039efc718f37c5a5ed94f4b"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_y",
+      "displayName": "Thiên Y",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/10",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "thien_hinh",
+      "displayName": "Thiên Hình",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_BOUNDED_LOCAL_CORE",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Inspect existing five-star handoff and exact sources for additive withheld registration.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/8",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "AUTHORED",
+            "blockers": [
+              "NOT_CANONICALLY_REGISTERED",
+              "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED",
+              "SOURCE_AUTHENTICATION_UNRESOLVED",
+              "RIGHTS_UNRESOLVED"
+            ],
+            "technicalChecks": "HASH_AND_CONTENT_SHAPE_PASS",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "44d0be81a5ca55f437a598a778d1b5cb73ae416cf3ec4524a37e31a5fc0c062c",
+            "contentDigest": "66a3367f1085db24db3c180f8e79870fd25090907b8adefed04948fde17fd316"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_khoc",
+      "displayName": "Thiên Khốc",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/36",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-KHOC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+          "pointer": "/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SHARED_SOURCE_ATTRIBUTION_OPEN",
+            "blocker": "The full Qing entry addresses Khốc/Hư together; no invented distribution of every pair clause to either individual.",
+            "generalMeaning": null,
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_AND_PROFILE_SCOPE_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/contextualOnly/entries/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "thien_hu",
+      "displayName": "Thiên Hư",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/37",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-KHOC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+          "pointer": "/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SHARED_SOURCE_ATTRIBUTION_OPEN",
+            "blocker": "The full Qing entry addresses Khốc/Hư together; no invented distribution of every pair clause to either individual.",
+            "generalMeaning": null,
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_AND_PROFILE_SCOPE_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/contextualOnly/entries/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        }
+      ]
+    },
+    {
+      "starId": "thien_ma",
+      "displayName": "Thiên Mã",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/9"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [],
+      "placementEvidence": [],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+          "pointer": "/records/9",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "not_executed",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            },
+            "sourceRevision": "074969f3df184729946457fffc5a358a444300203197d8aefb5ca9c4cc9e3b2d",
+            "contentDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "hoa_cai",
+      "displayName": "Hoa Cái",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_SOURCE_READY_IN_EXISTING_COHORT_C",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Continue existing cohort C registration ownership; no duplicate proposal.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/73",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-HOA-CAI"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "SOURCE_PROFILE_VERIFIED_REUSED_F01",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "82fef682af61435aa1f7aa1a585b858a6ab4339f29115010b564c6003fe579b8",
+            "contentDigest": "3f857c2c177b7f1053074e5322657530caf814216432d18c77f0b6b23b82e593"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "co_than",
+      "displayName": "Cô Thần",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/22",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-QUAN-CO"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+          "pointer": "/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SOURCE_LIMITED",
+            "blocker": "No standalone original general meaning found in held corpus; do not infer from the name or Vũ Khúc being called 寡宿.",
+            "generalMeaning": null,
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "qua_tu",
+      "displayName": "Quả Tú",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/23",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-QUAN-CO"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+          "pointer": "/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": "SOURCE_LIMITED",
+            "blocker": "No standalone original general meaning found in held corpus; do not infer from the name or Vũ Khúc being called 寡宿.",
+            "generalMeaning": null,
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "long_tri",
+      "displayName": "Long Trì",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/38",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-LONG"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "phuong_cac",
+      "displayName": "Phượng Các",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/39",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-LONG"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "giai_than",
+      "displayName": "Giải Thần",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/4"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/15",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-AN-GIAI"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "SOURCE_LIMITED_SHARED_CORE_AND_IDENTITY"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_FAVOURABLE_CORE_INDIVIDUAL_ADVERSE_CLAUSE",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "tam_thai",
+      "displayName": "Tam Thai",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/2"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/0",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/0",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "state": "SOURCE_LIMITED_SHARED_DEFECTIVE_TEXT"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_CORE_AND_PRINTED_INCOMPLETE_PHRASE",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "bat_toa",
+      "displayName": "Bát Tọa",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/3"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/1",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/0",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "state": "SOURCE_LIMITED_SHARED_DEFECTIVE_TEXT"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_CORE_AND_PRINTED_INCOMPLETE_PHRASE",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "an_quang",
+      "displayName": "Ân Quang",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/6"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/2",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/4",
+          "profile": "MODERN_SETUP",
+          "classification": "MATCH",
+          "sourceRefs": "N-M-QUY"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_FULL_CROSSPAGE_ENTRY",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_quy",
+      "displayName": "Thiên Quý",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/7"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MISMATCH",
+        "SOURCE_AMBIGUOUS"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/3",
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "sourceRefs": "N-T1-P12"
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/5",
+          "profile": "MODERN_SETUP",
+          "classification": "MISMATCH",
+          "sourceRefs": "N-M-QUY"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/7",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/7",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_ENTRY_AND_PLACEMENT_AMBIGUITY",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_tai",
+      "displayName": "Thiên Tài",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_REMOTE_HASH_LOCATORS",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/handoff.generated.json",
+          "pointer": ""
+        }
+      ],
+      "nextAction": "Resolve canonical UTF-8 source-span gap with cohort A owner.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/42",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-THAI-TAI",
+            "K-T1-MENH",
+            "K-T1-CUC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/handoff.generated.json",
+          "pointer": "",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "c48e276d6c063f97002c35b0b483270da87c6f52fa54628f48cbf1157c316c78",
+            "contentDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "AUTHORED_GENERAL_PROSE",
+            "source": "SOURCE_LOCATED",
+            "blocker": "CANONICAL_SOURCE_CAPTURE_AND_SERIAL_INTEGRATION_PENDING",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/thien-tai.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_tho",
+      "displayName": "Thiên Thọ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/16"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/43",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-THAI-TAI",
+            "K-T1-MENH",
+            "K-T1-CUC"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-1/candidates.authored.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-1/handoff.generated.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "b903444a6e6093123face62f73f308b89ac2f2da561a5fad8290aac14207fbdc",
+            "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-canonical/handoff.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "8e5b4f09f4fd480ac6159a95c9406e49c21103758385347b5fd2a134f6e4ef97",
+            "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_quan",
+      "displayName": "Thiên Quan",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/20",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-QUAN-CO"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/2",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "state": "SOURCE_LIMITED_SHARED_ATTRIBUTION"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_GENERAL_ATTRIBUTION",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_phuc",
+      "displayName": "Thiên Phúc",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/1"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/21",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-QUAN-CO"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/2",
+          "scope": "SHARED_RECORD_NOT_INDIVIDUAL",
+          "recordedFields": {
+            "state": "SOURCE_LIMITED_SHARED_ATTRIBUTION"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+          "pointer": "/rows/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {}
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "meaning": "SOURCE_LIMITED",
+            "source": "SOURCE_LOCATED",
+            "blocker": "SHARED_GENERAL_ATTRIBUTION",
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_la",
+      "displayName": "Thiên La",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/18",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-PALACE"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "dia_vong",
+      "displayName": "Địa Võng",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/19",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-PALACE"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "luu_ha",
+      "displayName": "Lưu Hà",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/26",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-STEM"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "kiep_sat",
+      "displayName": "Kiếp Sát",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/24",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-KIEP-PHA"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "pha_toai",
+      "displayName": "Phá Toái",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/25",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-KIEP-PHA"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "thien_su",
+      "displayName": "Thiên Sứ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/14"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/17",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-PALACE"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/ready-records.authored.json",
+          "pointer": "/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "engineering_source_review_not_registered_editorial",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-2/intake.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "38e4fc3b40ced5f026c6aeb09580a2561df7e0192d6c203beb5e85bb64d7476a",
+            "contentDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-thuong-su-1/intake.json",
+          "pointer": "/records/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "38e4fc3b40ced5f026c6aeb09580a2561df7e0192d6c203beb5e85bb64d7476a",
+            "contentDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_thuong",
+      "displayName": "Thiên Thương",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/13"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/16",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-PALACE"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/knowledge/research/supporting-stars-c2/ready-records.authored.json",
+          "pointer": "/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+              "sourceReview": "engineering_source_review_not_registered_editorial",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-2/intake.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
+            "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-b-2/thuong-correction.json",
+          "pointer": "",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "blockers": [
+              "GENUINE_REGISTERED_BASE_REVIEW_REQUIRED",
+              "EXISTING_REVISION_PATCH_HAS_NO_SUPPORTING_UNFAVOURABLE_SECTION",
+              "EXISTING_REVISION_CITATION_ID_GRAMMAR_REJECTS_C2_IDS"
+            ],
+            "publication": "WITHHELD",
+            "proposedContentDigest": "a3951a7dbdacefbddf20f7a252180aae0380e244989781ae10cf1885070b9360"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-thuong-su-1/intake.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
+            "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "dau_quan",
+      "displayName": "Đẩu Quân",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/30",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-DAU"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "dia_giai",
+      "displayName": "Địa Giải",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/4"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/14",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-AN-GIAI"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/4",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "GROUP_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_giai",
+      "displayName": "Thiên Giải",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/5"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/13",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-AN-GIAI"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/5",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "GROUP_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thai_phu",
+      "displayName": "Thai Phụ",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/2"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/40",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-THAI-TAI"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/2",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "phong_cao",
+      "displayName": "Phong Cáo",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/3"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+          "pointer": "/rows/41",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": [
+            "K-T1-THAI-TAI"
+          ]
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/3",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_OPEN",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "quoc_an",
+      "displayName": "Quốc Ấn",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/12"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/11",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-AN-GIAI"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/handoff.json",
+          "pointer": "",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "200e82dbca002eeec3e9902cd4cba85387cf47758b5a4ae886370833f2aad6e9",
+            "contentDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/registration.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "researchStorage": "bounded_source_research",
+              "sourceReview": "not_eligible_editorial_review",
+              "runtimeApproval": "not_requested",
+              "publicRelease": "withheld_closed",
+              "interpretationStatus": "unreviewed",
+              "secondReview": "pending"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+          "pointer": "/sections/1",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "state": "STANDALONE_CORE"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "duong_phu",
+      "displayName": "Đường Phù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "AUTHORED_SOURCE_READY_IN_EXISTING_COHORT_C",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+          "pointer": "/records/0"
+        }
+      ],
+      "nextAction": "Continue existing cohort C registration ownership; no duplicate proposal.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/12",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-AN-GIAI"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "placement": "SOURCE_PROFILE_VERIFIED_REUSED_F01",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "154ac175a3e6d25cc66336a4d11a13ec208dc441cbb90253fc158d878286041c",
+            "contentDigest": "30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "nguyet_duc",
+      "displayName": "Nguyệt Đức",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/7"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/7",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/7",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_AND_NATAL_TEMPORAL_SCOPE",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "thien_duc",
+      "displayName": "Thiên Đức",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "SOURCE_LIMITED",
+      "stateEvidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/6"
+        }
+      ],
+      "nextAction": "Resolve existing individual attribution, source completeness and stated identity/profile blockers.",
+      "ownership": "RESERVED_COHORT_C_PR398",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/6",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-P12"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+          "pointer": "/records/6",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "source": "SOURCE_LOCATED_GROUPED_ENTRY",
+            "disposition": "SOURCE_LIMITED",
+            "blocker": "PAIR_ATTRIBUTION_AND_NATAL_TEMPORAL_SCOPE",
+            "generalMeaning": null,
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD"
+          }
+        }
+      ]
+    },
+    {
+      "starId": "van_tinh",
+      "displayName": "Văn Tinh",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": false,
+      "publicRuntime": "NOT_REGISTERED",
+      "state": "NO_INDIVIDUAL_DRAFT_IN_SCANNED_PACKETS",
+      "stateEvidence": [],
+      "nextAction": "Locate individually attributable general-meaning evidence; author only after identity and scope inspection.",
+      "ownership": "REMAINING_BACKLOG",
+      "placementClassifications": [
+        "MATCH"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/29",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-STEM"
+        }
+      ],
+      "packetReferences": []
+    },
+    {
+      "starId": "thien_tru",
+      "displayName": "Thiên Trù",
+      "catalogEvidence": {
+        "file": "backend/src/engine/starCatalog.js",
+        "pointer": null
+      },
+      "canonical": true,
+      "publicRuntime": "WITHHELD",
+      "state": "CANONICAL_WITHHELD",
+      "stateEvidence": [
+        {
+          "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+          "pointer": "/stars/15"
+        }
+      ],
+      "nextAction": "Obtain eligible exact-current-digest review; preserve source and profile limits.",
+      "ownership": "RESERVED_COHORT_A",
+      "placementClassifications": [
+        "MATCH",
+        "SCHOOL_VARIANT"
+      ],
+      "placementEvidence": [
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/27",
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "sourceRefs": "N-T1-STEM"
+        },
+        {
+          "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+          "pointer": "/primary/28",
+          "profile": "MODERN_SETUP",
+          "classification": "SCHOOL_VARIANT",
+          "sourceRefs": "N-M-TRU"
+        }
+      ],
+      "packetReferences": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-1/candidates.authored.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "status": {
+              "source": "SOURCE_LOCATED",
+              "authoring": "AUTHORED",
+              "canonicalRegistration": "NOT_REGISTERED",
+              "editorialReview": "NOT_PERFORMED",
+              "publication": "WITHHELD"
+            }
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-1/handoff.generated.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "canonicalRegistration": "NOT_REGISTERED",
+            "editorialReview": "NOT_PERFORMED",
+            "publication": "WITHHELD",
+            "sourceRevision": "6b7d24d6e5d98037a24d500312f3100ef392d7761bab8d71b1ddadb0dfea0fb9",
+            "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50"
+          }
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-tru-tho-canonical/handoff.json",
+          "pointer": "/records/0",
+          "scope": "INDIVIDUAL_ID_REFERENCE",
+          "recordedFields": {
+            "publication": "WITHHELD",
+            "sourceRevision": "e65b7686eeae7d370fbd8ced79d91b411b679134defb958d56c9acca791df2ae",
+            "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50"
+          }
+        }
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "backend/src/data/meanings/legacy-stars.v1.json",
+      "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+    },
+    {
+      "file": "backend/src/engine/constants.js",
+      "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+    },
+    {
+      "file": "backend/src/engine/starCatalog.js",
+      "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+    },
+    {
+      "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
+      "sha256": "28c71cff53a7a7ae2de4209746632c8acd474751f088d32002728103c23e692d"
+    },
+    {
+      "file": "backend/src/knowledge/stars/supportingRegistrations.js",
+      "sha256": "a5368a1bd9a47414ed7aa4eeb6719a4e65cf420cba910e089b3fa54d0023d7fe"
+    },
+    {
+      "file": "backend/src/knowledge/stars/supportingStarContent.js",
+      "sha256": "b1f48024d817fd5199f8d00cd1404c87168a0b732b8d2c1def91312a2fb54d17"
+    },
+    {
+      "file": "backend/src/knowledge/stars/supportingStarRelease.js",
+      "sha256": "9f4fd4538b509ded1cea82e6469ed63437dc4c989c2082001f8ff72915083a6b"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-blessing-1/handoff.json",
+      "sha256": "4ae7ad700ed6da4412832d0e8a1f17fa6bae7fab1c8ddfd7848cb64885ba1fac"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-blessing-1/registration.json",
+      "sha256": "65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-blessing-1/source-audit.json",
+      "sha256": "8f8191cb8cf21c4d1484ae3e251d452f57584997d07cf1c05f0cff496f30a5f0"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-b-2/intake.json",
+      "sha256": "6fb814808875b9b65bc4cb11b7edffb31ddf65d5db66353bba7c53ea8c5c85d8"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-b-2/thuong-correction.json",
+      "sha256": "320c6baa29cae1adff3314d95bb21990f790bf64c3387f0ee0c4ea92d169ca94"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-b-source-followup/source-gaps.json",
+      "sha256": "b3796643fd9feabbe41ca922aefda916d511ce00e4733339b63cc88f6b90276e"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-c-1/acquisition.json",
+      "sha256": "dd6eb0b38e079aad958ca1c2b83a08f5d73b9e924e0eaad22e76beef6596a9d0"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+      "sha256": "59962f27bf6815b4f4f5b1a01fb205633f551cad7f25cf8e4ad9991c56f0d2d5"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-c-1/candidates.authored.json",
+      "sha256": "6712e13935137c90d8ea64b6817ab5e9562135296697fc141edc3b7c94e7dbdf"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-c-1/future-context.authored.json",
+      "sha256": "59b57f4e5630b5e283cee24d92a24eaa02e8a5ad283962f55f4b6e43c082211a"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-c-1/handoff.generated.json",
+      "sha256": "4e0c0ffcd317793cea3fbb9222d3af9ae9a5808843f5a2f7ab8d748982df7c13"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/acquisition.json",
+      "sha256": "8f2d90399df48ef5c6a7ff1d4c57be4f24727758f00e0820043ba9c97fb45644"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/blocked.authored.json",
+      "sha256": "105cfb1b454a796e38e4e35135b54558dafcff847b6e3fea297e74c806d8eead"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json",
+      "sha256": "3b371e3bf3129d02090b6f56f670ae242824973d09ebecd85db65acde8fdef83"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/future-context.authored.json",
+      "sha256": "d93e7e2a2fecb3ddb807ec3718adca42fa302fca1e7695c4b53e215a40adf168"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/handoff.generated.json",
+      "sha256": "c213b2abb9b592ddadeb10cd134641bdee4c87e8a8674d6074ebb29591d96a96"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-1/identity-placement.json",
+      "sha256": "b9a5ac672db67a64bb7f48e76fd598af5284e8e7095d78738fa8da5715110320"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-canonical/intake.json",
+      "sha256": "ca5819e53ea6fdde1104e41b99b2b44c780d590d47bc3ddf0b9d066dd5ec23f5"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json",
+      "sha256": "d107dacb30834b7ad9877da4f52668b43d433e79dae8d41d7acf520cb8400225"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-cohort-d-followup/handoff.json",
+      "sha256": "ce634c5df05691e308a6f496950604bb7ff6d94293a3a635be958ba06877c7b2"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+      "sha256": "835e0c60feb44e69a4f89bfcd0b6f5bf260db821c8dad29fccbb38b4d9ba3e2d"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
+      "sha256": "71614857935234ce69e2acd4054213237223f639acd82029c47b28f33806ab49"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/candidates.authored.json",
+      "sha256": "d5418d10a0c1aec880e535c09fab170c415f3d84e2bb1228db35e2ddc78116fb"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-hao-tang-bach-1/handoff.generated.json",
+      "sha256": "630decedaa026f4d491b98b47a1c9686de041d0a1998674a25f815b34c61fdd6"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/candidate.authored.json",
+      "sha256": "88135f2e851f7dafa0cb425c179a56bf7799382dbba5be452aa838d1978768fb"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-khoi-viet-c1/handoff.generated.json",
+      "sha256": "11561a1a9c26239c028ddd4e622fbc91ce93e9651e77c7b8c7f1d8ccb286852f"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-ten-star-scope/handoff.generated.json",
+      "sha256": "1eca05df4b7499af2279a7e5d30414224f6b17a978975bb7ca725cece5dbcaf2"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-ten-star-scope/modern-names.json",
+      "sha256": "e15c3c19e5f50ddba21eff72178003cf7c838daf2473be04cc929c3481c58b7d"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+      "sha256": "a0e660f475a32d54265a6644ce69755d6a0f6a0bbf088cb44031949ffcbce5ec"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-ten-star-scope/thien-tai.authored.json",
+      "sha256": "bba6f357dd79016608a331127be73404b339ea4d08acce4219c5105065cc6dee"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-thuong-su-1/intake.json",
+      "sha256": "28573894d9d77ffa71ab5e4c645cc3ffc79177e3a844ec4b6ab19ba316c61302"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-tru-tho-1/candidates.authored.json",
+      "sha256": "449d645f66463599a9ee707de1f416032c5f1871d7c8f131def59b33eba8647a"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-tru-tho-1/handoff.generated.json",
+      "sha256": "203115b3fc2f078ce99c14d330e463e838d0d1b1355a0d974377cdd916c38f0a"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-tru-tho-canonical/baseline.json",
+      "sha256": "2f8812b28e0cb75b5643262b228f069e3cf0e78492616dd8696a5eafd25c04de"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-tru-tho-canonical/handoff.json",
+      "sha256": "fe35f504b6fb5e225f900f76525bba9217c58e249bb5f068cd1b4050c8602c3c"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/handoff.json",
+      "sha256": "716f419976d5ddd89436fb9bbf3e6bdfbd257038ddb9046e7ad9d2229afa865c"
+    },
+    {
+      "file": "docs/engineering/release-preparation/supporting-xuong-khuc-b1/registered-review-intake.json",
+      "sha256": "c75592fddf4b41dcb4ff68128079007ba15e167bbb39d215b9e017209eac173b"
+    },
+    {
+      "file": "docs/knowledge/research/supporting-stars-c2/blocked-records.authored.json",
+      "sha256": "bbb65c221ada61481bdd592b27c200421b1636dc278be0a6613f09fd6ee2c326"
+    },
+    {
+      "file": "docs/knowledge/research/supporting-stars-c2/ready-records.authored.json",
+      "sha256": "1823cafe79bf5ffbed908c9cffcc2110b8cee1e2e57f5e34c3c6221ac073845a"
+    },
+    {
+      "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
+      "sha256": "35400b8339b7b19e7a25b7888e318aed3bd6a15b788b7c8d44b32e245406f959"
+    },
+    {
+      "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+      "sha256": "db1198b4a141b307576a9c636d87021a58f7d59c9269e5acfa54777ba3732641"
+    },
+    {
+      "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+      "sha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7"
+    },
+    {
+      "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+      "sha256": "3b0c2e9b6337a0ad6af41e3c7d111a99d398c568a5b6a6b9c6962bc96f726e41"
+    }
+  ]
+}

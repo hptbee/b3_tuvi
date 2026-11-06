@@ -261,7 +261,7 @@ test('static scan: no M3 unit has a mixed computed/uncomputable shape that a det
 const SCAN_PIN = { units: 313, withInputs: 167, withUncomputable: 98, mixedDifferentNode: 1, softOnly: 0, sideless: 2 };
 
 // ---- production reachability --------------------------------------------------------------------------------------
-test('production reachability: only the batch module imports the domain-contract runtime, and nothing in backend/src imports the batch', () => {
+test('production reachability: exactly the reviewed edges reach the domain-contract runtime and the batch (gateway amendment 2026-11-05)', () => {
     const src = join(root, 'backend', 'src');
     const walk = (d, out = []) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) walk(f, out); else if (/\.(js|mjs|cjs)$/.test(n)) out.push(f); } return out; };
     const rel = (f) => relative(root, f).split(sep).join('/');
@@ -270,11 +270,22 @@ test('production reachability: only the batch module imports the domain-contract
     const BATCH = 'backend/src/knowledge/semantics/interpretationV3/domainContractBatch.js';
     const importers = files.filter((f) => !rel(f).startsWith(DC) && /['"`][^'"`]*domainContracts\//.test(readFileSync(f, 'utf8'))).map(rel);
     const APP = 'backend/src/knowledge/semantics/interpretationV3/applicability.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH]);
+    // The public release runtime loads the owner capability from the pinned accepted base (INTERPRETATION_F_PUBLIC_GATEWAY.md,
+    // "Served under an owner-adopted decision"); it takes only the loader and the capability inspectors.
+    const RUNTIME = 'backend/src/knowledge/v3Release/v3Runtime.js', CROSS = 'backend/src/knowledge/semantics/interpretationV3/crossWave.js';
+    // v3Inputs.js reads adoptionPins.json as build-time data for the cohort declaration check; it imports no domain-contract code.
+    const INPUTS = 'backend/src/knowledge/v3Release/v3Inputs.js';
+    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, RUNTIME].sort());
+    assert.ok(!/import[^;]*domainContracts\//.test(readFileSync(join(root, INPUTS), 'utf8')), 'v3Inputs.js only reads the pin file');
+    assert.deepEqual([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../semantics/domainContracts/loadAuthority.js', '../semantics/domainContracts/authority.js']);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)
     assert.deepEqual([...readFileSync(join(root, APP), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), ['../domainContracts/authority.js']);
     const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
-    assert.deepEqual(files.filter((f) => /domainContractBatch/.test(code(f)) && rel(f) !== BATCH).map(rel), []);
+    // Only the cross-wave evaluator imports the batch, and only its owner-only entry (never the simulation entry).
+    assert.deepEqual(files.filter((f) => /domainContractBatch/.test(code(f)) && rel(f) !== BATCH).map(rel), [CROSS]);
+    assert.deepEqual([...code(join(root, CROSS)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/domainContractBatch\.js['"]/g)].map((m) => m[1].trim()), ['evaluateV3BatchUnderDomainContracts']);
+    assert.deepEqual(files.filter((f) => rel(f) !== BATCH && !rel(f).startsWith(DC) && /evaluateV3BatchUnderDomainContractsForSimulation|createSimulatedAdoption|simulation\.js/.test(code(f))).map(rel), [], 'no production module reaches a simulation entry');
     for (const f of [join(root, 'backend', 'server.js'), join(root, 'backend', 'app.js')].filter(existsSync)) assert.ok(!/domainContract/.test(readFileSync(f, 'utf8')));
     // no environment variable, flag or argv can open the gate anywhere in the runtime or the batch
     for (const f of [...walk(join(src, 'knowledge/semantics/domainContracts')), join(root, BATCH)]) {

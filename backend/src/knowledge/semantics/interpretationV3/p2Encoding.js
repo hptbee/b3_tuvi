@@ -19,6 +19,11 @@ freeze(wave2Pins);
 export function wave2Family(unitId){return wave2Pins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 // The final registry digest: the frozen relations plus the reviewed successors (wave2-relation-successors.v1.json).
 export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relations;}
+// Tài Bạch (non-Menh) source family: an additive, separately pinned registration (tai-bach-registry-pins.v1.json). It never
+// widens the Menh-only wave1/wave2 anchors and changes no Ref001/Menh unit digest; the frozen P1 relation registry is used as is.
+const taiBachPins = JSON.parse(readFileSync(new URL('./tai-bach-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(taiBachPins);
+export function taiBachFamily(unitId){return taiBachPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
@@ -44,7 +49,8 @@ const hash = text => createHash('sha256').update(text).digest('hex');
 const fail = code => { throw Error(code); };
 function checkedContext(input) {
     const c = snap(input), { raw, source } = c;
-    const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null, registration=family??{...pins,packetRef};
+    const family1=raw&&wave1Family(raw.unitId), family2=raw&&!family1?wave2Family(raw.unitId):null, family=family1||family2||null;
+    const family4=raw&&!family?taiBachFamily(raw.unitId):null, registration=family??family4??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
@@ -53,8 +59,9 @@ function checkedContext(input) {
     if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
     if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
     if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
-    // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family.
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:0};
+    if(family4 && (raw.palace!=='tai_bach' || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
+    // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (4 = Tài Bạch).
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family4?4:0};
 }
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
@@ -118,7 +125,7 @@ function compile(c) {
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
         statement: { clause: r.clause, gloss: c.wave1?(r.glossVi??r.gloss):r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
-            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===4?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
@@ -138,7 +145,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===4?{wave:4}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

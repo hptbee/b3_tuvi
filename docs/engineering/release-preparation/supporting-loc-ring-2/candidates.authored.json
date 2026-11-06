@@ -1,0 +1,849 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "tuong_quan",
+    "phi_liem",
+    "hi_than",
+    "phuc_binh"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": "Reuses frozen LF files only. Qing and modern keyed names share iztro repository ancestry; name mappings are not independent classical corroboration. Tân Biên retained working edition supplies natal placement only. No new acquisition, historical authentication, image inspection or cross-school adoption.",
+  "sources": {
+    "Q-tuong_quan": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 104,
+      "endLine": 104,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q-phi_liem": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 106,
+      "endLine": 106,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q-hi_than": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 107,
+      "endLine": 107,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "Q-phuc_binh": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 108,
+      "endLine": 108,
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba",
+      "family": "QING_QUANSHU",
+      "witnessKind": "pinned_transcription",
+      "editionId": "iztro-2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "LR2-BAC": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt",
+      "startLine": 1,
+      "endLine": 12,
+      "fileLfSha256": "cfaffa2a7dbd8244526f57af6460ae225d5429a56279922406fe25e8121206bf",
+      "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a",
+      "family": "T1_TANBIEN",
+      "witnessKind": "retained_working_edition",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "M-ZH": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+      "startLine": 79,
+      "endLine": 90,
+      "fileLfSha256": "319a90e1752e45cf7da911d41e7ccf35b9defb8cec0e39294ef9f4a86b10f062",
+      "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "M-VI": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
+      "startLine": 79,
+      "endLine": 90,
+      "fileLfSha256": "5733ac862f38dc80af54e84321af04794381c976cd2946eeea12a92fe74cfb04",
+      "lfSha256": "12d5dae43bb52cf26bc9fd00f27d77b2fcea6cfffcb1a8b8d0c7d1f2c36469f6",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "M-ALIASES": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/starAliases.ts",
+      "startLine": 14,
+      "endLine": 22,
+      "fileLfSha256": "5db704982d754e9e9487c80dfc171b51584cb89014b68171f7c6b87171a49b14",
+      "lfSha256": "7b56d130ba9004197f690bbc53a29c563f117ab0da5cabb66ce387bc231a756c",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "M-TIANXI": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/zh-TW/star.ts",
+      "startLine": 36,
+      "endLine": 36,
+      "fileLfSha256": "319a90e1752e45cf7da911d41e7ccf35b9defb8cec0e39294ef9f4a86b10f062",
+      "lfSha256": "384d30384d4161a11d7395515acdaa179fa76629e2f094d67472b5caa7e50142",
+      "family": "IZTRO_MODERN_SAME_REPOSITORY_AS_QING_TRANSCRIPTION",
+      "witnessKind": "pinned_software_name_mapping_only",
+      "editionId": "iztro-modern-2f00e2ab0c80",
+      "sourceAuthentication": "NOT_HISTORICAL_AUTHENTICATION",
+      "rights": "UNRESOLVED"
+    },
+    "MING-AI-TUONG-QUAN": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 156,
+      "endLine": 156,
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c",
+      "family": "MING_NAJ_AI_TRANSCRIPTION_UNVERIFIED",
+      "witnessKind": "single_pass_ai_visual_transcription_not_reverified",
+      "editionId": "claimed-Ming-NAJ-子060-0001-volume3-crop-K",
+      "locator": "Retained AI transcription L156; claimed 冊1 frame84 R column5; no image reinspection in this batch",
+      "sourceAuthentication": "UNVERIFIED_AI_COMPARISON_ONLY",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-loc-ring-2.tuong_quan",
+      "starId": "tuong_quan",
+      "nameVi": "Tướng Quân",
+      "nameHan": "將軍",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individually named Qing clause, keyed modern Chinese/Vietnamese locale correspondence, and natal T1 ring ordinal; catalog ID checked independently. No temporal alias.",
+        "evidence": [
+          {
+            "source": "Q-tuong_quan",
+            "startLine": 104,
+            "endLine": 104,
+            "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+          },
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "M-ZH",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+          },
+          {
+            "source": "M-VI",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "12d5dae43bb52cf26bc9fd00f27d77b2fcea6cfffcb1a8b8d0c7d1f2c36469f6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-tuong_quan",
+            "startLine": 104,
+            "endLine": 104,
+            "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "Q-tuong_quan",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "將軍屬木主威猛欠合",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-tuong_quan",
+            "startLine": 104,
+            "endLine": 104,
+            "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 4,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "martial_force",
+          "labelVi": "Uy mãnh theo câu nguồn",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-tuong_quan",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            }
+          ]
+        },
+        {
+          "key": "unresolved_qian_he",
+          "labelVi": "欠合: phần câu chưa phân định",
+          "polarity": "neutral",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-tuong_quan",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [
+        {
+          "key": "qian_he_unresolved",
+          "affects": [
+            "theme:martial_force",
+            "theme:unresolved_qian_he"
+          ],
+          "editorialKind": "source_reading_uncertainty",
+          "note": "Retain full 威猛欠合; do not silently drop or invent meaning/conditions for 欠合. Held unverified single-pass Ming AI transcription has 威猛欠和; not a verified correction of Qing 欠合.",
+          "evidence": [
+            {
+              "source": "Q-tuong_quan",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "MING-AI-TUONG-QUAN",
+              "startLine": 156,
+              "endLine": 156,
+              "lfSha256": "a56ade2a2b1ae31c2f14212b65a5fdc85e167df485f3164a429039791289352c"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-tuong_quan",
+              "startLine": 104,
+              "endLine": 104,
+              "lfSha256": "ef21f827c94a5e6d16f5cb9144eee279f7772579c0bb0b694c0abd28034cee60"
+            },
+            {
+              "source": "LR2-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "QIAN_HE_MEANING_UNRESOLVED",
+        "UNVERIFIED_MING_AI_QIAN_HE_COMPARISON_UNADJUDICATED"
+      ],
+      "editorial": {
+        "overviewVi": "Bản chép Toàn Thư ghi nguyên câu “將軍屬木主威猛欠合”: Tướng Quân thuộc Mộc, chủ uy mãnh; phần “欠合” được giữ nhưng chưa phân định nghĩa.",
+        "favourableVi": "Nguồn nêu “uy mãnh” (威猛). Chưa đủ căn cứ biến tính uy mãnh thành một kết quả cát cụ thể.",
+        "unfavourableVi": "Câu nguồn còn có “欠合”. Bản đề xuất giữ nguyên phần này như một chỗ chưa rõ, chưa tự dịch thành bất hòa, khắc hại hay kết quả hung cụ thể.",
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+          "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-loc-ring-2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-loc-ring-2.1",
+        "disputesVi": "“欠合” là phần chưa được giải nghĩa trong bản chép đang giữ; cần đối chiếu nguyên bản hoặc chú giải có xuất xứ. Không bỏ phần này khi biên soạn “uy mãnh”. Bản ghi AI một lượt đang giữ, tự nhận chép từ bản Minh, dòng 156 ghi “威猛欠和”. Chưa kiểm chứng lại với ảnh, nên chưa dùng chữ “和” này để sửa hoặc giải quyết nghĩa “欠合” của bản chép Thanh."
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "SOURCE_LIMITED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-loc-ring-2.phi_liem",
+      "starId": "phi_liem",
+      "nameVi": "Phi Liêm",
+      "nameHan": "飛廉",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individually named Qing clause, keyed modern Chinese/Vietnamese locale correspondence, and natal T1 ring ordinal; catalog ID checked independently. No temporal alias. Locale key faylian and explicit Phi Liêm(飛廉) alias distinguish feilian/蜚廉. No 飛簾 equivalence established.",
+        "evidence": [
+          {
+            "source": "Q-phi_liem",
+            "startLine": 106,
+            "endLine": 106,
+            "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+          },
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "M-ZH",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+          },
+          {
+            "source": "M-VI",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "12d5dae43bb52cf26bc9fd00f27d77b2fcea6cfffcb1a8b8d0c7d1f2c36469f6"
+          },
+          {
+            "source": "M-ALIASES",
+            "startLine": 14,
+            "endLine": 22,
+            "lfSha256": "7b56d130ba9004197f690bbc53a29c563f117ab0da5cabb66ce387bc231a756c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-phi_liem",
+            "startLine": 106,
+            "endLine": 106,
+            "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "Q-phi_liem",
+              "startLine": 106,
+              "endLine": 106,
+              "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "飛廉屬火主孤",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-phi_liem",
+            "startLine": 106,
+            "endLine": 106,
+            "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 6,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "solitude",
+          "labelVi": "Cô theo câu nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-phi_liem",
+              "startLine": 106,
+              "endLine": 106,
+              "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-phi_liem",
+              "startLine": 106,
+              "endLine": 106,
+              "lfSha256": "643abc70203ba85b48e0fadb0491d8c83f2202591ceb8d5dbdd443b55da90056"
+            },
+            {
+              "source": "LR2-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        },
+        {
+          "kind": "EXCLUDE_FEILIAN_蜚廉_AND_UNATTESTED_飛簾_ALIAS",
+          "evidence": [
+            {
+              "source": "M-ALIASES",
+              "startLine": 14,
+              "endLine": 22,
+              "lfSha256": "7b56d130ba9004197f690bbc53a29c563f117ab0da5cabb66ce387bc231a756c"
+            },
+            {
+              "source": "M-ZH",
+              "startLine": 79,
+              "endLine": 90,
+              "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bản chép Toàn Thư ghi Phi Liêm (飛廉) thuộc Hỏa, chủ cô (孤). Đây là Phi Liêm trong vòng Bác Sĩ, phân biệt với 蜚廉 của nguồn tên hiện đại.",
+        "favourableVi": "Câu bảng được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
+        "unfavourableVi": "Nguồn ghi “chủ cô” (主孤): chủ sự cô độc theo thuật ngữ truyền thống. Không tự mở rộng câu ngắn thành góa bụa, mất người thân hoặc sự kiện chắc chắn.",
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+          "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-loc-ring-2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-loc-ring-2.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-loc-ring-2.hi_than",
+      "starId": "hi_than",
+      "nameVi": "Hỉ Thần",
+      "nameHan": "喜神",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individually named Qing clause, keyed modern Chinese/Vietnamese locale correspondence, and natal T1 ring ordinal; catalog ID checked independently. No temporal alias. Source xishen/喜神 maps Hỷ Thần, catalog spells Hỉ Thần. Distinct from tianxi/天喜 (Thiên Hỷ); aliases remain empty.",
+        "evidence": [
+          {
+            "source": "Q-hi_than",
+            "startLine": 107,
+            "endLine": 107,
+            "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+          },
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "M-ZH",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+          },
+          {
+            "source": "M-VI",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "12d5dae43bb52cf26bc9fd00f27d77b2fcea6cfffcb1a8b8d0c7d1f2c36469f6"
+          },
+          {
+            "source": "M-TIANXI",
+            "startLine": 36,
+            "endLine": 36,
+            "lfSha256": "384d30384d4161a11d7395515acdaa179fa76629e2f094d67472b5caa7e50142"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-hi_than",
+            "startLine": 107,
+            "endLine": 107,
+            "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "Q-hi_than",
+              "startLine": 107,
+              "endLine": 107,
+              "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "喜神屬火主喜氣",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-hi_than",
+            "startLine": 107,
+            "endLine": 107,
+            "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 7,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "joy",
+          "labelVi": "Hỷ khí theo câu nguồn",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-hi_than",
+              "startLine": 107,
+              "endLine": 107,
+              "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-hi_than",
+              "startLine": 107,
+              "endLine": 107,
+              "lfSha256": "b54e68a6ff83de63dda539bbc3ae927d7db20e7e369aaf52ec7a40c64c65af45"
+            },
+            {
+              "source": "LR2-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        },
+        {
+          "kind": "EXCLUDE_TIANXI_天喜",
+          "evidence": [
+            {
+              "source": "M-TIANXI",
+              "startLine": 36,
+              "endLine": 36,
+              "lfSha256": "384d30384d4161a11d7395515acdaa179fa76629e2f094d67472b5caa7e50142"
+            },
+            {
+              "source": "M-ZH",
+              "startLine": 79,
+              "endLine": 90,
+              "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bản chép Toàn Thư ghi Hỉ Thần (喜神) thuộc Hỏa, chủ hỷ khí. Nguồn tên hiện đại ghi Hỷ Thần; đây là sao vòng Bác Sĩ, khác Thiên Hỷ (天喜).",
+        "favourableVi": "Theo câu nguồn, Hỉ Thần chủ hỷ khí, khí vui mừng. Chưa có căn cứ riêng trong câu bảng để quy thành hôn lễ, sinh con hoặc một sự kiện cụ thể.",
+        "unfavourableVi": "Câu bảng được giữ không nêu nghĩa hung riêng; không coi sự thiếu vắng này là chứng minh sao chỉ có nghĩa thuận.",
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+          "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-loc-ring-2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-loc-ring-2.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-loc-ring-2.phuc_binh",
+      "starId": "phuc_binh",
+      "nameVi": "Phục Binh",
+      "nameHan": "伏兵",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_RING",
+        "note": "Individually named Qing clause, keyed modern Chinese/Vietnamese locale correspondence, and natal T1 ring ordinal; catalog ID checked independently. No temporal alias.",
+        "evidence": [
+          {
+            "source": "Q-phuc_binh",
+            "startLine": 108,
+            "endLine": 108,
+            "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+          },
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          },
+          {
+            "source": "M-ZH",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "ae0e212c445fc7f03b18c3b13e5b99b3d1f764922ef28c1fcb86326d440c3413"
+          },
+          {
+            "source": "M-VI",
+            "startLine": 79,
+            "endLine": 90,
+            "lfSha256": "12d5dae43bb52cf26bc9fd00f27d77b2fcea6cfffcb1a8b8d0c7d1f2c36469f6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "Q-phuc_binh",
+            "startLine": 108,
+            "endLine": 108,
+            "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Hỏa"
+          ],
+          "evidence": [
+            {
+              "source": "Q-phuc_binh",
+              "startLine": 108,
+              "endLine": 108,
+              "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "clause": "伏兵屬火主口舌",
+        "scope": "GENERAL_INDIVIDUAL_SHORT_TABLE",
+        "evidence": [
+          {
+            "source": "Q-phuc_binh",
+            "startLine": 108,
+            "endLine": 108,
+            "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+          }
+        ]
+      },
+      "placement": {
+        "profile": "T1_TANBIEN",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM_LOC_TON",
+        "ordinal": 10,
+        "direction": "YANG_MALE_YIN_FEMALE_FORWARD_OTHER_REVERSE",
+        "evidence": [
+          {
+            "source": "LR2-BAC",
+            "startLine": 1,
+            "endLine": 12,
+            "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+          }
+        ]
+      },
+      "themes": [
+        {
+          "key": "verbal_disputes",
+          "labelVi": "Khẩu thiệt theo câu nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "Q-phuc_binh",
+              "startLine": 108,
+              "endLine": 108,
+              "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_TEMPORAL_OR_COMBINATION_MEANING",
+          "evidence": [
+            {
+              "source": "Q-phuc_binh",
+              "startLine": 108,
+              "endLine": 108,
+              "lfSha256": "568a20acc977470a41c34935e1aa12c4d9eadec8057099069288328841ac33ba"
+            },
+            {
+              "source": "LR2-BAC",
+              "startLine": 1,
+              "endLine": 12,
+              "lfSha256": "00b9a6bf46608a5107552141aba53c88c52fb54bb0ae9c0c620f6b25caea567a"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING"
+      ],
+      "editorial": {
+        "overviewVi": "Bản chép Toàn Thư ghi Phục Binh (伏兵) thuộc Hỏa, chủ khẩu thiệt (口舌).",
+        "favourableVi": "Câu bảng được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
+        "unfavourableVi": "Nguồn ghi “chủ khẩu thiệt”: chủ điều tiếng, tranh chấp bằng lời theo nghĩa truyền thống. Không lược bỏ nghĩa bất lợi, cũng không tự mở rộng thành kiện tụng, phản bội hoặc một sự kiện chắc chắn.",
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+          "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+        ],
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-loc-ring-2",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-loc-ring-2.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "blockedRecords": []
+}

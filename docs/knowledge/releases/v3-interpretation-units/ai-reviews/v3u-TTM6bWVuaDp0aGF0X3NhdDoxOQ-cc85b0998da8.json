@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+  "reviewedDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-05T17:33:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Hán-Việt quotation reproduces all four hemistichs of J2:361 (女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛) without omission; line hashes for J2:360, J2:361 and J2:362 were recomputed and match the citations. The heading attribution (bài đầu trong phần 七殺入女命吉兇訣, quyển 2) matches J2:360-361. The reading of 無男女 as the native's children, not a star set, agrees with SOURCE_EVIDENCE item 7. The quotation is a single short verse, not copying at length.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi; J2:360-361"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gloss inserts an adversative 'nhưng' before 'không có con trai con gái' that the verse does not have (the source simply lists 氣高誌大無男女). It does not change meaning or polarity and is a natural Vietnamese bridge; noted only.",
+          "locator": "publicContent.paragraphs[0] 'nhưng không có con trai con gái'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source-stated conditions are kept exactly: female native (女命, J2:360 heading and J2:361), Thất Sát in Mệnh. No brightness, branch, stem, Tứ Hóa or exclusion condition is invented, and exclusionVi says so truthfully. The third condition (Thất Sát as the only main star in Mệnh) is the SCOPE-1 solo gate under the owner-adopted MDC-D8A/1 S1; the encoding is or(host_stars exact [that_sat], unresolved) and the record declares servedUnder MDC-D8A/1#D8A-SOLO with the pinned adoption sha256 b00cd033...5d21, which matches the adoption record (ADOPT, S1+S2). conditionVi immediately states that for co-hosted Mệnh the book does not say whether the verse applies, so the gate is not presented as a source restriction. The gate is main-star solitude ('chính tinh duy nhất'), consistent with the contract's prohibition on using SOLO-DEF NO_OTHER_STAR.",
+          "locator": "publicContent.conditionVi; definition.condition; editorialDefinition.servedUnder"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi uses the shorthand 'khi Thất Sát đứng một mình ở Mệnh'. A reader could take 'đứng một mình' as 獨守 in the wider sense (no supporting stars either). conditionVi defines it precisely as the only main star, so the record as a whole is unambiguous; a future revision could reuse 'là chính tinh duy nhất' in the caution.",
+          "locator": "publicContent.cautionVi 'đứng một mình ở Mệnh'"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "MIXED is preserved: the favourable traits (作事果斷又聰明, 氣高誌大) and the unfavourable ones (無男女, 不免刑夫, 歷苦辛) are all rendered, and the dread framing of 愁逢 is kept as 'ngại gặp'. Children and marriage images are kept whole, not hidden or euphemised (OD-INTERP-02). The adjacent harsher verse J2:362 (UNFAVOURABLE) is disclosed and stated not to be lightened or replaced.",
+          "locator": "publicContent.paragraphs[0]; publicContent.polarity; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "不免 ('cannot avoid') is rendered 'khó tránh' ('hard to avoid'), a slight softening of inevitability; and the closing summary 'có cả mặt tốt và mặt xấu' reads balanced although the verse's framing (愁逢, three adverse items against two favourable) leans adverse. Both are within normal translation latitude and the full adverse content is present, so no polarity is lost; noted only.",
+          "locator": "publicContent.paragraphs[0] 'khó tránh hình khắc chồng'; 'Theo sách, đây là lời có cả mặt tốt và mặt xấu'"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural. Classical terms are kept (nữ mệnh, quả đoán, khí cao chí đại, hình phu / hình khắc chồng, cô tinh, chính tinh). The Hán-Việt transliteration of the verse is correct. No internal project vocabulary, ids, codes or editor-directed instructions appear in any served field; 'trang' (the site) is the only self-reference and is plain user language.",
+          "locator": "publicContent (all fields)"
+        },
+        {
+          "severity": "LOW",
+          "text": "In relationNoticeVi, 只好偏房為使婢 is rendered 'chỉ hợp làm vợ lẽ, tì thiếp'. 只好 is closer to 'chỉ đành' (can only / has no choice but) than 'chỉ hợp' (is only suited to), and 使婢 is a serving maid more than 'tì thiếp'. The adverse sense is preserved; nuance only.",
+          "locator": "publicContent.relationNoticeVi 'chỉ hợp làm vợ lẽ, tì thiếp'"
+        },
+        {
+          "severity": "LOW",
+          "text": "'cách đọc thống nhất của trang' is slightly opaque wording for 'the site's chosen rule'. It is understandable and correctly attributes the restriction to the site, not the book.",
+          "locator": "publicContent.cautionVi 'cách đọc thống nhất của trang'"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The decision dependency is disclosed accurately and neutrally, as the gateway amendment requires (condition says when, caution says why). The caution's reason (on a solo chart every reading of the verse's scope gives the same result; with a co-host the readings differ) matches MDC-D8A/1 §1 and §3, where solo agreement is a logical fact about REPLACE/DIRECTIONAL/ADD rather than a reading choice. sourceExplanationVi states that the book does not say whether the verse is solo-scoped, so the scope question is not overstated as a source fact and no reading is chosen. The open co-host case is acknowledged (not served). The unverified transcription is disclosed in sourceDisclosureVi.",
+          "locator": "publicContent.conditionVi; cautionVi; sourceExplanationVi; D8A-CONTRACT §1, §3"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi gives a full Vietnamese paraphrase of the unreleased neighbour verse J2:362 (M3:menh:that_sat:20). It does not quote the Chinese, frames the verse as having its own undetermined star-meeting conditions (accurate: that_sat:20 is READY_PENDING_DECISION with DSP-11/59/64 blockers), and states the relation neutrally (COMPATIBLE_NO_RELATION; neither lightens nor replaces the other). This serves OD-INTERP-02 by not hiding the harsher adjacent reading. The servingRules line about not quoting an unreleased peer is phrased for the SCOPE-1 opening-clause notice; the owner may want to confirm that paraphrasing a SHOWN_TOGETHER peer in full is intended.",
+          "locator": "publicContent.relationNoticeVi; servingRules[2]; W2B-UNITS M3:menh:that_sat:20"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the sources. The children, marriage and hardship images are framed as traditional imagery of the book and explicitly not a certain prediction about the native's children, marriage or life (Rule G, policy §4). Nothing is presented as scientific fact or diagnosis. The solo-gate rationale is attributed to the site, not to the book or an owner fact presented to readers.",
+          "locator": "publicContent.cautionVi; paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục Thất Sát, bài phú cho nữ mệnh) matches the cited J2 transcription (ziwei-quanshu-iztro-transcription, QING_IZTRO). sourceDisclosureVi says the transcription has not been checked against an original woodblock edition, so authentication is not claimed. No rights clearance is claimed; definition sourceAuthentication and rights are UNRESOLVED and remain so. No documented no-reproduction constraint applies; the single short verse quotation is proportionate.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi; definition.sourceAuthentication/rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Independent review of digest cc85b099...7453e (M3:menh:that_sat:19, J2:361 female-chart Thất Sát verse). The served Vietnamese and the encoded condition agree: female native, Thất Sát in Mệnh, and Thất Sát as the only main star in Mệnh; the last is the SCOPE-1 solo gate served under the owner-adopted MDC-D8A/1 S1 (servedUnder MDC-D8A/1#D8A-SOLO, adoption sha256 verified). No condition is invented; the sex condition is source-stated. MIXED polarity is preserved with all favourable and adverse elements; children and marriage images are kept whole and framed as tradition, not as a certain fertility or marriage prediction. The neighbour verse J2:362 is disclosed neutrally with its separate, undetermined conditions. The decision dependency is disclosed accurately against the D-8a contract and the gateway amendment and is not presented as a source fact. No internal vocabulary or ids appear in served text. Only LOW findings: an added 'nhưng'; 'khó tránh' slightly softer than 不免; 'chỉ hợp' for 只好; loose 'đứng một mình' shorthand in the caution; opaque 'cách đọc thống nhất của trang'; and an owner-confirmation note that the relation notice paraphrases the unreleased peer verse in full. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on model claude-opus-5-5 (profile claude-opus-editorial), with no authoring context, reading only the review directory. Files read with sha256 recomputed and matching MANIFEST.txt: bundle.json 7ddb80cad40d0054f4fdd658c94ce6e8c603ad63a464f57e68b20a237b8d9289; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md 3042e4b2e15a9bddea077d2db99da990900e1dc9e4c42b05ebc9687f139d0166; refs/...derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 350-366; J2:360/361/362 LF-span hashes recomputed and matching); refs/...SOURCE_EVIDENCE.md 25b44f3e3e91ccbb9d2ee076e7d8432a06af5ca07769ed2df5843cc328796b5f (searched); refs/...wave2b-units.json 93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230 (unit that_sat:20 inspected); refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624 (searched). API request ids are not visible in this session."
+}

@@ -35,7 +35,7 @@ test('editorial and source revisions invalidate handoffs without inheriting appr
 });
 test('unadopted conditions cannot become executable, reviewed, registered or public through proposal fields',t=>{
  for(const mutate of [d=>d.publicationIdentity='supporting-stars-v1.thien_hinh',d=>d.records[0].condition={op:'true'},d=>d.records[0].conditions[0].op='true',d=>d.records[0].status.publication='RELEASED',d=>d.records[0].status.editorialReview='APPROVED',d=>d.records[0].classification.value='sat_tinh',d=>d.records[0].attributes={element:{values:['Hỏa'],evidence:[d.records[0].identity.evidence[0]]}}]){const root=copied(t);change(root,mutate);assert.throws(()=>prepareSupportingFive(root));}
- assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS)assert.equal(defaultSupportingStarRelease.entry(id),null);for(const id of SUPPORTING_STAR_IDS){const e=defaultSupportingStarRelease.entry(id);assert.equal(e.publication.state,'withheld');assert.equal(Object.hasOwn(e,'content'),false);}assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
+ assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){const entry=defaultSupportingStarRelease.entry(id);if(['thien_hinh','thien_dieu','thien_hy'].includes(id)){assert.equal(entry.publication.state,'withheld');assert.equal(Object.hasOwn(entry,'content'),false);}else assert.equal(entry,null);}for(const id of SUPPORTING_STAR_IDS){const e=defaultSupportingStarRelease.entry(id);assert.equal(e.publication.state,'withheld');assert.equal(Object.hasOwn(e,'content'),false);}assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
 });
 
 

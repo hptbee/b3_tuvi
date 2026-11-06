@@ -44,7 +44,10 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc and Vu Khu
  assert.equal((await fetch(h.url)).status,404);assert.equal((await fetch(h.url+'/private')).status,404);
 });
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
- assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length);const h=await host(t,runtime);
+ // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
+ // four records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,4);
+ assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
