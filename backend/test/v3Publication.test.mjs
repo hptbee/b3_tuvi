@@ -35,6 +35,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.deepEqual(evaluation.records[0].reasons,[]);
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // The Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair is held: its approvals were removed from this branch (CO-1 supporting-star arms missing), so both are AI_NO_DECISION.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));

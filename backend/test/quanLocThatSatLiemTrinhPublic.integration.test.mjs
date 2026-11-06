@@ -1,6 +1,8 @@
-// End-to-end behaviour of the released Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair (SHOWN_TOGETHER) through the real public route, with real
+// End-to-end behaviour of the HELD Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair (SHOWN_TOGETHER) through the real public route, with real
 // engine casts and the committed release (no synthetic records, no ledger or approval written). Witness casts come from the frozen
-// Quan Lộc units packet. The pair is released atomically; each reading carries its own relation notice; nothing is netted or scored.
+// Quan Lộc units packet. The pair was released (commit 146cc699) and is held again on this unmerged branch: the Thất Sát:2 encoding has
+// exclusion null, so it omits the CO-1 supporting-star arms of J2:755-763 (its own positive_b has Kình Dương + Hỏa Tinh in Quan Lộc, which the
+// chosen CO-1 excludes). Liêm Trinh:2 is pair-atomic with it. Nothing of the pair may be served on any chart until a fresh review.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -42,44 +44,36 @@ const quanLocStars=cast=>{
  return {branchId:palace.branchId,stars:palace.stars.map(s=>s.starId)};
 };
 
-test('both pair records are released and everything else in the Quan Lộc batch stays withheld',()=>{
+test('both pair records are withheld (held), with no decision on file, and everything else in the Quan Lộc batch stays withheld',()=>{
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
- for(const id of [THAT_SAT,LIEM_TRINH])assert.equal(state(id),'released',id);
- for(const id of ['P2:thai_duong:quan_loc:1','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
- assert.equal(record(THAT_SAT).publicContent.polarity,'favourable');
- assert.equal(record(LIEM_TRINH).publicContent.polarity,'neutral');
+ for(const id of [THAT_SAT,LIEM_TRINH,'P2:thai_duong:quan_loc:1','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8'));
+ for(const id of [THAT_SAT,LIEM_TRINH]){
+  const entry=ledger.entries.find(e=>e.starId===tokenOf(id));
+  assert.equal(entry.contentDigest,record(id).contentDigest,id);assert.deepEqual(entry.aiVerification,[],id);
+  assert.deepEqual(Object.keys(art.candidates.find(c=>c.candidateId===tokenOf(id))).sort(),['candidateId','publication'],'a withheld candidate carries no public content');
+ }
+ for(const name of fs.readdirSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-reviews'))
+  for(const id of [THAT_SAT,LIEM_TRINH])assert.ok(!name.startsWith(tokenOf(id)+'-'),'no approval report is on file for a held unit');
 });
 
-test('real POST: a Thất Sát + Liêm Trinh chart in Quan Lộc at Sửu/Mùi serves BOTH readings, each with its own relation notice and no netting',async t=>{
+test('real POST: a Thất Sát + Liêm Trinh chart in Quan Lộc at Sửu/Mùi serves NEITHER held reading (including positive_b with Kình Dương + Hỏa Tinh)',async t=>{
  const post=await host(t);
  for(const role of ['positive_a','positive_b']){
   const cast=witness(THAT_SAT,role);
   const {branchId,stars}=quanLocStars(cast);
   assert.ok([2,8].includes(branchId),`${role}: Quan Lộc is Sửu or Mùi`);
   assert.ok(stars.includes('that_sat')&&stars.includes('liem_trinh'),role);
-  const served=[];
-  for(const [starId,polarity,peer,unit] of [['that_sat','favourable','liem_trinh',THAT_SAT],['liem_trinh','neutral','that_sat',LIEM_TRINH]]){
+  if(role==='positive_b')assert.ok(stars.includes('kinh_duong')&&stars.includes('hoa_tinh'),'positive_b carries the CO-1 arms the old encoding ignored');
+  for(const starId of ['that_sat','liem_trinh']){
    const {res,dto}=await post(cast,sel(starId));
-   assert.equal(res.status,200,`${role} ${starId}`);assert.equal(dto.availability,'released',`${role} ${starId}`);assert.equal(dto.undetermined,false);
-   assert.equal(dto.interpretations.length,1,`${role} ${starId}`);
-   const [item]=dto.interpretations;
-   assert.equal(item.starId,starId);assert.equal(item.palace,'quan_loc');assert.equal(item.polarity,polarity);assert.equal(item.applicability,'APPLIES');
-   assert.deepEqual(item.cohostStarIds,[peer]);
-   // Each reading carries its own relation notice (served from its own record) and an attribution.
-   assert.equal(item.relationNoticeVi,record(unit).publicContent.relationNoticeVi);
-   assert.ok(item.relationNoticeVi.length>40);assert.ok(item.attributionVi.length>20);
-   assert.match(item.relationNoticeVi,/không được B3 cộng trừ thành điểm số/u);
-   served.push(item);
+   assert.equal(res.status,200,`${role} ${starId}`);assert.deepEqual(dto.interpretations,[],`${role} ${starId}`);assert.notEqual(dto.availability,'released',`${role} ${starId}`);
   }
-  assert.deepEqual(served.map(i=>i.polarity),['favourable','neutral']);
-  // Two separate readings, never merged into one entry and never combined into a score or a net polarity.
-  assert.equal(new Set(served.map(i=>i.paragraphs.join('\n'))).size,2);
-  for(const i of served)assert.deepEqual(Object.keys(i).filter(k=>/score|net|total|weight/iu.test(k)),[]);
  }
 });
 
-test('real POST: a chart with only one of the two stars in Quan Lộc serves nothing for the pair',async t=>{
+test('real POST: a chart with only one of the two stars in Quan Lộc serves nothing for the pair either',async t=>{
  const post=await host(t);
  // Thất Sát alone (Liêm Trinh absent from Quan Lộc) and Liêm Trinh alone (Thất Sát absent).
  const cases=[
@@ -108,7 +102,7 @@ test('real POST: an uncertain birth boundary is not_evaluable and serves nothing
  const post=await host(t);
  for(const unit of [THAT_SAT,LIEM_TRINH])for(const starId of ['that_sat','liem_trinh']){
   const {dto}=await post(witness(unit,'uncertain'),sel(starId));
-  assert.equal(dto.availability,'not_evaluable',`${unit} ${starId}`);assert.deepEqual(dto.interpretations,[]);
+  assert.notEqual(dto.availability,'released',`${unit} ${starId}`);assert.deepEqual(dto.interpretations,[]);
  }
  // The pair's chart serves nothing for the withheld batch-1 stars in the same palace.
  const cast=witness(THAT_SAT,'positive_a');

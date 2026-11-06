@@ -62,21 +62,16 @@ test('registration is additive and withheld: every existing record is unchanged 
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.equal(artifact.candidates.length,37);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
-    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf),pair=['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'].map(tokenOf);
-    // Only the Thất Sát:2 / Liêm Trinh:2 pair is released (atomically, each on a registered AI approval of its current digest).
-    // P2:thai_duong:quan_loc:1 (its stale pre-revision approval was dropped from this branch) and the other four have no decision and stay withheld.
-    for(const t of pair){
-        assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'released');
-        assert.deepEqual(evaluation.records.find(r=>r.starId===t).reasons,[]);
-        assert.equal(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification.length,1);
-    }
-    for(const t of tokens.filter(t=>!pair.includes(t))){
+    const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf);
+    // None of the seven is released. The Thất Sát:2 / Liêm Trinh:2 pair was released (commit 146cc699) and is held again: its approvals were removed
+    // from this unmerged branch (the Thất Sát:2 encoding omits the CO-1 supporting-star arms). P2:thai_duong:quan_loc:1 has no decision either.
+    for(const t of tokens){
         assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'withheld');
         assert.deepEqual(evaluation.records.find(r=>r.starId===t).reasons,['AI_NO_DECISION']);
         assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification,[]);
         assert.ok(!Object.keys(inputs.reports).some(p=>p.includes(t)),'no review report exists for a withheld token');
     }
-    assert.equal(evaluation.records.filter(r=>!r.eligible).length,7);
+    assert.equal(evaluation.records.filter(r=>!r.eligible).length,9);
     assert.deepEqual(V3_UNIT_IDS.slice(-7),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every existing unit');
     assert.deepEqual(V3_RECORD_IDS.slice(-7),tokens);
     assert.deepEqual(PREPARED_PALACE_UNIT_IDS,['P2:that_sat:thien_di:5'],'the earlier bounded registration is untouched');
@@ -89,9 +84,8 @@ test('canonical review input bundles are exact, intact and unapproved', () => {
         assert.deepEqual(b.definition,r.definition);
         assert.ok(b.citations.every(c=>!c.unavailable));
         assert.equal(b.currentEvaluation.checks.integrity,true);
-        const releasedPair=['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'].includes(id);
-        assert.equal(b.currentEvaluation.checks.aiVerification,releasedPair);
-        assert.deepEqual(b.currentEvaluation.reasons,releasedPair?[]:['AI_NO_DECISION']);
+        assert.equal(b.currentEvaluation.checks.aiVerification,false);
+        assert.deepEqual(b.currentEvaluation.reasons,['AI_NO_DECISION']);
     }
 });
 
@@ -188,7 +182,7 @@ test('the pair relation is required: validator rejects a missing successor row o
     has(mutated(x=>{const m=x.cohort.candidates.find(c=>c.unitId==='P2:that_sat:quan_loc:2').sentenceMap.find(s=>s.field==='relationNoticeVi');m.sourceIds=m.sourceIds.filter(i=>i!=='QUAN-LOC-RELATIONS');}),'PAIR_RELATION_NOT_CITED');
 });
 
-test('the release artifact is checked through decoded tokens: five units are withheld, the pair may be released, and the four blocked units can never be candidates', () => {
+test('the release artifact is checked through decoded tokens: the seven units are withheld and the four blocked units can never be candidates', () => {
     assert.deepEqual(validateQuanLocCohort(valid()),[]);
     assert.deepEqual(BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
     const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
@@ -198,8 +192,9 @@ test('the release artifact is checked through decoded tokens: five units are wit
     has(mutated(flip('P2:liem_trinh:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
     has(mutated(flip('P2:thai_am:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
     has(mutated(flip('P2:thai_duong:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
-    // The pair units are the only ones the validator tolerates as released.
-    assert.deepEqual(mutated(x=>{x.artifact.candidates.find(c=>c.candidateId===tokenOf('P2:that_sat:quan_loc:2')).publication='released';}),[]);
+    // The held pair is no longer tolerated as released.
+    has(mutated(flip('P2:that_sat:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
+    has(mutated(flip('P2:liem_trinh:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
     has(mutated(x=>{x.artifact.candidates=x.artifact.candidates.filter(c=>c.candidateId!==tokenOf('P2:that_sat:quan_loc:2'));}),'ARTIFACT_UNIT_MISSING');
     has(mutated(x=>{x.artifact.candidates[0].candidateId='v3u-!!';}),'ARTIFACT_TOKEN');
 });
