@@ -86,7 +86,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // The Pha Quan x Menh wave records also read the files cited by the wave cohort's own source spans.
  for(const c of [...V3_WAVE_COHORTS,...V3_REF001_COHORTS]){put(c.cohort,read(c.cohort));put(c.units,read(c.units));for(const ref of JSON.parse(read(c.cohort)).sources)put(ref.path,read(ref.path));}
   // The digest-bound lineage of a wave record also binds the reviewed relation successors that touch it.
- for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json'])put(p,read(p));
+ // A /2 cohort declaration is checked against the owner adoption pins.
+ for(const p of ['backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json','backend/src/knowledge/semantics/domainContracts/adoptionPins.json'])put(p,read(p));
  const preparedCohort=V3_PREPARED_PALACE_REGISTRATION.cohort;put(preparedCohort,read(preparedCohort));
  for(const ref of JSON.parse(read(preparedCohort)).sources)put(ref.path,read(ref.path));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.

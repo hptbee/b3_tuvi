@@ -1,0 +1,163 @@
+// Records served under an owner-adopted domain decision (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted
+// decision"). Real engine casts, the real owner capability from the pinned accepted base, and SYNTHETIC in-memory approvals of the
+// four declared D-8a records (never written). Undeclared records must behave exactly as before.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
+import {servedUnderOf} from '../src/knowledge/v3Release/v3Inputs.js';
+import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
+import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
+import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {inspectAuthority, activeDecisions} from '../src/knowledge/semantics/domainContracts/authority.js';
+import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
+import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
+import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const D8A = 'MDC-D8A/1#D8A-SOLO';
+const DECLARED = ['M3:menh:tham_lang:05a', 'M3:menh:thien_luong:02', 'M3:menh:thien_luong:07a', 'M3:menh:that_sat:19'];
+const wave = p => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${p}`, import.meta.url), 'utf8'));
+const UNITS = {'M3:menh:tham_lang:05a': 'v3-m3-menh-wave2c-units/wave2c-units.json', 'M3:menh:thien_luong:02': 'v3-m3-menh-wave2a-units/wave2a-units.json',
+    'M3:menh:thien_luong:07a': 'v3-m3-menh-wave2a-units/wave2a-units.json', 'M3:menh:that_sat:19': 'v3-m3-menh-wave2b-units/wave2b-units.json'};
+// Literal ENGINE_CAST witnesses of each declared unit, with their source expectation.
+const witnesses = id => wave(UNITS[id]).units.find(u => u.unitId === id).witnesses.filter(w => w.kind === 'ENGINE_CAST');
+const capability = loadPublishedDomainAuthority(root);
+const inputs = readV3Inputs();
+const packet = JSON.parse(inputs.packet);
+const synthetic = () => {
+    const texts = aiFixtureTexts(V3_LIBRARY, inputs.packet, {approve: DECLARED.map(tokenOf)});
+    const {artifact} = deriveV3Release(texts);
+    return {texts, artifactText: JSON.stringify(artifact)};
+};
+
+test('authority: the pinned accepted base yields exactly the owner D-8a decision; every failure is a null capability', () => {
+    const report = inspectAuthority(capability);
+    assert.equal(report.mode, 'OWNER_ADOPTION');
+    assert.equal(report.adopted, true);
+    assert.equal(report.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE);
+    assert.deepEqual([...activeDecisions(capability)], [D8A]);
+    const outside = fs.mkdtempSync(fileURLToPath(new URL('../../.b3/', import.meta.url)) + 'no-repo-');
+    try {
+        assert.equal(loadPublishedDomainAuthority(outside), null, 'not a repository');
+    } finally { fs.rmSync(outside, {recursive: true, force: true}); }
+    assert.equal(loadPublishedDomainAuthority(root, Date.now(), '0'.repeat(40)), null, 'unknown base revision');
+    assert.equal(loadPublishedDomainAuthority(root, Date.now(), 'HEAD'), null, 'a symbolic base is refused');
+    // An earlier accepted base that does not carry the adoption record: no decision, so no capability.
+    assert.equal(loadPublishedDomainAuthority(root, Date.now(), '7957930652239e5a18b902e44f3afea771c46c8d'), null);
+});
+
+test('declaration: the four records carry exactly the D-8a declaration in their digest-bound editorial definition', () => {
+    const adoptionSha = JSON.parse(fs.readFileSync(new URL('../src/knowledge/semantics/domainContracts/adoptionPins.json', import.meta.url), 'utf8'))[0];
+    for (const id of DECLARED) {
+        const r = packet.records.find(x => x.starId === tokenOf(id));
+        assert.deepEqual(r.editorialDefinition.servedUnder, {decisions: [D8A], adoptionRecordSha256: adoptionSha}, id);
+    }
+    // No other record declares anything.
+    assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder).map(r => r.definition.unitId).sort(), [...DECLARED].sort());
+});
+
+test('declaration: the cohort pin and the declaration rules refuse every missing, extra, wrong or uncited declaration', () => {
+    const cohort = 'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json';
+    const read = p => readV3Text(root, p), text = read(cohort);
+    // First line of defence: any change to a pinned cohort file withholds the whole library.
+    assert.equal(readV3Inputs(V3_LIBRARY, root, {read: p => p === cohort ? text.replace('D8A-SOLO', 'D8A-SOLX') : read(p)}).derivation.problem, 'V3_SOURCE_OR_DEFINITION_INVALID');
+    // The content rules themselves (servedUnderOf), on the real unit, candidate and cited sources.
+    const c = JSON.parse(text).candidates[0], u = wave(UNITS[DECLARED[0]]).units.find(x => x.unitId === DECLARED[0]);
+    const sources = new Map(JSON.parse(text).sources.map(s => [s.id, s]));
+    assert.deepEqual(servedUnderOf(read, c, u, sources), {decisions: [D8A], adoptionRecordSha256: c.servedUnder.adoptionRecordSha256});
+    const bad = [
+        ['missing', {...c, servedUnder: undefined}, u, sources], ['extra key', {...c, servedUnder: {...c.servedUnder, conventions: []}}, u, sources],
+        ['other decision', {...c, servedUnder: {...c.servedUnder, decisions: ['MDC-D8/1#D8-REG']}}, u, sources],
+        ['extra decision', {...c, servedUnder: {...c.servedUnder, decisions: [D8A, 'MDC-D8/1#D8-REG']}}, u, sources],
+        ['unpinned adoption', {...c, servedUnder: {...c.servedUnder, adoptionRecordSha256: 'a'.repeat(64)}}, u, sources],
+        ['adoption not cited', c, u, new Map([...sources].filter(([id]) => id !== 'D8A-ADOPTION'))],
+        ['READY unit', c, {...u, encodeStatus: 'READY'}, sources], ['no blocker', c, {...u, blockers: []}, sources],
+        ['unmapped blocker', c, {...u, blockers: ['D-8 (DSP-64)']}, sources], ['extra blocker', c, {...u, blockers: [...u.blockers, 'D-1 (SEAT)']}, sources]];
+    for (const [label, cand, unit, src] of bad) assert.throws(() => servedUnderOf(read, cand, unit, src), undefined, label);
+});
+
+test('committed runtime: the four reviewed declared records are authorized only with the owner capability', () => {
+    const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
+    const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
+    const released = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released').length;
+    assert.equal(on.releasedCount(), released);
+    // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
+    assert.equal(off.releasedCount(), released - DECLARED.length);
+    for (const id of DECLARED) for (const w of witnesses(id)) {
+        const dto = off.interpret({...w.cast, name: ''}, {starId: id.split(':')[2], palaceId: 'menh'});
+        assert.equal(dto.availability, 'no_applicable', `${id} ${w.id}`);
+    }
+});
+
+test('SYNTHETIC approval: declared records serve only on their literal solo-host positive; negatives and co-hosted charts do not', () => {
+    const {texts, artifactText} = synthetic();
+    const runtime = createV3ReleaseRuntime(texts, artifactText, {root});
+    const off = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => null});
+    const simulated = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => createSimulatedAdoption()});
+    for (const id of DECLARED) {
+        const record = packet.records.find(r => r.starId === tokenOf(id)), selection = {starId: id.split(':')[2], palaceId: 'menh'};
+        for (const w of witnesses(id)) {
+            const input = {...w.cast, name: ''}, mine = dto => dto.interpretations.filter(i => i.paragraphs[0] === record.publicContent.paragraphs[0]);
+            const served = mine(runtime.interpret(input, selection));
+            if (w.expected === 'APPLIES') {
+                assert.equal(served.length, 1, `${id} ${w.id} served`);
+                const {applicability, provenance, ...content} = served[0];
+                assert.equal(applicability, 'APPLIES'); assert.ok(provenance); assert.deepEqual(content, record.publicContent);
+            } else assert.equal(served.length, 0, `${id} ${w.id} (${w.expected}) not served`);
+            // Without the owner capability, or with a simulated one, a declared record is never served.
+            assert.equal(mine(off.interpret(input, selection)).length, 0, `${id} ${w.id} off`);
+            assert.equal(mine(simulated.interpret(input, selection)).length, 0, `${id} ${w.id} simulated`);
+        }
+    }
+});
+
+test('gateway clauses: only an exact owner lift is served; every other row on a declared record is undetermined or negative', () => {
+    const record = packet.records.find(r => r.starId === tokenOf(DECLARED[0]));
+    const declared = {candidateId: record.starId, publication: 'released', contentDigest: record.contentDigest, publicContent: record.publicContent,
+        provenance: {sourceAuthentication: 'unverified', noteVi: 'x'}, servedUnder: record.editorialDefinition.servedUnder};
+    const {input} = {input: {...witnesses(DECLARED[0]).find(w => w.expected === 'APPLIES').cast, name: ''}};
+    const selection = {starId: 'tham_lang', palaceId: 'menh'};
+    const meta = {authorityMode: 'OWNER_ADOPTION', adopted: true, simulated: false, lifted: true, flags: [], reasons: [], decisions: [D8A]};
+    const good = {unitId: DECLARED[0], result: 'APPLIES_UNDER_CONVENTION', conventions: [], domainContracts: meta};
+    const run = (row, cap = capability) => createV3Interpreter([declared], {root, capability: cap, executorFactory: () => (chart, unitId, cert, opts) => {
+        assert.equal(opts.underDecision, true, 'a declared record is evaluated under its decision');
+        return typeof row === 'function' ? row() : row;
+    }}).interpret(input, selection);
+    assert.equal(run(good).availability, 'released');
+    for (const [label, row] of [
+        ['plain APPLIES', {...good, result: 'APPLIES', domainContracts: {...meta, lifted: false}}],
+        ['not lifted', {...good, domainContracts: {...meta, lifted: false}}],
+        ['other decision', {...good, domainContracts: {...meta, decisions: ['MDC-D8/1#D8-REG']}}],
+        ['extra decision', {...good, domainContracts: {...meta, decisions: [D8A, 'MDC-D8/1#D8-REG']}}],
+        ['flagged', {...good, domainContracts: {...meta, flags: ['X']}}],
+        ['reasons', {...good, domainContracts: {...meta, reasons: ['X']}}],
+        ['simulated meta', {...good, domainContracts: {...meta, simulated: true, authorityMode: 'SIMULATED_ADOPTION_TEST_ONLY'}}],
+        ['decisive convention', {...good, conventions: ['SCOPE-1']}],
+        ['wrong unit', {...good, unitId: DECLARED[1]}],
+        ['UNRESOLVED', {...good, result: 'UNRESOLVED', conventions: ['SCOPE-1'], domainContracts: {...meta, lifted: false}}],
+        ['CONTESTED', {...good, result: 'CONTESTED', domainContracts: {...meta, lifted: false}}],
+        ['null', null], ['throws', () => { throw Error('x'); }]
+    ]) assert.equal(run(row).availability, 'not_evaluable', label);
+    assert.equal(run(good, null).availability, 'not_evaluable', 'no capability');
+    assert.equal(run(good, createSimulatedAdoption()).availability, 'not_evaluable', 'simulated capability');
+    assert.equal(run({...good, result: 'DOES_NOT_APPLY', domainContracts: {...meta, lifted: false}}).availability, 'no_applicable');
+});
+
+test('identity: undeclared released records give byte-identical rows with and without the owner capability on every declared witness cast', () => {
+    const plain = createPublishedP2Executor(root), owned = createPublishedP2Executor(root, {capability});
+    const released = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8')).candidates.filter(c => c.publication === 'released');
+    let compared = 0;
+    for (const id of DECLARED) for (const w of witnesses(id)) {
+        const chart = normalizedChartOf({...w.cast, name: ''});
+        for (const c of released) {
+            const unitId = Buffer.from(c.candidateId.slice(4), 'base64url').toString();
+            assert.deepEqual(owned(chart, unitId, 'COMPUTED'), plain(chart, unitId, 'COMPUTED'), `${unitId} on ${id} ${w.id}`);
+            compared++;
+        }
+        // underDecision without a capability fails closed.
+        assert.equal(plain(chart, id, 'COMPUTED', {underDecision: true}), null);
+    }
+    assert.ok(compared > 400);
+});

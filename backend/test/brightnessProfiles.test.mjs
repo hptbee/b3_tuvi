@@ -401,13 +401,23 @@ test('default chart brightness path is untouched', () => {
     assert.equal(engineLf.split(correctedComment).length - 1, 1, 'exactly the approved comment exists');
     assert.equal(createHash('sha256').update(engineLf.replace(correctedComment, oldComment)).digest('hex'),
         '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1', 'all bytes outside the approved comment remain identical');
-    // Import-graph reachability from the server entry: neither the profiles module nor the generator is reachable.
+    // Import-graph reachability from the server entry. The generator and the profile data are never reachable. Since the
+    // gateway amendment of 2026-11-05 (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted decision") the
+    // profiles module is reachable through exactly one path: the domain-contract batch's D-1 hook (domainContracts/
+    // d1Brightness.js), which is built only when D-1 is an active owner decision. The published capability carries no
+    // D-1 decision (v3DomainServed.integration.test.mjs pins it to exactly MDC-D8A/1#D8A-SOLO), so the code stays inert.
     const reached = reachableFiles(path.join(backend, 'server.js'));
     assert.ok(reached.size > 20 && [...reached].some((f) => f.endsWith(path.join('src', 'app.js'))) && [...reached].some((f) => f.endsWith('tuviRules.mjs')), 'the walk sees the real server graph');
+    const D1 = path.join(backend, 'src', 'knowledge', 'semantics', 'domainContracts', 'd1Brightness.js');
+    const PROFILES = path.join(backend, 'src', 'knowledge', 'semantics', 'brightnessProfiles.js');
     for (const f of reached) {
-        assert.ok(!/brightnessProfiles|buildBrightnessProfiles/.test(f), `${f} is reachable from server.js`);
+        assert.ok(!/buildBrightnessProfiles/.test(f), `${f} is reachable from server.js`);
         assert.ok(!f.includes(`${path.sep}brightness-profiles${path.sep}`), `${f} is reachable from server.js`);
+        if (/brightnessProfiles/.test(f)) assert.equal(f, PROFILES, `${f} is reachable from server.js`);
     }
+    const importers = [...reached].filter((f) => /\.(?:m?js)$/.test(f) && f !== PROFILES && /brightnessProfiles\.js['"]/.test(readFileSync(f, 'utf8')));
+    if (reached.has(PROFILES)) assert.ok(importers.includes(D1), 'the profiles module is reached through the D-1 hook');
+    assert.ok(!readFileSync(path.join(backend, 'src', 'engine', 'tuviRules.mjs'), 'utf8').split(String.fromCharCode(10)).some((line) => /^\s*import.*brightnessProfiles/.test(line)), 'the chart engine never imports the profiles');
 });
 
 // Static + literal dynamic imports of relative specifiers, followed transitively.

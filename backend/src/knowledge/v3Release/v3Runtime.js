@@ -5,22 +5,63 @@ import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {canonicalJson} from '../stars/starContent.js';
 import {V3_RECORD_IDS,unitIdOf,equal} from './v3Content.js';
 import {createPublishedP2Executor} from './v3Execution.js';
+import {loadDomainContractAuthority} from '../semantics/domainContracts/loadAuthority.js';
+import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/authority.js';
+// The trust adapter lives under the repository's scripts/, which a packaged image may omit (DEPLOYMENT.md). Loaded
+// once and optionally: when it is absent, no domain capability exists and declared records are not authorized.
+let makeTrustedBase=null;
+try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs'));}catch{makeTrustedBase=null;}
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
+// Accepted main commit that carries the owner adoption records the runtime may act on (M3-D8A, merged in #391). A later adoption
+// is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
+export const V3_DOMAIN_AUTHORITY_BASE='b2fe16ff473ddc32d0e680a6d1e5101077cd2efb';
+/**
+ * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
+ * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
+ * then never served, and every undeclared record is unaffected.
+ */
+export function loadPublishedDomainAuthority(root=REPO_ROOT,now=Date.now(),revision=V3_DOMAIN_AUTHORITY_BASE){
+ try{
+  if(typeof makeTrustedBase!=='function')return null;
+  const loaded=loadDomainContractAuthority(root,now,{trustedBase:makeTrustedBase({repoRoot:root,revision})});
+  const report=inspectAuthority(loaded.capability);
+  return report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false&&report.trustedBaseRevision===revision?loaded.capability:null;
+ }catch{return null;}
+}
+const sortedEqual=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&[...a].sort().every((x,i)=>x===[...b].sort()[i]);
+/** A declared record is served only on a result lifted by exactly its reviewed declaration's owner decisions, with no decisive convention left. */
+function servedUnderDecision(actual,unitId,declared,capability){
+ const report=inspectAuthority(capability),meta=actual?.domainContracts,active=capability?activeDecisions(capability):new Set();
+ return !!(report&&report.mode==='OWNER_ADOPTION'&&report.adopted===true&&report.simulated===false
+  &&declared.decisions.every(d=>active.has(d))&&actual&&actual.unitId===unitId&&actual.result==='APPLIES_UNDER_CONVENTION'
+  &&meta&&meta.authorityMode==='OWNER_ADOPTION'&&meta.adopted===true&&meta.simulated===false&&meta.lifted===true
+  &&Array.isArray(meta.flags)&&!meta.flags.length&&Array.isArray(meta.reasons)&&!meta.reasons.length
+  &&sortedEqual(meta.decisions,declared.decisions)&&Array.isArray(actual.conventions)&&!actual.conventions.length);
+}
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const response=(availability,selection,interpretations=[],undetermined=false)=>freeze({schema:PUBLIC_V3_SCHEMA,availability,selection:{starId:selection.starId,palaceId:selection.palaceId},interpretations,undetermined});
 /** Fixtures supply only server-owned input texts, never a frontend allowlist or approval boolean. */
-export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=Date.now(),executorFactory=createPublishedP2Executor}={}){
+export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=Date.now(),executorFactory=createPublishedP2Executor,domainAuthority=loadPublishedDomainAuthority}={}){
  const authorized=new Map();
  try{
   // Shared canonical evaluator derives permission from current exact content, registries, decisions and reports.
   const {artifact,evaluation}=deriveV3Release(inputs,{now});
   if(typeof artifactText!=='string'||!equal(parseStrictJson(artifactText),artifact))throw Error();
+  const packet=JSON.parse(inputs.packet);
   for(const id of V3_RECORD_IDS){const result=evaluation.records.find(r=>r.starId===id),item=artifact.candidates.find(r=>r.candidateId===id);
-   if(result?.eligible&&item?.publication==='released')authorized.set(id,freeze(JSON.parse(canonicalJson(item))));}
+   if(!(result?.eligible&&item?.publication==='released'))continue;
+   // The reviewed declaration is read from the record whose exact digest was approved, never from the artifact or a request.
+   const record=packet.records.find(r=>r.starId===id&&r.contentDigest===item.contentDigest);if(!record)continue;
+   const servedUnder=record.editorialDefinition.servedUnder;
+   authorized.set(id,freeze({...JSON.parse(canonicalJson(item)),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
  }catch{/* malformed/missing/stale evidence always means no permission */}
- return createV3Interpreter(authorized.values(),{root,executorFactory});
+ // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
+ // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
+ const capability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
+ if(!capability)for(const [id,r] of authorized)if(r.servedUnder)authorized.delete(id);
+ return createV3Interpreter(authorized.values(),{root,executorFactory,capability});
 }
 /**
  * Serves already-authorized records only. Exported so tests can exercise the selection
@@ -33,7 +74,7 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  * convention, NOT_EVALUABLE or a failed execution). With no APPLIES item, any undetermined
  * record makes the selection `not_evaluable`; otherwise it is `no_applicable`.
  */
-export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=createPublishedP2Executor}={}){
+export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=createPublishedP2Executor,capability=null}={}){
  const authorized=Object.freeze([...records].map(r=>freeze(structuredClone(r))));let executor=null;
  return Object.freeze({
   releasedCount:()=>authorized.length,
@@ -49,11 +90,18 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
     // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
     // once) instead of re-loading every pinned wave source on each request.
-    if(!executor){try{executor=executorFactory(root);}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}
+    if(!executor){try{executor=executorFactory(root,{capability});}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=executor(chart,unitId,conversion.calendar.certainty);}catch{actual=null;}
+     try{actual=executor(chart,unitId,conversion.calendar.certainty,released.servedUnder?{underDecision:true}:{});}catch{actual=null;}
+     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
+     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
+     if(released.servedUnder){
+      if(servedUnderDecision(actual,unitId,released.servedUnder,capability))items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});
+      else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result)))undetermined=true;
+      continue;
+     }
      // CONTESTED or convention-dependent results require an independently reviewed typed
      // disclosure contract; the current records authorize only unconditional APPLIES.
      // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
