@@ -1,0 +1,81 @@
+// Private readiness/handoff metadata only. Does not review, revise, approve or publish content.
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {REPO_ROOT, LIBRARIES, readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
+import {decisionProblem} from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import {listCatalogStars, getStarById} from '../../backend/src/engine/starCatalog.js';
+import {canonicalJson, sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
+import {buildBundle, writeBundle} from './prepare-ai-review.mjs';
+
+export const MATRIX_PATH = 'docs/engineering/release-preparation/supporting-release-audit/matrix.generated.json';
+export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false}) {
+    if (!result.checks.integrity || citations.some(c => c.unavailable || c.lfSha256Matches !== true)) return 'SOURCE_BLOCKED';
+    if (!result.checks.regression) return 'REGRESSION_BLOCKED';
+    if (result.eligible) return publication === 'released' ? 'RELEASED' : 'REVIEWED_RELEASE_ELIGIBLE';
+    if (decisions.at(-1)?.decision === 'rejected') {
+        if (!rejectionValidated || result.reasons.length !== 1 || result.reasons[0] !== 'AI_REJECTED') throw Error('Unclassified release gate: rejection not independently validated');
+        return 'REVISION_REQUIRED';
+    }
+    // Unknown/stale/forged reviewer states must not be labelled ready for another review of the same digest.
+    if (result.reasons.length !== 1 || result.reasons[0] !== 'AI_NO_DECISION') throw Error(`Unclassified release gate: ${result.reasons.join(', ')}`);
+    return 'REVIEW_READY';
+}
+
+export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} = {}) {
+    const inputs = readSupportingInputs(root);
+    if (inputs.revisionProblem) throw Error(inputs.revisionProblem);
+    const {evaluation, artifact} = deriveSupportingStarRelease(inputs);
+    if (evaluation.fileReasons.length) throw Error(evaluation.fileReasons.join(', '));
+    const packet = JSON.parse(inputs.packet), ledger = JSON.parse(inputs.aiLedger);
+    const registries = LIBRARIES.supportingStarsV1.evaluator.readRegistries({...inputs, now: Date.now()});
+    const committed = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/stars/supporting-star-release.v1.json'), 'utf8'));
+    if (canonicalJson(committed) !== canonicalJson(artifact)) throw Error('STALE_SUPPORTING_RELEASE');
+    const records = packet.records.map(record => {
+        const bundle = buildBundle('supporting', record.starId, {root});
+        const entry = ledger.entries.find(e => e.starId === record.starId);
+        for (const key of ['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']) if (entry?.[key] !== record[key]) throw Error(`LEDGER_IDENTITY:${record.starId}:${key}`);
+        if (getStarById(record.starId)?.displayName !== record.nameVi) throw Error(`CATALOG_IDENTITY:${record.starId}`);
+        const result = evaluation.records.find(r => r.starId === record.starId);
+        const publication = committed.stars.find(s => s.starId === record.starId)?.publication;
+        const decisions = entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest);
+        const rejectionValidated = decisions.at(-1)?.decision === 'rejected' && decisionProblem(decisions.at(-1), {
+            libraryId: packet.libraryId, starId: record.starId, contentDigest: record.contentDigest,
+            profiles: registries.profiles, reports: inputs.reports, now: Date.now(), requireApproval: false
+        }) === null;
+        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated});
+        if (writeBundles) writeBundle(root, 'supporting', record.starId, bundle);
+        return {
+            starId: record.starId, recordId: record.recordId, sourceRevision: record.sourceRevision,
+            editorialVersion: record.editorialVersion, contentDigest: record.contentDigest,
+            classification, source: {integrity: result.checks.integrity, citationCount: bundle.citations.length,
+                spans: bundle.citations.map(c => ({key: c.key, path: c.sourceDefinition?.path ?? null, lfSha256: c.lfSha256,
+                    checked: c.lfSha256Matches === true && !c.unavailable})),
+                fidelity: 'REQUIRES_INDEPENDENT_EDITORIAL_VERDICT', authentication: entry.sourceAuthentication.status, rights: entry.rights.status},
+            regression: result.checks.regression ? 'PASS' : 'FAIL', review: decisions.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED',
+            currentDecisions: decisions, release: publication, blockers: result.reasons,
+            handoff: {path: `.b3/ai-review/supporting/${record.starId}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
+                command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${record.starId}`}, pr: null
+        };
+    });
+    const ready = records.filter(r => r.classification === 'REVIEW_READY');
+    return {schema: 'b3.supporting-release-readiness/1', acceptedMain: execFileSync('git', ['rev-parse', 'origin/main'], {cwd: root, encoding: 'utf8'}).trim(),
+        policy: artifact.policy, catalogSupporting: listCatalogStars().filter(s => s.category === 'phu_tinh').length,
+        canonical: records.length, released: records.filter(r => r.release === 'released').length,
+        classifications: Object.fromEntries([...new Set(records.map(r => r.classification))].sort().map(k => [k, records.filter(r => r.classification === k).length])),
+        registeredReviewers: [...registries.profiles].map(([profileId, profile]) => ({profileId, model: profile.model, tier: profile.tier,
+            authorized: profile.authorized, roles: profile.roles})),
+        reviewerAccess: {status: 'REVIEW_NOT_PERFORMED', reason: 'This tool only prepares handoffs and never invokes a reviewer. The session capability check and actual review results must be reported separately. GPT agents are not eligible substitutes.'},
+        batches: Array.from({length: Math.ceil(ready.length / 5)}, (_, i) => ready.slice(i * 5, i * 5 + 5).map(r => r.starId)), records};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const args = process.argv.slice(2);
+    if (args.length !== 1 || !['--check', '--write', '--prepare'].includes(args[0])) throw Error('Use --check, --write or --prepare (local bundles plus matrix)');
+    const matrix = auditSupportingRelease({writeBundles: args[0] === '--prepare'}), text = JSON.stringify(matrix, null, 2) + '\n';
+    const target = path.join(REPO_ROOT, MATRIX_PATH);
+    if (args[0] === '--check') {if (fs.readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== text) throw Error('STALE_SUPPORTING_MATRIX');}
+    else {fs.mkdirSync(path.dirname(target), {recursive: true}); fs.writeFileSync(target, text);}
+    console.log(JSON.stringify({canonical: matrix.canonical, released: matrix.released, classifications: matrix.classifications, batches: matrix.batches, review: matrix.reviewerAccess.status}));
+}

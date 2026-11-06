@@ -1,0 +1,61 @@
+{
+  "schema": "b3.cohort-a-canonical-review-handoff/1",
+  "baseMain": "39fe3770fb117166a75a39c0717f6d70a39b6f7d",
+  "records": [
+    {
+      "starId": "thien_tai",
+      "recordId": "supporting-stars-v1.thien_tai",
+      "contentDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
+      "sourceRevision": "95fc578f07d40c6039d9cffca4e44d6789e4d9db141721ff1f4aaff14f1080e3",
+      "editorialVersion": "supporting-thien-tai-proposal.1",
+      "bundleSha256": "1bc4f2ed47d32864b9ebaaa6f4a01a3952d874e6ec714e66a38d915fbbaac446",
+      "lfFileSha256": "817b55417748d7ea43f610900764fe516735f505c9be50d3bf6ac03b8010bff0",
+      "localBundle": ".b3/ai-review/supporting/thien_tai.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "sourceContextRequirement": "FULL_ORIGINAL_PDF_MANDATORY_ANCHORS_ALONE_INSUFFICIENT",
+      "sourceFidelityReview": "REVIEW_NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "giai_than",
+      "recordId": "supporting-stars-v1.giai_than",
+      "contentDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
+      "sourceRevision": "a605be8d84b4843c98bc0955ca8dad4e2f04fbe14853ff2656140843cecb0465",
+      "editorialVersion": "supporting-giai-than.editorial.1",
+      "bundleSha256": "4e5910ae60a01554093ee9b0cdd9389fc466c39cae4d1a2538a4dc06b96e0acc",
+      "lfFileSha256": "d0a572331b6f5c8ded9627bb71600bd0de5f06a23f09d411601175a557a23e8b",
+      "localBundle": ".b3/ai-review/supporting/giai_than.json",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "sourceContextRequirement": "FULL_ORIGINAL_PDF_MANDATORY_ANCHORS_ALONE_INSUFFICIENT",
+      "sourceFidelityReview": "REVIEW_NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "publication": "WITHHELD"
+    }
+  ],
+  "canonicalBefore": 37,
+  "canonicalAfter": 39,
+  "newEditorialApprovals": 0,
+  "newReleased": 0,
+  "reviewState": "REVIEW_NOT_PERFORMED"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "b3.supporting-current-content-intake/1",
+  "baseline": "3e543071340d287dc005212f98cf69e80dded7ee",
+  "records": [
+    {
+      "starId": "van_tinh",
+      "recordId": "supporting-stars-v1.van_tinh",
+      "sourceRevision": "e17aaf910d269d330dbb3cc85d1d18648ac69b07371a12a00f1fd0ef09f8a3e1",
+      "editorialVersion": "supporting-van-tinh.1",
+      "contentDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+      "canonicalBundleSha256": "180496c2182608c3c40a04c3dffb150be84a1d6ef7848050f7bbb971785e146f",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "registeredReview": "REVIEW_NOT_PERFORMED",
+      "publication": "WITHHELD"
+    }
+  ]
+}

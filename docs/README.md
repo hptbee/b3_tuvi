@@ -13,7 +13,7 @@ Single navigation entry for human-readable documentation. Runtime knowledge JSON
 
 ## Planning and task tracking
 
-**Start here (synced 2026-11-06, main `47e502fa`):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) owns live Tử Vi release/feature evidence; [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) owns the active **DATA-FIRST** sequence. Canonical V3 has **34/43 RELEASED** candidates in 19/168 cells (11/14 Mệnh stars); nine are WITHHELD (`04a` held by the rights-wording gate, one rejected, seven Quan Lộc). D-8a is the only adopted domain decision ([record](planning/adoption/M3-D8A.adoption.json)); the D-1/D-6 brightness proposal is [research](knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md), not adopted. Supporting-star registry: 36 WITHHELD, 0 released. Older research/interpretation-phase documents are historical/pinned context, not the mutable execution order.
+**Start here (synced 2026-11-06, main `3ce47e80`):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) owns live Tử Vi release/feature evidence; [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) owns the active **DATA-FIRST** sequence. Canonical V3 has **34/43 RELEASED** candidates in 19/168 cells (11/14 Mệnh stars); nine are WITHHELD (`04a` held by the rights-wording gate, one rejected, seven Quan Lộc). D-8a is the only adopted domain decision ([record](planning/adoption/M3-D8A.adoption.json)); the D-1/D-6 brightness proposal is [research](knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md), not adopted. Supporting-star registry: 39 WITHHELD, 0 released. Older research/interpretation-phase documents are historical/pinned context, not the mutable execution order.
 
 | Document | Role |
 | --- | --- |
