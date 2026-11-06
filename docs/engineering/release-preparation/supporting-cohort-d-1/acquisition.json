@@ -1,0 +1,50 @@
+{
+  "schema": "b3.supporting-source-capture/1",
+  "baseMain": "9acb46783a1eb0d65e36f7425ce8b3307e4af35e",
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "observedDate": "2026-11-05",
+  "captureMethod": "WEB_PDF_PARSED_TEXT_LITERAL_LF_NO_TYPO_REPAIR",
+  "pdfPages": 277,
+  "parserLines": 9861,
+  "fullPdfBytesRehashed": false,
+  "imageVerification": "NOT_PERFORMED",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "excerpts": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt",
+      "captureLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+      "pdfPage1Based": 48,
+      "section": "3.62",
+      "lineMap": [
+        1465,
+        1466,
+        1467
+      ]
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt",
+      "captureLfSha256": "40b60d74176b1a47219a7092a5b85cf6007d63576f19dfb3bd2d2dc634caeeeb",
+      "pdfPage1Based": 48,
+      "section": "3.64",
+      "lineMap": [
+        1473,
+        1474,
+        1475,
+        1476,
+        1477
+      ]
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt",
+      "captureLfSha256": "f532773389f27d16b81400dbd412281f461bb9b3572dd7a7107ed660dd117b11",
+      "pdfPage1Based": 47,
+      "section": "3.59",
+      "lineMap": [
+        1447
+      ],
+      "captureScope": "FIRST_COMPLETE_SENTENCE_ONLY_OF_PARSER_LINE"
+    }
+  ],
+  "notice": "Capture hashes bind these retained text bytes only. No whole-PDF or historical authentication is asserted; the unusual Điếu wording is not repaired."
+}
