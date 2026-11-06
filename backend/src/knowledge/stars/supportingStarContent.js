@@ -4,7 +4,7 @@
  * Contract: docs/tuvi/SUPPORTING_STAR_KNOWLEDGE_V1.md (sections 2-3). One definition shared by the packet assembler
  * (docs/knowledge/research/supporting-stars-v1), the release-gate evaluator (library profile below), the build script
  * and the runtime. `publicContent` is exactly what GET /api/supporting-stars/:starId would serve for a released star;
- * `contentDigest` (sha256 of its canonical JSON, the V2 rule) is what a human reviewer approves. Unfavourable meanings,
+ * `contentDigest` (sha256 of its canonical JSON, the V2 rule) binds the registered AI editorial review. Unfavourable meanings,
  * conditions and disputes are part of the content and part of the digest: they can never be dropped silently.
  */
 import {SUPPORTING_ADDITION_IDS} from './supportingRegistrations.js';

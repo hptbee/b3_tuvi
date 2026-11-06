@@ -25,8 +25,8 @@ export function prepareThuongCorrection(record){
   proposedEditorial:{unfavourableVi:proposed.editorial.unfavourableVi},proposedContentDigest:contentDigestOf(content),
   proposedRegressionReasons:reasons,canonicalApplied:false,canonicalContentDigest:record.contentDigest,
   sourceAndOtherEditorialFields:'UNCHANGED',registeredReview:'NOT_PERFORMED',releasePermission:'NONE',publication:'WITHHELD',
-  blockers:['GENUINE_REGISTERED_BASE_REVIEW_REQUIRED','EXISTING_REVISION_PATCH_HAS_NO_SUPPORTING_UNFAVOURABLE_SECTION','EXISTING_REVISION_CITATION_ID_GRAMMAR_REJECTS_C2_IDS'],
-  nextAction:'Obtain a genuine registered review of the exact base, then add narrowly reviewed supporting-section revision support and existing hyphenated C2 citation IDs within the existing lifecycle; apply a new editorial version/digest and request fresh eligible review. No fabricated report or detector exemption.'};
+  blockers:['GENUINE_REGISTERED_BASE_REVIEW_REQUIRED'],
+  nextAction:'Obtain a genuine registered review of the exact base and record the real decision. The existing revision lifecycle now supports supporting sections and exact hyphenated C2 citations; apply the reviewed wording under a new editorial version/digest, preserve decision history and request fresh eligible review. No fabricated report or detector exemption.'};
 }
 export function currentThuongCorrection(){const inputs=readSupportingInputs();if(inputs.revisionProblem)throw Error(inputs.revisionProblem);return prepareThuongCorrection(JSON.parse(inputs.packet).records.find(r=>r.starId==='thien_thuong'));}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

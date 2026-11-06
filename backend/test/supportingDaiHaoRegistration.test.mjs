@@ -59,7 +59,7 @@ test('Thương proposal fixes only the false-positive disclaimer; canonical dige
  assert.equal(proposal.proposedEditorial.unfavourableVi,r.editorial.unfavourableVi.replace(THUONG_SENTENCE,THUONG_REPLACEMENT));
  assert.match(proposal.proposedEditorial.unfavourableVi,/Thiên Thương thêm ác diệu.*Trọng Ni tuyệt lương và Đặng Thông vong/u);
  assert.deepEqual(proposal.proposedRegressionReasons,[]);assert.notEqual(proposal.proposedContentDigest,THUONG_BASE_DIGEST);
- assert.equal(proposal.registeredReview,'NOT_PERFORMED');assert.equal(proposal.publication,'WITHHELD');assert.equal(proposal.blockers.length,3);
+ assert.equal(proposal.registeredReview,'NOT_PERFORMED');assert.equal(proposal.publication,'WITHHELD');assert.deepEqual(proposal.blockers,['GENUINE_REGISTERED_BASE_REVIEW_REQUIRED']);
  assert.deepEqual(proposal,JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-b-2/thuong-correction.json')));
  for(const change of [x=>x.starId='thien_su',x=>x.contentDigest='a'.repeat(64),x=>x.editorial.unfavourableVi+='changed']){const x=structuredClone(r);change(x);assert.throws(()=>prepareThuongCorrection(x),/BASE_MISMATCH/);}
 });

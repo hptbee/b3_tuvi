@@ -17,6 +17,7 @@ import { DELEGATED_PROFILE, FIXTURE_PROFILE, aiReviewersText, withRegistration }
 import { CONTEXTUAL_LIBRARY, CONTEXTUAL_PATHS } from '../../backend/scripts/buildContextualRelease.mjs';
 import { OUTPUT_DIRECTORY, buildBundle, runPrepare } from './prepare-ai-review.mjs';
 import { runRecord } from './record-ai-review.mjs';
+import {SUPPORTING_ADDITION_FILES} from '../../backend/src/knowledge/stars/supportingRegistrations.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const lf = (t) => t.replace(/\r\n/g, '\n');
@@ -30,6 +31,8 @@ function scratch(t) {
     const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
     for (const rel of new Set([...Object.values(PATHS), ...Object.values(SUPPORTING_PATHS)])) put(rel, readRepo(rel));
     for (const rel of [PATHS.packet, SUPPORTING_PATHS.packet]) for (const def of Object.values(JSON.parse(readRepo(rel)).sourceFiles ?? {})) if (def?.path && fs.existsSync(path.join(ROOT, def.path))) put(def.path, readRepo(def.path));
+    // Canonical supporting inputs compose additive registrations beyond the frozen twelve-record packet.
+    for (const rel of SUPPORTING_ADDITION_FILES) put(rel, readRepo(rel));
     // The committed review reports and per-record revisions, so the copy derives exactly the committed artifacts.
     for (const lib of Object.values(LIBRARIES)) for (const dir of [lib.reviewsDir, lib.revisionsDir].filter(Boolean)) {
         if (!fs.existsSync(path.join(ROOT, dir))) continue;

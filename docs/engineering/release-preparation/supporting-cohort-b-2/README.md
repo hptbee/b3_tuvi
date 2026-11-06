@@ -29,15 +29,11 @@ The detector sees a reader address, a negation and sensitive-topic words inside 
 
 [Correction proposal](thuong-correction.json) records the exact base digest, sentence, actual two detector findings and alternative wording. Only the disclaimer changes; the conditional ác diệu clause, Trọng Ni/Đặng Thông allusions and every other editorial/source field remain intact. The proposed content has a different digest and no regression hit. **Canonical content is unchanged and still fails regression.** There is no new detector exemption or global rule change.
 
-Three concrete prerequisites prevent applying it now:
+The remaining prerequisite is a genuine committed review of the exact base, recorded in the AI ledger. No such report exists; none is fabricated.
 
-1. The existing revision lifecycle requires a genuine committed review of the exact base with a ledger decision. No such report exists; none is fabricated.
-2. `recordRevisions.js` currently supports the main-star summary/explainer/limitations/theme patch fields and main-star derivation, not a supporting-star `unfavourableVi` section. A supporting section revision needs a narrowly reviewed extension of that existing mechanism after the real base review; this change does not invent a parallel correction/adoption path.
+The supporting release follow-up now supports the existing section fields and exact hyphenated C2 locator IDs through `recordRevisions.js`. Synthetic in-memory tests demonstrate the proposed disclaimer revision changes only this record, produces the prepared digest, clears regression, and remains WITHHELD without a fresh eligible review. No canonical revision has been applied.
 
-3. The current revision citation grammar accepts only letters/digits/underscore in source IDs, whereas the existing C2 source IDs contain hyphens. Existing exact C2 locators must be supported by a narrowly tested grammar correction, without inventing aliases or changing frozen IDs.
-
-Obtain the genuine base review, support the exact section patch within the existing lifecycle, apply a new editorial version/digest and obtain a fresh eligible review. Preview PASS is neither canonical correction nor approval.
-
+Obtain the genuine base review, apply the reviewed wording under a new editorial version/digest through the existing lifecycle, preserve the actual decision history, then obtain a fresh eligible review. See the [complete canonical release audit](../supporting-release-audit/README.md). Preview PASS is neither canonical correction nor approval.
 ## New source evidence, remaining boundaries
 
 [Source gap follow-up PR #389](https://github.com/hptbee/b3_tuvi/pull/389) records newly inspected [Tân Biên PDF](https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf) general sections 3.27–3.29 and 3.50, plus individually named Tật Ách locators. Favourable tails, grouped attribution and context limits remain explicit. This is fresh source location, not repeated placement auditing or individual meaning approval. No new grouped source claim is inserted into a canonical digest.
