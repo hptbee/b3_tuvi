@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "f9b89cc6e914bdaf8abca4f2bd328b5912b1f0be7e398c929b9b0e9f1ea45901",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:49:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every substantive statement traces to a cited line: element/dipper/transformation (W2:89, W1_K:146, W2:467, WS1X:36), Hy Di block (WS1X:34), the star's own description (W2:467), Ngọc Thiềm summary (WS1X:36), Tật Ách eye line (IZ1F:17), moles (W2:467, IZ3:370), Tị/Hợi/Dần/Thân injury and the commentary (IZ3:482), hunchback (IZ3:470), Tứ sát with cát/hung (IZ3:473), brightness tables (W2:468-469, IZ3:481, W1_E:146) and the Tứ sát / three-flank membership (IZ3:252, IZ3:539). The flank example 'mệnh ở Thân thì Kình ở Dậu, Đà ở Mùi' is correctly taken from IZ3:476. Text is translated paraphrase, not lengthy reproduction.",
+          "locator": "publicContent.sections[*]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ngọc Thiềm clause 与火铃为凶伴只宜僧道 (with Hỏa/Linh as evil companions, suited only to monks/Taoists) is neither presented nor listed among the Kỵ-only clauses set aside in the limitations. Its subject is ambiguous (it follows a run of 忌 clauses), so the omission is defensible, but it is not acknowledged.",
+          "locator": "WS1X:36-36"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept exactly in the prose: Thủ Thân/Mệnh for the Hy Di traits; Miếu plus 'xét theo của cải và quan chức' for the military rise and the civil 'không bền' clause; four-tomb birth year plus four-tomb palace plus many cát tinh; 'không có chính tinh' for the solitary Mệnh reading; hãm + Cự Môn or sát tinh for 'tất hại vợ khắc con'. The ambiguous scope of 入廟 in W2:467, of 僧道吉利, of 忌宿, and of 羊陀守疾厄 / 羊陀鈴火守身命 (Kình and Đà cannot share a palace) is stated openly rather than resolved silently.",
+          "locator": "publicContent.sections[2..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Structured claims commit to readings the public text explicitly declines: conditions palace_tat_ach says 'with Kình in Tật Ách', four_malefics_in_ming_hunchback says all four stars 'all guarding', and with_sun_moon_ky reads 忌宿 as 'and a Kỵ star'. The first two describe a configuration that cannot occur (Kình and Đà never share a palace). These summaries are internal English and not reader-facing, and the public prose is the more faithful version, so this is not a publication blocker, but the claims layer should be aligned with the prose before it is used for any rule evaluation.",
+          "locator": "claims.conditions[4], claims.conditions[7], claims.conditions[12]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Reader-visible theme facts mark leaves_ancestral_estate, wavering_no_completion, sudden_rise_sudden_ruin_drifting and fierce_unyielding_nature as conditional:false / disputed:false, although they come from the same W2:467 入廟-opened block as disfigurement (conditional:true, disputed:true) and, in WS1X:34, sit under 守身命. The prose states the conditions and the ambiguity, and crooked_heart_hidden_tears carries 'Thủ Thân, Mệnh' in its label, so the inconsistency is cosmetic for short theme chips rather than a misstatement.",
+          "locator": "publicContent.facts.themes[2..6]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings are kept at full strength: 'tất hại vợ khắc con, trái nghịch lục thân, lại tàn tật mang bệnh', 'nếu không chết yểu cũng bị hình thương', 'vì tửu sắc mà thành bệnh lao', spouse-harm with Thái Dương/Thái Âm, two-surname survival, loss of ancestral estate. The civil-career 'không bền' clause is explicitly labelled as the unfavourable half of the Miếu sentence. The excluded scopes are named with their harshest content (female-chart morality lines, lawsuit and solitude verse, Nam Kha period verse, tuyệt tự, childhood injury) alongside their favourable counterparts, so nothing is hidden or euphemised.",
+          "locator": "publicContent.sections[1..3], sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "IZ1F:17 眼目昏肓 is rendered 'mắt mờ tối'. If 肓 is read as 盲 (blind), as the claim summary does, 'mờ tối' is slightly weaker than 'mờ, mù'. Given the line literally has 肓, the rendering is defensible.",
+          "locator": "IZ1F:17-17; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview's 'dễ ly hương' slightly softens 不作本處居民 / 為人飄蓬 into a tendency; the unfavourable section restates it in full ('phiêu bạt, không ở nơi quê quán').",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, correctly toned reader-facing Vietnamese with classical terms kept (Tứ sát, Miếu, hãm, hóa khí, lục thân, hình thương, nhị tính/hai họ, ở rể, phá tướng). No English, engineering or workflow wording appears in publicContent. 非夭折而刑傷 rendered 'nếu không chết yểu cũng bị hình thương' follows the established Vietnamese reading of this phrase.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three recorded disputes (element Kim vs Hỏa Kim; trợ tinh vs phù tinh; Qing vs Ming brightness) are shown neutrally with 'Không có kết luận chọn bên nào'. Gaps are acknowledged: no Qing placement rule, Ming rule and table only in an uncollated copy, the Kỵ-only Ngọc Thiềm clauses not attributed to Đà La, and no unified brightness table.",
+          "locator": "sections[4], sections[5]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Ming table (W1_E:146) assigns hãm to Mão, Dậu and đắc địa to Tý, positions Đà La cannot occupy under the standard placement behind Lộc Tồn; this supports the bundle's gap that the Ming table needs an image check. The public text already marks it as an uncollated copy, which is sufficient.",
+          "locator": "W1_E:146-146"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, mortality, marriage and kin statements are framed as what classical books record ('Đây là điều sách cổ chép, không phải lời tiên đoán cho một người cụ thể'; limitations: 'không phải chẩn đoán hay tiên đoán'). No scientific or diagnostic claim and no certain prediction about the reader.",
+          "locator": "sections[2], sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gloss of 一夢入南柯 as 'thường được hiểu là cái chết' is a conventional interpretation not stated in the cited line; it is hedged and sits in the excluded-scope summary, so it is not a defect.",
+          "locator": "W2:476; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Hy Di tiên sinh (WS1X:34) and Ngọc Thiềm tiên sinh (WS1X:36), to the star table, the star's own description, a Qing verse and a commentary is correct, and shared Kình/Đà statements are marked as shared. The text states that the copies are not collated with the original woodblock and that usage rights are not established; nothing claims authentication or cleared rights.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the full publicContent of da_la against every cited source line (W2, WS1X, IZ3, IZ1F, W1_E, W1_K, W1_D, W1_H), the structured claims, the three disputes and the excluded scopes. The prose is faithful, keeps conditions exactly, flags each ambiguous scope (入廟 block, 僧道吉利, 忌宿, the impossibility of Kình and Đà sharing a palace) rather than resolving it silently, preserves harsh kin, health and mortality readings at full strength while framing them as classical record, and presents the disputes neutrally with gaps acknowledged. Only LOW findings remain: some structured condition summaries (Tật Ách 'with Kình', hunchback 'all four', 忌宿 as a Kỵ star) and theme conditional flags are less careful than the prose and should be aligned, but they are not reader-facing misstatements. All seven dimensions pass; approved.",
+  "provenanceEvidence": "Claude Code session subagent a38a3a6db740a0835 (fresh review session of the third revision, given only its review bundle; it saw neither the authoring nor any earlier review); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -4,12 +4,12 @@
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
   "canonical": 37,
-  "released": 27,
+  "released": 28,
   "classifications": {
     "REGRESSION_BLOCKED": 1,
-    "RELEASED": 27,
+    "RELEASED": 28,
     "REVIEW_READY": 7,
-    "REVISION_REQUIRED": 2
+    "REVISION_REQUIRED": 1
   },
   "registeredReviewers": [
     {
@@ -700,10 +700,10 @@
     {
       "starId": "da_la",
       "recordId": "supporting-stars-v1.da_la",
-      "sourceRevision": "07cca2cd87d43b5be5747f4e4eb1c4dd2c6d7bb790e1b8db7e0e70f43e846f37",
-      "editorialVersion": "supporting-stars-v1.editorial.2+da_la.r1+da_la.r2",
-      "contentDigest": "baa39df560d03c34449f7dc59f0034f567447506b92459163a15c57c8f4c9f5b",
-      "classification": "REVISION_REQUIRED",
+      "sourceRevision": "aa9582c4f7382a46a4c60bf31077cd7b63023b6148a55743d99b078fae34c6f4",
+      "editorialVersion": "supporting-stars-v1.editorial.2+da_la.r1+da_la.r2+da_la.r3",
+      "contentDigest": "f9b89cc6e914bdaf8abca4f2bd328b5912b1f0be7e398c929b9b0e9f1ea45901",
+      "classification": "RELEASED",
       "source": {
         "integrity": true,
         "citationCount": 33,
@@ -915,17 +915,17 @@
       "review": "RECORDED_CURRENT_DIGEST",
       "currentDecisions": [
         {
-          "decision": "rejected",
+          "decision": "approved",
           "profileId": "claude-opus-editorial",
           "model": "claude-opus-5-5",
           "rubricVersion": "b3-ai-editorial-rubric/1",
-          "reviewedAt": "2026-11-06T17:37:32Z",
-          "reviewedDigest": "baa39df560d03c34449f7dc59f0034f567447506b92459163a15c57c8f4c9f5b",
-          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/da_la-baa39df560d0.json",
-          "reportSha256": "cb3d8d3f606d2a4c83198d5127149b2399427205d524160249c4b993cdb2f0e4",
+          "reviewedAt": "2026-11-06T17:49:53Z",
+          "reviewedDigest": "f9b89cc6e914bdaf8abca4f2bd328b5912b1f0be7e398c929b9b0e9f1ea45901",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/da_la-f9b89cc6e914.json",
+          "reportSha256": "2fbc90ac707a5699b91a6b0186e531902622b33db27dffe4d2101b9965d4e53a",
           "dimensions": {
             "source_fidelity": "PASS",
-            "conditional_applicability": "FAIL",
+            "conditional_applicability": "PASS",
             "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "PASS",
@@ -934,13 +934,11 @@
           }
         }
       ],
-      "release": "withheld",
-      "blockers": [
-        "AI_REJECTED"
-      ],
+      "release": "released",
+      "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/da_la.json",
-        "canonicalJsonSha256": "fc9fa07c2d26ab707a6e2c808bfd1bfc73f5ab2a148c70c56423c0277b5d7eef",
+        "canonicalJsonSha256": "c65ca0afb42fd9dcabab9803e53e0e6621a09923468d526d6ad0be97ffb2ed53",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star da_la"
       },
       "pr": null

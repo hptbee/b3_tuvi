@@ -49,6 +49,7 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
 const SUPPORTING_RELEASED = Object.freeze({
     loc_ton: ['bf12dede09a215dfcdf4470de1ea40a4f108b28e9d496d2ab9a25a318f2d6561', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/loc_ton-bf12dede09a2.json'],
     kinh_duong: ['7571e1e15459b325ca46fd6ccb836afbe6be9ec0414e8566dcc8d8f3a557bf7f', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-7571e1e15459.json'],
+    da_la: ['f9b89cc6e914bdaf8abca4f2bd328b5912b1f0be7e398c929b9b0e9f1ea45901', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/da_la-f9b89cc6e914.json'],
     hoa_tinh: ['59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hoa_tinh-59da670ffa31.json'],
     linh_tinh: ['321cbd5dc24411586450c17a82635d3c0b78c5aa40f58ab53ad60f0e2ebb715c', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/linh_tinh-321cbd5dc244.json'],
     dia_khong: ['cb79a96ddb0a64224d34f54f36ed7f3e3fb61116ad9d2bbe687cb36370c748bd', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_khong-cb79a96ddb0a.json'],
@@ -710,7 +711,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(27 released, 10 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(28 released, 9 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
