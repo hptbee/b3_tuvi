@@ -6,12 +6,12 @@ These are seven Mệnh records served only under the owner-adopted decision `MDC
 
 | Unit | J2 clause | Polarity | Released digest |
 | --- | --- | --- | --- |
-| P2M3:pha_quan:menh:02 | 體型五短背厚眉寬腰斜，性剛寡合，好爭強 | neutral | `26c74a6664f4…` (REVISIONS-9 r1) |
-| P2M3:pha_quan:menh:03 | 棄祖發福，好博禽捕獵 | mixed | `602d475c90c6…` (REVISIONS-9 r1) |
+| P2M3:pha_quan:menh:02 | 體型五短背厚眉寬腰斜，性剛寡合，好爭強 | neutral | `26c74a6664f4…` (REVISIONS-10 r1) |
+| P2M3:pha_quan:menh:03 | 棄祖發福，好博禽捕獵 | mixed | `602d475c90c6…` (REVISIONS-10 r1) |
 | P2M3:pha_quan:menh:24a | 破軍女命不宜逢 | unfavourable | `60594cc024a3…` |
 | P2M3:vu_khuc:menh:02 | opening prose of the Vũ Khúc section | neutral | `c73a79fae162…` |
-| M3:menh:cu_mon:08d | 此星在女命多有瑕玷 | unfavourable | `e299e23e7ccf…` (REVISIONS-9 r1) |
-| M3:menh:thien_tuong:02 | 為人相貌敦厚持重，清白好酒食，衣祿豐足 | favourable | `ecf6e26cde07…` (REVISIONS-9 r1) |
+| M3:menh:cu_mon:08d | 此星在女命多有瑕玷 | unfavourable | `e299e23e7ccf…` (REVISIONS-10 r1) |
+| M3:menh:thien_tuong:02 | 為人相貌敦厚持重，清白好酒食，衣祿豐足 | favourable | `ecf6e26cde07…` (REVISIONS-10 r1) |
 | M3:menh:thai_am:02 | opening clause of the Thái Âm section | mixed | `6ddc3f77d4a3…` |
 
 ## Editorial review
@@ -31,7 +31,7 @@ No reviewer had authoring context. The Vietnamese text was authored by separate 
 - **Cự Môn 08d:** a J2:292 clause was detached from its sentence and other clauses were dropped. The J2:294–299 seat table and the J2:305–306 female verses were not disclosed (MEDIUM).
 - **Thiên Tướng 02:** 僧道屯吉 was rendered as plainly favourable, dropping 屯 (MEDIUM).
 
-**Revision.** `revisions/REVISIONS-9.json` is a text-only revision on the rejection path. Each entry is `motivatedBy` the committed rejection report for the exact rejected digest. Conditions, encoding and polarity are unchanged.
+**Revision.** `revisions/REVISIONS-10.json` is a text-only revision on the rejection path. Each entry is `motivatedBy` the committed rejection report for the exact rejected digest. Conditions, encoding and polarity are unchanged.
 
 **Round 2** (4 fresh reviews): all four revised digests were approved. Each fresh reviewer saw only the new digest; no unchanged digest was reviewed twice.
 

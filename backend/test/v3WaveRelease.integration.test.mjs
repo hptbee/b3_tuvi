@@ -153,15 +153,17 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; That Sat / Thien Di 5 and the eleven D-8a units released; Thien Dong 04a (rights-wording gate), Thien Phu / Tai Bach 1 and every Quan Loc candidate withheld', () => {
+test('committed artifact: every earlier release preserved; That Sat / Thien Di 5 and the eleven D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), and every Quan Loc candidate withheld', () => {
     assert.equal(artifact.candidates.length, 50, '36 candidates, the seven Quan Loc batch-1 candidates (none released) and the seven D-8a Menh cohort-2 records');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
     // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
-    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a; 41 with the seven D-8a Menh cohort-2 records served under decision.
-    assert.equal(V3_COMMITTED_RELEASED.length, 41, '34 on main plus the seven D-8a cohort-2 records');
+    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a;
+    // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
+    // 42 with the seven D-8a Menh cohort-2 records served under decision.
+    assert.equal(V3_COMMITTED_RELEASED.length, 42, '35 on main plus the seven D-8a cohort-2 records');
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
