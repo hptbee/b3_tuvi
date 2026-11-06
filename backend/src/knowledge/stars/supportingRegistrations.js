@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -51,5 +51,12 @@ export const SUPPORTING_COHORT_D = Object.freeze({
     sha256:'3b371e3bf3129d02090b6f56f670ae242824973d09ebecd85db65acde8fdef83',
     ids:Object.freeze(['thieu_duong','tue_pha','dieu_khach']),
     sources:Object.freeze({"D_TUE_PHA": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt", "D_DIEU_KHACH": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt", "D_NATAL_RING": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt", "D_THIEU_DUONG": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt"})
+});
+export const SUPPORTING_FIVE_CORE = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-five-canonical/candidates.authored.json',
+    sha256:"4c24af64d977572c7d931a7e4ac638a9694872b041e7a577fad0b46a60c0cbf8",
+    ids:Object.freeze(["thien_hinh", "thien_dieu", "thien_hy"]),
+    recordPrefix:'proposal.supporting-five-canonical.',
+    sources:Object.freeze({"MONTH-HINH-YAO": "docs/knowledge/research/fortune/modern-minor/review-context.txt", "T1-MONTH": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-p12.txt", "Q-HINH": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt", "Q-YAO": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt", "modern-vi-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-vi-names.txt", "modern-zh-names.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/modern-zh-names.txt", "t1-hy-joy.txt": "docs/engineering/release-preparation/supporting-five-foundation/evidence/t1-hy-joy.txt", "T1-OBS": "docs/engineering/release-preparation/supporting-five-knowledge/evidence/t1-observations.txt"})
 });
 export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources)])]);
