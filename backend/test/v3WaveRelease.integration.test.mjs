@@ -153,15 +153,15 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: earlier releases preserved, the Wave 2f and four D-8a units released; two candidates withheld', () => {
+test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; none withheld', () => {
     assert.equal(artifact.candidates.length, 34);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
-    // The five Wave 2f approvals are recorded after the first-round review history was reconciled (M3_MENH_TU_VI_THIEN_PHU_RELEASE.md).
-    // 28 after Wave 2f; 32 with Tham Lang 05a, Thien Luong 02/07a and That Sat 19 (owner-adopted D-8a, menh-d8a-cohort-1).
-    assert.equal(V3_COMMITTED_RELEASED.length, 32);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
+    // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
+    // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1).
+    assert.equal(V3_COMMITTED_RELEASED.length, 34);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {

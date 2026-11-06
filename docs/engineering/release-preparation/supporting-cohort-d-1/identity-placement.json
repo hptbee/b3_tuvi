@@ -1,0 +1,90 @@
+{
+  "schema": "b3.supporting-natal-ring-audit/1",
+  "sourcePath": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+  "sourceFileLfSha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8",
+  "origin": "NATAL",
+  "yearDriver": "BIRTH_YEAR_BRANCH",
+  "profile": "T1_TANBIEN",
+  "direction": "FORWARD_BOTH_SEXES",
+  "records": [
+    {
+      "starId": "thai_tue",
+      "nameVi": "Thái Tuế",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 0
+    },
+    {
+      "starId": "thieu_duong",
+      "nameVi": "Thiếu Dương",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 1
+    },
+    {
+      "starId": "thieu_am",
+      "nameVi": "Thiếu Âm",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 3
+    },
+    {
+      "starId": "quan_phu_f9",
+      "nameVi": "Quan Phù",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 4
+    },
+    {
+      "starId": "tu_phu",
+      "nameVi": "Tử Phù",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 5
+    },
+    {
+      "starId": "tue_pha",
+      "nameVi": "Tuế Phá",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 6
+    },
+    {
+      "starId": "long_duc",
+      "nameVi": "Long Đức",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 7
+    },
+    {
+      "starId": "phuc_duc",
+      "nameVi": "Phúc Đức",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 9
+    },
+    {
+      "starId": "dieu_khach",
+      "nameVi": "Điếu Khách",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 10
+    },
+    {
+      "starId": "truc_phu",
+      "nameVi": "Trực Phù",
+      "nameHan": null,
+      "aliases": [],
+      "offset": 11
+    }
+  ],
+  "separateCatalogIdentity": {
+    "starId": "quan_phu_1ee7",
+    "nameVi": "Quan Phủ",
+    "notAliasOf": "quan_phu_f9"
+  },
+  "sourceDisagreement": "T1 §3.73/Bác Sĩ terminal roster repeats Quan Phù; no historical wording rewrite or alias merger. Original Han remains unasserted without an exact binding.",
+  "excludedTemporalScope": "No natal-to-viewed-year substitution; annual Thái Tuế needs its own origin/context calculation.",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}

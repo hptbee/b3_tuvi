@@ -119,6 +119,10 @@ const otherCases=[
  ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
  ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
+ ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
+ ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
+ ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
+ ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
  ['Tử Vi 19b',birth(3,3,1973,22,1),['19b'],false,'released','tu_vi'],
  ['Tử Vi contested (Quý stem)',birth(16,1,1994,2,-1),[],false,'not_evaluable','tu_vi'],
@@ -152,14 +156,15 @@ const palaceCases=[
  ['Liêm Trinh + Phá Quân at Phúc Đức',birth(25,1,1980,12,1),['P2:liem_trinh:phuc_duc:5'],false,'released','liem_trinh','phuc_duc'],
  ['Phá Quân + Vũ Khúc at Phu Thê',birth(25,5,1980,8,1),['P2:pha_quan:phu_the:2'],false,'released','pha_quan','phu_the'],
  ['Thiên Lương + Thiên Cơ at Nô Bộc',birth(5,4,1980,8,1),['P2:thien_luong:no_boc:2'],false,'released','thien_luong','no_boc'],
- ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc']
+ ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc'],
+ ['Thất Sát + Tử Vi at Thiên Di',birth(1,6,1960,14,1),['P2:that_sat:thien_di:5'],false,'released','that_sat','thien_di'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(34);expect(committedReleasedCount).toBe(32);
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId).sort()).toEqual(['M3:menh:thien_dong:04a','P2:that_sat:thien_di:5'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')).sort());
+ expect(artifact.candidates).toHaveLength(34);expect(committedReleasedCount).toBe(34);
+ expect(artifact.candidates.filter(c=>c.publication!=='released')).toEqual([]);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};

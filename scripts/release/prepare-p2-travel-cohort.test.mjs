@@ -36,9 +36,15 @@ test('private bundle writing rejects cross-cohort records and symlink outputs',t
 
 test('verification output can be regenerated repeatedly without content drift',async()=>{const {execFileSync}=await import('node:child_process');const p=path.join(ROOT,dir,'verification.generated.json'),before=fs.readFileSync(p,'utf8');for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/release/prepare-p2-palace-cohort.mjs','--write-verification','--cohort='+TRAVEL_COHORT],{cwd:ROOT,stdio:'pipe'});assert.equal(fs.readFileSync(p,'utf8'),before);});
 
-test('actual canonical HTTP never publishes the two unapproved source-positive units',async t=>{
+test('actual canonical HTTP publishes only the approved :5 positive; the unregistered :2 positive stays unpublished',async t=>{
  const {startCohortHosts}=await import('../../frontend/src/test/p2PalaceCohortHost.mjs');const host=await startCohortHosts();t.after(()=>host.close());
  const witnesses=JSON.parse(fs.readFileSync(path.join(ROOT,dir,'witnesses.authored.json')));
+ const artifact=JSON.parse(fs.readFileSync(path.join(ROOT,'backend/src/knowledge/v3Release/v3-release.v1.json'),'utf8'));
+ const released=artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from('P2:that_sat:thien_di:5').toString('base64url'));
+ assert.equal(released.publication,'released');
  for(const c of witnesses.cases.filter(c=>c.role==='positive')){const input={input:c.input,selection:{starId:'that_sat',palaceId:'thien_di'}};
- for(const query of ['', '?released=true&research=1']){const response=await fetch(host.canonicalUrl+'/api/released-interpretations/v3'+query,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)});assert.equal(response.status,200);assert.match(response.headers.get('cache-control'),/no-store/);const body=await response.json();assert.equal(body.schema,'b3.v3-public-interpretations/2');assert.equal(body.availability,'no_applicable');assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),/P2:|v3u-|docs\/|reviewer|sourceRevision|武曲同|紫微同/);}}
+ for(const query of ['', '?released=true&research=1']){const response=await fetch(host.canonicalUrl+'/api/released-interpretations/v3'+query,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)});assert.equal(response.status,200);assert.match(response.headers.get('cache-control'),/no-store/);const body=await response.json();assert.equal(body.schema,'b3.v3-public-interpretations/2');
+  if(c.unitId==='P2:that_sat:thien_di:5'){assert.equal(body.availability,'released',c.id);assert.deepEqual(body.interpretations,[{...released.publicContent,applicability:'APPLIES',provenance:released.provenance}],c.id);}
+  else{assert.equal(body.availability,'no_applicable',c.id);assert.deepEqual(body.interpretations,[],c.id);}
+  assert.doesNotMatch(JSON.stringify(body),/P2:|v3u-|docs\/|reviewer|sourceRevision|武曲同|紫微同/);}}
 });

@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'thieu_duong', 'tue_pha', 'dieu_khach']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -35,4 +35,13 @@ export const SUPPORTING_DAI_HAO_SOURCES = Object.freeze({
     'Q-HAO':'docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt',
     'T1-BAC':'docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-bac.txt'
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);
+const THROUGH_DAI_HAO_FILES = Object.freeze([...new Set([...THROUGH_TRU_THO_FILES, SUPPORTING_DAI_HAO_PATH, ...Object.values(SUPPORTING_DAI_HAO_SOURCES)])]);
+
+// Cohort D: bounded individually attributable clauses; other seven identities are not registered here.
+export const SUPPORTING_COHORT_D = Object.freeze({
+    path:'docs/engineering/release-preparation/supporting-cohort-d-1/candidates.authored.json',
+    sha256:'3b371e3bf3129d02090b6f56f670ae242824973d09ebecd85db65acde8fdef83',
+    ids:Object.freeze(['thieu_duong','tue_pha','dieu_khach']),
+    sources:Object.freeze({"D_TUE_PHA": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt", "D_DIEU_KHACH": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/dieu-khach.txt", "D_NATAL_RING": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt", "D_THIEU_DUONG": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/thieu-duong-clause.txt"})
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES,SUPPORTING_COHORT_D.path,...Object.values(SUPPORTING_COHORT_D.sources)])]);

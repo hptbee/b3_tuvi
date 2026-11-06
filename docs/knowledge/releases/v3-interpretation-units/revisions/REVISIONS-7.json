@@ -4,137 +4,262 @@
   "policy": "b3-release-policy/3",
   "revisions": [
     {
-      "starId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg",
-      "baseDigest": "7e77cf5993204fee7991592130b64c766a7da132de95723d63355fd0b14ef112",
+      "starId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+      "baseDigest": "231e8db46fc21fc8e86f0b2e1204071d3f9c2e761a336d79f8b7ba669b77bc13",
       "revision": 1,
-      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg-7e77cf599320.json",
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-231e8db46fc2.json",
       "editorial": {
         "paragraphs": [
-          "Toàn Thư chép trong mục sao Thiên Lương: “hậu trọng thanh tú, thông minh cảnh trực, tâm vô tư khúc hảo tế thi, hữu thọ”, nghĩa là người có Thiên Lương ở cung Mệnh có dáng vẻ đầy đặn, chững chạc mà thanh tú; thông minh, ngay thẳng; lòng không thiên vị, quanh co, thích giúp đỡ, bố thí; và có thọ. Theo sách, đây là lời tốt."
+          "Theo lời văn của Tử Vi Đẩu Số Toàn Thư, khi Thiên Đồng tọa cung Mệnh ở Hợi và người sinh năm Canh, trường hợp này được xếp là “hạ cục”, tức bậc thấp trong cách xếp hạng cách cục truyền thống. Đây là lời đánh giá bất lợi trong cách phân loại của đoạn nguồn, không phải kết luận chắc chắn về phẩm giá hay toàn bộ cuộc đời của người xem."
         ],
-        "conditionVi": "Lời này áp dụng khi Thiên Lương ở cung Mệnh và là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
-        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
-        "cautionVi": "“Có thọ” là hình ảnh truyền thống của sách, Thiên Lương được gọi là sao chủ thọ; đây không phải lời dự đoán về tuổi thọ hay sức khỏe của người có lá số. Lời này chỉ được đưa ra khi Thiên Lương là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
-        "detailVi": "Câu này là phần mô tả chung ở đầu mục sao Thiên Lương, quyển 2, ngay sau câu giới thiệu Thiên Lương thuộc Thổ, hóa khí là ấm, chủ thọ. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thiên Lương đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
-        "relationNoticeVi": "Cùng đoạn, sách viết tiếp: cùng đi với Thiên Cơ thì ở hàn uyển, giỏi bàn việc binh; có Tả Phù, Hữu Bật, Văn Xương, Văn Khúc hội họp tốt đẹp thì ra làm tướng, vào làm tướng quốc. Sách cũng viết: phải nhập miếu mới phú quý; ở hãm địa gặp Hỏa Tinh, Kình Dương phá cục thì hèn kém, cô quả, yểu chiết. Cuối đoạn: gặp Thiên Cơ cùng các sao hao, sát thì thanh nhàn, đi tu được ban sắc; người sinh năm Nhâm có Mệnh ở Hợi, Mão hoặc Mùi thì phú quý song toàn. Riêng cho nữ mệnh, câu kế tiếp viết: có chí khí như nam nhi; nhập miếu thì phú quý; ở hãm địa thêm sát tinh thì hại chồng khắc con, lại dâm tiện. Những lời ấy có điều kiện riêng (độ sáng của sao, các sao cùng đi, hội họp hoặc đi kèm, năm sinh, cung an Mệnh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Lương, đoạn văn xuôi đầu mục.",
+        "conditionVi": "Chỉ xét Thiên Đồng tọa cung Mệnh tại Hợi, người sinh năm Canh. Câu này không đặt thêm điều kiện về giới tính hoặc độ sáng của sao.",
+        "exclusionVi": "Câu này không nêu điều kiện loại trừ riêng. Nếu không đủ cả sao, cung, chi Hợi và can Canh thì không áp dụng; thiếu dữ liệu thì chưa xác định.",
+        "cautionVi": "Không đồng nhất “hạ cục” với độ sáng hãm; đây là phân loại truyền thống của đoạn nguồn, không phải lời tiên đoán về người xem.",
+        "detailVi": "Lời văn xuôi nói riêng Hợi và Canh. Phần hỏi đáp của cùng bộ Toàn Thư có một câu nói về Dậu và Canh với kết luận khác; đó là một ngữ cảnh riêng, không đổi Hợi thành Dậu và không ghép hai kết luận. Câu hỏi đáp ấy chưa được đưa vào lời diễn giải này.",
+        "relationNoticeVi": "Câu này còn có phần tiếp theo, nói về trường hợp gặp thêm sao bất lợi, cũng mang nghĩa bất lợi; ngoài ra có một lời khác dành cho nam mệnh mang nghĩa thuận lợi. Hai lời ấy còn những điều kiện chưa được xác định đầy đủ, nên được giữ là chưa thể kết luận, không coi là không có, và không cộng trừ để đổi sắc thái của câu này.",
+        "attributionVi": "Theo lớp văn xuôi mục Thiên Đồng trong bản phiên chép Tử Vi Đẩu Số Toàn Thư. Câu về Hợi và Canh đã được đối chiếu bằng cách đọc ảnh chụp một bản in khắc, theo mô tả của Lưu trữ Quốc gia Nhật Bản là bản in thời Minh; việc đọc ảnh do AI thực hiện, chưa có chuyên gia thẩm định, và không phải xác thực tác giả hay toàn bộ bản sách.",
+        "sourceDisclosureVi": "Đây là diễn giải quy thuộc một đoạn nguồn truyền thống, chưa phải kết quả dự đoán được kiểm chứng. Xác thực nguồn và quyền sử dụng vẫn chưa được giải quyết."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7b9835ed6556d4f344ce8dd90c0279ac506717abe10ddf1807f44b05be3ef130",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a18098bed840fd7528351cb06c000e4bd2358a7f49f39de0e092c0e3c843c561",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f49763ba33bc68b5c4bde3e1938feba5770a3b51336c8f9145c19f6af97ac93f",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fb6a78e9c383eefccd6447906c7ee28615df526c6fef0badf3d68ded36a264ec",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9bc05dcb5640bcea92f602b602bb6ce5a934ed00b1e89cd7e34baa1ab9047b19",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4ef7ce31f2363d3bc83fdbd9fbaa08c68698797d32c613df328c34d3727ff980",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "102a65f71bcf0faa751b6ea56a1d695c1b9dcbc6eaf67142ef6eed883c0083fd",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "f4d865404b702000dd1442dd6eaecb0909aef080c16aa7476a02475f930836e2",
+          "sourceIds": [
+            "J2-201",
+            "SUCCESSOR",
+            "ORIGINAL",
+            "DECISION",
+            "W1",
+            "POLICY"
+          ]
+        }
+      ],
+      "rationale": "Rejected (provenance_and_rights_constraints, MEDIUM): attributionVi exposed the internal witness id W1 and stated a collation without its limits. It now describes the image reading of a Ming print held by the National Archives of Japan as an AI reading without expert verification. LOW findings: hạ cục is glossed, the Q&A passage is named as part of the same Toàn Thư, and the relation notice states the polarity of the continuation and of the male verse without quoting them. No condition, exclusion, source or relation changes."
+    },
+    {
+      "starId": "v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ",
+      "baseDigest": "0e0ee7bbf792b2a03c7a81b823ec72954d5b44a1ed9a94d87a78c3198b69f67b",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ-0e0ee7bbf792.json",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư luận Thất Sát ở cung Thiên Di: đồng cung Tử Vi thì “tại ngoại đa toại chí”, tức ra ngoài nhiều phần được toại chí."
+        ],
+        "conditionVi": "Thất Sát và Tử Vi phải cùng ở cung Thiên Di. Phạm vi lời luận là khi ra ngoài; không mở rộng thành một lời khẳng định cho toàn bộ lá số.",
+        "detailVi": "Câu “Tử Vi đồng, tại ngoại đa toại chí” nói đến việc ra ngoài nhiều phần toại chí. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa; cuối mục Thất Sát còn có một câu bất lợi về sát tinh.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thất Sát; mục Tử Vi trong cung Thiên Di có những câu riêng. Sắc thái cát lợi của câu này không cho thấy câu nào trội hơn hay mâu thuẫn với câu nào.",
+        "exclusionVi": "Câu cuối mục nêu: nếu có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp đi kèm thì lại lo nghĩ không yên hoặc phiêu bạt khắp nơi. Khi một trong các sao ấy ở cùng cung Thiên Di thì không áp dụng lời cát lợi này. Sách không nói rõ câu sát tinh ấy áp dụng cho riêng vế Tử Vi hay cho cả mục, và cũng có cách đọc xét cả sát tinh ở cung đối diện.",
+        "cautionVi": "Đây là lời luận cát lợi có điều kiện của sách cổ, không bảo đảm việc đi xa thành công hay khuyến khích mạo hiểm. Câu này không xóa bỏ lời luận bất lợi về sát tinh trong cùng mục.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Di, dòng Thất Sát.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "sentenceMap": [
         {
           "field": "paragraphs",
-          "sha256": "a0fe8c9ba1384e63e688146ca2d27a7e6924e095f5f2257cf2edbd425e98ca45",
+          "sha256": "0be44b94c87fd13b957d575ee6f7999082f5c9de564226af218384568930220a",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "conditionVi",
-          "sha256": "9a7e7e872a2afe6007c691f3372d17fe1b4520e6a8c1522a4626cb0679e41ec7",
+          "sha256": "e483f68ad4dcb50b3e2a0d25abce44927d207f826c611708c7b2033e79732f72",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "exclusionVi",
-          "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+          "sha256": "39c41036f284669db5a95b2ba2c78ddb953cdef2a9785678933194b7dafc57fd",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "cautionVi",
-          "sha256": "78c1fe715af9acc087ef4cdf5d5fc8a75ae8da791f4c7ead4d1de04c3b644e22",
+          "sha256": "996da26cfe4a2a1be04b13326066a596a02991973c4a98ec9da3c22092aaa3e7",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "detailVi",
-          "sha256": "ce1faac883a0a127bddaf26bdb90d368d166ed97fd96bb2d8d76548752b4772b",
+          "sha256": "083e0b0524ae1754579807337b9e13df524681de1c06f378ac7743124a5504f6",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "relationNoticeVi",
-          "sha256": "8807b8afdbbab30dde58f3491731d49e85aba0287e3654c6492f20af2a763b36",
+          "sha256": "facfde025bda7e813d9f02bf122cdbf12de5d486711800cbee6109c2c63549a5",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "attributionVi",
-          "sha256": "6cfa98f202186bcbe065ac93019ab7fe00a2574f7df121b2280cb390c1e67bad",
+          "sha256": "2c56c9e6640a8cedab6bc4907a300142f609b01fa3817646333a6019fb67fc87",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         },
         {
           "field": "sourceDisclosureVi",
           "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
           "sourceIds": [
-            "J2-331",
-            "J2-332",
-            "J2-333",
-            "W2A-UNITS",
-            "W2A-EVIDENCE",
+            "J2-700",
+            "J2-691",
+            "J2-688",
+            "P2-PACKET",
+            "P1-RELATIONS",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
             "EDITORIAL-POLICY",
-            "D8A-ADOPTION",
-            "D8A-CONTRACT"
+            "P6-PRESENTATION"
           ]
         }
       ],
-      "rationale": "Rejected (polarity_preservation, MEDIUM): relationNoticeVi omitted the end of J2:332 (逢天機耗殺清閑，僧道受製誥；六壬生人，亥卯未宮安命者，富貴雙全) and the female-chart line J2:333 with its adverse 陷地加殺傷夫克子又淫賤. Both are now disclosed with their conditions and marked as not given here. LOW: 厚重 rendered as a steady, dignified bearing; the caution names the only-main-star rule exactly and as the site rule; the co-host conditions are described as travelling with, meeting or accompanying. No condition, exclusion, source, relation or declaration changes."
+      "rationale": "Rejected (vietnamese_accuracy, MEDIUM): sourceExplanationVi, relationNoticeVi and exclusionVi carried editor-directed instructions. They are now neutral statements for the reader, and the opaque \"gắn câu\" wording is replaced by plain wording about whether the malefic tail covers only the Tử Vi clause or the whole entry. The paragraph now renders 遂誌 as toại chí. No condition, exclusion, polarity, source or relation changes."
     }
   ]
 }

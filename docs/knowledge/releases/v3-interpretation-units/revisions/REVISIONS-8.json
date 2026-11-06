@@ -1,0 +1,140 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg",
+      "baseDigest": "7e77cf5993204fee7991592130b64c766a7da132de95723d63355fd0b14ef112",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg-7e77cf599320.json",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Lương: “hậu trọng thanh tú, thông minh cảnh trực, tâm vô tư khúc hảo tế thi, hữu thọ”, nghĩa là người có Thiên Lương ở cung Mệnh có dáng vẻ đầy đặn, chững chạc mà thanh tú; thông minh, ngay thẳng; lòng không thiên vị, quanh co, thích giúp đỡ, bố thí; và có thọ. Theo sách, đây là lời tốt."
+        ],
+        "conditionVi": "Lời này áp dụng khi Thiên Lương ở cung Mệnh và là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Có thọ” là hình ảnh truyền thống của sách, Thiên Lương được gọi là sao chủ thọ; đây không phải lời dự đoán về tuổi thọ hay sức khỏe của người có lá số. Lời này chỉ được đưa ra khi Thiên Lương là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "detailVi": "Câu này là phần mô tả chung ở đầu mục sao Thiên Lương, quyển 2, ngay sau câu giới thiệu Thiên Lương thuộc Thổ, hóa khí là ấm, chủ thọ. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thiên Lương đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng đoạn, sách viết tiếp: cùng đi với Thiên Cơ thì ở hàn uyển, giỏi bàn việc binh; có Tả Phù, Hữu Bật, Văn Xương, Văn Khúc hội họp tốt đẹp thì ra làm tướng, vào làm tướng quốc. Sách cũng viết: phải nhập miếu mới phú quý; ở hãm địa gặp Hỏa Tinh, Kình Dương phá cục thì hèn kém, cô quả, yểu chiết. Cuối đoạn: gặp Thiên Cơ cùng các sao hao, sát thì thanh nhàn, đi tu được ban sắc; người sinh năm Nhâm có Mệnh ở Hợi, Mão hoặc Mùi thì phú quý song toàn. Riêng cho nữ mệnh, câu kế tiếp viết: có chí khí như nam nhi; nhập miếu thì phú quý; ở hãm địa thêm sát tinh thì hại chồng khắc con, lại dâm tiện. Những lời ấy có điều kiện riêng (độ sáng của sao, các sao cùng đi, hội họp hoặc đi kèm, năm sinh, cung an Mệnh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Lương, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "a0fe8c9ba1384e63e688146ca2d27a7e6924e095f5f2257cf2edbd425e98ca45",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9a7e7e872a2afe6007c691f3372d17fe1b4520e6a8c1522a4626cb0679e41ec7",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "78c1fe715af9acc087ef4cdf5d5fc8a75ae8da791f4c7ead4d1de04c3b644e22",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ce1faac883a0a127bddaf26bdb90d368d166ed97fd96bb2d8d76548752b4772b",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8807b8afdbbab30dde58f3491731d49e85aba0287e3654c6492f20af2a763b36",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6cfa98f202186bcbe065ac93019ab7fe00a2574f7df121b2280cb390c1e67bad",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "J2-331",
+            "J2-332",
+            "J2-333",
+            "W2A-UNITS",
+            "W2A-EVIDENCE",
+            "EDITORIAL-POLICY",
+            "D8A-ADOPTION",
+            "D8A-CONTRACT"
+          ]
+        }
+      ],
+      "rationale": "Rejected (polarity_preservation, MEDIUM): relationNoticeVi omitted the end of J2:332 (逢天機耗殺清閑，僧道受製誥；六壬生人，亥卯未宮安命者，富貴雙全) and the female-chart line J2:333 with its adverse 陷地加殺傷夫克子又淫賤. Both are now disclosed with their conditions and marked as not given here. LOW: 厚重 rendered as a steady, dignified bearing; the caution names the only-main-star rule exactly and as the site rule; the co-host conditions are described as travelling with, meeting or accompanying. No condition, exclusion, source, relation or declaration changes."
+    }
+  ]
+}
