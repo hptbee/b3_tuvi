@@ -75,7 +75,7 @@ test('registration is additive and withheld: every existing record is unchanged 
         assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification,[]);
         assert.ok(!Object.keys(inputs.reports).some(p=>p.includes(t)),'no review report exists for a withheld token');
     }
-    assert.equal(evaluation.records.filter(r=>!r.eligible).length,9);
+    assert.equal(evaluation.records.filter(r=>!r.eligible).length,8);// seven Quan Loc records plus M3:menh:thien_dong:04a (rights-wording gate)
     assert.deepEqual(V3_UNIT_IDS.slice(-7),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every existing unit');
     assert.deepEqual(V3_RECORD_IDS.slice(-7),tokens);
     assert.deepEqual(PREPARED_PALACE_UNIT_IDS,['P2:that_sat:thien_di:5'],'the earlier bounded registration is untouched');
