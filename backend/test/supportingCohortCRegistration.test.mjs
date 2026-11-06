@@ -16,7 +16,7 @@ const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['d
 const source=JSON.parse(read(SUPPORTING_COHORT_C.path));
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,18);for(const id of Object.keys(SUPPORTING_COHORT_C.sources))delete p.sourceFiles[id];return p;};
 test('two canonical C records preserve every previous full record, source semantics and current content',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,36);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);
  // Engineering checkpoint from unchanged 18-record baseline at main2118c710; not an astrological golden.
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,18))),'98576f6e8574a68f3678e4bc1d60ccbdf3833fdeaf233d8a66313d0d4abc2fd4');
  for(const id of ids){const r=packet.records.find(r=>r.starId===id),p=source.records.find(r=>r.starId===id);assert.equal(r.recordId,'supporting-stars-v1.'+id);assert.deepEqual(r.editorial,p.editorial);assert.deepEqual(r.conditions,p.conditions);assert.deepEqual(r.themes,p.themes);assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);assert.equal(r.themes[1].polarity,'unfavourable');assert.equal(r.themes[1].conditional,true);}
@@ -41,7 +41,7 @@ test('exact current-content review bundles carry capture limitations and no revi
   assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});assert.deepEqual(row.currentEvaluation,b.currentEvaluation);
   const entry=JSON.parse(inputs.aiLedger).entries.find(r=>r.starId===id);assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  }
- const artifact=deriveSupportingStarRelease(inputs).artifact;assert.equal(artifact.stars.length,36);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ const artifact=deriveSupportingStarRelease(inputs).artifact;assert.equal(artifact.stars.length,39);assert.ok(artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 test('canonical source loader rejects a new capture reached through a symlink',{skip:process.platform==='win32'},t=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'supporting-c-'));t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));

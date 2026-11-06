@@ -1,8 +1,10 @@
 // Build/tool-only source derivation; never imported by a browser/public asset.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson} from '../stars/starContent.js';
-import {compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS} from './v3Content.js';
+import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';
+import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';
+import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
@@ -130,7 +132,19 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
  'p2-palaces-cohort-2':{ids:['P2:that_sat:thien_di:2','P2:that_sat:thien_di:5'],lines:[700,691,688]},
  // Tài Bạch batch 1: its own frozen units packet (not the Ref001 star-specs).
  'tai-bach-batch1-cohort':{ids:TAI_BACH_BATCH1_UNIT_IDS,lines:[635,643],
-  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',sha256:'85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755'}}
+  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',sha256:'85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755'}},
+ // Quan Lộc batch 1: its own frozen units packet (not the Ref001 star-specs) and the cell-dispute signals attached as disclosure.
+ 'quan-loc-batch1-cohort':{ids:QUAN_LOC_BATCH1_UNIT_IDS,lines:[753,744,746,740,738,742,743,745,747],
+  units:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
+  disputes:{'P2:thai_am:quan_loc:1':['CSI-D-052'],'P2:thai_duong:quan_loc:1':['CSI-D-056'],'P2:tu_vi:quan_loc:1':['CSI-D-053']},
+  // Additive reviewed relation successor (SHOWN_TOGETHER pair Thất Sát + Liêm Trinh read from two entries); the frozen P1 registry is not edited.
+  relationSuccessors:{path:QUAN_LOC_RELATION_SUCCESSORS_PATH,sha256:'5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f'}},
+ // Quan Lộc batch 2: the r2 successor encoding of P2:that_sat:quan_loc:2 (CO-1 supporting-star exclusion), from its own frozen packet. The
+ // relation successor is resolved against the batch-1 unit ids (the pair partner P2:liem_trinh:quan_loc:2 lives in the batch-1 packet).
+ 'quan-loc-batch2-cohort':{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763],
+  units:{path:'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',sha256:'974863d4d9f1340095d9d3596d28c1b6c04a09a519b277f41d3704db17ca7ef6'},
+  relationUnits:{path:'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',sha256:'8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9'},
+  relationSuccessors:{path:QUAN_LOC_RELATION_SUCCESSORS_PATH,sha256:'5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
 export const V3_PREPARED_PALACE_REGISTRATION=Object.freeze({
@@ -165,6 +179,46 @@ export function deriveTaiBachBatch1Records(read){
  if(!equal(records.map(r=>r.definition.unitId),TAI_BACH_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_TAI_BACH_RECORD_IDENTITY');
  return records;
 }
+// Quan Lộc batch 1: seven co-host units registered together WITHHELD. The complete cohort file and every digest are pinned; sibling
+// or changed text fails closed. Registration grants nothing: each record still needs its own registered AI editorial review.
+export const V3_QUAN_LOC_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'quan-loc-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json',
+ cohortSha256:'93c10fc79e438d4218fc1791af68562ff85ea77943c12f46593645551926b341',
+ contentDigests:Object.freeze({'P2:that_sat:quan_loc:1':'4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b','P2:that_sat:quan_loc:2':'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0','P2:liem_trinh:quan_loc:1':'4442dcc34a0e71119f8edfe8dd76ab85097bc7a61a1f3f2d609069b23a31cb5d','P2:liem_trinh:quan_loc:2':'6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d','P2:thai_am:quan_loc:1':'a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928','P2:thai_duong:quan_loc:1':'925e1bd9c2761e3699ccb785c70a2fd0012f891debfcf7be75c272af4ded633c','P2:tu_vi:quan_loc:1':'a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6'})
+});
+// Successor registration (quan-loc-batch2-cohort): the record of one batch-1 unit is replaced, in place and under the same id, by the record
+// of its r2 successor encoding. The batch-1 cohort file and digest pins above are unchanged and still verified; the base digest must match.
+// The successor is registered WITHHELD: no review, approval or release exists for it, and no decision on the base digest transfers.
+export const V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS=Object.freeze([Object.freeze({
+ cohortId:'quan-loc-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
+ cohortSha256:'b6cf7365e37d87834d33ebace5565840a9406acde590d3968f180f559e3a94e0',
+ unitId:'P2:that_sat:quan_loc:2',
+ baseDigest:'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0',
+ contentDigest:'6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d'
+})]);
+/** The batch-1 records exactly as first registered (before any successor). */
+export function deriveQuanLocBatch1BaseRecords(read){
+ const pin=V3_QUAN_LOC_BATCH1_REGISTRATION;
+ if(!equal(QUAN_LOC_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_QUAN_LOC_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_QUAN_LOC_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),QUAN_LOC_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_QUAN_LOC_RECORD_IDENTITY');
+ return records;
+}
+/** The current Quan Lộc records: the batch-1 records with each registered successor substituted in place. */
+export function deriveQuanLocBatch1Records(read){
+ const records=[...deriveQuanLocBatch1BaseRecords(read)];
+ for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){
+  if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_QUAN_LOC_SUCCESSOR_COHORT_PIN');
+  const i=records.findIndex(r=>r.definition.unitId===pin.unitId),found=derivePreparedPalaceCohort(read,pin.cohortId).records;
+  if(i<0||records[i].contentDigest!==pin.baseDigest||found.length!==1||found[0].definition.unitId!==pin.unitId||found[0].contentDigest!==pin.contentDigest
+   ||found[0].definition.lineage.unit.supersedes?.unitId!==pin.unitId)throw Error('V3_QUAN_LOC_SUCCESSOR_IDENTITY');
+  records[i]=found[0];
+ }
+ return records;
+}
 
 export function derivePreparedPalaceCohort(readRaw,cohort){
  const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
@@ -188,6 +242,7 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   'P2-CONVENTIONS':'docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json',
   'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
   'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
+  ...(selected.relationSuccessors?{'QUAN-LOC-RELATIONS':selected.relationSuccessors.path}:{}),
   ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
@@ -201,6 +256,16 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  }
  const relationRef=c.sources.find(s=>s.id==='P1-RELATIONS');if(relationRef?.path!==relationPath)fail('RELATION_PIN');
  const relations=parseStrictJson(read(relationPath));
+ let effectiveRelations=relations.relations;
+ if(selected.relationSuccessors){
+  const text=read(selected.relationSuccessors.path);
+  if(sha256Hex(text)!==selected.relationSuccessors.sha256)fail('RELATION_SUCCESSOR_PIN');
+  // A successor cohort resolves the relation rows against the batch-1 unit ids it shares (pinned), never against arbitrary ids.
+  const relationUnits=selected.relationUnits?(()=>{const t=read(selected.relationUnits.path);if(sha256Hex(t)!==selected.relationUnits.sha256)fail('RELATION_UNITS_PIN');return parseStrictJson(t).units;})():packet.units;
+  const effective=applyQuanLocRelationSuccessors(relations,parseStrictJson(text),new Set([...relationUnits,...packet.units].map(x=>x.unitId)));
+  if(reviewedDigest(effective)!==quanLocRelationDigest())fail('RELATION_SUCCESSOR_BINDING');
+  effectiveRelations=effective.relations;
+ }
  const records=c.candidates.map(candidate=>{
   const found=packet.units.filter(x=>x.unitId===candidate.unitId);if(found.length!==1)fail('SOURCE_IDENTITY');const u=found[0];
   const compiled=compileP2Placement({...context,raw:u});if(!compiled.valid||u.encodeStatus!=='READY'||u.blockers.length)fail('NOT_PREPARED');
@@ -214,12 +279,14 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   // The only selected reciprocal signal is Cự/Dương; Liêm/Phủ belongs to another, deferred clause.
   const cellDisputes=u.unitId==='P2:cu_mon:dien_trach:3'?relations.cellDisputes.filter(d=>d.id==='CSI-D-061'):[];
   if(u.unitId==='P2:cu_mon:dien_trach:3'&&(cellDisputes.length!==1||cellDisputes[0].kind!=='reciprocal_divergence'||cellDisputes[0].severity!=='soft'))fail('DISPUTE_SIGNAL');
+  const wanted=selected.disputes?.[u.unitId]??[],signals=relations.cellDisputes.filter(d=>wanted.includes(d.id));
+  if(signals.length!==wanted.length||signals.some(d=>d.severity!=='soft'||!d.cells.includes(`${u.starId}:${u.palace}`)))fail('DISPUTE_SIGNAL');
   const definition={schema:'b3.v3-publication-definition/1',unitId:u.unitId,scope:'STAR_PLACEMENT',clause:u.clause,clauseSha256:sha256Hex(u.clause),
    anchors:{hostStarId:u.starId,functionPalaceId:u.palace,cohostStarIds:[candidate.anchors.cohostStarIds[0]],cohostMode:'ALL_OF'},
    condition:u.condition,exclusion:u.exclusion,conventions:u.conventions,alternatives:u.alternatives,
    attributes:{valence:u.valence,domains:u.domains,sourceTiming:u.timing,compiledTiming:compiled.unit.statement.timing,nature:compiled.unit.statement.nature},
    sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',lineage:{unit:semantic(u),sourceDescriptor:context.source,sourceRefs:refs,
-    relations:relations.relations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes}};
+    relations:effectiveRelations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes:cellDisputes.length?cellDisputes:signals}};
   const sentenceMap=candidate.sentenceMap;
   return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap});
  });
@@ -275,7 +342,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read)]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }

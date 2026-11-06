@@ -17,7 +17,7 @@ const original=JSON.parse(read(SUPPORTING_DAI_HAO_PATH)).records.find(r=>r.starI
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,p.records.findIndex(r=>r.starId==='dai_hao'));for(const key of Object.keys(SUPPORTING_DAI_HAO_SOURCES))delete p.sourceFiles[key];for(const key of ['D_TUE_PHA','D_DIEU_KHACH','D_NATAL_RING','D_THIEU_DUONG','C_DUONG','C_HOA','C_PLACE_DUONG','C_PLACE_HOA'])delete p.sourceFiles[key];return p;};
 
 test('only the source-ready individual natal Đại Hao record is registered, preserving original adverse prose',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,36);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);
  assert.equal(record.recordId,'supporting-stars-v1.dai_hao');assert.equal(record.nameHan,'大耗');assert.deepEqual(record.aliases,[]);
  assert.deepEqual(record.editorial,original.editorial);assert.deepEqual(record.themes,original.themes);assert.deepEqual(record.conditions,[]);
  assert.equal(record.sourceDefinition.clause,'大耗退祖');assert.equal(record.placement.origin,'NATAL');assert.equal(record.placement.ordinal,9);
@@ -49,7 +49,7 @@ test('canonical current-content bundles and empty decisions never release new co
  }
  const b=buildBundle('supporting','dai_hao',{root});assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
  const ledger=JSON.parse(inputs.aiLedger);assert.deepEqual(ledger.entries.at(-1).aiVerification,[]);
- const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,36);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,39);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
 });
 
 test('Thương proposal fixes only the false-positive disclaimer; canonical digest/gates remain unchanged',()=>{
@@ -59,7 +59,7 @@ test('Thương proposal fixes only the false-positive disclaimer; canonical dige
  assert.equal(proposal.proposedEditorial.unfavourableVi,r.editorial.unfavourableVi.replace(THUONG_SENTENCE,THUONG_REPLACEMENT));
  assert.match(proposal.proposedEditorial.unfavourableVi,/Thiên Thương thêm ác diệu.*Trọng Ni tuyệt lương và Đặng Thông vong/u);
  assert.deepEqual(proposal.proposedRegressionReasons,[]);assert.notEqual(proposal.proposedContentDigest,THUONG_BASE_DIGEST);
- assert.equal(proposal.registeredReview,'NOT_PERFORMED');assert.equal(proposal.publication,'WITHHELD');assert.equal(proposal.blockers.length,3);
+ assert.equal(proposal.registeredReview,'NOT_PERFORMED');assert.equal(proposal.publication,'WITHHELD');assert.deepEqual(proposal.blockers,['GENUINE_REGISTERED_BASE_REVIEW_REQUIRED']);
  assert.deepEqual(proposal,JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-b-2/thuong-correction.json')));
  for(const change of [x=>x.starId='thien_su',x=>x.contentDigest='a'.repeat(64),x=>x.editorial.unfavourableVi+='changed']){const x=structuredClone(r);change(x);assert.throws(()=>prepareThuongCorrection(x),/BASE_MISMATCH/);}
 });

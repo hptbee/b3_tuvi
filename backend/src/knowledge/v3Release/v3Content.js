@@ -39,7 +39,30 @@ export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:t
 export const PREPARED_PALACE_UNIT_IDS=Object.freeze(['P2:that_sat:thien_di:5']);
 // Tài Bạch batch 1 (tai-bach-batch1-cohort): two own-entry co-host units (Tử Vi + Thiên Phủ read from both entries), registered WITHHELD; each needs its own registered review.
 export const TAI_BACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:1','P2:thien_phu:tai_bach:1']);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS]);
+// Quan Lộc batch-1 co-host units (quan-loc-batch1-cohort). Registered WITHHELD: no review, approval or release exists for them.
+export const QUAN_LOC_BATCH1_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+// Four units failed source/domain review (exclusion:null silently takes the alternative of unadopted conventions CO-1, EX-1, R-GRADE).
+// They stay registered WITHHELD: the published executor never executes them and no release may name them.
+export const QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS=Object.freeze(['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
+// The only Quan Lộc batch-1 units that can ever be executed by the published runtime (still need a registered review to be released).
+export const QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS=Object.freeze(QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!QUAN_LOC_BATCH1_BLOCKED_UNIT_IDS.includes(id)));
+// A release of either unit of a pair is refused unless its definition carries the reviewed SHOWN_TOGETHER relation for that pair
+// (the same chart pair is read from two entries and must be shown together, never netted).
+export const QUAN_LOC_REQUIRED_RELATION_PAIRS=Object.freeze([Object.freeze(['P2:liem_trinh:quan_loc:2','P2:that_sat:quan_loc:2'])]);
+export function requiredRelationProblem(unitId,relations){
+ for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){
+  if(unitId!==a&&unitId!==b)continue;
+  const ok=Array.isArray(relations)&&relations.some(r=>r&&((r.left===a&&r.right===b)||(r.left===b&&r.right===a))&&r.peerEffect==='SHOWN_TOGETHER'&&r.status==='COMPATIBLE_NO_RELATION'&&r.type===null&&r.anchors?.functionPalace==='quan_loc');
+  if(!ok)return 'QUAN_LOC_REQUIRED_RELATION_MISSING';
+ }
+ return null;
+}
+/** The required-relation peer of a pair unit, or null. The pair is released and served atomically: both or neither. */
+export function requiredPairPeerOf(unitId){
+ for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS){if(unitId===a)return b;if(unitId===b)return a;}
+ return null;
+}
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -63,7 +86,11 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'M3:menh:thien_phu:05':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06a':['thien_phu','menh',[],'favourable'],'M3:menh:thien_phu:06b':['thien_phu','menh',[],'unfavourable'],
  'P2:pha_quan:phu_the:2':['pha_quan','phu_the',['vu_khuc'],'unfavourable'],'P2:tham_lang:phuc_duc:3':['tham_lang','phuc_duc',['tu_vi'],'favourable'],
  'P2:liem_trinh:phuc_duc:5':['liem_trinh','phuc_duc',['pha_quan'],'unfavourable'],
- 'P2:tu_vi:tai_bach:1':['tu_vi','tai_bach',['thien_phu'],'favourable'],'P2:thien_phu:tai_bach:1':['thien_phu','tai_bach',['tu_vi'],'favourable']});
+ 'P2:tu_vi:tai_bach:1':['tu_vi','tai_bach',['thien_phu'],'favourable'],'P2:thien_phu:tai_bach:1':['thien_phu','tai_bach',['tu_vi'],'favourable'],
+ 'P2:that_sat:quan_loc:1':['that_sat','quan_loc',['vu_khuc'],'favourable'],'P2:that_sat:quan_loc:2':['that_sat','quan_loc',['liem_trinh'],'favourable'],
+ 'P2:liem_trinh:quan_loc:1':['liem_trinh','quan_loc',['tham_lang'],'favourable'],'P2:liem_trinh:quan_loc:2':['liem_trinh','quan_loc',['that_sat'],'neutral'],
+ 'P2:thai_am:quan_loc:1':['thai_am','quan_loc',['thien_dong'],'favourable'],'P2:thai_duong:quan_loc:1':['thai_duong','quan_loc',['thai_am'],'favourable'],
+ 'P2:tu_vi:quan_loc:1':['tu_vi','quan_loc',['thien_phu'],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -72,6 +99,9 @@ export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','pol
 // Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording.
 const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
 const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v);
+// Rights status is internal (RELEASE_GOVERNANCE_V2 OD-REL-03, section 9.1): no served string may state or hint at it. The only public provenance wording is PROVENANCE_NOTE_VI.
+export const PUBLIC_RIGHTS_WORDING=/quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
+export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')));
 export function validEditorial(e){return exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(text)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>text(e[k]));}
 export function publicContentOf(definition,editorialDefinition){
  const a=definition.anchors,e=editorialDefinition.editorial;

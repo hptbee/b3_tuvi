@@ -1,6 +1,6 @@
 // Internal capability boundary: staging data alone is never an execution handle.
 import { readFileSync } from 'node:fs';
-import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest } from './p2Encoding.js';
+import { compileP2Placement, validateP2EncodedUnit, snapshotP2Data, validateP2SourceRecord, wave1Blocked, wave1RelationDigest, wave2RelationDigest, quanLocRelationDigest } from './p2Encoding.js';
 import { reviewedDigest } from './reviewedPacket.js';
 import { p2AlternativePlan } from './p2ExecutionPlan.js';
 const pins = JSON.parse(readFileSync(new URL('./reviewed-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -26,7 +26,9 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
     let relationsSnapshot, contextSnapshot;
     try { relationsSnapshot = snapshotP2Data(relationRegistry); contextSnapshot = snapshotP2Data(context); }
     catch (e) { return invalid([{ path: '/relations', code: e.message }]); }
-    if (reviewedDigest(relationsSnapshot) !== (compiled.wave===2?wave2RelationDigest():compiled.wave1?wave1RelationDigest():pins.relations)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
+    // Quan Lộc (wave 3) accepts the frozen P1 registry or the P1 registry plus its reviewed additive successor; both digests are pinned.
+    const relationDigest = reviewedDigest(relationsSnapshot), allowedRelationDigests = compiled.wave===2?[wave2RelationDigest()]:compiled.wave===3?[pins.relations,quanLocRelationDigest()]:[compiled.wave1?wave1RelationDigest():pins.relations];
+    if (!allowedRelationDigests.includes(relationDigest)) return invalid([{ path: '/relations', code: 'RELATION_REGISTRY_MISMATCH' }]);
     let plan;
     try { plan = p2AlternativePlan(compiled.unit, compiled.sourceArchive, contextSnapshot); }
     catch (e) { return invalid([{ path: '/alternatives', code: e.message }]); }

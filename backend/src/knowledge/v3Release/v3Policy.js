@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -33,7 +33,11 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
  "747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460",
  // Tài Bạch batch 1 (tai-bach-batch1-cohort), registered WITHHELD in TAI_BACH_BATCH1_UNIT_IDS order. No editorial approval is supplied.
- "1981d2ce5d3917195cc15b86878fc1c47fe5bbf02efbbc50ebfb149ed186178d","4118ef88b315a78be866edc0d9231d88e13569ea68455cb97e0cc7998b8007e8"]);
+ "1981d2ce5d3917195cc15b86878fc1c47fe5bbf02efbbc50ebfb149ed186178d","4118ef88b315a78be866edc0d9231d88e13569ea68455cb97e0cc7998b8007e8",
+ // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
+ // P2:that_sat:quan_loc:2 is bound to its r2 successor definition (quan-loc-batch2-cohort, CO-1 supporting-star exclusion); the batch-1
+ // definition fa5680db4cfec9762419d11849a9788e2c53bd240a33f7cf17ff12167e02a193 it supersedes is no longer a current definition.
+ "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","94d55005486c7a31db8b9f08b1299690ea8a880843fdf0aed2126cea6613ac5d","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -49,8 +53,32 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
    if(!exact(r,['recordId','starId','contentDigest','sourceRevision','editorialVersion','definition','editorialDefinition','publicContent'])
     ||!V3_RECORD_IDS.includes(r.starId)||r.definition.unitId!==V3_UNIT_IDS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.schema!=='b3.v3-publication-definition/1'
     ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
+   // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
+   if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }
 });
-export const v3AiReleaseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
+const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
+export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
+export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
+/**
+ * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
+ * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
+ * Purely subtractive: it can only withhold, never release, and it adds no ledger or approval.
+ */
+function evaluate(args){
+ const out=baseEvaluator.evaluate(args);
+ const packet=v3Base.readPacket(args?.packet??null).value;
+ // Rights status is internal and never served: a record whose served text names it is withheld, whatever its review says.
+ const screened=out.records.map(r=>r.eligible&&rightsWordingIn(packet?.get(r.starId)?.publicContent)?{...r,eligible:false,reasons:[...r.reasons,RIGHTS_WORDING_SERVED]}:r);
+ const byId=new Map(screened.map(r=>[r.starId,r]));
+ const records=screened.map(r=>{
+  if(!r.eligible)return r;
+  const peerUnit=requiredPairPeerOf(unitIdOf(r.starId));if(!peerUnit)return r;
+  const peer=byId.get(tokenOf(peerUnit));
+  return peer?.eligible?r:{...r,eligible:false,reasons:[...r.reasons,PAIR_PEER_NOT_RELEASED]};
+ });
+ return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId)};
+}
+export const v3AiReleaseEvaluator=Object.freeze({...baseEvaluator,evaluate});

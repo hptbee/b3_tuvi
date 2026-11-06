@@ -1,0 +1,45 @@
+{
+  "schema": "b3.quan-loc-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "specsRef": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "files": {
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json": "8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9"
+  },
+  "families": [
+    {
+      "id": "quanloc1",
+      "packetRef": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+      "stars": [
+        "liem_trinh",
+        "thai_am",
+        "thai_duong",
+        "that_sat",
+        "tu_vi"
+      ],
+      "packet": "5376958e75242006660a640facd8882970c4e1738ccb8e8206612b4226747e49",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:that_sat:quan_loc:1": "b523c07efa213521d20ae9df90176f55f28b35e574e238325f7a2dc3fcaf6def",
+        "P2:that_sat:quan_loc:2": "f6c323a62eb8fd80ef610a82dec3c5e367c6058cfc2bc6b6e7e3cb79485d2225",
+        "P2:liem_trinh:quan_loc:1": "d723df9efb2dd8344eb9e7797f11c5c54f319eee3c5a5e515a10d81d3441636c",
+        "P2:liem_trinh:quan_loc:2": "463f342aeb0fbd83dff6f5fc319b2d086e742cdfb8ff72fc06c2a0cf4bfe74df",
+        "P2:thai_am:quan_loc:1": "b283abe092bef7f47b01f34b016932424d36c39fe60c2f3c834f213f1feff575",
+        "P2:thai_duong:quan_loc:1": "66dd7ced4e26b1bab4951c5816e1034f72c777340a3157200d1ad79dab3a2be7",
+        "P2:tu_vi:quan_loc:1": "efbb5e6fcd80f36a013d1ed0edc594f64d1857bdf7757e54aaf2976a94ed6911"
+      }
+    }
+  ],
+  "relationSuccessors": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json",
+    "fileSha256": "5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f",
+    "baseRelations": "348a8fe9eca99d2d8a74bab2fa842bdb94c860c2453a3d83311c4864548b5708",
+    "relations": "f2fbe6cba048f79308ec6670a3b3588b28e64a21e7421cb34595ebe1253a1562"
+  }
+}
