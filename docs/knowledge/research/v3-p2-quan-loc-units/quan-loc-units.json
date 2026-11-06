@@ -1,0 +1,2064 @@
+{
+  "schema": "b3.p2-quan-loc-units/1",
+  "about": "Quan Lộc (官祿宮) batch 1: convention-free same-palace co-host clauses of Juan 2 (J2:738-753). AI domain research by Claude (claude-sonnet-5-5); not a human, expert or owner decision; not a release. Frozen Ref001 packets are unchanged.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": "witness-inputs.json"
+  },
+  "counts": {
+    "units": 7,
+    "witnesses": 42,
+    "notAuthored": 1
+  },
+  "units": [
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "that_sat",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 753,
+        "lfLineSha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50"
+      },
+      "clause": "武曲同權貴",
+      "gloss": "With Vũ Khúc, power and rank.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "that_sat"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "that_sat",
+              "vu_khuc"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "vu_khuc",
+      "engineObservedQuanLocBranchIds": [
+        4,
+        10
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. J2:753 opens 七殺廟旺…; that opening is not a gate here. The clause is the second-to-last of the entry and no tail follows it.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 4,
+            "day": 1,
+            "hour": 10,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "tau_thu",
+              "thieu_am",
+              "hong_loan",
+              "thien_y",
+              "bat_toa",
+              "hoa_quyen",
+              "linh_tinh",
+              "thien_dieu",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_phu",
+              "phuc_duc",
+              "van_khuc",
+              "dao_hoa",
+              "thien_hy",
+              "dia_giai",
+              "an_quang",
+              "thien_tho",
+              "thien_duc",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "hoa_tinh"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát and Vũ Khúc share Quan Lộc at Mão: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 4,
+            "day": 4,
+            "hour": 22,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 10,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "phuc_duc",
+              "dao_hoa",
+              "thien_hy",
+              "dia_giai",
+              "thien_duc",
+              "hoa_quyen",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "linh_tinh",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeStars": [
+              "thien_phu",
+              "tau_thu",
+              "thieu_am",
+              "van_khuc",
+              "hong_loan",
+              "thien_y",
+              "thien_tho",
+              "hoa_tinh",
+              "thien_dieu"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát and Vũ Khúc share Quan Lộc at Dậu: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "an_quang",
+              "thien_phuc",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is in Quan Lộc at Thân and Vũ Khúc is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 16,
+            "hour": 22,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "bat_toa",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_phu",
+              "vu_khuc",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "hoa_loc",
+              "phi_liem",
+              "dia_khong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is in Quan Lộc at Ngọ and Vũ Khúc is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 20,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "tham_lang",
+              "vu_khuc",
+              "luc_si",
+              "thien_giai",
+              "hoa_cai",
+              "hoa_loc",
+              "hoa_quyen",
+              "kinh_duong",
+              "bach_ho",
+              "hoa_tinh",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "hi_than",
+              "an_quang",
+              "thien_quy",
+              "tang_mon",
+              "dia_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Vũ Khúc is in Quan Lộc at Mùi but Thất Sát is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:2",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "that_sat",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 753,
+        "lfLineSha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50"
+      },
+      "clause": "廉貞同功名顯達",
+      "gloss": "With Liêm Trinh, achievement and fame reach eminence.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "that_sat"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "that_sat",
+              "liem_trinh"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "liem_trinh",
+      "engineObservedQuanLocBranchIds": [
+        2,
+        8
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. The clause closes the entry (J2:753); no tail follows it. The same chart pair is read from the Liêm Trinh entry by P2:liem_trinh:quan_loc:2 (J2:744, military origin): compatible readings, shown together, never netted.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 13,
+            "hour": 10,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "that_sat",
+              "liem_trinh",
+              "tau_thu",
+              "thieu_duong",
+              "thien_khoi",
+              "thien_y",
+              "duong_phu",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "thien_phu",
+              "long_duc",
+              "thien_viet",
+              "dia_giai",
+              "phong_cao",
+              "thien_tho",
+              "da_la",
+              "quan_phu_1ee7",
+              "hoa_tinh"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát and Liêm Trinh share Quan Lộc at Sửu: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 10,
+            "hour": 20,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "that_sat",
+              "liem_trinh",
+              "luc_si",
+              "thien_giai",
+              "hoa_cai",
+              "kinh_duong",
+              "bach_ho",
+              "hoa_tinh",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "thien_phu",
+              "hi_than",
+              "tang_mon",
+              "dia_khong"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát and Liêm Trinh share Quan Lộc at Mùi: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "an_quang",
+              "thien_phuc",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is in Quan Lộc at Thân and Liêm Trinh is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 28,
+            "hour": 6,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 5,
+            "stars": [
+              "that_sat",
+              "quoc_an",
+              "quan_phu_f9",
+              "long_tri",
+              "hoa_cai",
+              "benh_phu",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeStars": [
+              "thien_phu",
+              "liem_trinh",
+              "thanh_long",
+              "phuong_cac",
+              "giai_than",
+              "dieu_khach",
+              "qua_tu",
+              "thien_hinh",
+              "dia_vong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is in Quan Lộc at Thìn and Liêm Trinh is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 4,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "liem_trinh",
+              "pha_quan",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "dai_hao"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_tuong",
+              "an_quang",
+              "bat_toa",
+              "van_tinh",
+              "thien_quan",
+              "tieu_hao",
+              "dieu_khach",
+              "dia_khong",
+              "pha_toai"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Liêm Trinh is in Quan Lộc at Mão but Thất Sát is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "liem_trinh",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 744,
+        "lfLineSha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c"
+      },
+      "clause": "貪狼同鬧中權貴",
+      "gloss": "With Tham Lang, power and rank amid bustle.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "liem_trinh"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "liem_trinh",
+              "tham_lang"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "tham_lang",
+      "engineObservedQuanLocBranchIds": [
+        6,
+        12
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. J2:744 has no malefic tail. 鬧中 is glossed as amid bustle; it adds no operand.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 22,
+            "hour": 0,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 6,
+            "stars": [
+              "tham_lang",
+              "liem_trinh",
+              "thien_ma",
+              "hoa_quyen",
+              "da_la",
+              "quan_phu_1ee7",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeStars": [
+              "tau_thu",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "duong_phu",
+              "thai_tue",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Liêm Trinh and Tham Lang share Quan Lộc at Tị: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 12,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 12,
+            "stars": [
+              "tham_lang",
+              "liem_trinh",
+              "hi_than",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "duong_phu",
+              "hoa_quyen",
+              "thai_tue"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeStars": [
+              "luc_si",
+              "thien_ma",
+              "da_la",
+              "tue_pha",
+              "dia_khong",
+              "dia_kiep",
+              "thien_hu"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Liêm Trinh and Tham Lang share Quan Lộc at Hợi: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 4,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "liem_trinh",
+              "pha_quan",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "dai_hao"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_tuong",
+              "an_quang",
+              "bat_toa",
+              "van_tinh",
+              "thien_quan",
+              "tieu_hao",
+              "dieu_khach",
+              "dia_khong",
+              "pha_toai"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Liêm Trinh is in Quan Lộc at Mão and Tham Lang is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 18,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "liem_trinh",
+              "thanh_long",
+              "phuc_duc",
+              "thien_viet",
+              "an_quang",
+              "thien_tru",
+              "thien_duc",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tham_lang",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "hoa_quyen",
+              "benh_phu",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Liêm Trinh is in Quan Lộc at Thân and Tham Lang is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 5,
+            "stars": [
+              "tham_lang",
+              "thanh_long",
+              "hong_loan",
+              "thien_quy",
+              "nguyet_duc",
+              "hoa_quyen",
+              "tu_phu",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_hy",
+              "an_quang",
+              "hoa_loc",
+              "benh_phu",
+              "truc_phu",
+              "dia_khong",
+              "qua_tu",
+              "dia_vong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Tham Lang is in Quan Lộc at Thìn but Liêm Trinh is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:2",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "liem_trinh",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 744,
+        "lfLineSha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c"
+      },
+      "clause": "七殺同軍旅出身",
+      "gloss": "With Thất Sát, a start in military service.",
+      "valence": "NEUTRAL",
+      "domains": [
+        "OFFICE",
+        "VOCATION"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "liem_trinh"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "liem_trinh",
+              "that_sat"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "that_sat",
+      "engineObservedQuanLocBranchIds": [
+        2,
+        8
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. Valence NEUTRAL: 出身 states an origin, not a verdict. The same chart pair is read from the Thất Sát entry by P2:that_sat:quan_loc:2 (J2:753): compatible readings, shown together, never netted.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 13,
+            "hour": 10,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "that_sat",
+              "liem_trinh",
+              "tau_thu",
+              "thieu_duong",
+              "thien_khoi",
+              "thien_y",
+              "duong_phu",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "thien_phu",
+              "long_duc",
+              "thien_viet",
+              "dia_giai",
+              "phong_cao",
+              "thien_tho",
+              "da_la",
+              "quan_phu_1ee7",
+              "hoa_tinh"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Liêm Trinh and Thất Sát share Quan Lộc at Sửu: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 10,
+            "hour": 20,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "that_sat",
+              "liem_trinh",
+              "luc_si",
+              "thien_giai",
+              "hoa_cai",
+              "kinh_duong",
+              "bach_ho",
+              "hoa_tinh",
+              "thien_khoc"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "thien_phu",
+              "hi_than",
+              "tang_mon",
+              "dia_khong"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Liêm Trinh and Thất Sát share Quan Lộc at Mùi: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 4,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "liem_trinh",
+              "pha_quan",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "dai_hao"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_tuong",
+              "an_quang",
+              "bat_toa",
+              "van_tinh",
+              "thien_quan",
+              "tieu_hao",
+              "dieu_khach",
+              "dia_khong",
+              "pha_toai"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Liêm Trinh is in Quan Lộc at Mão and Thất Sát is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 2,
+            "day": 13,
+            "hour": 16,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 11,
+            "stars": [
+              "thien_phu",
+              "liem_trinh",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "phong_cao",
+              "thien_tho",
+              "phuc_binh",
+              "dieu_khach",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeStars": [
+              "that_sat",
+              "tuong_quan",
+              "quoc_an",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "hoa_cai",
+              "thien_la"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Liêm Trinh is in Quan Lộc at Tuất and Thất Sát is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 18,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "that_sat",
+              "phuc_duc",
+              "thien_viet",
+              "thien_tru",
+              "thien_duc",
+              "phuc_binh",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_phu",
+              "tuong_quan",
+              "quoc_an",
+              "thieu_am",
+              "an_quang",
+              "thien_phuc",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is in Quan Lộc at Thân but Liêm Trinh is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "thai_am",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 746,
+        "lfLineSha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb"
+      },
+      "clause": "天同同文武皆宜",
+      "gloss": "With Thiên Đồng, suited to both civil and military paths.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "VOCATION"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "thai_am"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thai_am",
+              "thien_dong"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "thien_dong",
+      "engineObservedQuanLocBranchIds": [
+        1,
+        7
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. J2:746 places 陷地氣高橫破難顯達 BEFORE this clause; it is not taken as an exclusion (legacy candidate CSI-v2-thien_dong-quan_loc-05 is OPERAND_BRIGHTNESS for that reason; not carried). Only 天機同… follows, which is another co-host clause (CSI-D-052 holds that one back).",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 10,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "thai_am",
+              "thien_dong",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "phi_liem",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "bat_toa",
+              "dia_khong",
+              "luu_ha"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thái Âm and Thiên Đồng share Quan Lộc at Tí: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "thai_am",
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "an_quang",
+              "phi_liem",
+              "dia_khong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thái Âm and Thiên Đồng share Quan Lộc at Ngọ: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 14,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 11,
+            "stars": [
+              "thai_am",
+              "tuong_quan",
+              "thien_hy",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeStars": [
+              "thai_duong",
+              "hong_loan",
+              "nguyet_duc",
+              "phuc_binh",
+              "tu_phu",
+              "dia_khong",
+              "hoa_tinh",
+              "thien_la"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thái Âm is in Quan Lộc at Tuất and Thiên Đồng is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 4,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 4,
+            "stars": [
+              "thai_am",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "tieu_hao"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeStars": [
+              "thien_dong",
+              "van_tinh",
+              "thien_quan",
+              "dai_hao",
+              "dieu_khach",
+              "dia_khong",
+              "pha_toai"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thái Âm is in Quan Lộc at Mão and Thiên Đồng is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 12,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 12,
+            "stars": [
+              "thien_dong",
+              "tau_thu",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "duong_phu",
+              "thai_tue"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeStars": [
+              "thien_luong",
+              "thien_ma",
+              "an_quang",
+              "tam_thai",
+              "hoa_khoa",
+              "da_la",
+              "quan_phu_1ee7",
+              "tue_pha",
+              "dia_khong",
+              "dia_kiep",
+              "thien_hu"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thiên Đồng is in Quan Lộc at Hợi but Thái Âm is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:thai_duong:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "thai_duong",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 740,
+        "lfLineSha256": "5b577e2538034758ffbbbfaf212fa26e92bfb70a42cdabb054ecb955d1fbf957"
+      },
+      "clause": "太陰同貴顯",
+      "gloss": "With Thái Âm, honoured and distinguished.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "thai_duong"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thai_duong",
+              "thai_am"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "thai_am",
+      "engineObservedQuanLocBranchIds": [
+        2,
+        8
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. The preceding 不見羊陀火鈴吉 (J2:740) is a separate favourable arm, not a gate or exclusion of this clause. No tail follows.",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 10,
+            "hour": 8,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "thai_am",
+              "thai_duong",
+              "hi_than",
+              "tang_mon",
+              "hoa_tinh"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "luc_si",
+              "thien_giai",
+              "hoa_cai",
+              "kinh_duong",
+              "bach_ho",
+              "dia_khong",
+              "thien_khoc"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thái Dương and Thái Âm share Quan Lộc at Sửu: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 4,
+            "day": 16,
+            "hour": 2,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 8,
+            "stars": [
+              "thai_am",
+              "thai_duong",
+              "luc_si",
+              "long_duc",
+              "thien_viet",
+              "thai_phu",
+              "hoa_loc",
+              "hoa_khoa",
+              "da_la"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeStars": [
+              "hi_than",
+              "thieu_duong",
+              "thien_khoi",
+              "duong_phu",
+              "hoa_tinh",
+              "thien_khong"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thái Dương and Thái Âm share Quan Lộc at Mùi: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 12,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 12,
+            "stars": [
+              "thai_duong",
+              "hi_than",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "an_quang",
+              "tam_thai",
+              "duong_phu",
+              "thai_tue"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeStars": [
+              "cu_mon",
+              "luc_si",
+              "thien_ma",
+              "da_la",
+              "tue_pha",
+              "dia_khong",
+              "dia_kiep",
+              "thien_hu"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thái Dương is in Quan Lộc at Hợi and Thái Âm is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 10,
+            "hour": 2,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 5,
+            "stars": [
+              "thai_duong",
+              "thanh_long",
+              "hong_loan",
+              "nguyet_duc",
+              "tu_phu",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeStars": [
+              "thai_am",
+              "thien_hy",
+              "benh_phu",
+              "truc_phu",
+              "dia_khong",
+              "qua_tu",
+              "dia_vong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thái Dương is in Quan Lộc at Thìn and Thái Âm is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 22,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "thai_am",
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "an_quang",
+              "phi_liem",
+              "dia_khong",
+              "thien_dieu",
+              "thien_khong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thái Âm is in Quan Lộc at Ngọ but Thái Dương is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "tu_vi",
+      "palace": "quan_loc",
+      "supporting": false,
+      "kind": "CO_HOST_VARIANT",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 738,
+        "lfLineSha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2"
+      },
+      "clause": "天府同權貴名利兩全",
+      "gloss": "With Thiên Phủ, power and rank, fame and gain both complete.",
+      "valence": "FAVOURABLE",
+      "domains": [
+        "OFFICE",
+        "STATUS",
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "same_palace",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "cohostStarId": "thien_phu",
+      "engineObservedQuanLocBranchIds": [
+        3,
+        9
+      ],
+      "notes": "Co-host clause only: the entry's seat-grade opening is not encoded and no brightness operand is used (D-1/D-3 record no adoption), as in P2:thien_tuong:quan_loc:5/6. No exclusion: the clause states none. No convention, alternative or owner decision is used. The mid-entry 加羊陀火鈴平常 (J2:738) PRECEDES this clause and is not taken as an exclusion. Legacy candidate CSI-v1-tu_vi-quan_loc-03 (ELIGIBLE_CONTEXTUAL_CANDIDATE) states this clause with exclusion arms from J2:745 and J2:758; those arms are neither adopted nor rejected here (open attachment question).",
+      "witnesses": [
+        {
+          "id": "positive_a",
+          "kind": "ENGINE_CAST",
+          "role": "positive_a",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 4,
+            "hour": 6,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 3,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "benh_phu",
+              "dia_kiep",
+              "co_than"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeStars": [
+              "that_sat",
+              "thanh_long",
+              "phuc_duc",
+              "thien_viet",
+              "tam_thai",
+              "thien_tru",
+              "thien_duc",
+              "dia_khong",
+              "thien_hinh",
+              "kiep_sat"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Tử Vi and Thiên Phủ share Quan Lộc at Dần: the clause holds."
+        },
+        {
+          "id": "positive_b",
+          "kind": "ENGINE_CAST",
+          "role": "positive_b",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 19,
+            "hour": 18,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "thanh_long",
+              "phuc_duc",
+              "thien_viet",
+              "an_quang",
+              "thien_tru",
+              "thien_duc",
+              "dia_kiep",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "that_sat",
+              "quoc_an",
+              "thieu_am",
+              "thien_phuc",
+              "benh_phu",
+              "dia_khong",
+              "co_than"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Tử Vi and Thiên Phủ share Quan Lộc at Thân: the clause holds."
+        },
+        {
+          "id": "negative_host_only",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_only",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 8,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 2,
+            "stars": [
+              "tu_vi",
+              "pha_quan",
+              "hi_than",
+              "tang_mon",
+              "hoa_tinh"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeStars": [
+              "thien_tuong",
+              "luc_si",
+              "thien_giai",
+              "an_quang",
+              "thien_quy",
+              "hoa_cai",
+              "kinh_duong",
+              "bach_ho",
+              "dia_khong",
+              "thien_khoc"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Tử Vi is in Quan Lộc at Sửu and Thiên Phủ is in neither Quan Lộc nor the opposite palace: no co-host, the clause does not apply."
+        },
+        {
+          "id": "negative_cohost_opposite",
+          "kind": "ENGINE_CAST",
+          "role": "negative_cohost_opposite",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 0,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 6,
+            "stars": [
+              "tu_vi",
+              "that_sat",
+              "luc_si",
+              "thien_ma",
+              "an_quang",
+              "da_la",
+              "tue_pha",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeStars": [
+              "thien_phu",
+              "hi_than",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "tam_thai",
+              "duong_phu",
+              "thai_tue",
+              "dia_khong",
+              "dia_kiep"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Tử Vi is in Quan Lộc at Tị and Thiên Phủ is only in the opposite palace (Thiên Di): not the same palace, the clause does not apply."
+        },
+        {
+          "id": "negative_host_absent",
+          "kind": "ENGINE_CAST",
+          "role": "negative_host_absent",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 10,
+            "hour": 10,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "thien_phu",
+              "vu_khuc",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "bat_toa",
+              "hoa_loc",
+              "phi_liem",
+              "thien_dieu",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "dia_khong",
+              "luu_ha"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thiên Phủ is in Quan Lộc at Tí but Tử Vi is not: the host star of this unit is absent, the clause does not apply."
+        },
+        {
+          "id": "uncertain",
+          "kind": "ENGINE_CAST",
+          "role": "uncertain",
+          "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+          "cast": {
+            "year": 1967,
+            "month": 7,
+            "day": 20,
+            "hour": 0,
+            "gender": 1
+          },
+          "expected": "NOT_EVALUABLE",
+          "why": "Calendar-uncertain input (lunar boundary): the evaluator must report NOT_EVALUABLE, never a result."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ],
+  "notAuthored": [
+    {
+      "star": "thien_co",
+      "cohost": "thien_luong",
+      "line": 739,
+      "clause": "天梁同文武之材",
+      "reason": "Not convention-free. The sentence is 天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜，天梁同文武之材，太陰同名振邊夷，陷宮退官失職，吏員立腳: the clause is followed by a 陷宮 (seat-grade) clause that runs against its favourable verdict. Whether that tail excludes the co-host clause is the same open entry/pair attachment question as EX-1 / B3-ADJ-v1-016 (R-P1-1-ATT-01), and the exclusion would need the unadopted brightness profile (D-1/D-3). The tail-bearing Tham Lang entry (J2:747, 陷宮貪汙之官) was withheld from batch 1 for the same reason. Encoding it with exclusion null would risk APPLIES where the source tail may exclude. Withheld, not rejected."
+    }
+  ]
+}

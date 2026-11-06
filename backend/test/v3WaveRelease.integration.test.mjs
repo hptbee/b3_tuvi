@@ -153,16 +153,16 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; Thien Dong 04a, That Sat / Thien Di 5 and the four D-8a units released; only Thien Phu / Tai Bach 1 withheld', () => {
-    assert.equal(artifact.candidates.length, 36);
+test('committed artifact: every earlier release preserved; That Sat / Thien Di 5 and the four D-8a units released; Thien Dong 04a (rights-wording gate), Thien Phu / Tai Bach 1 and every Quan Loc candidate withheld', () => {
+    assert.equal(artifact.candidates.length, 43, '36 candidates on main plus the seven Quan Loc batch-1 candidates, none released');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
     // 28 after Wave 2f; 30 after 04a and That Sat / Thien Di 5 (menh-p0-withheld); 34 with Tham Lang 05a, Thien Luong 02/07a
     // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
-    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld).
-    assert.equal(V3_COMMITTED_RELEASED.length, 35);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, 'released', id);
+    // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a.
+    assert.equal(V3_COMMITTED_RELEASED.length, 34, '35 on main minus M3:menh:thien_dong:04a, held by the V3_PUBLIC_RIGHTS_WORDING gate');
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
