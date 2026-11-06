@@ -1,0 +1,42 @@
+{
+  "schema": "b3.quan-loc-r2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "specsRef": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "base": {
+    "path": "backend/src/knowledge/semantics/interpretationV3/quan-loc-registry-pins.v1.json",
+    "fileSha256": "59b3d09810168d0bee00e407f6593ce92bfd6f22db0125e3984fbd123d40cba0"
+  },
+  "files": {
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json": "974863d4d9f1340095d9d3596d28c1b6c04a09a519b277f41d3704db17ca7ef6"
+  },
+  "families": [
+    {
+      "id": "quanloc2",
+      "packetRef": "docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json",
+      "stars": [
+        "that_sat"
+      ],
+      "packet": "43a29acc10d96ae998773859f59fc730a77a6d2c407717b15be9f124e07bdf96",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:that_sat:quan_loc:2": "a9c1f198796bb1bb9234fb71eb1e9da1435b9ac579d4e07923dfc0bd4ebab25c"
+      },
+      "supersedes": {
+        "P2:that_sat:quan_loc:2": {
+          "packetRef": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+          "unitDigest": "f6c323a62eb8fd80ef610a82dec3c5e367c6058cfc2bc6b6e7e3cb79485d2225"
+        }
+      },
+      "notRegistered": [
+        "P2:pha_quan:quan_loc:3"
+      ]
+    }
+  ]
+}

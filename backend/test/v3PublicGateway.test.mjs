@@ -61,6 +61,10 @@ test('declared production image data supports canonical checks and real released
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-image-inputs-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const records=JSON.parse(real.packet).records,files=[
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json',
+  'backend/src/knowledge/semantics/interpretationV3/wave2-witness-successors.v1.json',
   'docs/knowledge/research/v3-m3-menh-liem-trinh-09-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-ref001-cohost-editorial-1/candidates.authored.json',
   'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
@@ -99,6 +103,15 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json',
   'docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/conventions.local.json',
   'docs/knowledge/research/v3-m3-menh-wave2f-tu-vi-thien-phu-units/wave2f-units.json',
+  'docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json',
+  'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json',
+  'docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json',
+  'docs/engineering/release-preparation/b19d19-layer/image-observation.json',
+  'docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md',
+  'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',
+  'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',
+  'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));

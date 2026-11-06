@@ -5,7 +5,7 @@ import {createApp} from '../src/app.js';
 import {PALACE_FUNCTION_ORDER} from '../src/engine/palaceCatalog.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
-import {V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {V3_RECORD_IDS,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
 import {normalizeChartReadings} from '../../frontend/src/tuvi/chartReadings.js';
@@ -47,12 +47,18 @@ test('synthetic approved P2 records produce real chart-scoped source paragraphs,
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // four records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
  const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,4);
- assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared);const h=await host(t,runtime);
+ // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
+ // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
+ const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
+ assert.deepEqual(policyBlocked.map(r=>[unitIdOf(r.starId),r.reasons]),[['M3:menh:thien_dong:04a',['V3_PUBLIC_RIGHTS_WORDING']]]);
+ assert.equal(runtime.releasedCount(),V3_RECORD_IDS.length-declared-policyBlocked.length);const h=await host(t,runtime);
  for(const birth of [input,{day:28,month:2,year:1993,hour:8,gender:1},{day:2,month:3,year:1993,hour:10,gender:1}]){
   const body=await (await h.post({input:birth})).json();assert.equal(normalizeChartReadings(body).status,'available');assert.equal(body.availability,'released');
   for(const p of body.palaces)for(const reading of p.readings){
    assert.equal(reading.selection.palaceId,p.palaceId);
    assert.deepEqual(reading,runtime.interpret(birth,reading.selection));
+   // A selection the executor cannot determine (e.g. the synthetically approved, really withheld P2:that_sat:thien_di:5) is listed as not released and serves nothing.
+   if(reading.availability!=='released'){assert.deepEqual(reading.interpretations,[]);assert.notEqual(reading.availability,'released');continue;}
    const c=reading.interpretations[0];assert.ok(c.paragraphs.length);assert.ok(c.cautionVi);assert.ok(c.conditionVi);assert.ok(c.exclusionVi);
   }
   assert.equal(body.synthesis.method,'NONE');assert.equal(body.synthesis.interpretation,null);

@@ -1,0 +1,935 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "quan-loc-batch1-cohort",
+  "about": "Editorial integration draft for seven source-verified, withheld Quan Lộc co-host units. Original Vietnamese text; no editorial approval, registered review or release decision.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "claude",
+    "model": "claude-sonnet-5-5",
+    "role": "editorial-integration",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+    "sha256": "8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9"
+  },
+  "sources": [
+    {
+      "id": "J2-753",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 753,
+      "endLine": 753,
+      "sha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-744",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 744,
+      "endLine": 744,
+      "sha256": "55fa70a25dd0d6c7878e411434fb125f1f9526dd6d4bcdd79b431ab39b546a6c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "廉貞入廟武職權貴不耐久，貪狼同鬧中權貴，紫微會三方文職諭，七殺同軍旅出身，天相天府同衣錦富貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-746",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 746,
+      "endLine": 746,
+      "sha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-740",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 740,
+      "endLine": 740,
+      "sha256": "5b577e2538034758ffbbbfaf212fa26e92bfb70a42cdabb054ecb955d1fbf957",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "太陽入廟文武為良，不見羊陀火鈴吉，太陰同貴顯，左右昌曲魁鉞同更君科祿權，定居一品之貴。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-738",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 738,
+      "endLine": 738,
+      "sha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "P2-PACKET",
+      "path": "docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json",
+      "sha256": "8629036f6a2950da972de0fcb8c4b8cc9ba3cebfdc1b1617ec493f68ecd679b9",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "quan loc batch-1 source units"
+    },
+    {
+      "id": "P1-RELATIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+      "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "runtime relations and separate cell-dispute signals"
+    },
+    {
+      "id": "QUAN-LOC-RELATIONS",
+      "path": "backend/src/knowledge/semantics/interpretationV3/quan-loc-relation-successors.v1.json",
+      "sha256": "5e2567528c43b0d7d8c809789ed39bba9f113fd4cf9fab1ddc65f7864a31389f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "additive reviewed SHOWN_TOGETHER relation successor for the Quan Lộc pair read from two entries"
+    },
+    {
+      "id": "P1-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+      "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source convention registry"
+    },
+    {
+      "id": "P2-CONVENTIONS",
+      "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+      "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "frozen P2 alternatives"
+    },
+    {
+      "id": "EDITORIAL-POLICY",
+      "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+      "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "editorial qualifications"
+    },
+    {
+      "id": "P6-PRESENTATION",
+      "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+      "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "presentation contract"
+    },
+    {
+      "id": "J2-742",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 742,
+      "endLine": 742,
+      "sha256": "9f99bb6f7b3beb66c33339493667a2e1cbe61454c19a067f22f70fef407a750f",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-743",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 743,
+      "endLine": 743,
+      "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-745",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 745,
+      "endLine": 745,
+      "sha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "id": "J2-747",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 747,
+      "endLine": 747,
+      "sha256": "3bd9d451129375f6f17f9503b042a78c1301ac8e8e30fbd47be4b73fa8f1aecf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:that_sat:quan_loc:1",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thất Sát có câu “Vũ Khúc đồng, quyền quý”. Theo nghĩa chữ: Thất Sát đồng cung với Vũ Khúc tại Quan Lộc thì sách luận là có quyền thế và địa vị sang quý."
+        ],
+        "conditionVi": "Thất Sát và Vũ Khúc cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Bản mã hóa hiện không có điều kiện loại trừ cho câu này; đó là mặc định kỹ thuật của bản mã hóa, không phải kết luận của sách, và nó tương ứng với việc chọn các phương án quy ước chưa được dự án thông qua. Mục Vũ Khúc, nơi cùng cặp Thất Sát và Vũ Khúc được đọc, có câu cuối “hãm cung và gặp Đà La, Linh Tinh, Kiếp, Kỵ thì công danh vô phần”; câu đó có thể gắn với câu này nhưng B3 chưa quyết định cách gắn. Bản này bị giữ lại và không được hiển thị cho người xem cho đến khi có quyết định về quy ước tương ứng.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về quyền thế và địa vị, không phải bảo đảm hay dự đoán chắc chắn về đường công danh của người xem. Câu không nói quyền thế đến mức nào, vào lúc nào hay bằng con đường nào; không dùng nó để bỏ qua những câu khác trong cùng mục.",
+        "detailVi": "Câu gốc nói: Vũ Khúc (武曲), đồng (同, cùng cung), quyền quý (權貴, quyền thế và sự sang quý). Cách đọc dừng ở nghĩa chữ của câu: không suy thêm về nghề cụ thể và không đem sang cung khác.",
+        "relationNoticeVi": "Cùng một lá số có Thất Sát và Vũ Khúc ở Quan Lộc còn được đọc từ mục Vũ Khúc, nơi có câu “Thất Sát đồng, hoành lập công danh” và câu cuối nói rằng hãm cung và gặp Đà La, Linh Tinh, Kiếp, Kỵ thì công danh vô phần. Hai lời luận từ hai mục được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "vu_khuc"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5cdc92d57a30e96112378ff28ba31815f0d9639255de190ba192722599b8d1a0",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "d8def8ad862eca02f0bc85e446388c29db6d53e53fd60410e2d4478de14be62b",
+          "sourceIds": [
+            "J2-753",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "70916477cca9ebca7f4418649ec84c983c151d0054f25811e5d2b10281ddba1a",
+          "sourceIds": [
+            "J2-742",
+            "J2-753",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "39bc233a86b3a2e704abcae066208714d5dea88aeba6ff792bba9a5da3af0901",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e75d01a5b1e8db539a1543b9bd485cd064a94a6865748b0f68945303e6a1ee80",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "461e3286ff2ecf8459db8d2fc6fe4c580d01857127761a8d37308d2207b219c2",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-742",
+            "J2-753",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f496a861c92e8c38bdd70b99429fe5791e2e492da62de40926b5d5e4734e47ae",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:that_sat:quan_loc:2",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thất Sát có câu “Liêm Trinh đồng, công danh hiển đạt”. Theo nghĩa chữ: Thất Sát đồng cung với Liêm Trinh tại Quan Lộc thì sách luận là công danh rạng rỡ, thành đạt."
+        ],
+        "conditionVi": "Thất Sát và Liêm Trinh cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Cùng dòng còn có phần mở đầu về thế sáng của Thất Sát và những câu khác với điều kiện riêng; chúng được xét riêng, B3 chưa lấy làm điều kiện của câu này và chưa có quyết định nào về việc đó.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về công danh, không phải lời hứa hay dự đoán chắc chắn về thành tựu của người xem. Câu không nói thành đạt ở mức nào, khi nào hay trong lĩnh vực nào; không dùng nó để lấn át các câu khác trong cùng mục.",
+        "detailVi": "Câu gốc nói: Liêm Trinh (廉貞), đồng (同, cùng cung), công danh (功名) hiển đạt (顯達, rạng rỡ và thành đạt). Cách đọc dừng ở nghĩa chữ của câu, không suy thêm điều gì ngoài đó.",
+        "relationNoticeVi": "Cùng một cặp Thất Sát và Liêm Trinh ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thất Sát.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "that_sat",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8b391443ac10d3b3da3cf6fa2a887b6ac181cce6b32b7661ffae4a2aa2e2a5ba",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1824819715cd89fda92093f43ae9cf18def88b2255951c6618343918276a2879",
+          "sourceIds": [
+            "J2-753",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1f5325781e579f0c0faceb47f43b71769a29b86ba3b7aba26429a9acbf944475",
+          "sourceIds": [
+            "J2-744",
+            "J2-753",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "74c427b7d08e3a74001c19e59031bdf1beaf0b96d7bf6699349ea914adaf514d",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "bad71fa6aeacc2997aca94cf1ea495f945a95df5b6de866de7854c884eb265c4",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "304f2aa03892977fa4dbf34bcb40aabebca011d9e043cc9588dde0e081b50c28",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-753",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION",
+            "QUAN-LOC-RELATIONS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f496a861c92e8c38bdd70b99429fe5791e2e492da62de40926b5d5e4734e47ae",
+          "sourceIds": [
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-753",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:1",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Liêm Trinh có câu “Tham Lang đồng, náo trung quyền quý”. Theo nghĩa chữ: Liêm Trinh đồng cung với Tham Lang tại Quan Lộc thì sách luận là có quyền thế, sang quý giữa chốn náo nhiệt, nhiều việc."
+        ],
+        "conditionVi": "Liêm Trinh và Tham Lang cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; cụm “náo trung” không được biến thành một điều kiện kiểm tra được trên lá số.",
+        "exclusionVi": "Bản mã hóa hiện không có điều kiện loại trừ cho câu này; đó là mặc định kỹ thuật của bản mã hóa, không phải kết luận của sách, và nó tương ứng với việc chọn các phương án quy ước chưa được dự án thông qua. Mục Tham Lang, nơi cùng cặp Liêm Trinh và Tham Lang được đọc, có câu “hãm cung thì làm quan tham ô, thêm Kình, Đà, Không, Kiếp thì bình thường”, là lời luận bất lợi mà bản này chưa xử lý. Bản này bị giữ lại và không được hiển thị cho người xem cho đến khi có quyết định về quy ước tương ứng.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải bảo đảm hay dự đoán chắc chắn về quyền thế của người xem. “Náo trung” chỉ là cách sách mô tả bối cảnh; câu không nói rõ nơi làm việc, ngành nghề, mức quyền thế hay thời điểm.",
+        "detailVi": "Câu gốc nói: Tham Lang (貪狼), đồng (同, cùng cung), náo trung (鬧中, giữa chốn ồn ào, bận rộn), quyền quý (權貴, quyền thế và sự sang quý). Cách đọc giữ nguyên các ý ấy mà không thêm điều kiện nào khác.",
+        "relationNoticeVi": "Cùng một lá số có Liêm Trinh và Tham Lang ở Quan Lộc còn được đọc từ mục Tham Lang, nơi có câu “hãm cung thì làm quan tham ô, thêm Kình, Đà, Không, Kiếp thì bình thường”. Hai lời luận từ hai mục được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "tham_lang"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "66fc5692adea22db9711b74224aeba0346adfcd76e9818e639e0a887dfd88c45",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "fd69bdba8004cd4567a7be43a377f857fc967765a6313716d1d5dcdfbef74d39",
+          "sourceIds": [
+            "J2-744",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4ee63b775a856f1d9b2298f3ede8d0fa38eb0795e6fb03f4927e3bf89c6ca9e2",
+          "sourceIds": [
+            "J2-744",
+            "J2-747",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "282f7339560dd3f21c9db09469e598facb6902a2c0cb12a3abde5025b15fdda2",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2c40ef8d72b0e178ecd851a33f37c67cda0dc1736f1cbc14a09f8bd34fe5f8ee",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c613333c02253aeb22c583fa35446148495a98a23a624de8df47ffe332ac05f2",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-747",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6279fd4f7239fa027b42a4403997f1bdd432e4270f1ca55ee28de61fc67484fe",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:liem_trinh:quan_loc:2",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Liêm Trinh có câu “Thất Sát đồng, quân lữ xuất thân”. Theo nghĩa chữ: Liêm Trinh đồng cung với Thất Sát tại Quan Lộc thì sách nói đến việc xuất thân hay khởi đầu từ quân ngũ, binh nghiệp."
+        ],
+        "conditionVi": "Liêm Trinh và Thất Sát cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Phần mở đầu mục (廉貞入廟, Liêm Trinh nhập miếu) và các câu khác trong cùng dòng được xét riêng; B3 không coi phần mở đầu đó là điều kiện cổng của câu này. Lý do: theo các bảng độ sáng thông dụng, Liêm Trinh không ở miếu tại hai cung Sửu và Mùi, mà cặp Liêm Trinh và Thất Sát đồng cung chỉ xuất hiện ở hai cung ấy; nếu đặt điều kiện nhập miếu thì câu này gần như không bao giờ áp dụng được. Có nên coi phần mở đầu là điều kiện hay không vẫn là câu hỏi chưa được quyết định, vì quy ước độ sáng chưa được thông qua; B3 cũng chưa quyết định việc gắn các câu khác trong dòng vào câu này.",
+        "cautionVi": "Câu này chỉ nêu nguồn gốc, xuất thân (quân lữ), không nêu tốt hay xấu, thành hay bại; vì vậy B3 đọc nó ở sắc thái trung tính. Đây không phải lời khuyên theo nghề quân, cũng không phải dự đoán chắc chắn về nghề của người xem.",
+        "detailVi": "Câu gốc nói: Thất Sát (七殺), đồng (同, cùng cung), quân lữ (軍旅, quân ngũ), xuất thân (出身, xuất thân hoặc buổi đầu bước vào sự nghiệp). Cách đọc dừng ở nghĩa chữ, không gắn thêm đánh giá cát hay hung.",
+        "relationNoticeVi": "Cùng một cặp Liêm Trinh và Thất Sát ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "liem_trinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "443d7f80247b636bf0a81d9f8ae894a0882bd20057b8771573e458d5d6417417",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "88f7eccb6a031e6ccf37a6e2222fdcc9b3afa478b2812c3132ad856bbd82e609",
+          "sourceIds": [
+            "J2-744",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5d7368d8e7e439900775e78433fff71e976f357de25aa4fef365d1b91067d81c",
+          "sourceIds": [
+            "J2-744",
+            "J2-753",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4827771ffbda9e84edef25b830592992197ad20f4016ff955e12ac6dccf27d78",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f0412ca32210b9863d409fef923657b56a4c7d17b7dfc6e994750a252280977f",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "a4777fe5ec3b4d94f390d12f1a5b47c08767f95cb2d9b007c0ceab2f92816fbf",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "J2-753",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION",
+            "QUAN-LOC-RELATIONS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6279fd4f7239fa027b42a4403997f1bdd432e4270f1ca55ee28de61fc67484fe",
+          "sourceIds": [
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-744",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thai_am:quan_loc:1",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thái Âm có câu “Thiên Đồng đồng, văn võ giai nghi”. Theo nghĩa chữ: Thái Âm đồng cung với Thiên Đồng tại Quan Lộc thì sách luận là hợp cả đường văn lẫn đường võ."
+        ],
+        "conditionVi": "Thái Âm và Thiên Đồng cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Bản mã hóa hiện không có điều kiện loại trừ cho câu này; đó là mặc định kỹ thuật của bản mã hóa, không phải kết luận của sách, và nó tương ứng với việc chọn các phương án quy ước chưa được dự án thông qua. Hai lời luận về thế hãm của Thái Âm chưa được xử lý: câu đứng trước trong mục Thái Âm (hãm địa thì khí cao nhưng bị ngang trái phá hoại, khó hiển đạt) và câu trong mục Thiên Đồng (Thái Âm đồng, hãm cung thì luận riêng). Việc thế hãm có chặn câu này hay không phụ thuộc quy ước độ sáng chưa được quyết định. Bản này bị giữ lại và không được hiển thị cho người xem cho đến khi có quyết định về quy ước tương ứng.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải dự đoán chắc chắn về nghề của người xem, dù là văn, võ hay cả hai. Không dùng câu này để bỏ qua câu bất lợi về thế hãm trong cùng dòng.",
+        "detailVi": "Câu gốc nói: Thiên Đồng (天同), đồng (同, cùng cung), văn võ giai nghi (文武皆宜, cả văn lẫn võ đều thích hợp). Cách đọc dừng ở nghĩa chữ của câu, không suy thêm về mức độ hay ngành cụ thể.",
+        "relationNoticeVi": "Cùng một lá số có Thái Âm và Thiên Đồng ở Quan Lộc còn được đọc từ mục Thiên Đồng, nơi có câu “Thái Âm đồng, hãm cung thì luận riêng” (陷宮胥更論). Sổ theo dõi tranh luận của B3 cũng ghi một điểm khác biệt về cặp Thiên Cơ và Thái Âm ở Quan Lộc; điểm đó thuộc câu khác, không thuộc câu về Thiên Đồng này, và chưa được phân xử. Các lời luận được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thái Âm.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_am",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "7835e429bc8d4acd07ad716cc6b4ef2d5ae452754ec887f9bea7846bd1356c70",
+          "sourceIds": [
+            "J2-746",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "af1db049d529c775b2bddf4526acd8c5a30743b2d07e2f6bb685b5a711de624c",
+          "sourceIds": [
+            "J2-746",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "202f34a293ae618065c750c034f9d78cf0915df687aaed4bf899c5677a8ac4f5",
+          "sourceIds": [
+            "J2-743",
+            "J2-746",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "0532e34d1b66b06d5e9717831f3c7e14763b763cbdcd1cf60e8abb9e4a216340",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-746",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "4ec29687c2ff96498f10bda65a8557b7792776296082cc387616a005ea90c4af",
+          "sourceIds": [
+            "J2-746",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "137481209a52a9bd15ced5e90b69b1a79ca5a313685d4264d14b2a8bf9be748e",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-743",
+            "J2-746",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "aa446feef6f93cd5956e041524aca570c7da739fa6b3da4be5055a31c0289e24",
+          "sourceIds": [
+            "J2-746",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-746",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:thai_duong:quan_loc:1",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Thái Dương có câu “Thái Âm đồng, quý hiển”. Theo nghĩa chữ: Thái Dương đồng cung với Thái Âm tại Quan Lộc thì sách luận là sang quý, hiển đạt."
+        ],
+        "conditionVi": "Thái Dương và Thái Âm cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Mục Thái Âm, nơi cùng cặp Thái Dương và Thái Âm được đọc, có câu về thế hãm địa của Thái Âm (khí cao nhưng bị ngang trái phá hoại, khó hiển đạt); câu này được nêu ở đây và trong phần liên hệ, và quy ước độ sáng chưa được quyết định, nên B3 chưa coi nó là điều kiện loại trừ của câu này. Cặp Thái Dương và Thái Âm đồng cung chỉ xuất hiện ở hai cung Sửu và Mùi, nơi các bảng độ sáng không thống nhất, nên chưa rõ câu về thế hãm địa của Thái Âm có nói đến đúng cấu hình đồng cung này hay không; điểm đó chưa được giải quyết. Cùng dòng của mục Thái Dương còn có câu đứng trước về thế sáng của Thái Dương và về việc không gặp Kình, Đà, Hỏa, Linh, cùng các câu về phụ tinh; đó là những lời luận riêng, B3 chưa coi chúng là điều kiện của câu này.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải bảo đảm hay dự đoán chắc chắn về địa vị của người xem. Câu không nói mức quý hiển, thời điểm hay lĩnh vực; không dùng nó để bỏ qua các câu khác trong cùng mục.",
+        "detailVi": "Câu gốc nói: Thái Âm (太陰), đồng (同, cùng cung), quý hiển (貴顯, sang quý và hiển đạt). Cách đọc dừng ở nghĩa chữ của câu, không suy thêm điều gì ngoài đó.",
+        "relationNoticeVi": "Cùng một lá số có Thái Dương và Thái Âm ở Quan Lộc còn được đọc từ mục Thái Âm, nơi có câu về thế hãm địa của Thái Âm (khí cao nhưng bị ngang trái phá hoại, khó hiển đạt) và câu nói về việc Thái Âm hội với Thái Dương (hội chiếu, không phải đồng cung). Sổ theo dõi tranh luận của B3 ghi một điểm khác biệt trong cách chép giữa các nguồn về Thái Dương đi cùng một văn tinh ở Quan Lộc; điểm đó thuộc câu khác và chưa được phân xử. Các lời luận được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Thái Dương.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1e8bfde7529ff5e321ff1ff2e5f6560e8e5be09cc960b21400eef1ca041cf03e",
+          "sourceIds": [
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f46ab3e39d05069c1878c295b408c1c8f1c211309cd4f693b93d7a47c2df37a3",
+          "sourceIds": [
+            "J2-740",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d8ab3be20af38a4594d53056055e2d96e1037d94eed9ec469b6fae1f6ad3baf2",
+          "sourceIds": [
+            "J2-740",
+            "J2-746",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "516718bfcc52e5617439be5206399ad82c217c8f06a2e85f452a021c378563ba",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "a26595f054833e446322d1e149c2ce08663cfa87f0223898b82033379341337c",
+          "sourceIds": [
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "dc85446b76e2da1ba4252beb257b2365ccef3b4b8a4f3922fa6b3c0139ad43bb",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-740",
+            "J2-746",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "66c689229462c35127f061f9aae2a526f061b490b327edb87e48193c8037c60c",
+          "sourceIds": [
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-740",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:tu_vi:quan_loc:1",
+      "editorialVersion": "quan-loc-batch1-cohort-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Tử Vi có câu “Thiên Phủ đồng, quyền quý, danh lợi lưỡng toàn”. Theo nghĩa chữ: Tử Vi đồng cung với Thiên Phủ tại Quan Lộc thì sách luận là quyền thế sang quý, cả danh lẫn lợi đều trọn vẹn."
+        ],
+        "conditionVi": "Tử Vi và Thiên Phủ cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Bản mã hóa hiện không có điều kiện loại trừ cho câu này; đó là mặc định kỹ thuật của bản mã hóa, không phải kết luận của sách, và nó tương ứng với việc chọn các phương án quy ước chưa được dự án thông qua. Mục Thiên Phủ, nơi cùng cặp Tử Vi và Thiên Phủ được đọc, đặt điều kiện “không gặp Kình, Đà, Hỏa, Linh, Không, Hao thì trọn vẹn” và có câu cuối “gặp Không, Kiếp thì bình thường”; mục Tử Vi cũng có câu đứng trước về Kình, Đà, Hỏa, Linh thì bình thường. Bản này chưa xử lý các điều kiện ấy. Bản này bị giữ lại và không được hiển thị cho người xem cho đến khi có quyết định về quy ước tương ứng.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải bảo đảm hay dự đoán chắc chắn về quyền thế, danh hay lợi của người xem. Không dùng câu này để bỏ qua câu nêu mức bình thường khi có các sát tinh nói trên trong cùng dòng.",
+        "detailVi": "Câu gốc nói: Thiên Phủ (天府), đồng (同, cùng cung), quyền quý (權貴, quyền thế và sự sang quý), danh lợi lưỡng toàn (名利兩全, danh và lợi đều trọn vẹn). Cách đọc dừng ở nghĩa chữ của câu.",
+        "relationNoticeVi": "Cùng một lá số có Tử Vi và Thiên Phủ ở Quan Lộc còn được đọc từ mục Thiên Phủ, nơi có câu “Tử Vi đồng, văn võ thanh danh”, điều kiện không gặp Kình, Đà, Hỏa, Linh, Không, Hao thì trọn vẹn, và câu cuối nói gặp Không, Kiếp thì bình thường. Sổ theo dõi tranh luận của B3 cũng ghi một điểm khác biệt về cặp Tử Vi và Phá Quân ở Quan Lộc; điểm đó thuộc câu khác và chưa được phân xử. Các lời luận được đặt cạnh nhau; B3 không cộng trừ chúng thành điểm số hay một kết luận chung.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "tu_vi",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "thien_phu"
+        ],
+        "cohostMode": "ALL_OF"
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "29321595c641e8df09cb19629d2ef6730b7e8828bf870141ed4ee1aeb0b477ce",
+          "sourceIds": [
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "86cfcaf47cbe04da6f49f88b465af01aace457502dfed7285927d89b726fa780",
+          "sourceIds": [
+            "J2-738",
+            "P1-CONVENTIONS",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4dbfbb4e65769efb5c152d87280ba71eeb9675f5ed7ec2c512c33208b8372b9c",
+          "sourceIds": [
+            "J2-738",
+            "J2-745",
+            "P2-CONVENTIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3b9eae36ae5d84258a22507fd925cf856a7ad50cf1c3cbb4c3618aba8c362592",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9e74d1cd8a336e5d378b4863ef93964ee5950a8a04ff3ebd688879779926ed79",
+          "sourceIds": [
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "be0f5abcc7c3f5f33c8f240d42c6aa0ee59162a9e06eeead34d262f5853d1780",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-738",
+            "J2-745",
+            "P1-RELATIONS",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "ecb51bb765da5e6f999facca62937c66dc66d5634ece4db425b7daaf932f7d4f",
+          "sourceIds": [
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+          "sourceIds": [
+            "EDITORIAL-POLICY",
+            "J2-738",
+            "P2-PACKET",
+            "P6-PRESENTATION"
+          ]
+        }
+      ]
+    }
+  ]
+}
