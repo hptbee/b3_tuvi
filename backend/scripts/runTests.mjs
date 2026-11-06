@@ -361,11 +361,14 @@ const checks = [
 ];
 
 let executionEvidence = null;
+const continueOnFailure = process.env.TEST_CONTINUE_ON_FAILURE === '1';
+let collectedFailure = null;
 function run(command, args) {
     const token = args.length === 1 && args[0].startsWith('test/') ? executionEvidence?.startFile(args[0]) : null;
     const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false });
     if (token != null) executionEvidence.finishFile(token, { exitCode: result.status, signal: result.signal });
     if (result.status !== 0) {
+        if (continueOnFailure) { collectedFailure ??= {file: args.join(' '), code: result.status || 1}; return; }
         executionEvidence?.finishRun({ exitCode: result.status || 1 });
         process.exit(result.status || 1);
     }
@@ -404,12 +407,12 @@ export function orderByDuration(list, durations = {}) {
     return [...unknown, ...measured].map(({ file }) => file);
 }
 
-export async function runPool(list, jobs, out = process.stdout, evidence = null, timings = null) {
+export async function runPool(list, jobs, out = process.stdout, evidence = null, timings = null, {continueOnFailure = false} = {}) {
     const queue = [...list];
     let failed = null;
     const children = new Set();
     const worker = async () => {
-        while (!failed && queue.length) {
+        while ((continueOnFailure || !failed) && queue.length) {
             const file = queue.shift();
             const token = evidence?.startFile(file);
             const startedAt = Date.now();
@@ -428,7 +431,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null,
                     settled = true;
                     timings?.set(file, Date.now() - startedAt);
                     if (token != null) evidence.finishFile(token, { exitCode: status, signal });
-                    if (failed && status !== 0) return resolve(status); // already reporting another failure
+                    if (!continueOnFailure && failed && status !== 0) return resolve(status); // already reporting another failure
                     out.write(`--- ${file}${status === 0 ? '' : ' FAILED'}
 `);
                     out.write(Buffer.concat(chunks));
@@ -437,7 +440,7 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null,
             });
             if (code !== 0 && !failed) {
                 failed = { file, code: code || 1 };
-                for (const child of children) child.kill();
+                if (!continueOnFailure) for (const child of children) child.kill();
             }
         }
     };
@@ -461,14 +464,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const alone = new Set(serialTests);
         const timings = process.env.B3_TEST_TIMINGS_REPORT ? new Map() : null;
         const pooled = orderByDuration(files.filter(file => !alone.has(file)), loadDurations());
-        const failed = await runPool(pooled, jobs, process.stdout, executionEvidence, timings);
-        if (timings && !failed) fs.writeFileSync(process.env.B3_TEST_TIMINGS_REPORT, `${JSON.stringify({ schema: 'b3.test-durations/1', unit: 'ms', files: Object.fromEntries([...timings].sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 2)}
+        const failed = await runPool(pooled, jobs, process.stdout, executionEvidence, timings, {continueOnFailure});
+        if (timings && (!failed || continueOnFailure)) fs.writeFileSync(process.env.B3_TEST_TIMINGS_REPORT, `${JSON.stringify({ schema: 'b3.test-durations/1', unit: 'ms', files: Object.fromEntries([...timings].sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 2)}
 `);
-        if (failed) { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
+        if (failed) {
+            if (continueOnFailure) collectedFailure ??= failed;
+            else { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
+        }
         for (const file of files.filter(file => alone.has(file))) run('node', [file]);
     }
     if (mode === 'all' || mode === 'ci') {
         for (const [command, args] of checks) run(command, args);
     }
-    executionEvidence?.finishRun({ exitCode: 0 });
+    executionEvidence?.finishRun({ exitCode: collectedFailure?.code ?? 0 });
+    if (collectedFailure) { console.error(`Test failed: ${collectedFailure.file}`); process.exitCode = collectedFailure.code; }
 }

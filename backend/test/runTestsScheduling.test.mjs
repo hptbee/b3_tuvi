@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { orderByDuration, loadDurations, runPool, DURATIONS_PATH, unitTests, integrationTests } from '../scripts/runTests.mjs';
@@ -81,4 +82,41 @@ test('a reordered run with a crashing file is still reported as failed and its e
         const report = evidence.finishRun({ exitCode: failed.code });
         assert.equal(validateExecutionEvidence(report, [good, bad], 'concurrent').valid, false);
     } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// Complete diagnostic inventory never turns a failed run into acceptance evidence.
+test('collect-all mode executes later files and preserves every failure and nonzero exit',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'b3-collect-'));
+ try{
+  const files=['bad','good','bad2'].map((name,i)=>{const p=join(dir,name+'.mjs');writeFileSync(p,`process.exit(${i===1?0:i===0?5:7});`);return p;});
+  const evidence=createExecutionEvidence({registry:files,mode:'concurrent',reportPath:join(dir,'evidence.json')});
+  let log='';const result=await runPool(files,1,{write(s){log+=s;}},evidence,new Map(),{continueOnFailure:true});
+  assert.equal(result.code,5);const report=evidence.finishRun({exitCode:result.code});
+  assert.equal(report.summary.completed,3);assert.equal(report.summary.failed,2);assert.equal(report.summary.pending,0);
+  assert.equal(report.complete,false);assert.equal(validateExecutionEvidence(report,files,'concurrent').valid,false);
+  assert.ok(log.includes(files[0]+' FAILED'));assert.ok(log.includes(files[2]+' FAILED'));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Run the actual CLI with a synthetic registry, serial guard and final check.
+test('collect-all CLI preserves failure exits after pooled, serial and final-check execution',()=>{
+ for(const jobs of ['1','2']){
+  const dir=mkdtempSync(join(tmpdir(),'b3-cli-'));
+  try{
+   mkdirSync(join(dir,'scripts'));mkdirSync(join(dir,'test'));
+   let source=readFileSync(new URL('../scripts/runTests.mjs',import.meta.url),'utf8');
+   const replacements={unitTests:['test/bad.mjs','test/good.mjs','test/serial.mjs'],integrationTests:[],serialTests:['test/serial.mjs'],checks:[['node',['-e',"require('fs').writeFileSync('checked','yes');process.exit(7)"]]]};
+   for(const [name,value]of Object.entries(replacements)){
+    const pattern=new RegExp('((?:export )?const '+name+' = )\\[[\\s\\S]*?\\n\\];');
+    assert.ok(pattern.test(source),name);source=source.replace(pattern,(_,prefix)=>prefix+JSON.stringify(value)+';');
+   }
+   writeFileSync(join(dir,'scripts/runTests.mjs'),source);
+   writeFileSync(join(dir,'scripts/testExecutionEvidence.mjs'),readFileSync(new URL('../scripts/testExecutionEvidence.mjs',import.meta.url)));
+   writeFileSync(join(dir,'test/bad.mjs'),'process.exit(5);');writeFileSync(join(dir,'test/good.mjs'),'process.exit(0);');writeFileSync(join(dir,'test/serial.mjs'),'process.exit(6);');
+   const reportPath=join(dir,'evidence.json');
+   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',env:{...process.env,TEST_JOBS:jobs,TEST_CONTINUE_ON_FAILURE:'1',B3_TEST_EXECUTION_REPORT:reportPath},timeout:30000});
+   assert.equal(result.error,undefined);assert.equal(result.status,5,result.stderr);assert.ok(existsSync(join(dir,'checked')));
+   const report=JSON.parse(readFileSync(reportPath));assert.equal(report.summary.completed,3);assert.equal(report.summary.failed,2);assert.equal(report.summary.pending,0);assert.equal(report.complete,false);assert.equal(report.runnerExitCode,5);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+ }
 });
