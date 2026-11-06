@@ -1,0 +1,788 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_tai",
+    "giai_than"
+  ],
+  "publicationIdentity": null,
+  "originalProposal": "docs/engineering/release-preparation/supporting-ten-star-scope/thien-tai.authored.json",
+  "sources": {
+    "T1_TAI_HEADER": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 0,
+        "clauseLfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0",
+        "anchorCodepointOffset": 0
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_TAI_C1": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 1,
+        "clauseLfSha256": "a36ea3ae657f36cb0525890b313fb1f793ec8b320742aeeee84627c96e9c38cc",
+        "anchorCodepointOffset": 8
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_TAI_C2": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 2,
+        "clauseLfSha256": "30694105c858eba3e15b08eb86b1fc2e2b0771b0a761164b9f20e0508edf519c",
+        "anchorCodepointOffset": 8
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_TAI_C3": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 3,
+        "clauseLfSha256": "dde6fde566216817808c4ec79e9a9541ad88cf370f2a2b1633ef2bfa26da2d1f",
+        "anchorCodepointOffset": 76
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_TAI_C4": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 4,
+        "clauseLfSha256": "603a312a09d62fb0c3761e0020731e732acbf82eca96beb7fb110cc241a18f15",
+        "anchorCodepointOffset": 94
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_TAI_C5": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "3b87b21a86680a6150e1b102c34513f26999ede1898853ed63a96aebf359aca5",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 46,
+        "section": "3.56",
+        "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+        "extractor": "pypdf 6.10.0; pages joined LF; CRLF to LF; substring startHeading through endHeadingExclusive or page remainder; strip; UTF8 no trailing LF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 5,
+        "clauseLfSha256": "08dc902b57c10dbd6361191522992625b3c19678915510cd79b518aac44731e2",
+        "anchorCodepointOffset": 31
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_GIAI_HEADER": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "538314f2b9cbb5857c6467a6d02621da2d752e362154d95dbb50c79e02f79729",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 45,
+        "section": "3.47",
+        "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+        "extractor": "pypdf 6.10.0; CRLF to LF; heading substring before3.48; strip; UTF8no trailingLF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 0,
+        "clauseLfSha256": "0fd8a3f3df2577077da45153f72ed665a6c89532c75327fbdecc96ede2410864",
+        "anchorCodepointOffset": 43
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_GIAI_C1": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "538314f2b9cbb5857c6467a6d02621da2d752e362154d95dbb50c79e02f79729",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 45,
+        "section": "3.47",
+        "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+        "extractor": "pypdf 6.10.0; CRLF to LF; heading substring before3.48; strip; UTF8no trailingLF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 1,
+        "clauseLfSha256": "b0b4b8cb3496d00af9ad1c04b0d310eced22823302caede98aad9e954ff59079",
+        "anchorCodepointOffset": 3
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_GIAI_C2": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "538314f2b9cbb5857c6467a6d02621da2d752e362154d95dbb50c79e02f79729",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 45,
+        "section": "3.47",
+        "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+        "extractor": "pypdf 6.10.0; CRLF to LF; heading substring before3.48; strip; UTF8no trailingLF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 2,
+        "clauseLfSha256": "924a692ed8eda4e32741dc0df5b10ed51c44be438f0d99934ce8d2b109d896e3",
+        "anchorCodepointOffset": 36
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_GIAI_C3": {
+      "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "bounded_original_pdf_anchor_capture",
+      "fileLfSha256": "538314f2b9cbb5857c6467a6d02621da2d752e362154d95dbb50c79e02f79729",
+      "captureScope": "VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE",
+      "originalContext": {
+        "pdfUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "pdfPage1Based": 45,
+        "section": "3.47",
+        "sectionLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+        "extractor": "pypdf 6.10.0; CRLF to LF; heading substring before3.48; strip; UTF8no trailingLF",
+        "requirement": "FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW; anchors alone do not establish source fidelity",
+        "clauseIndex": 3,
+        "clauseLfSha256": "e86da3262e837ecef83799beaa20bddfbafcd8ebd25e45cac1967668d1b6f457",
+        "anchorCodepointOffset": 47
+      },
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "T1_GIAI_PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "witnessKind": "retained_placement_excerpt_identity_only",
+      "fileLfSha256": "368c1dbf33af641dc33f569310ab0256d62c22f4f93defda125d25bb39640be6",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "meaningAuthority": false
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.cohort-a.thien_tai",
+      "starId": "thien_tai",
+      "nameVi": "Thiên Tài",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_SOURCE_IDENTITY",
+        "evidence": [
+          {
+            "source": "T1_TAI_HEADER",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "evidence": [
+          {
+            "source": "T1_TAI_HEADER",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thổ"
+          ],
+          "evidence": [
+            {
+              "source": "T1_TAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "mitigate_bad",
+          "labelVi": "Giảm tác động bất lợi của sao xấu",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI_C1",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ffbd7d36040d96ca9d97b4b2be97151f1eddc69c07c44a53ba7cdda25da9d734"
+            }
+          ]
+        },
+        {
+          "key": "reduce_good",
+          "labelVi": "Giảm tác động thuận lợi của sao tốt",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI_C2",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "91061d17cddf73094c6c8b1977ea999ae0dc92635a0773576aca733ac4bc4881"
+            }
+          ]
+        },
+        {
+          "key": "bright_sun_or_moon",
+          "labelVi": "Che khuất ánh sáng của Nhật hoặc Nguyệt đang sáng khi đồng cung",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI_C3",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "86999c2b91274b49ad3dc9f166de5274f0f833664f18b57982e992885353d37d"
+            }
+          ]
+        },
+        {
+          "key": "dim_sun_or_moon",
+          "labelVi": "Làm rõ ánh sáng của Nhật hoặc Nguyệt mờ khi đồng cung",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI_C4",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "324da79875f47e8e63b8a24188ef934ec4ab68dd29549cfd86e977f4044f57ab"
+            }
+          ]
+        },
+        {
+          "key": "triple_suu_mui",
+          "labelVi": "Tài, Nhật, Nguyệt cùng cung Sửu hoặc Mùi: tăng vẻ tốt đẹp",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_TAI_C5",
+              "startLine": 6,
+              "endLine": 6,
+              "lfSha256": "349b39dfea73e4d80f23be6dd3bd181bff301ead10d6119260f51467032e6203"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "mitigate_bad",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Other stars described as dark/bad; reduce their adverse influence.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI_C1",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "ffbd7d36040d96ca9d97b4b2be97151f1eddc69c07c44a53ba7cdda25da9d734"
+            }
+          ]
+        },
+        {
+          "key": "reduce_good",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Other stars described as bright/good; reduce their favourable influence.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_TAI_C2",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "91061d17cddf73094c6c8b1977ea999ae0dc92635a0773576aca733ac4bc4881"
+            }
+          ]
+        },
+        {
+          "key": "bright_sun_or_moon",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Same palace with bright Sun OR bright Moon, not necessarily both.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_TAI_C3",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "86999c2b91274b49ad3dc9f166de5274f0f833664f18b57982e992885353d37d"
+            }
+          ]
+        },
+        {
+          "key": "dim_sun_or_moon",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Same palace with dark Sun OR dark Moon, not necessarily both.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI_C4",
+              "startLine": 5,
+              "endLine": 5,
+              "lfSha256": "324da79875f47e8e63b8a24188ef934ec4ab68dd29549cfd86e977f4044f57ab"
+            }
+          ]
+        },
+        {
+          "key": "triple_suu_mui",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Explicit Tài+Sun+Moon triple same palace at Sửu/Mùi; no automatic precedence rule.",
+          "polarity": "favourable",
+          "evidence": [
+            {
+              "source": "T1_TAI_C5",
+              "startLine": 6,
+              "endLine": 6,
+              "lfSha256": "349b39dfea73e4d80f23be6dd3bd181bff301ead10d6119260f51467032e6203"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "executable_brightness_rules",
+          "evidence": [
+            {
+              "source": "T1_TAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+            }
+          ]
+        },
+        {
+          "kind": "automatic_clause_precedence",
+          "evidence": [
+            {
+              "source": "T1_TAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+            }
+          ]
+        },
+        {
+          "kind": "global_strength_ranking",
+          "evidence": [
+            {
+              "source": "T1_TAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+            }
+          ]
+        },
+        {
+          "kind": "cross_palace_and_temporal_synthesis",
+          "evidence": [
+            {
+              "source": "T1_TAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "NO_ORIGINAL_HAN_ATTESTATION",
+        "SINGLE_MODERN_SOURCE",
+        "FULL_PDF_MANDATORY_FOR_GENUINE_EDITORIAL_REVIEW"
+      ],
+      "editorial": {
+        "overviewVi": "Tân Biên xếp Thiên Tài vào hành Thổ và mô tả tác động thay đổi theo sao gặp cùng trạng thái sáng, tối của chúng. Vì nguồn nêu cả chiều thuận và nghịch, không gộp thành một nhận định tốt hoặc xấu chung.",
+        "favourableVi": [
+          "Theo mục này, khi gặp các sao bị mô tả là mờ và xấu, Thiên Tài làm nhẹ mặt bất lợi của chúng.",
+          "Nếu tọa cùng Nhật hoặc Nguyệt đang mờ, nguồn cho rằng Thiên Tài giúp ánh sáng của sao ấy rõ hơn.",
+          "Nguồn nêu riêng trường hợp Thiên Tài, Nhật và Nguyệt đều ở một cung Sửu hoặc Mùi: hai sao Nhật, Nguyệt được tăng thêm vẻ sáng đẹp."
+        ],
+        "unfavourableVi": [
+          "Đối với các sao được mô tả sáng và tốt, nguồn lại luận Thiên Tài làm suy giảm mặt thuận lợi của chúng.",
+          "Khi ở cùng cung với Nhật hoặc Nguyệt đang sáng, Thiên Tài được luận là che khuất ánh sáng của sao đó. Điều này không đòi hỏi cả Nhật và Nguyệt cùng hiện diện như trường hợp riêng tại Sửu, Mùi."
+        ],
+        "conditionsVi": [
+          "Giữ đủ năm trường hợp của mục nguồn: sao mờ/xấu; sao sáng/tốt; đồng cung với một trong hai sao Nhật, Nguyệt đang sáng; đồng cung với một trong hai sao ấy đang mờ; và bộ ba Tài, Nhật, Nguyệt cùng cung Sửu hoặc Mùi.",
+          "Các mô tả sáng, mờ và ảnh hưởng tốt, xấu chưa được đổi thành bảng độ sáng hay điều kiện máy tính. Trường hợp bộ ba được giữ riêng; chưa áp đặt thứ tự ưu tiên hoặc loại bỏ các câu còn lại."
+        ],
+        "limitationsVi": "Đây là cách luận trong một mục Tân Biên, chưa phải kết quả áp vào lá số. Chưa đối chiếu nguồn độc lập hoặc xác thực bản in và tình trạng quyền. Không suy thêm nhóm sao, tên Hán, hóa khí hoặc các phối hợp ngoài mục nguồn. Không đánh giá tổng cát hung và không tự động triển khai tương tác hay vận hạn.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-thien-tai-proposal.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "originalPdfEvidence": [
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+        },
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+          "clauseIndex": 1,
+          "clauseLfSha256": "a36ea3ae657f36cb0525890b313fb1f793ec8b320742aeeee84627c96e9c38cc"
+        },
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+          "clauseIndex": 2,
+          "clauseLfSha256": "30694105c858eba3e15b08eb86b1fc2e2b0771b0a761164b9f20e0508edf519c"
+        },
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+          "clauseIndex": 3,
+          "clauseLfSha256": "dde6fde566216817808c4ec79e9a9541ad88cf370f2a2b1633ef2bfa26da2d1f"
+        },
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+          "clauseIndex": 4,
+          "clauseLfSha256": "603a312a09d62fb0c3761e0020731e732acbf82eca96beb7fb110cc241a18f15"
+        },
+        {
+          "source": "T1_TAI",
+          "pdfPage1Based": 46,
+          "section": "3.56",
+          "sectionLfSha256": "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c",
+          "clauseIndex": 5,
+          "clauseLfSha256": "08dc902b57c10dbd6361191522992625b3c19678915510cd79b518aac44731e2"
+        }
+      ],
+      "sourceCaptureRequirement": "BOUNDED_UTF8_ANCHORS_PLUS_MANDATORY_FULL_PDF_CONTEXT"
+    },
+    {
+      "recordId": "proposal.cohort-a.giai_than",
+      "starId": "giai_than",
+      "nameVi": "Giải Thần",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "VIETNAMESE_T1_NATAL_YEAR_SCOPE",
+        "note": "T1 places Giải Thần in the same palace as Phượng Các, not an identity merge. Han 解神 natal-year correspondence has AI-transcription corroboration only; monthly/annual aliases are not adopted.",
+        "evidence": [
+          {
+            "source": "T1_GIAI_HEADER",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+          },
+          {
+            "source": "T1_GIAI_PLACEMENT",
+            "startLine": 8,
+            "endLine": 13,
+            "lfSha256": "8e25fd5c9dd01669f853a65075c549b9148208ca47aaa4d8859fb3bba8f69dc0"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "groupAttested": false,
+        "evidence": [
+          {
+            "source": "T1_GIAI_HEADER",
+            "startLine": 1,
+            "endLine": 1,
+            "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Mộc"
+          ],
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            }
+          ]
+        }
+      },
+      "themes": [
+        {
+          "key": "wealth_limit_and_diminution",
+          "labelVi": "Không đạt mức giàu lớn, tài sản thường suy giảm khi tọa thủ Điền Trạch hoặc Tài Bạch",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "T1_GIAI_C3",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "dien_or_tai_toa_thu",
+          "kind": "SOURCE_PROSE_ONLY",
+          "summaryEn": "Giải Thần occupies Điền Trạch OR Tài Bạch; no projection/adjacency, cohost, brightness, sex or age condition is added.",
+          "polarity": "unfavourable",
+          "evidence": [
+            {
+              "source": "T1_GIAI_C3",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5"
+            }
+          ]
+        },
+        {
+          "key": "shared_character_and_help",
+          "kind": "SOURCE_GROUP_CONTEXT_UNRESOLVED_INDIVIDUAL_ATTRIBUTION",
+          "summaryEn": "Shared three-star source context only; individual attribution remains unresolved, not excluded or promoted to an individual favourable fact.",
+          "polarity": "favourable",
+          "individualApplicability": "UNRESOLVED_NOT_EXCLUDED",
+          "evidence": [
+            {
+              "source": "T1_GIAI_C1",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "0de6671a879e1589f81127a2437b40b021338e596776258999feb4682262cd3f"
+            }
+          ]
+        },
+        {
+          "key": "shared_relief_blessing_longevity",
+          "kind": "SOURCE_GROUP_CONTEXT_UNRESOLVED_INDIVIDUAL_ATTRIBUTION",
+          "summaryEn": "Shared three-star source context only; individual attribution remains unresolved, not excluded or promoted to an individual favourable fact.",
+          "polarity": "favourable",
+          "individualApplicability": "UNRESOLVED_NOT_EXCLUDED",
+          "evidence": [
+            {
+              "source": "T1_GIAI_C2",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "10e7ea15ea16b7c3e058b8484e73da6cef7f520192fa129899b6fcaf493fb64f"
+            }
+          ]
+        },
+        {
+          "key": "natal_year_identity_scope",
+          "kind": "SOURCE_PROFILE_SCOPE_ONLY",
+          "summaryEn": "T1 places Giải Thần in the same palace as Phượng Các, not an identity merge. Han 解神 natal-year correspondence has AI-transcription corroboration only; monthly/annual aliases are not adopted.",
+          "polarity": "neutral",
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            },
+            {
+              "source": "T1_GIAI_PLACEMENT",
+              "startLine": 8,
+              "endLine": 13,
+              "lfSha256": "8e25fd5c9dd01669f853a65075c549b9148208ca47aaa4d8859fb3bba8f69dc0"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "automatic_individualization_of_group_context",
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            }
+          ]
+        },
+        {
+          "kind": "monthly_annual_alias_adoption",
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            }
+          ]
+        },
+        {
+          "kind": "automated_palace_applicability",
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            }
+          ]
+        },
+        {
+          "kind": "overall_polarity_and_strength_ranking",
+          "evidence": [
+            {
+              "source": "T1_GIAI_HEADER",
+              "startLine": 1,
+              "endLine": 1,
+              "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "FULL_PDF_MANDATORY_FOR_GENUINE_EDITORIAL_REVIEW",
+        "GROUP_FAVOURABLE_ATTRIBUTION_UNRESOLVED_NOT_EXCLUDED",
+        "HAN_NOT_ADOPTED_GLOBAL_ALIAS",
+        "SINGLE_MODERN_MEANING_SOURCE"
+      ],
+      "sourceCaptureRequirement": "BOUNDED_UTF8_ANCHORS_PLUS_MANDATORY_FULL_PDF_CONTEXT",
+      "editorial": {
+        "overviewVi": "Trong mục Tân Biên, Giải Thần được ghi thuộc hành Mộc. Phần lời chung dành cho ba sao Giải được giữ ở phạm vi chung; một câu riêng nêu Giải Thần tọa thủ Điền Trạch hoặc Tài Bạch.",
+        "favourableVi": [
+          "Nguồn trình bày chung Thiên Giải, Địa Giải và Giải Thần với những phẩm chất đức độ, bao dung, ôn hòa, nhân hậu, làm việc thiện và trợ giúp lúc khốn khó, nguy nan.",
+          "Cũng trong phần chung ấy, nguồn nêu việc giải bệnh, trừ tai và tăng phúc thọ. Phạm vi cá biệt của các lời chung chưa được tách rõ; chưa tự chuyển chúng thành luận cát độc lập cho riêng Giải Thần, cũng không tuyên bố chúng bị loại trừ."
+        ],
+        "unfavourableVi": "Riêng Giải Thần được nói đến với điều kiện tọa thủ ở Điền Trạch hoặc Tài Bạch. Ở phạm vi ấy, Tân Biên luận rằng mức giàu lớn không đạt được, còn tài sản thường suy giảm.",
+        "conditionsVi": "Giữ điều kiện sao tọa thủ một trong hai cung Điền Trạch, Tài Bạch của câu riêng; không tự mở sang chiếu, giáp hoặc các cung khác. Không thêm sao đi cùng, độ sáng, giới tính hoặc tuổi. Đây là lời nguồn ở dạng kiến thức chung, chưa phải kết quả áp vào lá số.",
+        "limitationsVi": "Nghĩa riêng ở đây có giới hạn theo câu trích, không phải kết luận nghèo khó trong mọi hoàn cảnh hay đánh giá tổng cát hung của sao. Lời chung về ba sao chưa được cá biệt hóa. Các mô tả truyền thống không phải kết luận y khoa hoặc bảo đảm kết quả cá nhân. Chưa đối chiếu độc lập phần nghĩa, xác thực nguyên bản in hay tình trạng quyền. Không đồng nhất Giải Thần theo năm với mọi sao mang tên giải theo tháng hoặc vận hạn.",
+        "method": "SOURCE_VISIBLE_ORIGINAL_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-giai-than.editorial.1"
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ],
+  "expectedContentDigests": {
+    "thien_tai": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8"
+  },
+  "meaningEvidenceFamilies": [
+    "VN_TAN_BIEN"
+  ]
+}
