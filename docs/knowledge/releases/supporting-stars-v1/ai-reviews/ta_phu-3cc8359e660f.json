@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "3cc8359e660ff7f47271db11f0582da96a44bea687bcddeb3430fa210009e5be",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:00:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "紫府祿權 is rendered 'Tử Vi, Thiên Phủ, Hóa Lộc, Hóa Quyền'; 祿 paired with 權 most naturally means Hóa Lộc, but the line does not say 化, so Lộc Tồn is not excluded. Acceptable, but could say 'Lộc, Quyền'.",
+          "locator": "IZQA_AST:3-3; sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "IZ3:503's second clause (左右昌曲逢羊陀當生暗痣) is not rendered; it bears on the mole reading discussed under conditional_applicability.",
+          "locator": "IZ3:503-503"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "W2:417 reads 若見羊陀火忌中局，旺宮有暗痣，三殺如陷地加巨門七殺天機下局. The 旺宮 clause sits inside the malefic sequence and is set against 陷地: with Kình/Đà/Hỏa/Kỵ the chart is middle grade; (then) in a bright palace only a hidden mole; in a fallen place with Cự Môn/Thất Sát/Thiên Cơ a low grade. The parallel W2:428 (Hữu Bật: moles arise when struck by malefics) and IZ3:503 (左右昌曲逢羊陀當生暗痣) support that the mole is malefic-conditioned. The public text instead states 'Ở cung Vượng thì có nốt ruồi kín' as a standalone condition (and the fact 'Cung Vượng, có nốt ruồi kín'), generalising it to any bright palace and dropping the malefic condition. A source-faithful revision should either attach the mole to the malefic clause ('gặp Kình, Đà, Hỏa, Kỵ ... ở cung Vượng thì có nốt ruồi kín') or state that the line's punctuation leaves the condition open.",
+          "locator": "W2:417-417; sections[3].paragraphs[2]; facts.themes[5]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "In the same line, 三殺如陷地 is rendered 'Ba sát tinh ở đất hãm', assigning the 陷 to the malefics. Given the 旺宮 / 陷地 contrast, the more likely subject is Tả Phù's own palace (Tả Phù in a fallen place meeting the three malefics plus Cự/Sát/Cơ). The text presents one reading as settled without noting the ambiguity. The revision should render it neutrally (e.g. 'gặp ba sát tinh mà ở đất hãm, lại thêm Cự Môn, Thất Sát, Thiên Cơ') or record both readings.",
+          "locator": "W2:417-417; sections[2].paragraphs[0]; facts.themes[4]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Otherwise checked and kept: 守身命 for blessing all palaces, 三合沖照 for great rank, 再加右弼同垣, 旺地封贈, 在命宮遷移 with 三方次之, the 夾命 example, the trine exception to 庶出, 三星在命 for Khôi/Việt. Sex-conditioned verses (W2:418-423, 女命…) are scoped out and not generalised.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are kept at source strength: 雖富貴不久 and 中局, 下局, 離宗庶出, 遭刑盜, two marriages / two wives, 惡賤遭鉗髡, 遭傷作盜賊, 失君為無用 and 無爵更無名. Favourable readings (文武大貴, 富貴不小, 極品之尊, 福壽全美) are not amplified.",
+          "locator": "sections[1]-sections[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'người tu hành thì thanh nhàn, nhờ vậy mà ôn hòa, trầm trọng, hiền và sáng suốt (溫重賢曉)' follows the literal 所以 of a garbled Q&A line; the causal link is the text's, but it reads oddly and could be flagged as a literal rendering.",
+          "locator": "IZQA_AST:3-3; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both bundle disputes (dipper 北斗 on the corrupt W2:83 line vs 南北斗; birth months in the 夾命 note) are shown neutrally with 'Chưa có phán quyết'; gaps on brightness table, placement rule, joint song and the Tả Phù / Tả Phụ naming are acknowledged. The W2:417 punctuation ambiguity is the one gap not acknowledged (see conditional_applicability).",
+          "locator": "sections[4]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Kin, marriage and punishment readings are framed as views of the old books, not assertions about a person; no medical, mortality or fertility certainty; no stale release or review statement.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributions (phần hỏi đáp, phần mô tả sao, bài ca chung, lời chú, bảng đời Minh / bản đời Minh do AI chép) match the witnesses; 'Lục cát' is marked as Vietnamese practice not in the witnesses. No rights, review, approval or authentication status appears in the public text; Han quotations are short tokens.",
+          "locator": "sections[0]; sections[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the six public sections and the fact labels against W2:416-417, W2:83, W2:85, IZQA_AST:3 and 8-11, W1_K:141-143, IZ3:498-505 and 539, W1_E:167-176, IZ1F:7 and W1_D:24, including each condition (守身命, 三合沖照, 右弼同垣, 旺地/旺宮, 陷地, Mệnh/Thiên Di versus 三方, absence of a main star with the trine exception, 三星在命) and the sex-conditioned verses, which are correctly scoped out. Polarity, attribution and disputes are sound and no rights, review or authentication status is stated. The record is rejected on conditional applicability in the W2:417 malefic sequence: 'Ở cung Vượng thì có nốt ruồi kín' is presented as a standalone bright-palace condition although the source places it inside the Kình/Đà/Hỏa/Kỵ clause (contrasted with 陷地), and '三殺如陷地' is rendered as the malefics being fallen, settling an ambiguous subject without notice. A revision should attach the mole to the malefic condition (or state the ambiguity) and render the 陷地 clause neutrally; the LOW observations are optional.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle ta_phu digest 3cc8359e660f from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

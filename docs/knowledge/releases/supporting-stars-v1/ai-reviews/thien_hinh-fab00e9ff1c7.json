@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "fab00e9ff1c76ff36773cf9d4202cb38b2b6532a6e2b6ba7c6f5723b458c1e58",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:29:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable paragraph opens with 'Sách ghi' and then joins the prose clause 入廟則吉 (Q-HINH L3) with the song clause 昌曲吉星來湊合，定然獻策到王庭 (Q-HINH L5) in one sentence; both are supported, but the second is from the song, not the Hy Di prose.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Theme label 'Nhập miếu gặp Xương Khúc, cát tinh: hiến kế, quyền võ' folds the military-command reading, which the song conditions on 寅/酉/戌/卯 plus 文星 (Q-HINH L6), into the 入廟 + 昌曲 condition (L5). The prose keeps the two conditions separate, so this is a label simplification only.",
+          "locator": "facts.themes[1].labelVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse reading 不為僧道定主孤刑，不夭則貧。父母兄弟不得全 (L3) and 天哭二星皆同到，終是難逃有疾人 (L7) are rendered at source strength; the period clause 二限逢之主出家，官事牢獄失財 is stated in full in the conditions paragraph rather than silently omitted.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The first limitation says the content rests only on the Qing Q&A and song, while the disputes section and two further limitations also draw on the Tân Biên observation notes (T1-OBS L3). These uses are only to report differences and omissions, so it is not misleading, but 'chỉ dựa vào' could say 'phần ý nghĩa chỉ dựa vào'.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked every sentence of the six public sections and the two facts themes against the retained Qing text Q-HINH L1-7 and the Tân Biên observation note T1-OBS L1-7. The Hy Di prose (孤刑, 不夭則貧, kin not intact, 入廟則吉) and each song line (天喜神 epithet, 昌曲 → 獻策到王庭, 寅酉戌卯 自光明 + 文星 → 掌握邊疆百萬兵, 為僧為道是孤身, 天哭 → 有疾人) are rendered faithfully with their conditions; the period clause 二限逢之 is given at source strength and marked as out of scope; the undecoded 三不子兮 is left uninterpreted; the Tân Biên Thân/Tuất difference, its Hỏa element and its unretained military/medical/adverse clauses are disclosed neutrally without being presented as readings. No rights, review or authentication status appears in public text, and the health wording carries a non-diagnostic disclaimer. Only LOW observations; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hinh digest fab00e9ff1c7 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

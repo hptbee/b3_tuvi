@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phi_liem",
+  "reviewedDigest": "637fef05f215de7a20b4ba7f1ca207c701524007696adfe559e72a2eff6607a6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:58:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"thuộc Hỏa, chủ cô (孤)\" matches Q-phi_liem:106 (飛廉屬火主孤). Identity with the Lộc Tồn-ring star is supported by LR2-BAC:11 and M-ZH:85; the 蜚廉/飛廉 distinction by M-ALIASES:14-15,21-22.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"chủ cô\" is kept verbatim with the Han glyph and glossed as cô độc. 孤 can classically also carry an orphaned/bereft sense; the content does not deny it and declines to amplify, which is acceptable, but the gloss \"cô độc\" should not be read as the only sense.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"phân biệt với 蜚廉 của nguồn tên hiện đại\" is opaque to a public reader; say plainly that a different glyph 蜚廉 also romanised Phi Liêm is a different star. \"vòng Bác Sĩ\" is a conventional name not in the cited Tân Biên lines (only via the iztro mapping M-ZH:79).",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The content does not acknowledge that other Tân Biên material on Phi Liêm (if any) was not examined; see unsupported_assertions.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public sentence \"Tân Biên chỉ ghi cách an Phi Liêm theo thứ tự trong vòng sao an từ Lộc Tồn\" is an absolute claim about the whole of Tân Biên, but the only Tân Biên evidence in the bundle is the section 8.4 placement passage (LR-BAC:1-12). Nothing in the bundle shows that Tân Biên has no meaning entry for Phi Liêm; Tân Biên has a section-3 catalogue of supporting-star meanings (cf. entries 3.39, 3.41, 3.45 in sibling records), and Vietnamese practice commonly gives meanings for the Bác Sĩ-ring stars, so the statement is unsupported and may be false, which would also conceal existing source material. A source-faithful revision should limit the claim to the cited passage (e.g. \"Đoạn Tân Biên được dẫn ở đây chỉ ghi cách an ...\") or verify and cite Tân Biên's star catalogue and, if an entry exists, present or acknowledge it.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to the Toàn Thư transcription (family QING_QUANSHU) correctly; no rights, authentication, review or release status in public text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block against Q-phi_liem:106 (飛廉屬火主孤), the Tân Biên placement passage LR2-BAC:1-12 and the iztro name mappings. Element Hỏa and chủ cô are faithful, polarity is kept unfavourable, the 蜚廉 exclusion and ring identity are supported, and no rights/review status appears publicly. However the conditions paragraph asserts that Tân Biên only records how to place Phi Liêm, a claim about the whole book that the single cited placement passage cannot support and that may conceal an existing Tân Biên meaning entry. Rejected on unsupported_assertions; restrict the sentence to the cited passage or verify the Tân Biên star catalogue.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle phi_liem digest 637fef05f215 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

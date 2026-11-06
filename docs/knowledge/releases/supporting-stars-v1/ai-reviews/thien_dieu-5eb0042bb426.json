@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_dieu",
+  "reviewedDigest": "5eb0042bb426d65a12207a3c2823f5842316e6b2e1fe42c078089af0602170cb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:03:17Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Every meaning sentence maps to Q-YAO lines 3-6 and 8-10 (守身命/心性陰毒/多疑恐/善顏色/風流多婢/主淫; 入廟旺主富貴多奴; 居亥有學識; 會惡星破家敗產因色犯刑; 加紅鸞愈淫; 加刑刃主夭; the three poem couplets). The month-rule correspondence matches T1-MONTH 20-22 and MONTH-HINH-YAO 2540. Short Han tokens are quoted, not long passages.",
+          "locator": "sections[1..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph says the 臨限 'marry without matchmaker' clause 'không trình bày ở đây' while in the same sentence it summarises that clause. The intent (not deployed as a natal reading) is clear, but the wording is self-contradictory; a later revision could say 'không dùng làm lời luận lá số gốc'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions kept exactly: 守身命 (thân/mệnh), 入廟旺 (miếu/vượng), 居亥, 會惡星, 加紅鸞, 加刑刃, 與敗星同, 生旺地, and the poem's 戌卯酉 + unresolved 雙魚. The poem's no-disaster clause is explicitly bound to the poem's positions. No sex, palace or brightness condition is invented; 雙魚 is not mapped to a branch."
+        },
+        {
+          "severity": "LOW",
+          "text": "Source line 5-6 reads 或紫微吉星加，剛柔相濟，主風騷; the content renders it 'cương nhu tương tế nhưng vẫn chủ phong tao'. 'nhưng vẫn' adds a contrastive nuance not literally present, though it does not change the condition or polarity.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are preserved at source strength, including 陰毒, 主淫, 破家敗產, 因色犯刑, 加刑刃主夭 (rendered 'chủ yểu'), the 敗星 hardship/exile couplet, and 六合重逢少年夭折 which is kept and recorded with its unresolved condition rather than hidden (OD-INTERP-02). Favourable readings (富貴多奴, 學識, 位登極品) are not amplified."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "不曾安跡在客中 is rendered 'không yên chỗ, sống nơi đất khách'; acceptable. 度春秋 as 'suốt đời' is a reasonable idiomatic rendering. Classical terms (miếu, vượng, phong tao, luyến sắc tham hoa) are kept.",
+          "locator": "sections[1..2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unresolved 六合重逢, 雙魚, 善顏色 and 帚兇 are stated neutrally without guessed meanings; the Riêu/Diêu correspondence is limited to the month rule and naming profile and not claimed for all schools; the absence of a full Tân Biên meaning passage and of an element is acknowledged; Thiên Y is kept distinct."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No statement beyond the sources; the 夭 readings are presented as classical statements with an explicit note that they are not certain predictions for a person, and the 少年夭折 clause is not used for prediction. No stale or false release/review statement."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the 希夷先生 question-and-answer text and to Tân Biên is correct. Public text contains no rights status, review/approval status or authentication claim; the limitations are genuine source-scope limits."
+        }
+      ]
+    }
+  },
+  "summary": "Checked each of the six public sections line by line against Q-YAO 1-10, T1-MONTH 17-22, MONTH-HINH-YAO 2538-2540 and the modern name lists. Every favourable and unfavourable sentence corresponds to a specific source clause with its condition (thân/mệnh, miếu/vượng, Hợi, ác tinh, bại tinh, Hồng Loan, Hình/Nhận, the poem's Tuất/Mão/Dậu and unresolved 雙魚, sinh vượng). Adverse readings including 主夭 and 少年夭折 are preserved at source strength without certain prediction; unresolved tokens are disclosed neutrally; no rights or review status appears in public text. Only low-severity wording observations (self-contradictory 'không trình bày' on the 臨限 clause; added 'nhưng vẫn'). Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_dieu digest 5eb0042bb426 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

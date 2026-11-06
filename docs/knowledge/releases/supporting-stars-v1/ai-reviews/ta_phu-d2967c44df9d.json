@@ -1,0 +1,111 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "d2967c44df9d2242a48d40833c85e8cbf889ab6f0fde3ab9fcea40624886a427",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:29:11Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes section gives the Qing months as \"tháng tư, tháng bảy, tháng mười một\", but the Qing string 四七十一月 has ambiguous punctuation. The companion Hữu Bật record says so; this one asserts a single parse.",
+          "locator": "sections[4].paragraphs[0]; IZ3:499-499"
+        },
+        {
+          "severity": "INFO",
+          "text": "The other statements match W2:417, IZQA_AST:3, IZQA_AST:8-11, IZ3:498-505, W1_E:167-176, IZ1F:7 and W1_D:24. The literal rendering of 所以溫重賢曉 and the ambiguity notes on 旺宮有暗痣 and 三殺如陷地 are accurate."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The text renders 左右同宮披羅衣紫 as \"Tả, Hữu đồng cung thì mặc áo tía, lụa là, tức quan cao\", noting only that the commentary lists Mệnh palaces and birth months. It does not say that the commentary restricts the reading to the Mệnh at those positions and months and excludes the trine (三方勿論), so the reading reads as applying to any shared palace. The companion Hữu Bật text states the restriction explicitly (\"không phải cứ hai sao cùng một cung là đủ\"). A revision should keep that restriction.",
+          "locator": "sections[3].paragraphs[1]; IZ3:501-501; W1_E:170-170"
+        },
+        {
+          "severity": "LOW",
+          "text": "The palace paragraph says \"Đơn thủ Mệnh mà Thân, Mệnh không có chính tinh thì ly tông\", dropping 照 (aspecting), although the unfavourable section keeps \"đơn thủ hay chiếu\".",
+          "locator": "sections[3].paragraphs[2]; IZ3:502-502"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The adverse men's-chart verse is silently omitted: 羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭 (if not crippled, then short-lived). It must be acknowledged, or rendered as a traditional statement without certain mortality prediction (OD-INTERP-02).",
+          "locator": "W2:418-420"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The adverse women's-chart verse is silently omitted: 火陀相會不為良，七殺破軍壽不長，只可偏房方富足 (longevity, and only as a secondary wife).",
+          "locator": "W2:421-423"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The adverse period verse is silently omitted: 左輔之星入限來，不宜殺湊主悲哀，火鈴空劫來相湊，財破人亡事事哀.",
+          "locator": "W2:424-426"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural, well-toned Vietnamese, with the Tả Phù/Tả Phụ naming explained clearly."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The limitations section does not acknowledge that men's-chart, women's-chart and period verses for Tả Phụ exist and are not presented. A revision must add that acknowledgement, or render them at source strength without certain prediction.",
+          "locator": "sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 財官兼夾拱 clause is stated flatly (\"Ở, giáp hay chiếu Tài Bạch, Quan Lộc\"). It does not note that the Ming copy reads 財宮 (Tài only), or that the cited lines do not say which palace 夾拱 refers to; the companion Hữu Bật text notes both points.",
+          "locator": "sections[3].paragraphs[2]; IZ3:504-504; W1_E:175-175"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"Chưa có phán quyết.\" reads as internal adjudication-status wording; a neutral \"Các nguồn không thống nhất\" is preferable.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval, release or authentication status appears. The corrupt W2:83 line is honestly described, and the Ming AI copy is described as what it is."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current Tả Phù text against W2:416-417, W2:83, W2:85, IZQA_AST:3, IZQA_AST:8-11, IZ3:498-505, IZ3:539, W1_E:167-176, IZ1F:7, W1_D:24 and W1_K:141-143, and the excluded-scope lines W2:418-426. Most readings are faithful: the Q&A middle-grade reading, the W2 middle and low patterns with honest ambiguity notes, concubine-born, the punishment and robbery lines, and the joint-song lines. There is no rights or review-state language. The record is rejected for two reasons. First, the adverse men's-chart verse (W2:418-420, 若不傷殘終是夭), women's-chart verse (W2:421-423, 壽不長, 只可偏房) and period verse (W2:424-426, 財破人亡) are omitted with no acknowledgement that they exist and are not presented (OD-INTERP-02). Second, 左右同宮披羅衣紫 is stated without the commentary's restriction to the listed Mệnh positions and months and 三方勿論, which widens a conditional reading. Minor: the Qing month parse, the 財宮 variant and process-sounding wording.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle ta_phu digest d2967c44df9d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

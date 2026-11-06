@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kinh_duong",
+  "reviewedDigest": "8788b19dc20ef825a3941b491a6d5d1347192d12ce2d8f087688d01b3429f31e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:16:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview says that when in Miếu and with auspicious stars the star 'can bring authority'. W2 L453 (入廟權貴) and WS1X L32 (入庙…主权贵) state authority for 入廟 without an auspicious-star condition; only the IZ3 L468 / W1_E L127 note to 富貴聲揚 adds 加吉. The favourable section renders this correctly; the overview compresses it into a narrower condition. Suggest aligning the overview with the favourable section.",
+          "locator": "sections[0].paragraphs[0]; W2:453-453; WS1X:32-32; IZ3:468-468"
+        },
+        {
+          "severity": "LOW",
+          "text": "For 羊火同宮 the text says the note does not make clear whether Thìn/Tuất refers to birth year or Mệnh palace. IZ3 L469 reads 辰戍人佳 (natives), while the Ming W1_E L128 omits 人. The Qing wording points to natives; the text could say so while noting the Ming variant.",
+          "locator": "sections[3].paragraphs[2]; IZ3:469-469; W1_E:128-128"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked against cited lines: element Kim vs Hỏa Kim (W2 L88, L453; WS1X L36), Bắc đẩu, hóa khí Hình, Tứ sát gloss (IZ3 L252, W1_D L23), 三夾 (IZ3 L539), personality (WS1X L32, W2 L453), Mão/Dậu crippling and 目眇 (W2 L453), Tý/Ngọ/Mão/Dậu ranking and 吉多勿論 (IZ3 L471, W1_E L132), 財官格 (W2 L454), dreaded palaces (WS1X L36), Tật Ách eye reading (IZ1F L17), Liêm/Hỏa/Cự/Kỵ clause with 不善終 (W2 L453), Hỏa/Kỵ/Kiếp/Không clash (WS1X L32), Tử Vi cư Ngọ note (W1_D L18), hunchback (IZ3 L470), Tứ sát with auspicious/malefic (IZ3 L473). No invented statement and no long verbatim copying found.",
+          "locator": "sections[0]-sections[4]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Branch, brightness and co-star conditions are kept: Mão/Dậu for crippling, 陷地同宮 for the Liêm/Hỏa/Cự/Kỵ clause, Tứ mộ natives for 財官格, the Tật Ách operand ambiguity (羊陀) and the hunchback operand ambiguity are both stated explicitly. The Kỵ referent ambiguity (Hóa Kỵ vs Đà La) is flagged rather than resolved.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Adverse women's-chart readings are omitted without any statement that they exist. W2 L453, which is the main cited line for this record, ends with 女命入廟權貴，陷地傷夫克子，孤刑破相淫蕩 (fallen: harms husband and children, solitary, disfigured, licentious). WS1X L32 adds 女人…杀耗冲破多主刑克下局, and the W2 L460-461 women's verse ends 不夭終須浪滾濤. These are natal readings about kin, morality and longevity, the categories OD-INTERP-02 says must never be hidden. The public text keeps the gender-neutral parts of W2 L453 and drops its final women's clause. claims.excludedScopes lists them as gender_verse, but Giới hạn names only the stem-variant exclusion, so a reader cannot tell that adverse women-specific readings exist. Scoping them out is acceptable only if disclosed. Revision: either render the women's lines at source strength with their conditions (入廟 vs 陷地; 殺耗冲破), as sibling records do, or add a Giới hạn sentence saying the sources also contain separate readings for women's charts, including unfavourable ones about spouse, children and conduct, which are not covered here.",
+          "locator": "W2:453-453; WS1X:32-32; W2:460-461; sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Men's-chart verse W2 L456-459 (favourable 福壽長 and 富倉箱, adverse 定然夭絕在途中) and period verses (W2 L462-465 二限 incl. 一疾夢黃泉 and 克子刑妻; IZ3 L474-479; WS1X L36 二限更遇此) are also excluded silently. Leaving temporal 限 readings out of a general star record is legitimate scoping under the current roadmap, but the same disclosure sentence should mention that verses for men's charts and for period (hạn) readings exist and are not covered.",
+          "locator": "W2:456-459; W2:462-465; IZ3:474-479; WS1X:36-36"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Ở Mão, Dậu sao gây họa rất nặng' renders WS1X L32 居卯酉作祸兴殃，刑克极甚; 刑克 (harm and clash, including toward kin) is reduced to a generic 'gây họa'. Suggest 'hình khắc rất nặng'.",
+          "locator": "sections[2].paragraphs[0]; WS1X:32-32"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'lợi cho người sinh ở phương tây bắc, một bản ghi phương bắc' is repeated in two sections and reads awkwardly; 'một bản chép ghi phương bắc' would be clearer. Classical terms (hóa khí, nhập Miếu, Tứ sát, tứ mộ, 不善終, 加吉方論/加吉萬論) are kept appropriately.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The Giới hạn section presents itself as the list of what is left out (stem-variant clause, Lục sát term, abbreviated names) but omits the excluded women's-chart and period readings, so the gap acknowledgement is incomplete in a way that hides adverse content (see polarity finding). Add one sentence that states these readings exist and are not covered.",
+          "locator": "sections[5]; claims.excludedScopes (gender_verse, period_verse)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The four recorded disputes (element, 浮星/助星 label, Kình+Hỏa authority vs 下格, Qing vs Ming brightness) are all shown neutrally and left unresolved; the Ming table values (W1_E L126) are reported accurately, including the consequence that Tý/Dậu are not 陷 under it.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Injury, illness and early-death readings are framed as views of the old books, not diagnosis or prediction ('Đây là quan niệm của sách cổ, không phải lời tiên đoán'; limitations paragraph 1). No false or stale release/review statement. The statement that 'Lục sát' is Vietnamese practice is outside the witnesses but is a framing note, not a reading.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Point (b): the text says three times that a Ming reading 'hiện chỉ có ở dạng bản chép do AI đọc' (favourable section, conditions section, Giới hạn). This states the witness kind of specific variant readings (an AI transcription), which matters for weighing the 加吉方論 and brightness-table variants. It is a specific source limitation, not an authentication claim, not a rights statement and not a review or release status, and it does not duplicate or contradict the platform's canonical disclosure. It does not say the witness was or was not checked against its original image. PASS. Optional: drop 'hiện' and state it once to avoid time-bound phrasing and repetition.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[1]; sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights, review or approval status appears in the public text; Qing and Ming families are attributed to the readings they support.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current digest 8788b19dc20e against the 48 retained citations (W2 L88, L453-465; WS1X L32, L36, L48; IZ3 L252, L370, L467-479, L539; W1_E L126-144; W1_D L18, L23; IZ1F L17; palace-specific lines), plus claims, excludedScopes and the four disputes. The readings that are rendered are faithful and conditioned correctly, disputes are shown neutrally, and the AI-transcription remark is an acceptable specific source limitation, not an authentication or status claim. The record is rejected because the adverse women's-chart readings in W2 L453 (陷地傷夫克子，孤刑破相淫蕩), WS1X L32 and W2 L460-461 are omitted, and Giới hạn does not disclose them. W2 L453 is the main cited line, and the record keeps its gender-neutral clauses while dropping the women's one, which hides kin and morality readings contrary to OD-INTERP-02. A revision should render those lines at source strength or add a Giới hạn sentence disclosing that women's-chart, men's-chart and period (hạn) readings, including unfavourable ones, exist and are not covered.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kinh_duong digest 8788b19dc20e from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Third per-record editorial revisions of canonical supporting-star records (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions). Wording only, chained to REVISIONS-1.json and REVISIONS-2.json; claims, polarity, gaps and status are never patched; only locators already cited may be used. Append-only: frozen once on main. A revision is content, never a review decision: each revised record has a new contentDigest and stays withheld until reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "da_la.r3",
+      "starId": "da_la",
+      "base": {
+        "recordId": "supporting-stars-v1.da_la",
+        "contentDigest": "b0e86245e1af202df51e7bbc1f3a376e502f7c7929231f493cee798a643802c0",
+        "sourceRevision": "d636c13755c57d4a20e3fb35d77b521903da94b81b0c9d4ee87cad7c0c4bde36",
+        "editorialVersion": "supporting-stars-v1.editorial.2+da_la.r1+da_la.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+da_la.r1+da_la.r2+da_la.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/da_la-b0e86245e1af.json",
+        "reviewedDigest": "b0e86245e1af202df51e7bbc1f3a376e502f7c7929231f493cee798a643802c0",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Đà La là sát tinh thuộc nhóm Tứ sát; cùng Kình Dương, sao được kể trong các thế giáp xấu. Bảng sao ghi hành Kim, thuộc Bắc đẩu, hóa khí thành Kỵ; phần mô tả riêng và lời Ngọc Thiềm tiên sinh (玉蟾先生) trong đoạn tổng luận chung về Kình, Đà lại ghi hành Hỏa Kim. Lời Ngọc Thiềm tiên sinh ghi Kình hóa khí là Hình, Đà hóa khí là Kỵ (陀化氣曰忌), và xem Đà La, như Kình Dương, là tai ương trong số mệnh, hung thần của mọi cung. Khi Đà La thủ Thân, Mệnh, sách mô tả tính khí cứng cỏi, lòng dạ không ngay, đời sống chợt thành chợt bại, phiêu bạt; ở Miếu thì người theo nghiệp võ phát đột ngột, thăng tiến cao. Các bản dẫn không ghi rõ một chức chủ quản cho sao này; lời Ngọc Thiềm tiên sinh chỉ có cụm “tại Đẩu ty tấu” (在斗司奏), có thể đọc là một chức phận nhưng nghĩa chưa rõ. Các bản dẫn cũng không có một bảng độ sáng thống nhất cho sao này.",
+        "favourableVi": "Theo lời Hy Di tiên sinh, người tuổi Thìn, Tuất, Sửu, Mùi được phúc; Đà La ở Miếu, xét theo của cải và chức vị, thì người theo văn không bền, còn người theo võ phát đột ngột và thăng tiến cao. Một bản chép khác ghi hai điều riêng: người sinh phương tây bắc thì được phúc; người tuổi tứ mộ (Thìn, Tuất, Sửu, Mùi) lại có Đà ở cung tứ mộ, gặp nhiều cát tinh thì cũng được phúc. Bản này cũng ghi Đà La ở Thìn, Tuất, Sửu, Mùi là nhập Miếu, có lợi cho người tuổi Thìn, Tuất, Sửu, Mùi. Ngay sau câu về đất hãm gặp Cự, Sát, bản chép ấy ghi với tăng, đạo thì thuận lợi (僧道吉利); dòng chép không nói rõ câu này có gắn với điều kiện đất hãm ấy hay không. Tứ sát gặp cát tinh thì sách cổ cho là chủ giàu.",
+        "unfavourableVi": "Theo lời Ngọc Thiềm tiên sinh trong đoạn tổng luận của sách cổ, Đà La là tai ương và hung thần ở mọi cung. Lời Hy Di tiên sinh ghi rằng khi Đà La thủ Thân, Mệnh thì lòng dạ và hành vi không ngay thẳng, nước mắt thầm rơi dai dẳng; tính cứng, dữ, oai mãnh; làm việc tiến lui do dự; chợt thành chợt bại, phiêu bạt không định. Một bản chép khác mở đầu phần mô tả bằng chữ “nhập Miếu” (入廟) rồi kể: thân hình to, thô chắc, tính cương cường, diện mạo có tì vết (phá tướng), khí ngạo; chợt phát chợt phá, không giữ được tổ nghiệp, phiêu bạt, không ở nơi sinh ra; làm việc hay hối hận, có đầu không có cuối. Không rõ điều kiện nhập Miếu bao trùm đến đâu trong đoạn mô tả này. Ở Tị, Hợi, Dần, Thân thì nếu không yểu chiết cũng gặp hình thương. Lời chú ở cùng chỗ ghi thêm rằng sao ở các cung này chủ người sinh ra có phá tướng. Đây là quan niệm của sách cổ, không phải lời tiên đoán.",
+        "conditionsVi": [
+          "Các điều kiện dưới đây là nhận định theo bối cảnh của sách cổ, còn tùy toàn bộ lá số.",
+          "Về cung và vị trí: Đà La ở Tật Ách chủ bệnh kín kéo dài. Câu phú ghi Kình, Đà thủ Tật Ách (羊陀守疾厄) thì mắt mờ, mù lòa; câu này liệt kê hai sao mà không nói rõ phải có đủ cả hai hay chỉ cần một. Đà thủ Mệnh không có chính tinh thì cô độc, bỏ tổ, ở rể nhà khác, mang hai họ, sống bằng tay nghề khéo. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Ở Tị, Hợi, Dần, Thân thì chủ hình thương và chủ người sinh ra có phá tướng, song lời chú ghi nhiều người rời tổ lập nghiệp nơi khác lại khá. Bảng độ sáng đời Thanh ghi Đà La Miếu ở Thìn, Tuất, Sửu, Mùi và hãm ở Dần, Thân, Tị, Hợi.",
+          "Về sao đi cùng: lời Hy Di tiên sinh ghi cùng độ với Tham Lang thì vì tửu sắc mà thành bệnh lao (因酒色以成痨); lời Ngọc Thiềm tiên sinh cũng ghi Kỵ hợp Tham Lang thì vì hoa tửu mà quên thân (忌貪狼合因花酒以忘身). Cùng Hỏa Tinh, Linh Tinh thì ghẻ lở, dịch bệnh nhưng không đến chết. Một bản chép ghi ở đất hãm gặp Cự, Sát (逢巨殺) thì tất hại vợ, khắc con, trái với lục thân, tàn tật mang bệnh; câu hại vợ này nói theo mệnh nam. Cụm 逢巨殺 có thể đọc là gặp Cự Môn hoặc sát tinh, gặp Cự Môn cùng sát tinh, hoặc gặp Cự Môn cùng Thất Sát; các dòng được dẫn không phân định. Lời Hy Di tiên sinh ghi ở thế hãm gặp sát tinh thì hình khắc, chuốc hung họa, phải mang hai họ mà sống. Phần mô tả riêng, tức bản chép có câu Cự, Sát ở trên, ghi gặp Thái Dương, Thái Âm (會日月忌宿; cách đọc chữ 忌宿 trong cụm này chưa rõ) thì nam khắc vợ, nữ khắc chồng, thêm Kỵ thì mắt cũng tổn (加忌且損目). Lời Ngọc Thiềm tiên sinh ghi gặp Nhật, Nguyệt thì nữ khắc chồng, nam khắc vợ; Kỵ cùng Nhật, Nguyệt thì hại người thân, tổn mắt (忌同日月則傷親損目); Kỵ cùng sát tinh và Ám đồng độ thì chuốc lăng nhục và sinh bệnh kín (忌與殺暗同度招凌辱而生暗疾). Trong lời ấy chữ Kỵ (忌) đứng sau câu ghi Đà hóa khí là Kỵ, nên có thể hiểu là chỉ Đà La, song cũng có thể đọc là “kỵ, sợ”; dòng chép không giải thích chữ Ám chỉ sao nào. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín; lời Ngọc Thiềm tiên sinh đặt câu này sau cụm 忌三合臨身命 (Kỵ ở tam hợp chiếu Thân, Mệnh) và ghi thêm nốt ruồi ở mắt. Câu phú ghi Kình, Đà, Linh, Hỏa thủ Thân, Mệnh (羊陀鈴火守身命) thì lưng gù; câu này liệt kê cả nhóm mà không nói rõ phải đủ bốn sao hay chỉ cần một. Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+        ],
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về bệnh tật, thương tật, yểu chiết hay hôn nhân chỉ là quan niệm của sách cổ.",
+          "Các dòng đời Thanh được dẫn không có quy tắc an Đà La; quy tắc đời Minh chỉ có bản chép của AI.",
+          "Bảng độ sáng đời Minh chỉ có trong một bản chép của AI; chữ ở mục Tý trong bảng ấy chưa chắc chắn, và bảng chép không có mục nào cho Tị.",
+          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: một bản chép ghi nữ mệnh có Đà La thì trong độc ngoài hư, lấn chồng khắc con, lục thân bất hòa, lại không biết liêm sỉ; lời Hy Di tiên sinh, ngay sau mệnh đề ở thế hãm gặp sát tinh, ghi nữ nhân thì hình khắc, hạ tiện. Các bài quyết riêng cho nam mệnh, nữ mệnh, cho hạn, một cách cục giáp và các mục luận riêng theo từng cung cũng không được trình bày ở các phần trên; nội dung chính của chúng được nêu ở các đoạn dưới đây. Các câu về Tật Ách và các cung kỵ nêu ở phần điều kiện lấy từ những đoạn khác.",
+          "Trong lời Ngọc Thiềm tiên sinh, các câu nói về Hình (tức Kình Dương) như Hình cùng Đào Hoa, Hình cùng Ám, Quyền và Hình hợp Sát không thuộc về Đà La nên không được đưa vào đây. Câu cùng Hỏa, Linh làm bạn hung thì chỉ hợp tăng, đạo (與火鈴為凶伴只宜僧道) không nói rõ chủ ngữ là Kình, Đà hay cả hai, nên cũng không được trình bày ở trên.",
+          "Bài quyết Đà La vào nam mệnh (陀羅入男命吉兇訣), chỉ dành cho lá số nam, có một câu cát: Đà La ở Mệnh, lại ở tứ mộ (更喜人生四墓中), được Tử Vi, Văn Xương, Thiên Phủ hợp thì tài lộc dồi dào, danh vang xa. Bài ấy cũng có một câu hung: Đà La ở đất hãm thì chẳng đáng nghe, khẩu thiệt quan phi suốt đời, của tán người lìa, cô độc, làm gì cũng không như ý (陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心). Bài quyết Đà La vào nữ mệnh (陀羅入女命吉兇訣), chỉ dành cho lá số nữ, ghi nữ mệnh gặp Đà La mà có cát tinh thêm vào thì dung nhan dâm đãng (遇吉加臨淫蕩容); hung sát ở tam phương chiếu phá thì phải phòng phân ly với chủ nhân ông (兇殺三方相照破，須防相別主人翁).",
+          "Về vận hạn, chỉ áp dụng cho hạn hoặc lưu niên: bài quyết Đà La nhập hạn (陀羅入限吉兇訣) ghi hạn gặp Đà La thì nhiều việc, phải nhẫn nại, khiêm hòa; nếu không có cát tinh cùng hội thì như một giấc mộng Nam Kha (須教一夢入南柯). Bài ấy ghi tiếp: Đà, Dương giáp Thân, giáp Mệnh, Hỏa, Linh, Không, Kiếp lại đến làm hại, Thiên Lộc không gặp đất sinh vượng thì hình vợ khắc con, chẳng tốt (刑妻克子不為良). Câu phú ghi Kình, Đà, Linh gặp ở lưu niên thì mặt có sẹo, vết (羊陀流年鈴破面字斑痕); lời Ngọc Thiềm tiên sinh ghi Tham, Hao ở lưu niên thì mặt có vết thích, hai hạn lại gặp như thế thì tai hại sinh ra bất thường (二限更遇此，災害不時而生). Cách cục Kình, Đà giáp Kỵ là bại cục (羊陀夾忌為敗局), ví như Mệnh ở Thân có Kỵ, Kình ở Dậu, Đà ở Mùi giáp lại, thì Mệnh và năm vận hung, cô, bần, hình khắc (命歲兇孤貧刑克); nếu chỉ có Lộc Tồn thủ mà không có cát tinh cùng cung thì cũng có tai ương. Đây là lời của sách cổ, không phải lời tiên đoán.",
+          "Một bản chép còn có các mục luận Đà La theo từng cung, không được trình bày ở trên. Trong đó có những câu hung nặng. Về hôn nhân: Kình, Đà nhập Miếu thêm cát tinh thì lấy muộn để tránh hình khắc hoặc lâu bền; ở đất hãm thì khắc sớm, thêm Nhật, Nguyệt, Cự, Cơ, Hỏa, Linh, Vũ, Sát thì chủ sinh ly (陷地早克，加日月巨機火鈴武殺，主生離). Về con cái: Kình, Đà ở cung hãm thì cô đơn, có cát tinh miếu vượng thì có một người, cung đối có nhiều cát tinh không bị sát xung thì cũng có ba bốn người, gặp Hao, Sát, Kỵ ở bản cung thì tuyệt tự (見耗殺忌，在本宮絕嗣). Một mục khác ghi Đà La thì tuổi nhỏ gặp tai, mài mòn môi răng đầu mặt, có thương phá mới kéo dài tuổi thọ (陀羅幼年災，磨唇齒頭面，有傷破方可延壽). Các mục còn lại nói về cầu tài vất vả, ra ngoài gặp quý nhân hoặc chuốc thị phi, người dưới thiếu sức và oán chủ, chức vị bình thường hoặc chỉ hư danh, rời tổ vất vả, có phúc lộc khi nhập Miếu, và tuổi nhỏ hình thương, rời tổ, mang hai họ. Đây là quan niệm của sách cổ, không phải lời tiên đoán về hôn nhân, con cái hay tuổi thọ của ai."
+        ]
+      },
+      "citationsUsed": [
+        "WS1X:36-36",
+        "WS1X:34-34",
+        "W2:467-467",
+        "W1_E:146-146",
+        "W2:470-472",
+        "W2:473-474",
+        "W2:475-477",
+        "IZ3:476-476",
+        "IZ3:477-477",
+        "W2:596-596",
+        "W2:628-628",
+        "W2:658-658",
+        "W2:683-683",
+        "W2:708-708",
+        "W2:733-733",
+        "W2:761-761",
+        "W2:785-785",
+        "W2:812-812",
+        "W2:842-842",
+        "IZ3:370-370"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM polarity: Nhật/Nguyệt sentence omits 忌同日月則傷親損目 and 招凌辱而生暗疾 and adds 'không nhắc đến Kỵ' (WS1X:36)",
+          "change": "Removed 'không nhắc đến Kỵ'; the conditions sentence now renders 玉蟾先生's 見日月女克夫而夫克婦, 忌同日月則傷親損目 and 忌與殺暗同度招凌辱而生暗疾 at source strength with Hán quotes, notes the line defines 陀化氣曰忌 and states the parse doubt (忌 as Đà or 'dreads'; 暗 unexplained)."
+        },
+        {
+          "finding": "MEDIUM gaps: limitation 3 gives a weak 'tên tắt' reason and does not say what the omitted summary clauses concern",
+          "change": "Deleted the 'tên tắt … không được ghi nhận riêng' clause; Đà clauses of WS1X:36 are now rendered (incl. 忌貪狼合因花酒以忘身, 忌三合臨身命 with moles); a new limitation names the remaining clauses as Hình (Kình) clauses and the ambiguous-subject 與火鈴為凶伴只宜僧道; period clauses 貪耗流年面上刺痕 / 二限更遇此災害不時而生 rendered in the period paragraph."
+        },
+        {
+          "finding": "Brief: men's/women's/period verses and palace entries (W2:470-477, IZ3:477, W2:596-842) only generically excluded",
+          "change": "Added limitation paragraphs rendering the men's verse (favourable and adverse 財散人離人孤獨…), the women's verse (淫蕩容, 須防相別主人翁), the period verse (一夢入南柯, 刑妻克子不為良), IZ3:477, and the palace entries with the most adverse quoted (主生離, 絕嗣, 有傷破方可延壽), each marked for its chart/period, with non-prediction sentences."
+        },
+        {
+          "finding": "LOW: 羊陀夾忌為敗局 (IZ3:476) only loosely covered",
+          "change": "Rendered in the period/formation limitation paragraph with its example and 命歲兇孤貧刑克."
+        },
+        {
+          "finding": "LOW: 'chữ ở các vị trí Tý, Tị … chưa đọc rõ' (W1_E:146 has no 巳 entry)",
+          "change": "Limitation 3 now says the Tý cell is uncertain and the table has no Tị entry."
+        },
+        {
+          "finding": "LOW: 'đoạn tổng luận' not attributed to 玉蟾先生 (WS1X:36)",
+          "change": "Overview and unfavourableVi name Ngọc Thiềm tiên sinh (玉蟾先生)."
+        },
+        {
+          "finding": "LOW: Hy Di vs W2 attribution ambiguity for 會日月忌宿",
+          "change": "Sentence now names 'Phần mô tả riêng, tức bản chép có câu Cự, Sát ở trên' (W2:467)."
+        },
+        {
+          "finding": "LOW: 僧道吉利 placed as unconditional",
+          "change": "favourableVi notes it follows the 陷地逢巨殺 clause and that the line does not say whether it is tied to it (W2:467)."
+        },
+        {
+          "finding": "LOW: 'dấu hiệu lao tổn' softens 因酒色以成痨",
+          "change": "Now 'vì tửu sắc mà thành bệnh lao (因酒色以成痨)', attributed to Hy Di (WS1X:34)."
+        },
+        {
+          "finding": "LOW: process wording 'Theo chú giải của phần biên soạn này (không có trong các dòng nguồn)'",
+          "change": "Deleted the editorial gloss sentence from the overview; replaced with 玉蟾先生's own 陀化氣曰忌."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "dia_khong.r3",
+      "starId": "dia_khong",
+      "base": {
+        "recordId": "supporting-stars-v1.dia_khong",
+        "contentDigest": "26d9d5752fc392e215e586b54e8ba631a5023364095aecb7661caf0f2c4c33d8",
+        "sourceRevision": "fd29aa85b24b4d518b2bb63647f91ca835921d9129d388d8196ba600a16ccf3f",
+        "editorialVersion": "supporting-stars-v1.editorial.2+dia_khong.r1+dia_khong.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+dia_khong.r1+dia_khong.r2+dia_khong.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_khong-26d9d5752fc3.json",
+        "reviewedDigest": "26d9d5752fc392e215e586b54e8ba631a5023364095aecb7661caf0f2c4c33d8",
+        "decision": "rejected"
+      },
+      "patch": {
+        "disputesVi": "Các nguồn ghi khác nhau ở ba điểm. Câu phú về Địa Không ở Mệnh có dị bản: bản đời Thanh ghi gặp Tứ sát ở Thân, Mệnh thì được che chở, chịu ơn, phúc tốt (受蔭承恩福可佳), trái với nhận định nhiều sát thì hèn kém trong chính mục này; bản đời Minh ở cùng chỗ ghi Văn Khúc ở Thân, Mệnh thì được che chở, thanh nhàn, phúc tốt. Câu mở đầu của bài phú ấy cũng khác chữ: bản đời Thanh nêu đích danh Địa Không cùng Văn Xương, Thiên Tướng, bản đời Minh chỉ nói chung về đất không (không hương) và văn tinh. Ngoài ra, các bản không thống nhất sao nào tạo nên hình ảnh cánh gãy giữa trời lúc sinh: một nguồn gán cho cả cặp Kiếp, Không, nguồn khác chỉ nêu Thiên Không (câu mang tên Thiên Không này chỉ được nhắc để cho thấy chỗ khác nhau, không dùng làm nghĩa của Địa Không). Không có phán quyết chọn bên.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về đường tu, hôn nhân hay tài sản của ai chỉ từ một sao.",
+          "Hành Hỏa chỉ được ghi cho tên Thiên Không trong câu Thiên Không, Địa Kiếp thuộc Hỏa; các nguồn chưa làm rõ Thiên Không và Địa Không có phải cùng một sao hay không, nên ở đây không ghi hành cho Địa Không và các đoạn mang tên Thiên Không cũng chưa được đưa vào.",
+          "Các câu bản đời Minh được dẫn chỉ có trong một bản chép duy nhất, là bản đọc do AI chép từ ảnh chụp sách.",
+          "Việc xếp vào Lục sát là thực hành Việt Nam, không phải thuật ngữ của các bản chép.",
+          "Sách cổ còn có những câu riêng cho vận hạn, chỉ áp dụng cho hạn, không được trình bày ở các phần trên. Đoạn mô tả chính của Địa Không kết thúc bằng câu: Thái Tuế, hai hạn gặp sao này mà có chính tinh thêm cát tinh thì bình an, rồi dẫn lời kinh rằng Hạng Vũ anh hùng, hạn đến Thiên Không mà mất nước (項羽英雄，限到天空而喪國); một bản chép đời Minh, bản đọc do AI, có câu tương tự, với lời chú là cả đại hạn và tiểu hạn đều gặp Thiên Không. Bài quyết Địa Không nhập hạn (地空入限吉兇訣), tuy câu thơ ghi tên Thiên Không, chép: hạn gặp sao này thì phá ruộng vườn, vợ con phải phòng tổn thương, tiền của không chỉ hao mất nhiều mà còn lo thọ mệnh về suối vàng (天空入限破田莊，妻子須防有損傷，財帛不惟多敗失，更憂壽命入泉鄉). Bài quyết Địa Kiếp, Địa Không cùng nhập hạn có một câu cát: Cực ở Mão, Dậu mà Kiếp, Không đến (極居卯酉劫空臨) thì làm tăng, làm đạo, phúc hưng thịnh, vui hưởng núi rừng, có pháp hiệu, phúc thọ song toàn đến tuổi già. Bài ấy cũng có một câu hung: Kiếp, Không ở hai hạn là rất trái ngang, phu tử (夫子) ở nước Trần cũng hết lương, Hạng Vũ anh hùng từng mất nước, Lục Châu gặp cảnh này mà gieo lầu chết (劫空二限最乖張…綠珠逢此墜樓亡). Một câu phú khác cũng ghi Kiếp, Không đến hạn thì Sở vương mất nước, Lục Châu mất (劫空臨限楚王喪國綠珠亡). Đây là lời của sách cổ, dùng điển tích, không phải lời tiên đoán về gia đình, tài sản hay tuổi thọ của ai."
+        ]
+      },
+      "citationsUsed": [
+        "W2:506-506",
+        "W2:510-511",
+        "W2:512-514",
+        "IZ3:533-533",
+        "W1_G:43-44",
+        "W2:509-509"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH polarity/gaps: period verses W2:506 tail, W2:510-511 (地空入限: 破田莊, 妻子須防有損傷, 更憂壽命入泉鄉), W2:512-514, IZ3:533, W1_G:43-44 silently omitted",
+          "change": "Added a fifth limitations paragraph stating these period-only verses exist and are not presented, rendering each at source strength with Hán quotes: W2:506 太歲二限…平安 and 項羽…喪國; W2:511 in full (noting the verse names 天空 under a 地空 heading); W2:513 favourable 卯酉 monk/longevity verse; W2:514 adverse 二限最乖張…綠珠逢此墜樓亡; IZ3:533; W1_G:43-44 with its 大小二限 note. Closed with a non-prediction sentence; no ắt/sẽ."
+        },
+        {
+          "finding": "LOW: 受蔭承恩福可佳 rendered dropping 承恩",
+          "change": "disputesVi now reads 'được che chở, chịu ơn, phúc tốt (受蔭承恩福可佳)' (W2:509)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "huu_bat.r3",
+      "starId": "huu_bat",
+      "base": {
+        "recordId": "supporting-stars-v1.huu_bat",
+        "contentDigest": "ee8e9c105c42306ccfa73823553b1cb136ba6c2ed2d46a74fa5f3c03872d2464",
+        "sourceRevision": "f5b92e19e8bf6eed4df675b433ca14c21d3862d9d7c342cdf725b9f69efbb2f6",
+        "editorialVersion": "supporting-stars-v1.editorial.2+huu_bat.r1+huu_bat.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+huu_bat.r1+huu_bat.r2+huu_bat.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/huu_bat-ee8e9c105c42.json",
+        "reviewedDigest": "ee8e9c105c42306ccfa73823553b1cb136ba6c2ed2d46a74fa5f3c03872d2464",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Hữu Bật là cát tinh, đi đôi với Tả Phù; sách cổ gọi là thiện tinh phò tá đế tinh. Trong thực hành Việt Nam sao thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn. Phần mô tả sao trong sách đời Thanh ghi Hữu Bật hành Thủy, thuộc cả Nam đẩu và Bắc đẩu; bảng đời Minh ghi chung hai sao Phụ, Bật hành Thổ, và bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi Bắc đẩu. Sách cổ cho Hữu Bật ban phúc ở các cung, đặc biệt tốt ở bốn cung tứ mộ; khi nhập Miếu thì người ngay thẳng, khoan dung, và thủ Thân, Mệnh thì thông thạo văn chương. Gặp sát tinh thì cát giảm: phần hỏi đáp luận là hạ cục, phần mô tả sao chỉ nói phúc mỏng.",
+        "unfavourableVi": "Theo phần hỏi đáp trong sách cổ, Hữu Bật bị Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ xung phá thì luận là cách thấp (hạ cục). Phần mô tả sao trong cùng sách ghi nhẹ hơn: cùng các sát tinh, hoặc bị Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung hợp, thì chỉ phúc mỏng, cũng không thành hung, nhưng có vết, nốt ruồi kín, hoặc thương tàn, mang tật. Sách chép Tả, Hữu đơn thủ hay chiếu cung Mệnh thì ly tông, là con dòng thứ (庶出) (lời chú: khi Thân, Mệnh không có chính tinh); Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp (遭刑盜). Bài ca chung của hai sao còn ghi: ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì tất có hai vợ; cùng Liêm Trinh thì hung ác, thấp hèn, chịu hình phạt gông cùm, cạo đầu (惡賤遭鉗髡); ở cùng Hình, Tù (刑囚) thì bị thương tổn, làm trộm cướp. Các dòng được dẫn không nói rõ Hình, Tù chỉ sao nào. Các dấu hiệu bệnh tật ở đây là quan niệm truyền thống.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về cung và vị trí: Hữu Bật ở bốn cung tứ mộ đặc biệt tốt. Hữu, Tả ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn. Sách đời Thanh chép Tả, Hữu ở Tài, Quan kiêm giáp, củng (財官兼夾拱) thì y lộc phong phú; bản đời Minh chép là 財宮 (chỉ cung Tài). Câu này có thể hiểu là sao ở, giáp hay chiếu Tài Bạch, Quan Lộc, nhưng các dòng được dẫn không nói rõ giáp, củng là đối với cung nào. Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu. Tả, Hữu đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông; nếu tam phương hội Tử Vi, Thiên Tướng, Thiên Phủ thì tốt.",
+          "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ (臺輔). Câu “Tả, Hữu đồng cung thì mặc áo tía, quan cao” (左右同宮披羅衣紫) được lời chú giới hạn ở chính cung Mệnh, với những vị trí an Mệnh và tháng sinh được liệt kê, và không xét tam phương (三方勿論); không phải cứ hai sao cùng một cung là đủ. Bản đời Thanh ghi: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; rồi an Mệnh ở Sửu, ở Mão, Hợi với tháng tư, tháng sáu, tháng mười hai (cách ngắt câu trong bản này không rõ). Bản đời Minh ghi khác: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; an Mệnh ở Sửu, sinh tháng mười mấy (giữa chữ 十 và chữ 月 có một chữ không đọc được); an Mệnh ở Mùi, sinh tháng tư; an Mệnh ở Mão, Hợi, và dòng chú dừng ở đó. Gặp Tử Vi, Thiên Phủ thì phẩm vị cao nhất; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Hữu Bật cùng Thiên Tướng thì phúc đến, nhưng lời chú phân cung: ở Sửu, Mùi, Hợi thì không quý, dù quý cũng không lâu, mà chủ về giàu; ở Mão, Dậu là cung hãm thì ít được như ý. Bài ca chung cho rằng không gặp Tử Vi thì vô dụng, ở cung nhàn thì không tước không danh, và sao ưa ở cạnh Thái Dương, Thái Âm."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở bốn điểm. Về hành, phần mô tả sao đời Thanh và bài ca hỏi đáp ghi Thủy, còn bảng đời Minh ghi chung hai sao Phụ, Bật hành Thổ. Về mức độ khi gặp sát tinh, phần hỏi đáp cho là hạ cục, trong khi phần mô tả sao của cùng sách chỉ nói phúc mỏng, không thành hung. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi hai sao Phụ, Bật thuộc Bắc đẩu, khác với phần mô tả sao của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi chuỗi 四七十一月, cách ngắt không rõ (có thể đọc là tháng tư, tháng bảy, tháng mười một), còn bản đời Minh ghi tháng chín, tháng mười một. Các nguồn không thống nhất ở những điểm này.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về bệnh tật, dòng thứ hay hôn nhân là quan niệm của sách cổ.",
+          "Các bản được dẫn không có bảng độ sáng cho Hữu Bật; chỉ có những câu văn xuôi nói về nhập Miếu, cung hãm và bốn cung tứ mộ.",
+          "Bài ca về Tả Phù và Hữu Bật là bài chung, các câu trong đó được gán cho cả cặp sao.",
+          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Phần mô tả sao ghi nữ mệnh hội cát tinh thì vượng phu ích tử (旺夫益子); phần hỏi đáp ghi phụ nữ hiền lương, có chí, dù bị Tứ sát xung phá cũng không thành hạ tiện (縱四殺沖破，不為下賤); lời chú về Tả, Hữu cùng Thiên Khôi, Thiên Việt cũng ghi nữ mệnh gặp thì vượng phu ích tử. Lời chú cho nữ mệnh về Thiên Tướng, Hữu Bật ghi các cung đều tốt: ở Tý với người sinh năm can Quý, ở Dần với can Quý, Kỷ, ở Thân với can Giáp, Canh, Quý đều là cách quý; nhưng ở Sửu, Mùi (bản chép ghi chữ 末), Hợi thì không quý, ở Tý, Ngọ, Mão, Dậu đều ít phúc (丑末亥宮不貴，子午卯酉皆少福). Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và bài ca về hạn. Bài ca cho lá số nam ghi Hữu Bật vào Mệnh thì trọng hậu, thông minh, không gặp Hỏa, Kỵ, Kình, Đà mà thêm cát tinh thì tài quan hơn người; nhưng sát tinh tụ lại thì là người tầm thường (若還殺湊主常庸), Kình, Đà, Không, Kiếp hội ở tam phương thì “nên biết: mang tật, khỏi tai hung” (須知帶疾免災兇). Bài ca về hạn ghi Hữu Bật vào hạn là rất vinh, tài lộc hưng vượng, quan viên thăng chức, người tu hành vui, học trò đỗ đạt hiển danh; nhưng Hữu Bật chủ hạn gặp hung tinh thì quét sạch gia tư, trăm việc không thành, kẻ sĩ gặp thương bại, tôi tớ lấn chủ, nhà tan, chủ nhân lẻ loi (掃盡家資百不成，士遭傷敗奴欺主，更教家破主伶仃). Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán."
+        ]
+      },
+      "citationsUsed": [
+        "W2:83-83",
+        "W1_E:170-170",
+        "IZ3:501-501",
+        "W2:428-428",
+        "IZQA_AST:6-6",
+        "IZ3:505-505",
+        "W1_E:176-176",
+        "IZ3:286-286",
+        "W2:429-431",
+        "W2:432-434",
+        "IZQA_AST:9-11"
+      ],
+      "rationale": [
+        {
+          "finding": "Adverse male-chart verse W2:429-431 (若還殺湊主常庸 / 羊陀空劫三方湊，須知帶疾免災兇) silently omitted",
+          "change": "Added a limitationsVi paragraph rendering the men's verse at source strength with Hán quotation, marked as men's-chart only and as traditional wording (W2:430-431)."
+        },
+        {
+          "finding": "Adverse period verse W2:432-434 (掃盡家資百不成…更教家破主伶仃) silently omitted",
+          "change": "Same paragraph renders the period verse, favourable and adverse halves, quoting the adverse line, marked as applying only when reading a period (W2:433-434)."
+        },
+        {
+          "finding": "Women's-chart note IZ3:286 (丑未亥宮不貴，子午卯酉皆少福) and women's clauses of W2:428 / IZQA_AST:6 omitted without acknowledgement",
+          "change": "Added a women's-chart limitationsVi paragraph rendering W2:428 女命會吉星旺夫益子, IZQA_AST:6 縱四殺沖破不為下賤, IZ3:505 女命逢之旺夫益子 and the IZ3:286 grading, quoting the adverse wording as the source writes it (丑末亥) with the 末 graph noted."
+        },
+        {
+          "finding": "Ming month token misdescribed: \"tháng mười (một chữ sau không đọc được)\" while W1_E:170 reads 十[?]月",
+          "change": "Now \"sinh tháng mười mấy (giữa chữ 十 và chữ 月 có một chữ không đọc được)\"."
+        },
+        {
+          "finding": "Qing star-table 北斗 reading (W2:83) given without noting the line is corrupt (善住雨令星)",
+          "change": "Overview and disputes now say the Qing table line has damaged characters (\"ở một dòng có chỗ hỏng chữ\"), matching the Tả Phù record."
+        },
+        {
+          "finding": "Detector: \"ắt có hai vợ\" (ắt in a kin sentence)",
+          "change": "Changed to \"tất có hai vợ\" (IZQA_AST:11 決定兩妻成); meaning unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "loc_ton.r3",
+      "starId": "loc_ton",
+      "base": {
+        "recordId": "supporting-stars-v1.loc_ton",
+        "contentDigest": "5423753ea571afc2d71de3171408d425b572b464f5233989e8e9eb684c316cfb",
+        "sourceRevision": "8c849aeac34580b4563cc24b5bc1fdb9151180f42956cf2dc9d0db222cdf9205",
+        "editorialVersion": "supporting-stars-v1.editorial.2+loc_ton.r1+loc_ton.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+loc_ton.r1+loc_ton.r2+loc_ton.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/loc_ton-5423753ea571.json",
+        "reviewedDigest": "5423753ea571afc2d71de3171408d425b572b464f5233989e8e9eb684c316cfb",
+        "decision": "rejected"
+      },
+      "patch": {
+        "conditionsVi": [
+          "Các điều kiện dưới đây là những nhận định theo bối cảnh mà sách cổ nêu; luận đoán thực tế còn tùy toàn bộ lá số.",
+          "Về cung: sách cổ cho Lộc Tồn ở Mệnh, Quan Lộc, Điền Trạch là được phúc; ở Tài Bạch hoặc Điền Trạch thì của cải chồng chất; lời chú tiếp theo về Mệnh có hai cách chép: bản đời Minh ghi ở Mệnh cũng đáng mừng (在命亦可喜), bản đời Thanh ghi 在命方可喜, chữ 方 có nghĩa là “mới”; cả hai đều ghi có Hóa Lộc, cùng Hóa Khoa, Hóa Quyền thì càng tốt. Câu phú về Lộc Tồn ở Tý, Ngọ (祿存子午位遷移身命逢之利祿宜) nói đến cung Thiên Di và Thân, Mệnh rồi cho là có lợi lộc; câu này có thể đọc là Lộc Tồn ở Tý, Ngọ tại Thiên Di hoặc gặp ở Thân, Mệnh, cũng có thể đọc là điều kiện Tý, Ngọ áp cho cả câu, và các dòng được dẫn không phân định. Theo một lời chú đời Minh, chỉ có bản chép của AI, Mệnh ở đất Bại, Tuyệt mà có Lộc Tồn hoặc Hóa Lộc phù trợ thì chuyển thành tốt; ngay trước cụm Lộc Tồn, Hóa Lộc trong lời chú này có một chữ không đọc rõ.",
+          "Về sao đi cùng: đồng cung với Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Đồng, Thiên Lương, Thái Dương, Thái Âm hoặc Vũ Khúc thì sách cho là đẹp (為妙). Gặp Hóa Lộc thành song Lộc, sách cổ cho là giàu sang trọn đời; các dòng được dẫn không nói rõ có cần đồng cung hay không. Khi Lộc bị xung phá thì điều tốt chuyển thành xấu; lời chú đời Minh nêu đích danh Hóa Kỵ xung phá khi Lộc ở Thân, Mệnh, Quan Lộc hoặc tam hợp. Trong lời chú về cách Kình Dương, Đà La giáp Hóa Kỵ là bại cục, sách còn ghi: nếu đơn thủ Lộc Tồn mà không có cát tinh nào đồng cung thì cũng có tai ương."
+        ],
+        "disputesVi": "Về độ sáng, các nguồn ghi khác nhau. Một câu chú đặt dưới mục Lộc Tồn trong phần phú, có ở cả bản đời Thanh lẫn bản đời Minh do AI chép, ghi sao nhập Miếu ở cả mười hai cung; đây là lời chú, không phải bảng độ sáng. Phần mô tả sao trong sách đời Thanh lại ghi Lộc Tồn ở đất hãm thì phúc giảm, và một bài ca dành cho nữ mệnh trong cùng sách cũng nói đến Lộc Tồn vào Mệnh ở cung hãm. Các nguồn không thống nhất ở điểm này.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát về một sao, không phải luận giải cá nhân; không thể kết luận về một lá số chỉ từ việc có Lộc Tồn.",
+          "Các dòng chữ Hán được dẫn không có bảng an Lộc Tồn theo Thiên can, nên không thể xác định vị trí sao chỉ từ các dòng này.",
+          "Một số lời chú đời Minh chỉ có bản đọc do AI chép lại. Các bản chép khác chữ ở câu song Lộc (重返 so với 重逢) mà nghĩa không đổi, và ở lời chú về Mệnh (方 so với 亦) như đã nêu ở phần điều kiện.",
+          "Tên Thiên Lộc không được ghi là tên gọi khác của Lộc Tồn: chứng cứ duy nhất là lời chú đời Minh do AI chép, và chính các lời chú ấy cũng dùng tên này cho cả Hóa Lộc.",
+          "Sách cổ còn có bài ca riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Bài ca ghi nữ mệnh gặp Lộc Tồn, có Tử Vi, Thiên Phủ thêm vào thì trăm việc yên, gặp thêm Thiên Đồng, Liêm Trinh hợp lại thì định là bậc phu nhân; nhưng Lộc Tồn vào Mệnh ở cung hãm, gặp Không, Kiếp, Hỏa, Linh thì thành tai họa, nếu không có cát tinh hội về thì “vợ chồng chia lìa, mãi không hòa hợp” (空劫火鈴必為災，若無吉曜來相湊，夫妻分離永不諧). Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và các bài ca về hạn. Bài ca cho lá số nam ghi người gặp Lộc Tồn tính cương cường, trăm việc thành, quan viên hội Văn Xương, Văn Khúc thì thăng chức, y lộc làm rạng môn đình; nhưng Lộc Tồn thủ Mệnh chớ gặp xung, Đà La, Hỏa Tinh cùng đến thì phúc không trọn (祿存守命莫逢沖，陀火交加福不全), gặp Thiên Cơ, Không, Kiếp, Kỵ thì người tu hành nơi cửa không (空門) được thanh nhàn. Các bài ca về hạn ghi Lộc Tồn chủ hạn là rất tốt: mưu việc đều cát tường, quan lại chuyển chức, thường dân đủ tiền lương, thọ kéo dài, có Khoa, Quyền, Tả, Hữu thì hạn ấy giàu, Lộc Tồn cùng Lộc chủ (祿主) thì giàu đủ, có cưới gả, thêm con nối dõi; nhưng khi hạn gặp Lộc Tồn giao trì (交馳), sợ nhất là Không, Kiếp cùng đến, lại thêm Thái Tuế, ác tinh xung, thì bài ca ghi “hạn đổ, năm ấy vào mộ” (最怕劫空相遇同，更兼太歲惡星沖，限倒其年入墓中). Lời chú đời Minh về Lộc bị xung phá cũng ghi hạn đi đến vị trí Lộc mà hung tinh tụ lại thì cũng là hung (如限步到於祿位凶星同聚亦以為凶也). Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán về tuổi thọ hay hôn nhân của ai."
+        ]
+      },
+      "citationsUsed": [
+        "IZ3:509-509",
+        "W1_E:181-181",
+        "IZ3:512-512",
+        "W1_E:184-184",
+        "W2:437-439",
+        "W2:440-442",
+        "W2:442-442",
+        "W2:443-447",
+        "W1_C:75-75"
+      ],
+      "rationale": [
+        {
+          "finding": "Women's verse W2:442 (夫妻分離永不諧) used only as brightness evidence; adverse kin reading not rendered",
+          "change": "Added a women's-chart limitationsVi paragraph rendering W2:441-442 at source strength and quoting the adverse lines; marked women's-chart only. Disputes brightness use unchanged."
+        },
+        {
+          "finding": "Men's line W2:439 祿存守命莫逢沖，陀火交加福不全 silently omitted",
+          "change": "Rendered in a new paragraph with the men's verse W2:438-439, quoted, marked men's-chart only."
+        },
+        {
+          "finding": "Period verses W2:443-447 incl. 限倒其年入墓中, and the period clause of W1_C:75, silently omitted",
+          "change": "Same paragraph renders W2:444-447 (favourable and adverse) and quotes 最怕劫空相遇同…限倒其年入墓中 and 如限步到於祿位凶星同聚亦以為凶也, framed as period-only traditional wording, not a prediction."
+        },
+        {
+          "finding": "方/亦 variant (IZ3:509 在命方可喜 vs W1_E:181 在命亦可喜) not noted",
+          "change": "Conditions now give both readings; limitations paragraph on variants updated to mention it."
+        },
+        {
+          "finding": "\"Hai cách ghi này chưa được phân xử\" process wording",
+          "change": "Replaced by \"Các nguồn không thống nhất ở điểm này.\""
+        },
+        {
+          "finding": "\"vị trí sao chưa được kiểm chứng từ các nguồn được dẫn\" sounds like verification status",
+          "change": "Reworded: the cited lines do not contain the placement table, so the position cannot be determined from them."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "ta_phu.r3",
+      "starId": "ta_phu",
+      "base": {
+        "recordId": "supporting-stars-v1.ta_phu",
+        "contentDigest": "d2967c44df9d2242a48d40833c85e8cbf889ab6f0fde3ab9fcea40624886a427",
+        "sourceRevision": "8f4592a2b03503a53a2d795d887180f004d8a38db61d6ffb00556fab77a525f7",
+        "editorialVersion": "supporting-stars-v1.editorial.2+ta_phu.r1+ta_phu.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+ta_phu.r1+ta_phu.r2+ta_phu.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/ta_phu-d2967c44df9d.json",
+        "reviewedDigest": "d2967c44df9d2242a48d40833c85e8cbf889ab6f0fde3ab9fcea40624886a427",
+        "decision": "rejected"
+      },
+      "patch": {
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ (臺輔). Câu “Tả, Hữu đồng cung thì mặc áo tía, quan cao” (左右同宮披羅衣紫) được lời chú giới hạn ở chính cung Mệnh, với những vị trí an Mệnh và tháng sinh được liệt kê, và không xét tam phương (三方勿論); không phải cứ hai sao cùng một cung là đủ. Bản đời Thanh ghi: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; rồi an Mệnh ở Sửu, ở Mão, Hợi với tháng tư, tháng sáu, tháng mười hai (cách ngắt câu trong bản này không rõ). Bản đời Minh ghi khác: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; an Mệnh ở Sửu, sinh tháng mười mấy (giữa chữ 十 và chữ 月 có một chữ không đọc được); an Mệnh ở Mùi, sinh tháng tư; an Mệnh ở Mão, Hợi, và dòng chú dừng ở đó. Gặp Tử Vi và Thiên Phủ thì phẩm vị cao nhất, và Tử Phủ hoàn toàn nhờ vào hai sao này; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Bài ca chung của hai sao cho rằng không gặp Tử Vi thì vô dụng, ở cung Tử Vi thì tước lộc khỏi phải bàn, sao ưa ở cạnh Thái Dương, Thái Âm, còn ở cung nhàn thì không tước không danh.",
+          "Về cung và thế giáp: Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu, ví dụ Mệnh ở Sửu, Tả ở Tý, Hữu ở Dần. Ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn. Sách đời Thanh chép Tả, Hữu ở Tài, Quan kiêm giáp, củng (財官兼夾拱) thì y lộc phong phú; bản đời Minh chép là 財宮 (chỉ cung Tài). Câu này có thể hiểu là sao ở, giáp hay chiếu Tài Bạch, Quan Lộc, nhưng các dòng được dẫn không nói rõ giáp, củng là đối với cung nào. Đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, nhưng nếu tam hợp có Tử Vi, Thiên Tướng, Thiên Phủ thì lại tốt. Về nốt ruồi kín: phần mô tả sao ghi điều này ở cung Vượng, đặt trong đoạn nói về việc gặp Kình, Đà, Hỏa, Kỵ; lời chú ghi Tả, Hữu, Văn Xương, Văn Khúc gặp Kình Dương, Đà La thì sinh nốt ruồi kín (當生暗痣)."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở hai điểm. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi hai sao Phụ, Bật thuộc Bắc đẩu, khác với phần mô tả sao Tả Phụ của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi chuỗi 四七十一月, cách ngắt không rõ (có thể đọc là tháng tư, tháng bảy, tháng mười một), còn bản đời Minh do AI chép ghi tháng chín, tháng mười một. Các nguồn không thống nhất ở những điểm này.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về dòng thứ, hôn nhân hay hình phạt là quan niệm của sách cổ, không phải điều khẳng định về một người.",
+          "Các bản được dẫn không có bảng độ sáng cho Tả Phù; quy tắc an sao không có trong các dòng được dẫn.",
+          "Bài ca về Tả Phù và Hữu Bật là bài chung cho cả hai sao; các câu trong đó được gán cho cặp sao chứ không riêng sao nào.",
+          "Bài này dùng tên Tả Phù; sách chép là Tả Phụ (左輔). Hai tên chỉ cùng một sao, không phải dị bản.",
+          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Phần mô tả sao ghi nữ mệnh hội cát tinh thì vượng phu ích tử (旺夫益子); lời chú về Tả, Hữu cùng Thiên Khôi, Thiên Việt cũng ghi nữ mệnh gặp thì vượng phu ích tử. Bài ca về Tả Phụ trong lá số nữ ghi người nữ hiền và hào sảng, giỏi giang, chí khí cao, hợp Tử Vi, Thiên Phủ thì được phong tặng (金冠封贈); nhưng gặp Hỏa Tinh, Đà La thì không tốt, gặp Thất Sát, Phá Quân thì thọ không dài, chỉ làm vợ lẽ mới được giàu đủ, nhờ thông minh được sủng ái mà qua ngày (火陀相會不為良，七殺破軍壽不長，只可偏房方富足，聰明得寵過時光). Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và bài ca về hạn. Bài ca cho lá số nam ghi Tả Phụ giáng phúc, người phong lưu, đôn hậu, thông kim cổ, hội Tử Phủ, Lộc, Quyền, Tham, Vũ thì văn quan võ chức đều thanh quý; nhưng Kình, Đà, Hỏa, Linh chiếu tam phương thì dù có tài quan cũng không phải điềm tốt, Liêm Trinh, Phá Quân, Cự Môn lại xung đến thì “nếu không thương tàn thì rốt cuộc cũng yểu” (羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭). Bài ca về hạn ghi Tả Phụ vào hạn thì phúc khí sâu, người thường giàu đủ nghìn vàng, quan viên được Khoa, Quyền chiếu thì thăng chức; nhưng vào hạn không nên gặp sát tinh tụ, chủ bi ai, Hỏa, Linh, Không, Kiếp tụ lại thì “của mất người chết, việc việc đều đau buồn” (火鈴空劫來相湊，財破人亡事事哀). Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán."
+        ]
+      },
+      "citationsUsed": [
+        "IZ3:501-501",
+        "W1_E:170-170",
+        "IZ3:502-502",
+        "IZ3:504-504",
+        "W1_E:175-175",
+        "IZ3:499-499",
+        "W1_E:168-168",
+        "W2:417-417",
+        "IZ3:505-505",
+        "W2:418-420",
+        "W2:421-423",
+        "W2:424-426"
+      ],
+      "rationale": [
+        {
+          "finding": "左右同宮披羅衣紫 stated without the commentary restriction to listed Mệnh positions/months and 三方勿論",
+          "change": "Inserted the Hữu Bật sentence verbatim (same Qing and Ming position/month lists, 三方勿論, \"không phải cứ hai sao cùng một cung là đủ\"), with the corrected Ming 十[?]月 token (IZ3:501, W1_E:170)."
+        },
+        {
+          "finding": "\"Đơn thủ Mệnh\" dropped 照",
+          "change": "Now \"Đơn thủ hay chiếu cung Mệnh\" (IZ3:502 左右單守照命宮)."
+        },
+        {
+          "finding": "財官兼夾拱 stated flatly without 財宮 variant or 夾拱 ambiguity",
+          "change": "Replaced with the Hữu Bật wording noting Qing 財官 vs Ming 財宮 and that the lines do not say which palace 夾拱 refers to (IZ3:504, W1_E:175)."
+        },
+        {
+          "finding": "Qing months 四七十一月 given as a single parse",
+          "change": "Disputes now quote 四七十一月 and say the punctuation is unclear (IZ3:499)."
+        },
+        {
+          "finding": "\"Chưa có phán quyết.\" process wording",
+          "change": "Replaced by \"Các nguồn không thống nhất ở những điểm này.\""
+        },
+        {
+          "finding": "Adverse women's verse W2:421-423 (七殺破軍壽不長，只可偏房方富足) silently omitted",
+          "change": "Added a women's-chart limitationsVi paragraph rendering W2:417 女命會吉星旺夫益子, IZ3:505 and W2:422-423 at source strength with the adverse lines quoted, marked women's-chart only."
+        },
+        {
+          "finding": "Adverse men's verse W2:418-420 (若不傷殘終是夭) and period verse W2:424-426 (財破人亡事事哀) silently omitted",
+          "change": "Added a paragraph rendering both verses (favourable and adverse halves) with the adverse lines quoted, marked as men's-chart or period only and as traditional wording, not prediction."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thanh_long.r3",
+      "starId": "thanh_long",
+      "base": {
+        "recordId": "supporting-stars-v1.thanh_long",
+        "contentDigest": "bfdc6eccdd83302985965a466ca56654314dc846ca119dded772618e5acbb94e",
+        "sourceRevision": "a1cf1d6b89e017b19c073df3b2949d2b529a881e62668d355d9af166394f54f9",
+        "editorialVersion": "supporting-loc-ring.1+thanh_long.r1+thanh_long.r2"
+      },
+      "editorialVersion": "supporting-loc-ring.1+thanh_long.r1+thanh_long.r2+thanh_long.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thanh_long-bfdc6eccdd83.json",
+        "reviewedDigest": "bfdc6eccdd83302985965a466ca56654314dc846ca119dded772618e5acbb94e",
+        "decision": "rejected"
+      },
+      "patch": {
+        "limitationsVi": [
+          "Nghĩa của sao chỉ dựa trên một câu ngắn trong bảng thuộc tính (青龍屬木主喜氣); bản chép ghi hành Thủy chỉ được dùng để nêu sự khác biệt về hành. Không mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hay thứ tự trong vòng sao.",
+          "Hành Thủy chỉ thấy trong một bản chép khác (do AI chép một lượt, được cho là theo bản đời Minh); hai bản ghi khác nhau nên hành của sao vẫn còn tranh chấp.",
+          "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên không được dùng cho sao này."
+        ]
+      },
+      "citationsUsed": [
+        "Q-thanh_long:102-102",
+        "MING-AI-THANH-LONG:155-155",
+        "LR1-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH: 'So sánh hành Thủy chỉ dựa vào bản chép AI một lượt, không phải kiểm chứng trên ảnh hay phán quyết chọn dị bản.' states image-verification status and uses process jargon",
+          "change": "Deleted the verification/adjudication clause; kept only what the witness is (AI one-pass copy said to follow a Ming edition, MING-AI-THANH-LONG:155 青龍屬水主喜氣) and that the element remains disputed against Q-thanh_long:102 青龍屬木主喜氣."
+        },
+        {
+          "finding": "LOW: limitation 1 says content relies only on one table line while the dispute also uses the Ming line",
+          "change": "Limitation 1 now says the meaning rests on Q-thanh_long:102 and the Thủy copy is used only to show the element difference."
+        },
+        {
+          "finding": "Process wording 'các phần khác của Tân Biên chưa được đối chiếu'",
+          "change": "Rephrased as a plain scope statement: only section 8.4 (LR1-BAC:1-12) is used; other parts are not used for this star."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_ma.r3",
+      "starId": "thien_ma",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_ma",
+        "contentDigest": "4b2a37188d2cc9aaf162ceff1c9de3380fbdd774d068f59fd3c933a69fd5584f",
+        "sourceRevision": "f22a702041023cda0521ed401b0c0654985a5c67f5fab2101d7414b71459e956",
+        "editorialVersion": "supporting-stars-v1.editorial.2+thien_ma.r1+thien_ma.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+thien_ma.r1+thien_ma.r2+thien_ma.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_ma-4b2a37188d2c.json",
+        "reviewedDigest": "4b2a37188d2cc9aaf162ceff1c9de3380fbdd774d068f59fd3c933a69fd5584f",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Thiên Mã được bảng sao xếp là cát tinh, nhưng không thuộc hàng chính diệu (chính tinh) trong bảng ấy; các bản chép được dẫn không ghi tên nhóm nào cho sao này, và ở đây sao không được xếp vào nhóm nào theo thực hành Việt Nam. Sách cổ ghi sao hành Hỏa; không ghi Nam Bắc đẩu, hóa khí hay độ sáng. Ý nghĩa của Thiên Mã phụ thuộc mạnh vào sao đi cùng: sách cổ cho Thiên Mã ưa nhất gặp Lộc Tồn, tạo thành thế Lộc Mã giao trì, và tốt khi có Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thủ chiếu; ngược lại rất kỵ Triệt Lộ Không Vong (tức Triệt), khi ấy chủ bôn ba; sách còn ghi phạm vào các biến cách được kể tên thì chủ tai họa, bệnh tật.",
+        "unfavourableVi": "Theo sách cổ, Thiên Mã rất kỵ Triệt Lộ Không Vong (tức Triệt). Mã gặp không vong thì bôn ba suốt đời; lời chú đời Minh hiểu không vong ở đây là Triệt và nêu ví dụ người tuổi Giáp có Triệt ở Thân, nếu Mệnh lập ở Thân thì bôn ba cả đời, hợp làm người tu hành (tăng, đạo). Sách cổ kể một danh sách biến cách của Thiên Mã (xem phần điều kiện) rồi ghi phạm vào các cách ấy thì đều chủ tai họa, bệnh tật (以上犯此數者，俱主災病); phạm vi chính xác của câu này chưa rõ, vì câu đứng sau cả danh sách và danh sách ấy có cả thế Lộc Mã giao trì. Thế Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì phần nhiều vất vả. Khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Thiên Mã ở cung Phu Thê, gặp sát tinh thì không tốt.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về việc đi lại, hôn nhân hay sức khỏe của ai chỉ từ một sao.",
+          "Không bản nào được dẫn ghi độ sáng hay Nam Bắc đẩu cho Thiên Mã; quy tắc an sao chưa được chép.",
+          "Các lời chú đời Minh được dẫn ở đây chỉ có trong một bản chép duy nhất, là bản đọc do AI chép từ ảnh chụp sách. Cách hiểu không vong trong câu Mã gặp không vong là Triệt chỉ dựa vào lời chú ấy; phạm vi câu về tai họa, bệnh tật của các biến cách chưa được giải quyết.",
+          "Chữ Quyền, Lộc (權祿) trong câu về cung Phu Thê không nói rõ Lộc là Hóa Lộc hay Lộc Tồn.",
+          "Bản chép đời Thanh còn một câu khác (bắt đầu bằng 片火焚天) có nhắc đến Hỏa Tinh cùng Thiên Mã; câu ấy chưa được đưa vào đây. Danh sách biến cách chỉ gọi Hỏa Tinh đồng cung là chiến mã mà không nói tốt xấu, nên ý nghĩa của Hỏa Tinh đi với Thiên Mã chưa rõ.",
+          "Câu sách đời Minh cho rằng nữ mệnh an ở Dần, Thân, Tỵ, Hợi có Thiên Mã tọa thủ mà tam phương gặp Thiên Lương hợp chiếu thì hèn và dâm (天梁遇馬女命賤而且淫) là một cách cục liên cung, chưa được trình bày ở các phần trên.",
+          "Sách cổ còn có những câu riêng cho vận hạn, chỉ áp dụng khi Thiên Mã đến hạn hoặc gặp ở lưu niên, không được trình bày ở các phần trên. Lời Hy Di tiên sinh ghi đại, tiểu hạn gặp Thiên Mã lại có Lộc Tồn, Tử Vi, Thiên Phủ thì lưu Xương tất lợi (流昌必利); câu kết của đoạn ấy dặn lưu niên gặp các biến cách kể trên thì cũng theo đó mà đoán (流年值之依此斷). Bài quyết Thiên Mã nhập hạn (天馬入限吉兇訣) có một câu cát: hạn gặp Thiên Mã là tốt nhất, gặp Tử Phủ, Lộc Tồn thì phi thường, quan chức gặp thì hiển đạt, sĩ tử gặp thì vào trường thi. Theo sách ghi, bài ấy cũng có một câu hung: Thiên Mã giữ hạn thì không yên, lại sợ Kiếp, Không cùng gặp, thêm Thái Tuế ở cung ấy thì hạn đến, người ấy tìm đường chết (天馬守限不得住，又怕劫空來相遇，更兼太歲坐宮中，限到其人尋死路). Đây là lời của sách cổ, không phải lời tiên đoán về tuổi thọ của ai.",
+          "Một bản chép đời Minh, bản đọc do AI, còn nêu một số cách cục có Thiên Mã, không được trình bày ở trên: Tài Lộc giáp Mã (財祿夾馬; Mã thủ Mệnh, Vũ Khúc và Lộc giáp hai bên, gặp đất sinh vượng càng đẹp), Lộc Mã bội Ấn (祿馬佩印), Mã đầu đới Kiếm (馬頭帶劍; Mã có Nhận đi cùng), Lã Hậu chuyên quyền (呂后專權; Lộc Tồn, Hóa Lộc và Thiên Mã cùng thủ Mệnh), và Mã lạc Không Vong (馬落空亡): Mã đã rơi vào không vong thì dù có Lộc xung hội cũng vô dụng, chủ bôn ba."
+        ],
+        "themeLabelsVi": {
+          "calamity_illness_bad_subtypes": "Phạm các biến cách, chủ tai bệnh"
+        }
+      },
+      "citationsUsed": [
+        "W2:85-85",
+        "W2:516-516",
+        "WS1X:12-12",
+        "W2:517-519",
+        "W1_C:30-30",
+        "W1_C:38-39",
+        "W1_C:53-53",
+        "W1_G:47-50",
+        "W1_C:76-76",
+        "IZ3:519-519"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH polarity/gaps: period verses W2:517-519 (incl. 限到其人尋死路) and WS1X:12 二限/流年 clauses silently omitted",
+          "change": "Added a limitations paragraph rendering both W2:517-519 verses (favourable 天馬臨限最為良… and adverse 天馬守限不得住…限到其人尋死路, quoted) and the WS1X:12 二限 流昌必利 and 流年值之依此斷 clauses, marked as period-only and attributed, with a non-prediction sentence."
+        },
+        {
+          "finding": "LOW: formation lines W1_C:30, 38-39, 53, W1_G:47-50 not mentioned",
+          "change": "Added a limitations paragraph naming these Ming (AI-read) formations, including adverse 馬落空亡…雖祿沖會無用主奔波 (W1_C:53)."
+        },
+        {
+          "finding": "LOW: 'Các biến cách xấu' adds 'xấu' to 以上犯此數者，俱主災病 (WS1X:12)",
+          "change": "Rephrased in unfavourableVi and overviewVi as 'phạm vào các biến cách được kể' with the Hán quote; scope caveat kept and grounded (the list includes 祿存同宮 = 祿馬交馳). Theme label adjusted; limitation paragraph 3 drops 'xấu'."
+        },
+        {
+          "finding": "LOW: 片火焚天 line not in retained citations; characterisation as 'xấu' uncheckable",
+          "change": "Rewrote limitation paragraph 5 neutrally: the line mentions Hỏa Tinh with Thiên Mã and is not presented; meaning remains unclear."
+        },
+        {
+          "finding": "LOW: 'không có tên nhóm Việt Nam nào bao gồm sao này' awkward",
+          "change": "Overview now says the witnesses give no group name and no Vietnamese grouping is applied here."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_thuong.r3",
+      "starId": "thien_thuong",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_thuong",
+        "contentDigest": "47ebf94f16c11bcb97bc574bf66edf6f814a9ef18eb974de5e6f04690476a33d",
+        "sourceRevision": "995f772eb094b89913f911afb7283dfdc5ab1cd3a9cc73e3161253aa3b38003a",
+        "editorialVersion": "supporting-stars-c2.1+thien_thuong.r1+thien_thuong.r2"
+      },
+      "editorialVersion": "supporting-stars-c2.1+thien_thuong.r1+thien_thuong.r2+thien_thuong.r3",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_thuong-47ebf94f16c1.json",
+        "reviewedDigest": "47ebf94f16c11bcb97bc574bf66edf6f814a9ef18eb974de5e6f04690476a33d",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Định nghĩa trong nguồn gọi Thiên Thương là thần hư hao trên trời (上天虛耗之神); đó là nét bất lợi cơ bản của sao. Một câu nguồn khác ghi Thiên Thương thêm ác diệu (天傷加惡曜), dùng hai điển cố: Trọng Ni tuyệt lương (仲尼絕糧, Trọng Ni hết lương thực) và Đặng Thông vong (鄧通亡, Đặng Thông mất). Điển Trọng Ni tuyệt lương cũng xuất hiện trong một câu luận hạn của đoạn hỏi–đáp Toàn Thư: \"限至大耗號天傷，夫子在陳也絕糧\" (hạn đến Đại Hao gọi là Thiên Thương, Phu tử ở nước Trần cũng hết lương). Đây là lời bất lợi có điều kiện của bản chép; lời luận truyền thống này không xác định sự kiện thực tế của một cá nhân.",
+        "disputesVi": "Câu bất lợi nằm dưới tiêu đề chung Thương–Sứ (傷使) nhưng nêu đích danh Thiên Thương, nên không chuyển sang Thiên Sứ. Bảng thuộc tính lại viết tên sao là 天殤 trong câu 天殤天使屬水 (Thiên Thương cùng Thiên Sứ thuộc Thủy); nguồn không cho biết 天殤 có phải cùng một sao với 天傷 hay không, nên câu này không được dùng làm tên gọi khác hay để định ngũ hành cho Thiên Thương."
+      },
+      "citationsUsed": [
+        "C2-Q-SHANG-SHI:3-3",
+        "C2-Q-SHANG-SHI:3-5",
+        "C2-Q-SHANG-ADVERSE:536-537",
+        "C2-M-SHANG-ADVERSE:24-25",
+        "C2-Q-SPELLING:93-93"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM: unfavourable section opens with editorial directive 'Giữ nguyên nét hư hao trong định nghĩa.'",
+          "change": "Replaced with the reading itself: the source defines Thiên Thương as 上天虛耗之神 (C2-Q-SHANG-SHI:3), its basic adverse symbolism."
+        },
+        {
+          "finding": "LOW: Trọng Ni occurrence in the Q&A not shown to be inside a period verse naming Đại Hao",
+          "change": "Quoted the full clause 限至大耗號天傷，夫子在陳也絕糧 from C2-Q-SHANG-SHI:5 and called it a câu luận hạn."
+        },
+        {
+          "finding": "LOW: 'chưa coi là tên gọi khác...' implies a pending internal decision; table content 天殤天使屬水 not shown",
+          "change": "Disputes now states what line C2-Q-SPELLING:93 says (天殤天使屬水, Thủy) and neutrally that the source does not say whether 天殤 is the same star."
+        },
+        {
+          "finding": "LOW: 鄧通亡 glossed only literally",
+          "change": "Not expanded: the retained source lines do not explain the allusion, and adding its background would be outside knowledge."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    }
+  ]
+}

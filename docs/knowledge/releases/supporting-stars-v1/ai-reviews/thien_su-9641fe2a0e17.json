@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_su",
+  "reviewedDigest": "9641fe2a0e17ff19de55dde2449cd946aaf71d3a419a0ffc33039b96e3adff28",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:59:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against C2-Q-SHANG-SHI:3-5. Line 3 gives the definition 天使乃上天傳使之神, paired with 天傷 虛耗之神. Line 4 gives 吉多為福其禍稍輕, and, with no auspicious star, the list 巨門, 羊陀, 火鈴, 忌, 天機 and the outcome 其年必主官災，喪亡破敗. Line 5 gives 天使限臨人共忌，石崇巨富破家亡, and the 大耗號天傷 / 夫子在陳 clause, correctly kept on Thiên Thương. All are rendered faithfully."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text omits 不問得地否 (whether or not the star is in a favourable place) from line 3. This is the source removing a brightness or placement condition. Leaving it out invents no condition, but a reader is not told that position is expressly irrelevant here.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text keeps the temporal frame (Thái Tuế, đại hạn, tiểu hạn), the requirement that no auspicious star is present, and the full list of seven companions, including Hóa Kỵ and Thiên Cơ. It says the placement rule is not given."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The certainty 必 is kept as 'ắt', and 官災, 喪亡, 破敗 and 破家亡 are kept unsoftened. The text then adds a framing sentence that this is classical period doctrine, not a certain prediction, which satisfies the mortality-prediction rule without weakening the reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text acknowledges that only a short definition and a short period passage exist, with no placement and no non-temporal character reading. It explicitly refuses to infer meanings from the star's name."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The claims mark lines 3-5 as an excluded scope (PAIR_TEMPORAL_CONTEXT_NOT_GENERAL_OR_EXECUTABLE), but the public text paraphrases them. They are presented clearly as the source's period doctrine, not as a general or executable reading, so the public text is acceptable. The metadata wording is inconsistent with it, however.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The claims gaps (SOURCE_AUTHENTICATION_UNRESOLVED, RIGHTS_UNRESOLVED, REGISTERED_EDITORIAL_REVIEW_PENDING) are internal and do not appear in the public text. The public text contains no rights, review or authentication statement. Attribution to the Thanh-edition Toàn Thư is correct."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every sentence of the five public sections against the three retained lines, C2-Q-SHANG-SHI:3-5. The definition, the 吉多 mitigation, the no-auspicious-star condition with its seven named companions, the certain (必) outcome 官災, 喪亡, 破敗, and the Thạch Sùng verse are all faithful, and the Thiên Thương / Khổng Tử clause is correctly not transferred to Thiên Sứ. Adverse readings keep full strength and are framed as period doctrine, not personal prediction. The classification stays unclassified, and no meaning is drawn from the star's name. No rights, review or authentication text appears publicly. Findings are LOW only: the omission of 不問得地否, and claims metadata that labels the period passage as excluded scope although it is paraphrased as context. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_su digest 9641fe2a0e17 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

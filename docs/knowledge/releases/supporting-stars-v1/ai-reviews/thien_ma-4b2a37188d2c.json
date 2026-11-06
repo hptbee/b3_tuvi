@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_ma",
+  "reviewedDigest": "4b2a37188d2cc9aaf162ceff1c9de3380fbdd774d068f59fd3c933a69fd5584f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:28:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations paragraph describes a Qing line (片火焚天…) as saying Hỏa Tinh with Thiên Mã is bad; that line is not among the retained citations, so the characterisation cannot be checked against the bundle. It is framed as an excluded gap, so it is tolerable, but a revision should cite it or describe it more neutrally.",
+          "locator": "sections[4].paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Các biến cách xấu của Thiên Mã đều chủ tai họa và bệnh tật' adds the qualifier 'xấu' to 以上犯此數者，俱主災病 (WS1X:12); the scope caveat that follows mitigates this, but the source does not itself label the list as 'bad' sub-types.",
+          "locator": "sections[2].paragraphs[0]; WS1X:12-12"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked: Phu Thê reading kept with the four 生 branches and W2's Mệnh-at-辰戌丑未 condition; Ming 截路空亡 gloss kept with its Giáp/Thân example and Mệnh-at-Thân condition; Tử Phủ/Xương Khúc 守照 and 身命 = 驛馬 conditions kept.",
+          "locator": "W2:516-516; W1_C:76-76; WS1X:12-12"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Retained cited lines contain period (hạn / lưu niên) verses that are silently omitted from the public text: W2:517-519 (天馬入限吉兇訣: a favourable verse on officials and scholars, and an adverse verse 天馬守限不得住，又怕劫空來相遇，更兼太歲坐宮中，限到其人尋死路) and WS1X:12 (如大小二限臨之，更遇祿存紫府，流昌必利 … 流年值之依此斷). Neither is rendered at source strength nor stated to exist and be left out; the adverse longevity-related period reading is thereby hidden (OD-INTERP-02). A revision should add a sentence noting that the sources have period verses for Thiên Mã, favourable and severely adverse (the latter worded non-deterministically, without a certain mortality prediction), which are not presented here.",
+          "locator": "W2:517-519; WS1X:12-12; sections[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Formation lines retained as excluded (W1_C:53 馬落空亡 … 雖祿沖會無用主奔波; favourable W1_C:30, W1_C:38-39, W1_G:47-50) are not mentioned. The general meaning of 馬遇空亡 is already given, so this is minor, but a one-line note that formation readings exist would be more complete.",
+          "locator": "W1_C:53-53; W1_C:30-30; W1_C:38-39; W1_G:47-50"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'các bản chép được dẫn không có tên nhóm Việt Nam nào bao gồm sao này' is awkward (a Chinese witness would not carry a Vietnamese group name); clearer would be that no group name for the star is attested and no Vietnamese grouping is applied.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The gap created by excluding the period verses (W2:517-519, WS1X:12 二限/流年 clauses) is not acknowledged anywhere in the public text, although the limitations section acknowledges other excluded items (the cross-palace women's verse, the 片火焚天 line). Silent omission of period verses is a disputes_and_gaps failure.",
+          "locator": "sections[4]; W2:517-519; WS1X:12-12"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health wording ('tai họa và bệnh tật') is attributed to the source with a scope caveat and the limitations disclaim individual conclusions; no certain prediction found.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval or image-verification status appears in public text. The Ming notes are correctly attributed to a single AI-read witness, described as what it is. Quotations are short.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and fact of the current thien_ma text against the retained lines W2:85/87/516/517-519, W1_K:142-144, WS1X:2/12, IZ3:517-519, W1_E:191-193, W1_C:30/38-39/53/76/85-86 and W1_G:47-54. Classification (cát tinh, not 正曜), element Hỏa, the Lộc Tồn / Tử Phủ / Xương Khúc preferences, the 驛馬 name, Lộc Mã giao trì with the Ming Giáp/Dần example, the 截路空亡 reading with the Ming Thân example and 宜僧道, the sub-type list, the toil when 交馳 meets 殺羊火截路, and the Phu Thê readings are faithfully and conditionally rendered; the women's Thiên Lương verse is stated at source strength. However, the retained period verses (W2:517-519, including the adverse 限到其人尋死路, and the 二限/流年 clauses of WS1X:12) are silently omitted, neither rendered nor acknowledged, which fails polarity_preservation and disputes_and_gaps under OD-INTERP-02. Rejected; a revision should add a neutral statement that favourable and adverse period verses exist and are not presented here, without any certain mortality wording.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_ma digest 4b2a37188d2c from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

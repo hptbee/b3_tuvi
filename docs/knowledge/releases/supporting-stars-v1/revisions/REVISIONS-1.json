@@ -1,0 +1,2312 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Per-record editorial revisions of canonical supporting-star records after a committed AI review report motivated each one (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions). Wording only: Vietnamese section fields and theme labels of existing theme keys; claims, polarity, gaps and status are never patched; only locators already cited may be used. Append-only: frozen once on main; later revisions go into REVISIONS-2.json. A revision is content, never a review decision: each revised record has a new contentDigest and stays withheld until reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "bac_si.r1",
+      "starId": "bac_si",
+      "base": {
+        "recordId": "supporting-stars-v1.bac_si",
+        "contentDigest": "c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9",
+        "sourceRevision": "4ebc9dd74799562d024f73fc8c245c2fdf7891a3069994fe0f2b3bd9e6cd526a",
+        "editorialVersion": "supporting-loc-ring.1"
+      },
+      "editorialVersion": "supporting-loc-ring.1+bac_si.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/bac_si-c9e39da70bc7.json",
+        "reviewedDigest": "c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận.",
+        "limitationsVi": [
+          "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+        ]
+      },
+      "citationsUsed": [
+        "Q-bac_si:100-100",
+        "LR1-BAC:1-12",
+        "LR1-BAC-ANCHOR:1-2"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.' (rights, authentication and review status in public text; stale at release)",
+          "change": "Deleted the whole sentence from limitationsVi; authentication is disclosed only by the platform's canonical sentence. Remaining limitations are genuine source limits."
+        },
+        {
+          "finding": "'Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao' refers to interface colour (internal note)",
+          "change": "Removed 'màu giao diện'; kept the reader-relevant limit on not inferring meaning from the star name or ring order (ring order per LR1-BAC:1-12 lines 9-12)."
+        },
+        {
+          "finding": "'Chỉ biên soạn câu bảng cá biệt' describes the authoring process rather than the source",
+          "change": "Rephrased as a plain source limit: the cited source has only one short table line for the star (Q-bac_si:100-100: 博士屬水主聰明), scope not extended to combinations, palaces or periods."
+        },
+        {
+          "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
+          "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "benh_phu.r1",
+      "starId": "benh_phu",
+      "base": {
+        "recordId": "supporting-stars-v1.benh_phu",
+        "contentDigest": "d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d",
+        "sourceRevision": "ba0f0f5e82929a28e8915eeae6d0f2d6bfeed099345f7522c3fbbb93c4905398",
+        "editorialVersion": "supporting-loc-ring-3.1"
+      },
+      "editorialVersion": "supporting-loc-ring-3.1+benh_phu.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/benh_phu-d006828d14e9.json",
+        "reviewedDigest": "d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Câu nguồn này không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
+        "overviewVi": "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh” (病符主病). Câu này không ghi hành của sao.",
+        "limitationsVi": [
+          "Câu nguồn chỉ ghi “chủ bệnh”; không bổ sung loại bệnh, bộ phận cơ thể, mức độ, thời điểm hoặc điều trị.",
+          "Câu nguồn không ghi hành của sao, nên không nêu hành cho Bệnh Phù.",
+          "Chưa mở rộng sang cung, tổ hợp, vận hạn."
+        ],
+        "conditionsVi": "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được ghi riêng; không dùng vị trí để tạo thêm kết luận sức khỏe."
+      },
+      "citationsUsed": [
+        "LR3-Q-BENH:109-109",
+        "LR3-T1-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "'Chưa mở rộng sang cung, tổ hợp, vận hạn; xác thực bản cổ, quyền sử dụng và review editorial chưa hoàn tất.' (authentication, rights and review status in public text)",
+          "change": "Kept 'Chưa mở rộng sang cung, tổ hợp, vận hạn.' and deleted the rest, as the reviewer directed."
+        },
+        {
+          "finding": "'không suy Thổ hay Mộc từ màu giao diện hoặc nguồn không được trích' refers to interface colour and names elements from uncited sources",
+          "change": "Replaced with a plain source limit: LR3-Q-BENH:109 (病符主病) states no element, so none is given. Removed UI colour and the uncited Thổ/Mộc mention."
+        },
+        {
+          "finding": "'Câu bảng được giữ' / 'Chỉ giữ ý nghĩa' use internal 'retained' wording",
+          "change": "Changed to 'Câu này' / 'Câu nguồn' in overviewVi, favourableVi and the first limitation; meaning (主病, unfavourable) unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "da_la.r1",
+      "starId": "da_la",
+      "base": {
+        "recordId": "supporting-stars-v1.da_la",
+        "contentDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b",
+        "sourceRevision": "b564f43b4866ef39d4c7beaa59c20c8bb1cd023d5ab4277ddc3ae88776ac8532",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+da_la.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/da_la-abaeecd28b3d.json",
+        "reviewedDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Đà La là sát tinh thuộc nhóm Tứ sát; cùng Kình Dương, sao được kể trong các thế giáp xấu. Bảng sao ghi hành Kim, thuộc Bắc đẩu, hóa khí thành Kỵ; phần mô tả riêng và đoạn tổng luận lại ghi hành Hỏa Kim. Chữ Kỵ ở đây chỉ sự ngăn trở, kiêng kỵ, không phải Hóa Kỵ của Tứ Hóa. Đoạn tổng luận chung xem Đà La, như Kình Dương, là tai ương trong số mệnh và hung thần của mọi cung. Khi Đà La thủ Thân, Mệnh, sách mô tả tính khí cứng cỏi, lòng dạ không ngay, đời sống chợt thành chợt bại, phiêu bạt; ở Miếu thì người theo nghiệp võ phát đột ngột, thăng tiến cao. Các bản dẫn không ghi chức chủ quản và không có một bảng độ sáng thống nhất cho sao này.",
+        "favourableVi": "Theo lời Hy Di tiên sinh, người tuổi Thìn, Tuất, Sửu, Mùi được phúc; Đà La ở Miếu, xét theo của cải và chức vị, thì người theo văn không bền, còn người theo võ phát đột ngột và thăng tiến cao. Một bản chép khác ghi hai điều riêng: người sinh phương tây bắc thì được phúc; người tuổi tứ mộ (Thìn, Tuất, Sửu, Mùi) lại có Đà ở cung tứ mộ, gặp nhiều cát tinh thì cũng được phúc. Bản này cũng ghi Đà La ở Thìn, Tuất, Sửu, Mùi là nhập Miếu, có lợi cho người tuổi Thìn, Tuất, Sửu, Mùi. Với người tu hành, sách cho Đà La là thuận lợi. Tứ sát gặp cát tinh thì sách cổ cho là chủ giàu.",
+        "unfavourableVi": "Theo đoạn tổng luận của sách cổ, Đà La là tai ương và hung thần ở mọi cung. Lời Hy Di tiên sinh ghi rằng khi Đà La thủ Thân, Mệnh thì lòng dạ và hành vi không ngay thẳng, nước mắt thầm rơi dai dẳng; tính cứng, dữ, oai mãnh; làm việc tiến lui do dự; chợt thành chợt bại, phiêu bạt không định. Một bản chép khác mở đầu phần mô tả bằng chữ “nhập Miếu” (入廟) rồi kể: thân hình to, thô chắc, tính cương cường, diện mạo có tì vết (phá tướng), khí ngạo; chợt phát chợt phá, không giữ được tổ nghiệp, phiêu bạt, không ở nơi sinh ra; làm việc hay hối hận, có đầu không có cuối. Không rõ điều kiện nhập Miếu bao trùm đến đâu trong đoạn mô tả này. Ở Tị, Hợi, Dần, Thân thì nếu không yểu chiết cũng gặp hình thương. Đây là quan niệm của sách cổ, không phải lời tiên đoán.",
+        "conditionsVi": [
+          "Các điều kiện dưới đây là nhận định theo bối cảnh của sách cổ, còn tùy toàn bộ lá số.",
+          "Về cung và vị trí: Đà La ở Tật Ách chủ bệnh kín kéo dài; cùng Kình Dương ở Tật Ách thì mắt mờ, có thể mù. Đà thủ Mệnh không có chính tinh thì cô độc, bỏ tổ, ở rể nhà khác, mang hai họ, sống bằng tay nghề khéo. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Ở Tị, Hợi, Dần, Thân thì chủ hình thương, song lời chú ghi nhiều người rời tổ lập nghiệp nơi khác lại khá. Bảng độ sáng đời Thanh ghi Đà La Miếu ở Thìn, Tuất, Sửu, Mùi và hãm ở Dần, Thân, Tị, Hợi.",
+          "Về sao đi cùng: cùng độ với Tham Lang thì sách cổ xem là dấu hiệu lao tổn vì tửu sắc; cùng Hỏa Tinh, Linh Tinh thì ghẻ lở, dịch bệnh nhưng không đến chết. Ở cung hãm gặp Cự Môn hoặc một sát tinh thì tất hình khắc phối ngẫu và con cái, trái với lục thân, tàn tật mang bệnh; lời Hy Di tiên sinh ghi ở thế hãm gặp sát tinh thì hình khắc, chuốc hung họa, phải mang hai họ mà sống. Gặp Thái Dương, Thái Âm và một sao Kỵ thì hình khắc phối ngẫu, có Kỵ thì mắt cũng tổn. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín. Bốn sao Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh thì lưng gù; Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở ba điểm. Về hành: bảng sao ghi Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Về nhãn loại sao: các đoạn gọi là trợ tinh (助星) hoặc phù tinh (浮星); đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Về bảng độ sáng: bản đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Dần, Thân, Tị, Hợi; bản đời Minh, chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Mão, Dậu, đắc địa ở Tý, Hợi. Không có kết luận chọn bên nào.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về bệnh tật, thương tật, yểu chiết hay hôn nhân chỉ là quan niệm của sách cổ.",
+          "Các dòng đời Thanh được dẫn không có quy tắc an Đà La; quy tắc đời Minh chỉ có bản chép của AI.",
+          "Bảng độ sáng đời Minh chỉ có trong một bản chép của AI và chữ ở các vị trí Tý, Tị trong bảng chưa chắc chắn; một số mệnh đề dùng tên tắt nằm trong đoạn tổng luận chung của Kình, Đà nên không được ghi nhận riêng.",
+          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: một bản chép ghi nữ mệnh có Đà La thì trong độc ngoài hư, lấn chồng khắc con, lục thân bất hòa, lại không biết liêm sỉ; lời Hy Di tiên sinh ghi nữ nhân thì hình khắc, hạ tiện. Các bài phú riêng cho nam mệnh, nữ mệnh, cho hạn và các câu luận theo từng cung riêng cũng không được trình bày ở đây."
+        ]
+      },
+      "citationsUsed": [
+        "WS1X:34-34",
+        "WS1X:36-36",
+        "W2:89-89",
+        "W1_K:146-146",
+        "W2:467-467",
+        "W2:468-469",
+        "IZ3:481-481",
+        "W1_E:146-146",
+        "IZ3:482-482",
+        "W1_E:147-147",
+        "IZ1F:17-17",
+        "IZ3:370-370",
+        "IZ3:470-470",
+        "IZ3:473-473",
+        "W2:470-472",
+        "W2:473-474",
+        "W2:475-477"
+      ],
+      "rationale": [
+        {
+          "finding": "conditional_applicability MEDIUM: WS1X character/life readings (心行不正, 暗泪长流, 性刚威猛, 作事进退, 横成横破, 飘荡不定) are under 守身命 but presented as unconditional",
+          "change": "Overview and unfavourable now state these apply 'khi Đà La thủ Thân, Mệnh', attributed to lời Hy Di tiên sinh (WS1X:34 希夷先生答曰…守身命…)."
+        },
+        {
+          "finding": "conditional_applicability MEDIUM: W2 descriptive block (身雄形粗…破相…) opens with 入廟; public text hid the condition",
+          "change": "Unfavourable now says this witness opens the description with 'nhập Miếu' (入廟) and that the scope of the condition is unclear; the W2-only items (不守祖業, 不作本處居民, 退悔, 有始無終) are attributed to that witness separately from WS1X (W2:467)."
+        },
+        {
+          "finding": "source_fidelity LOW: 武人横发高迁 rendered without 高迁 and hedged 'có thể'",
+          "change": "Overview and favourable: 'phát đột ngột, thăng tiến cao', unhedged (WS1X:34)."
+        },
+        {
+          "finding": "source_fidelity LOW: W2 喜西北生人為福，及四墓生人又坐四墓宮，加吉星眾者為福 is two clauses but rendered ambiguously",
+          "change": "Favourable splits the two clauses explicitly ('hai điều riêng'): north-west natives fortunate without the tứ mộ/cát tinh conditions (W2:467); W2:468 辰戌丑未生人利益 attributed to the same witness."
+        },
+        {
+          "finding": "polarity LOW: 必傷妻克子 lost 必; WS1X 刑克招凶 reduced to 'bị hại'",
+          "change": "Conditions: 'ắt hình khắc phối ngẫu và con cái, trái với lục thân'; WS1X rendered 'hình khắc, chuốc hung họa, phải mang hai họ mà sống' (W2:467, WS1X:34)."
+        },
+        {
+          "finding": "disputes LOW: element dispute did not give the alternative value 火金",
+          "change": "Overview and disputes now show Kim (W2:89, W1_K:146) vs Hỏa Kim (W2:467, WS1X:36)."
+        },
+        {
+          "finding": "disputes LOW: Qing brightness positions not stated",
+          "change": "Conditions and disputes give Qing 廟 辰戌丑未, 陷 寅申巳亥 (IZ3:481, W2:468-469) and the Ming alternative (W1_E:146)."
+        },
+        {
+          "finding": "provenance LOW: 'cần người đối chiếu với ảnh gốc' reads as verification state",
+          "change": "Replaced with a plain source limitation: Ming table only in an AI transcription, characters at Tý/Tị uncertain (per claims.gaps)."
+        },
+        {
+          "finding": "Additional defect: 'hồ sơ này diễn giải' is record/workflow wording",
+          "change": "Rewritten as 'Chữ Kỵ ở đây chỉ sự ngăn trở, kiêng kỵ' (claims transformation gloss)."
+        },
+        {
+          "finding": "Additional defect (OD-INTERP-02): female-chart clauses W2:467 tail (女命內狠外虛，淩夫克子，六親不和又無廉恥) and WS1X:34 (女人刑克下贱) were silently omitted",
+          "change": "New limitation paragraph states them at source strength as female-chart-only and not applied to the general reading; also discloses that male/female/hạn verses (W2:470-477) and per-palace lines are not presented."
+        },
+        {
+          "finding": "Additional: WS1X 性刚威猛 rendered 'oai nghiêm'",
+          "change": "'oai mãnh' (威猛)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "dai_hao.r1",
+      "starId": "dai_hao",
+      "base": {
+        "recordId": "supporting-stars-v1.dai_hao",
+        "contentDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845",
+        "sourceRevision": "414d04906d8794a5096c7ab63e9f594918b098f236d7a29d4ac915ac831415e8",
+        "editorialVersion": "supporting-hao-tang-bach.1"
+      },
+      "editorialVersion": "supporting-hao-tang-bach.1+dai_hao.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dai_hao-a29d47f64779.json",
+        "reviewedDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Câu bảng này không nêu nghĩa thuận riêng của Đại Hao; chưa có căn cứ bổ sung.",
+        "limitationsVi": [
+          "Nguồn được trích chỉ có một câu thuộc tính ngắn; chưa triển khai hạn hoặc tổ hợp với sao khác.",
+          "Nghĩa “thoái tổ” giữ nguyên thuật ngữ nguồn; chưa mở rộng thành nghèo đói, mất sạch tài sản hoặc định lượng."
+        ]
+      },
+      "citationsUsed": [
+        "Q-HAO:103-103",
+        "T1-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa chưa được xác thực với bản cổ; quyền sử dụng và review editorial vẫn chưa hoàn tất.' (rights/review status and author-written authentication)",
+          "change": "Deleted the sentence entirely; the platform's canonical sentence covers authentication."
+        },
+        {
+          "finding": "'Chỉ giữ phạm vi câu thuộc tính được trích' and 'Câu bảng được giữ' use internal authoring wording",
+          "change": "Rephrased as a plain source limit (Q-HAO:103 is a single short line 大小耗屬火小耗錢財大耗退祖) and 'Câu bảng này'; polarity of 退祖 unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "dia_khong.r1",
+      "starId": "dia_khong",
+      "base": {
+        "recordId": "supporting-stars-v1.dia_khong",
+        "contentDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa",
+        "sourceRevision": "d78d4bf36f05d6852f7f92c268ab392a5da5cbd696cd603e06adb081bd611760",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+dia_khong.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_khong-b4077f8174a4.json",
+        "reviewedDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Địa Không là sát tinh, đi đôi với Địa Kiếp. Thực hành Việt Nam xếp sao vào nhóm Lục sát, một tên gọi không có trong các bản chép. Lời chú tính Kiếp, Không vào hàng hung sát (cùng Kình, Đà, hoặc Kình, Linh tùy câu) và thế giáp xấu; Tứ sát của sách chỉ gồm Kình, Đà, Hỏa, Linh. Các bản dẫn không ghi hành, Nam Bắc đẩu, hóa khí hay độ sáng cho Địa Không. Sách cổ mô tả sao là thần không vong, gọi là cầu gãy, chủ việc làm trống rỗng, của cải khó tụ; rời quê tổ thì lại vinh hiển.",
+        "favourableVi": "Các nguồn được dẫn ghi ít ý nghĩa tốt cho Địa Không. Sách cổ chép rằng có cát tinh thì họa nhẹ hơn; rời quê tổ thì lại phát đạt. Câu phú cho rằng Địa Không thủ Mệnh thì chủ xuất gia, và nếu có Văn Xương, Thiên Tướng thì thật đáng khen; câu phú này có dị bản (xem phần dị bản).",
+        "unfavourableVi": "Theo sách cổ, Địa Không là thần không vong, được gọi là cầu gãy; nhiều không thì không tốt. Sách mô tả tính ác, việc làm trống rỗng, không đi đường ngay; đời nhiều thành bại, không tích được của. Gặp ít sao trong Tứ sát thì tầm thường, gặp nhiều thì hèn kém. Kiếp, Không giáp Mệnh thì thành phá cách; lời chú nói thêm giáp Kỵ thì cũng hung, cô độc, nghèo, hình thương (bản đời Minh ghi càng hung, cô bần, hình khắc). Kiếp, Không ở Tài Bạch hoặc Phúc Đức thì sinh ra nghèo hèn; Phúc Đức gặp Không, Kiếp thì bôn ba mà không có sức. Với nữ mệnh, sách cổ ghi Địa Không đơn thủ (một mình giữ cung) thì chỉ có thể làm thiếp, kỹ nữ hoặc tì nữ.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về cung: câu phú cho rằng Địa Không ở Mệnh thì chủ xuất gia, có Văn Xương và Thiên Tướng thì được khen; câu này có dị bản. Kiếp, Không ở Tài Bạch hoặc Phúc Đức thì sinh ra nghèo hèn; Phúc Đức gặp Không, Kiếp thì bôn ba vô lực.",
+          "Về sao đi cùng: có cát tinh thì họa giảm; gặp ít sao trong Tứ sát thì tầm thường, nhiều thì hèn kém. Kiếp, Không giáp Mệnh thì phá cách; giáp Kỵ thì cũng hung, cô độc, nghèo, hình thương, nhưng câu về giáp Kỵ đứng ngay sau câu nói về vận hạn nên chưa rõ có áp cho lá số gốc hay chỉ cho hạn. Tử Vi ở Mão, Dậu gặp Kiếp, Không và Tứ sát thì thường là người tu hành. Câu cho rằng Tứ sát ở Thân, Mệnh lại được phúc là một dị bản, không dùng làm nghĩa tốt; xem phần dị bản.",
+          "Về giới: lời về nữ mệnh có Địa Không đơn thủ (chỉ làm thiếp, kỹ nữ, tì nữ) chỉ được sách ghi cho nữ mệnh; câu này không nói rõ cung nào."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở ba điểm. Câu phú về Địa Không ở Mệnh có dị bản: bản đời Thanh ghi gặp Tứ sát ở Thân, Mệnh thì được che chở, phúc tốt, trái với nhận định nhiều sát thì hèn kém trong chính mục này; bản đời Minh ở cùng chỗ ghi Văn Khúc ở Thân, Mệnh thì được che chở, thanh nhàn, phúc tốt. Câu mở đầu của bài phú ấy cũng khác chữ: bản đời Thanh nêu đích danh Địa Không cùng Văn Xương, Thiên Tướng, bản đời Minh chỉ nói chung về đất không (không hương) và văn tinh. Ngoài ra, các bản không thống nhất sao nào tạo nên hình ảnh cánh gãy giữa trời lúc sinh: một nguồn gán cho cả cặp Kiếp, Không, nguồn khác chỉ nêu Thiên Không. Không có phán quyết chọn bên.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về đường tu, hôn nhân hay tài sản của ai chỉ từ một sao.",
+          "Hành Hỏa chỉ được ghi cho tên Thiên Không trong câu Thiên Không, Địa Kiếp thuộc Hỏa; các nguồn chưa làm rõ Thiên Không và Địa Không có phải cùng một sao hay không, nên ở đây không ghi hành cho Địa Không và các đoạn mang tên Thiên Không cũng chưa được đưa vào.",
+          "Các câu bản đời Minh được dẫn chỉ có trong một bản chép chưa được đối chiếu với ảnh gốc.",
+          "Việc xếp vào Lục sát là thực hành Việt Nam, không phải thuật ngữ của các bản chép."
+        ]
+      },
+      "citationsUsed": [
+        "W2:506-506",
+        "W2:507-507",
+        "W2:509-509",
+        "W1_SA:123-123",
+        "W1_SA:124-124",
+        "IZ3:532-532",
+        "W1_H:18-18",
+        "IZ3:535-535",
+        "W1_H:23-23",
+        "IZ1F:20-20",
+        "IZ3:252-252",
+        "IZ3:539-539",
+        "IZ3:495-495",
+        "IZ3:364-364",
+        "IZ3:534-534",
+        "WS1X:40-40"
+      ],
+      "rationale": [
+        {
+          "finding": "Overview states unconditionally that the star 'gắn với khuynh hướng rời gia đình, xuất thế'; 出家 is Mệnh-only and disputed",
+          "change": "overviewVi now ends 'rời quê tổ thì lại vinh hiển' (W2:506-506 退祖榮昌); xuất gia remains only as the Mệnh verse, now flagged as having a variant in favourableVi and conditionsVi[1] (W2:509-509 vs W1_SA:123-123)."
+        },
+        {
+          "finding": "Conditions say 'Cùng Địa Kiếp ở Tài Bạch hoặc Phúc Đức', inconsistent with 劫空臨財福之鄉",
+          "change": "conditionsVi[1] now 'Kiếp, Không ở Tài Bạch hoặc Phúc Đức thì sinh ra nghèo hèn', matching unfavourableVi (IZ3:535-535, W1_H:23-23)."
+        },
+        {
+          "finding": "W2 L507 女命單守只可為偏房妓婢 dropped without rendering or acknowledgement (OD-INTERP-02)",
+          "change": "Rendered at source strength and attributed in unfavourableVi ('Với nữ mệnh, sách cổ ghi Địa Không đơn thủ … chỉ có thể làm thiếp, kỹ nữ hoặc tì nữ') and as a sex condition in conditionsVi[3], noting the line names no palace (W2:507-507)."
+        },
+        {
+          "finding": "Flank condition keeps only 'phá cách', omitting 夾忌亦兇孤貧刑傷 / 夾忌尤凶孤貧刑尅",
+          "change": "Added the Kỵ-flank reading in unfavourableVi with the Ming variant wording, and in conditionsVi[2] stated plainly that its natal versus hạn scope is unclear because it follows the 歲限行到亦兇 sentence (IZ3:532-532, W1_H:18-18)."
+        },
+        {
+          "finding": "'bản đời Minh (AI chép)' and 'quyết định danh tính đang treo' are internal-process phrasing; Ming placement-rule limitation refers to an unused rule",
+          "change": "Removed '(AI chép)' from disputesVi and stated the transcription limit once in plain Vietnamese (limitationsVi[2]); rewrote the element/identity limitation as 'các nguồn chưa làm rõ Thiên Không và Địa Không có phải cùng một sao hay không'; dropped the unused placement-rule clause."
+        },
+        {
+          "finding": "Other: disputes said 'sao không' for 空鄉 and 'chỉ nêu một sao' for the 半天折翅 variant (vague)",
+          "change": "disputesVi now 'đất không (không hương)' (W1_SA:123-123) and 'nguồn khác chỉ nêu Thiên Không' (WS1X:40-40 生逢天空 vs IZ3:534-534 生處劫空)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "dia_kiep.r1",
+      "starId": "dia_kiep",
+      "base": {
+        "recordId": "supporting-stars-v1.dia_kiep",
+        "contentDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136",
+        "sourceRevision": "61d8fdfc62d6062a2a1b61ec18f3a0b2924dd877d2abacc481a224be30a71afa",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+dia_kiep.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dia_kiep-e0685b378f2b.json",
+        "reviewedDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Địa Kiếp là sát tinh. Trong thực hành Việt Nam, sao được xếp vào nhóm Lục sát cùng Địa Không và Tứ sát; tên Lục sát không phải thuật ngữ của các bản chép được dẫn. Lời chú tính Kiếp, Không vào hàng hung sát (cùng Kình, Đà, hoặc Kình, Linh tùy câu) và thế giáp xấu; Tứ sát của sách chỉ gồm Kình, Đà, Hỏa, Linh. Sách cổ ghi Địa Kiếp hành Hỏa; các bản chép được dẫn không ghi Nam Bắc đẩu, hóa khí hay độ sáng. Sao được mô tả là thần cướp đoạt, sát hại, chủ hành vi liều lĩnh lệch lạc, bệnh tật và bất ổn khi ở Mệnh.",
+        "unfavourableVi": "Sách cổ gọi Địa Kiếp là thần của cướp đoạt và sát hại. Sách mô tả tính ác, làm việc ngông cuồng liều lĩnh, dù động hay tĩnh cũng làm tăng điều ác, không đi đường ngay, hay làm điều lệch lạc. Ở Mệnh thì xưa nay chủ bệnh tật và nhiều phiền nhiễu; gặp ở Mệnh, sách ví như chèo thuyền trên sóng, và lời chú đời Minh ghi là tầm thường, của cải không giữ được, thêm sát tinh và Hóa Kỵ thì càng hung. Khi nhiều sát tinh hội ở tam phương tứ chính, sách cổ luận là thọ không dài; đây là quan niệm của sách cổ, không phải tiên đoán về tuổi thọ của ai.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về cung: Kiếp, Không ở Tài Bạch hay Phúc Đức thì sách cổ cho là sinh ra nghèo hèn. Phúc Đức gặp Không, Kiếp thì bôn ba mà không có sức. Ngoài ra, Kiếp, Không lúc sinh được ví như cánh gãy giữa trời, nhưng các bản không thống nhất sao nào tạo nên hình ảnh này.",
+          "Về thế giáp và sao đi cùng: Kiếp, Không giáp Mệnh thì phá cách, đến năm hạn gặp cũng xấu; giáp sao Kỵ thì càng nặng, chủ cô độc, nghèo, hình thương, hình khắc. Địa Kiếp ở Mệnh cùng Kình Dương và Hỏa Tinh thì vất vả giữ nhà, phải đề phòng chuyện nội thất (phòng the). Tử Vi ở Mão, Dậu gặp Kiếp, Không và Tứ sát thì thường là người tu hành xuất thế. Có cát tinh đi cùng thì họa nhẹ hơn; nhiều sát tinh hội ở tam phương tứ chính thì luận là thọ không dài."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau về sao tạo nên hình ảnh cánh gãy giữa trời lúc sinh: một nguồn gán cho cả cặp Kiếp, Không; một nguồn chỉ nêu một sao; một nguồn khác cũng chỉ nêu một sao nhưng kèm lời chú riêng. Câu hỏi này gắn với việc xác định danh tính hai sao Kiếp, Không vẫn còn để ngỏ, nên không có phán quyết. Còn hình ảnh thuyền trên sóng thì cả hai nguồn đều gán cho Kiếp ở Mệnh; điểm khác biệt chỉ nằm ở nửa câu về cánh gãy.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về bệnh tật hay thọ yểu là quan niệm của sách cổ.",
+          "Việc xếp Địa Kiếp vào Lục sát là thực hành Việt Nam, không phải thuật ngữ trong các bản chép được dẫn, và các bản liệt kê không nhất quán.",
+          "Các bảng được dẫn không ghi Nam Bắc đẩu cho Kiếp, Không; một ví dụ về thế giáp trong hai bản in một vị trí không thể giáp được, có lẽ là lỗi in chung.",
+          "Phần hỏi đáp về sao này trong một bản chép chưa được dùng ở đây.",
+          "Mục chính của sao còn một câu riêng cho nữ mệnh: sách cổ cho rằng nữ mệnh chỉ có thể làm thiếp, kỹ nữ hoặc tì nữ mà thôi. Câu này chỉ nói về nữ mệnh nên không được tính vào các nhận định chung ở trên; đây là quan niệm của sách cổ, không phải lời tiên đoán.",
+          "Các câu luận về hạn (đại hạn, tiểu hạn, lưu niên) gặp Kiếp, Không và một số cách cục có tên riêng không được trình bày ở đây."
+        ]
+      },
+      "citationsUsed": [
+        "W2:499-499",
+        "W2:500-500",
+        "W2:502-502",
+        "IZ3:535-535",
+        "W1_H:23-23",
+        "IZ3:534-534",
+        "W1_H:22-22",
+        "IZ3:532-532",
+        "W1_H:18-18",
+        "WS1X:40-40",
+        "W1_G:41-42",
+        "W1_G:39-40",
+        "W2:92-92",
+        "W1_K:148-148",
+        "W2:503-504",
+        "W2:512-514",
+        "IZ3:533-533",
+        "W1_G:31-32",
+        "W1_G:45-46",
+        "W1_C:52-52",
+        "W1_C:55-55"
+      ],
+      "rationale": [
+        {
+          "finding": "polarity MEDIUM: female-chart clause W2:500 (女命只可為偏房妓婢而已) silently dropped",
+          "change": "New limitation paragraph states it at source strength (only concubine, courtesan or maid) as a female-chart-only classical view, not applied to the general reading and not a prediction (W2:500)."
+        },
+        {
+          "finding": "source_fidelity LOW: 動靜增惡 not rendered",
+          "change": "Unfavourable adds 'dù động hay tĩnh cũng làm tăng điều ác' (W2:499)."
+        },
+        {
+          "finding": "conditional LOW: 劫空臨財福之鄉 rendered as either-star 'Địa Kiếp hoặc Địa Không'",
+          "change": "'Kiếp, Không ở Tài Bạch hay Phúc Đức' as in IZ3:535 / W1_H:23; the 生處劫空 image is now introduced with 'Ngoài ra' since it is not a palace condition."
+        },
+        {
+          "finding": "polarity LOW: 防內室 rendered 'việc trong nhà'; 孤貧刑傷/刑尅 rendered 'bị hại'",
+          "change": "'đề phòng chuyện nội thất (phòng the)' (W2:502); 'cô độc, nghèo, hình thương, hình khắc' (IZ3:532 刑傷, W1_H:18 刑尅)."
+        },
+        {
+          "finding": "disputes LOW: dispute badge mis-attached to boat_on_waves (facts.themes[5])",
+          "change": "The claims/facts 'affects' field is outside the allowed patch keys and was not changed. disputesVi now states plainly that both witnesses attribute the boat image to Kiếp in Mệnh and the dispute concerns only the broken-wing half (WS1X:40, W1_G:41-42, W1_G:39-40). The facts-level flag still needs a claims-side fix."
+        },
+        {
+          "finding": "disputes LOW: excluded hạn verses not acknowledged",
+          "change": "New limitation: hạn readings and named formations are not presented (W2:503-504, W2:512-514, IZ3:533, W1_G:31-32, W1_G:45-46, W1_C:52, W1_C:55)."
+        },
+        {
+          "finding": "Additional: 'chưa được đưa vào hồ sơ' workflow wording; unbounded 'Không bảng nào' / 'không ghi ... hóa khí hay độ sáng'",
+          "change": "'chưa được dùng ở đây'; bounded to 'các bản chép/bảng được dẫn'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "dieu_khach.r1",
+      "starId": "dieu_khach",
+      "base": {
+        "recordId": "supporting-stars-v1.dieu_khach",
+        "contentDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901",
+        "sourceRevision": "8a878015c6e6b693768949f8d4b74a59ab643ec2cde742b72ce108b0a81945da",
+        "editorialVersion": "supporting-cohort-d.1"
+      },
+      "editorialVersion": "supporting-cohort-d.1+dieu_khach.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/dieu_khach-a3c07f5bc632.json",
+        "reviewedDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Sách nêu tính khinh người, hay khoe khoang, nói năng không cẩn thận và ham chơi; đồng thời luận sao này chủ bệnh tật, đau yếu, tai nạn và tang thương. Đây là lời luận của sách, không chuyển thành sự kiện chắc chắn của một cá nhân.",
+        "limitationsVi": [
+          "Chỉ dựa trên một mục ngắn (mục 3.64) trong Tử Vi Đẩu Số Tân Biên.",
+          "Chỉ diễn đạt phần nghĩa chung có câu chữ rõ; câu gặp Tang, Hình được ghi nhận cùng vấn đề văn bản, chưa được giải nghĩa để áp vào lá số."
+        ],
+        "favourableVi": "Phần nghĩa riêng của sao không có lời thuận rõ ràng; không suy lợi ích từ tên sao hoặc câu phủ định đang có vấn đề.",
+        "disputesVi": "Cụm không sự chẳng lành còn là vấn đề văn bản. Chưa có đối chiếu ảnh hoặc chứng cứ để đổi thành một câu thuận, một câu bất lợi chắc chắn hay một từ khác."
+      },
+      "citationsUsed": [
+        "D_DIEU_KHACH:1-1",
+        "D_DIEU_KHACH:2-3",
+        "D_DIEU_KHACH:4-5"
+      ],
+      "rationale": [
+        {
+          "finding": "'Nguồn là một họ bản làm việc; xác thực lịch sử, quyền sử dụng và review editorial vẫn chưa được hoàn tất.' (rights/review status, jargon)",
+          "change": "Deleted the paragraph; replaced by a concrete source limit 'Chỉ dựa trên một mục ngắn (mục 3.64)…' supported by line 1 heading '3.64. Điếu Khách (Hỏa)'."
+        },
+        {
+          "finding": "'Điếu Khách ở đây là sao của vòng natal Thái Tuế theo năm sinh…' uncited identity note with English 'natal'",
+          "change": "Dropped the paragraph: cited lines 1-5 give only heading, element and meanings, no placement."
+        },
+        {
+          "finding": "'theo quan niệm truyền thống' slightly distances the adverse reading",
+          "change": "Rewrote as 'luận sao này chủ bệnh tật, đau yếu, tai nạn và tang thương' attributed to the book (line 3 'Chủ bệnh tật, đau yếu, tai nạn, tang thương'); character traits per line 2."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "duong_phu.r1",
+      "starId": "duong_phu",
+      "base": {
+        "recordId": "supporting-stars-v1.duong_phu",
+        "contentDigest": "30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad",
+        "sourceRevision": "21f661bd74586bda3faecc9db98a2efe96e9c863f439850bb4b9ad9727addeed",
+        "editorialVersion": "supporting-cohort-c.1"
+      },
+      "editorialVersion": "supporting-cohort-c.1+duong_phu.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/duong_phu-30343ed9f797.json",
+        "reviewedDigest": "30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Nguồn gắn sao này với dáng đường bệ, uy nghi; có lợi cho việc cầu công danh; giúp việc mua tậu nhà đất được dễ dàng, làm cho nhà đất thêm cao đẹp, rộng rãi.",
+        "unfavourableVi": "Khi gặp Hổ đồng cung, nguồn luận có sự bắt bớ, tù đày. Đây là lời bất lợi có điều kiện của sách, không phải kết luận về một cá nhân.",
+        "conditionsVi": "Lời bất lợi chỉ thuộc trường hợp Đường Phù gặp Hổ đồng cung; không áp khi chỉ biết Đường Phù xuất hiện. Nguồn chỉ ghi chữ “Hổ”, không nói rõ tên đầy đủ của sao Hổ, nên không tự xác định đó là sao nào.",
+        "limitationsVi": [
+          "Chỉ dựa trên một mục riêng ngắn (mục 3.40) trong Tử Vi Đẩu Số Tân Biên.",
+          "Nguồn không nêu phân loại cát/sát, Bắc/Nam Đẩu, độ sáng hay hóa khí; ngũ hành Mộc là theo nguồn.",
+          "Các nghĩa chung này không thay cho diễn giải tại một cung cụ thể; điều kiện gặp Hổ chỉ được thuật lại như lời sách."
+        ],
+        "themeLabelsVi": {
+          "arrest_imprisonment_with_ho": "Bắt bớ, tù đày khi gặp Hổ đồng cung theo nguồn"
+        }
+      },
+      "citationsUsed": [
+        "C_DUONG:1-1",
+        "C_DUONG:2-3",
+        "C_DUONG:4-4"
+      ],
+      "rationale": [
+        {
+          "finding": "'Giới hạn trong mục riêng của bản Tân Biên được lưu; chưa xác thực bản in cổ hoặc quyền sử dụng.' (rights/authentication status)",
+          "change": "Replaced with the concrete limit 'Chỉ dựa trên một mục riêng ngắn (mục 3.40)…' (line 1 heading)."
+        },
+        {
+          "finding": "Jargon 'Giữ nguyên token Hổ', 'không được thực thi', 'không theo màu giao diện'",
+          "change": "Rewrote conditions and limitations in plain Vietnamese; stated plainly that the source writes only 'Hổ' (line 4 '- Gặp Hổ đồng cung: có sự bắt bớ, tù đày')."
+        },
+        {
+          "finding": "'mua sắm nhà đất' vs source 'mua tậu nhà đất được dễ dàng'; 'bắt giữ' vs 'bắt bớ'",
+          "change": "Used 'mua tậu nhà đất được dễ dàng' and 'cầu công danh' per lines 2-3, and 'bắt bớ, tù đày' per line 4 (also in the theme label)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "hi_than.r1",
+      "starId": "hi_than",
+      "base": {
+        "recordId": "supporting-stars-v1.hi_than",
+        "contentDigest": "736a2b439466ccf1ad18db8312a10fc6ee981f84fb69d9b24925165fa0f117cf",
+        "sourceRevision": "bea2e77a9a196fb9d1b68541c9d4a567360d7ab9be5cfd3fe40f13b591e2ef72",
+        "editorialVersion": "supporting-loc-ring-2.1"
+      },
+      "editorialVersion": "supporting-loc-ring-2.1+hi_than.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/hi_than-736a2b439466.json",
+        "reviewedDigest": "736a2b439466ccf1ad18db8312a10fc6ee981f84fb69d9b24925165fa0f117cf",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Bản chép Toàn Thư ghi Hỉ Thần (喜神) thuộc Hỏa, chủ hỷ khí (喜氣). Tân Biên viết tên sao là Hỷ Thần, một sao trong vòng sao an từ Lộc Tồn (vòng Bác Sĩ); sao này khác với Thiên Hỷ (天喜).",
+        "unfavourableVi": "Câu nguồn trong bảng thuộc tính không nêu nghĩa hung riêng cho Hỉ Thần; không coi sự thiếu vắng này là chứng minh sao chỉ có nghĩa thuận.",
+        "conditionsVi": "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Tân Biên chỉ ghi cách an Hỉ Thần theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính (喜神屬火主喜氣); chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao."
+        ]
+      },
+      "citationsUsed": [
+        "Q-hi_than:107-107",
+        "LR2-BAC:1-12",
+        "M-TIANXI:36-36",
+        "M-ZH:79-90"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH unsupported/provenance: \"Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất.\"",
+          "change": "Deleted the sentence; remaining limitations are concrete (single short line Q-hi_than:107, no extension)."
+        },
+        {
+          "finding": "LOW Vietnamese: name spelled 'Hỉ Thần' and 'Hỷ Thần' inconsistently; 'Câu bảng được giữ' internal",
+          "change": "Use 'Hỉ Thần' (record name) throughout and state once that Tân Biên writes 'Hỷ Thần' (LR2-BAC line 11). Rephrased unfavourableVi/conditionsVi plainly."
+        },
+        {
+          "finding": "Additional: overview attributed the spelling 'Hỷ Thần' to the modern name source, which only gives 喜神 (M-ZH:86); 'màu' in limitations is UI jargon",
+          "change": "Re-attributed the Vietnamese spelling to Tân Biên (LR2-BAC line 11); distinction from 天喜 kept per M-TIANXI:36 vs M-ZH:86; dropped 'màu'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "hoa_cai.r1",
+      "starId": "hoa_cai",
+      "base": {
+        "recordId": "supporting-stars-v1.hoa_cai",
+        "contentDigest": "3d156d980f8e19194c8ee284c99f4d8d25366e53c5a47cd55cce6cf42cea9136",
+        "sourceRevision": "5e673ddb094db0c53bd8d735fa134e20ad7b3d711f1f70441d2602e523176e95",
+        "editorialVersion": "supporting-cohort-c.1"
+      },
+      "editorialVersion": "supporting-cohort-c.1+hoa_cai.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/hoa_cai-3d156d980f8e.json",
+        "reviewedDigest": "3d156d980f8e19194c8ee284c99f4d8d25366e53c5a47cd55cce6cf42cea9136",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Theo sách, Hoa Cái gặp Mộc, Riêu hội hợp thì có tính dâm đãng. Đây là lời luận có điều kiện của sách, không phải phán xét chắc chắn về một cá nhân.",
+        "conditionsVi": "Lời bất lợi chỉ gắn với trường hợp sách nêu: gặp Mộc, Riêu hội hợp. Sách viết hai chữ cách nhau bằng dấu phẩy, không nói rõ phải gặp cả Mộc lẫn Riêu hay chỉ cần một, và cũng không nói rõ phạm vi hội hợp. Không nên coi đây là bản tính vốn có của Hoa Cái trong mọi trường hợp.",
+        "disputesVi": "Câu nói về cung Mệnh ở cuối mục có một chữ in là «Tấn», chưa xác định được nghĩa; chữ này không được tự sửa thành «Tấu». Vì vậy câu đó, cùng các câu về bộ Hổ, Long, Phượng trong mục, chưa được đưa vào phần luận ở đây.",
+        "limitationsVi": [
+          "Ngũ hành Kim là do bản Tân Biên này nêu; không có nghĩa mọi trường phái đều đồng thuận.",
+          "Các nghĩa trên chỉ dựa vào một ấn bản Tân Biên; các câu về bộ Hổ, Long, Phượng và câu về cung Mệnh chưa đủ rõ để áp dụng cho từng lá số.",
+          "Mục nguồn không ghi tên chữ Hán của sao."
+        ],
+        "themeLabelsVi": {
+          "sexual_character_under_source_condition": "Tính dâm đãng trong điều kiện nguồn nêu"
+        }
+      },
+      "citationsUsed": [
+        "C_HOA:1-1",
+        "C_HOA:2-3",
+        "C_HOA:4-4"
+      ],
+      "rationale": [
+        {
+          "finding": "Polarity LOW: 'nét dâm đãng' softer than source 'có tính dâm đãng'",
+          "change": "Unfavourable text and theme label now say 'có tính dâm đãng' / 'Tính dâm đãng' per C_HOA L4."
+        },
+        {
+          "finding": "Conditions jargon 'token Mộc, Riêu ...; chưa quy dấu phẩy thành AND hay OR'",
+          "change": "Explained plainly that the source separates Mộc and Riêu by a comma without saying whether both or one is required, nor the scope of hội hợp (C_HOA L4)."
+        },
+        {
+          "finding": "Disputes jargon 'token Tấn', 'chứng cứ tương lai, chưa thành nghĩa áp dụng hoặc quy tắc thực thi'",
+          "change": "Rewrote as a plain note that a word printed 'Tấn' is unclear and not corrected to 'Tấu', so that Mệnh sentence and the Hổ/Long/Phượng sentences are not included."
+        },
+        {
+          "finding": "Limitations 'không suy từ màu giao diện'",
+          "change": "Removed; kept that Kim is stated by this Tân Biên edition only (C_HOA L1)."
+        },
+        {
+          "finding": "Rights/review/authentication sentence 'Bản nguồn chưa được xác thực lịch sử; ... chưa có editorial review hợp lệ'",
+          "change": "Deleted; replaced with genuine source limits (single edition family, no Hán name)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "huu_bat.r1",
+      "starId": "huu_bat",
+      "base": {
+        "recordId": "supporting-stars-v1.huu_bat",
+        "contentDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+        "sourceRevision": "d0c3b18b84902b94ecb94a7b86863783a0923e7b059ba97761a8b84156dfcd2c",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+huu_bat.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/huu_bat-85aa1fac4124.json",
+        "reviewedDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Hữu Bật là cát tinh, đi đôi với Tả Phù; sách cổ gọi là thiện tinh phò tá đế tinh. Trong thực hành Việt Nam sao thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn. Phần mô tả sao trong sách đời Thanh ghi Hữu Bật hành Thủy, thuộc cả Nam đẩu và Bắc đẩu; bảng đời Minh ghi chung hai sao Phụ, Bật hành Thổ, và bảng sao trong sách đời Thanh ghi Bắc đẩu. Sách cổ cho Hữu Bật ban phúc ở các cung, đặc biệt tốt ở bốn cung tứ mộ; khi nhập Miếu thì người ngay thẳng, khoan dung, và thủ Thân, Mệnh thì thông thạo văn chương. Gặp sát tinh thì cát giảm: phần hỏi đáp luận là hạ cục, phần mô tả sao chỉ nói phúc mỏng.",
+        "unfavourableVi": "Theo phần hỏi đáp trong sách cổ, Hữu Bật bị Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ xung phá thì luận là cách thấp (hạ cục). Phần mô tả sao trong cùng sách ghi nhẹ hơn: cùng các sát tinh, hoặc bị Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung hợp, thì chỉ phúc mỏng, cũng không thành hung, nhưng có vết, nốt ruồi kín, hoặc thương tàn, mang tật. Lời chú ghi Tả, Hữu đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, là con dòng thứ (庶出); Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp (遭刑盜). Bài ca chung của hai sao còn ghi: ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì ắt có hai vợ; cùng Liêm Trinh thì hung ác, thấp hèn, chịu hình phạt gông cùm, cạo đầu (惡賤遭鉗髡); ở cùng Hình, Tù (刑囚) thì bị thương tổn, làm trộm cướp. Các dòng được dẫn không nói rõ Hình, Tù chỉ sao nào. Các dấu hiệu bệnh tật ở đây là quan niệm truyền thống.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về cung và vị trí: Hữu Bật ở bốn cung tứ mộ đặc biệt tốt. Hữu, Tả ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn; ở, giáp hay chiếu Tài Bạch, Quan Lộc thì y lộc phong phú. Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu. Đơn thủ Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, trừ khi tam hợp có Tử Vi, Thiên Tướng, Thiên Phủ.",
+          "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ (臺輔); Tả, Hữu đồng cung thì quan cao; gặp Tử Vi, Thiên Phủ thì phẩm vị cao nhất; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Hữu Bật cùng Thiên Tướng thì phúc đến, nhưng lời chú phân cung: ở Sửu, Mùi, Hợi thì không quý, dù quý cũng không lâu, mà chủ về giàu; ở Mão, Dậu là cung hãm thì ít được như ý. Bài ca chung cho rằng không gặp Tử Vi thì vô dụng, ở cung nhàn thì không tước không danh, và sao ưa ở cạnh Thái Dương, Thái Âm."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở bốn điểm. Về hành, phần mô tả sao đời Thanh và bài ca hỏi đáp ghi Thủy, còn bảng đời Minh do AI chép ghi chung hai sao Phụ, Bật hành Thổ. Về mức độ khi gặp sát tinh, phần hỏi đáp cho là hạ cục, trong khi phần mô tả sao của cùng sách chỉ nói phúc mỏng, không thành hung. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh ghi Bắc đẩu, khác với phần mô tả sao của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi tháng tư, tháng bảy, tháng mười một, còn bản đời Minh do AI chép ghi tháng chín, tháng mười một. Chưa có phán quyết.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về bệnh tật, dòng thứ hay hôn nhân là quan niệm của sách cổ.",
+          "Các bản được dẫn không có bảng độ sáng cho Hữu Bật; chỉ có những câu văn xuôi nói về nhập Miếu, cung hãm và bốn cung tứ mộ.",
+          "Bài ca về Tả Phù và Hữu Bật là bài chung, các câu trong đó được gán cho cả cặp sao."
+        ]
+      },
+      "citationsUsed": [
+        "W2:428-428",
+        "IZQA_AST:6-6",
+        "IZQA_AST:8-8",
+        "IZQA_AST:8-10",
+        "IZQA_AST:9-11",
+        "W1_K:141-141",
+        "W2:83-83",
+        "IZ3:498-498",
+        "W1_E:167-167",
+        "IZ3:499-499",
+        "W1_E:168-168",
+        "IZ3:500-500",
+        "IZ3:501-501",
+        "IZ3:502-502",
+        "IZ3:503-503",
+        "IZ3:504-504",
+        "IZ3:505-505",
+        "IZ1F:7-7",
+        "IZ3:506-506",
+        "W1_E:179-179"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM polarity: \"cùng Liêm Trinh thì thấp hèn như tù tội\" softens 若與廉貞並，惡賤遭鉗髡",
+          "change": "Now \"cùng Liêm Trinh thì hung ác, thấp hèn, chịu hình phạt gông cùm, cạo đầu (惡賤遭鉗髡)\", still attributed to the joint song (IZQA_AST:9)."
+        },
+        {
+          "finding": "MEDIUM provenance: \"Một bản khác ghi nhẹ hơn\" / \"một bản khác chỉ nói phúc mỏng\" presents two passages of the same Qing work as an edition variant",
+          "change": "Unfavourable and disputes now say \"Phần mô tả sao trong cùng sách\" for W2:428 against the Q&A section IZQA_AST:6. The W2:428 conditions (諸殺同纏及羊陀火鈴忌沖合, 亦不為兇) are rendered exactly."
+        },
+        {
+          "finding": "LOW: \"chức vị đến hàng thượng thư\" for 位至臺輔",
+          "change": "Now \"hàng tể phụ (臺輔)\" (IZ3:498, W1_E:167)."
+        },
+        {
+          "finding": "LOW: \"tốt nhất khi bên Thái Dương, Thái Âm\" amplifies 喜居日月側",
+          "change": "Now \"sao ưa ở cạnh Thái Dương, Thái Âm\" (IZQA_AST:10)."
+        },
+        {
+          "finding": "LOW: Thiên Tướng note omits 縱貴不久遠，前當主富",
+          "change": "Added \"dù quý cũng không lâu, mà chủ về giàu\". Mão, Dậu are named as 陷宮 per the line (IZ3:506)."
+        },
+        {
+          "finding": "LOW conditional: overview attaches character and literary traits to the star unconditionally",
+          "change": "Overview now conditions uprightness on nhập Miếu (W2:428) and literary skill on thủ Thân, Mệnh (IZQA_AST:6)."
+        },
+        {
+          "finding": "LOW conditional: Mệnh/Thiên Di clause omits 三方次之",
+          "change": "Added \"ở tam phương thì kém hơn\" (IZ3:500)."
+        },
+        {
+          "finding": "LOW vietnamese: \"Hồ sơ ghi sao hành Thủy\"",
+          "change": "Now \"Phần mô tả sao trong sách đời Thanh ghi\" (W2:428)."
+        },
+        {
+          "finding": "LOW disputes: element/dipper alternatives not named",
+          "change": "Disputes and overview now name Thủy against Thổ (W2:428, IZQA_AST:8 against W1_K:141) and Bắc đẩu against Nam Bắc đẩu (W2:83 against W2:428, W1_K:141). The birth-month alternatives are named too (IZ3:499 against W1_E:168)."
+        },
+        {
+          "finding": "LOW gaps: \"Không bản nào có bảng độ sáng\" overstates beyond the corpus",
+          "change": "Now \"Các bản được dẫn không có bảng độ sáng\". The prose sources also include the 陷宮 mention in IZ3:506."
+        },
+        {
+          "finding": "LOW unsupported: gloss \"(thường hiểu là Kình Dương, Liêm Trinh, chưa xác nhận)\" for 刑囚",
+          "change": "Removed the gloss. In its place is a plain statement that the cited lines do not say which stars Hình, Tù are (IZQA_AST:11)."
+        },
+        {
+          "finding": "Additional: \"chiếu Mệnh không chính tinh\" drops Thân (身命無正曜); \"cùng Thiên Khôi, Thiên Việt\" drops 三星在命; \"Tả, Hữu cùng Văn Xương\" was given as Hữu Bật alone",
+          "change": "Now \"Thân, Mệnh không có chính tinh\" (IZ3:502) and \"ba sao ở Mệnh thì phúc thọ toàn mỹ\" (IZ3:505). The 左右文昌 clause is now attributed to the pair (IZ3:498). 遭刑盜 is now rendered neutrally as \"gặp hình phạt, trộm cướp\" (IZ3:503)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "kiep_sat.r1",
+      "starId": "kiep_sat",
+      "base": {
+        "recordId": "supporting-stars-v1.kiep_sat",
+        "contentDigest": "e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7",
+        "sourceRevision": "c58fc917f9e1392cd2abdd92a7b85fb62d63181503e33345677a83a30e4443bd",
+        "editorialVersion": "supporting-y-kiep.1"
+      },
+      "editorialVersion": "supporting-y-kiep.1+kiep_sat.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/kiep_sat-e7688d06d9c5.json",
+        "reviewedDigest": "e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Nguồn luận Kiếp Sát chủ sát phạt, giết chóc, gây tai họa, và chủ sự đâm chém, mổ cắt, châm chích. Đây là lời luận của sách, không phải dự báo chắc chắn cho một cá nhân.",
+        "conditionsVi": "Riêng khi tọa thủ cung Mệnh hoặc cung Tật Ách, nguồn nói Kiếp Sát có đặc tính như Địa Kiếp, thường gọi là “Địa Kiếp thứ hai”. Đây là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp.",
+        "limitationsVi": [
+          "Chỉ dựa trên một mục ngắn (mục 3.53) trong Tử Vi Đẩu Số Tân Biên.",
+          "Đây là kiến thức chung theo sách, không phải lời đoán cho một cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+        ],
+        "favourableVi": "Đoạn nguồn này không nêu nghĩa cát riêng."
+      },
+      "citationsUsed": [
+        "YK1-T1-KIEP:1-4"
+      ],
+      "rationale": [
+        {
+          "finding": "'Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.'",
+          "change": "Deleted; replaced with concrete limit 'Chỉ dựa trên một mục ngắn (mục 3.53)' (line 1 heading)."
+        },
+        {
+          "finding": "'Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân' exposes internal permission state",
+          "change": "Rephrased as a plain general-knowledge / non-prediction note, keeping the non-diagnosis clause."
+        },
+        {
+          "finding": "'gọi' drops 'thường'; 'bí danh' wording",
+          "change": "Conditions now follow lines 3-4 '…có đặc tính như Địa Kiếp, thường gọi là Địa Kiếp thứ hai', with 'hay' as 'hoặc' and a plain not-the-same-star note."
+        },
+        {
+          "finding": "Near-verbatim list in unfavourableVi",
+          "change": "Light paraphrase of line 2 keeping full adverse strength (sát phạt, giết chóc, tai họa, đâm chém, mổ cắt, châm chích), attributed to the book."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "kinh_duong.r1",
+      "starId": "kinh_duong",
+      "base": {
+        "recordId": "supporting-stars-v1.kinh_duong",
+        "contentDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2",
+        "sourceRevision": "5a7c6d153d65cd9cbd33a311916443eae97f235b10eee3fef992da57d2e9db6a",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+kinh_duong.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-7a7a1974a5da.json",
+        "reviewedDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Kình Dương là sát tinh, thuộc nhóm Tứ sát cùng Đà La, Hỏa Tinh, Linh Tinh. Theo sách cổ, sao hành Kim, thuộc Bắc đẩu, hóa khí thành Hình; chữ Hình ở đây được hiểu là gắn với hình phạt và tổn thương. Phần tổng luận chung xem Kình Dương là một tai ương trong số mệnh, là hung thần của mọi cung, và cùng Đà La được kể trong các thế giáp xấu. Sách cổ mô tả tính chất thô bạo, cô độc, dễ hình thương; song khi nhập Miếu và có cát tinh thì sao cũng có thể đem lại quyền uy. Nhóm Lục sát, tức Tứ sát thêm Địa Không và Địa Kiếp, là cách gọi của thực hành Việt Nam, không phải thuật ngữ của các bản chép được dẫn.",
+        "favourableVi": "Sách cổ chép rằng khi Kình Dương nhập Miếu thì cương quyết, quả đoán, có mưu lược táo bạo, đem lại quyền hành và chức vị, giàu sang, danh tiếng vang xa. Lời chú kèm câu “Kình Dương nhập Miếu phú quý thanh dương” đặt điều kiện có cát tinh: theo bản đọc đời Minh, hiện chỉ có ở dạng bản chép do AI đọc, thì chỉ khi có cát tinh đi cùng mới luận như vậy (加吉方論); bản đời Thanh chép lời chú này khác một chữ (加吉萬論). Sách cũng ghi người có sao này lập công danh bằng sức mạnh và có thể lấn quyền người quân tử, một nhận định mang hai mặt chứ không hẳn là cát. Ngoài ra, Kình Dương được xem là lợi cho người sinh ở phương tây bắc, một bản ghi phương bắc, và người tuổi tứ mộ.",
+        "unfavourableVi": "Theo sách cổ, Kình Dương là tai ương trong số mệnh và hung thần ở mọi cung. Sách mô tả người có sao này hành xử thô bạo, cứng cỏi, hiếu đấu, đa mưu và gian xảo; tính cô độc, coi người thân như người dưng, lấy oán báo ân. Về thân thể, sách ghi thân hình thô, diện mạo có tì vết; ở Mão, Dậu thì chủ tàn tật, bệnh tật, hỏng một mắt. Ở Mão, Dậu sao gây họa rất nặng; ở Tí, Ngọ, Mão, Dậu thì nếu không yểu chiết cũng gặp hình thương, trong đó Ngọ nặng nhất, rồi đến Mão, sau là Tí và Dậu. Đây là quan niệm của sách cổ, không phải lời tiên đoán; lời chú kèm câu ấy cũng dặn có nhiều cát tinh thì không luận như vậy.",
+        "conditionsVi": [
+          "Các điều kiện sau là những nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về năm sinh và cung: sách cổ cho là lợi cho người sinh phương tây bắc, một bản ghi phương bắc, và người tuổi Thìn, Tuất, Sửu, Mùi. Mệnh ở bốn cung tứ mộ, nơi sao nhập Miếu, thì hợp; người các tuổi ấy thành cách giàu có, có chức vị. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Sách chép Kình Dương, Đà La thủ cung Tật Ách thì mắt mờ, mù lòa; câu chép không nói rõ phải có cả hai sao hay chỉ một sao cũng đủ.",
+          "Về sao đi cùng: gặp Thái Dương hoặc Thái Âm thì sách chép chủ hình khắc phối ngẫu. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín trên thân. Cùng Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ ở cung hãm thì sách chép chủ bệnh kín hoặc thương tích ở mặt, tay chân, lại không có kết cục tốt (不善終), một đời nhiều hình phạt; nếu không thì thành người tu hành. Bị Hỏa Tinh, một sao Kỵ, Địa Kiếp, Địa Không xung phá thì tàn tật, bỏ quê, hình khắc lục thân; chữ Kỵ trong câu này có thể chỉ Hóa Kỵ hoặc Đà La (sao hóa khí là Kỵ), sách không nói rõ. Một lời chú đời Minh, chỉ có bản đọc của AI, cho rằng cách Tử Vi cư Ngọ (tuổi Giáp, Đinh, Kỷ đến công khanh) mà gặp Kình Dương thì chỉ còn bình thường.",
+          "Về Tứ sát hội họp: Kình cùng Hỏa Tinh đồng cung, một dòng chép là quyền uy áp chúng, lời chú ghi Thìn, Tuất tốt nhất, Sửu, Mùi thứ đến (không nói rõ là tuổi sinh hay vị trí cung Mệnh); dòng khác lại cho Kình gặp Hỏa là hạ cách. Kình, Đà, Hỏa, Linh thủ Thân, Mệnh thì lưng gù, còng; câu chép không nói rõ cần đủ bốn sao hay chỉ một trong số đó. Tứ sát gặp cát tinh thì chủ giàu; gặp hung tinh thì là điều kỵ, thành xấu."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở bốn điểm. Thứ nhất, về hành: bảng sao ghi hành Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Thứ hai, nhãn loại sao: phần lớn các đoạn gọi là phù tinh (浮星), một đoạn gọi là trợ tinh (助星); đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Thứ ba, về Kình gặp Hỏa: một câu cho là quyền uy áp chúng, câu khác cho là hạ cách. Thứ tư, về độ sáng: bảng đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Tí, Ngọ, Mão, Dậu; bảng đời Minh, hiện chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, Vượng ở Tí, Thân, Dậu, Hợi, hãm ở Mão, Tị, Ngọ. Như vậy theo bảng đời Minh thì Tí và Dậu không phải đất hãm, trong khi các đoạn về cung hãm ở trên theo cách ghi đời Thanh. Các điểm này chưa được phân xử.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về thương tật, bệnh tật hay yểu chiết là quan niệm của sách cổ, không phải chẩn đoán hay tiên đoán.",
+          "Có một mệnh đề về tai họa gắn với can năm sinh mà các bản chép ghi can khác nhau (Lục Giáp, Lục Canh so với Lục Giáp, Lục Mậu); vì dị bản này chưa giải quyết, mệnh đề ấy không được đưa vào phần trên.",
+          "Bảng độ sáng đời Minh hiện chỉ có ở dạng bản chép do AI đọc.",
+          "Tên Lục sát không xuất hiện trong các bản chép được dẫn; một số câu dùng tên tắt có thể chỉ hai sao khác nhau nên không được đưa vào."
+        ]
+      },
+      "citationsUsed": [
+        "W2:453-453",
+        "WS1X:32-32",
+        "WS1X:36-36",
+        "IZ3:468-468",
+        "W1_E:127-127",
+        "IZ3:471-471",
+        "W1_E:132-132",
+        "IZ1F:17-17",
+        "IZ3:469-469",
+        "W1_E:128-128",
+        "IZ3:478-478",
+        "W1_E:144-144",
+        "IZ3:470-470",
+        "W1_E:131-131",
+        "IZ3:473-473",
+        "IZ3:467-467",
+        "W1_E:126-126",
+        "W2:454-455",
+        "W2:88-88",
+        "W1_K:145-145",
+        "W1_D:18-18"
+      ],
+      "rationale": [
+        {
+          "finding": "Polarity weakened: 且不善終 rendered 'khó có kết cục tốt'",
+          "change": "Now 'lại không có kết cục tốt (不善終)' inside the 'sách chép' attribution; W2:453-453."
+        },
+        {
+          "finding": "羊陀守疾厄，眼目昏肓 rendered 'mắt mờ, có thể mù' (added hedge) and as requiring co-presence 'cùng Đà La'",
+          "change": "Now 'Kình Dương, Đà La thủ cung Tật Ách thì mắt mờ, mù lòa', plus a plain note that the line does not say whether both stars or one suffice; IZ1F:17-17."
+        },
+        {
+          "finding": "'chính câu phú cũng dặn có nhiều cát tinh thì không luận' attributes 吉多勿論 to the verse",
+          "change": "Now 'lời chú kèm câu ấy'; IZ3:471-471, W1_E:132-132."
+        },
+        {
+          "finding": "Qing variant 加吉萬論 not mentioned",
+          "change": "Favourable section gives the Ming AI-read 加吉方論 and notes the Qing text differs by one character (加吉萬論); IZ3:468-468, W1_E:127-127."
+        },
+        {
+          "finding": "Bare 忌 of 加火忌劫空冲破 resolved to Hóa Kỵ",
+          "change": "Now 'một sao Kỵ', noting it may denote Hóa Kỵ or Đà La (陀化气曰忌); WS1X:32-32, WS1X:36-36."
+        },
+        {
+          "finding": "羊陀鈴火守身命 rendered as all four co-present",
+          "change": "Now 'Kình, Đà, Hỏa, Linh thủ Thân, Mệnh' with a note that the line does not settle all four vs one; IZ3:470-470, W1_E:131-131."
+        },
+        {
+          "finding": "辰戍人佳，丑未次之 rendered as birth years",
+          "change": "Kept the branches, added that the note does not specify birth year vs Mệnh position; IZ3:469-469, W1_E:128-128."
+        },
+        {
+          "finding": "Disputes do not name the alternatives (element, class label) or the brightness tables",
+          "change": "Named Kim vs Hỏa Kim, 浮星 vs 助星, and both brightness tables with the Tí/Dậu consequence; W2:88-88, W2:453-453, WS1X:32-32, IZ3:467-467, W2:454-455, W1_E:126-126."
+        },
+        {
+          "finding": "Limitation 'không được gắn điều kiện can năm sinh' reads as if the clause is published without its condition",
+          "change": "Now states the stem-variant clause (六甲六庚 vs 六甲六戊) is not included; WS1X:32-32, W2:453-453."
+        },
+        {
+          "finding": "'Bảng độ sáng đời Minh cần được người đối chiếu với ảnh gốc' is a workflow to-do",
+          "change": "Replaced with a plain source limitation: the Ming table exists only as an AI-read transcription; W1_E:126-126."
+        },
+        {
+          "finding": "Overview 'hồ sơ này diễn giải' uses record-level wording; limitation 'không được ghi nhận'",
+          "change": "Changed to 'chữ Hình ở đây được hiểu là' and 'không được đưa vào'; no meaning change."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "linh_tinh.r1",
+      "starId": "linh_tinh",
+      "base": {
+        "recordId": "supporting-stars-v1.linh_tinh",
+        "contentDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+        "sourceRevision": "af6bd8e9192e124aaa15896dc0434df2888487fa04ebfc3f8121076a35a89989",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+linh_tinh.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/linh_tinh-c43449aaea7c.json",
+        "reviewedDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Linh Tinh là sát tinh thuộc nhóm Tứ sát, đi đôi với Hỏa Tinh. Sách cổ ghi sao hành Hỏa, thuộc Nam đẩu; các bản chép được dẫn không ghi hóa khí. Sách mô tả Linh Tinh tính độc, hình thần phá tướng, tức diện mạo có tì vết, nhưng cũng gan dạ, xuất chúng. Sao được luận tốt cho người tuổi Dần, Ngọ, Tuất và trong vài tổ hợp sao, còn ở đất hãm thì sách cổ gắn với hình thương, yểu chiết hoặc ly tổ. Các bảng độ sáng của Linh Tinh giữa các bản không thống nhất.",
+        "unfavourableVi": "Theo sách cổ, Linh Tinh tính độc; hình thần phá tướng, tức diện mạo có tì vết. Ở đất hãm, sách ghi hoặc yểu chiết, hoặc mặt mang thương tích mà lại được kéo dài tuổi thọ, hoặc phải rời tổ nhận cha mẹ khác. Người sinh phương tây bắc thì hạn vận thăng trầm, dù có giàu sang cũng không bền. Hỏa, Linh giáp Mệnh thì phá cách; nếu nhiều cát tinh thì còn tạm được, chỉ khi giáp sao Kỵ thì đặc biệt hung. Kình gặp Hỏa, Linh thì hạ cách. Các dấu hiệu về tuổi thọ ở đây là quan niệm của sách cổ, không phải lời tiên đoán.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế tùy toàn bộ lá số. Về năm sinh và phương sinh: người tuổi Dần, Ngọ, Tuất được Linh Tinh đem lại quyền chức; người sinh phương đông nam thì hạn vận phúc dày, người sinh tây bắc thì hạn vận thăng trầm, giàu sang không bền.",
+          "Về độ sáng và cung: Hỏa, Linh ở cung Vượng được luận là phúc; Linh Tinh ở đất hãm thì chủ yểu, thương tích ở mặt hoặc ly tổ. Hỏa, Linh ở Thiên Di thì đi xa cô độc.",
+          "Về sao đi cùng: Linh Tinh nhập Miếu gặp Tham Lang hoặc Vũ Khúc thì uy trấn biên cương, hội thêm Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì không quý cũng giàu. Hỏa và Linh gặp nhau thì danh tiếng lớn, nhưng giáp Mệnh thì phá cách: nhiều cát tinh thì còn tạm được, chỉ khi giáp sao Kỵ thì đặc biệt hung. Kình gặp Hỏa, Linh là cách thấp. Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh thì lưng gù; Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+        ],
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về yểu chiết hay thương tích là quan niệm của sách cổ, không phải tiên đoán.",
+          "Phần hỏi đáp riêng về Linh Tinh trong một bản chép chưa được dùng ở đây.",
+          "Bảng độ sáng đời Minh là bản duy nhất của loại này và chỉ có bản chép của AI.",
+          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: lời chú rằng khi Kình gặp Hỏa, Linh thì nữ mệnh ở Miếu, Vượng còn tạm được, ở đất hãm thì hạ tiện, nghèo khó, yểu chiết; và câu trong mục chính rằng nữ mệnh tính cương, trái lục thân, hại chồng khắc con, gặp cát tinh mới được đủ đầy. Các bài phú riêng cho nam mệnh, nữ mệnh và cho hạn cũng không được trình bày ở đây."
+        ]
+      },
+      "citationsUsed": [
+        "IZ3:486-486",
+        "W1_E:151-151",
+        "W2:91-91",
+        "W2:485-485",
+        "W1_K:147-147",
+        "IZ3:490-490",
+        "W1_E:157-157",
+        "W2:486-488",
+        "W2:489-491",
+        "W2:492-494",
+        "W2:495-497"
+      ],
+      "rationale": [
+        {
+          "finding": "conditional_applicability/polarity MEDIUM: Hỏa/Linh giáp Mệnh omits 吉多尚可 and is stated unconditionally",
+          "change": "Unfavourable and conditions[2] now read 'phá cách; nếu nhiều cát tinh thì còn tạm được, chỉ khi giáp sao Kỵ thì đặc biệt hung', following IZ3:486 吉多尚可，惟夾忌 and W1_E:151 吉多尚可惟夾忌尤凶."
+        },
+        {
+          "finding": "source_fidelity LOW: 'không bảng nào ghi hóa khí' is an unbounded absence claim",
+          "change": "Bounded to 'các bản chép được dẫn không ghi hóa khí' (W2:91, W2:485, W1_K:147)."
+        },
+        {
+          "finding": "vietnamese_accuracy LOW: 'chưa được đưa vào hồ sơ' is workflow wording",
+          "change": "'chưa được dùng ở đây'."
+        },
+        {
+          "finding": "Additional defect (OD-INTERP-02): the women-only tail of the core entry W2:485 (女命性剛背六親，傷夫克子，遇吉始能豐足) was omitted without disclosure; the IZ3:490 disclosure also dropped its 廟旺猶可 / 下賤 parts",
+          "change": "Limitation paragraph rewritten to state both female-chart clauses at source strength as not applied to the general reading, and to disclose that the male/female/hạn verses (W2:486-497) are not presented."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "loc_ton.r1",
+      "starId": "loc_ton",
+      "base": {
+        "recordId": "supporting-stars-v1.loc_ton",
+        "contentDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+        "sourceRevision": "16089c4f6ce147e61efaca5e6767aa9537c32574fa51d3410660f44d03889376",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+loc_ton.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/loc_ton-72b37fb7339d.json",
+        "reviewedDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Lộc Tồn là một cát tinh trong hệ thống Tử Vi. Sách cổ ghi sao này hành Thổ, thuộc Bắc đẩu, và xếp vào hàng sao mang phúc, giải tai ở các cung. Bảng sao trong các bản chép tính Lộc Tồn vào nhóm mười tám chính diệu của Nam Bắc đẩu, rộng hơn khái niệm mười bốn chính tinh của Việt Nam; không có tên nhóm Việt Nam nào, kể cả Lục cát, bao gồm sao này trong các bản được dẫn. Theo sách cổ, Lộc Tồn chủ quý hiển, thọ và y lộc dồi dào; nhưng khi đơn thủ Mệnh, Thân, khi bị sát tinh xung phá hay ở đất hãm thì phúc giảm hoặc chuyển xấu. Các bản dẫn không ghi hóa khí hay quy tắc an sao cho Lộc Tồn, và không có bảng độ sáng theo từng cung; về độ sáng chỉ có những câu ghi trái nhau, nêu ở phần dị bản.",
+        "favourableVi": "Sách cổ chép Lộc Tồn chủ quý hiển và thọ, đem lại y lộc đầy đủ, vững vàng; đóng ở Mệnh thì chủ giàu và có địa vị, người làm văn thì có tiếng tăm. Về tính cách, sách mô tả người có sao này là người chín chắn, điềm đạm, nhân hậu, ngay thẳng, biết tùy cơ ứng biến, học rộng và đa năng. Sách cũng xem Lộc Tồn là sao ban phúc, giải trừ tai họa ở các cung.",
+        "conditionsVi": [
+          "Các điều kiện dưới đây là những nhận định theo bối cảnh mà sách cổ nêu; luận đoán thực tế còn tùy toàn bộ lá số.",
+          "Về cung: sách cổ cho Lộc Tồn ở Mệnh, Quan Lộc, Điền Trạch là được phúc; ở Tài Bạch hoặc Điền Trạch thì của cải chồng chất; ở Mệnh cũng tốt, càng tốt khi có Hóa Lộc, Hóa Khoa, Hóa Quyền. Câu phú về Lộc Tồn ở Tý, Ngọ (祿存子午位遷移身命逢之利祿宜) nói đến cung Thiên Di và Thân, Mệnh rồi cho là có lợi lộc; câu này có thể đọc là Lộc Tồn ở Tý, Ngọ tại Thiên Di hoặc gặp ở Thân, Mệnh, cũng có thể đọc là điều kiện Tý, Ngọ áp cho cả câu, và các dòng được dẫn không phân định. Theo một lời chú đời Minh, chỉ có bản chép của AI, Mệnh ở đất Bại, Tuyệt mà có Lộc Tồn hoặc Hóa Lộc phù trợ thì chuyển thành tốt.",
+          "Về sao đi cùng: tốt nhất khi đồng cung với Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Đồng, Thiên Lương, Thái Dương, Thái Âm hoặc Vũ Khúc. Gặp Hóa Lộc thành song Lộc, sách cổ cho là giàu sang trọn đời; các dòng được dẫn không nói rõ có cần đồng cung hay không. Khi Lộc bị xung phá thì điều tốt chuyển thành xấu; lời chú đời Minh nêu đích danh Hóa Kỵ xung phá khi Lộc ở Thân, Mệnh, Quan Lộc hoặc tam hợp. Trong lời chú về cách Kình Dương, Đà La giáp Hóa Kỵ là bại cục, sách còn ghi: nếu đơn thủ Lộc Tồn mà không có cát tinh nào đồng cung thì cũng có tai ương."
+        ],
+        "disputesVi": "Về độ sáng, các nguồn ghi khác nhau. Một câu chú đặt dưới mục Lộc Tồn trong phần phú, có ở cả bản đời Thanh lẫn bản đời Minh do AI chép, ghi sao nhập Miếu ở cả mười hai cung; đây là lời chú, không phải bảng độ sáng. Phần mô tả sao trong sách đời Thanh lại ghi Lộc Tồn ở đất hãm thì phúc giảm, và một bài ca trong cùng sách cũng nói đến Lộc Tồn vào Mệnh ở cung hãm. Hai cách ghi này chưa được phân xử.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát về một sao, không phải luận giải cá nhân; không thể kết luận về một lá số chỉ từ việc có Lộc Tồn.",
+          "Không bản chép chữ Hán nào được dẫn ghi đủ bảng an Lộc Tồn theo Thiên can, nên vị trí sao chưa được kiểm chứng từ các nguồn được dẫn.",
+          "Một số lời chú đời Minh chỉ có bản đọc do AI chép lại, chưa được người đối chiếu với ảnh gốc; các bản chép có khác chữ ở một mệnh đề nhưng nghĩa không đổi.",
+          "Tên Thiên Lộc không được ghi là tên gọi khác của Lộc Tồn: chứng cứ duy nhất là lời chú đời Minh do AI chép, và chính các lời chú ấy cũng dùng tên này cho cả Hóa Lộc."
+        ]
+      },
+      "citationsUsed": [
+        "W2:436-436",
+        "W2:68-68",
+        "W1_K:122-122",
+        "W2:85-85",
+        "W1_K:142-143",
+        "IZ3:515-515",
+        "W1_E:187-187",
+        "IZ3:509-509",
+        "W1_E:181-181",
+        "IZ3:510-510",
+        "W1_E:182-182",
+        "IZ3:512-512",
+        "W1_E:184-184",
+        "IZ3:513-513",
+        "W1_C:75-75",
+        "W1_C:89-90",
+        "IZ3:476-476",
+        "W1_E:138-139",
+        "IZ3:508-508",
+        "W1_E:180-180",
+        "W2:442-442"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM disputes/unsupported: \"Lộc Tồn thực ra chỉ đóng ở tám chi\" is uncited, takes a side and contradicts the placement limitation",
+          "change": "Removed the eight-branch clause and the word \"thực ra\". The dispute now states both readings neutrally: the all-廟 heading note (IZ3:508, W1_E:180) against the 陷地減福 description (W2:436) and the 入命陷宮 verse (W2:442). It stays unadjudicated."
+        },
+        {
+          "finding": "LOW: \"chức chủ quản\" conflicts with the 安命主 role noted in gaps",
+          "change": "Removed \"chức chủ quản\" from the list of absent attributes. The overview now says only that the cited lines give no hóa khí or placement rule. The 安命主 line is not among the cited locators, so no role is asserted."
+        },
+        {
+          "finding": "LOW: omitted 文人有聲名",
+          "change": "Added \"người làm văn thì có tiếng tăm\" (W2:436)."
+        },
+        {
+          "finding": "LOW conditional: the 祿存子午位遷移身命逢之 parse drops Tý/Ngọ for Thân/Mệnh",
+          "change": "The two possible readings are now disclosed, with a statement that the cited lines do not decide between them (IZ3:510, W1_E:182)."
+        },
+        {
+          "finding": "LOW conditional: the solitary-Lộc calamity clause drops its 羊陀夾忌 framing",
+          "change": "The clause is now framed as part of the note on Kình, Đà giáp Hóa Kỵ bại cục (IZ3:476, W1_E:138-139)."
+        },
+        {
+          "finding": "LOW vietnamese: \"Tí\" spelling",
+          "change": "Changed to \"Tý\"."
+        },
+        {
+          "finding": "Additional: overview \"khi đứng một mình\" is vaguer than 單守命身",
+          "change": "Now \"khi đơn thủ Mệnh, Thân\" (W2:436). \"ở mọi cung\" / \"bất cứ cung nào\" is now \"ở các cung\" to match 諸宮降福消災."
+        },
+        {
+          "finding": "Additional: limitation wording \"trong bộ hồ sơ này\" refers to the record rather than to the sources",
+          "change": "Now \"chưa được kiểm chứng từ các nguồn được dẫn\". The other limitations are unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "luc_si.r1",
+      "starId": "luc_si",
+      "base": {
+        "recordId": "supporting-stars-v1.luc_si",
+        "contentDigest": "94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a",
+        "sourceRevision": "c4ed38924af9666e1c9e6127829edc5313abcb94f5f91c0b9fafd604a2fac037",
+        "editorialVersion": "supporting-loc-ring.1"
+      },
+      "editorialVersion": "supporting-loc-ring.1+luc_si.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/luc_si-94f8e5c84847.json",
+        "reviewedDigest": "94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận.",
+        "limitationsVi": [
+          "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+        ]
+      },
+      "citationsUsed": [
+        "Q-luc_si:101-101",
+        "LR1-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.' (rights, authentication and review status in public text; stale at release)",
+          "change": "Deleted the whole sentence from limitationsVi; authentication is disclosed only by the platform's canonical sentence. Remaining limitations are genuine source limits."
+        },
+        {
+          "finding": "'Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao' refers to interface colour (internal note)",
+          "change": "Removed 'màu giao diện'; kept the reader-relevant limit on not inferring meaning from the star name or ring order (ring order per LR1-BAC:1-12 lines 9-12)."
+        },
+        {
+          "finding": "'Chỉ biên soạn câu bảng cá biệt' describes the authoring process rather than the source",
+          "change": "Rephrased as a plain source limit: the cited source has only one short table line for the star (Q-luc_si:101-101: 力士屬火主權勢), scope not extended to combinations, palaces or periods."
+        },
+        {
+          "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
+          "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "phi_liem.r1",
+      "starId": "phi_liem",
+      "base": {
+        "recordId": "supporting-stars-v1.phi_liem",
+        "contentDigest": "5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330",
+        "sourceRevision": "125fc187999707bc86f91bd3af179d8d8770e33227651a87673b36e9f26c2f99",
+        "editorialVersion": "supporting-loc-ring-2.1"
+      },
+      "editorialVersion": "supporting-loc-ring-2.1+phi_liem.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/phi_liem-5e3430670ae1.json",
+        "reviewedDigest": "5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Câu nguồn trong bảng thuộc tính không nêu nghĩa thuận riêng cho Phi Liêm; không có căn cứ để bổ sung.",
+        "conditionsVi": "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Tân Biên chỉ ghi cách an Phi Liêm theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải.",
+        "limitationsVi": [
+          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính (飛廉屬火主孤); chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao."
+        ]
+      },
+      "citationsUsed": [
+        "Q-phi_liem:106-106",
+        "LR2-BAC:1-12",
+        "M-ALIASES:14-22",
+        "M-ZH:79-90"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH unsupported/provenance: \"Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất.\"",
+          "change": "Deleted the sentence (rights, review state and author-written authentication). Remaining limitations are concrete: only the single short line Q-phi_liem:106 '飛廉屬火主孤', no extension to combinations/palaces/periods."
+        },
+        {
+          "finding": "LOW Vietnamese: 'Câu bảng được giữ' and 'Quy tắc an sao Tân Biên được giữ riêng' are internal phrasing",
+          "change": "Rephrased favourableVi and conditionsVi plainly; conditions now say Tân Biên only gives the placement order in the Lộc Tồn ring (LR2-BAC lines 9-12) and placement is not used to create conditions."
+        },
+        {
+          "finding": "Additional: limitation 'Không suy hành hoặc nghĩa từ màu…' refers to a display colour, not a source limit",
+          "change": "Dropped 'màu'; kept 'tên sao hay thứ tự trong vòng sao'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "phuc_binh.r1",
+      "starId": "phuc_binh",
+      "base": {
+        "recordId": "supporting-stars-v1.phuc_binh",
+        "contentDigest": "b3348704bb31e8f2ac4fcc1bae695d3f78db69cc7561c84779890c11970c5f6a",
+        "sourceRevision": "aa1a262c7e00be0deb9e3e6abb488dcaeb9bee36d72cc8ecdce4d2bac32a7803",
+        "editorialVersion": "supporting-loc-ring-2.1"
+      },
+      "editorialVersion": "supporting-loc-ring-2.1+phuc_binh.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/phuc_binh-b3348704bb31.json",
+        "reviewedDigest": "b3348704bb31e8f2ac4fcc1bae695d3f78db69cc7561c84779890c11970c5f6a",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Câu bảng này không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
+        "unfavourableVi": "Nguồn ghi “chủ khẩu thiệt”: chủ điều tiếng, tranh chấp bằng lời theo nghĩa truyền thống. Câu nguồn chỉ nói khẩu thiệt, không mở rộng thành kiện tụng, phản bội hoặc một sự kiện chắc chắn.",
+        "limitationsVi": [
+          "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hay thứ tự vòng sao."
+        ],
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo điều kiện diễn giải."
+      },
+      "citationsUsed": [
+        "Q-phuc_binh:108-108",
+        "LR2-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất.' (authentication, rights and review status)",
+          "change": "Deleted the sentence entirely."
+        },
+        {
+          "finding": "'Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng' refers to interface colour; 'không suy hành' is odd since Q-phuc_binh:108 (伏兵屬火主口舌) states Hỏa",
+          "change": "Changed to 'Không suy nghĩa từ tên sao hay thứ tự vòng sao.'"
+        },
+        {
+          "finding": "'Không lược bỏ nghĩa bất lợi' is an editorial self-statement; 'Chỉ biên soạn câu bảng riêng được giữ' / 'Câu bảng được giữ' are authoring wording",
+          "change": "Rephrased as statements about the source (only 主口舌, no wider events); adverse polarity kept at source strength."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "quoc_an.r1",
+      "starId": "quoc_an",
+      "base": {
+        "recordId": "supporting-stars-v1.quoc_an",
+        "contentDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8",
+        "sourceRevision": "200e82dbca002eeec3e9902cd4cba85387cf47758b5a4ae886370833f2aad6e9",
+        "editorialVersion": "supporting-quoc-an.editorial.1"
+      },
+      "editorialVersion": "supporting-quoc-an.editorial.1+quoc_an.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/quoc_an-43091cda885d.json",
+        "reviewedDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Khi gặp Tuần, Triệt án ngữ, nguồn luận mọi công việc bị ngăn trở, bế tắc, thất bại và bị bãi miễn chức vị.",
+        "conditionsVi": "Nguồn ghi điều kiện “gặp Tuần, Triệt án ngữ” mà không nói rõ phải gặp cả hai sao hay chỉ cần một trong hai; nội dung ở đây giữ đúng cách ghi đó. Đây là kiến thức chung về sao, không phải luận đoán cho một lá số cụ thể.",
+        "limitationsVi": [
+          "Chỉ trình bày mục Quốc Ấn (mục 3.39) trong Tử Vi Đẩu Số Tân Biên, gồm vài dòng ngắn; chưa có nguồn độc lập để đối chiếu.",
+          "Mục này không ghi tên Hán, nhóm sao, Bắc/Nam Đẩu hay hóa khí của sao. Không đồng nhất chữ Ấn đứng riêng với Quốc Ấn.",
+          "Các luận giải truyền thống không bảo đảm kết quả cá nhân."
+        ]
+      },
+      "citationsUsed": [
+        "T1_QA:1-4"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH provenance: \"Chưa xác thực nguyên bản in hoặc tình trạng quyền\" states rights/authentication status",
+          "change": "Removed the sentence from limitationsVi; kept only concrete source limits (single short entry 3.39, no independent comparison, no Hán name/group/Bắc-Nam Đẩu/hóa khí, bare Ấn not equated). Supported by T1_QA:1-4 (line 1 '3.39. Quốc Ấn (Thổ)' carries no Hán name or group)."
+        },
+        {
+          "finding": "LOW Vietnamese: \"chưa quy dấu phẩy thành điều kiện đồng thời hay lựa chọn\" is engineering wording",
+          "change": "Rephrased conditionsVi in plain Vietnamese: the source does not say whether both Tuần and Triệt or either one is required; also replaced 'chưa phải quy tắc tự động áp vào lá số' with plain wording. Condition text unchanged per T1_QA line 3."
+        },
+        {
+          "finding": "Additional: unfavourableVi weakened 'ngăn trở mọi công việc' to 'công việc bị ngăn trở' (dropped 'mọi')",
+          "change": "Restored 'mọi công việc bị ngăn trở' per T1_QA line 3 '- Gặp Tuần, Triệt án ngữ: ngăn trở mọi công việc, bế tắc, thất bại.'"
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "ta_phu.r1",
+      "starId": "ta_phu",
+      "base": {
+        "recordId": "supporting-stars-v1.ta_phu",
+        "contentDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23",
+        "sourceRevision": "4986dfffa1917d7510c7478ba8ebae1a8872e4284e83ba7af49a96ce31de2a48",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+ta_phu.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/ta_phu-60ee5b1f000f.json",
+        "reviewedDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Tả Phù, sách đọc là Tả Phụ (左輔), là cát tinh được sách cổ gọi là thiện tinh phò tá mệnh lệnh của đế tinh. Trong thực hành Việt Nam, sao thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn; bảng sao tính Tả Phù trong nhóm mười tám chính diệu của Nam Bắc đẩu. Sách cổ ghi sao hành Thổ, thuộc cả Nam đẩu và Bắc đẩu, dù bảng sao trong sách đời Thanh ghi Bắc đẩu. Tả Phù thủ Thân, Mệnh thì đem phúc cho các cung, gắn với hình mạo đôn hậu, khảng khái, phong lưu; nhưng bị Hỏa Tinh, Hóa Kỵ xung phá thì dù giàu sang cũng không bền. Bài ca chung của Tả, Hữu cho rằng không gặp Tử Vi thì vô dụng.",
+        "favourableVi": "Sách cổ chép Tả Phù là thiện tinh phò tá đế tinh, là sao chủ tể nơi đế cực (帝極主宰之星); thủ Thân, Mệnh thì đem phúc cho các cung. Người có sao này được mô tả hình mạo đôn hậu, khảng khái, phong lưu. Cùng Tử Vi, Thiên Phủ, Hóa Lộc, Hóa Quyền qua tam hợp hoặc xung chiếu thì văn võ đại quý; hội Thiên Phủ, Thiên Tướng, Thiên Cơ, Văn Xương, Tham Lang, Vũ Khúc, lại thêm Hữu Bật đồng cung, thì giàu sang không nhỏ, quan lộc và tài lộc đều có. Phần hỏi đáp còn ghi: người tu hành thì thanh nhàn, nhờ vậy mà ôn hòa, trầm trọng, hiền và sáng suốt (溫重賢曉); ở đất Vượng thì được phong tặng.",
+        "unfavourableVi": "Theo phần hỏi đáp trong sách cổ, Tả Phù bị Hỏa Tinh và Hóa Kỵ xung phá thì dù giàu sang cũng không lâu, luận là trung cục; phần mô tả sao trong cùng sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ thì là trung cục. Ba sát tinh ở đất hãm lại thêm Cự Môn, Thất Sát, Thiên Cơ thì thành hạ cục. Lời chú ghi Tả, Hữu đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, là con dòng thứ (庶出); Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp (遭刑盜). Theo bài ca chung của hai sao: ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì ắt có hai vợ; cùng Liêm Trinh thì hung ác, thấp hèn, chịu hình phạt gông cùm, cạo đầu (惡賤遭鉗髡); ở cùng Hình, Tù (刑囚) thì bị thương tổn, làm trộm cướp. Các dòng được dẫn không nói rõ Hình, Tù chỉ sao nào.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+          "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ (臺輔); Tả, Hữu đồng cung thì mặc áo tía, lụa là, tức quan cao, lời chú có liệt kê các cung Mệnh kèm tháng sinh. Gặp Tử Vi và Thiên Phủ thì phẩm vị cao nhất, và Tử Phủ hoàn toàn nhờ vào hai sao này; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Bài ca chung của hai sao cho rằng không gặp Tử Vi thì vô dụng, ở cung Tử Vi thì tước lộc khỏi phải bàn, sao ưa ở cạnh Thái Dương, Thái Âm, còn ở cung nhàn thì không tước không danh.",
+          "Về cung và thế giáp: Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu, ví dụ Mệnh ở Sửu, Tả ở Tý, Hữu ở Dần. Ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn. Ở, giáp hay chiếu Tài Bạch, Quan Lộc thì y lộc phong phú. Đơn thủ Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, nhưng nếu tam hợp có Tử Vi, Thiên Tướng, Thiên Phủ thì lại tốt. Ở cung Vượng thì có nốt ruồi kín."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở hai điểm. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi hai sao Phụ, Bật thuộc Bắc đẩu, khác với phần mô tả sao Tả Phụ của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi tháng tư, tháng bảy, tháng mười một, còn bản đời Minh do AI chép ghi tháng chín, tháng mười một. Chưa có phán quyết.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về dòng thứ, hôn nhân hay hình phạt là quan niệm của sách cổ, không phải điều khẳng định về một người.",
+          "Các bản được dẫn không có bảng độ sáng cho Tả Phù; quy tắc an sao không có trong các dòng được dẫn.",
+          "Bài ca về Tả Phù và Hữu Bật là bài chung cho cả hai sao; các câu trong đó được gán cho cặp sao chứ không riêng sao nào.",
+          "Bài này dùng tên Tả Phù; sách chép là Tả Phụ (左輔). Hai tên chỉ cùng một sao, không phải dị bản."
+        ],
+        "themeLabelsVi": {
+          "generous_dignified_character": "Đôn hậu, khảng khái, phong lưu"
+        }
+      },
+      "citationsUsed": [
+        "W2:416-417",
+        "W2:417-417",
+        "IZQA_AST:3-3",
+        "IZQA_AST:8-8",
+        "IZQA_AST:8-10",
+        "IZQA_AST:9-11",
+        "W2:83-83",
+        "W1_K:141-141",
+        "W2:85-85",
+        "IZ3:498-498",
+        "W1_E:167-167",
+        "IZ3:499-499",
+        "W1_E:168-168",
+        "IZ3:500-500",
+        "IZ3:501-501",
+        "IZ3:502-502",
+        "W1_E:172-172",
+        "IZ3:503-503",
+        "IZ3:504-504",
+        "IZ3:505-505",
+        "IZ1F:7-7",
+        "W1_D:24-24"
+      ],
+      "rationale": [
+        {
+          "finding": "MEDIUM conditional: overview \"gặp sát tinh thì phúc không bền\" widens 火忌沖破，雖富貴不久",
+          "change": "Overview now reads \"bị Hỏa Tinh, Hóa Kỵ xung phá thì dù giàu sang cũng không bền\" (IZQA_AST:3). The Kình/Đà/Hỏa/Kỵ grade stays 中局 in the unfavourable section (W2:417)."
+        },
+        {
+          "finding": "MEDIUM conditional: overview \"sao cần có chính tinh dẫn dắt\" widens 失君為無用 (君 = Tử Vi) and gives the joint-song clause as Tả Phù's own",
+          "change": "Now \"Bài ca chung của Tả, Hữu cho rằng không gặp Tử Vi thì vô dụng\" (IZQA_AST:8-10, 輔佐紫微星)."
+        },
+        {
+          "finding": "LOW: 溫重賢曉 merged into the general character list although it follows 僧道清閑，所以",
+          "change": "Character list is now only 敦厚慷慨風流 (\"đôn hậu, khảng khái, phong lưu\"). 溫重賢曉 is kept separately with the clergy clause (IZQA_AST:3). The overview and theme label are aligned: \"Đôn hậu, khảng khái, phong lưu\"."
+        },
+        {
+          "finding": "LOW: 旺地封贈 not rendered",
+          "change": "Added \"ở đất Vượng thì được phong tặng\" (IZQA_AST:3)."
+        },
+        {
+          "finding": "LOW: \"chức vị đến hàng thượng thư\" for 位至臺輔",
+          "change": "Now \"hàng tể phụ (臺輔)\" (IZ3:498, W1_E:167)."
+        },
+        {
+          "finding": "LOW: \"chiếu Mệnh không chính tinh\" drops Thân (身命無正曜)",
+          "change": "Now \"Thân, Mệnh không có chính tinh\" in both sections (IZ3:502, W1_E:172)."
+        },
+        {
+          "finding": "LOW: drops 三方次之 and 三星在命",
+          "change": "Added \"ở tam phương thì kém hơn\" (IZ3:500) and \"ba sao ở Mệnh thì phúc thọ toàn mỹ\" (IZ3:505)."
+        },
+        {
+          "finding": "LOW polarity: \"chịu hình vì trộm cướp\" for 遭刑盜 states a cause; \"tốt nhất khi bên cạnh Thái Dương, Thái Âm\" amplifies 喜居日月側",
+          "change": "Now \"gặp hình phạt, trộm cướp (遭刑盜)\" (IZ3:503) and \"sao ưa ở cạnh Thái Dương, Thái Âm\" (IZQA_AST:10)."
+        },
+        {
+          "finding": "LOW vietnamese: \"là sao chủ ở ngôi cực\"",
+          "change": "Now \"sao chủ tể nơi đế cực (帝極主宰之星)\"."
+        },
+        {
+          "finding": "LOW disputes: dipper alternatives not named",
+          "change": "Disputes now name Bắc đẩu (W2:83, corrupt line) against Nam Bắc đẩu (W2:417, W1_K:141). The birth months are named too (IZ3:499 against W1_E:168)."
+        },
+        {
+          "finding": "Additional: the same polarity softening as Hữu Bật, \"cùng Liêm Trinh thì thấp hèn, chịu hình như tù tội\" for 惡賤遭鉗髡",
+          "change": "Now \"hung ác, thấp hèn, chịu hình phạt gông cùm, cạo đầu (惡賤遭鉗髡)\" (IZQA_AST:9). The Phu Thê clause now includes 妻宮遇此宿，決定兩妻成 (IZQA_AST:11)."
+        },
+        {
+          "finding": "Additional provenance: \"một bản khác ghi gặp Kình, Đà, Hỏa, Kỵ thì là cách trung bình\" calls W2:417, a passage of the same Qing work, an edition variant",
+          "change": "Now \"phần mô tả sao trong cùng sách\"."
+        },
+        {
+          "finding": "Additional unsupported: gloss \"(thường hiểu là Kình Dương, Liêm Trinh, chưa xác nhận)\" for 刑囚",
+          "change": "Removed the gloss. In its place is a plain statement that the cited lines do not say which stars Hình, Tù are."
+        },
+        {
+          "finding": "Additional: limitation \"cách viết của phần mềm ... quyết định thuật ngữ\" uses engineering framing; \"Không bản nào có bảng độ sáng\" overstates beyond the corpus",
+          "change": "The naming limitation is rephrased without software or engineering wording. The brightness gap is now bounded to \"các bản được dẫn\"."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "tau_thu.r1",
+      "starId": "tau_thu",
+      "base": {
+        "recordId": "supporting-stars-v1.tau_thu",
+        "contentDigest": "fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270",
+        "sourceRevision": "25adbb32c7fbe3de1ef6c8d2546dbfdbdcae708c0a4a07664eb0e7de51791ea2",
+        "editorialVersion": "supporting-loc-ring.1"
+      },
+      "editorialVersion": "supporting-loc-ring.1+tau_thu.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tau_thu-fa53ce844dd3.json",
+        "reviewedDigest": "fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận.",
+        "limitationsVi": [
+          "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+        ]
+      },
+      "citationsUsed": [
+        "Q-tau_thu:105-105",
+        "LR1-BAC:1-12"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.' (rights, authentication and review status in public text; stale at release)",
+          "change": "Deleted the whole sentence from limitationsVi; authentication is disclosed only by the platform's canonical sentence. Remaining limitations are genuine source limits."
+        },
+        {
+          "finding": "'Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao' refers to interface colour (internal note)",
+          "change": "Removed 'màu giao diện'; kept the reader-relevant limit on not inferring meaning from the star name or ring order (ring order per LR1-BAC:1-12 lines 9-12)."
+        },
+        {
+          "finding": "'Chỉ biên soạn câu bảng cá biệt' describes the authoring process rather than the source",
+          "change": "Rephrased as a plain source limit: the cited source has only one short table line for the star (Q-tau_thu:105-105: 奏書屬金主福祿), scope not extended to combinations, palaces or periods."
+        },
+        {
+          "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
+          "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thanh_long.r1",
+      "starId": "thanh_long",
+      "base": {
+        "recordId": "supporting-stars-v1.thanh_long",
+        "contentDigest": "2fb515a5be9960ef5a1ee6447a79455955789c230ae0db68b3dc68e43d9773c6",
+        "sourceRevision": "9d954b7dc5aeab406a2fad037680c0db2c19cbfc997db57fd43704a58bbffdb2",
+        "editorialVersion": "supporting-loc-ring.1"
+      },
+      "editorialVersion": "supporting-loc-ring.1+thanh_long.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thanh_long-2fb515a5be99.json",
+        "reviewedDigest": "2fb515a5be9960ef5a1ee6447a79455955789c230ae0db68b3dc68e43d9773c6",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Câu nguồn trong bảng thuộc tính không nêu nghĩa hung riêng cho Thanh Long. Trong phạm vi câu này không có căn cứ để bổ sung; điều đó cũng không có nghĩa là sao chỉ có nghĩa thuận.",
+        "conditionsVi": "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Tân Biên chỉ ghi cách an Thanh Long theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm nghĩa hay điều kiện.",
+        "disputesVi": "Bản chép Toàn Thư ghi Thanh Long thuộc Mộc (青龍屬木主喜氣). Một bản chép khác, do AI chép một lượt và được cho là theo bản đời Minh, lại ghi thuộc Thủy (青龍屬水主喜氣); bản chép này chưa được đối chiếu lại với ảnh bản gốc, nên chưa thể coi là một dị bản lịch sử đã được kiểm chứng. Nội dung ở đây theo hành Mộc của bản Toàn Thư; hành của sao vẫn còn tranh chấp giữa hai bản.",
+        "limitationsVi": [
+          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính (青龍屬木主喜氣); chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Không suy nghĩa từ tên sao hay thứ tự trong vòng sao.",
+          "So sánh hành Thủy chỉ dựa vào bản chép AI một lượt, không phải kiểm chứng trên ảnh hay phán quyết chọn dị bản."
+        ]
+      },
+      "citationsUsed": [
+        "Q-thanh_long:102-102",
+        "LR1-BAC:1-12",
+        "MING-AI-THANH-LONG:155-155"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH unsupported/provenance: \"Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.\"",
+          "change": "Deleted the paragraph; kept the specific Ming-AI comparison limitation the reviewer said may stay (MING-AI-THANH-LONG:155)."
+        },
+        {
+          "finding": "LOW Vietnamese: disputes paragraph reads as internal proposal ('Đề xuất giữ Mộc… chờ đối chiếu', 'được giữ tại dòng 155')",
+          "change": "Rewrote disputesVi to state both readings (Q-thanh_long:102 屬木; MING-AI-THANH-LONG:155 屬水), that the Ming reading is an unverified single-pass AI transcription, that the text follows Mộc, and that the element remains disputed. No adjudication added."
+        },
+        {
+          "finding": "Additional: 'màu giao diện' in limitations is UI jargon; 'Câu bảng được giữ' internal phrasing",
+          "change": "Removed 'màu giao diện'; rephrased unfavourableVi/conditionsVi plainly (placement order per LR1-BAC lines 9-12)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_dieu.r1",
+      "starId": "thien_dieu",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_dieu",
+        "contentDigest": "69182ec8dbca4ab35f2e22c7b85246b95431abb281d21d93b22c62bdf000248b",
+        "sourceRevision": "0763c3356eab6298ae41b1d241efbbd2e378e1ba94e973f4e1f54513a200dd31",
+        "editorialVersion": "supporting-five-canonical.1"
+      },
+      "editorialVersion": "supporting-five-canonical.1+thien_dieu.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_dieu-69182ec8dbca.json",
+        "reviewedDigest": "69182ec8dbca4ab35f2e22c7b85246b95431abb281d21d93b22c62bdf000248b",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Bản hỏi–đáp cổ (lời Hy Di tiên sinh, 希夷先生) dùng tên Thiên Diêu (天姚). Quy tắc an Thiên Riêu trong sách Tân Biên (khởi cung Sửu là tháng Giêng, đếm thuận đến tháng sinh) trùng với khẩu quyết an Thiên Diêu (天姚丑宮起正月) bằng chữ Hán. Thiên Y được an cùng cung với Thiên Riêu nhưng là một sao riêng, không mang nghĩa của Thiên Diêu.",
+        "favourableVi": "Theo lời cổ, Thiên Diêu nhập miếu, vượng thì chủ phú quý, nhiều người hầu (多奴); ở cung Hợi thì có học thức. Bài ca nói Thiên Diêu ở Tuất, Mão, Dậu và vào 雙魚 (chưa rõ chỉ cung nào) thì phúc dày, ham rượu và sắc mà không tai không họa suốt đời (無災無禍度春秋); lời này chỉ gắn với các vị trí bài ca nêu, không phải nghĩa chung rằng tửu sắc luôn vô hại. Bài ca cũng nói nếu sao ở đất sinh vượng thì địa vị lên bậc cao nhất (位登極品) mà vẫn phong tao.",
+        "unfavourableVi": "Lời cổ nói Thiên Diêu thủ thân, mệnh thì tâm tính âm độc, đa nghi, hay sợ, 善顏色 (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ (多婢) và chủ dâm. Gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; thêm Hồng Loan càng dâm; thêm Hình và Nhận (刑刃) thì chủ yểu. Bài ca nói Thiên Diêu cùng bại tinh thì được gọi là 人間掃氣囂, cả đời vất vả, không yên chỗ, sống nơi đất khách; người gặp Thiên Diêu thì luyến sắc tham hoa (戀色貪花), tính 帚兇 (chưa giải nghĩa chắc chắn). Đây là lời luận của sách cổ, giữ nguyên mức độ của nguồn, không phải lời đoán chắc chắn về một người cụ thể.",
+        "conditionsVi": "Mỗi lời luận trên gắn với điều kiện nguồn nêu: thủ thân hoặc mệnh; miếu, vượng; cung Hợi; gặp ác tinh; cùng bại tinh; thêm Hồng Loan; thêm Hình, Nhận; và các vị trí trong bài ca. Lời cổ nói khi có Tử Vi hoặc cát tinh thêm vào thì cương nhu tương tế (剛柔相濟) nhưng vẫn chủ phong tao; câu này không xóa các lời bất lợi khác. Câu nói khi vào hạn (臨限) thì không qua mai mối mà thành hôn thuộc phần luận hạn, không trình bày ở đây.",
+        "disputesVi": "Hai cụm 六合重逢 và 雙魚 chưa giải được; không suy ra quan hệ sao, số lượng hay cung nào từ hai cụm này. Câu 六合重逢 đi kèm lời 少年夭折 (thiếu niên yểu chiết); vì chưa rõ điều kiện nên lời này chỉ được ghi lại như trong sách, không dùng để đoán cho ai. Các chữ 善顏色 và 性帚兇 cũng chưa được giải nghĩa chắc chắn.",
+        "limitationsVi": [
+          "Thiên Riêu (tên trong Tân Biên) và Thiên Diêu (天姚) được đối chiếu qua quy tắc an sao theo tháng sinh và tên gọi hiện đại; đây là đối chiếu tên gọi giữa các bản được dùng, chưa phải kết luận chung cho mọi trường phái.",
+          "Ngoài quy tắc an sao, chưa có đoạn luận nghĩa đầy đủ của Tân Biên về Thiên Riêu để đối chiếu; phần nghĩa ở đây dựa vào bản hỏi–đáp và bài ca chữ Hán.",
+          "Các đoạn nguồn không nêu ngũ hành của Thiên Diêu; không lấy nghĩa của Thiên Y sang Thiên Diêu.",
+          "Đây là biểu tượng truyền thống, giữ nguyên thuật ngữ và điều kiện của nguồn; không dùng để chẩn đoán hay phán xét đạo đức."
+        ]
+      },
+      "citationsUsed": [
+        "Q-YAO:1-10",
+        "T1-MONTH:17-22",
+        "MONTH-HINH-YAO:2538-2540",
+        "modern-zh-names.txt:1-5",
+        "modern-vi-names.txt:1-5"
+      ],
+      "rationale": [
+        {
+          "finding": "Overview jargon 'chỉ ghi nhận đối chiếu profile, không đổi parser'",
+          "change": "Rewrote as a plain statement that the Tân Biên Thiên Riêu month rule (T1-MONTH L20-21) matches the Chinese 天姚 rule (MONTH-HINH-YAO L2540) and Thiên Y (T1-MONTH L22) is a separate star; attributed the Q&A to 希夷先生 (Q-YAO L2)."
+        },
+        {
+          "finding": "Favourable notes-to-self 'giữ nguyên mạch điều kiện ấy, không diễn thành tửu sắc luôn vô hại', 'không tự giải Song Ngư thành Hợi'",
+          "change": "Stated the poem clause directly with its branch list and 雙魚 marked unclear, and a reader-facing note that it is not a general claim (Q-YAO L4, L8, L10)."
+        },
+        {
+          "finding": "Minor omission: 號曰人間掃氣囂 and 戀色貪花 not rendered",
+          "change": "Added both to the unfavourable section (Q-YAO L9-L10), with 人間掃氣囂 and 帚兇 left untranslated/marked unclear."
+        },
+        {
+          "finding": "Conditions jargon 'Không thực thi tổ hợp hoặc thời vận'",
+          "change": "Replaced with plain list of source conditions and a plain note that the 臨限 marriage clause belongs to period reading and is not covered (Q-YAO L5)."
+        },
+        {
+          "finding": "Disputes jargon 'trước khi đưa thêm vào record', 'giữ unresolved'",
+          "change": "Rewrote in plain Vietnamese; moved the missing Tân Biên meaning passage to a reader-facing limitation."
+        },
+        {
+          "finding": "Limitations 'chưa là quyết định alias toàn cục', 'màu engine'",
+          "change": "Rewrote as naming-correspondence limit and 'sources state no element'."
+        },
+        {
+          "finding": "Review/release and rights/authentication sentences ('Chưa có registered editorial review...', 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED')",
+          "change": "Deleted both."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_hinh.r1",
+      "starId": "thien_hinh",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_hinh",
+        "contentDigest": "dc075faeca88bcf8fee3050140a5e93c28dc587f0550baf8fcbdf786b8e77dea",
+        "sourceRevision": "c00a75210be7c5f8c111abe86a9890a3b9e6ecd66789c1e7e498a813a8dde06f",
+        "editorialVersion": "supporting-five-canonical.1"
+      },
+      "editorialVersion": "supporting-five-canonical.1+thien_hinh.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hinh-dc075faeca88.json",
+        "reviewedDigest": "dc075faeca88bcf8fee3050140a5e93c28dc587f0550baf8fcbdf786b8e77dea",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Trong đoạn hỏi–đáp của Toàn Thư (bản đời Thanh), Hy Di tiên sinh luận Thiên Hình theo hai chiều: giữ Mệnh, Thân thì rất bất lợi, nhập miếu thì cát. Bài ca nói Thiên Hình chưa hẳn là hung tinh; nhập miếu thì gọi là Thiên Hỷ thần. Đây là tên gọi của chính Thiên Hình khi nhập miếu, không phải sao Thiên Hỷ.",
+        "favourableVi": "Sách ghi Thiên Hình nhập miếu thì cát; có Văn Xương, Văn Khúc và cát tinh hội hợp thì ắt hiến kế nơi triều đình. Bài ca nói Thiên Hình ở Dần, Dậu, Tuất, lại ở Mão thì tự sáng; ở đó gặp văn tinh thì thành đại nghiệp, nắm trăm vạn quân nơi biên cương.",
+        "unfavourableVi": "Với Thiên Hình giữ Mệnh, Thân, lời cổ ghi rõ: nếu không làm tăng hoặc đạo sĩ thì tất chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn. Bài ca nói thêm làm tăng làm đạo là thân cô độc, và khi Thiên Khốc cùng đến thì rốt cuộc khó tránh là người có tật bệnh. Đây là lời sách cổ, không phải chẩn đoán hay lời đoán chắc chắn cho một lá số.",
+        "conditionsVi": "Mỗi câu có điều kiện riêng: lời cô hình, yểu, bần gắn với Thiên Hình giữ Mệnh, Thân và với điều kiện không làm tăng, đạo; lời cát gắn với nhập miếu và có Xương, Khúc, cát tinh; lời thành đại nghiệp, nắm quân gắn với Dần, Dậu, Tuất, Mão và gặp văn tinh; lời tật bệnh gắn với Thiên Khốc cùng đến. Sách còn có câu nhị hạn (đại, tiểu hạn) gặp Thiên Hình thì chủ xuất gia, việc quan, lao ngục, mất của; đó là lời về vận hạn, không thuộc phạm vi ý nghĩa chung ở đây.",
+        "disputesVi": "Bài ca bản đời Thanh nêu Thiên Hình sáng ở Dần, Dậu, Tuất, Mão. Một ghi chép sơ lược về sách Tân Biên (Việt Nam) cho thấy danh sách đất tốt ở đó khác bản Thanh ở Thân và Tuất, nhưng đoạn gốc của Tân Biên chưa được chép lại để đối chiếu. Không chọn bên nào.",
+        "limitationsVi": [
+          "Nội dung chỉ dựa vào một đoạn hỏi–đáp và bài ca về Thiên Hình trong Toàn Thư bản đời Thanh; đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
+          "Chưa giải được nghĩa cụm 三不子兮 ở đầu câu cuối bài ca; không suy ra quy tắc nào, kể cả về con cái, từ cụm này.",
+          "Ghi chép về sách Tân Biên có nói Thiên Hình hành Hỏa, nhưng đoạn gốc chưa được chép lại nên ở đây không ghi hành cho sao."
+        ],
+        "themeLabelsVi": {
+          "temple_literary": "Nhập miếu gặp Xương Khúc, cát tinh: hiến kế, quyền võ"
+        }
+      },
+      "citationsUsed": [
+        "Q-HINH:1-7",
+        "T1-OBS:1-7"
+      ],
+      "rationale": [
+        {
+          "finding": "Military-command reading 'Bài ca gắn việc gặp văn tinh với … quyền chỉ huy quân đội' detached from 刑居寅上並酉戌，更臨卯位自光明",
+          "change": "favourableVi now attaches Dần, Dậu, Tuất, Mão (tự sáng) directly to 必遇文星成大業，掌握邊疆百萬兵, and conditionsVi repeats the branch condition (Q-HINH:1-7 line 6)."
+        },
+        {
+          "finding": "'Chưa có registered editorial review; nội dung chưa được phép công bố.' and 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED.'; 'không phải nguồn đã xác thực lịch sử'",
+          "change": "All three deleted from limitationsVi; no review, rights or authentication wording remains."
+        },
+        {
+          "finding": "Internal jargon: 'chưa áp dụng bảng sáng tối vào lá số', 'số con hay predicate', 'Tân Biên từ xa', 'Không chọn một bảng độ sáng bằng mặc định', 'bản chép Qing có pin', 'facts của bản nháp nguồn Qing này'",
+          "change": "Removed or rewritten in plain Vietnamese across favourableVi, conditionsVi, disputesVi and limitationsVi (e.g. 'Một ghi chép sơ lược về sách Tân Biên … chưa được chép lại để đối chiếu. Không chọn bên nào'; 'ở đây không ghi hành cho sao'). The real gaps (三不子兮 unread, Tân Biên original not retained, Hỏa element unconfirmed) are kept (T1-OBS:1-7 lines 3, 7)."
+        },
+        {
+          "finding": "定然獻策 rendered 'có thể hiến kế', weakening 'certainly'",
+          "change": "Now 'thì ắt hiến kế nơi triều đình' (Q-HINH:1-7 line 5)."
+        },
+        {
+          "finding": "父母兄弟不得全 rendered 'khó toàn', softer than source",
+          "change": "Now 'cha mẹ, anh em không được toàn vẹn' (line 3); also 定主孤刑 as 'ắt chủ cô độc, hình khắc'."
+        },
+        {
+          "finding": "Other: 二限逢之主出家，官事牢獄失財 adverse hạn clause was only alluded to with jargon; 為僧為道是孤身 omitted; 終是難逃有疾人 loosely rendered",
+          "change": "conditionsVi now states the hạn clause at source strength and marks it as outside the general scope (line 3); unfavourableVi adds 'làm tăng làm đạo là thân cô độc' and 'rốt cuộc khó tránh là người có tật bệnh' (line 7), attributed and not as diagnosis."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_hy.r1",
+      "starId": "thien_hy",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_hy",
+        "contentDigest": "67446beebb3d8cf13abc8e64215d7d0ff0b81cfb8e10eebce2ea21a659af0a1f",
+        "sourceRevision": "32d0ba147c1aa223acde70e2da0c582b9faddd723677d6edd8fa5b4809a0c2a4",
+        "editorialVersion": "supporting-five-canonical.1"
+      },
+      "editorialVersion": "supporting-five-canonical.1+thien_hy.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hy-67446beebb3d.json",
+        "reviewedDigest": "67446beebb3d8cf13abc8e64215d7d0ff0b81cfb8e10eebce2ea21a659af0a1f",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Theo mục Thiên Hỷ trong sách Tân Biên, sao thuộc hành Thủy và được luận về tính vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng.",
+        "favourableVi": "Theo sách Tân Biên, Thiên Hỷ chủ vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng.",
+        "unfavourableVi": "Mục ngắn về Thiên Hỷ trong sách không nêu lời luận bất lợi nào; phần này cũng không lấy lời bất lợi của các sao khác để bổ sung.",
+        "conditionsVi": "Sách chỉ nêu nghĩa chung, không kèm điều kiện về cung, độ sáng hay sao đi cùng.",
+        "limitationsVi": [
+          "Sách chỉ có một mục rất ngắn (một câu) về Thiên Hỷ; không thể suy từ đó ra lời bảo đảm về hôn nhân, con cái hay thành công."
+        ],
+        "themeLabelsVi": {
+          "joy": "Vui vẻ, hòa nhã và nhiều may mắn đáng mừng"
+        }
+      },
+      "citationsUsed": [
+        "t1-hy-joy.txt:1-2"
+      ],
+      "rationale": [
+        {
+          "finding": "'nét hoà nhã và chuyện đáng mừng' drops 'vui vẻ' and weakens 'nhiều sự may mắn'",
+          "change": "Favourable text and theme label now render t1-hy-joy.txt L2 in full: vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng."
+        },
+        {
+          "finding": "Overview is an internal identity note ('không phải tên mới của Hình...') with no description of the star",
+          "change": "Replaced with a plain overview: element Thủy (L1) and the L2 meaning, attributed to Tân Biên."
+        },
+        {
+          "finding": "'Bản nháp chỉ lấy mệnh đề chung được lưu...' and 'Theo phần Tân Biên được lưu'",
+          "change": "Conditions now say plainly that the source gives only a general meaning with no conditions; removed 'được lưu'."
+        },
+        {
+          "finding": "Review/release, rights/authentication and working-PDF/hash sentences in limitations",
+          "change": "Deleted all three; kept the genuine one-clause limitation and no-extrapolation caveat."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_ma.r1",
+      "starId": "thien_ma",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_ma",
+        "contentDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3",
+        "sourceRevision": "074969f3df184729946457fffc5a358a444300203197d8aefb5ca9c4cc9e3b2d",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+thien_ma.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_ma-92486ac0e6b1.json",
+        "reviewedDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Thiên Mã được bảng sao xếp là cát tinh, nhưng không thuộc hàng chính diệu (chính tinh) trong bảng ấy; các bản chép được dẫn không có tên nhóm Việt Nam nào bao gồm sao này. Sách cổ ghi sao hành Hỏa; không ghi Nam Bắc đẩu, hóa khí hay độ sáng. Ý nghĩa của Thiên Mã phụ thuộc mạnh vào sao đi cùng: sách cổ cho Thiên Mã ưa nhất gặp Lộc Tồn, tạo thành thế Lộc Mã giao trì, và tốt khi có Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thủ chiếu; ngược lại rất kỵ Triệt Lộ Không Vong (tức Triệt) và các biến cách xấu, khi ấy chủ bôn ba, tai bệnh.",
+        "favourableVi": "Sách cổ chép Thiên Mã ưa nhất gặp Lộc Tồn; có Tử Vi, Thiên Phủ và Văn Xương, Văn Khúc thủ chiếu thì tốt. Lộc và Mã cùng hội, gọi là giao trì, được xem là điều đáng mừng nhất; lời chú đời Minh hiểu là Lộc và Mã đồng cung, với ví dụ người can Giáp có Lộc ở Dần, sinh năm Thân, Tý hoặc Thìn thì Mã cũng ở Dần, gọi là đắc địa. Thiên Mã ở bốn đất sinh (Dần, Thân, Tỵ, Hợi) tại cung Phu Thê thì giàu sang, được phong tặng; một bản ghi rõ hơn rằng khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Mã ở Phu Thê, hội cát tinh thì giàu sang, thêm Quyền, Lộc chiếu thì ắt nam làm quan, nữ được phong tặng.",
+        "unfavourableVi": "Theo sách cổ, Thiên Mã rất kỵ Triệt Lộ Không Vong (tức Triệt). Mã gặp không vong thì bôn ba suốt đời; lời chú đời Minh hiểu không vong ở đây là Triệt và nêu ví dụ người tuổi Giáp có Triệt ở Thân, nếu Mệnh lập ở Thân thì bôn ba cả đời, hợp làm người tu hành (tăng, đạo). Các biến cách xấu của Thiên Mã đều chủ tai họa và bệnh tật, nhưng phạm vi chính xác của câu này chưa rõ vì nó đứng sau cả danh sách biến cách. Thế Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì phần nhiều vất vả. Khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Thiên Mã ở cung Phu Thê, gặp sát tinh thì không tốt.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về sao đồng cung: sách cổ đặt tên cho từng biến cách của Thiên Mã: cùng Lộc Tồn là chiết tiên mã, cũng gọi Lộc Mã giao trì; cùng Tử Vi, Thiên Phủ là phù dư mã; cùng hình sát là phụ thi mã; cùng Hỏa Tinh là chiến mã; cùng Thái Dương, Thái Âm là thư hùng mã; gặp không vong là tử mã, vong mã; ở đất Tuyệt, Tử cũng là tử mã; gặp Đà La là chiết túc mã. Ý nghĩa riêng của từng biến cách không được ghi đầy đủ trong các đoạn được dẫn.",
+          "Về cung: khi Thiên Mã ở cung Mệnh hoặc cung Thân, sao được gọi là dịch mã. Ở cung Phu Thê tại bốn đất sinh thì giàu sang, được phong tặng; một bản ghi thêm rằng khi Mệnh ở Thìn, Tuất, Sửu, Mùi và Mã ở Phu Thê, hội cát tinh thì giàu sang, gặp sát tinh thì không tốt, có Quyền, Lộc chiếu thì ắt nam làm quan, nữ được phong tặng.",
+          "Về thế phá: Mã gặp Triệt Lộ Không Vong thì bôn ba; Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì vất vả."
+        ],
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về việc đi lại, hôn nhân hay sức khỏe của ai chỉ từ một sao.",
+          "Không bản nào được dẫn ghi độ sáng hay Nam Bắc đẩu cho Thiên Mã; quy tắc an sao chưa được chép.",
+          "Các lời chú đời Minh được dẫn ở đây chỉ có trong một bản chép chưa được đối chiếu với ảnh gốc. Cách hiểu không vong trong câu Mã gặp không vong là Triệt chỉ dựa vào lời chú ấy; phạm vi câu về tai họa của các biến cách xấu chưa được giải quyết.",
+          "Chữ Quyền, Lộc (權祿) trong câu về cung Phu Thê không nói rõ Lộc là Hóa Lộc hay Lộc Tồn.",
+          "Một câu về Hỏa Tinh đi với Thiên Mã trong một bản chép chưa được đưa vào đây nên ý nghĩa chưa rõ.",
+          "Câu sách đời Minh cho rằng nữ mệnh an ở Dần, Thân, Tỵ, Hợi có Thiên Mã tọa thủ mà tam phương gặp Thiên Lương hợp chiếu thì hèn và dâm (天梁遇馬女命賤而且淫) là một cách cục liên cung, chưa được trình bày ở các phần trên."
+        ]
+      },
+      "citationsUsed": [
+        "W2:85-85",
+        "W1_K:142-143",
+        "W2:87-87",
+        "W2:516-516",
+        "W1_K:144-144",
+        "WS1X:12-12",
+        "WS1X:2-2",
+        "IZ3:517-517",
+        "W1_E:191-191",
+        "W1_C:85-86",
+        "W1_C:86-86",
+        "IZ3:519-519",
+        "W1_E:193-193",
+        "W1_C:76-76",
+        "IZ3:518-518",
+        "W1_E:192-192",
+        "W1_G:53-54"
+      ],
+      "rationale": [
+        {
+          "finding": "W2 L516 加權祿照臨，必主男為官，女封贈 rendered twice as 'chủ hiển đạt, được phong tặng' for everyone, dropping the sex condition",
+          "change": "favourableVi and conditionsVi[1] now read 'thêm/có Quyền, Lộc chiếu thì ắt nam làm quan, nữ được phong tặng' (W2:516-516)."
+        },
+        {
+          "finding": "Unfavourable 'Thiên Mã ở Phu Thê mà gặp sát tinh thì không tốt' detached from the Mệnh-in-Thìn/Tuất/Sửu/Mùi condition",
+          "change": "unfavourableVi last sentence restored to 'Khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Thiên Mã ở cung Phu Thê, gặp sát tinh thì không tốt' (W2:516-516 如命在辰戌丑未…加殺不美)."
+        },
+        {
+          "finding": "權祿 rendered 'Hóa Quyền, Hóa Lộc'; 祿 could be Lộc Tồn",
+          "change": "Rendered neutrally as 'Quyền, Lộc' and added a limitation that the line does not say whether Lộc is Hóa Lộc or Lộc Tồn (W2:516-516)."
+        },
+        {
+          "finding": "正曜 rendered 'nhóm sao chủ'",
+          "change": "overviewVi now 'không thuộc hàng chính diệu (chính tinh)' (W2:85-85, W1_K:142-143)."
+        },
+        {
+          "finding": "W1_C L86 gloss called 'lời chú đời Minh' without the '(AI chép)' qualifier used for W1_C L76; inconsistent attribution",
+          "change": "Removed the in-text '(AI chép)' from unfavourableVi and stated once, in plain Vietnamese, in limitationsVi[2] that all cited Ming notes exist only in a transcription not yet checked against the original images (W1_C:76-76, W1_C:86-86 are MING_NAJ ai_transcription)."
+        },
+        {
+          "finding": "Female-chart formation 天梁遇馬女命賤而且淫 excluded without public acknowledgement",
+          "change": "Added limitationsVi[5] naming the adverse reading at source strength (hèn và dâm) with its Dần/Thân/Tỵ/Hợi, Mã tọa thủ, tam phương Thiên Lương conditions and saying it is a cross-palace formation not presented here (W1_G:53-54)."
+        },
+        {
+          "finding": "Other: 四生 qualifier of IZ3 L518 and the 得地 of the W1_C L86 example omitted; 身命 'ở Thân, Mệnh' ambiguous with the branch Thân; 'mang tai họa' slightly looser than 俱主灾病; 'dữ liệu này'/'hồ sơ' internal wording",
+          "change": "Added 'bốn đất sinh (Dần, Thân, Tỵ, Hợi)' (IZ3:518-518) and 'gọi là đắc địa' (W1_C:86-86); 'cung Mệnh hoặc cung Thân' (WS1X:12-12); 'đều chủ tai họa và bệnh tật' (WS1X:12-12); replaced internal wording with 'các đoạn được dẫn'/'đưa vào đây'; added '(tăng, đạo)' for 宜僧道 (W1_C:76-76)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_su.r1",
+      "starId": "thien_su",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_su",
+        "contentDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99",
+        "sourceRevision": "38e4fc3b40ced5f026c6aeb09580a2561df7e0192d6c203beb5e85bb64d7476a",
+        "editorialVersion": "supporting-stars-c2.1"
+      },
+      "editorialVersion": "supporting-stars-c2.1+thien_su.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_su-440ad5132cb2.json",
+        "reviewedDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Toàn Thư (bản đời Thanh) định nghĩa Thiên Sứ là thần truyền sứ trên trời, nêu cùng câu với Thiên Thương là thần hư hao. Ngoài câu định nghĩa này, đoạn sách được dẫn chỉ nói đến Thiên Sứ trong lời luận vận hạn.",
+        "favourableVi": "Đoạn sách được dẫn không ghi một ý nghĩa tốt riêng cho Thiên Sứ. Trong lời luận hạn, sách chỉ nói khi gặp Thiên Thương, Thiên Sứ mà cát tinh nhiều thì là phúc, họa nhẹ bớt.",
+        "unfavourableVi": "Sách cổ gắn Thiên Sứ với lời luận hạn rất xấu. Khi Thái Tuế hoặc đại, tiểu hạn gặp Thiên Thương, Thiên Sứ mà không có cát tinh, lại gặp Cự Môn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ, Thiên Cơ, thì sách cho rằng năm ấy ắt chủ quan tai, tang vong, phá bại. Bài ca còn nói hạn Thiên Sứ đến thì ai cũng kỵ, dẫn tích Thạch Sùng giàu lớn mà nhà tan, thân vong. Đây là lời của sách cổ về vận hạn, không phải lời đoán chắc chắn cho một lá số cụ thể.",
+        "conditionsVi": "Các lời trên về Thiên Sứ đều đặt trong luận vận hạn (Thái Tuế, đại hạn, tiểu hạn) và có điều kiện: cát tinh nhiều thì họa nhẹ; không có cát tinh mà gặp các sao kể trên thì mới chủ tai họa. Đoạn sách được dẫn không ghi vị trí an sao của Thiên Sứ. Câu về hạn đến Đại Hao gọi là Thiên Thương, với tích Khổng Tử ở nước Trần tuyệt lương, nói về Thiên Thương, không chuyển sang Thiên Sứ.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
+          "Nguồn được dẫn chỉ có một câu định nghĩa ngắn và một đoạn luận hạn ngắn về Thiên Sứ; không thấy sách ghi tính chất riêng của sao ngoài vận hạn.",
+          "Không suy từ tên sao ra khả năng cứu giải, may mắn hay tai họa ngoài những gì sách ghi."
+        ],
+        "themeLabelsVi": {
+          "symbolic_messenger": "Thần truyền sứ trên trời"
+        }
+      },
+      "citationsUsed": [
+        "C2-Q-SHANG-SHI:3-3",
+        "C2-Q-SHANG-SHI:3-5"
+      ],
+      "rationale": [
+        {
+          "finding": "'Vị trí cố định ở Tật Ách' is not supported by any cited line",
+          "change": "Removed; conditionsVi now says the cited passage gives no placement for Thiên Sứ (C2-Q-SHANG-SHI:3-5 contains no placement)."
+        },
+        {
+          "finding": "Public text hides the source-stated adverse hạn reading named for 天使 (天使限臨人共忌…破家亡; with 天傷 必主官災，喪亡破敗)",
+          "change": "unfavourableVi now renders, attributed and conditioned, line 4 (no auspicious stars, meeting Cự Môn, Kình Đà, Hỏa Linh, Kỵ, Thiên Cơ: năm ấy ắt chủ quan tai, tang vong, phá bại) and line 5 (hạn Thiên Sứ ai cũng kỵ; Thạch Sùng nhà tan, thân vong), framed as the classical text on vận hạn, not a certain prediction (C2-Q-SHANG-SHI:3-5)."
+        },
+        {
+          "finding": "'không hiểu thành sứ giả của cái chết' is unsourced pre-emptive softening",
+          "change": "Deleted; overviewVi keeps only the definition from line 3 (天傷乃上天虛耗之神，天使乃上天傳使之神)."
+        },
+        {
+          "finding": "'Bản nháp' self-describes the record as a draft",
+          "change": "Deleted from overviewVi."
+        },
+        {
+          "finding": "Limitations state rights/authentication/review/release status ('UNRESOLVED', 'registered editorial review', 'không phải quyết định duyệt')",
+          "change": "Deleted both sentences; limitationsVi keeps only concrete source limits (one short definition and one short hạn passage)."
+        },
+        {
+          "finding": "Other: favourable text omitted the source's mitigating clause 只要吉多為福其禍稍輕; theme label 'theo định nghĩa nguồn' is process wording",
+          "change": "favourableVi now gives the hạn mitigation (C2-Q-SHANG-SHI:3-5 line 4); theme label simplified to 'Thần truyền sứ trên trời' (line 3)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_tho.r1",
+      "starId": "thien_tho",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_tho",
+        "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1",
+        "sourceRevision": "8e5b4f09f4fd480ac6159a95c9406e49c21103758385347b5fd2a134f6e4ef97",
+        "editorialVersion": "supporting-tru-tho-proposal.1"
+      },
+      "editorialVersion": "supporting-tru-tho-proposal.1+thien_tho.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tho-bde5dc232525.json",
+        "reviewedDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1",
+        "decision": "rejected"
+      },
+      "patch": {
+        "limitationsVi": [
+          "Chỉ trình bày mục Thiên Thọ (mục 3.41) trong Tân Biên, gồm một dòng luận ngắn; chưa có nguồn độc lập để đối chiếu.",
+          "Mục này không ghi tên Hán, nhóm sao, hóa khí hay Bắc/Nam Đẩu của sao, nên những điều đó không được gán ở đây.",
+          "Đây không phải luận đoán cá nhân."
+        ]
+      },
+      "citationsUsed": [
+        "THIEN_THO:1-2"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH provenance: \"Chưa đối chiếu nguồn độc lập, xác thực bản in hoặc tình trạng quyền.\"",
+          "change": "Removed print-authentication and rights wording; kept the concrete limit that only the one-line entry 3.41 exists and has no independent comparison, plus the non-attested Hán name/group/hóa khí/Bắc-Nam Đẩu. Supported by THIEN_THO lines 1-2."
+        },
+        {
+          "finding": "LOW polarity: temperament theme labelled neutral though presented approvingly",
+          "change": "Not changed: theme polarity is outside the allowed patch keys (rule 4); the text already describes the traits as the source does."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_thuong.r1",
+      "starId": "thien_thuong",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_thuong",
+        "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+        "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
+        "editorialVersion": "supporting-stars-c2.1"
+      },
+      "editorialVersion": "supporting-stars-c2.1+thien_thuong.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_thuong-76961f858329.json",
+        "reviewedDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": "Giữ nguyên nét hư hao trong định nghĩa. Một câu nguồn khác ghi Thiên Thương thêm ác diệu (天傷加惡曜), dùng điển cố Trọng Ni tuyệt lương và Đặng Thông vong. Điển Trọng Ni tuyệt lương cũng xuất hiện trong đoạn hỏi–đáp Toàn Thư: \"夫子在陳也絕糧\" (Phu tử ở nước Trần cũng hết lương). Đây là lời bất lợi có điều kiện của bản chép; lời luận truyền thống này không xác định sự kiện thực tế của một cá nhân.",
+        "conditionsVi": "Câu bất lợi chỉ áp dụng khi Thiên Thương thêm ác diệu, đúng như nguồn ghi. Nguồn không nêu cụ thể những sao nào được tính là ác diệu, nên không tự liệt kê thêm sao hay ghép thành tổ hợp riêng; lời định nghĩa chung cũng không tự trở thành kết luận về một cung hay một người.",
+        "disputesVi": "Câu bất lợi nằm dưới tiêu đề chung Thương–Sứ (傷使) nhưng nêu đích danh Thiên Thương, nên không chuyển sang Thiên Sứ. Chữ 天殤 ở bảng thuộc tính còn là khác biệt tên trong nguồn; chưa coi là tên gọi khác của sao hay căn cứ để định ngũ hành.",
+        "limitationsVi": [
+          "Chỉ luận biểu tượng và câu có chủ thể riêng của Thiên Thương. Đoạn hỏi–đáp còn có lời luận hạn chung cho Thiên Thương và Thiên Sứ: Thái Tuế hay nhị hạn gặp hai sao này, nếu không có cát tinh mà gặp Cự Môn, Kình Dương–Đà La, Hỏa Tinh–Linh Tinh, Hóa Kỵ, Thiên Cơ thì năm ấy chủ quan tai, tang vong, phá bại; nhiều cát tinh thì là phúc, họa nhẹ bớt. Lời luận hạn này được ghi nhận nhưng chưa triển khai ở đây.",
+          "Bản Minh dùng để đối chiếu là bản chép lại từ ảnh bằng AI, chưa được so lại độc lập với ảnh gốc; bản này ghi chữ 粮 thay cho 糧."
+        ]
+      },
+      "citationsUsed": [
+        "C2-Q-SHANG-SHI:3-3",
+        "C2-Q-SHANG-ADVERSE:536-537",
+        "C2-M-SHANG-ADVERSE:24-25",
+        "C2-Q-SHANG-SHI:3-5",
+        "C2-Q-SHANG-SHI:1-5",
+        "C2-Q-SPELLING:93-93"
+      ],
+      "rationale": [
+        {
+          "finding": "Regression detector: \"Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem.\"",
+          "change": "Replaced with \"Đây là lời bất lợi có điều kiện của bản chép; lời luận truyền thống này không xác định sự kiện thực tế của một cá nhân.\" Hư hao and the 加惡曜 condition with Trọng Ni / Đặng Thông allusions kept at full strength (C2-Q-SHANG-ADVERSE:536-537, C2-M-SHANG-ADVERSE:24-25)."
+        },
+        {
+          "finding": "Polarity LOW: allusions \"Trọng Ni tuyệt lương và Đặng Thông vong are left unexplained\"",
+          "change": "Glossed only the Trọng Ni allusion, by quoting the retained source wording 夫子在陳也絕糧 (C2-Q-SHANG-SHI:5) with a literal Vietnamese rendering. Đặng Thông vong is kept unglossed because no retained source line explains it, and general historical knowledge is not added. Added Hán 天傷加惡曜."
+        },
+        {
+          "finding": "Source fidelity LOW: \"An ở Nô Bộc là quy tắc vị trí\" is uncited",
+          "change": "Dropped the placement clause from conditionsVi; no cited line supports it."
+        },
+        {
+          "finding": "Conditional/Vietnamese LOW: \"chưa định nghĩa tập sao hay tạo bộ luật tổ hợp\" is engineering phrasing",
+          "change": "Rewritten plainly: the source does not name which stars count as ác diệu, so none are listed or combined (C2-Q-SHANG-ADVERSE:536-537)."
+        },
+        {
+          "finding": "Polarity LOW: severe temporal reading (必主官災，喪亡破敗) only alluded to as 'các câu hạn chung được lưu làm bối cảnh'",
+          "change": "limitationsVi[0] now states the Thái Tuế/nhị hạn reading plainly at source strength, including the listed stars, the 無吉 condition and the 吉多為福其禍稍輕 mitigation, attributed to the Q&A for both Thiên Thương and Thiên Sứ, and says it is not developed here (C2-Q-SHANG-SHI:3-5)."
+        },
+        {
+          "finding": "Provenance HIGH: \"Nguồn chưa xác thực lịch sử và quyền sử dụng vẫn UNRESOLVED.\"",
+          "change": "Deleted (rights/authentication status is supplied by the platform's canonical sentence)."
+        },
+        {
+          "finding": "Provenance/Unsupported HIGH: \"Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt.\"",
+          "change": "Deleted (review/release state; untranslated English)."
+        },
+        {
+          "finding": "Provenance LOW: Ming limitation should focus on transcription method rather than authentication",
+          "change": "Rephrased as an AI image transcription not independently re-checked against the image, and noted its 粮 variant (C2-M-SHANG-ADVERSE:24-25)."
+        },
+        {
+          "finding": "Additional: disputesVi uses English jargon 'alias'",
+          "change": "Replaced with 'tên gọi khác của sao'; meaning unchanged (C2-Q-SPELLING:93-93). Added Hán 傷使."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_tru.r1",
+      "starId": "thien_tru",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_tru",
+        "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+        "sourceRevision": "e65b7686eeae7d370fbd8ced79d91b411b679134defb958d56c9acca791df2ae",
+        "editorialVersion": "supporting-tru-tho-proposal.1"
+      },
+      "editorialVersion": "supporting-tru-tho-proposal.1+thien_tru.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tru-947aa6d54804.json",
+        "reviewedDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+        "decision": "rejected"
+      },
+      "patch": {
+        "limitationsVi": [
+          "Chỉ trình bày mục Thiên Trù (mục 3.45) trong Tân Biên, gồm một dòng luận ngắn; chưa có nguồn độc lập để đối chiếu.",
+          "Mục này không ghi tên Hán, nhóm sao, hóa khí hay Bắc/Nam Đẩu của sao, nên những điều đó không được gán ở đây.",
+          "Đây không phải luận đoán cá nhân."
+        ]
+      },
+      "citationsUsed": [
+        "THIEN_TRU:1-2"
+      ],
+      "rationale": [
+        {
+          "finding": "HIGH provenance: \"Chưa đối chiếu nguồn độc lập, xác thực bản in hoặc tình trạng quyền.\"",
+          "change": "Removed print-authentication and rights wording; kept the concrete limit that only the one-line entry 3.45 exists with no independent comparison, plus non-attested Hán name/group/hóa khí/Bắc-Nam Đẩu. Supported by THIEN_TRU lines 1-2."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thien_y.r1",
+      "starId": "thien_y",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_y",
+        "contentDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00",
+        "sourceRevision": "d1c42c400727e115076b63022d75f1136f3fceec29e6fa7c9011a9ac0c689563",
+        "editorialVersion": "supporting-y-kiep.1"
+      },
+      "editorialVersion": "supporting-y-kiep.1+thien_y.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_y-ad64e4521aa3.json",
+        "reviewedDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Tân Biên ghi Thiên Y chủ thanh sạch, cẩn thận và cứu giải bệnh tật.",
+        "limitationsVi": [
+          "Chỉ dựa trên một dòng nghĩa ngắn (mục 3.49) trong Tử Vi Đẩu Số Tân Biên.",
+          "Đây là kiến thức chung theo sách, không phải lời đoán cho một cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+        ],
+        "unfavourableVi": "Đoạn nguồn này không nêu nghĩa hung riêng."
+      },
+      "citationsUsed": [
+        "YK1-T1-Y:1-2"
+      ],
+      "rationale": [
+        {
+          "finding": "'Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.'",
+          "change": "Deleted; replaced with concrete limit 'Chỉ dựa trên một dòng nghĩa ngắn (mục 3.49)' (lines 1-2)."
+        },
+        {
+          "finding": "'Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân' exposes internal permission state",
+          "change": "Rephrased as a plain general-knowledge / non-prediction note, keeping the non-diagnosis clause (relevant to 'cứu giải bệnh tật')."
+        },
+        {
+          "finding": "'Tân Biên ghi tính cẩn thận, sạch sẽ' adds 'tính' (personality framing)",
+          "change": "Now lists the three items as line 2 does ('Sạch sẽ, cẩn thận, cứu giải bệnh tật') without the 'tính' framing."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "thieu_duong.r1",
+      "starId": "thieu_duong",
+      "base": {
+        "recordId": "supporting-stars-v1.thieu_duong",
+        "contentDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283",
+        "sourceRevision": "1f72a6933467a38206614ff35cfd672bbe9ec959977d73ed19d6601eac8e48bc",
+        "editorialVersion": "supporting-cohort-d.1"
+      },
+      "editorialVersion": "supporting-cohort-d.1+thieu_duong.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thieu_duong-8f8ef549a198.json",
+        "reviewedDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Sách Tân Biên có một câu nói riêng về Thiếu Dương khi gặp Nhật sáng sủa ở cùng cung. Phần này chỉ trình bày nghĩa có điều kiện đó, không lấy toàn bộ lời chung của mục Thiếu Dương – Thiếu Âm.",
+        "favourableVi": "Theo sách, Thiếu Dương gặp Nhật sáng sủa đồng cung thì rất rực rỡ tốt đẹp. Nghĩa này cần đủ cả hai điều: Nhật sáng sủa và ở cùng cung.",
+        "conditionsVi": "Cần đủ cả hai điều sách nêu: Nhật sáng sủa và ở cùng cung với Thiếu Dương. Sách không định nghĩa thế nào là sáng sủa, nên phần này không tự áp một bảng độ sáng nào; cũng không thay điều kiện cùng cung bằng xung chiếu.",
+        "limitationsVi": [
+          "Đây là sao Thiếu Dương an theo chi năm sinh, không phải chính tinh Thái Dương, cũng không phải sao lưu niên.",
+          "Mục nguồn đặt chung Thiếu Dương và Thiếu Âm dưới một tiêu đề; lời chung của mục không cho biết câu nào thuộc riêng sao nào, nên chưa được đưa vào đây. Một câu khác của mục nói về Khoa cũng chưa được đối chiếu đầy đủ nên chưa đưa vào.",
+          "Các đoạn nguồn không nêu ngũ hành hay tên chữ Hán của sao."
+        ],
+        "themeLabelsVi": {
+          "favourable_with_bright_nhat_same_palace": "Rất rực rỡ tốt đẹp khi gặp Nhật sáng sủa cùng cung theo nguồn"
+        }
+      },
+      "citationsUsed": [
+        "D_THIEU_DUONG:1-1"
+      ],
+      "rationale": [
+        {
+          "finding": "Polarity: source 'rất rực rỡ tốt đẹp', public 'rực rỡ, tốt đẹp' drops 'rất'",
+          "change": "Restored 'rất rực rỡ tốt đẹp' verbatim in favourable text and theme label (D_THIEU_DUONG L1)."
+        },
+        {
+          "finding": "Internal wording 'Hồ sơ này', 'câu Khoa có chủ thể lựa chọn được lưu riêng', 'tên/màu sao'",
+          "change": "Replaced with 'Phần này', a plain note that another Khoa sentence of the section is not yet fully checked, and 'sources give no element or Hán name'."
+        },
+        {
+          "finding": "'trong vòng natal' (jargon)",
+          "change": "Rewrote as 'an theo chi năm sinh'."
+        },
+        {
+          "finding": "Rights/authentication sentence 'Bản số hóa chưa được xác thực lịch sử, đối chiếu ảnh ... hoặc xác định quyền sử dụng'",
+          "change": "Deleted."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "tue_pha.r1",
+      "starId": "tue_pha",
+      "base": {
+        "recordId": "supporting-stars-v1.tue_pha",
+        "contentDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2",
+        "sourceRevision": "117c3c379c40827d38519bda9af9f606b4fd75148ec4c2b196273f30d476e820",
+        "editorialVersion": "supporting-cohort-d.1"
+      },
+      "editorialVersion": "supporting-cohort-d.1+tue_pha.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/tue_pha-60262409fce5.json",
+        "reviewedDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2",
+        "decision": "rejected"
+      },
+      "patch": {
+        "conditionsVi": "Nguồn ghi khi cung Mệnh, Thân có Tuế Phá tọa thủ thì răng xấu, hay đau. Đây là lời luận gắn với vị trí ấy, không phải nghĩa chung, cũng không phải chẩn đoán hay dự báo cho một cá nhân. Câu chữ chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai hay chỉ một trong hai; Thân ở đây là vị trí an Thân, không phải một cung riêng ngoài mười hai cung.",
+        "limitationsVi": [
+          "Chỉ dựa trên một mục ngắn (mục 3.62) trong Tử Vi Đẩu Số Tân Biên; không mở rộng sang Tuế Phá lưu niên.",
+          "Hỏa là ngũ hành nguồn nêu; nguồn không nêu phân loại cát/sát, độ sáng hay hóa khí, nên không suy thêm các thuộc tính đó."
+        ]
+      },
+      "citationsUsed": [
+        "D_TUE_PHA:1-1",
+        "D_TUE_PHA:2-2",
+        "D_TUE_PHA:3-3"
+      ],
+      "rationale": [
+        {
+          "finding": "'Bản chép số hóa chưa được xác thực lịch sử hoặc đối chiếu ảnh trong lần thu này; quyền và editorial review còn chưa hoàn tất.' (rights/review/capture status)",
+          "change": "Deleted the paragraph; the platform canonical sentence covers authentication."
+        },
+        {
+          "finding": "Jargon 'Chưa quy dấu phẩy thành AND/OR', awkward 'tại vị trí Mệnh, Thân được nêu'",
+          "change": "Rewrote conditions in plain Vietnamese following line 3 '- Cung Mệnh, Thân có Tuế Phá tọa thủ: răng xấu, hay đau', stating the comma does not say both or either; kept non-diagnostic framing and the Thân-not-a-separate-palace note."
+        },
+        {
+          "finding": "Jargon 'sao natal theo chi năm sinh', 'từ màu giao diện'",
+          "change": "Replaced with plain limits: one short entry (line 1 '3.62. Tuế Phá (Hỏa)'), no extension to lưu niên, element Hỏa as the source states with no classification/brightness/hóa given. Dropped the uncited birth-year placement wording."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "van_tinh.r1",
+      "starId": "van_tinh",
+      "base": {
+        "recordId": "supporting-stars-v1.van_tinh",
+        "contentDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+        "sourceRevision": "e17aaf910d269d330dbb3cc85d1d18648ac69b07371a12a00f1fd0ef09f8a3e1",
+        "editorialVersion": "supporting-van-tinh.1"
+      },
+      "editorialVersion": "supporting-van-tinh.1+van_tinh.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_tinh-c7e66fa25d77.json",
+        "reviewedDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Văn Tinh thuộc hành Hỏa theo sách Tân Biên. Sách ghi tên mục là Lưu Niên Văn Tinh nhưng an sao theo Can của năm sinh (ví dụ sinh năm Bính Ngọ thì an ở cung Thân), nên ở đây sao được đọc như một sao trên lá số gốc.",
+        "favourableVi": "Theo sách Tân Biên, Văn Tinh chủ thông minh, chuộng bằng sắc; lợi ích cho việc học hành thi cử, cầu công danh.",
+        "unfavourableVi": "Mục Văn Tinh trong sách không nêu nghĩa bất lợi.",
+        "conditionsVi": "Sách không nêu điều kiện riêng về cung, độ sáng hay sao đi cùng cho các nghĩa trên.",
+        "limitationsVi": [
+          "Tên mục trong sách là Lưu Niên Văn Tinh, nhưng cách an dựa vào Can năm sinh; vì vậy phần này chỉ đọc sao trên lá số gốc, không dùng để luận năm đang xem hay vận hạn.",
+          "Mục nguồn rất ngắn (hai câu) và không ghi tên chữ Hán của sao."
+        ]
+      },
+      "citationsUsed": [
+        "VT1-T1-MEANING:1-3",
+        "VT1-T1-PLACEMENT:11-15",
+        "VT1-F01-IDENTITY:354-358"
+      ],
+      "rationale": [
+        {
+          "finding": "'quy chiếu về Văn Tinh dùng binding natal đã có của F01 theo Can năm sinh' (jargon)",
+          "change": "Rewrote in plain Vietnamese: entry titled Lưu Niên Văn Tinh, placed by birth-year stem (VT1-T1-PLACEMENT L11-15, incl. the Bính Ngọ → Thân example), read only on the birth chart, not for viewed year/periods."
+        },
+        {
+          "finding": "'Đoạn giữ không nêu nghĩa hung', 'Chưa bổ sung điều kiện' sound internal",
+          "change": "Rewrote as 'Mục Văn Tinh trong sách không nêu nghĩa bất lợi' and 'Sách không nêu điều kiện riêng...' (VT1-T1-MEANING L1-3)."
+        },
+        {
+          "finding": "Private/unreleased status and rights/review/authentication sentences",
+          "change": "Deleted both; replaced with the genuine source limit that the entry is two lines and gives no Hán name."
+        },
+        {
+          "finding": "Overview 'Văn Tinh: Hỏa theo Tân Biên.' was terse",
+          "change": "Expanded only with facts from L1 and L11-15; favourable text unchanged in substance, attribution added."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    },
+    {
+      "revisionId": "van_xuong.r1",
+      "starId": "van_xuong",
+      "base": {
+        "recordId": "supporting-stars-v1.van_xuong",
+        "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+        "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
+        "editorialVersion": "supporting-stars-v1.editorial.2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+van_xuong.r1",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_xuong-3373bf190a4e.json",
+        "reviewedDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Văn Xương là cát tinh, trong thực hành Việt Nam thuộc nhóm Lục cát gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt; tuy vậy tên Lục cát không phải thuật ngữ của các bản chép được dẫn, nơi nhóm cát tinh gồm một tập sao khác. Sách cổ ghi sao hành Kim, thuộc cả Nam đẩu và Bắc đẩu, và tính sao trong các thế giáp tốt. Văn Xương chủ khoa cử, đứng đầu các văn tinh, gắn với dung mạo thanh tú và tài học đa năng. Ở đất hãm, đơn độc gặp sát tinh thì mang bệnh tật; Xương, Khúc ở cung hãm bị hung sát phá thì chỉ có hư danh; Xương, Khúc cùng Phá Quân ở Dần, Mão bị sát tinh, Kình Dương xung phá thì bôn ba vất vả.",
+        "favourableVi": "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa. Văn Xương cùng Vũ Khúc thì học rộng, giỏi nhiều việc; lời chú kèm câu này giới hạn ở Thân, Mệnh tại bốn cung tứ mộ (Thìn, Tuất, Sửu, Mùi), Mão, Dậu hoặc Tị, Hợi, và dặn phải xét tam phương (bản đời Thanh ghi rõ Khoa, Quyền, Lộc). Văn Xương, Vũ Khúc ở Thân, Mệnh thì theo bản đọc đời Minh, hiện chỉ có ở dạng bản chép do AI đọc, là văn võ kiêm toàn (文武兼備); bản đời Thanh chép chữ khác (文正兼備). Cùng Tả Phù thì chức vị lên tới hàng tam đài.",
+        "unfavourableVi": "Theo sách cổ, Văn Xương ở đất hãm, đơn độc lại gặp sát tinh thì mang bệnh tật, tuy vẫn có thể kéo dài tuổi thọ. Xương, Khúc ở cung hãm bị hung sát phá, gồm Kình, Đà, Không, Kiếp, thì chỉ có hư danh. Xương, Khúc cùng Liêm Trinh ở Tị, Hợi thì chủ gặp hình phạt, không tốt, lại hay khoe khoang. Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba. Xương, Khúc ở nơi hung địa thì “lâm tuyền lãnh đạm” (林泉冷淡), tức lạnh lẽo chốn rừng suối; câu này thường được hiểu là sống ẩn dật, không được trọng dụng.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về vị trí: một câu phú cho Thìn, Tị là Vượng địa của Văn Xương, Ngọ là có lợi, Mão, Dậu là không ưa, và sao không lợi cho người sinh thuộc Hỏa; câu phú không nói rõ Hỏa ở đây là gì, cách hiểu thường gặp là mệnh nạp âm Hỏa. Bảng độ sáng đời Thanh và đời Minh như nhau, ghi Miếu ở Tị, Dậu, Sửu, đắc địa ở Thân, Tí, Thìn, hãm ở Dần, Ngọ, Tuất. Xương, Khúc ở Tị, Hợi thì không quý cũng rất giàu. Xương, Khúc ở Sửu, Mùi với người sinh giờ Mão, Dậu thì được gần thiên nhan, nhưng chỉ khi ở Mệnh và có hóa cát. Văn Xương ở đất hãm thì trước khó sau dễ.",
+          "Về sao đi cùng: gặp Kình Dương, Hỏa Tinh, Linh Tinh thì thành người sống bằng nghề, kỹ năng; Xương, Khúc và Tả, Hữu gặp Kình, Đà thì có nốt ruồi lạ. Văn Xương ở Vượng địa thì có nốt ruồi kín, hãm thì có vết ban, vết đốm (斑痕). Xương, Khúc gặp Lộc Tồn thì đặc biệt tốt.",
+          "Về thế giáp: Xương, Khúc giáp Mệnh là cách rất quý, không quý cũng giàu, ví dụ Mệnh ở Sửu, Xương ở Dần, Khúc ở Tí; nhưng chỉ luận như vậy khi có nhiều cát tinh."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau về cung tốt và cung xấu của Văn Xương. Một câu phú cho Thìn, Tị là Vượng địa, Ngọ có lợi, Mão, Dậu không ưa. Các bảng độ sáng lại xếp Dậu vào Miếu và Ngọ vào đất hãm, cùng với Dần, Tuất. Một đoạn khác lại gọi Dần, Ngọ, Tuất là đắc địa, kèm điều kiện Thiên can (người sinh năm Đinh, Kỷ, Giáp, Canh thành cách tài quan). Vì vậy các nhận định dựa vào “đất hãm” ở trên tùy thuộc vào cách ghi được dùng. Chưa có phán quyết.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về học vấn hay khoa danh của ai chỉ từ một sao.",
+          "Không có quy tắc an Văn Xương trong các dòng được dẫn; vai trò của sao trong Tứ Hóa không được trình bày ở đây.",
+          "Tên Lục cát là thực hành Việt Nam; phần hỏi đáp riêng về sao trong một bản chép chưa được trình bày ở đây."
+        ]
+      },
+      "citationsUsed": [
+        "IZ3:350-350",
+        "W1_D:155-155",
+        "IZ3:353-353",
+        "W1_D:157-157",
+        "IZ3:369-369",
+        "W1_D:178-178",
+        "IZ3:364-364",
+        "W1_D:170-170",
+        "IZ3:367-367",
+        "W1_D:176-176",
+        "IZ1F:12-12",
+        "WS1X:4-4",
+        "IZ3:349-349",
+        "W1_D:154-154",
+        "W2:389-389",
+        "W2:388-388"
+      ],
+      "rationale": [
+        {
+          "finding": "'Cùng Vũ Khúc thì học rộng, giỏi nhiều việc' drops 四墓，卯酉巳亥身命 and 論三方(科權祿)",
+          "change": "Restored the Thân/Mệnh and branch conditions (tứ mộ, Mão/Dậu, Tị/Hợi) and the instruction to judge tam phương, with Qing naming Khoa/Quyền/Lộc; IZ3:350-350, W1_D:155-155."
+        },
+        {
+          "finding": "Ming 文武兼備 cited without noting AI transcription",
+          "change": "Added 'hiện chỉ có ở dạng bản chép do AI đọc' and gave both readings 文武兼備 / 文正兼備, with the Thân/Mệnh condition; W1_D:157-157, IZ3:353-353."
+        },
+        {
+          "finding": "'Gặp Phá Quân ở Dần, Mão mà lại bị phá' omits the breakers 殺羊沖破",
+          "change": "Now 'Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá'; IZ3:369-369, W1_D:178-178."
+        },
+        {
+          "finding": "Overview lists 'vất vả' as an outcome of the fallen condition in general (and hedges with 'có thể')",
+          "change": "Overview now separates the three source readings with their own conditions: fallen alone + sát → bệnh tật (W2:388-388), cung hãm hung sát phá → hư danh (IZ3:364-364), Phá Quân at Dần/Mão + 殺羊沖破 → bôn ba (IZ3:369-369)."
+        },
+        {
+          "finding": "'tức ẩn dật không được trọng dụng' is an editorial gloss on 林泉冷淡",
+          "change": "Quoted 林泉冷淡, rendered literally, and marked the ẩn dật reading as 'thường được hiểu'; IZ1F:12-12."
+        },
+        {
+          "finding": "火生人不利 rendered 'người mệnh Hỏa (nạp âm)' as if stated by the verse",
+          "change": "Now 'người sinh thuộc Hỏa', noting the verse does not specify and nạp âm is the common reading; WS1X:4-4."
+        },
+        {
+          "finding": "斑痕 rendered 'vết, sẹo'",
+          "change": "Now 'vết ban, vết đốm (斑痕)'; W2:388-388."
+        },
+        {
+          "finding": "Dispute does not state that W2 calls 寅午戌 得地 while tables say 陷, nor that the verse dislikes Dậu which tables list as Miếu",
+          "change": "Disputes now state each alternative explicitly and note the dependency of the 'đất hãm' readings; WS1X:4-4, IZ3:349-349, W1_D:154-154, W2:389-389."
+        },
+        {
+          "finding": "Other defects: Liêm Trinh and Phá Quân clauses are 昌曲 (pair) lines but read as Văn Xương alone; limitations used workflow wording ('thuộc phần nghiên cứu Tứ Hóa riêng', 'hồ sơ')",
+          "change": "Prefixed 'Xương, Khúc' (IZ3:367-367, IZ3:369-369); limitations reworded to 'không được trình bày ở đây'. 'Bảng độ sáng ở phần phú' simplified to 'Bảng độ sáng' (IZ3:349-349, W1_D:154-154)."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded wording revision by a separate author session from the record, its retained cited source lines and the rejecting review report; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    }
+  ]
+}

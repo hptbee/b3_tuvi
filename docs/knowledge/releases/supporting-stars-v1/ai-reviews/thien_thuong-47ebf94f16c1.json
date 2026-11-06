@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_thuong",
+  "reviewedDigest": "47ebf94f16c11bcb97bc574bf66edf6f814a9ef18eb974de5e6f04690476a33d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:27:39Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Definition 天傷乃上天虛耗之神 ('thần hư hao trên trời'), the clause 天傷加惡曜仲尼絕糧鄧通亡, the quotation 夫子在陳也絕糧, the period clause of line 4 (吉多為福其禍稍輕 / 巨門、羊陀、火鈴、忌、天機 / 必主官災，喪亡破敗) and the Ming variant 粮 for 糧 all match the retained lines.",
+          "locator": "C2-Q-SHANG-SHI:3-5; C2-Q-SHANG-ADVERSE:536-537; C2-M-SHANG-ADVERSE:24-25"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text says the Trọng Ni allusion 'also appears' in the Q&A passage but does not say that this occurrence is inside a period verse (限至大耗號天傷 — 'hạn đến Đại Hao gọi là Thiên Thương'), so a reader may take it as part of the general meaning; that verse's identification of the hạn with Đại Hao is also not mentioned.",
+          "locator": "sections[2].paragraphs[0]; C2-Q-SHANG-SHI:5"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse allusion is limited to 'thêm ác diệu' exactly as the source states; the text correctly declines to enumerate which stars are ác diệu, and keeps the line-4 period reading scoped to Thái Tuế / nhị hạn and to both stars jointly.",
+          "locator": "sections[3].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "鄧通亡 is glossed only literally as 'Đặng Thông mất'; the allusion's sense (a man of great wealth who died destitute) is not explained, so the reader may not grasp its full adverse weight. The strong period wording 必主 官災，喪亡破敗 is rendered at source strength and attributed, which satisfies OD-INTERP-02.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The unfavourable section opens with an internal editorial directive rather than a reading: \"Giữ nguyên nét hư hao trong định nghĩa.\" ('Keep the depletion nuance of the definition intact'). This is process wording leaked into public text; a revision should state the reading itself, e.g. that the source defines Thiên Thương as the god of hư hao, which is its basic adverse symbolism.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"chưa coi là tên gọi khác của sao hay căn cứ để định ngũ hành\" uses 'chưa coi' (not yet regarded), which implies a pending internal decision; a neutral statement of the source difference (the attribute table writes 天殤 and lists it with Thiên Sứ as Thủy; whether 天殤 is the same star is unclear) would be clearer for readers.",
+          "locator": "sections[4].paragraphs[0]; C2-Q-SPELLING:93"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 天殤 spelling dispute is disclosed, but the reader is not told what the attribute table actually says (天殤天使屬水, i.e. Thủy), so the dispute is only half-visible.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality/loss wording (tang vong) appears only as an attributed quotation of the source's 必主 clause, with an explicit statement that the traditional reading does not establish a real event for an individual. No review or release status is claimed.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư (Qing QUANSHU) and to a Ming witness described as an AI image transcription is correct; no rights, authentication or approval status appears in public text.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each of the six sections and the facts block of digest 47ebf94f16c1 against the retained Qing Q&A lines (C2-Q-SHANG-SHI:1-5), the Qing and Ming 傷使 clause (536-537, 24-25) and the 天殤 attribute line (93). Content is source-faithful: the definition 虛耗之神, the 惡曜 condition, both allusions, the joint Thái Tuế/nhị hạn period reading at its full 必主 strength, the cát-tinh mitigation scoped to both stars, the heading-versus-named-subject distinction and the Ming 粮/糧 variant are all correct, and no rights or review status appears. Rejected on vietnamese_accuracy only: the unfavourable section begins with an internal editorial instruction ('Giữ nguyên nét hư hao trong định nghĩa.') instead of a reading; a revision should replace it with a plain statement of the hư hao symbolism and, optionally, address the LOW notes (period context of 夫子在陳也絕糧, sense of 鄧通亡, content of the 天殤 table entry).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_thuong digest 47ebf94f16c1 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

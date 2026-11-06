@@ -38,3 +38,10 @@ test('readiness classification refuses source gaps, stale approvals and forged r
     assert.equal(classifyReadiness(eligible), 'REVIEWED_RELEASE_ELIGIBLE');
     assert.equal(classifyReadiness({...eligible, publication: 'released'}), 'RELEASED');
 });
+
+test('a decision on an older digest that a revision superseded leaves the new digest REVIEW_READY, never other stale states', () => {
+    const base = {result: {checks: {integrity: true, regression: true}, eligible: false, reasons: ['AI_DIGEST_MISMATCH']}, citations: [], decisions: [], publication: 'withheld'};
+    assert.equal(classifyReadiness({...base, supersededByRevision: true}), 'REVIEW_READY');
+    assert.throws(() => classifyReadiness(base), /Unclassified release gate/);
+    assert.throws(() => classifyReadiness({...base, supersededByRevision: true, result: {...base.result, reasons: ['AI_DIGEST_MISMATCH', 'AI_REPORT_MISSING']}}), /Unclassified release gate/);
+});

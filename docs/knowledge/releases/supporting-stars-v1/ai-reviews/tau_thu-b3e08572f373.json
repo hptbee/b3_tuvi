@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tau_thu",
+  "reviewedDigest": "b3e08572f3735b2e1b089e37da59de90fad41dbd8eee4dbd339b7554546d91bf",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:57:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text calls the retained clause a \"câu bảng\"/\"bảng thuộc tính\"; the cited witness Q-tau_thu:105-105 is a single transcribed line, so the table framing is a description of the source genre rather than something visible in the retained text. Harmless, but a revision could say \"câu nguồn\".",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions paragraph mentions the Tân Biên placement rule only as a separately recorded placement source and explicitly refuses to derive meaning or conditions from position; the cited Tân Biên lines contain placement only, so this is accurate.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked every paragraph and facts against Q-tau_thu:105 (奏書屬金主福祿) and Tân Biên LR1-BAC:1-12. Element Kim and favourable theme \"chủ phúc lộc\" match exactly; no palace, sex, branch, co-host or brightness condition is stated or invented; no adverse meaning is fabricated and the text does not claim the star is purely favourable; placement source is used only for placement. No rights or review-state wording in public text. Approved with a LOW note on the \"bảng\" framing.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle tau_thu digest b3e08572f373 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

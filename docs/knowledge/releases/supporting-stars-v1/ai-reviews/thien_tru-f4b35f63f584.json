@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tru",
+  "reviewedDigest": "f4b35f63f5841ea025f077ecb9060c3fcc21a4e1499eb3040412724d36676c1c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:58:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thổ (L1), \"hay ăn uống, thích rượu thịt\" and \"gia tăng tài lộc\" (L2) are rendered faithfully.",
+          "locator": "THIEN_TRU:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The eating/drinking tendency is kept as neutral, matching the source, which attaches no judgement; it is neither moralised nor removed. Tài lộc stays favourable without amplification.",
+          "locator": "facts.themes[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single short entry and missing Han name/group/hóa khí/Bắc-Nam Đẩu acknowledged.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Short title \"Tân Biên\" used; attribution correct (mục 3.45). No rights/review/release status in public text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block against Tân Biên mục 3.45 (THIEN_TRU lines 1-2). Element, the food/wine-and-meat tendency and increased tài lộc are all supported and kept at source polarity; no condition, interaction or individual prediction is added; limitations are truthful; no rights or review status in public text. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_tru digest f4b35f63f584 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
