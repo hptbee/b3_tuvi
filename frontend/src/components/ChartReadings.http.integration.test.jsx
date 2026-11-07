@@ -9,7 +9,7 @@ import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import TuViWorkspace from './TuViWorkspace';
-import {committedReleasedCount} from '../test/v3CommittedArtifact';
+import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
 import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
@@ -173,8 +173,8 @@ const palaceCases=[
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
- expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(51);expect(committedReleasedCount).toBe(43);
+ expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));// Thiên Cơ 03a (D8-REG) is released but not served, so it has no rendering witness yet.
+ expect(artifact.candidates).toHaveLength(52);expect(committedReleasedCount).toBe(44);
  expect(new Set(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId))).toEqual(new Set(['M3:menh:thien_dong:04a','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url'))));
 
 });
