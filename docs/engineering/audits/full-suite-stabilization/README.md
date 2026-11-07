@@ -1,9 +1,12 @@
 # Full-suite stabilization: execution record
 
-Implementation baseline: `7a96bc40476e66f70332186272d1f0774633adc6`
-(after #409/#410). #411 remained open and conflicting when inspected. Its files,
-editorial decisions, canonical interpretations, ledgers and frozen research are
-outside this diff. Docker validation is explicitly reactivated by this task.
+Original implementation baseline: `7a96bc40476e66f70332186272d1f0774633adc6`
+(after #409/#410). Reconciled on 2026-11-07 with latest main
+`02e440f05888850e4925548662ee6678ea47beb6` after #411 and #413 merged.
+Their editorial decisions, canonical interpretations, ledgers and frozen research
+remain outside this diff. Docker validation is explicitly reactivated by this task.
+The rebase retained upstream test corrections; the documentation-inventory
+conflict was resolved by regeneration against this accepted main.
 
 ## Confirmed causes and bounded fixes
 
@@ -13,8 +16,8 @@ outside this diff. Docker validation is explicitly reactivated by this task.
 | domainDecisionRecords.integration | Trusted historical text is canonical LF; a Windows working copy can contain CRLF. | Normalize expected working-copy text to the reader's existing contract; synthetic CRLF history regression verifies unchanged pins and accepted ancestry. No historical bytes or hashes rewritten. |
 | p2TravelCohortPreparation | POSIX 0600 bits and `/dev/null` file-link assumptions are not Windows contracts. | Keep exact 0600 checks on POSIX; assert Windows regular/writable-file semantics without claiming ACL privacy. Use an absolute Windows junction for real reparse-point rejection. |
 | supportingPairProposal | File-symlink privileges are unavailable on ordinary Windows accounts. | Windows junction controls retain redirection and genuine dangling-link rejection; hardlink checks remain. The dangling target is explicitly proven absent before writer rejection. |
-| starRuntimePackaging | Eight actual V3 inputs absent from COPY; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
-| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases. |
+| starRuntimePackaging | Eight actual V3 inputs absent from COPY at the original baseline; two additional #413 batch-2 inputs absent after reconciliation; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
+| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases at the original baseline. The current 39/47 artifact requires renewed image validation after #413. |
 | unifiedEvidence; unifiedEvidenceV2; unifiedEvidenceV2Regression | Nine existing remaining-Mệnh relation successors were absent from the old census/checkpoint. They were incorrectly attributed to Quan Lộc. | Independent graph traversal and hash-pinned nine-edge source; append a versioned checkpoint, preserve all historical fixtures. |
 
 The nine-edge [census evidence](census.json) and
@@ -57,11 +60,24 @@ TEST_CONTINUE_ON_FAILURE=1 TEST_JOBS=2 \
 npm run test:ci --prefix frontend -- --maxWorkers=1 --minWorkers=1
 ```
 
-The complete registry contains **326 occurrences**. Full-run outcomes, coverage,
-slow-file timings and remaining failures are pending at this checkpoint. The
-first overlapping frontend attempt exhibited unchanged five-second timeouts
-under contention and hook failures; these are recorded failures, not silently
-excluded tests. Full-suite/Windows/hosted PASS is not claimed.
+The original collect-all run was interrupted at **18/326 completed files**:
+17 passed, one failed, two still marked RUNNING and 306 PENDING. Its processes
+are no longer running; neither a final exit code nor complete coverage was
+produced. The interruption cause is unknown (the recorded cgroup OOM count was
+zero). Its results are retained as incomplete historical evidence and are not
+replayed as current-main PASS results.
+
+The first frontend run completed in **1431.58 seconds** with 86 files:
+71 passed, 15 failed; 1204 assertions passed, 20 failed and 96 did not execute
+because setup failed (1320 total), plus one unhandled EPIPE. A focused,
+uncontended StructuredAnalysis rerun passed all 225 assertions in about 74
+seconds with unchanged limits. This is not a whole-suite improvement metric.
+
+Current-main acceptance is being rerun from scratch: complete frontend V8
+coverage with one worker, then complete backend c8 coverage with two workers
+and the existing isolated serial phase. They do not overlap. All assertions,
+coverage floors and deadlines remain unchanged. Full-run results and slow-file
+timings are still pending. Native Windows and hosted CI are NOT_RUN locally.
 
 ## Executed focused and image checks
 
@@ -96,3 +112,23 @@ confirmed HIGH/MEDIUM issue after fixing dangling-link and cohort-whitelist
 controls. Independent census/checkpoint review found no HIGH/MEDIUM issue.
 These are AI engineering reviews, not editorial approval, source authentication,
 rights clearance or expert verification.
+
+
+## Bounded performance investigation
+
+Separate PR [#417](https://github.com/hptbee/b3_tuvi/pull/417) removes repeated
+Proxy/type checks after those guards already succeeded in `plainSnapshot`.
+Existing serial hardening tests passed 52/52, fixed-fingerprint output for four
+charts matched in every field, and independent security review found no
+HIGH/MEDIUM issue. An alternating synthetic eight-pair experiment measured
+59.06 ms versus 48.57 ms mean; this is **not** a full-suite speedup claim.
+Actual worker/HTTP validation passed, but one of three React preview files
+still failed its startup hook; no deadline was raised.
+
+A separate recursive-freeze memo experiment was discarded: an actual
+406-unit evaluator benchmark was about 46% slower despite passing its focused
+controls. None of that cache or its experimental test is in either PR.
+
+Current-main read-only independent engineering/security review found no
+confirmed HIGH/MEDIUM issue in the reconciled implementation. This review did
+not execute suites or images and cannot certify native Windows behavior.

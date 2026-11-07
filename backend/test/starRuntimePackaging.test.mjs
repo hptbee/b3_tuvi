@@ -65,6 +65,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
         'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',
+        'docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',
 
         'backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
         'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
@@ -164,6 +166,10 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         for (const sibling of ['build-units.mjs', 'validate-editorial-cohort.mjs', 'README.md']) if (!v3Inputs.includes(`${dir}/${sibling}`)) assert(!included(`${dir}/${sibling}`), `unexpected build-context input: ${dir}/${sibling}`);
     for (const target of [
         ...['build.mjs','observe.mjs','witnesses.authored.json','image.png'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}`),
+        ...['README.md','private-bundle.json','build-candidates.mjs'].flatMap(n => [
+            `docs/engineering/release-preparation/tai-bach-batch2-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-tai-bach-units-2/${n}`
+        ]),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
         '.b3/ai-review/v3/private.json',
         ...['README.md','tool.mjs','private-bundle.json'].map(n=>'docs/knowledge/releases/v3-interpretation-units/cohorts/'+n)
