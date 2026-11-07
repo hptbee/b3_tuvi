@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {readCampaignInputs, buildSupportingCampaign, serializeCampaign, verifySourceSpan} from './report-supporting-campaign.mjs';
+
+const input = readCampaignInputs();
+const mutate = change => {const copy = structuredClone(input); change(copy); return copy;};
+
+test('current 79-identity and 948-cell census is deterministic and preserves general/contextual separation', () => {
+  const result = buildSupportingCampaign(input);
+  assert.equal(result.totals.identities, 79);
+  assert.equal(result.totals.contextualPotentialCells, 948);
+  assert.equal(result.totals.canonical, input.canonicalIds.length);
+  assert.equal(result.totals.generalReleased, input.artifact.stars.filter(row => row.publication === 'released').length);
+  assert.equal(result.totals.generalRuntimeProjectedReleased, result.totals.generalReleased);
+  assert.equal(result.totals.contextualCanonicalUnits, 0);
+  assert.equal(result.totals.contextualReleasedUnits, 0);
+  assert.equal(new Set(result.cells.map(cell => `${cell.starId}:${cell.palaceId}`)).size, 948);
+  assert.equal(serializeCampaign(result), serializeCampaign(buildSupportingCampaign(input)));
+  const target = fileURLToPath(new URL('../../docs/engineering/supporting-campaign/inventory.generated.json', import.meta.url));
+  assert.equal(fs.readFileSync(target, 'utf8'), serializeCampaign(result), 'Explicitly regenerate after inspecting changes');
+});
+
+test('structured source clauses locate a bounded source scope without executable/published promotion', () => {
+  const result = buildSupportingCampaign(input);
+  const cell = (star, palace) => result.cells.find(row => row.starId === star && row.palaceId === palace);
+  for (const [star, palace] of [['tue_pha','menh'], ['thai_tue','menh'], ['tuong_quan','menh'], ['dau_quan','quan_loc'],
+    ['pha_toai','menh'], ['luu_ha','menh'], ['thien_khong','menh'], ['giai_than','dien_trach'], ['giai_than','tai_bach']]) {
+    assert.equal(cell(star,palace).sourceStatus, 'LOCATED');
+    assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].predicate, 'NO_REGISTERED_SUPPORTING_UNIT');
+    assert.deepEqual(cell(star,palace).releasedUnitIds, []);
+    assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].runtimeAuthorization, 'NO_REGISTERED_SUPPORTING_UNIT');
+  }
+  assert.equal(result.totals.contextualSourceLocatedCells, 9);
+  assert.ok(result.cells.every(row => row.palaceId !== 'than'));
+  assert.ok(result.cells.filter(row => row.starId === 'thien_phuc' || row.starId === 'dao_hoa').every(row => row.sourceClaimIds.length === 0), 'Physical branches are not functional palaces');
+  const pair = result.contextualClaims.find(claim => claim.id.startsWith('pha_toai:'));
+  assert.deepEqual(pair.starIds, ['pha_toai','luu_ha']);
+  assert.equal(pair.scope, 'PAIR_ONLY');
+  assert.equal(pair.operandBinding, 'LUU_HA_PROFILE_UNRESOLVED_NOT_EXECUTABLE'); // Original claim retained, not a current profile decision.
+});
+
+test('unknown corpus scope and historical triage never become absence or current source authority', () => {
+  const result = buildSupportingCampaign(input);
+  const absent = result.cells.find(row => row.starId === 'loc_ton' && row.palaceId === 'phu_mau');
+  assert.equal(absent.sourceStatus, 'UNASSESSED');
+  const luu = result.rows.find(row => row.starId === 'luu_ha');
+  assert.equal(luu.priorTriage.authority, 'HISTORICAL_LEAD_NOT_CURRENT_DOMAIN_DECISION');
+  assert.equal(luu.placement.scope, 'EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION');
+  assert.ok(result.rows.every(row => row.general.realChartHttpReact === 'NOT_EXECUTED_BY_INVENTORY'));
+});
+
+test('duplicate and cross-library identity substitutions are rejected', () => {
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.catalog[1].starId = x.catalog[0].starId)), /Duplicate catalog/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars[0].starId = 'tu_vi')), /Canonical identity mismatch/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.canonicalIds.push(x.canonicalIds[0]))), /Duplicate canonical/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.completion.rows.pop())), /Prior triage catalog mismatch/);
+});
+
+test('stale content digests and false release claims cannot inflate the census', () => {
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.records[0].contentDigest = '0'.repeat(64))), /Current content digest mismatch/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars.find(row => row.publication === 'withheld').publication = 'released')), /Release evaluation mismatch/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.artifact.stars.find(row => row.publication === 'released').contentDigest = '0'.repeat(64))), /Artifact digest mismatch/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.evaluation.fileReasons.push('BROKEN_SOURCE'))), /Invalid source\/review inputs/);
+});
+
+test('contextual evidence cannot substitute a physical branch, unregistered identity or missing source hash', () => {
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.contextualClaims[0].palaceIds = ['than'])), /not a functional palace/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.contextualClaims[0].starIds = ['tu_vi'])), /outside catalog/);
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.contextualClaims[0].evidence[0].lfSha256 = 'missing')), /lacks pinned/);
+});
+
+test('V3 registry mismatch is rejected instead of silently reporting zero contextual units', () => {
+  assert.throws(() => buildSupportingCampaign(mutate(x => x.v3Artifact.candidates.pop())), /V3 identity mismatch/);
+});
+
+
+test('exact source spans preserve LF conventions and reject changed bytes, locators and plausible wrong hashes', () => {
+  const source = {path:'bounded-source.txt', family:'SOURCE_FAMILY', editionId:'EDITION'};
+  const evidence = {source:'SOURCE',startLine:2,endLine:2,lfSha256:createHash('sha256').update('Original clause').digest('hex')};
+  const before = 'Header\r\nOriginal clause\r\nTail\r\n';
+  assert.equal(verifySourceSpan(before,source,evidence).lfSha256,evidence.lfSha256);
+  assert.equal(before,'Header\r\nOriginal clause\r\nTail\r\n');
+  assert.throws(()=>verifySourceSpan(before.replace('Original','Changed'),source,evidence),/Source span mismatch/);
+  assert.throws(()=>verifySourceSpan(before,source,{...evidence,startLine:1}),/Source span mismatch/);
+  assert.throws(()=>verifySourceSpan(before,source,{...evidence,lfSha256:'0'.repeat(64)}),/Source span mismatch/);
+  assert.throws(()=>verifySourceSpan(before,source,{...evidence,endLine:999}),/Invalid source span/);
+});
