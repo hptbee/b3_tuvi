@@ -114,7 +114,7 @@ test('collect-all CLI preserves failure exits after pooled, serial and final-che
    writeFileSync(join(dir,'scripts/testExecutionEvidence.mjs'),readFileSync(new URL('../scripts/testExecutionEvidence.mjs',import.meta.url)));
    writeFileSync(join(dir,'test/bad.mjs'),'process.exit(5);');writeFileSync(join(dir,'test/good.mjs'),'process.exit(0);');writeFileSync(join(dir,'test/serial.mjs'),'process.exit(6);');
    const reportPath=join(dir,'evidence.json');
-   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',env:{...process.env,TEST_JOBS:jobs,TEST_CONTINUE_ON_FAILURE:'1',B3_TEST_EXECUTION_REPORT:reportPath},timeout:30000});
+   const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',env:{...process.env,TEST_JOBS:jobs,TEST_CONTINUE_ON_FAILURE:'1',B3_TEST_EXECUTION_REPORT:reportPath,B3_TEST_TIMINGS_REPORT:join(dir,'timings.json')},timeout:30000});
    assert.equal(result.error,undefined);assert.equal(result.status,5,result.stderr);assert.ok(existsSync(join(dir,'checked')));
    const report=JSON.parse(readFileSync(reportPath));assert.equal(report.summary.completed,3);assert.equal(report.summary.failed,2);assert.equal(report.summary.pending,0);assert.equal(report.complete,false);assert.equal(report.runnerExitCode,5);
   }finally{rmSync(dir,{recursive:true,force:true});}
