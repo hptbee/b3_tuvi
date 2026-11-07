@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
+  "reviewedDigest": "8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:30:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "sourceExplanationVi summarises what the book writes 'ngay sau đó' but renders only half of the Văn Khúc clause: 與文曲同度一生貧士 becomes 'một đời là kẻ sĩ nghèo', while its continuation 更入水鄉殘疾，雖富不久、夭折 (tàn tật; dù giàu cũng không lâu; chết yểu) is silently dropped. The same text then calls these lines 'lời riêng ... không thuộc lời trên', which is grammatically defensible but misrepresents their bearing: on a Tử Phá Sửu/Mùi chart with Văn Khúc in Mệnh the poverty verdict applies to the very chart on which this reading is served. The summary of the adjacent source text is therefore incomplete and misleading.",
+          "locator": "publicContent.sourceExplanationVi; J2:367 與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Contrary Văn Khúc clause not encoded. The reading is served (convention-free) when Tử Vi and Phá Quân share Mệnh at Sửu/Mùi. J2:367 與文曲同度一生貧士 (unit :04c, condition same_palace pha_quan+van_khuc, no seat limit) plainly applies on the subset of those charts where Văn Khúc is also in Mệnh; the existing narrower candidate CSI-v2-tu_vi-menh-01 reads that clause exactly at Tử Phá Sửu/Mùi. DSP-61 links :04c as a contradicts peer to the wealth/status verdicts :16, :07, :05, :17 and vu_khuc :11 under the stated criterion 'wealth or status verdicts only', but not to :04a, whose verdict 有威權 is a status verdict (domains STATUS, OFFICE). definition.lineage.relations is empty and exclusion is null, so on such a chart this favourable status reading is served with no encoded conflict.",
+          "locator": "definition.lineage.relations=[]; definition.exclusion=null; units.json relations DSP-61 (:04c vs :16/:07/:05/:17); J2:367"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Male body-palace counter-verse not encoded. J2:379 破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭 (unit :22) bears on male charts served here: with Tử Phá in Mệnh at Sửu/Mùi, Liêm Trinh (z+4) always sits in the tam hợp of Mệnh, so when Mệnh is also the body palace and Hỏa Tinh, Kình Dương or Đà La meets, the verse's adverse verdict applies. The sibling record :16 (same seat, same co-host) carries this as an EX-4 exclusion that makes it undeterminable there; :04a has exclusion null and no peer, so it is served as plain APPLIES on charts where an overriding adverse clause of the same section may apply.",
+          "locator": "definition.exclusion=null; J2:379; units.json :22 and :16 exclusion"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Female counter-verse not encoded. J2:382 破軍女命不宜逢 (unit :24a) is a host-level unfavourable verdict on every female chart with Phá Quân in Mệnh (its formation scope is open, SCOPE-1). :16 carries a female branch in its EX-4 exclusion; :04a has no exclusion and no relation, so on female Tử Phá Sửu/Mùi charts the favourable reading is served while the open contrary verdict is neither encoded nor left UNRESOLVED.",
+          "locator": "definition.exclusion=null; J2:380-382; units.json :24a"
+        },
+        {
+          "severity": "INFO",
+          "text": "The encoded zone (tam_phuong_tu_chinh under DSP-64, alternatives tam_hop and host) is a project convention and is disclosed as such; per the gateway contract only convention-free APPLIES is served, which matches conditionVi (served only at Sửu/Mùi co-host). No stem, sex, brightness or Tứ Hóa condition is invented.",
+          "locator": "definition.condition $.items[1]; definition.alternatives; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Rule E / OD-INTERP-02: the favourable verdict is published while adverse clauses of the same section that bear on the same charts are dropped or weakened. (1) 更入水鄉殘疾，雖富不久、夭折 (disability, wealth that does not last, early death) is omitted entirely from the summary of the Văn Khúc clause. (2) J2:379 male verse (身宮 with Liêm Trinh, Hỏa, Dương, Đà: 不見傷殘定壽夭, 只宜僧道) is not mentioned anywhere although Liêm Trinh is always in the tam hợp of a Tử Phá Sửu/Mùi Mệnh. (3) J2:382 female verse 破軍女命不宜逢 (and its continuation 擎羊加陷便為兇，克害良人非一次) is not mentioned. The favourable peers :07 and :16 are disclosed in relationNoticeVi, so the disclosure is one-sided: only same-direction lines are shown with content.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi; J2:367, J2:379, J2:382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The served clause itself keeps the source's favourable polarity at its stated strength (有威權 rendered as 'có uy quyền'), without amplification.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hán-Việt reading 'hỉ Tử Vi hữu uy quyền' and its gloss are correct; 天梁天府能製其惡 'chế được cái hung của sao', 貧士 'kẻ sĩ nghèo', 富貴不小 'giàu sang không nhỏ', 丙戊乙生人財官格 and 同垣或對居 are rendered accurately. Tone is natural and neutral.",
+          "locator": "publicContent (all fields)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The open source conflict DSP-61 (一生貧士 against the favourable wealth/status lines of the Tử Phá seat) is not shown as a dispute. Instead the text states that the Văn Khúc line is 'không thuộc lời trên', which silently resolves an open conflict in favour of the favourable reading. The open scope of 破軍女命不宜逢 (SCOPE-1) and the open body-palace verse are likewise not acknowledged as gaps for the charts where this reading is served.",
+          "locator": "publicContent.sourceExplanationVi; units.json relations DSP-61; J2:379, J2:382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The zone ambiguity of 喜 (same palace, opposite or trine) is disclosed neutrally in conditionVi and left unresolved outside the co-host case.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional and symbolic and denies any certain prediction about status, career or fate. The reading of the section as describing Phá Quân thủ Mệnh is presented as a reading ('được đọc theo nghĩa ấy'), not attributed to the book as its own grading.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, mục Phá Quân, opening prose matches J2:366-367. The short quoted clause is not lengthy reproduction. sourceDisclosureVi states the transcription is not collated against the original block print; sourceAuthentication and rights remain UNRESOLVED and are not claimed. No internal ids or editor-directed text appear in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication/rights"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served clause 喜紫微有威權 is accurately translated, correctly attributed, kept favourable at source strength, and limited (convention-free) to the Tử Vi + Phá Quân co-host seat at Sửu/Mùi, with the zone ambiguity disclosed. However, reading the whole Phá Quân section (J2:366-382), three adverse clauses bear on charts where this record is served and are neither encoded nor disclosed at full strength: (1) the Văn Khúc clause J2:367, whose 一生貧士 is mentioned but called unrelated and whose continuation 更入水鄉殘疾，雖富不久、夭折 is dropped; DSP-61 links that clause as a contradicts peer to every other wealth/status verdict of the seat but not to this status verdict; (2) the male verse J2:379 (身宮, Liêm Trinh/Hỏa/Dương/Đà, 不見傷殘定壽夭), relevant because Liêm Trinh is always in the tam hợp of a Tử Phá Sửu/Mùi Mệnh, and which the sibling record :16 carries as an exclusion; (3) the female verse J2:382 破軍女命不宜逢, also carried in :16's exclusion. Only same-direction peers are disclosed with content, which breaches Rule E and OD-INTERP-02 and silently resolves DSP-61. Required: encode the Văn Khúc conflict (DSP-61 relation or exclusion) and the J2:379/J2:382 counter-conditions (as for :16), and disclose all three in public text at full strength without calling them unrelated. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Read only files in the review directory. sha256 verified against MANIFEST.txt (all match): bundle.json 3fcd340497792afc6c77d2884710be50f9f74cb09d1e321cd9057e8b246ecf02; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. J2 Phá Quân section read in full (lines 366-386). API request ids are not visible to this session."
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDhk",
+  "reviewedDigest": "decdee21e4c4410fd9650c9661a6d0a9470714fc0745402845be4c8ba288004b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:29:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi detaches the clause 會羊陀火鈴化忌，若不夭折，男盜女娼 from its sentence on J2:292 and presents it as a general Cự Môn statement placed before the Tý/Ngọ clause. In the source it is the continuation of 身命居子午宮為石中隱玉格，更會科權祿，終身福厚，… (contrast: with Khoa/Quyền/Lộc lifelong blessing; with Kình/Đà/Hỏa/Linh/Kỵ, if not early death, men thieves, women prostitutes). Its scope (Thân/Mệnh at Tý/Ngọ only, or any Cự Môn Mệnh) is at least ambiguous; the notice silently resolves it to the broadest reading and reorders it, which is a wrong attachment of an adverse continuation clause and widens its scope.",
+          "locator": "publicContent.relationNoticeVi; J2:292 (身命居子午宮…男盜女娼)"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "J2-292 is cited for every field, and relationNoticeVi summarises that prose as the general statements of the line, but it drops several of its conditional clauses: 喜左右祿存六癸六辛生人，命坐子卯合局 (favourable); 六庚六丁生人，辰戌安命卻不富貴 (adverse); 六甲生人居卯宮雖入廟，與擎羊同度破局平常論 (adverse). The identity clause 北鬥化暗，主是非 is also not rendered (only 多是多非 appears). The cited line is therefore represented selectively.",
+          "locator": "publicContent.relationNoticeVi; J2:292"
+        },
+        {
+          "severity": "INFO",
+          "text": "The served clause itself (此星在女命多有瑕玷, J2:293) is quoted briefly in transliteration and rendered faithfully; the adjacent clauses of J2:293 (入廟 Quý/Tân 享福; 陷地傷夫克子; 丁人遇極淫) are all disclosed at full strength.",
+          "locator": "publicContent.paragraphs[0]; J2:293"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition: native_sex female AND star_present cu_mon in menh AND or(host_stars exact [cu_mon], unresolved). Under servedUnder MDC-D8A/1#D8A-SOLO (adoption record sha256 b00cd033…5d21, statements S1, S2 ADOPTED) it is served only on solo-host charts, matching conditionVi's three conditions. The sex condition 女命 is kept; no brightness, stem or Tứ Hóa condition is invented (exclusionVi says so correctly). The solo gate is disclosed as a page presentation rule, not as a source condition.",
+          "locator": "definition.condition; publicContent.conditionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Rule E / OD-INTERP-02: adjacent and continuation readings in the Cự Môn star section that bear on the same placement are not disclosed. Adverse omissions: J2:292 六庚六丁生人辰戌安命卻不富貴 and 六甲生人居卯宮…與擎羊同度破局平常論; the palace table J2:294–299 (子午 丙戊生人主困; 卯酉 丁戊生人有成敗; 辰戌 丁生人困); and above all the female-chart verse J2:306 巨門命陷主淫娼，侍女偏房免災殃，相貌清奇多近寵，不然壽夭或兇亡, which concerns exactly a woman's chart with Cự Môn in Mệnh. Favourable omissions: J2:292 喜左右祿存…子卯合局, the table's 財官格/福厚/主貴 rows, and the female verse J2:305 巨門旺地多生吉…女人得此誠為貴. The notice keeps both polarities for what it includes, but the dropped clauses (notably the strongly adverse J2:306) mean the adjacent readings are not disclosed at full strength.",
+          "locator": "publicContent.relationNoticeVi; J2:292, J2:294-299, J2:305-306"
+        },
+        {
+          "severity": "INFO",
+          "text": "The served reading keeps its unfavourable polarity (瑕玷 → tì vết, 'Theo sách, đây là lời xấu') without softening or amplification; cautionVi's Rule G caveat does not weaken the reading.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "作事進退 is rendered 'làm việc tiến thoái thất thường'; 'thất thường' is an interpretive addition, acceptable but slightly beyond the literal 'tiến thoái'. 傷夫 as 'hại chồng' is acceptable. Other renderings (đa hữu hà điếm → phần nhiều mang tì vết; 極淫 → cực kỳ dâm; 孤寡夭折 → cô quả, yểu chiết; 男盜女娼 → nam làm trộm cướp, nữ làm kỹ nữ) are accurate and natural.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open SCOPE-1 question (whether the bare clause also applies when another main star shares Mệnh) is disclosed neutrally in conditionVi, cautionVi and sourceExplanationVi, without internal ids or decision vocabulary, and the solo-host serving is labelled a page presentation rule, consistent with MDC-D8A/1 §1 and the gateway section 'Served under an owner-adopted decision'. The scope ambiguity of the J2:292 malefic clause is recorded under source_fidelity.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction: cautionVi states that 'tì vết' is a traditional judgement and not a certain statement about the person's conduct or life. Yểu chiết mentions in the notice are attributed source statements, not predictions. No internal vocabulary, ids or editor-directed text appears in the public fields.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, Cự Môn section, female part matches J2:291–293. sourceDisclosureVi states the transcription is not collated with the original woodblock; source authentication and rights are UNRESOLVED in the definition and are not claimed. Quotation is a single short clause.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served clause 此星在女命多有瑕玷 (J2:293) is rendered faithfully, its unfavourable polarity is kept, the sex and Mệnh conditions are exact, nothing is invented, and the solo-host serving under MDC-D8A/1#D8A-SOLO is disclosed neutrally as a presentation rule. All J2:293 adjacent clauses are disclosed at full strength. Two MEDIUM defects block approval: (1) source_fidelity: the relation notice detaches 會羊陀火鈴化忌，若不夭折，男盜女娼 from its Thân/Mệnh-at-Tý/Ngọ sentence on J2:292 and presents it as a general statement, and it renders J2:292 selectively, dropping 喜左右祿存…子卯合局, 六庚六丁…辰戌安命卻不富貴 and 六甲…卯宮…擎羊同度破局; (2) polarity_preservation (Rule E, OD-INTERP-02): adjacent star-section readings are not disclosed, especially the adverse female verse J2:306 (巨門命陷主淫娼…不然壽夭或兇亡), the favourable female verse J2:305 and the palace table J2:294–299 (主困, 有成敗, 困, alongside 財官格). Fix: rewrite relationNoticeVi to keep the J2:292 malefic clause attached to its Tý/Ngọ sentence (or state the scope ambiguity) and to disclose the omitted J2:292 clauses, the J2:294–299 table and the J2:305–306 female verses with their conditions, then re-review at the new digest.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Read only files in the review directory and verified sha256 myself (all match MANIFEST.txt): bundle.json 3d94b3e380f03d1475b5de42c0e4587eca22fda262df88a82c9f8e7e0cfd9fc1; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 280-310 read); refs/docs__knowledge__research__v3-m3-menh-wave1b-units__SOURCE_EVIDENCE.md 68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313 (searched); refs/docs__knowledge__research__v3-m3-menh-wave1b-units__wave1b-units.json 63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b (hash only; unit encoding read via bundle lineage); refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278 (section 'Served under an owner-adopted decision'). API request ids are not visible in this session."
+}

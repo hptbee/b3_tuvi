@@ -1,0 +1,244 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-thai-am-d8a-1",
+ "about": "Authored Vietnamese editorial content for Thái Âm × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+  "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194"
+ },
+ "sources": [
+  {
+   "id": "J2-253",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 253,
+   "endLine": 253,
+   "original": "太陰",
+   "sha256": "05c0579f3f3fbb27b0e3fd6c1a99413d4b3f92d028b3b63ed6d70b54513d51a6",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Thái Âm)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-254",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 254,
+   "endLine": 254,
+   "original": "太陰水，南北鬥化富，為母宿，又為妻星，為田宅主。 太陰居命面方圓，心性溫和，清秀耿直聰明，花酒文章，博學橫立功名。 身若逢之則隨娘繼拜，陷地化吉科權祿，反以兇論，出外離祖則吉。 更遇羊陀火鈴，酒色邪淫，下賤夭折。 最喜六壬戊生人，在亥卯未宮立命合局，乙庚戊生人居亥宮立命上格， 六丁生人次之，六乙生人合格，六丁六戊生人，化科權祿吉。 女命會太陽入廟，封贈夫人，若陷地傷夫克子，妾妓之流。",
+   "sha256": "4a6fbee658c7a2f3b5333a99ce9793719c33a95d51219de9224eb19fd28a9790",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Thái Âm section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-256",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 256,
+   "endLine": 256,
+   "original": "卯辰巳宮陷地，乙壬戊生人孤寡不耐久。",
+   "sha256": "70df92bce8b44f03ba5460662f5f8894d8ff95bbf93f95b56125c8ade825c52b",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "seat-table line (Mão, Thìn, Tị)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W2C-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+   "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W2C-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/SOURCE_EVIDENCE.md",
+   "sha256": "9cc6e0aafcee418ab7915f7b995272e292d970e6cd77ec2460f2fb6f9fcdf8d5",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:thai_am:02",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thai_am",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thai-am-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Thái Âm: “Thái Âm cư Mệnh diện phương viên, tâm tính ôn hòa, thanh tú cảnh trực thông minh, hoa tửu văn chương, bác học hoạnh lập công danh”, nghĩa là người có Thái Âm ở cung Mệnh mặt vuông tròn, đầy đặn; tâm tính ôn hòa; thanh tú, ngay thẳng, thông minh; ham hoa rượu, giỏi văn chương; học rộng, lập nên công danh. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Thái Âm ở cung Mệnh; và Thái Âm là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "Đây là lời tả tính tình và đường công danh theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Thái Âm là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này là phần mô tả chung ở đầu mục sao Thái Âm, quyển 2, ngay sau câu giới thiệu Thái Âm thuộc Thủy, thuộc cả Nam Đẩu và Bắc Đẩu, hóa khí là phú, là sao mẹ, lại là sao vợ, chủ điền trạch. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thái Âm đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng đoạn, sách viết tiếp: cung Thân gặp Thái Âm thì theo mẹ, làm con kế, con nuôi; ở hãm địa dù hóa Khoa, Quyền, Lộc lại luận là hung, ra ngoài, rời tổ thì tốt; lại gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì tửu sắc tà dâm, hạ tiện, yểu chiết. Sách cũng viết: hợp nhất là người sinh năm Nhâm, Mậu lập Mệnh ở Hợi, Mão, Mùi là hợp cách; người sinh năm Ất, Canh, Mậu lập Mệnh ở Hợi là thượng cách, người sinh năm Đinh kém hơn, người sinh năm Ất hợp cách; người sinh năm Đinh, Mậu được hóa Khoa, Quyền, Lộc thì tốt. Riêng cho nữ mệnh, câu cuối đoạn viết: hội Thái Dương nhập miếu thì được phong tặng làm phu nhân; nếu ở hãm địa thì hại chồng, khắc con, thuộc hạng thê thiếp, kỹ nữ. Các dòng kế tiếp nói theo từng cung, trong đó Mão, Thìn, Tỵ là hãm địa, người sinh năm Ất, Nhâm, Mậu thì cô quả, không bền lâu. Những lời ấy có điều kiện riêng (cung Thân, độ sáng của sao, Tứ Hóa, các sao gặp gỡ, năm sinh, cung an Mệnh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thái Âm, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "2d75121eba7870ef28859d3bd6f46928cb18e10852de5efd6754b133fea8c263",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "98fa6f6e4723bcfbd42d0801d06663208390c804d1c92facea6b1e9e7df12416",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "1d22afb376c7313f5f0cc6b6b5b08fc215e927327535ea8a9a144fe69c02a924",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "69dc49e99886e683d75af5369d874d8e8a546dfc678b61162d7fe287f6aa5e82",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "d321c74b3c48c3f138d3ed429f6fc2c5c1ef42316943d2feb31e091ed05aefd7",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "175ce2d03e2f44267bab7c7d86c9c40f8ba7b3226fc02c99a73e8045e49bd72a",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-253",
+      "J2-254",
+      "J2-256",
+      "W2C-UNITS",
+      "W2C-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

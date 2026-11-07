@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
+  "reviewedDigest": "5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:32:09Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The paragraph renders 主困 as 'khốn khó, vất vả'. 困 is khốn, quẫn bách; 'vất vả' is a slightly milder gloss than the core sense, but it is joined to 'khốn khó' and does not change the meaning. The row seat (子午宮入廟), the sibling clause for Đinh/Kỷ/Quý (福厚) and the J2:367 Bính/Mậu/寅 sentence are all described accurately. Nothing is invented and nothing is copied at length.",
+          "locator": "publicContent.paragraphs[0]; J2:369"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "CONDITION. The encoded condition (Phá Quân in Mệnh, Mệnh at Tý/Ngọ, stem Bính/Mậu, no sex gate, no exclusion) matches J2:369 exactly. However, it serves the reading on charts where a directly contrary verse in the same section plainly applies, and that conflict is not encoded. The female verse J2:381 (unit :23, sex female + Phá Quân at Tý/Ngọ, with no other condition) gives 福壽昌, 旺夫益子. So every female Bính/Mậu chart in scope receives both 主困 and 福壽昌 from the section. The record's own positive witness (Bính Thân, female, Mệnh at Ngọ) is such a chart. The only relation the record carries is :06 qualifies :12 (same direction). There is no contradicts or LIVE_PEER relation to :23, although the packet encodes exactly this kind of conflict elsewhere (:23 contradicts :24a; :19 contradicts :21a; DSP-61). For male charts the 入廟 verse J2:376 (:19) and the Tý/Ngọ Văn Xương + Tả Hữu verse J2:377 (:20) are favourable counter-readings in the same position and also have no relation to :12. Under policy §4 and Rule E, a reading should not be served alone when a related reading of the same star and palace applies or may apply. A contradicts peer relation to :23 (and an assessment for :19/:20) is needed, or an encoded disclosure of the conflict.",
+          "locator": "definition.lineage.relations; J2:381 (:23), J2:376-377 (:19, :20)"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The served statement keeps the unfavourable polarity of 主困 and states it plainly, even at the temple seat. It is neither softened nor amplified. The section-level Rule E imbalance (favourable female/male verses and the harsher J2:367 content not shown) is recorded under conditional_applicability and disputes_and_gaps, not here.",
+          "locator": "publicContent.paragraphs[0]; publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. 'chủ khốn', 'miếu địa', 'thủ Mệnh' and 'phúc dày' (福厚) are kept or rendered correctly. The condition and exclusion sentences are clear.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "TEXT. The relation notice names the J2:367 sentence for Bính/Mậu (寅) natives with Phá Quân in Mệnh at Tý/Ngọ. It says the sentence runs the same direction and is harsher, and it presents the 'Dần' scope dispute neutrally, which is good. But it withholds the sentence's substance: 孤單殘疾，雖富貴不久、夭折 (cô đơn, tàn tật; even if rich and noble, not lasting; short life). This adverse continuation bears on every served chart under the STEMS_ONLY reading, and on Bính Dần/Mậu Dần charts under either reading. It concerns kin, health and longevity, and is only named, without content, which OD-INTERP-02 and Rule E do not allow. A paraphrase framed as traditional symbolism under Rule G is not a quotation of the unreleased peer, so the gateway's no-quote rule does not prevent it.",
+          "locator": "publicContent.relationNoticeVi sentence 1-4; J2:367 (:06)"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "TEXT. The notice says that 'những lời khác' for Phá Quân at Tý/Ngọ exist, 'mỗi lời với điều kiện riêng (giới tính, các sao gặp cùng), trong đó có lời tốt', but it gives no content or strength. The framing suggests that extra conditions are needed. In fact the female verse J2:381 needs only female sex and the seat, and it gives a strong favourable verdict (福壽昌, 性格有能, 旺夫益子) on every female chart where this record is served. The male temple verse J2:376 (入廟英雄不可當) is similar for male charts. The adverse ones are also left without content: J2:382 破軍女命不宜逢 for every woman; J2:378 破軍一曜最難當 for men; the Văn Khúc clause J2:367 (一生貧士; 更入水鄉殘疾…夭折, relevant at Tý); and the Thân-palace verse J2:379 (傷殘壽夭). The contrary favourable verdicts are merely named, so a reader of a female Bính/Mậu chart cannot see that the same section directly contradicts 主困 for her.",
+          "locator": "publicContent.relationNoticeVi last 2 sentences; J2:367, J2:376-382"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The caution frames 主困 as a traditional, symbolic statement and says plainly that it is not a prediction about life, health or fate. It also says the book does not specify domain, degree or timing. No scientific claim and no certain personal prediction are made. B3's grading is not attributed to the book: 'không thuận lợi' restates the source's own verdict 困.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The attribution (Toàn Thư, iztro electronic transcription, juan 2, Phá Quân section, seat table, Tý/Ngọ row) is correct and specific. The disclosure says the transcription has not been collated with the original woodblock edition. The public fields contain no internal ids or editor-directed text. 'iztro' is an edition/transcription name, acceptable as attribution. Source authentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served Vietnamese faithfully renders J2:369 丙戊生人主困 at the Tý/Ngọ temple seat. The condition (Phá Quân in Mệnh, Tý/Ngọ, stem Bính/Mậu) is exact, and polarity, caution, attribution and Vietnamese are sound. Two dimensions fail after reading the whole Phá Quân section (J2:366-386). (1) conditional_applicability, CONDITION: on every female chart in scope, including the record's own positive witness, the female verse J2:381 (unit :23, sex + seat only) gives 福壽昌, 旺夫益子. This directly contradicts 主困, but no contradicts/LIVE_PEER relation to :23 is encoded. The only relation is the same-direction :06. The male temple verses J2:376/377 (:19/:20) are likewise unrelated to the record. (2) disputes_and_gaps, TEXT: the relation notice names the harsher J2:367 Bính/Mậu/寅 sentence but withholds its kin, health and longevity content (孤單殘疾，雖富貴不久、夭折). This violates OD-INTERP-02 and Rule E. The notice also only names the other Tý/Ngọ readings, favourable and adverse, without content or strength, and implies they need extra conditions when the female verse needs only sex. The 'Dần' scope dispute itself is disclosed neutrally. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. SHA-256 values computed in this session match MANIFEST.txt: bundle.json f39aeba7f1c02f67c9089a91841be31ee033e0263e02c9c640db92ab06f6045c; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (Phá Quân section J2:366-386 read in full); refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. API request ids are not visible to this session."
+}

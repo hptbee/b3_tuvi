@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "4c454a3d730de4f078a27294a1f598c4ecc8d0f7f8284e7ec8b17aa52ead3371",
-    "aiLedgerSha256": "99985bc64ee441125d0e7283b844952271efd213499cb608319824bdb31beefe",
+    "packetSha256": "a9272309d922a3e28d2dd5eef55f89c60a306e5de47fe8779a3cb03b2bc2fb33",
+    "aiLedgerSha256": "17aeb85fce9dcb58b102f32f9870cbf6b01629d7f22e9925150be10c7f666d6e",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "2e160e40d2575d10ce35d3645a3955b9792e7275dff8c61b9706aa8711f73760"
+    "reportsSha256": "898816055144c20427628b08bbd7352a374ee376505e34d6663dfc4691b79f0f"
   },
   "candidates": [
     {
@@ -122,82 +122,15 @@
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ",
-      "publication": "released",
-      "contentDigest": "8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e",
-      "publicContent": {
-        "starId": "pha_quan",
-        "palace": "menh",
-        "cohostStarIds": [
-          "tu_vi"
-        ],
-        "polarity": "favourable",
-        "paragraphs": [
-          "Toàn Thư chép trong mục sao Phá Quân: “hỉ Tử Vi hữu uy quyền”, nghĩa là Phá Quân ưa gặp Tử Vi, gặp thì có uy quyền. Theo sách, đây là lời tốt, nói về uy thế và quyền hành."
-        ],
-        "conditionVi": "Lời này nói về Phá Quân ở cung Mệnh có gặp Tử Vi. Sách chỉ viết “ưa gặp Tử Vi” mà không nói gặp ở đâu: cùng cung, ở cung đối diện hay ở tam hợp. Ở đây lời này chỉ được áp dụng khi Tử Vi cùng ở cung Mệnh với Phá Quân (hai sao chỉ đồng cung khi Mệnh ở Sửu hoặc Mùi), vì đó là trường hợp mọi cách hiểu đều đồng ý. Khi Tử Vi chỉ ở cung đối diện hay ở tam hợp, cách hiểu chưa thống nhất nên lời này không được đưa ra như một kết luận.",
-        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về năm sinh, giới tính, độ sáng hay Tứ Hóa.",
-        "cautionVi": "Đây là nhận định truyền thống về uy quyền, mang tính biểu tượng; sách không nói rõ mức độ hay lĩnh vực. Đây không phải lời khẳng định chắc chắn về địa vị, nghề nghiệp hay số phận của người có lá số.",
-        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau đó sách viết Thiên Lương, Thiên Phủ chế được cái hung của sao, và Phá Quân cùng cung với Văn Khúc thì một đời là kẻ sĩ nghèo; đó là những lời riêng, với điều kiện riêng, không thuộc lời trên. Lời luận ở đây chỉ dựa vào vế “ưa gặp Tử Vi, có uy quyền”.",
-        "relationNoticeVi": "Cũng trong đoạn ấy, sách có lời riêng cho người sinh năm Bính, Mậu có Mệnh ở Thìn, Tuất, Sửu, Mùi mà Phá Quân cùng cung hoặc đối cung với Tử Vi: giàu sang không nhỏ. Bảng các cung cũng ghi Phá Quân ở Sửu, Mùi đồng cung Tử Vi là vượng địa, người sinh năm Bính, Mậu, Ất là cách tài quan. Các lời ấy cùng chiều tốt, mỗi lời có điều kiện riêng; không lời nào là điều kiện hay ngoại lệ của lời trên.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
-      "publication": "released",
-      "contentDigest": "c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb",
-      "publicContent": {
-        "starId": "pha_quan",
-        "palace": "menh",
-        "cohostStarIds": [],
-        "polarity": "favourable",
-        "paragraphs": [
-          "Toàn Thư chép: người sinh năm Quý hoặc năm Giáp, có Phá Quân thủ Mệnh ở cung Tý hoặc Ngọ thì “vị chí tam công”, tức chức vị lên tới hàng Tam công. Theo sách, đây là lời rất tốt về địa vị và quan chức."
-        ],
-        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Tý hoặc Ngọ; và năm sinh (theo âm lịch) có thiên can Quý hoặc Giáp. Chữ “lục Quý, Giáp” trong sách chỉ các năm Quý và các năm Giáp của vòng sáu mươi năm.",
-        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
-        "cautionVi": "Tam công là ba chức quan cao nhất trong triều đình xưa; đây là cách nói truyền thống về địa vị rất cao, mang tính biểu tượng. Đây không phải lời khẳng định chắc chắn về nghề nghiệp, chức vụ hay số phận của người có lá số.",
-        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Ngay sau câu ấy sách viết một câu riêng cho người sinh năm Bính Dần hoặc Mậu Dần có Mệnh ở Tý, Ngọ; câu ấy có điều kiện năm sinh khác nên không thuộc lời trên.",
-        "relationNoticeVi": "Trước đó, cũng trong đoạn này, sách có một lời bất lợi riêng cho trường hợp Phá Quân cùng cung với Văn Khúc. Nếu Văn Khúc cũng ở cung Mệnh thì lời ấy và lời trên ngược chiều nhau, và sách không nói lời nào được ưu tiên; khi đó lời trên không được đưa ra như một kết luận. Bảng các cung ở dòng sau ghi riêng: Phá Quân ở Tý, Ngọ, người sinh năm Đinh, Kỷ, Quý thì phúc dày; đó là lời cùng chiều tốt, có điều kiện riêng.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
-      "publication": "released",
-      "contentDigest": "7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227",
-      "publicContent": {
-        "starId": "pha_quan",
-        "palace": "menh",
-        "cohostStarIds": [
-          "tu_vi"
-        ],
-        "polarity": "favourable",
-        "paragraphs": [
-          "Toàn Thư chép: người sinh năm Bính hoặc năm Mậu, Mệnh ở Thìn, Tuất, Sửu hoặc Mùi có Phá Quân, mà Phá Quân cùng cung hoặc đối cung với Tử Vi, thì “phú quý bất tiểu”, tức giàu sang không nhỏ. Theo sách, đây là lời tốt về của cải và địa vị."
-        ],
-        "conditionVi": "Lời này áp dụng khi tất cả các điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Thìn, Tuất, Sửu hoặc Mùi; năm sinh (theo âm lịch) có thiên can Bính hoặc Mậu; và Tử Vi cùng ở cung Mệnh hoặc ở cung đối diện cung Mệnh. Sách viết “đồng viên hoặc đối cư”, nên chỉ cần một trong hai. Theo cách an sao, Tử Vi chỉ cùng cung Phá Quân khi Mệnh ở Sửu, Mùi, và chỉ đối cung khi Mệnh ở Thìn, Tuất.",
-        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
-        "cautionVi": "Đây là nhận định truyền thống về giàu sang, mang tính biểu tượng; sách chỉ nói mức “không nhỏ”, không nói cụ thể. Đây không phải lời khẳng định chắc chắn về tài sản, địa vị hay số phận của người có lá số.",
-        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Câu kế tiếp nói Phá Quân gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật, rồi nói người tu hành thì hợp; đó là lời riêng với điều kiện riêng, không phải điều kiện hay ngoại lệ của lời trên.",
-        "relationNoticeVi": "Trước đó, cũng trong đoạn này, sách có một lời bất lợi riêng cho trường hợp Phá Quân cùng cung với Văn Khúc. Nếu Văn Khúc cũng ở cung Mệnh thì lời ấy và lời trên ngược chiều nhau, và sách không nói lời nào được ưu tiên; khi đó lời trên không được đưa ra như một kết luận. Bảng các cung ở dòng sau cũng có một lời riêng, cùng chiều tốt, cho Phá Quân ở Sửu, Mùi đồng cung Tử Vi với một số năm sinh; lời ấy được xét riêng, không phải điều kiện hay ngoại lệ của lời trên.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEwYQ",
@@ -226,55 +159,11 @@
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy",
-      "publication": "released",
-      "contentDigest": "5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5",
-      "publicContent": {
-        "starId": "pha_quan",
-        "palace": "menh",
-        "cohostStarIds": [],
-        "polarity": "unfavourable",
-        "paragraphs": [
-          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Tý hoặc Ngọ là miếu địa; người sinh năm Bính hoặc năm Mậu thì “chủ khốn”, tức chủ về khốn khó, vất vả. Theo sách, đây là lời không thuận lợi, dù Phá Quân ở miếu địa."
-        ],
-        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Tý hoặc Ngọ; và năm sinh (theo âm lịch) có thiên can Bính hoặc Mậu.",
-        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính, độ sáng hay Tứ Hóa.",
-        "cautionVi": "Đây là nhận định truyền thống mang sắc thái bất lợi; sách không nói khốn khó về mặt nào, mức độ hay thời điểm. Đây không phải lời dự đoán về đời sống, sức khỏe hay số phận của người có lá số.",
-        "sourceExplanationVi": "Dòng này thuộc bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, trước lời trên, sách ghi người sinh năm Đinh, Kỷ, Quý thì phúc dày; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Bính, Mậu.",
-        "relationNoticeVi": "Trong đoạn văn xuôi đầu mục, sách có một câu riêng cho người sinh năm Bính, Mậu có Phá Quân thủ Mệnh ở Tý, Ngọ, trong đó năm sinh được ghi kèm chữ “Dần”. Câu ấy cùng chiều bất lợi và nặng hơn lời trên. Chữ “Dần” có thể được hiểu là chỉ các năm Bính Dần, Mậu Dần, hoặc không giới hạn thêm năm sinh; cách hiểu này chưa thống nhất, nên câu ấy có thể cũng liên quan đến người sinh các năm Bính, Mậu khác. Câu ấy chưa được đưa ra ở đây; lời trên không thay thế và không làm nhẹ câu ấy. Ngoài ra, trong mục này sách còn có những lời khác cho Phá Quân thủ Mệnh ở Tý, Ngọ, mỗi lời với điều kiện riêng (giới tính, các sao gặp cùng), trong đó có lời tốt. Những lời ấy được xét riêng và không được đưa ra ở đây; lời trên không thay thế và không làm mất hiệu lực lời nào trong số đó.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng Tý Ngọ.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
-      "publication": "released",
-      "contentDigest": "f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0",
-      "publicContent": {
-        "starId": "pha_quan",
-        "palace": "menh",
-        "cohostStarIds": [
-          "liem_trinh"
-        ],
-        "polarity": "unfavourable",
-        "paragraphs": [
-          "Bảng các cung trong mục sao Phá Quân ghi: Phá Quân ở Mão hoặc Dậu là hãm địa, đồng cung với Liêm Trinh; người sinh năm Giáp, Canh hoặc Bính thì “bất nại cửu”, tức không bền lâu. Theo sách, đây là lời không thuận lợi."
-        ],
-        "conditionVi": "Lời này áp dụng khi tất cả các điều sau cùng đúng: Phá Quân ở cung Mệnh; cung Mệnh ở Mão hoặc Dậu; Liêm Trinh cùng ở cung Mệnh; và năm sinh (theo âm lịch) có thiên can Giáp, Canh hoặc Bính. Theo cách an sao, khi Phá Quân ở Mão, Dậu thì Liêm Trinh luôn đồng cung. Hạng hãm địa ở đây được lấy theo vị trí Mão, Dậu đúng như bảng của sách ghi.",
-        "exclusionVi": "Dòng bảng này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về giới tính hay Tứ Hóa.",
-        "cautionVi": "Sách không nói rõ điều gì không bền lâu (cơ nghiệp, địa vị hay điều khác), cũng không nói mức độ hay thời điểm. Đây là nhận định truyền thống mang sắc thái bất lợi, không phải lời dự đoán về sức khỏe, tuổi thọ hay số phận của người có lá số.",
-        "sourceExplanationVi": "Dòng này thuộc bảng các cung trong mục sao Phá Quân, quyển 2. Mục sao Phá Quân trong quyển 2 tả người có Phá Quân thủ Mệnh: hình dáng, tính tình, các cách theo năm sinh và theo cung an Mệnh; lời trên được đọc theo nghĩa ấy. Cùng dòng, trước lời trên, sách ghi người sinh năm Ất, Tân, Quý thì có lợi; đó là lời cho năm sinh khác. Lời luận ở đây chỉ dựa vào vế dành cho năm Giáp, Canh, Bính.",
-        "relationNoticeVi": "Ở các dòng khác của mục, sách còn có những lời bất lợi riêng cho Phá Quân ở hãm địa: thêm sát tinh thì tàn tật, hạ tiện, dâm dục; gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Đó là những lời khác với điều kiện riêng; chúng không làm lời trên nhẹ đi hay đổi chiều, và chưa được đưa ra ở đây.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử (iztro) quyển 2, mục sao Phá Quân, bảng các cung, dòng Mão Dậu.",
-        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      },
-      "provenance": {
-        "sourceAuthentication": "unverified",
-        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
-      }
+      "publication": "withheld"
     },
     {
       "candidateId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDNh",
@@ -741,22 +630,176 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAy",
       "publication": "released",
-      "contentDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+      "contentDigest": "26c74a6664f4a7ff0f93f8cfb413b9053f06e89c5e7a2f4be3fa34fad1204fd7",
       "publicContent": {
-        "starId": "that_sat",
+        "starId": "pha_quan",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Phá Quân: “thể hình ngũ đoản, bối hậu mi khoan yêu tà, tính cương quả hợp, hảo tranh cường”, nghĩa là người có Phá Quân ở cung Mệnh thân hình ngắn, lưng dày, lông mày rộng, eo lệch; tính cứng rắn, ít hòa hợp với người, thích tranh hơn thua."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là lời tả hình dáng và tính tình theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người cụ thể. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này là phần mô tả hình dáng, tính tình ở đầu mục sao Phá Quân, quyển 2, ngay sau câu giới thiệu Phá Quân thuộc Thủy, thuộc Bắc Đẩu, hóa khí là hao, chủ vợ con, tôi tớ. Sách không nói phần mô tả chung này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp mà các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả.",
+        "relationNoticeVi": "Cùng đoạn, câu tiếp theo viết: bỏ tổ nghiệp thì phát phúc; ham cờ bạc, săn bắt chim thú (chữ “bác cầm” cũng có thể hiểu là bắt chim, nên vế này cũng có thể đọc là ham bắt chim, săn thú). Sau đó sách viết: thích gặp Tử Vi thì có uy quyền, Thiên Lương, Thiên Phủ chế được cái ác của Phá Quân; cùng cung với Văn Khúc thì cả đời là kẻ sĩ nghèo, lại vào “thủy hương” thì tàn tật, dù giàu cũng không lâu, yểu chiết (sách không giải thích “thủy hương”: có thể là vùng sông nước nơi sinh sống, cũng có thể là cung thuộc Thủy; cách hiểu chưa rõ). Người sinh năm Quý, Giáp có Mệnh ở Tý hoặc Ngọ thì làm quan đến tam công; còn người sinh năm Bính, Mậu (bản chép ghi kèm chữ Dần) có Mệnh ở Tý hoặc Ngọ thì cô đơn, tàn tật, dù giàu sang cũng không lâu, yểu chiết. Người sinh năm Bính, Mậu có Mệnh ở Thìn, Tuất, Sửu, Mùi, cùng cung hoặc đối cung với Tử Vi, thì giàu sang không nhỏ. Gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Cách này hợp với người tu hành. Dòng kế tiếp viết: ở Tý, Ngọ là nhập miếu; ở hãm địa thêm sát tinh thì tàn tật, hạ tiện, dâm dục. Bảng các cung trong mục này viết: Tý, Ngọ nhập miếu, người sinh năm Đinh, Kỷ, Quý phúc dày, sinh năm Bính, Mậu chủ khốn; Mão, Dậu hãm địa, cùng cung Liêm Trinh, người sinh năm Ất, Tân, Quý thì lợi, sinh năm Giáp, Canh, Bính thì không bền lâu; Thìn, Tuất vượng địa, người sinh năm Giáp, Quý là phúc; Sửu, Mùi vượng địa, cùng cung Tử Vi, người sinh năm Bính, Mậu, Ất được cách tài quan; Dần, Thân đắc địa, người sinh năm Giáp, Canh, Đinh, Kỷ được cách tài quan; Tị, Hợi cùng cung Vũ Khúc, người sinh năm Mậu phúc dày. Phần thơ cho lá số nam viết: Phá Quân, Thất Sát, Tham Lang nhập miếu là anh hùng không ai địch nổi, như Quan Vũ có số này làm thượng tướng, thường dân thì giàu đủ, tậu ruộng vườn; Phá Quân ở Tý, Ngọ gặp Văn Xương, lại có Tả Phù, Hữu Bật cùng nhập miếu thì tiền của dồi dào, tính khảng khái, quan lộc rạng rỡ, giúp vua; riêng một sao Phá Quân là khó đương nhất, được hóa Lộc, Khoa, Quyền thì mừng khác thường, nếu ở hãm địa lại thêm sát tinh thì phá tổ nghiệp, lìa tông tộc, đi xa quê; Phá Quân không ưa ở cung Thân, hội Liêm Trinh, Hỏa Tinh, Kình Dương, Đà La thì hung, không thương tàn thì cũng yểu thọ, chỉ nên làm người tu hành mà sống trọn đời. Phần thơ cho lá số nữ viết: Phá Quân ở Tý, Ngọ là nhập miếu, nữ mệnh gặp thì phúc thọ dồi dào, tính cách có tài, nổi trội hơn người, vượng chồng, lợi con, danh tiếng thơm. Câu thơ kế tiếp lại mở đầu: Phá Quân thì nữ mệnh không nên gặp; thêm Kình Dương và ở hãm địa thì hung, khắc hại chồng không chỉ một lần, phải khóc than sớm tối. Câu thơ thứ nhất có điều kiện Phá Quân ở Tý, Ngọ; vế mở đầu của câu thứ hai không kèm điều kiện nào ngoài việc là lá số nữ; sách không nói câu nào được ưu tiên. Mục này còn có phần thơ về vận hạn của Phá Quân, thuộc việc xem vận hạn chứ không phải lời về cung Mệnh của lá số gốc. Những lời ấy có điều kiện riêng (lá số nam hay nữ, độ sáng của sao, các sao cùng cung hoặc hội họp, năm sinh, cung an Mệnh, hoặc cung an Thân), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAz",
+      "publication": "released",
+      "contentDigest": "602d475c90c62b943831fc1e052dafc672e2886c25ad8ecfac05765ed8e8723b",
+      "publicContent": {
+        "starId": "pha_quan",
         "palace": "menh",
         "cohostStarIds": [],
         "polarity": "mixed",
         "paragraphs": [
-          "Toàn Thư chép trong bài phú về Thất Sát cho nữ mệnh: “nữ mệnh sầu phùng Thất Sát tinh, tác sự quả đoán hựu thông minh, khí cao chí đại vô nam nữ, bất miễn hình phu lịch khổ tân”. Nghĩa là nữ mệnh ngại gặp Thất Sát: làm việc quả quyết lại thông minh, khí cao chí lớn, nhưng không có con trai con gái, khó tránh hình khắc chồng và trải nhiều cay đắng. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+          "Toàn Thư chép trong mục sao Phá Quân: “khí tổ phát phúc, hiếu bác cầm bộ liệp”, nghĩa là người có Phá Quân ở cung Mệnh rời bỏ tổ nghiệp, quê cha đất tổ thì phát phúc; ham cờ bạc, săn bắt chim thú (chữ “bác cầm” cũng có thể hiểu là bắt chim). Trang xếp lời này là lời có cả mặt tốt và mặt xấu: “phát phúc” là lời tốt, gắn với việc bỏ tổ; còn việc ham cờ bạc, săn bắt thì sách không nói là tốt hay xấu."
         ],
-        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Thất Sát ở cung Mệnh; và Thất Sát là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
-        "exclusionVi": "Bài phú này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
-        "cautionVi": "Các lời về con cái, hôn nhân và gian khổ là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời dự đoán chắc chắn về con cái, hôn nhân hay đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của bài phú đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
-        "sourceExplanationVi": "Bài phú này là bài đầu trong phần “Thất Sát nhập nữ mệnh cát hung quyết”, quyển 2. “Vô nam nữ” ở đây chỉ con cái của người có lá số, không phải tên sao. Sách không nói bài phú dành riêng cho trường hợp Thất Sát đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
-        "relationNoticeVi": "Bài phú kế tiếp trong cùng phần viết: Thất Sát là cô tinh, gặp Tham Lang, lại hợp với Hỏa Tinh, Đà La thì không phải là quý; đàn bà có cách này tính không tốt, chỉ hợp làm vợ lẽ, tì thiếp. Lời ấy có điều kiện riêng về các sao gặp gỡ, hiện chưa xác định được, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời ấy.",
-        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thất Sát, bài phú cho nữ mệnh.",
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa. “Bỏ tổ” là một phần nội dung của lời, không phải điều kiện xét trên lá số.",
+        "cautionVi": "Lời về việc rời tổ nghiệp và về việc ham cờ bạc, săn bắt là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời đoán chắc chắn về gia đình hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2, ngay sau câu tả hình dáng, tính tình. Sách không nói câu này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp mà các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả.",
+        "relationNoticeVi": "Câu ngay trước trong cùng đoạn viết: thân hình ngắn, lưng dày, lông mày rộng, eo lệch; tính cứng rắn, ít hòa hợp với người, thích tranh hơn thua. Sau đó sách viết: thích gặp Tử Vi thì có uy quyền, Thiên Lương, Thiên Phủ chế được cái ác của Phá Quân; cùng cung với Văn Khúc thì cả đời là kẻ sĩ nghèo, lại vào “thủy hương” thì tàn tật, dù giàu cũng không lâu, yểu chiết (sách không giải thích “thủy hương”: có thể là vùng sông nước nơi sinh sống, cũng có thể là cung thuộc Thủy; cách hiểu chưa rõ). Người sinh năm Quý, Giáp có Mệnh ở Tý hoặc Ngọ thì làm quan đến tam công; còn người sinh năm Bính, Mậu (bản chép ghi kèm chữ Dần) có Mệnh ở Tý hoặc Ngọ thì cô đơn, tàn tật, dù giàu sang cũng không lâu, yểu chiết. Người sinh năm Bính, Mậu có Mệnh ở Thìn, Tuất, Sửu, Mùi, cùng cung hoặc đối cung với Tử Vi, thì giàu sang không nhỏ. Gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Cách này hợp với người tu hành. Dòng kế tiếp viết: ở Tý, Ngọ là nhập miếu; ở hãm địa thêm sát tinh thì tàn tật, hạ tiện, dâm dục. Bảng các cung trong mục này viết: Tý, Ngọ nhập miếu, người sinh năm Đinh, Kỷ, Quý phúc dày, sinh năm Bính, Mậu chủ khốn; Mão, Dậu hãm địa, cùng cung Liêm Trinh, người sinh năm Ất, Tân, Quý thì lợi, sinh năm Giáp, Canh, Bính thì không bền lâu; Thìn, Tuất vượng địa, người sinh năm Giáp, Quý là phúc; Sửu, Mùi vượng địa, cùng cung Tử Vi, người sinh năm Bính, Mậu, Ất được cách tài quan; Dần, Thân đắc địa, người sinh năm Giáp, Canh, Đinh, Kỷ được cách tài quan; Tị, Hợi cùng cung Vũ Khúc, người sinh năm Mậu phúc dày. Phần thơ cho lá số nam viết: Phá Quân, Thất Sát, Tham Lang nhập miếu là anh hùng không ai địch nổi, như Quan Vũ có số này làm thượng tướng, thường dân thì giàu đủ, tậu ruộng vườn; Phá Quân ở Tý, Ngọ gặp Văn Xương, lại có Tả Phù, Hữu Bật cùng nhập miếu thì tiền của dồi dào, tính khảng khái, quan lộc rạng rỡ, giúp vua; riêng một sao Phá Quân là khó đương nhất, được hóa Lộc, Khoa, Quyền thì mừng khác thường, nếu ở hãm địa lại thêm sát tinh thì phá tổ nghiệp, lìa tông tộc, đi xa quê; Phá Quân không ưa ở cung Thân, hội Liêm Trinh, Hỏa Tinh, Kình Dương, Đà La thì hung, không thương tàn thì cũng yểu thọ, chỉ nên làm người tu hành mà sống trọn đời. Phần thơ cho lá số nữ viết: Phá Quân ở Tý, Ngọ là nhập miếu, nữ mệnh gặp thì phúc thọ dồi dào, tính cách có tài, nổi trội hơn người, vượng chồng, lợi con, danh tiếng thơm. Câu thơ kế tiếp lại mở đầu: Phá Quân thì nữ mệnh không nên gặp; thêm Kình Dương và ở hãm địa thì hung, khắc hại chồng không chỉ một lần, phải khóc than sớm tối. Câu thơ thứ nhất có điều kiện Phá Quân ở Tý, Ngọ; vế mở đầu của câu thứ hai không kèm điều kiện nào ngoài việc là lá số nữ; sách không nói câu nào được ưu tiên. Mục này còn có phần thơ về vận hạn của Phá Quân, thuộc việc xem vận hạn chứ không phải lời về cung Mệnh của lá số gốc. Những lời ấy có điều kiện riêng (lá số nam hay nữ, độ sáng của sao, các sao cùng cung hoặc hội họp, năm sinh, cung an Mệnh, hoặc cung an Thân), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI0YQ",
+      "publication": "released",
+      "contentDigest": "60594cc024a3af12daea9dd2bb68b96c43756ef9646a32d309d3fa59113f5627",
+      "publicContent": {
+        "starId": "pha_quan",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong bài phú về Phá Quân cho nữ mệnh: “Phá Quân nữ mệnh bất nghi phùng”, nghĩa là với lá số nữ, Phá Quân ở cung Mệnh là sao không nên gặp. Theo sách, đây là lời xấu."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Không nên gặp” là lời đánh giá theo truyền thống của sách cổ; đây không phải lời đoán chắc chắn về hôn nhân hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này mở đầu bài phú thứ hai trong phần “Phá Quân nhập nữ mệnh cát hung quyết”, quyển 2. Sách không nói câu này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng bài phú, sách viết tiếp: thêm Kình Dương lại ở hãm địa thì thành hung, khắc hại chồng không chỉ một lần, phải buồn khóc sớm tối. Bài phú ngay trước trong cùng phần lại viết ngược chiều: Phá Quân ở Tý, Ngọ là nhập miếu, nữ mệnh gặp thì phúc thọ dồi dào, tính cách có tài, nổi trội hơn người, vượng chồng lợi con, tiếng thơm. Những lời ấy có điều kiện riêng (Kình Dương, độ sáng của sao, hoặc cung an Mệnh), được xét riêng và chưa được đưa ra ở đây; sách để cả lời tốt và lời xấu cùng đứng, và lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, bài phú cho nữ mệnh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDJNMzp2dV9raHVjOm1lbmg6MDI",
+      "publication": "released",
+      "contentDigest": "c73a79fae162478f406b650fb70ca8a513a004048300f49a04ce73a2a6116318",
+      "publicContent": {
+        "starId": "vu_khuc",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Vũ Khúc: “Vũ Khúc tính cương quả quyết, tâm trực vô độc, hình tiểu thanh cao nhi lượng đại, hữu mao phát chi dị”, nghĩa là người có Vũ Khúc ở cung Mệnh tính cứng rắn, quả quyết; lòng ngay thẳng, không độc ác; dáng người nhỏ, tiếng nói cao mà độ lượng lớn; tóc và lông có điểm khác thường."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Vũ Khúc ở cung Mệnh; và Vũ Khúc là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là lời tả hình dáng và tính tình theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người cụ thể. Lời này chỉ được đưa ra khi Vũ Khúc là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này là phần mô tả tính tình, hình dáng ở đầu mục sao Vũ Khúc, quyển 2, ngay sau câu giới thiệu Vũ Khúc thuộc Kim, thuộc Bắc Đẩu, hóa khí là tài, chủ tài bạch. Sách không nói phần mô tả chung này dành riêng cho trường hợp Vũ Khúc đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng đoạn, sách viết tiếp: người sinh năm Giáp, Kỷ được phúc dày nhất; nhập miếu cùng đi với Văn Xương, Văn Khúc thì ra làm tướng, vào làm tướng quốc, võ chức rất vượng, người theo nghề văn học nhiều biết nhiều. Hội Tham Lang gặp Hỏa Tinh mà hóa cát là thượng cách; người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì luận là trung cách. Hội với Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, Lộc Tồn, Thiên Mã thì chủ quý; người sinh ở phương Tây Bắc được phúc, phương Đông Nam thì bình thường. Ở hãm địa là người làm nghề khéo tay hoặc tăng đạo; lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cách, phá nhà bại tổ. Riêng cho nữ mệnh, câu cuối đoạn viết: nhập miếu thì quyền quý; ở hãm địa gặp sát tinh thì cô đơn, hình khắc chồng, khắc con, lại không đoan chính. Những lời ấy có điều kiện riêng (năm sinh, độ sáng của sao, các sao cùng đi, hội họp hoặc xung phá, phương sinh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-TTM6bWVuaDpjdV9tb246MDhk",
+      "publication": "released",
+      "contentDigest": "e299e23e7ccfbd02fa8169a2c6f40cdc734a77ef539ad6bf0ef5478d4c3cae29",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Cự Môn: “thử tinh tại nữ mệnh đa hữu hà điếm”, nghĩa là với lá số nữ có Cự Môn ở cung Mệnh, sao này phần nhiều mang tì vết. Theo sách, đây là lời xấu."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Cự Môn ở cung Mệnh; và Cự Môn là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Tì vết” là lời phẩm bình theo quan niệm truyền thống của sách cổ, được giữ nguyên; đây không phải nhận xét chắc chắn về phẩm hạnh hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Cự Môn là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này là câu cuối của phần nói về nữ mệnh trong mục sao Cự Môn, quyển 2. Sách không nói câu này dành riêng cho trường hợp Cự Môn đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp mà các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả.",
+        "relationNoticeVi": "Cùng câu, ngay trước đó sách viết: nữ mệnh nhập miếu, người sinh năm Quý, Tân thì hưởng phúc; ở hãm địa thì hại chồng, khắc con; người sinh năm Đinh gặp thì cực kỳ dâm. Đoạn văn xuôi đầu mục viết: Cự Môn thuộc Thủy, thuộc Bắc Đẩu, hóa khí là ám, chủ thị phi. Nhập miếu thì người cao, đầy đặn, đôn hậu, thanh tú; không nhập miếu thì người thấp bé, gầy nhỏ, làm việc khi tiến khi lui, đa nghi, học nhiều mà ít tinh, ít hòa hợp với người, lắm thị phi, bôn ba lao lực. Thích gặp Tả Phù, Hữu Bật, Lộc Tồn; người sinh năm Quý, Tân có Mệnh ở Tý hoặc Mão là hợp cục. Người sinh năm Canh, Đinh an Mệnh ở Thìn, Tuất thì lại không phú quý. Mệnh ở Tý, Ngọ mà sinh năm Bính, Mậu thì cô quả, yểu chiết. Người sinh năm Giáp, Mệnh ở Mão tuy nhập miếu, nhưng cùng cung với Kình Dương thì phá cục, chỉ luận bình thường. Thân, Mệnh ở Tý, Ngọ là cách “thạch trung ẩn ngọc”, hội thêm Khoa, Quyền, Lộc thì suốt đời phúc dày; hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ thì nếu không yểu chiết, nam làm trộm cướp, nữ làm kỹ nữ. Vế sau này nằm trong cùng câu với cách “thạch trung ẩn ngọc”; sách không nói rõ nó chỉ nói về trường hợp Thân, Mệnh ở Tý, Ngọ hay nói chung cho mọi trường hợp Cự Môn ở Mệnh. Bảng các cung trong mục này viết: Tý, Ngọ vượng địa, người sinh năm Đinh, Kỷ, Quý, Tân phúc dày, sinh năm Bính, Mậu chủ khốn; Mão, Dậu nhập miếu, cùng cung Thiên Cơ, người sinh năm Ất, Tân, Kỷ, Bính được cách tài quan, sinh năm Đinh, Mậu có thành có bại; Dần, Thân nhập miếu, cùng cung Thái Dương, người sinh năm Canh, Quý, Tân được cách tài quan; Tị, Hợi vượng cung, đứng một mình, người sinh năm Quý, Tân, Bính được cách tài quan; Thìn, Tuất bình hòa, người sinh năm Quý, Tân chủ quý, sinh năm Đinh thì khốn; Sửu, Mùi không đắc địa, người sinh năm Quý, Tân, Bính được cách tài quan. Phần thơ cho lá số nam viết: Cự Môn gặp ở Tý, Ngọ, trong cục gặp được là vinh, tam hợp có Khoa, Quyền, Lộc thì quan cao cực phẩm, mặc áo tía; sao này hóa ám, không nên gặp, lại hội sát tinh thì càng hung, môi răng có thương tổn, tính mạnh bạo, nếu nhập miếu thì có thể bình hòa; Cự Môn thủ Mệnh gặp Kình Dương, lại gặp Hỏa Tinh, Linh Tinh thì việc chẳng lành, người tính nóng vội, hay đảo điên, trăm việc mờ mịt, chủ trương rối loạn. Phần thơ cho lá số nữ viết: Cự Môn ở vượng địa sinh nhiều điều tốt, có Tả Phù, Hữu Bật thì thọ càng dài, đàn bà được cách này thật là quý, “rèm cuốn ngọc trai, ngồi phòng thêu”; còn Cự Môn ở Mệnh hãm địa thì chủ dâm xướng, làm thị nữ, vợ lẽ thì tránh được tai ương, tướng mạo thanh kỳ, hay được sủng ái, nếu không thì yểu thọ hoặc chết dữ. Mục này còn có phần thơ về vận hạn của Cự Môn, thuộc việc xem vận hạn chứ không phải lời về cung Mệnh của lá số gốc. Những lời ấy có điều kiện riêng (lá số nam hay nữ, độ sáng của sao, năm sinh, các sao gặp gỡ, cung an Mệnh, hoặc cung an Thân), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Cự Môn, phần nữ mệnh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-TTM6bWVuaDp0aGllbl90dW9uZzowMg",
+      "publication": "released",
+      "contentDigest": "ecf6e26cde079e07d3c35c28182a5fd371a34d3bab3f8b301d37bdaa34d0c96c",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Tướng: “vi nhân tướng mạo đôn hậu trì trọng, thanh bạch hảo tửu thực, y lộc phong túc”, nghĩa là người có Thiên Tướng ở cung Mệnh có tướng mạo đôn hậu, chững chạc; thanh bạch, thích rượu và đồ ăn (tức thích ăn uống); cơm áo, lộc ăn đầy đủ. Trang xếp lời này là lời tốt, theo chữ “y lộc phong túc” của sách."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Thiên Tướng ở cung Mệnh; và Thiên Tướng là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "“Y lộc đầy đủ” là hình ảnh truyền thống của sách cổ; đây không phải lời đoán chắc chắn về tiền bạc hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Thiên Tướng là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này là phần mô tả chung ở đầu mục sao Thiên Tướng, quyển 2, ngay sau câu giới thiệu Thiên Tướng thuộc Thủy, thuộc Nam Đẩu, hóa khí là ấn, chủ quan lộc. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thiên Tướng đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp mà các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả.",
+        "relationNoticeVi": "Cùng đoạn, sách viết tiếp: gặp Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thái Dương, Thái Âm hội họp tốt đẹp thì tài và quan đều đẹp, làm đến tam công. Nhưng cùng đi với Vũ Khúc, Phá Quân, Kình Dương, Đà La thì làm nghề khéo tay; thêm Hỏa Tinh, Linh Tinh, Cự Môn, Thiên Cơ thì bị thương tật, hình phạt, không được chết yên lành. Cuối đoạn: Thiên Tướng lại hóa giải được cái ác của Liêm Trinh. Riêng cho nữ mệnh, dòng kế tiếp viết: nhập miếu thì tính ôn hòa, cơm áo vừa ý; với người tu hành, sách chép “truân cát”: chữ “truân” là gian truân, chữ “cát” là tốt, và câu chữ này chưa rõ nên hiểu là tốt, là xấu hay có cả hai. Bảng các cung trong mục này viết: Tý, Ngọ nhập miếu, cùng cung Liêm Trinh, người sinh năm Đinh, Kỷ, Quý, Giáp được cách tài quan; Mão, Dậu hãm địa, người sinh năm Ất, Tân thì tốt, sinh năm Giáp, Canh chủ khốn; Thìn, Tuất đắc địa, cùng cung Tử Vi, được cách tài quan; Sửu nhập miếu, Mùi đắc địa, thêm cát tinh thì được cách tài quan; Dần, Thân nhập miếu, cùng cung Vũ Khúc, người sinh năm Đinh, Giáp, Canh được cách tài quan; Tị, Hợi đắc địa, người sinh năm Bính, Mậu, Nhâm là phúc. Phần thơ cho lá số nam viết: Thiên Tướng chiếu hay thủ Thân, Mệnh thì vui mừng vô hạn, làm quan ắt ở bậc tể tướng, tam hợp gặp thì phúc không nhẹ; người có Thiên Tướng làm chủ Mệnh hay tự kiềm chế mình, tài quan vượng, nhà giàu có, quyền thế; Thiên Tướng cùng Vũ Khúc, Phá Quân, gặp thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì càng hung, hoặc làm nghề kỹ thuật, buôn bán, nếu ở cửa thiền thì hưởng phúc lớn. Phần thơ cho lá số nữ viết: nữ mệnh có Thiên Tướng thì tính thông minh, trăm việc yên ổn, cơm áo dồi dào, tiền của đầy đủ, vượng chồng, quý con, rạng rỡ nhà cửa; nhưng Phá Quân, Thất Sát đến hội, lại gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh là điều kỵ nhất: cô độc, hình khắc, hại người thân, không còn người thân, chỉ có thể làm vợ lẽ hoặc tì thiếp. Mục này còn có phần thơ về vận hạn của Thiên Tướng, thuộc việc xem vận hạn chứ không phải lời về cung Mệnh của lá số gốc. Những lời ấy có điều kiện riêng (các sao hội họp hoặc cùng đi, độ sáng của sao, năm sinh, cung an Mệnh, hoặc lá số nam hay nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Tướng, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-TTM6bWVuaDp0aGFpX2FtOjAy",
+      "publication": "released",
+      "contentDigest": "6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thái Âm: “Thái Âm cư Mệnh diện phương viên, tâm tính ôn hòa, thanh tú cảnh trực thông minh, hoa tửu văn chương, bác học hoạnh lập công danh”, nghĩa là người có Thái Âm ở cung Mệnh mặt vuông tròn, đầy đặn; tâm tính ôn hòa; thanh tú, ngay thẳng, thông minh; ham hoa rượu, giỏi văn chương; học rộng, lập nên công danh. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+        ],
+        "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Thái Âm ở cung Mệnh; và Thái Âm là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+        "cautionVi": "Đây là lời tả tính tình và đường công danh theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Thái Âm là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+        "sourceExplanationVi": "Câu này là phần mô tả chung ở đầu mục sao Thái Âm, quyển 2, ngay sau câu giới thiệu Thái Âm thuộc Thủy, thuộc cả Nam Đẩu và Bắc Đẩu, hóa khí là phú, là sao mẹ, lại là sao vợ, chủ điền trạch. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thái Âm đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+        "relationNoticeVi": "Cùng đoạn, sách viết tiếp: cung Thân gặp Thái Âm thì theo mẹ, làm con kế, con nuôi; ở hãm địa dù hóa Khoa, Quyền, Lộc lại luận là hung, ra ngoài, rời tổ thì tốt; lại gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì tửu sắc tà dâm, hạ tiện, yểu chiết. Sách cũng viết: hợp nhất là người sinh năm Nhâm, Mậu lập Mệnh ở Hợi, Mão, Mùi là hợp cách; người sinh năm Ất, Canh, Mậu lập Mệnh ở Hợi là thượng cách, người sinh năm Đinh kém hơn, người sinh năm Ất hợp cách; người sinh năm Đinh, Mậu được hóa Khoa, Quyền, Lộc thì tốt. Riêng cho nữ mệnh, câu cuối đoạn viết: hội Thái Dương nhập miếu thì được phong tặng làm phu nhân; nếu ở hãm địa thì hại chồng, khắc con, thuộc hạng thê thiếp, kỹ nữ. Các dòng kế tiếp nói theo từng cung, trong đó Mão, Thìn, Tỵ là hãm địa, người sinh năm Ất, Nhâm, Mậu thì cô quả, không bền lâu. Những lời ấy có điều kiện riêng (cung Thân, độ sáng của sao, Tứ Hóa, các sao gặp gỡ, năm sinh, cung an Mệnh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thái Âm, đoạn văn xuôi đầu mục.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

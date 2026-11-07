@@ -31,7 +31,8 @@ export const WAVE_UNIT_IDS=Object.freeze([...['04a','05','07','10a','12','14'].m
  ...['08a','09'].map(n=>`M3:menh:liem_trinh:${n}`),...['05a','05b'].map(n=>`M3:menh:thai_am:${n}`),
  ...['09','19b'].map(n=>`M3:menh:tu_vi:${n}`),...['05','06a','06b'].map(n=>`M3:menh:thien_phu:${n}`),'M3:menh:thien_dong:04a',
  // Served only under the owner-adopted D-8a decision (cohort schema /2, servedUnder; INTERPRETATION_F_PUBLIC_GATEWAY.md).
- 'M3:menh:tham_lang:05a',...['02','07a'].map(n=>`M3:menh:thien_luong:${n}`),'M3:menh:that_sat:19']);
+ 'M3:menh:tham_lang:05a',...['02','07a'].map(n=>`M3:menh:thien_luong:${n}`),'M3:menh:that_sat:19',
+ ...['02','03','24a'].map(n=>`P2M3:pha_quan:menh:${n}`),'P2M3:vu_khuc:menh:02','M3:menh:cu_mon:08d','M3:menh:thien_tuong:02','M3:menh:thai_am:02']);
 // Convention-free Ref001 co-host units released through a wave-style editorial cohort (v3Inputs.js V3_REF001_COHORTS).
 export const REF001_COHORT_UNIT_IDS=Object.freeze(['P2:pha_quan:phu_the:2','P2:tham_lang:phuc_duc:3','P2:liem_trinh:phuc_duc:5']);
 // Bounded data-first registration. All newly registered records remain subject to the existing editorial gate.
@@ -75,6 +76,8 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
  'M3:menh:tham_lang:05a':['tham_lang','menh',[],'neutral'],'M3:menh:thien_luong:02':['thien_luong','menh',[],'favourable'],
  'M3:menh:thien_luong:07a':['thien_luong','menh',[],'neutral'],'M3:menh:that_sat:19':['that_sat','menh',[],'mixed'],
+ 'P2M3:pha_quan:menh:02':['pha_quan','menh',[],'neutral'],'P2M3:pha_quan:menh:03':['pha_quan','menh',[],'mixed'],'P2M3:pha_quan:menh:24a':['pha_quan','menh',[],'unfavourable'],
+ 'P2M3:vu_khuc:menh:02':['vu_khuc','menh',[],'neutral'],'M3:menh:cu_mon:08d':['cu_mon','menh',[],'unfavourable'],'M3:menh:thien_tuong:02':['thien_tuong','menh',[],'favourable'],'M3:menh:thai_am:02':['thai_am','menh',[],'mixed'],
  [PILOT_UNIT_ID]:['tham_lang','phuc_duc',['liem_trinh'],'unfavourable'],'P2:vu_khuc:thien_di:2':['vu_khuc','thien_di',['that_sat','pha_quan'],'unfavourable'],
  'P2:thien_luong:no_boc:2':['thien_luong','no_boc',['thien_co'],'unfavourable'],'P2:thien_tuong:quan_loc:5':['thien_tuong','quan_loc',['vu_khuc'],'mixed'],
  'P2M3:pha_quan:menh:04a':['pha_quan','menh',['tu_vi'],'favourable'],'P2M3:pha_quan:menh:05':['pha_quan','menh',[],'favourable'],

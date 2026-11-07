@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl90dW9uZzowMg",
+  "reviewedDigest": "ecf6e26cde079e07d3c35c28182a5fd371a34d3bab3f8b301d37bdaa34d0c96c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:42:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause matches J2:312 為人相貌敦厚持重，清白好酒食，衣祿豐足 and the encoded clause/clauseSha256. The Vietnamese gloss (tướng mạo đôn hậu, chững chạc; thanh bạch, thích rượu và đồ ăn; cơm áo, lộc ăn đầy đủ) is faithful. The identity sentence (thuộc Thủy, Nam Đẩu, hóa khí là ấn, chủ quan lộc) matches 天相水，南鬥化印，為官祿主. Every item in relationNoticeVi was checked against J2:312-329 (prose continuation, female line, six seat rows, male and female verses, limit verses) and is supported.",
+          "locator": "publicContent.paragraphs[0]; J2:312"
+        },
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders the general star-section description as applying to the person with Thiên Tướng in Mệnh. This is the usual reading of a Toàn Thư star-section opening, and detailVi states openly that it is the general description at the head of the section.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served gate (Thiên Tướng in Mệnh AND Thiên Tướng the only main star there) matches the encoded star_present plus host_stars exact [thien_tuong] arm of SCOPE-1, and the servedUnder declaration MDC-D8A/1#D8A-SOLO with the pinned adoption record sha b00cd033... (statements S1, S2 adopted). conditionVi says plainly that on co-hosted charts the book does not settle the scope and the reading is not given. No brightness, stem, sex or Tứ Hóa condition is invented; 'không phân biệt nam nữ' is accurate for the opening prose. exclusionVi ('no exclusion, no brightness or Tứ Hóa condition') is true of this clause. Thiên Tướng has solo Mệnh seats (Sửu/Mùi, Mão/Dậu, Tị/Hợi), so the gate is satisfiable.",
+          "locator": "conditionVi; exclusionVi; definition.condition; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable grading is attributed to the page ('Trang xếp lời này là lời tốt'), not to the book. The adverse continuations are disclosed at full strength and attached to the right conditions: 武破羊陀同行 makes a craftsman; 更加火鈴巨機 brings thương tật, hình phạt, không được chết yên lành; Mão/Dậu hãm with Giáp/Canh births chủ khốn; the male verse with 武破 plus 羊陀火鈴 càng hung; the female verse with 破殺 plus 羊陀火鈴: cô độc, hình khắc, hại người thân, không còn người thân, chỉ có thể làm vợ lẽ hoặc tì thiếp. The ambiguous 僧道屯吉 is kept literal and declared unclear. Nothing is softened (Rule E, OD-INTERP-02).",
+          "locator": "relationNoticeVi; J2:312-313, 315, 323, 326"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the male verse 必定斯人多克己 the emphatic 必定 is rendered only as 'hay tự kiềm chế mình'. This slightly lowers the certainty of a favourable trait inside the disclosure notice. It does not touch the served clause or any adverse reading.",
+          "locator": "relationNoticeVi (Phần thơ cho lá số nam); J2:322"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chủ khốn' (甲庚生人主困) is left as Sino-Vietnamese without a gloss such as 'khốn khó'. It is a recognised traditional term and is acceptable, but a gloss would help ordinary readers.",
+          "locator": "relationNoticeVi (Bảng các cung, Mão Dậu)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and correctly toned. Classical terms are kept (đôn hậu, thanh bạch, y lộc, tam công, tể tướng, tài quan, nhập miếu, hãm địa, đắc địa, vợ lẽ, tì thiếp). The gloss of 好酒食 as 'thích rượu và đồ ăn (tức thích ăn uống)' is accurate.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open SCOPE-1 question on co-hosted charts is not silently resolved. conditionVi, cautionVi and detailVi disclose neutrally that the book does not say whether the opening covers co-hosted cases, that the recorded readings agree only on the solo case, and that this is the page's presentation rule, not the book's. The relation notice keeps 屯吉 open as good, bad or both, and states that the conditional companion statements are considered separately and are not replaced or weakened. The decision dependency is disclosed without internal vocabulary.",
+          "locator": "conditionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi says that 'y lộc đầy đủ' is traditional imagery and not a certain prediction. The adverse injury and death wording is framed as what the book writes ('sách viết tiếp'), under its own conditions, and is not addressed to the reader as a forecast (Rule G). There is no scientific claim, and no internal id, code or editor-directed text appears in the public fields.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Tướng, đoạn văn xuôi đầu mục) matches J2:311-312. sourceDisclosureVi states that the transcription has not been checked against an original block print. The definition records sourceAuthentication and rights as UNRESOLVED, and nothing claims authentication or cleared rights. The quotation is one short clause, not lengthy copying.",
+          "locator": "attributionVi; sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of M3:menh:thien_tuong:02 at digest ecf6e26c...0c96c (candidate menh-thien-tuong-d8a-vi/1+r1). The served Vietnamese faithfully renders J2:312 為人相貌敦厚持重，清白好酒食，衣祿豐足. The gate (Thiên Tướng the only main star in Mệnh) matches the encoded SCOPE-1 solo arm and the servedUnder declaration MDC-D8A/1#D8A-SOLO, with the adoption record pinned at b00cd033.... The co-hosted case is withheld and disclosed neutrally as a page rule, not a statement of the book. The relation notice discloses the whole star section at full strength with the correct conditions: the 紫府左右昌曲日月 favourable arm, the 武破羊陀 craftsman arm, the 火鈴巨機 injury/punishment/bad-death arm, 化廉貞之惡, the female line (with 屯吉 kept literal and open), all six seat rows including Mão/Dậu Giáp/Canh chủ khốn, the male verses, the female verses including the adverse 孤刑克害六親無 / 偏房侍婢 verse, and the existence of the limit verses. The polarity grading is attributed to the page, cautionVi avoids certain prediction, and no internal vocabulary appears. The earlier revision's MEDIUM findings (屯吉 rendering, grading attribution) are resolved in this text. Two LOW notes: 必定 is under-rendered in a favourable male verse, and 'chủ khốn' is unglossed. All seven dimensions PASS; decision approved. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on model claude-opus-5-5 (profile claude-opus-editorial), with no authoring context, reading only files inside the review directory. Files read, with sha256 verified by sha256sum against MANIFEST.txt (all match): bundle.json 7d4be7780127e9665feb86edf281544129a6f308c8db2c592ff2bf777b6337b0; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 305-345 read); refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278 (served-under section); refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__v3-m3-menh-wave1b-units__SOURCE_EVIDENCE.md 68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313 (grep only); refs/docs__knowledge__research__v3-m3-menh-wave1b-units__wave1b-units.json 63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b (grep only). API request ids are not visible to this session."
+}

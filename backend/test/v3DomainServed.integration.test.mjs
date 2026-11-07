@@ -1,6 +1,6 @@
 // Records served under an owner-adopted domain decision (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted
 // decision"). Real engine casts, the real owner capability from the pinned accepted base, and SYNTHETIC in-memory approvals of the
-// four declared D-8a records (never written). Undeclared records must behave exactly as before.
+// eleven declared D-8a records (never written). Undeclared records must behave exactly as before.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,12 +17,20 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8A = 'MDC-D8A/1#D8A-SOLO';
-const DECLARED = ['M3:menh:tham_lang:05a', 'M3:menh:thien_luong:02', 'M3:menh:thien_luong:07a', 'M3:menh:that_sat:19'];
+const DECLARED = ['M3:menh:tham_lang:05a', 'M3:menh:thien_luong:02', 'M3:menh:thien_luong:07a', 'M3:menh:that_sat:19',
+    'P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:24a', 'P2M3:vu_khuc:menh:02', 'M3:menh:cu_mon:08d', 'M3:menh:thien_tuong:02', 'M3:menh:thai_am:02'];
 const wave = p => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${p}`, import.meta.url), 'utf8'));
 const UNITS = {'M3:menh:tham_lang:05a': 'v3-m3-menh-wave2c-units/wave2c-units.json', 'M3:menh:thien_luong:02': 'v3-m3-menh-wave2a-units/wave2a-units.json',
-    'M3:menh:thien_luong:07a': 'v3-m3-menh-wave2a-units/wave2a-units.json', 'M3:menh:that_sat:19': 'v3-m3-menh-wave2b-units/wave2b-units.json'};
+    'M3:menh:thien_luong:07a': 'v3-m3-menh-wave2a-units/wave2a-units.json', 'M3:menh:that_sat:19': 'v3-m3-menh-wave2b-units/wave2b-units.json',
+    // The seven Menh records of the D-8a cohort 2: their literal ENGINE_CAST witnesses (solo-host positive, co-hosted UNRESOLVED/CONTESTED, negatives) come from their source units.
+    'P2M3:pha_quan:menh:02': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'P2M3:pha_quan:menh:03': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json',
+    'P2M3:pha_quan:menh:24a': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'P2M3:vu_khuc:menh:02': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json',
+    'M3:menh:cu_mon:08d': 'v3-m3-menh-wave1b-units/wave1b-units.json', 'M3:menh:thien_tuong:02': 'v3-m3-menh-wave1b-units/wave1b-units.json',
+    'M3:menh:thai_am:02': 'v3-m3-menh-wave2c-units/wave2c-units.json'};
 // Literal ENGINE_CAST witnesses of each declared unit, with their source expectation.
 const witnesses = id => wave(UNITS[id]).units.find(u => u.unitId === id).witnesses.filter(w => w.kind === 'ENGINE_CAST');
+// Unit ids are P2M3:<star>:menh:<n> or M3:menh:<star>:<n>.
+const starOf = id => id.startsWith('P2M3:') ? id.split(':')[1] : id.split(':')[2];
 const capability = loadPublishedDomainAuthority(root);
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
@@ -48,7 +56,7 @@ test('authority: the pinned accepted base yields exactly the owner D-8a decision
     assert.equal(loadPublishedDomainAuthority(root, Date.now(), '7957930652239e5a18b902e44f3afea771c46c8d'), null);
 });
 
-test('declaration: the four records carry exactly the D-8a declaration in their digest-bound editorial definition', () => {
+test('declaration: the eleven declared records carry exactly the D-8a declaration in their digest-bound editorial definition', () => {
     const adoptionSha = JSON.parse(fs.readFileSync(new URL('../src/knowledge/semantics/domainContracts/adoptionPins.json', import.meta.url), 'utf8'))[0];
     for (const id of DECLARED) {
         const r = packet.records.find(x => x.starId === tokenOf(id));
@@ -78,16 +86,22 @@ test('declaration: the cohort pin and the declaration rules refuse every missing
     for (const [label, cand, unit, src] of bad) assert.throws(() => servedUnderOf(read, cand, unit, src), undefined, label);
 });
 
-test('committed runtime: the four reviewed declared records are authorized only with the owner capability', () => {
+test('committed runtime: the released declared records are authorized only with the owner capability', () => {
     const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
-    const released = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released').length;
+    const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released'), released = releasedRows.length;
+    // Ten of the eleven declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
+    const releasedDeclared = DECLARED.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
+    assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
     assert.equal(on.releasedCount(), released);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - DECLARED.length);
+    assert.equal(off.releasedCount(), released - releasedDeclared.length);
     for (const id of DECLARED) for (const w of witnesses(id)) {
-        const dto = off.interpret({...w.cast, name: ''}, {starId: id.split(':')[2], palaceId: 'menh'});
-        assert.equal(dto.availability, 'no_applicable', `${id} ${w.id}`);
+        const dto = off.interpret({...w.cast, name: ''}, {starId: starOf(id), palaceId: 'menh'});
+        const record = packet.records.find(r => r.starId === tokenOf(id));
+        assert.equal(dto.interpretations.filter(i => i.paragraphs[0] === record.publicContent.paragraphs[0]).length, 0, `${id} ${w.id}: the declared record is not served`);
+        // The four first declared records are the only released units of their star on these witnesses; the D-8a cohort 2 stars also carry other released units.
+        if (DECLARED.indexOf(id) < 4) assert.equal(dto.availability, 'no_applicable', `${id} ${w.id}`);
     }
 });
 
@@ -97,7 +111,7 @@ test('SYNTHETIC approval: declared records serve only on their literal solo-host
     const off = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => null});
     const simulated = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => createSimulatedAdoption()});
     for (const id of DECLARED) {
-        const record = packet.records.find(r => r.starId === tokenOf(id)), selection = {starId: id.split(':')[2], palaceId: 'menh'};
+        const record = packet.records.find(r => r.starId === tokenOf(id)), selection = {starId: starOf(id), palaceId: 'menh'};
         for (const w of witnesses(id)) {
             const input = {...w.cast, name: ''}, mine = dto => dto.interpretations.filter(i => i.paragraphs[0] === record.publicContent.paragraphs[0]);
             const served = mine(runtime.interpret(input, selection));

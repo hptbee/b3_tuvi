@@ -1,0 +1,650 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-pha-quan-d8a-1",
+ "about": "Authored Vietnamese editorial content for Phá Quân × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+  "sha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda"
+ },
+ "sources": [
+  {
+   "id": "J2-366",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 366,
+   "endLine": 366,
+   "original": "破軍",
+   "sha256": "18caae702622e2420fbdaca6058f352955518447e7ce698dd20ff86a23e4ff20",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Phá Quân)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-367",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 367,
+   "endLine": 367,
+   "original": "破軍水，北鬥化耗星，主妻子、奴仆。體型五短背厚眉寬腰斜，性剛寡合，好爭強。棄祖發福，好博禽捕獵。 喜紫微有威權，天梁天府能製其惡，與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折。 六癸甲生人，坐子午宮者位至三公。若丙戊寅生人命坐子午宮，則孤單殘疾，雖富貴不久、夭折。 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小。遇廉貞羊陀火鈴於陷宮，爭鬥疾病。僧道宜之",
+   "sha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Phá Quân section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-368",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 368,
+   "endLine": 368,
+   "original": "子午入廟，陷地加殺則殘疾下賤淫欲。",
+   "sha256": "8a3a4738f8137571f4c69073d50579a904f95a9c5c4356e1c533227c03e7deed",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "next line of the Phá Quân section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-380",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 380,
+   "endLine": 380,
+   "original": "破軍入女命吉兇訣",
+   "sha256": "7837e38b209ce3cfe3c598309bed730e9788ce2ea5f7a04dc5371f2884ff9fb7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart verse heading of the Phá Quân section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-381",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 381,
+   "endLine": 381,
+   "original": "破軍子午為入廟，女命逢之福壽昌，性格有能偏出眾，旺夫益子姓名香。",
+   "sha256": "cfbbc9a667419e588fc5be6dcbb7382d102826e8be4830bc6c93fa778164db23",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "first female-chart verse",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-382",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 382,
+   "endLine": 382,
+   "original": "破軍女命不宜逢，擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏。",
+   "sha256": "badf329c980a9be25dbb6f2569ca60983e82432dc173f06d850b7c24ec69d181",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "second female-chart verse",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W1A-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+   "sha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W1A-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md",
+   "sha256": "a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2M3:pha_quan:menh:02",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "pha_quan",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-pha-quan-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Phá Quân: “thể hình ngũ đoản, bối hậu mi khoan yêu tà, tính cương quả hợp, hảo tranh cường”, nghĩa là người có Phá Quân ở cung Mệnh thân hình ngắn, lưng dày, lông mày rộng, eo lệch; tính cứng rắn, ít hòa hợp với người, thích tranh hơn thua."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "Đây là lời tả hình dáng và tính tình theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người cụ thể. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này là phần mô tả hình dáng, tính tình ở đầu mục sao Phá Quân, quyển 2, ngay sau câu giới thiệu Phá Quân thuộc Thủy, thuộc Bắc Đẩu, hóa khí là hao, chủ vợ con, tôi tớ. Sách không nói phần mô tả chung này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng đoạn, câu tiếp theo viết: bỏ tổ nghiệp thì phát phúc; ham cờ bạc, săn bắt chim thú. Sau đó sách viết: thích gặp Tử Vi thì có uy quyền, Thiên Lương, Thiên Phủ chế được cái ác của Phá Quân; cùng cung với Văn Khúc thì cả đời là kẻ sĩ nghèo, lại vào cung thuộc Thủy thì tàn tật, dù giàu cũng không lâu, yểu chiết. Người sinh năm Quý, Giáp có Mệnh ở Tý hoặc Ngọ thì làm quan đến tam công; còn người sinh năm Bính, Mậu (bản chép ghi kèm chữ Dần) có Mệnh ở Tý hoặc Ngọ thì cô đơn, tàn tật, dù giàu sang cũng không lâu, yểu chiết. Người sinh năm Bính, Mậu có Mệnh ở Thìn, Tuất, Sửu, Mùi, cùng cung hoặc đối cung với Tử Vi, thì giàu sang không nhỏ. Gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Cách này hợp với người tu hành. Dòng kế tiếp viết: ở Tý, Ngọ là nhập miếu; ở hãm địa thêm sát tinh thì tàn tật, hạ tiện, dâm dục. Những lời ấy có điều kiện riêng (độ sáng của sao, các sao cùng cung hoặc hội họp, năm sinh, hoặc cung an Mệnh), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "390b538ed76dc2e74d99fce74aafb203edd8e3af07310250596fdf431ecabf5a",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "b778ce4c58ed84d592d38e86ba00e4352e177ba64066db2e7df8fa12b34980bc",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "93741cc7fe8e310b85250e02533a83e5b9a24dd454c567bce5f034e85615e27f",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "1d989ea249b47ba3d7ce14c8dbef600a0fcc394fa7d5e5fa63b6d2b8ad6f5914",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "1287763a44d3a6896bef077fb05d76c5995016da7249efa03a66cc04de6d676f",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "9bcaaba6e3c928ec222defe073ed1ec385045b3fdff766ab8eadb034448151a9",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  },
+  {
+   "unitId": "P2M3:pha_quan:menh:03",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "pha_quan",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-pha-quan-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Phá Quân: “khí tổ phát phúc, hảo bác cầm bộ liệp”, nghĩa là người có Phá Quân ở cung Mệnh rời bỏ tổ nghiệp, quê cha đất tổ thì phát phúc; ham cờ bạc, săn bắt chim thú. Theo sách, đây là lời có cả mặt tốt và mặt xấu."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa. “Bỏ tổ” là một phần nội dung của lời, không phải điều kiện xét trên lá số.",
+    "cautionVi": "Lời về việc rời tổ nghiệp và về thói ham mê là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời đoán chắc chắn về gia đình hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Phá Quân, quyển 2, ngay sau câu tả hình dáng, tính tình. Sách không nói câu này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Câu ngay trước trong cùng đoạn viết: thân hình ngắn, lưng dày, lông mày rộng, eo lệch; tính cứng rắn, ít hòa hợp với người, thích tranh hơn thua. Sau đó sách viết: thích gặp Tử Vi thì có uy quyền, Thiên Lương, Thiên Phủ chế được cái ác của Phá Quân; cùng cung với Văn Khúc thì cả đời là kẻ sĩ nghèo, lại vào cung thuộc Thủy thì tàn tật, dù giàu cũng không lâu, yểu chiết. Người sinh năm Quý, Giáp có Mệnh ở Tý hoặc Ngọ thì làm quan đến tam công; còn người sinh năm Bính, Mậu (bản chép ghi kèm chữ Dần) có Mệnh ở Tý hoặc Ngọ thì cô đơn, tàn tật, dù giàu sang cũng không lâu, yểu chiết. Người sinh năm Bính, Mậu có Mệnh ở Thìn, Tuất, Sửu, Mùi, cùng cung hoặc đối cung với Tử Vi, thì giàu sang không nhỏ. Gặp Liêm Trinh, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh ở cung hãm thì tranh đấu, bệnh tật. Cách này hợp với người tu hành. Dòng kế tiếp viết: ở Tý, Ngọ là nhập miếu; ở hãm địa thêm sát tinh thì tàn tật, hạ tiện, dâm dục. Những lời ấy có điều kiện riêng (độ sáng của sao, các sao cùng cung hoặc hội họp, năm sinh, hoặc cung an Mệnh), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "0d4098a702564c933807cd02da07a8455ae0bf02a52a1ce6ef7ba4d9a1e98fe9",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "b778ce4c58ed84d592d38e86ba00e4352e177ba64066db2e7df8fa12b34980bc",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "06b28fec377c9d76d50e24a7893406c424b793e3b8ebf680bfa426ffdd3fdc28",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "cc1a607756a59c16f7ecd6000066ec42a9529c3313890bdb03f0a92c7d9a7ba7",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "f4781de07f1db5e2db415bdb2a147481608edae84903443db7914b865445e9ca",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "92101cc15450c39437af3a8cc78362cfa49be7f92d92a834ea8838052afc6069",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "9bcaaba6e3c928ec222defe073ed1ec385045b3fdff766ab8eadb034448151a9",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  },
+  {
+   "unitId": "P2M3:pha_quan:menh:24a",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "pha_quan",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-pha-quan-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong bài phú về Phá Quân cho nữ mệnh: “Phá Quân nữ mệnh bất nghi phùng”, nghĩa là với lá số nữ, Phá Quân ở cung Mệnh là sao không nên gặp. Theo sách, đây là lời xấu."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Phá Quân ở cung Mệnh; và Phá Quân là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Không nên gặp” là lời đánh giá theo truyền thống của sách cổ; đây không phải lời đoán chắc chắn về hôn nhân hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Phá Quân là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này mở đầu bài phú thứ hai trong phần “Phá Quân nhập nữ mệnh cát hung quyết”, quyển 2. Sách không nói câu này dành riêng cho trường hợp Phá Quân đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng bài phú, sách viết tiếp: thêm Kình Dương lại ở hãm địa thì thành hung, khắc hại chồng không chỉ một lần, phải buồn khóc sớm tối. Bài phú ngay trước trong cùng phần lại viết ngược chiều: Phá Quân ở Tý, Ngọ là nhập miếu, nữ mệnh gặp thì phúc thọ dồi dào, tính cách có tài, nổi trội hơn người, vượng chồng lợi con, tiếng thơm. Những lời ấy có điều kiện riêng (Kình Dương, độ sáng của sao, hoặc cung an Mệnh), được xét riêng và chưa được đưa ra ở đây; sách để cả lời tốt và lời xấu cùng đứng, và lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, bài phú cho nữ mệnh.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "3189ceb17b89fe7309ccf72ae5c6bf64e8d61cac53f28909b9343c6b33688fbc",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "63be067f81ff65db36273f0b5c72db15d7d093793289d885aff1dae6883b6b81",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "71bb39c4bb99681fd1f4894292638993829675a88ea091bc0b8fde2f18bad778",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "79f48eade79456170a4e7f46b6ca003c6f16855d9f0d74fb9b52c6be77e3a760",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "ee38fe8f7c09142e4b36d34a397b00e7ad3e7f130c0688ee250fa5b145cf8a41",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "e3c9144d38ae7764d6011a9689c1c9d316b82967c1d88a5f7513dd4cbe15117f",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-366",
+      "J2-367",
+      "J2-368",
+      "J2-380",
+      "J2-381",
+      "J2-382",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

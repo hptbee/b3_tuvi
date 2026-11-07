@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1",
+  "reviewedDigest": "c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:31:29Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The main paragraph faithfully renders J2:367 六癸甲生人，坐子午宮者位至三公 (stems Quý/Giáp, Mệnh at Tý/Ngọ, 位至三公). The statements that are made in conditionVi, detailVi and relationNoticeVi are supported by J2:367 and J2:369; no statement is invented and the classical text is not copied at length. Omissions are assessed under polarity_preservation and disputes_and_gaps.",
+          "locator": "publicContent.paragraphs[0]; J2:367"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "CONDITION (or, alternatively, TEXT disclosure). The condition (Phá Quân in Mệnh, Tý/Ngọ, stem Quý/Giáp) has no sex gate and no body-palace gate, and its only encoded peer is the Văn Khúc clause (:04c). It is therefore served on male charts where Thân cư Mệnh, a case the same star section governs with an adverse verse (J2:379 破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生). At Tý/Ngọ Liêm Trinh always sits in the opposite palace (Phá Quân 2−z, Liêm Trinh z+4), so the 會 arm is met by Liêm Trinh on every such chart; only the missing body_palace predicate keeps the verse UNRESOLVED (unit :22, NEEDS_PREDICATE). Policy §4 says a reading is not served when a related reading of the same star and palace applies or may apply. No contradicts relation to :22 is encoded and nothing is disclosed.",
+          "locator": "definition.condition; definition.lineage.relations; J2:379"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "CONDITION (or TEXT disclosure). The reading is served on female charts with Phá Quân solo at Tý/Ngọ, where the 女命 heading of the same section gives a host-level adverse verdict J2:382 破軍女命不宜逢 (unit :24a, contradicting the favourable :23). Likewise on male charts the 男命 heading opens with J2:378 破軍一曜最難當 (unit :21a). Neither contrary opening is encoded as a peer of this record nor disclosed in its public text.",
+          "locator": "definition.lineage.relations; J2:378; J2:382"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "TEXT. relationNoticeVi names the Văn Khúc clause only as 'một lời bất lợi riêng' without its content or strength. The source says 與文曲同度一生貧士 (a lifelong poor scholar), continued by 更入水鄉殘疾，雖富不久、夭折 (and further in a water region: disability; even if wealthy, not for long; early death). The continuation is not mentioned at all, although Tý is itself a water seat under one open reading of 水鄉 (unit :04d). Rule E / OD-INTERP-02 require the adverse reading to be stated at full strength (as traditional symbolism under Rule G), not merely labelled 'bất lợi'. A paraphrase is not a quotation of the unreleased peer.",
+          "locator": "publicContent.relationNoticeVi; J2:367"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "TEXT. The adverse verses of the same section that bear on charts where this record is served (J2:379 body-palace verse: injury or short life, only fit for clergy; J2:382 破軍女命不宜逢; J2:378 破軍一曜最難當) are omitted, while the favourable reading is given as 'lời rất tốt về địa vị và quan chức'. Favourable content is kept while bearing unfavourable clauses are dropped (Rule E).",
+          "locator": "publicContent.relationNoticeVi; J2:378-382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The main verdict is neither softened nor amplified: 位至三公 is rendered as rank reaching the Tam công, correctly called very favourable for status and office.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural: 'vị chí tam công', 'lục Quý, Giáp', 'phúc dày' for 福厚, 'cùng cung' for 同度 and the Tam công gloss are correct, and the classical terms are kept.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "TEXT. The relation notice discloses only the Văn Khúc clause and the J2:369 table line. The contrary or overriding clauses of the male and female verses (J2:378 一曜最難當, J2:379 身宮 verse with Liêm Trinh always opposite at Tý/Ngọ, J2:382 女命不宜逢) are neither disclosed nor stated to be open. The 身宮 dependency (UNRESOLVED body-palace predicate) is a missing-evidence gap that is not acknowledged.",
+          "locator": "publicContent.relationNoticeVi; J2:375-382"
+        },
+        {
+          "severity": "LOW",
+          "text": "detailVi renders 丙戊寅生人 as 'Bính Dần hoặc Mậu Dần', silently adopting the year-pillar convention (W1A-YEAR-PILLAR) over the STEMS_ONLY alternative. Either reading excludes Quý/Giáp, so this does not change applicability, but the reading is open.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The J2:369 Tý/Ngọ row lists Đinh, Kỷ, Quý as 福厚 and does not mention Giáp. The notice correctly calls it same-direction, but could say that the table is silent on Giáp.",
+          "locator": "publicContent.relationNoticeVi; J2:369"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames Tam công as a traditional symbolic image and denies any certain prediction about career, office or fate. There is no scientific or certain personal claim, and no internal ids or editor-directed text appear in public fields.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phá Quân section, opening prose, is correct. sourceDisclosureVi states that the transcription has not been collated with the original woodblock. Source authentication and rights stay UNRESOLVED and are not claimed. B3 grading is not attributed to the book.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The main reading faithfully renders J2:367 六癸甲生人，坐子午宮者位至三公. Its stated conditions (Phá Quân in Mệnh at Tý/Ngọ, birth stem Quý or Giáp) are kept exactly and none is invented. The Vietnamese, caution and attribution are sound. However, reading the whole Phá Quân section (J2:366-386) shows contrary clauses that bear on charts where this record is served and that are neither encoded nor disclosed. (1) The male body-palace verse J2:379 is adverse and severe (injury or short life). It applies when Thân cư Mệnh, and Liêm Trinh is always opposite Phá Quân at Tý/Ngọ. It is UNRESOLVED only for want of a body_palace predicate, yet this record has no peer relation to it. (2) The female opening J2:382 破軍女命不宜逢 and the male opening J2:378 破軍一曜最難當 are host-level adverse verdicts, and neither is disclosed. (3) The Văn Khúc conflict is disclosed but only named as 'bất lợi'. Its content (一生貧士) and its continuation 更入水鄉殘疾，雖富不久、夭折 are not stated at full strength, contrary to Rule E / OD-INTERP-02. As a result, conditional_applicability, polarity_preservation and disputes_and_gaps fail. Remedies: add contradicts or LIVE_PEER relations from this unit to :22, :24a and :21a (or gate the condition), and/or disclose those verses and the full Văn Khúc content in relationNoticeVi as traditional symbolism under Rule G. Minor: the year-pillar reading of 丙戊寅 is adopted silently, and the table's silence on Giáp is not mentioned. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context and no access to earlier reviews. Only files inside the review directory were read. SHA-256 values computed with sha256sum all match MANIFEST.txt: bundle.json fa1068755b92309769838a4f6ace6f8aed9448bb2f73cbc5335bbda7c7b453dc; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. J2:360-400 was read in full. API request ids are not visible to this session."
+}

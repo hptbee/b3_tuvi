@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAz",
+  "reviewedDigest": "a679f81a9f0a305f2bdec612ee818a6d3c4edd9e8e207a6e6ac477d754b819bb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:30:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The paragraph ends with 'Theo sách, đây là lời có cả mặt tốt và mặt xấu.' The source (J2:367, 棄祖發福，好博禽捕獵) does not grade the clause. The unit's own valenceBasis states the MIXED valence is a B3_ENCODING judgment and that 好博禽捕獵 'is not graded by the source'. Attributing this polarity classification to the book presents a B3 editorial judgment as the source's statement (Rule D requires keeping the traditional statement and the B3 paraphrase apart).",
+          "locator": "publicContent.paragraphs[0], final sentence; definition.lineage.unit.valenceBasis"
+        },
+        {
+          "severity": "LOW",
+          "text": "In relationNoticeVi, 更入水鄉 is rendered definitively as 'lại vào cung thuộc Thủy', although the unit inventory records the reading of 水鄉 as open (P2M3:pha_quan:menh:04d, research RU.READING_OPEN (水鄉)). The rendering is a plausible reading but should not be presented as settled.",
+          "locator": "publicContent.relationNoticeVi, sentence 2; J2:367"
+        },
+        {
+          "severity": "INFO",
+          "text": "The clause, its locator (J2:367, chars 37-47) and the LF line hash were verified against the pinned transcription. The first sentence of the line (破軍水，北鬥化耗星，主妻子、奴仆) is not mentioned. It is star-nature text rather than a placement reading, so it is noted only.",
+          "locator": "J2:367 opening sentence"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition is and(star_present menh pha_quan, or(host_stars exact [pha_quan], unresolved formation)). Under the declared servedUnder MDC-D8A/1#D8A-SOLO, it is served only on solo-host charts. conditionVi states exactly these two conditions and that the reading is not given when another main star shares Mệnh. No sex, brightness, stem or Tứ Hóa condition is invented, and the source opening sets none ('không phân biệt nam nữ' is accurate for this clause). exclusionVi correctly says that 棄祖 is content, not a chart condition, and that no exclusion is stated.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "relationNoticeVi discloses the rest of J2:367 and J2:368 at full strength. It then closes with 'lời trên không làm nhẹ, không thay thế lời nào trong số đó'. It does not disclose the adverse readings in the rest of the same Phá Quân section (J2:369-382), including the female-chart verses that the bundle itself cites (J2-380..382) and maps to every field. The omitted adverse readings are: J2:382 破軍女命不宜逢，擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏 (adverse kin reading for women: harming the husband more than once, weeping day and night); J2:378 破軍一曜最難當 ... 若還陷地仍加殺，破祖離宗出遠鄉, the same 'leaving the ancestral home' theme as 棄祖 but adverse; J2:379 不見傷殘定壽夭 (body palace); and J2:369/370 丙戊生人主困, 甲庚丙生人不耐久. Two of these, P2M3:pha_quan:menh:24a (破軍女命不宜逢) and :21a (破軍一曜最難當), are bare UNFAVOURABLE openings with the identical D-8a solo-host gate. They therefore bear on exactly the charts where this record is served. On a solo-host female chart, the reader sees 'phát phúc' with no indication that the same section calls Phá Quân unsuitable for a woman's chart. This breaches Rule E and OD-INTERP-02. The favourable female verse J2:381 is also not disclosed.",
+          "locator": "publicContent.relationNoticeVi; J2:369-382; units P2M3:pha_quan:menh:21a, :21c, :22, :24a, :24b"
+        },
+        {
+          "severity": "LOW",
+          "text": "cautionVi calls 好博禽捕獵 'thói ham mê'. 'Thói' adds a pejorative grade the source does not state. It is consistent with the traditional reading but slightly amplifies it.",
+          "locator": "publicContent.cautionVi, sentence 1"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the Sino-Vietnamese transliteration, 好 used as a verb ('to be fond of') is conventionally read 'hiếu' (hiếu bác), not 'hảo'. The gloss itself ('ham cờ bạc, săn bắt chim thú') is correct.",
+          "locator": "publicContent.paragraphs[0], quoted transliteration"
+        },
+        {
+          "severity": "INFO",
+          "text": "The other renderings are accurate and natural: 棄祖發福 as 'rời bỏ tổ nghiệp, quê cha đất tổ thì phát phúc'; 體型五短背厚眉寬腰斜; 性剛寡合; the J2:367 continuation, with the 寅 copy note shown transparently; and J2:368 'tàn tật, hạ tiện, dâm dục' at full strength.",
+          "locator": "publicContent.paragraphs, relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "detailVi says the reading is given only 'ở trường hợp không gây tranh cãi'. The contract (MDC-D8A/1 §2, §10) records the solo-agreement as a logical agreement among AI-enumerated readings, inferred across sections, with no Mệnh-section witness. 'Các cách hiểu đã được ghi nhận đều cho cùng kết quả' (as cautionVi says) is the more exact phrasing. The dependency itself is disclosed accurately and neutrally: conditionVi says when the reading is given, cautionVi says why, and the text labels it a presentation rule of the page, not words of the book.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Theo sách, đây là lời có cả mặt tốt và mặt xấu' asserts that the book grades the clause as mixed. The source makes no such grading; it is a B3 classification (valenceBasis B3_ENCODING). This is a claim beyond the source.",
+          "locator": "publicContent.paragraphs[0], final sentence"
+        },
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction is made. cautionVi states that the reading is traditional imagery and not a certain prediction about the reader's family or life. No medical, mortality or fertility claim is made about the reader. The adverse continuation readings are presented as the book's words.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Phá Quân, đoạn văn xuôi đầu mục) matches J2:366-367. sourceDisclosureVi states that the copy is not collated with the original woodblock. Source quotation is limited to a 10-character clause. sourceAuthentication and rights remain UNRESOLVED and are not claimed. The public text contains no internal ids, vocabulary or editor-directed text.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "servedUnder.adoptionRecordSha256 equals the sha256 of the supplied adoption record (ADOPTED, M3-DFR-D8A/1, S1 and S2). The supplied contract file still carries the pre-adoption status header RECOMMENDED_PENDING_OWNER_ADOPTION. The mapping of decision key MDC-D8A/1#D8A-SOLO to adopted statement S1 is not verifiable from the review files alone.",
+          "locator": "editorialDefinition.servedUnder; refs adoption and contract"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served clause 棄祖發福，好博禽捕獵 (J2:367) is correctly located, hashed, translated and attributed. Its encoded condition (Phá Quân in Mệnh as the only main star, served under MDC-D8A/1#D8A-SOLO) is exact and disclosed neutrally. Two defects block approval. (1) HIGH, Rule E / OD-INTERP-02: the relation notice discloses J2:367-368 at full strength but omits the adverse readings in the rest of the same star section, J2:369-382. These include the cited female-chart verse J2:382 破軍女命不宜逢 ... 克害良人非一次 and the male verse J2:378 破軍一曜最難當 ... 破祖離宗出遠鄉. Both are bare openings with the identical solo-host D-8a gate (units :24a, :21a), so they bear on exactly the charts where this record is served. (2) MEDIUM: the paragraph attributes the mixed good/bad grading to the book ('Theo sách...'), whereas the unit records that grading as a B3 encoding and says the source does not grade 好博禽捕獵. Minor items: 水鄉 is rendered as settled although its reading is open; 'hảo' should be 'hiếu'; 'thói'; 'không gây tranh cãi'. Suggested direction (not a rewrite): extend relationNoticeVi to the rest of the star section at full strength, and attribute the mixed-polarity remark to B3, not to the book.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Only files inside the review directory were read. sha256 values were verified with sha256sum and all match MANIFEST.txt: bundle.json b5807e1aee325430f683f6ecc08cb1478c81a536baaa044ed97ec8c4448f16a4; M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. The LF line hashes of J2:366, 367, 368, 380, 381 and 382 match the citations. API request ids are not visible in this session."
+}

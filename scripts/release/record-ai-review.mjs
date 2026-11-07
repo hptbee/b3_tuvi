@@ -6,9 +6,11 @@
 // (LF text) to docs/knowledge/releases/<libraryId>/ai-reviews/<starId>-<digest12>.json and appends the decision to that
 // library's ai-release-ledger.json. It refuses (exit 1, nothing written) on any problem. It never rewrites or removes an
 // existing report or decision: recording the same report again is a no-op, a different report for the same digest is
-// refused. It never touches a status, a human reviewer, a profile or a legacy ledger. An approval must carry a
-// non-empty `provenanceEvidence` (session or transcript reference, API request id); a review by an escalation-tier
-// profile must carry a non-empty `escalationReason` (revision 3, OD-P2-03).
+// refused, except a commissioned post-publication REJECTION of an approved digest listed in
+// RECORDED_POST_PUBLICATION_REVIEWS (owner decision OD-PP-1), which is written to its own `-pp<n>` path (never over an
+// existing file) and appended after the earlier approval. It never touches a status, a human reviewer, a profile or a
+// legacy ledger. An approval must carry a non-empty `provenanceEvidence` (session or transcript reference, API request
+// id); a review by an escalation-tier profile must carry a non-empty `escalationReason` (revision 3, OD-P2-03).
 // MODEL PROVENANCE IS NOT VERIFIABLE FROM THE REPOSITORY: the report is plain JSON that anyone can write, and
 // `provenanceEvidence`, `profileId` and `model` are claims, not proof. Merging the pull request that carries the report
 // is an act of trust by the owner, who must check the evidence in the pull request (RELEASE_GOVERNANCE_V2.md section 7).
@@ -19,7 +21,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO_ROOT, aiLedgerDrift, serialize } from '../../backend/scripts/buildStarRelease.mjs';
 import { parseStrictJson } from '../../backend/src/knowledge/stars/starReleaseGates.js';
-import { decisionFromReport, decisionProblem, lf, readReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
+import { aiReportPath, commissionedRejectionOf, decisionFromReport, decisionProblem, lf, postPublicationReviewsFor, readReport } from '../../backend/src/knowledge/stars/aiReleasePolicy.js';
 import { LIBRARY_USAGE, REVIEW_LIBRARIES, inputsOf } from './prepare-ai-review.mjs';
 
 function statIfPresent(target) {
@@ -75,14 +77,34 @@ export function recordReview(library, reportFile, { root = REPO_ROOT, now = Date
     const result = evaluation.records.find((r) => r.starId === report.starId);
     if (!result.checks.integrity || !result.contentDigest) throw new Error(`Record refused: ${result.reasons.join(', ')}`);
     const registries = library.evaluator.readRegistries({ ...inputs, now });
-    const decision = decisionFromReport(report, text, { libraryId: library.libraryId });
+    const ledger = parseStrictJson(inputs.aiLedger);
+    const entry = ledger.entries.find((e) => e.starId === report.starId);
+    let decision = decisionFromReport(report, text, { libraryId: library.libraryId });
+    // OD-PP-1: a digest that already holds a decision accepts a second report only as a commissioned post-publication
+    // rejection listed in RECORDED_POST_PUBLICATION_REVIEWS, stored at its own -pp path. Re-recording the report already
+    // at the ordinary path stays the usual no-op, and an unlisted second report is refused exactly as before.
+    const ordinaryPath = path.join(root, decision.reportPath);
+    const ordinaryStat = statIfPresent(ordinaryPath);
+    const sameAsOrdinary = Boolean(ordinaryStat?.isFile()) && !ordinaryStat.isSymbolicLink() && lf(fs.readFileSync(ordinaryPath, 'utf8')) === text;
+    const decided = entry.aiVerification.filter((d) => d?.reviewedDigest === decision.reviewedDigest);
+    const listed = postPublicationReviewsFor(library.libraryId, report.starId, report.reviewedDigest);
+    if (decided.length && !sameAsOrdinary && listed.length) {
+        const commissioned = listed.find((e) => commissionedRejectionOf({ ...decision, reportPath: e.reportPath }, { libraryId: library.libraryId, starId: report.starId }));
+        if (!commissioned) throw new Error('Report refused: not the commissioned post-publication review listed in RECORDED_POST_PUBLICATION_REVIEWS (decision or report sha256 differs)');
+        const already = entry.aiVerification.some((d) => d?.reportPath === commissioned.reportPath);
+        if (!already) {
+            const earlier = entry.aiVerification.filter((d) => d?.reviewedDigest === decision.reviewedDigest || d?.reportPath === commissioned.reportPath);
+            if (earlier.length !== 1 || earlier[0].decision !== 'approved' || earlier[0].reportPath !== aiReportPath(library.libraryId, report.starId, decision.reviewedDigest)) {
+                throw new Error('Report refused: a commissioned post-publication rejection needs exactly one earlier decision for its digest, an approval');
+            }
+        }
+        decision = { ...decision, reportPath: commissioned.reportPath };
+    }
     const context = { libraryId: library.libraryId, starId: report.starId, contentDigest: result.contentDigest, profiles: registries.profiles, reports: { [decision.reportPath]: text }, now };
     const problem = decisionProblem(decision, { ...context, requireApproval: false })
         ?? (decision.decision === 'approved' ? decisionProblem(decision, context) : null);
     if (problem) throw new Error(`Report refused: ${problem}`);
 
-    const ledger = parseStrictJson(inputs.aiLedger);
-    const entry = ledger.entries.find((e) => e.starId === report.starId);
     const target = path.join(root, decision.reportPath);
     const ledgerFile = path.join(root, library.paths.aiLedger);
     checkInside(root, path.dirname(target));
