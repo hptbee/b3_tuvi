@@ -1,0 +1,6370 @@
+{
+ "schema": "b3.v3-m3-menh-pp1-witness-inputs/1",
+ "evidenceClass": "ENGINE_DISCOVERED_ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+ "search": {
+  "grid": "years 1960-2019, months 1-12, days 3/10/17/24, hours 0-22 step 2, gender male then female; first COMPUTED chart meeting requiredFacts",
+  "scannedUntilLastFound": 7905
+ },
+ "witnesses": {
+  "P2M3:pha_quan:menh:04a": [
+   {
+    "id": "pos_male_cohost",
+    "cast": {
+     "year": 1960,
+     "month": 3,
+     "day": 17,
+     "hour": 16,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 2,
+      "day": 20,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Mùi",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Sửu",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "pos_female_cohost",
+    "cast": {
+     "year": 1960,
+     "month": 3,
+     "day": 17,
+     "hour": 16,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 2,
+      "day": 20,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "female",
+     "menh": {
+      "branch": "Mùi",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Sửu",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_van_khuc",
+    "cast": {
+     "year": 1960,
+     "month": 10,
+     "day": 24,
+     "hour": 18,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 9,
+      "day": 5,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_body_male",
+    "cast": {
+     "year": 1960,
+     "month": 7,
+     "day": 3,
+     "hour": 0,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 6,
+      "day": 10,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Mùi",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Sửu",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_female_kinh",
+    "cast": {
+     "year": 1963,
+     "month": 11,
+     "day": 24,
+     "hour": 20,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Quý Mão",
+      "month": 10,
+      "day": 9,
+      "leap": false
+     },
+     "birthStem": "Quý",
+     "yearBranch": "Mão",
+     "sex": "female",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_trine_14",
+    "cast": {
+     "year": 1960,
+     "month": 4,
+     "day": 3,
+     "hour": 14,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 3,
+      "day": 8,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos_cohost",
+    "cast": {
+     "day": 10,
+     "month": 5,
+     "year": 1969,
+     "hour": 6,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Dậu",
+      "month": 3,
+      "day": 24,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Dậu",
+     "sex": "female",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_nozone",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 26,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_absent",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 3,
+     "hour": 0,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 5,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "thien_phu"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "liem_trinh",
+       "that_sat"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   }
+  ],
+  "P2M3:pha_quan:menh:05": [
+   {
+    "id": "pos_male",
+    "cast": {
+     "year": 1963,
+     "month": 6,
+     "day": 24,
+     "hour": 12,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Quý Mão",
+      "month": 5,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Quý",
+     "yearBranch": "Mão",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "pos_female",
+    "cast": {
+     "year": 1963,
+     "month": 6,
+     "day": 24,
+     "hour": 12,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Quý Mão",
+      "month": 5,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Quý",
+     "yearBranch": "Mão",
+     "sex": "female",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_van_khuc",
+    "cast": {
+     "year": 1964,
+     "month": 8,
+     "day": 10,
+     "hour": 16,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Giáp Thìn",
+      "month": 7,
+      "day": 3,
+      "leap": false
+     },
+     "birthStem": "Giáp",
+     "yearBranch": "Thìn",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_body_male",
+    "cast": {
+     "year": 1963,
+     "month": 6,
+     "day": 24,
+     "hour": 12,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Quý Mão",
+      "month": 5,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Quý",
+     "yearBranch": "Mão",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos",
+    "cast": {
+     "day": 3,
+     "month": 6,
+     "year": 1964,
+     "hour": 22,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Giáp Thìn",
+      "month": 4,
+      "day": 23,
+      "leap": false
+     },
+     "birthStem": "Giáp",
+     "yearBranch": "Thìn",
+     "sex": "female",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_stem",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 26,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_seat",
+    "cast": {
+     "year": 1963,
+     "month": 2,
+     "day": 10,
+     "hour": 12,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Quý Mão",
+      "month": 1,
+      "day": 17,
+      "leap": false
+     },
+     "birthStem": "Quý",
+     "yearBranch": "Mão",
+     "sex": "male",
+     "menh": {
+      "branch": "Thân",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Dần",
+      "main": [
+       "thien_tuong",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   }
+  ],
+  "P2M3:pha_quan:menh:07": [
+   {
+    "id": "pos_opposite_male",
+    "cast": {
+     "year": 1966,
+     "month": 3,
+     "day": 10,
+     "hour": 22,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 2,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Thìn",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tuất",
+      "main": [
+       "thien_tuong",
+       "tu_vi"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "pos_same_female",
+    "cast": {
+     "year": 1966,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "female",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_same_male",
+    "cast": {
+     "year": 1966,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_van_khuc",
+    "cast": {
+     "year": 1966,
+     "month": 10,
+     "day": 17,
+     "hour": 18,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 9,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos_opposite",
+    "cast": {
+     "day": 17,
+     "month": 3,
+     "year": 2016,
+     "hour": 10,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Thân",
+      "month": 2,
+      "day": 9,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Thân",
+     "sex": "female",
+     "menh": {
+      "branch": "Tuất",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Thìn",
+      "main": [
+       "thien_tuong",
+       "tu_vi"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos_same",
+    "cast": {
+     "day": 3,
+     "month": 3,
+     "year": 1996,
+     "hour": 14,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Tí",
+      "month": 1,
+      "day": 14,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Mùi",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Sửu",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_stem",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 18,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Thìn",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tuất",
+      "main": [
+       "thien_tuong",
+       "tu_vi"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_seat",
+    "cast": {
+     "year": 1966,
+     "month": 2,
+     "day": 17,
+     "hour": 16,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 28,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   }
+  ],
+  "P2M3:pha_quan:menh:12": [
+   {
+    "id": "pos_female",
+    "cast": {
+     "year": 1966,
+     "month": 2,
+     "day": 17,
+     "hour": 16,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 28,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "female",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "pos_male",
+    "cast": {
+     "year": 1966,
+     "month": 2,
+     "day": 17,
+     "hour": 16,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 28,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_male_20",
+    "cast": {
+     "year": 1966,
+     "month": 11,
+     "day": 10,
+     "hour": 8,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 9,
+      "day": 28,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos",
+    "cast": {
+     "day": 17,
+     "month": 11,
+     "year": 2016,
+     "hour": 10,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Thân",
+      "month": 10,
+      "day": 18,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Thân",
+     "sex": "female",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_stem",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 26,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "liem_trinh",
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_seat",
+    "cast": {
+     "year": 1966,
+     "month": 1,
+     "day": 24,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Bính Ngọ",
+      "month": 1,
+      "day": 4,
+      "leap": false
+     },
+     "birthStem": "Bính",
+     "yearBranch": "Ngọ",
+     "sex": "male",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "pha_quan",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   }
+  ],
+  "P2M3:pha_quan:menh:14": [
+   {
+    "id": "pos_female",
+    "cast": {
+     "year": 1960,
+     "month": 4,
+     "day": 3,
+     "hour": 14,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 3,
+      "day": 8,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "female",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_male_giap",
+    "cast": {
+     "year": 1964,
+     "month": 4,
+     "day": 17,
+     "hour": 14,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Giáp Thìn",
+      "month": 3,
+      "day": 6,
+      "leap": false
+     },
+     "birthStem": "Giáp",
+     "yearBranch": "Thìn",
+     "sex": "male",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "pos_male_canh_binh",
+    "cast": {
+     "year": 1960,
+     "month": 4,
+     "day": 3,
+     "hour": 14,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 3,
+      "day": 8,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "former_pos",
+    "cast": {
+     "day": 24,
+     "month": 4,
+     "year": 2004,
+     "hour": 14,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Giáp Thân",
+      "month": 3,
+      "day": 6,
+      "leap": false
+     },
+     "birthStem": "Giáp",
+     "yearBranch": "Thân",
+     "sex": "female",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_stem",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 8,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Dậu",
+      "main": [
+       "liem_trinh",
+       "pha_quan"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mão",
+      "main": [
+       "thien_tuong"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "tu_vi": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_seat",
+    "cast": {
+     "year": 1960,
+     "month": 2,
+     "day": 3,
+     "hour": 0,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 1,
+      "day": 7,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "male",
+     "menh": {
+      "branch": "Dần",
+      "main": [
+       "pha_quan"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Thân",
+      "main": [
+       "thien_tuong",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   }
+  ],
+  "M3:menh:that_sat:19": [
+   {
+    "id": "pos_ty_ngo",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 2,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "thien_phu",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_temple_seat",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 6,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Tuất",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Thìn",
+      "main": [
+       "liem_trinh",
+       "thien_phu"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_loc_ton",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 14,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "thien_phu",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_07a",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 2,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "thien_phu",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_07b",
+    "cast": {
+     "year": 1962,
+     "month": 2,
+     "day": 10,
+     "hour": 16,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Nhâm Dần",
+      "month": 1,
+      "day": 6,
+      "leap": false
+     },
+     "birthStem": "Nhâm",
+     "yearBranch": "Dần",
+     "sex": "female",
+     "menh": {
+      "branch": "Ngọ",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tí",
+      "main": [
+       "thien_phu",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      }
+     }
+    }
+   },
+   {
+    "id": "contested_08a",
+    "cast": {
+     "year": 1960,
+     "month": 3,
+     "day": 17,
+     "hour": 22,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Canh Tí",
+      "month": 2,
+      "day": 20,
+      "leap": false
+     },
+     "birthStem": "Canh",
+     "yearBranch": "Tí",
+     "sex": "female",
+     "menh": {
+      "branch": "Thìn",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tuất",
+      "main": [
+       "liem_trinh",
+       "thien_phu"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "former_positive",
+    "cast": {
+     "year": 1978,
+     "month": 12,
+     "day": 28,
+     "hour": 16,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Mậu Ngọ",
+      "month": 11,
+      "day": 29,
+      "leap": false
+     },
+     "birthStem": "Mậu",
+     "yearBranch": "Ngọ",
+     "sex": "female",
+     "menh": {
+      "branch": "Thìn",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Tuất",
+      "main": [
+       "liem_trinh",
+       "thien_phu"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "huu_bat": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "van_xuong": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "unres_cohost",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 10,
+     "hour": 16,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 12,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Tị",
+      "main": [
+       "that_sat",
+       "tu_vi"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Hợi",
+      "main": [
+       "thien_phu"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "kinh_duong": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "phu_mau"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "menh"
+       ],
+       "inMenh": true,
+       "inZone": true
+      },
+      "van_khuc": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_male",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 17,
+     "hour": 2,
+     "gender": 1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 19,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "male",
+     "menh": {
+      "branch": "Tí",
+      "main": [
+       "that_sat"
+      ],
+      "isBodyPalace": false
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Ngọ",
+      "main": [
+       "thien_phu",
+       "vu_khuc"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "tat_ach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "liem_trinh": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "linh_tinh": {
+       "palaces": [
+        "huynh_de"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "ta_phu": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   },
+   {
+    "id": "neg_absent",
+    "cast": {
+     "year": 1960,
+     "month": 1,
+     "day": 3,
+     "hour": 0,
+     "gender": -1
+    },
+    "calendarCertainty": "COMPUTED",
+    "observed": {
+     "calendarCertainty": "COMPUTED",
+     "lunar": {
+      "year": "Kỷ Hợi",
+      "month": 12,
+      "day": 5,
+      "leap": false
+     },
+     "birthStem": "Kỷ",
+     "yearBranch": "Hợi",
+     "sex": "female",
+     "menh": {
+      "branch": "Sửu",
+      "main": [
+       "thien_phu"
+      ],
+      "isBodyPalace": true
+     },
+     "opposite": {
+      "functionId": "thien_di",
+      "branch": "Mùi",
+      "main": [
+       "liem_trinh",
+       "that_sat"
+      ]
+     },
+     "watched": {
+      "da_la": {
+       "palaces": [
+        "quan_loc"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "hoa_khoa": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_loc": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_quyen": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "hoa_tinh": {
+       "palaces": [
+        "tai_bach"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "huu_bat": {
+       "palaces": [
+        "phu_the"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "kinh_duong": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "liem_trinh": {
+       "palaces": [
+        "thien_di"
+       ],
+       "inMenh": false,
+       "inZone": true
+      },
+      "linh_tinh": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "loc_ton": {
+       "palaces": [
+        "no_boc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "ta_phu": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "tu_vi": {
+       "palaces": [
+        "phuc_duc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_khuc": {
+       "palaces": [
+        "dien_trach"
+       ],
+       "inMenh": false,
+       "inZone": false
+      },
+      "van_xuong": {
+       "palaces": [
+        "tu_tuc"
+       ],
+       "inMenh": false,
+       "inZone": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}
