@@ -41,14 +41,16 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged30 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(base.records.length,42);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);assert.equal(base.records.length,45);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,30))),'9f7164468d4b83a641ccd5e38e3efa2e7bf669c2f8409e7bd0ee2d14c8e54003');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_2)),read,SUPPORTING_LOC_RING_3)).records,base.records.slice(0,34));
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
  assert.deepEqual(packet.records.map(r=>r.starId),base.records.map(r=>r.starId));
+ assert.equal(JSON.parse(read(SUPPORTING_LOC_RING_2.path)).records.find(r=>r.starId==='tuong_quan').status.meaning,'SOURCE_LIMITED');
  for(const p of [base,packet]){
   assert.deepEqual(p.records.slice(30,34).map(r=>[r.starId,r.sourceDefinition.clause]),[['phi_liem','飛廉屬火主孤'],['hi_than','喜神屬火主喜氣'],['phuc_binh','伏兵屬火主口舌'],['benh_phu','病符主病']]);
-  for(const id of ['tuong_quan','quan_phu_1ee7'])assert.ok(!p.records.some(r=>r.starId===id));
+  assert.ok(!p.records.some(r=>r.starId==='quan_phu_1ee7'));
+  assert.equal(p.records.find(r=>r.starId==='tuong_quan').sourceEvidence.section,'3.67');
   assert.deepEqual(p.records.find(r=>r.starId==='benh_phu').attributes,{});
   assert.deepEqual(p.records.slice(30,34).map(r=>r.themes[0].polarity),['unfavourable','favourable','unfavourable','unfavourable']);
  }
@@ -102,5 +104,5 @@ test('real HTTP never leaks current private meanings, source paths or reviewer p
    if(star.publication==='released'){assert.equal(body.publication.state,'released');assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,star.publicContent);assert.deepEqual(body.provenance,star.provenance);}
    else{assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/主孤|chủ khẩu thiệt/);}}
   assert.deepEqual(bodies[1],bodies[0],'query toggles change nothing');}
- for(const target of ['/api/supporting-stars/tuong_quan','/api/supporting-stars/quan_phu_1ee7','/'+SUPPORTING_LOC_RING_2.path,'/.b3/ai-review/supporting/benh_phu.json'])assert.equal((await fetch(host+target)).status,404);
+ for(const target of ['/api/supporting-stars/quan_phu_1ee7','/'+SUPPORTING_LOC_RING_2.path,'/.b3/ai-review/supporting/benh_phu.json'])assert.equal((await fetch(host+target)).status,404);
 });

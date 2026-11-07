@@ -36,7 +36,13 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
     const committed = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/stars/supporting-star-release.v1.json'), 'utf8'));
     if (canonicalJson(committed) !== canonicalJson(artifact)) throw Error('STALE_SUPPORTING_RELEASE');
     const records = packet.records.map(record => {
-        const bundle = buildBundle('supporting', record.starId, {root});
+        // A record that needs the complete original context is never reviewable; if its registered base content is also not
+        // releasable (for example it still carries Han glosses), no review bundle can be built, and it is simply source-blocked.
+        let bundle;
+        try { bundle = buildBundle('supporting', record.starId, {root}); } catch (error) {
+            if (record.sourceEvidence?.fullOriginalReviewRequired !== true || !/not intact/.test(error.message)) throw error;
+            bundle = {citations: [], reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT', blockedByRecordIntegrity: true};
+        }
         const entry = ledger.entries.find(e => e.starId === record.starId);
         for (const key of ['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']) if (entry?.[key] !== record[key]) throw Error(`LEDGER_IDENTITY:${record.starId}:${key}`);
         if (getStarById(record.starId)?.displayName !== record.nameVi) throw Error(`CATALOG_IDENTITY:${record.starId}`);

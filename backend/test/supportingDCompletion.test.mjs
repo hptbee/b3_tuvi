@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
-import {SUPPORTING_D_COMPLETION as descriptor} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle,writeBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
@@ -55,9 +55,11 @@ function assertArtifactFollowsEvaluator(){
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
  return a;
 }
-const before=()=>{const p=structuredClone(canonical);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
+// Later appended registrations (individual successors) are removed to reconstruct the D-completion append point.
+const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources))delete throughD.sourceFiles[id];
+const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
 test('three additions preserve every previous full record, source, decision and release entry',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(canonical.records.length,42);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);assert.equal(canonical.records.length,45);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,39))),baseline.recordObjectsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);
@@ -66,7 +68,7 @@ test('three additions preserve every previous full record, source, decision and 
  const preArtifact=deriveSupportingStarRelease(preReviewInputs).artifact;
  assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,39))),baseline.artifactEntriesSha256);
  assert.ok(preArtifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),canonicalText);
+ assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(throughD,null,2)+'\n');
  // Current lifecycle: effective records differ only through committed revisions; every ledger decision is a committed
  // report; publication follows the evaluator. The three additions stay unreviewed, unrevised and withheld.
  assertOnlyCommittedRevisions();
@@ -95,7 +97,7 @@ test('exact source/content bundle bindings are valid, with no review or source/r
 });
 test('natal source, identities, adverse scope and both explicit OR branches remain unchanged',()=>{
  const old=JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json'));
- for(const r of packet.records.slice(39)){
+ for(const r of packet.records.slice(39,42)){
   const prior=old.records.find(p=>p.starId===r.starId);
   for(const field of ['overviewVi','favourableVi','unfavourableVi','conditionsVi','disputesVi'])assert.deepEqual(r.editorial[field],prior.editorial[field]);
   assert.deepEqual(r.conditions.map(({evidence,...c})=>c),prior.conditions);

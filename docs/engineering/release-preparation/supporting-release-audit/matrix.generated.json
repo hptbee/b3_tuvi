@@ -3,12 +3,12 @@
   "acceptedMain": "2d34343d8bc2f4cb7954f8009634609961495bda",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 42,
+  "canonical": 45,
   "released": 37,
   "classifications": {
     "RELEASED": 37,
     "REVISION_REQUIRED": 2,
-    "SOURCE_BLOCKED": 3
+    "SOURCE_BLOCKED": 6
   },
   "registeredReviewers": [
     {
@@ -5368,6 +5368,140 @@
         "path": ".b3/ai-review/supporting/thieu_am.json",
         "canonicalJsonSha256": "f130e5f3b56218bfb1bbfdb31b284d6ca55ec2285eb430a24fd234962c1dec5c",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_am"
+      },
+      "pr": null
+    },
+    {
+      "starId": "tuong_quan",
+      "recordId": "supporting-stars-v1.tuong_quan",
+      "sourceRevision": "c2ff7b8c46cc3d570c99d5604e5b3d48ddec12d7c99d438229f76b0b096a1ca5",
+      "editorialVersion": "supporting-individual-successors.1",
+      "contentDigest": "b382cd7ac2a630b57c7b1ec54d1c6c32ecfb2c05fbeb3bfd87856b9bbe4d1b08",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": false,
+        "citationCount": 0,
+        "spans": [],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "FAIL",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "RECORD_MALFORMED",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/tuong_quan.json",
+        "canonicalJsonSha256": "8ec63b69602ed5d0ef0d5201dd4fd324d3435caf4837f16a08d90724be039527",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star tuong_quan"
+      },
+      "pr": null
+    },
+    {
+      "starId": "dau_quan",
+      "recordId": "supporting-stars-v1.dau_quan",
+      "sourceRevision": "ff12edc701d61adce364ceb1586f9c1b2ac5b4d08f33ad291a32805e95b03bfe",
+      "editorialVersion": "supporting-individual-successors.1",
+      "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 4,
+        "spans": [
+          {
+            "key": "IS-DAU-0:1-1",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/dau_quan-anchors.txt",
+            "lfSha256": "aa7e086483628ca8a30ba6c2b2ddc5207840c5b2fb94061545fbffd0697ef1c5",
+            "checked": true
+          },
+          {
+            "key": "IS-DAU-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/dau_quan-anchors.txt",
+            "lfSha256": "0b7ccbb2591a2a61634dfc62641be075d337e71d46f7ccec28e5711360290859",
+            "checked": true
+          },
+          {
+            "key": "IS-DAU-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/dau_quan-anchors.txt",
+            "lfSha256": "5b30ccccbd9f38237da8de6c0622110401e66fd5fab40f66f1903cfa258f4d0c",
+            "checked": true
+          },
+          {
+            "key": "IS-DAU-3:4-4",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/dau_quan-anchors.txt",
+            "lfSha256": "7bf6eb029592c964c177f0187cc6dc94cd564347d91b487bb0126a1dcde95e91",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/dau_quan.json",
+        "canonicalJsonSha256": "ab06aade27fafa74ecf0ad86a0cd17e1b8cda0d4e7511869ec97687872f4991b",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star dau_quan"
+      },
+      "pr": null
+    },
+    {
+      "starId": "pha_toai",
+      "recordId": "supporting-stars-v1.pha_toai",
+      "sourceRevision": "de3284c1ffe8915835d474d45bbae9634e6c6a291d302cddd00d85fd5a1dbd9f",
+      "editorialVersion": "supporting-individual-successors.1",
+      "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "IS-PHA-0:1-1",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/pha_toai-anchors.txt",
+            "lfSha256": "8cb0ac52552903b5e46026d8a68c84e745b8f45b7875d5b5c1f25fdc34cea5e5",
+            "checked": true
+          },
+          {
+            "key": "IS-PHA-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/pha_toai-anchors.txt",
+            "lfSha256": "44daeec2de8e41d225712cea5b8bbb5d102d7768b00ea767978d2538e5e68901",
+            "checked": true
+          },
+          {
+            "key": "IS-PHA-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-individual-successors/evidence/pha_toai-anchors.txt",
+            "lfSha256": "e91f26c04ae902feb4349638f8054d4465d77fe968d87aeacdcbb19193f83a31",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/pha_toai.json",
+        "canonicalJsonSha256": "ee0bdd5944d59250c8f79b70171e9d68f60d3c6e17d6fa0e6768967af8aa93d1",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star pha_toai"
       },
       "pr": null
     }

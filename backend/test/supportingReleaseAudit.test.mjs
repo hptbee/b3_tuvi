@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditSupportingRelease, classifyReadiness} from '../../scripts/release/audit-supporting-release.mjs';
 import {deriveSupportingStarRelease, readSupportingInputs} from '../scripts/buildStarRelease.mjs';
+import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
+import {supportingReleaseContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 
 test('live canonical audit includes every record, exact handoff identity and actual independent gate outcomes', () => {
     const matrix = auditSupportingRelease();
@@ -17,7 +19,19 @@ test('live canonical audit includes every record, exact handoff identity and act
     assert.deepEqual(matrix.records.map(r => r.starId), packet.records.map(r => r.starId));
     assert.equal(matrix.released, evaluation.eligibleStarIds.length);
     assert.deepEqual(matrix.records.filter(r => r.release === 'released').map(r => r.starId), evaluation.eligibleStarIds);
-    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 561);
+    // Han-bearing effective public content is, by design, not releasable (RECORD_MALFORMED, integrity false) and has no
+    // review bundle. Such records may only be ones already flagged as needing full original context, and never released.
+    const hanBearing = new Set(packet.records.filter(p => supportingReleaseContentProblems(p.publicContent).length > 0).map(p => p.starId));
+    const fullContextIds = new Set(packet.records.filter(p => p.sourceEvidence?.fullOriginalReviewRequired === true).map(p => p.starId));
+    for (const id of hanBearing) assert.ok(fullContextIds.has(id), `${id}: Han-bearing record must be source-blocked`);
+    for (const id of evaluation.eligibleStarIds) assert.ok(!hanBearing.has(id), `${id}: released record must not carry Han`);
+    // Citation total derived independently from each record's actual review bundle (Han-bearing records have none).
+    let citationTotal = 0;
+    for (const p of packet.records) {
+        if (hanBearing.has(p.starId)) { assert.throws(() => buildBundle('supporting', p.starId, {}), /RECORD_MALFORMED/, p.starId); continue; }
+        citationTotal += buildBundle('supporting', p.starId, {}).citations.length;
+    }
+    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), citationTotal);
     for (const r of matrix.records) {
         const record = packet.records.find(p => p.starId === r.starId);
         const entry = ledger.entries.find(e => e.starId === r.starId);
@@ -27,8 +41,19 @@ test('live canonical audit includes every record, exact handoff identity and act
         assert.equal(r.editorialVersion, record.editorialVersion, r.starId);
         assert.match(r.handoff.canonicalJsonSha256, /^[a-f0-9]{64}$/);
         assert.ok(r.source.spans.every(c => c.checked));
-        assert.equal(r.source.integrity, true, r.starId);
-        assert.equal(r.regression, 'PASS', r.starId);
+        if (hanBearing.has(r.starId)) {
+            assert.deepEqual(result.reasons, ['RECORD_MALFORMED'], r.starId);
+            assert.equal(result.checks.integrity, false, r.starId);
+            assert.equal(result.eligible, false, r.starId);
+            assert.equal(r.source.integrity, false, r.starId);
+            assert.equal(r.source.citationCount, 0, r.starId);
+            assert.deepEqual(r.source.spans, [], r.starId);
+            assert.equal(r.release, 'withheld', r.starId);
+            assert.equal(r.classification, 'SOURCE_BLOCKED', r.starId);
+        } else {
+            assert.equal(r.source.integrity, true, r.starId);
+            assert.equal(r.regression, 'PASS', r.starId);
+        }
         // A record that requires full original source context cannot be handed to review (SOURCE_BLOCKED).
         const fullContextBlocked = record.sourceEvidence?.fullOriginalReviewRequired === true;
         assert.deepEqual(r.blockers, [...result.reasons, ...(fullContextBlocked ? ['BLOCKED_FULL_ORIGINAL_CONTEXT'] : [])], r.starId);

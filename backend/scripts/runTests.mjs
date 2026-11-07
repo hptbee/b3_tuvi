@@ -154,6 +154,8 @@ export const unitTests = [
     'test/supportingYKiepRegistration.test.mjs',
     'test/supportingVanTinhRegistration.test.mjs',
     'test/supportingDCompletion.test.mjs',
+    'test/supportingIndividualSuccessors.test.mjs',
+    'test/supportingSourceContext.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',

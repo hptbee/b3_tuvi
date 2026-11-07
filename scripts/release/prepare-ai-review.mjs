@@ -260,6 +260,67 @@ export function checkAncestors(target) {
     }
 }
 
+/** Optional private source completion, never a review, authentication or release grant.
+ * Only canonical parsed-section hashes select files; no caller-selected source path.
+ * Default bundle generation remains inspection-only when complete context is absent.
+ */
+export function withCompleteSourceContext(bundle, {root = REPO_ROOT} = {}) {
+    if (bundle.libraryId !== 'supporting-stars-v1' || bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') throw Error('SOURCE_CONTEXT_SELECTION');
+    const contexts = new Map();
+    const citations = bundle.citations.map(citation => {
+        const original = citation.sourceDefinition?.originalContext;
+        if (!original?.parsedSectionLfSha256) {
+            if (citation.sourceDefinition?.witnessKind?.startsWith('PARSED_PDF_TEXT_')) throw Error('SOURCE_CONTEXT_IDENTITY');
+            return citation; // Existing complete Qing/placement citations stay intact.
+        }
+        const digest = original.parsedSectionLfSha256;
+        if (!/^[a-f0-9]{64}$/.test(digest) || !Array.isArray(original.parserLinesInclusive)) throw Error('SOURCE_CONTEXT_IDENTITY');
+        const [start, end] = original.parserLinesInclusive;
+        if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end - start > 128) throw Error('SOURCE_CONTEXT_RANGE');
+        let context = contexts.get(digest);
+        if (!context) {
+            if (contexts.size >= 4) throw Error('SOURCE_CONTEXT_LIMIT');
+            const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, 'source-context');
+            checkAncestors(directory);
+            const target = path.join(directory, digest + '.txt');
+            let fd;
+            let text;
+            try {
+                const prior = fs.lstatSync(target);
+                if (!prior.isFile() || prior.isSymbolicLink() || prior.nlink !== 1 || prior.size > 65536) throw Error();
+                fd = fs.openSync(target, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+                const stat = fs.fstatSync(fd);
+                if (!stat.isFile() || stat.nlink !== 1 || stat.size > 65536) throw Error();
+                // Bounded reads also reject growth after fstat, before decoding or including any text.
+                const bytes = Buffer.alloc(65537);
+                let count = 0;
+                for (;;) {const n = fs.readSync(fd, bytes, count, bytes.length - count, null);count += n;if (!n || count === bytes.length) break;}
+                if (count > 65536) throw Error();
+                text = bytes.subarray(0, count).toString('utf8').replace(/\r\n/g, '\n');
+            } catch {throw Error('SOURCE_CONTEXT_UNAVAILABLE');}
+            finally {if (fd !== undefined) fs.closeSync(fd);}
+            if (sha256Hex(text) !== digest) throw Error('SOURCE_CONTEXT_HASH');
+            const lines = text.split('\n');
+            if (lines.length !== end - start + 1) throw Error('SOURCE_CONTEXT_RANGE');
+            context = {sha256: digest, url: original.url, section: original.section,
+                pdfPage1Based: original.pdfPage1Based, parserLinesInclusive: [start, end],
+                lines: lines.map((text, i) => ({line: start + i, text})),
+                verification: 'PARSED_TEXT_HASH_ONLY_NOT_AUTHENTICATION'};
+            contexts.set(digest, context);
+        } else if (JSON.stringify(context.parserLinesInclusive) !== JSON.stringify([start, end]) || context.url !== original.url || context.section !== original.section || context.pdfPage1Based !== original.pdfPage1Based) throw Error('SOURCE_CONTEXT_IDENTITY');
+        const bounds = original.clauseParserLinesInclusive;
+        if (!Array.isArray(bounds) || !Number.isInteger(bounds[0]) || !Number.isInteger(bounds[1]) || bounds[0] < start || bounds[1] > end || bounds[1] < bounds[0]) throw Error('SOURCE_CONTEXT_CLAUSE');
+        const clause = context.lines.slice(bounds[0] - start, bounds[1] - start + 1).map(l => l.text).join('\n');
+        if (sha256Hex(clause) !== original.parsedClauseLfSha256) throw Error('SOURCE_CONTEXT_CLAUSE');
+        const offset = original.anchorUtf8Offset, length = original.anchorUtf8Length, bytes = Buffer.from(clause);
+        if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(length) || length < 1 || offset + length > bytes.length || citation.lfSha256Matches !== true || !Array.isArray(citation.lines)
+            || bytes.subarray(offset, offset + length).toString('utf8') !== citation.lines.map(l => l.text).join('\n')) throw Error('SOURCE_CONTEXT_ANCHOR');
+        return {...citation, sourceContextSha256: digest};
+    });
+    if (!contexts.size) throw Error('SOURCE_CONTEXT_MISSING');
+    return {...bundle, citations, sourceContexts: [...contexts.values()], reviewInputReadiness: 'COMPLETE_PARSED_SOURCE_CONTEXT'};
+}
+
 /** Writes the bundle to <root>/.b3/ai-review/<library>/<starId>.json only; returns the repository-relative path. */
 export function writeBundle(root, libraryName, starId, bundle) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) throw new Error('Invalid review output entry');
@@ -281,9 +342,11 @@ function selection(args) {
     let libraryName = null;
     let starId = null;
     let dryRun = false;
+    let completeSourceContext = false;
     for (let i = 0; i < args.length; i += 1) {
         const flag = args[i];
         if(flag==='--dry-run'&&!dryRun){dryRun=true;continue;}
+        if(flag==='--complete-source-context'&&!completeSourceContext){completeSourceContext=true;continue;}
         if (!['--library', '--star'].includes(flag) || seen.has(flag) || i + 1 >= args.length) throw new Error(`Usage: prepare-ai-review.mjs --library ${LIBRARY_USAGE} --star <starId>`);
         seen.add(flag);
         if (flag === '--library') libraryName = args[++i]; else starId = args[++i];
@@ -291,13 +354,15 @@ function selection(args) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName ?? '') || typeof starId !== 'string' || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) {
         throw new Error(`Invalid selection: --library ${LIBRARY_USAGE} and a star (or contextual candidate) of that library`);
     }
-    return { libraryName, starId, dryRun };
+    return { libraryName, starId, dryRun, completeSourceContext };
 }
 
 export function runPrepare(args, { root = REPO_ROOT } = {}) {
-    const { libraryName, starId, dryRun } = selection(args);
-    if(dryRun){const b=buildBundle(libraryName,starId,{root});return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation,...(b.reviewInputReadiness ? {reviewInputReadiness:b.reviewInputReadiness} : {})};}
-    return writeBundle(root, libraryName, starId, buildBundle(libraryName, starId, { root }));
+    const { libraryName, starId, dryRun, completeSourceContext } = selection(args);
+    let bundle = buildBundle(libraryName, starId, {root});
+    if (completeSourceContext) bundle = withCompleteSourceContext(bundle, {root});
+    if(dryRun){const b=bundle;return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation,...(b.reviewInputReadiness ? {reviewInputReadiness:b.reviewInputReadiness} : {})};}
+    return writeBundle(root, libraryName, starId, bundle);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

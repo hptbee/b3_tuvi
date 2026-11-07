@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
-import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, supportingReleaseContentProblems } from '../src/knowledge/stars/supportingStarContent.js';
 import {
     AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, REVIEWER_MODEL_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
     readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
@@ -35,6 +35,23 @@ const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).r
 // No EFFECTIVE committed record (revisions applied) is regression-blocked. The frozen pre-revision C2 Thương draft keeps
 // its one blocked disclaimer (asserted against the canonical, unrevised packet below). No detector bypass.
 const committedRegression = () => [];
+/**
+ * Supporting records whose EFFECTIVE public content carries Han are, by design, not releasable: the release boundary
+ * evaluates them RECORD_MALFORMED (integrity false). Derived from the packet, never a literal list. Such a record must be
+ * one already flagged as needing full original context (source-blocked), so a releasable-class record can never silently
+ * be Han-bearing.
+ */
+const hanBearingIds = (packetText) => {
+    const records = JSON.parse(packetText).records;
+    const ids = new Set(records.filter((r) => supportingReleaseContentProblems(r.publicContent).length > 0).map((r) => r.starId));
+    for (const r of records) if (ids.has(r.starId)) assert.equal(r.sourceEvidence?.fullOriginalReviewRequired, true, `${r.starId}: Han-bearing record must be source-blocked`);
+    return ids;
+};
+const assertHanBlocked = (r) => {
+    assert.deepEqual(r.reasons, [REASONS.RECORD_MALFORMED], r.starId);
+    assert.equal(r.checks.integrity, false, r.starId);
+    assert.equal(r.checks.aiVerification, false, r.starId);
+};
 const THUONG_DISCLAIMER = 'không phải dự báo mất của, bệnh tật hay cái chết của người xem';
 /** The canonical supporting packet BEFORE per-record revisions (the base the committed revisions apply to). */
 const unrevisedSupportingPacket = () => composeSupportingPacket(readSupportingInputs().rawPacket, (p) => { try { return fs.readFileSync(path.join(REPO_ROOT, p), 'utf8'); } catch { return null; } });
@@ -123,8 +140,12 @@ test('committed state: the registered AI profiles, report-backed decisions only 
         assert.deepEqual(evaluation.fileReasons, []);
         assert.deepEqual(evaluation.eligibleStarIds, released);
         const entryOf = new Map(ledger.entries.map((e) => [e.starId, e]));
+        const han = library === SUP ? hanBearingIds(inputs.packet) : new Set();
+        for (const id of released) assert.ok(!han.has(id), `${id}: no released record is Han-bearing`);
         for (const r of evaluation.records) {
-            if (released.includes(r.starId)) {
+            if (han.has(r.starId)) {
+                assertHanBlocked(r);
+            } else if (released.includes(r.starId)) {
                 assert.equal(r.contentDigest, entryOf.get(r.starId).contentDigest, r.starId);
                 assert.equal(r.contentDigest, entryOf.get(r.starId).aiVerification.at(-1).reviewedDigest, r.starId);
                 if (library === MAIN) assert.equal(r.contentDigest, RELEASED_DIGEST);
@@ -144,7 +165,10 @@ test('committed state: the registered AI profiles, report-backed decisions only 
         const unapproved = library.evaluator.evaluate(stripped);
         assert.deepEqual(unapproved.fileReasons, []);
         assert.deepEqual(unapproved.eligibleStarIds, []);
-        for (const r of unapproved.records) assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(strippedEntries.get(r.starId))], r.starId);
+        for (const r of unapproved.records) {
+            if (han.has(r.starId)) assertHanBlocked(r);
+            else assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(strippedEntries.get(r.starId))], r.starId);
+        }
     }
 });
 
@@ -377,7 +401,9 @@ test('revision 3: one profile serves all three libraries; registration alone rel
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
         assert.equal(evaluation.records.length, count, label);
+        const han = label === 'supporting' ? hanBearingIds(texts.packet) : new Set();
         for (const r of evaluation.records) {
+            if (han.has(r.starId)) { assertHanBlocked(r); continue; }
             assert.deepEqual(r.reasons.slice(0,-1),committedRegression(r),r.starId);
             assert.ok([REASONS.AI_NO_DECISION,REASONS.AI_REJECTED].includes(r.reasons.at(-1)),r.starId);
         }

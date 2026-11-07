@@ -41,7 +41,7 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged26 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(base.records.length,42);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);assert.equal(base.records.length,45);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,base.records.slice(0,30));
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
@@ -102,5 +102,5 @@ test('real HTTP never leaks current private meanings, source paths or reviewer p
    if(star.publication==='released'){assert.equal(body.publication.state,'released');assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,star.publicContent);assert.deepEqual(body.provenance,star.provenance);}
    else{assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/博士|chủ quyền thế/);}}
   assert.deepEqual(bodies[1],bodies[0],'query toggles change nothing');}
- for(const target of ['/api/supporting-stars/tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(host+target)).status,404);
+ for(const target of ['/api/supporting-stars/annual_tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(host+target)).status,404);
 });
