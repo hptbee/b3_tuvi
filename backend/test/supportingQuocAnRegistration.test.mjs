@@ -35,7 +35,7 @@ function assertOnlyRevised(effective,raw){
 
 test('one additive canonical record preserves all frozen records and source definitions exactly',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);
- assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh','thien_tai','giai_than']);
+ assert.deepEqual(CANONICAL_SUPPORTING_STAR_IDS,[...SUPPORTING_STAR_IDS,'quoc_an','thien_thuong','thien_su','thien_tru','thien_tho','dai_hao','duong_phu','hoa_cai','thieu_duong','tue_pha','dieu_khach','thien_hinh','thien_dieu','thien_hy','bac_si','luc_si','thanh_long','tau_thu','phi_liem','hi_than','phuc_binh','benh_phu','thien_y','kiep_sat','van_tinh','thien_tai','giai_than','thai_tue','quan_phu_f9','thieu_am']);
  assert.deepEqual(rawPacket.records.slice(0,12),frozen.records);
  assert.equal(packet.records.length,rawPacket.records.length);packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));
  for(const [key,value] of Object.entries(frozen.sourceFiles))assert.deepEqual(packet.sourceFiles[key],value);

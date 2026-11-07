@@ -10,7 +10,8 @@ import {canonicalJson, sha256Hex} from '../../backend/src/knowledge/stars/starCo
 import {buildBundle, writeBundle} from './prepare-ai-review.mjs';
 
 export const MATRIX_PATH = 'docs/engineering/release-preparation/supporting-release-audit/matrix.generated.json';
-export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, supersededByRevision = false}) {
+export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, supersededByRevision = false, fullSourceContextAvailable = true}) {
+    if (!fullSourceContextAvailable) return 'SOURCE_BLOCKED';
     if (!result.checks.integrity || citations.some(c => c.unavailable || c.lfSha256Matches !== true)) return 'SOURCE_BLOCKED';
     if (!result.checks.regression) return 'REGRESSION_BLOCKED';
     if (result.eligible) return publication === 'released' ? 'RELEASED' : 'REVIEWED_RELEASE_ELIGIBLE';
@@ -49,8 +50,8 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
         const revisionBases = new Set(Object.values(inputs.revisions ?? {}).flatMap(text => (JSON.parse(text).revisions ?? []).filter(r => r.starId === record.starId).map(r => r.base.contentDigest)));
         const latestOlder = entry.aiVerification.at(-1);
         const supersededByRevision = decisions.length === 0 && latestOlder !== undefined && latestOlder.reviewedDigest !== record.contentDigest && revisionBases.has(latestOlder.reviewedDigest);
-        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision});
-        if (writeBundles) writeBundle(root, 'supporting', record.starId, bundle);
+        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision, fullSourceContextAvailable: bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT'});
+        if (writeBundles && bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') writeBundle(root, 'supporting', record.starId, bundle);
         return {
             starId: record.starId, recordId: record.recordId, sourceRevision: record.sourceRevision,
             editorialVersion: record.editorialVersion, contentDigest: record.contentDigest,
@@ -59,12 +60,22 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
                     checked: c.lfSha256Matches === true && !c.unavailable})),
                 fidelity: 'REQUIRES_INDEPENDENT_EDITORIAL_VERDICT', authentication: entry.sourceAuthentication.status, rights: entry.rights.status},
             regression: result.checks.regression ? 'PASS' : 'FAIL', review: decisions.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED',
-            currentDecisions: decisions, release: publication, blockers: result.reasons,
+            currentDecisions: decisions, release: publication, blockers: [...result.reasons, ...(bundle.reviewInputReadiness ? [bundle.reviewInputReadiness] : [])],
             handoff: {path: `.b3/ai-review/supporting/${record.starId}.json`, canonicalJsonSha256: sha256Hex(canonicalJson(bundle)),
                 command: `node scripts/release/prepare-ai-review.mjs --library supporting --star ${record.starId}`}, pr: null
         };
     });
     const ready = records.filter(r => r.classification === 'REVIEW_READY');
+    const batchCount = Math.ceil(ready.length / 5);
+    const batchSize = batchCount ? Math.floor(ready.length / batchCount) : 0;
+    const extra = batchCount ? ready.length % batchCount : 0;
+    let batchOffset = 0;
+    const batches = Array.from({length: batchCount}, (_, i) => {
+        const size = batchSize + (i < extra ? 1 : 0);
+        const batch = ready.slice(batchOffset, batchOffset + size).map(r => r.starId);
+        batchOffset += size;
+        return batch;
+    });
     return {schema: 'b3.supporting-release-readiness/1', acceptedMain: execFileSync('git', ['rev-parse', 'origin/main'], {cwd: root, encoding: 'utf8'}).trim(),
         policy: artifact.policy, catalogSupporting: listCatalogStars().filter(s => s.category === 'phu_tinh').length,
         canonical: records.length, released: records.filter(r => r.release === 'released').length,
@@ -72,7 +83,7 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
         registeredReviewers: [...registries.profiles].map(([profileId, profile]) => ({profileId, model: profile.model, tier: profile.tier,
             authorized: profile.authorized, roles: profile.roles})),
         reviewerAccess: {status: 'REVIEW_NOT_PERFORMED', reason: 'This tool only prepares handoffs and never invokes a reviewer. The session capability check and actual review results must be reported separately. GPT agents are not eligible substitutes.'},
-        batches: Array.from({length: Math.ceil(ready.length / 5)}, (_, i) => ready.slice(i * 5, i * 5 + 5).map(r => r.starId)), records};
+        batches, records};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -106,9 +106,9 @@ async function assertServed(url,id,query,withheldPattern){
 test('C2 registration preserves exact source-ready identities, source revisions and digests',()=>{
  assert.equal(inputs.revisionProblem,null);
  assert.deepEqual(canonical.records.slice(0,12),JSON.parse(read(basePath)).records);
- assert.equal(canonical.records.length,39);assert.equal(packet.records.length,39);
+ assert.equal(canonical.records.length,42);assert.equal(packet.records.length,42);
  assert.deepEqual(canonical.records.slice(13,15),addition.records);
- assert.equal(new Set(packet.records.map(r=>r.starId)).size,39);
+ assert.equal(new Set(packet.records.map(r=>r.starId)).size,42);
  // Pre-revision registration pin; any later wording change must go through a committed revision.
  assert.equal(canonical.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
  assertOnlyCommittedRevisions();

@@ -43,7 +43,7 @@ function assertArtifactByEvaluator(){
 // Registration is checked on the pre-revision records; revisions are checked separately against them.
 const before=()=>{const p=structuredClone(rawPacket);p.records=p.records.slice(0,34);for(const id of Object.keys(SUPPORTING_Y_KIEP.sources))delete p.sourceFiles[id];return p;};
 test('two complete individual entries append after unchanged34 records; no Han/alias or medical claim is invented',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);assert.equal(rawPacket.records.length,39);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(rawPacket.records.length,42);
  assert.equal(sha256Hex(canonicalJson(rawPacket.records.slice(0,34))),'137cf629d94874232cb56a0187bd7711376b3a743e5e9bdb590604f962ca8243');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_Y_KIEP)).records,rawPacket.records.slice(0,36));
  packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));

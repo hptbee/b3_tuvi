@@ -211,7 +211,7 @@ export function evaluateGate(gate, decisions, contentDigest, reviewers, { now } 
  */
 export function createReleaseEvaluator(profile) {
     const ok = isObject(profile) && typeof profile.libraryId === 'string' && VERSION.test(profile.libraryId) && typeof profile.packetSchema === 'string'
-        && Array.isArray(profile.starIds) && profile.starIds.length > 0 && profile.starIds.every((id) => typeof id === 'string' && /^[a-z_]{1,32}$/.test(id))
+        && Array.isArray(profile.starIds) && profile.starIds.length > 0 && profile.starIds.every((id) => typeof id === 'string' && /^[a-z_][a-z0-9_]{0,31}$/.test(id))
         && new Set(profile.starIds).size === profile.starIds.length
         && typeof profile.buildPublicContent === 'function' && typeof profile.publicContentProblems === 'function';
     if (!ok) throw new TypeError('createReleaseEvaluator: invalid library profile');

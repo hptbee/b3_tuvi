@@ -41,7 +41,7 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged26 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);assert.equal(base.records.length,39);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(base.records.length,42);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,base.records.slice(0,30));
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId);

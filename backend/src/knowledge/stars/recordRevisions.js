@@ -108,7 +108,7 @@ function revisionsOf(source, libraryId) {
 /** Shape problems of one revision (reason or null), before it is matched against the record. */
 function revisionShape(rev) {
     if (!exactKeys(rev, REVISION_KEYS)) return R.REVISION_MALFORMED;
-    const ok = typeof rev.starId === 'string' && typeof rev.revisionId === 'string' && new RegExp(`^${rev.starId.replace(/[^a-z_]/g, '')}\\.r[1-9]\\d{0,2}$`).test(rev.revisionId)
+    const ok = typeof rev.starId === 'string' && /^[a-z_][a-z0-9_]{0,31}$/.test(rev.starId) && typeof rev.revisionId === 'string' && new RegExp(`^${rev.starId}\\.r[1-9]\\d{0,2}$`).test(rev.revisionId)
         && exactKeys(rev.base, REVISION_BASE_KEYS) && typeof rev.base.recordId === 'string' && DIGEST.test(rev.base.contentDigest ?? '') && DIGEST.test(rev.base.sourceRevision ?? '')
         && typeof rev.base.editorialVersion === 'string' && typeof rev.editorialVersion === 'string'
         && exactKeys(rev.motivatedBy, ['reportPath', 'reviewedDigest', 'decision']) && typeof rev.motivatedBy.reportPath === 'string'

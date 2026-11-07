@@ -107,7 +107,7 @@ const before=()=>{const p=structuredClone(canonical);p.records=p.records.slice(0
 const canonicalRecord=canonical.records.find(r=>r.starId==='dai_hao');
 
 test('only the source-ready individual natal Đại Hao record is registered, preserving original adverse prose',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);assert.equal(canonical.records.length,39);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(canonical.records.length,42);
  // Registered (pre-revision) record: exactly the original source-ready prose.
  assert.equal(canonicalRecord.recordId,'supporting-stars-v1.dai_hao');assert.equal(canonicalRecord.nameHan,'大耗');assert.deepEqual(canonicalRecord.aliases,[]);
  assert.deepEqual(canonicalRecord.editorial,original.editorial);assert.deepEqual(canonicalRecord.themes,original.themes);assert.deepEqual(canonicalRecord.conditions,[]);

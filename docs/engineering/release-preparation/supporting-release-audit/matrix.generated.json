@@ -3,11 +3,12 @@
   "acceptedMain": "a6c7862c5255593658cf968b4e9355d678efae1e",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 39,
+  "canonical": 42,
   "released": 37,
   "classifications": {
     "RELEASED": 37,
-    "REVISION_REQUIRED": 2
+    "REVISION_REQUIRED": 2,
+    "SOURCE_BLOCKED": 3
   },
   "registeredReviewers": [
     {
@@ -5196,6 +5197,177 @@
         "path": ".b3/ai-review/supporting/giai_than.json",
         "canonicalJsonSha256": "350d18ed486ac89539684b91b6ab10ee02eb4b9385d688eaf7c384e346f45890",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thai_tue",
+      "recordId": "supporting-stars-v1.thai_tue",
+      "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "D4-TUE-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "dc516d56bc7778bd697255f1e83091e839e5cb2a59f96d8fce59d8b0af7482cb",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "91061d17cddf73094c6c8b1977ea999ae0dc92635a0773576aca733ac4bc4881",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-3:4-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "19ab08c3b0817e9aa2f1db76340db0da68a82b3e89a9002d834cfdfdeab5173b",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-4:5-5",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "54bd56ed15a8177e12fc5c2bcbcd72d7486995deaae3e680768e63cee690afa2",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-5:6-6",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "e7d198c32782481084e85659150853e14515072f5245da44d921cabf5aa8b0cc",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-6:7-7",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "4dd338240debf0c6c6cf3c2994c1bf597565891fad8988bc1e794b8b5cb47032",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thai_tue.json",
+        "canonicalJsonSha256": "9ee5a2923d307f31c648502b3416f5af5998ee44bed7735c89e42e0f34afca98",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue"
+      },
+      "pr": null
+    },
+    {
+      "starId": "quan_phu_f9",
+      "recordId": "supporting-stars-v1.quan_phu_f9",
+      "sourceRevision": "8d2b6e23ab8090edb151bfda6ec4498057f5d95678b7488e4cd4faea60257cb6",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "D4-PHU-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "f99b20cdd288dc3e4f092023d3a373232028abdd966b6bbb86e9ce5ecbce4bd2",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "52206400ccf18a3977f6878e8bbb3d043bf85d1697ce8dfa4a5ebd1c5f427e50",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-3:4-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "7442699b1a167a8c4e8d6b948c73aad2db14e5bb6b836f58a11875eca3e793f9",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-4:5-5",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "3a3db8435823245ee434f04968f98addb33ad4a07e00d72ceb450b4fcbf21fdc",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-5:6-6",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "bddb4de7d4e26585cf7984b63043767c46bd5701a9413f443d727312d48add4a",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-6:7-7",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "5bd2278e8013083cf9413529b99923fdf4d3073eefea32e991934d2f5d9d2019",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/quan_phu_f9.json",
+        "canonicalJsonSha256": "f31e05d7e4e50bb190b976b2316c21ff14b53e7985373a01decc6c533a952e34",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star quan_phu_f9"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thieu_am",
+      "recordId": "supporting-stars-v1.thieu_am",
+      "sourceRevision": "3f386c0aee08e282a3b02dbffe9f285d94586b4ad9cace327af4fcc1d245e83f",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 1,
+        "spans": [
+          {
+            "key": "D4-AM-1:2-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thieu_am-anchors.txt",
+            "lfSha256": "5f65a0d8f10145c71c7889fd85133f2c65e3bf4fe2293ba163c48823e9233acf",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thieu_am.json",
+        "canonicalJsonSha256": "f130e5f3b56218bfb1bbfdb31b284d6ca55ec2285eb430a24fd234962c1dec5c",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_am"
       },
       "pr": null
     }

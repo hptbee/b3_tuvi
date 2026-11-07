@@ -17,7 +17,7 @@ test('live canonical audit includes every record, exact handoff identity and act
     assert.deepEqual(matrix.records.map(r => r.starId), packet.records.map(r => r.starId));
     assert.equal(matrix.released, evaluation.eligibleStarIds.length);
     assert.deepEqual(matrix.records.filter(r => r.release === 'released').map(r => r.starId), evaluation.eligibleStarIds);
-    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 548);
+    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 561);
     for (const r of matrix.records) {
         const record = packet.records.find(p => p.starId === r.starId);
         const entry = ledger.entries.find(e => e.starId === r.starId);
@@ -29,13 +29,15 @@ test('live canonical audit includes every record, exact handoff identity and act
         assert.ok(r.source.spans.every(c => c.checked));
         assert.equal(r.source.integrity, true, r.starId);
         assert.equal(r.regression, 'PASS', r.starId);
-        assert.deepEqual(r.blockers, result.reasons, r.starId);
+        // A record that requires full original source context cannot be handed to review (SOURCE_BLOCKED).
+        const fullContextBlocked = record.sourceEvidence?.fullOriginalReviewRequired === true;
+        assert.deepEqual(r.blockers, [...result.reasons, ...(fullContextBlocked ? ['BLOCKED_FULL_ORIGINAL_CONTEXT'] : [])], r.starId);
         assert.deepEqual(r.currentDecisions, current, r.starId);
         assert.equal(r.review, current.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED', r.starId);
         assert.equal(r.release, artifact.stars.find(s => s.starId === r.starId).publication, r.starId);
         // Released iff the evaluator finds the record eligible; otherwise a validated rejection of the current digest
         // requires a revision, and anything else (no decision on the current digest) is ready for review.
-        const expected = result.eligible ? 'RELEASED' : current.at(-1)?.decision === 'rejected' ? 'REVISION_REQUIRED' : 'REVIEW_READY';
+        const expected = fullContextBlocked ? 'SOURCE_BLOCKED' : result.eligible ? 'RELEASED' : current.at(-1)?.decision === 'rejected' ? 'REVISION_REQUIRED' : 'REVIEW_READY';
         assert.equal(r.classification, expected, r.starId);
         assert.equal(r.release, result.eligible ? 'released' : 'withheld', r.starId);
         assert.deepEqual(r.source.authentication, 'UNRESOLVED', r.starId);

@@ -90,7 +90,7 @@ async function assertServed(url,id,query,withheldPattern){
 
 const before=()=>{const p=structuredClone(canonical);p.records=p.records.slice(0,20);for(const id of Object.keys(SUPPORTING_COHORT_D.sources))delete p.sourceFiles[id];return p;};
 test('three canonical D records preserve every previous full record, source semantics and current content',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,39);assert.equal(canonical.records.length,39);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);assert.equal(canonical.records.length,42);
  // Engineering checkpoint from unchanged 18-record baseline at main2118c710 (pre-revision canonical records); not an astrological golden.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,18))),'98576f6e8574a68f3678e4bc1d60ccbdf3833fdeaf233d8a66313d0d4abc2fd4');
  for(const id of ids){const r=canonical.records.find(r=>r.starId===id),p=source.records.find(r=>r.starId===id);assert.equal(r.recordId,'supporting-stars-v1.'+id);assert.deepEqual(r.editorial,p.editorial);assert.deepEqual(r.conditions,p.conditions);assert.deepEqual(r.themes,p.themes);assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);assert.equal(r.conditions[0].kind.startsWith('SOURCE_PROSE_ONLY'),true);
@@ -98,7 +98,7 @@ test('three canonical D records preserve every previous full record, source sema
   const e=packet.records.find(r=>r.starId===id);assert.deepEqual(e.conditions,p.conditions);assert.deepEqual(e.themes.map(t=>[t.key,t.polarity,t.conditional]),p.themes.map(t=>[t.key,t.polarity,t.conditional]));}
  assert.deepEqual(JSON.parse(appendPreparedCohortD(before(),read)).records,canonical.records.slice(0,23));
  assertOnlyCommittedRevisions();
- for(const id of ['thai_tue','quan_phu_f9','thieu_am','tu_phu','truc_phu','long_duc','phuc_duc'])assert.ok(!packet.records.some(r=>r.starId===id));
+ for(const id of ['tu_phu','truc_phu','long_duc','phuc_duc'])assert.ok(!packet.records.some(r=>r.starId===id));
 });
 test('changed/forged/missing cohort is refused before source reads, with no dynamic research loading',()=>{
  for(const mutation of [()=>null,s=>s+' ',s=>s.replace('thieu_duong','thai_duong'),s=>s.replace('unfavourable','favourable'),s=>s.replace('NOT_REGISTERED','RELEASED')]){
@@ -134,5 +134,5 @@ test('canonical source loader rejects a new capture reached through a symlink',{
 test('real canonical API serves exactly the release artifact; query/alias/private-source requests do not disclose drafts',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
  for(const id of ids){const plain=await assertServed(base,id,'',/ngang ngược|Nhật sáng|khinh người/);assert.deepEqual(await assertServed(base,id,'?approved=1&includeDraft=true',/ngang ngược|Nhật sáng|khinh người/),plain);}
- for(const target of ['/api/supporting-stars/thai_tue','/api/supporting-stars/quan_phu','/.b3/ai-review/supporting/thieu_duong.json','/'+SUPPORTING_COHORT_D.sources.D_THIEU_DUONG])assert.equal((await fetch(base+target)).status,404);
+ for(const target of ['/api/supporting-stars/quan_phu','/.b3/ai-review/supporting/thieu_duong.json','/'+SUPPORTING_COHORT_D.sources.D_THIEU_DUONG])assert.equal((await fetch(base+target)).status,404);
 });

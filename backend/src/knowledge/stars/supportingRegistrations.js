@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -177,4 +177,33 @@ export const SUPPORTING_COHORT_A_SOURCES = Object.freeze({
 });
 
 export const SUPPORTING_COHORT_A = Object.freeze({path:SUPPORTING_COHORT_A_PATH,sha256:SUPPORTING_COHORT_A_SHA256,ids:Object.freeze(['thien_tai','giai_than']),recordPrefix:'proposal.cohort-a.',sources:SUPPORTING_COHORT_A_SOURCES});
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES)])]);
+export const SUPPORTING_D_COMPLETION = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/registration.json",
+  "sha256": "bfb47432f263f0b5c7bbfb3b273a900b594a37292970d36649d247612cc68c39",
+  "ids": [
+    "thai_tue",
+    "quan_phu_f9",
+    "thieu_am"
+  ],
+  "recordPrefix": "proposal.supporting-d-completion.",
+  "sources": {
+    "D4-TUE-0": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-1": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-2": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-3": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-4": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-5": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-TUE-6": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+    "D4-PHU-0": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-1": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-2": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-3": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-4": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-5": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-PHU-6": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+    "D4-AM-0": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thieu_am-anchors.txt",
+    "D4-AM-1": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thieu_am-anchors.txt",
+    "D4-NATAL-RING": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt"
+  }
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources)])]);
