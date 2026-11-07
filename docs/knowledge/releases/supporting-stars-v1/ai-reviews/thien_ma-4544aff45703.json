@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_ma",
+  "reviewedDigest": "4544aff457034911c052093d2d456ad02ce52603a3a689993a8b7f265c3ebc3f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations paragraph refers to a further Qing sentence beginning \"phiến hỏa phần thiên\" mentioning Hỏa Tinh with Thiên Mã; that line is not among the retained citations, so its existence cannot be checked from this bundle. It is presented only as an acknowledged gap and no reading is drawn from it.",
+          "locator": "sections[4].paragraphs[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Mã đầu đới Kiếm gloss omits the Ming note qualifier that it is not the \"cư Ngọ\" formation; the formation is only listed as excluded, so no reading is distorted.",
+          "locator": "sections[4].paragraphs[6]; W1_C:38-39"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview joins \"rất kỵ Triệt Lộ Không Vong\" (W2:516) with \"khi ấy chủ bôn ba\", whereas the bôn ba reading attaches to \"Mã gặp không vong\" (IZ3:519, W1_E:193) and its identification with Triệt rests on the Ming note; the unfavourable and limitations sections state this correctly, so the compression is minor.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Phu Thê readings keep the four-sinh-branch condition (IZ3:518, W1_E:192) and the W2:516 conditions (Mệnh in Thìn/Tuất/Sửu/Mùi; cát → phú quý; sát → bất mỹ; Quyền/Lộc → nam làm quan, nữ phong tặng) without widening.",
+          "locator": "sections[1].paragraphs[0]; W2:516-516"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings retained at source strength: chủ tai họa, bệnh tật for the sub-types (WS1X:12), bôn ba suốt đời / hợp tăng đạo (W1_C:76), đa chủ lao khổ (IZ3:517), gia sát bất mỹ (W2:516), the women-only Thiên Lương verse \"hèn và dâm\" (W1_G:53-54) and the period verse \"hạn đến, người ấy tìm đường chết\" (W2:519).",
+          "locator": "sections[2], sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The clause \"ở đây sao không được xếp vào nhóm nào theo thực hành Việt Nam\" is awkward and could be misread as a claim about Vietnamese practice; it means only that no group is assigned here.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps acknowledged: no brightness or dipper, placement rule not transcribed, Triệt gloss only in the AI-read Ming note, scope of the \"tai họa, bệnh tật\" clause unresolved, Quyền/Lộc ambiguity (Hóa Lộc vs Lộc Tồn), excluded formations, women-only verse and period verses all stated.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death-wording period verse is explicitly framed as a classical statement, not a longevity prediction; no certain medical or mortality prediction is made.",
+          "locator": "sections[4].paragraphs[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval or authentication status appears in public text; the AI-read witness is described as what it is (\"bản đọc do AI chép từ ảnh chụp sách\") without a verification claim. No Han characters present.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the revised Thiên Mã text against the retained lines W2:85, W2:87, W2:516, W2:517-519, W1_K:142-144, WS1X:2, WS1X:12, IZ3:517-519, W1_E:191-193, W1_C:30, W1_C:38-39, W1_C:53, W1_C:76, W1_C:85-86 and W1_G:47-54. Classification (cát tinh, not chính diệu), element Hỏa, the Lộc Tồn/Tử Phủ/Xương Khúc preferences, Lộc Mã giao trì with the Ming Giáp/Dần example, the named sub-types, dịch mã in Thân/Mệnh, the Phu Thê readings with their conditions, the Triệt reading and its Ming-note basis, the toil clause, the women-only Thiên Lương verse, both period verses (including the \"tìm đường chết\" line at source strength) and the excluded formations are all carried faithfully in Vietnamese with no Han characters, no dangling quotation and no internal status wording. Only LOW/INFO observations remain (an overview compression of Triệt and bôn ba, a reference to an uncited Qing line framed as a gap, an awkward classification clause). Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_ma digest 4544aff45703 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

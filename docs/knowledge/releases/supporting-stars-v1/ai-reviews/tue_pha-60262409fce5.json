@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tue_pha",
+  "reviewedDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Hỏa (line 1), 'Ngang ngược, phá tán' (line 2) and the Mệnh/Thân dental clause 'răng xấu, hay đau' (line 3) are all supported by D_TUE_PHA:1-3; nothing invented.",
+          "locator": "sections[0-3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The dental reading is kept conditional on Tuế Phá tọa thủ at cung Mệnh, Thân as stated in line 3, not generalised to a general meaning, and Thân is not conflated with a functional palace.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable readings (ngang ngược, phá tán; răng xấu, hay đau) are kept at source strength; the favourable section correctly states none is given.",
+          "locator": "sections[1-3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text exposes engineering jargon unintelligible to readers: 'Chưa quy dấu phẩy thành AND/OR' (English operators), 'sao natal', 'từ màu giao diện'. The phrase 'tại vị trí Mệnh, Thân được nêu' is also awkward. Revise to plain Vietnamese, e.g. 'Nguồn ghi khi Tuế Phá tọa thủ cung Mệnh, Thân thì răng xấu, hay đau; câu chữ không nói rõ cần cả hai cung hay một trong hai.'",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0-1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Mệnh/Thân connective ambiguity is acknowledged, though only via the AND/OR jargon noted above.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text self-describes review state: 'quyền và editorial review còn chưa hoàn tất.' The editorial-review clause is false/stale once the record is released after AI verification.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal rights and review status (OD-REL-03/04): 'Bản chép số hóa chưa được xác thực lịch sử hoặc đối chiếu ảnh trong lần thu này; quyền và editorial review còn chưa hoàn tất.' Rights/review status must not appear publicly, and the authentication sentence duplicates the platform's canonical disclosure while exposing internal capture-session detail ('trong lần thu này'). Revision: delete this paragraph.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against Tân Biên D_TUE_PHA:1-3 (§3.62). Content is source-faithful: element Hỏa, the unconditional 'ngang ngược, phá tán' reading, and the Mệnh/Thân 'răng xấu, hay đau' clause kept conditional, non-diagnostic and with polarity intact. Rejected because the limitations section publicly states rights, editorial-review and authentication/capture status ('quyền và editorial review còn chưa hoàn tất'), which is prohibited and becomes stale on release, and because public paragraphs contain engineering jargon (AND/OR, natal, màu giao diện). A revision should delete the status paragraph and rewrite those sentences in plain Vietnamese without changing meaning.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle tue_pha digest 60262409fce5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

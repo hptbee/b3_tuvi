@@ -1,0 +1,84 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_cai",
+  "reviewedDigest": "96a6ed2fd4cb6c03a8ced34309ab402e38af6461a57c95579dc218d82e12fb9c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:03:17Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Element Kim (C_HOA:1), the favourable core (đẹp đẽ, uy nghi, phú quý, quyền thế, lợi cầu công danh; C_HOA:2-3) and the conditional adverse clause (gặp Mộc, Riêu hội hợp: tính dâm đãng; C_HOA:4) are all supported. 'Bên ngoài có vẻ uy nghi' is rendered 'phong thái uy nghi', losing the 'outward' qualifier slightly.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The disputes and limitations paragraphs describe source text that is not retained in the bundle (the Mệnh clause with the printed token «Tấn», and the Hổ/Long/Phượng clauses at parser lines 1365-1366 and 1368). These are genuine source-limitation statements with locators (section 3.44, PDF page 45) and are not used as readings, so they are acceptable, but they cannot be verified from retained lines; retaining those lines as citations would make them checkable.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse reading is bound exactly to 'gặp Mộc, Riêu hội hợp'; the content honestly states the comma leaves unresolved whether both or either is required and that the hội hợp scope is unspecified, and does not turn it into an intrinsic trait. No sex, palace or brightness condition is invented."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable and conditional unfavourable readings keep source strength; 'tính dâm đãng' is kept without euphemism. The excluded Mệnh and Hổ/Long/Phượng clauses are disclosed as not included rather than silently dropped."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chữ này không được tự sửa thành «Tấu»' is editorial-process wording that a reader cannot interpret (it does not say why Tấu would be a candidate). A clearer phrasing would be that the token is uncertain and is left as printed.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single-edition basis, element not claimed as consensus, missing Han name, the uncertain token and the unincluded formation clauses are all acknowledged neutrally."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Tân Biên is correct; no rights, review/approval or authentication status appears in public text."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph against C_HOA lines 1-4 (element Kim; outward dignity, wealth, power, career benefit; 'gặp Mộc, Riêu hội hợp: có tính dâm đãng'). Meanings and the single adverse condition are faithful, the ambiguous comma connective is disclosed rather than resolved, and no conditions are invented. The disputes/limitations paragraphs describe unretained neighbouring source lines (the «Tấn» token, Hổ/Long/Phượng clauses); they are genuine source limitations with locators and are not used as readings, so they are noted LOW. No rights or review status in public text. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle hoa_cai digest 96a6ed2fd4cb from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Sixth per-record editorial revisions of canonical supporting-star records (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions). Wording only, chained to REVISIONS-1.json; claims, polarity, gaps and status are never patched; only locators already cited may be used. Append-only: frozen once on main. A revision is content, never a review decision: each revised record has a new contentDigest and stays withheld until reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "kinh_duong.r6",
+      "starId": "kinh_duong",
+      "base": {
+        "recordId": "supporting-stars-v1.kinh_duong",
+        "contentDigest": "e7a0760b723b53d1b0afb966a1320b955c9d3ada5e66ad334ccebe383f4f234e",
+        "sourceRevision": "c0025f36dcac023fad2ca74132f9244344d84ce301b1edac31ec56c38a107da1",
+        "editorialVersion": "supporting-stars-v1.editorial.2+kinh_duong.r1+kinh_duong.r2"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+kinh_duong.r1+kinh_duong.r2+kinh_duong.r6",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-e7a0760b723b.json",
+        "reviewedDigest": "e7a0760b723b53d1b0afb966a1320b955c9d3ada5e66ad334ccebe383f4f234e",
+        "decision": "rejected"
+      },
+      "patch": {
+        "favourableVi": "Sách cổ chép rằng khi Kình Dương nhập Miếu thì cương quyết, quả đoán, có mưu lược táo bạo, đem lại quyền hành và chức vị, giàu sang, danh tiếng vang xa. Lời chú kèm câu “Kình Dương nhập Miếu phú quý thanh dương” đặt điều kiện có cát tinh: theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, thì chỉ khi có cát tinh đi cùng mới luận như vậy; bản đời Thanh chép lời chú này khác một chữ: chỗ bản Minh viết “phương” (mới) thì bản Thanh viết “vạn”. Sách cũng ghi người có sao này lập công danh một cách ngang ngược bằng sức mạnh, và có thể đoạt quyền người quân tử; câu này mang hai mặt nên ở đây không xếp hẳn vào điều cát. Ngoài ra, Kình Dương được xem là lợi cho người sinh ở phương tây bắc (một bản chép ghi phương bắc) và người tuổi tứ mộ.",
+        "unfavourableVi": "Theo sách cổ, Kình Dương là tai ương trong số mệnh và hung thần ở mọi cung. Sách mô tả người có sao này hành xử thô bạo, cứng cỏi, hung hăng hiếu đấu, liều lĩnh tàn nhẫn, đa mưu và gian xảo; tính cô độc, coi người thân như người dưng, lấy oán báo ân. Về thân thể, sách ghi thân vượng nhưng hình thể thô, phá tướng (diện mạo bị hủy hoại); ở Mão, Dậu là cung hãm thì gây họa, dấy tai ương, chủ thương tàn, mang tật, hỏng một mắt; một bản chép khác ghi ở Mão, Dậu thì gây họa, hình khắc rất nặng. Ở Tí, Ngọ, Mão, Dậu thì nếu không yểu chiết cũng gặp hình thương, trong đó Ngọ nặng nhất, rồi đến Mão, sau là Tí và Dậu. Đây là quan niệm của sách cổ, không phải lời tiên đoán; lời chú kèm câu ấy cũng dặn có nhiều cát tinh thì không luận như vậy.",
+        "conditionsVi": [
+          "Các điều kiện sau là những nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về năm sinh và cung: sách cổ cho là lợi cho người sinh phương tây bắc (một bản chép ghi phương bắc) và người tuổi Thìn, Tuất, Sửu, Mùi. Mệnh ở bốn cung tứ mộ, nơi sao nhập Miếu, thì hợp; người các tuổi ấy thành cách giàu có, có chức vị. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Sách chép Kình Dương, Đà La thủ cung Tật Ách thì mắt mờ, mù lòa; câu chép không nói rõ phải có cả hai sao hay chỉ một sao cũng đủ.",
+          "Về sao đi cùng: gặp Thái Dương hoặc Thái Âm thì sách chép nam khắc vợ, nữ khắc chồng. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi kín và vết lang, vết sẹo trên thân. Theo sách ghi, Kình Dương cùng Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ đồng cung ở đất hãm thì mang bệnh kín, hoặc mặt, tay chân bị thương tàn, lại không được chết yên lành (bất thiện chung), một đời chuốc nhiều hình họa, tức tai họa hình ngục; nếu không thì làm tăng, đạo sĩ. Bị Hỏa Tinh, một sao Kỵ, Địa Kiếp, Địa Không xung phá thì tàn tật, rời bỏ tổ nghiệp quê nhà, hình khắc lục thân; chữ Kỵ trong câu này có thể chỉ Hóa Kỵ hoặc Đà La (sao hóa khí là Kỵ), sách không nói rõ. Một lời chú đời Minh, chỉ có bản đọc của AI, cho rằng cách Tử Vi cư Ngọ (tuổi Giáp, Đinh, Kỷ đến công khanh) mà gặp Kình Dương thì chỉ còn bình thường.",
+          "Về Tứ sát hội họp: Kình cùng Hỏa Tinh đồng cung, một dòng chép là quyền uy áp chúng, lời chú bản đời Thanh ghi người Thìn, Tuất tốt nhất, Sửu, Mùi thứ đến, tức chỉ người sinh năm ấy; bản đời Minh không có chữ “nhân” (người), nên không rõ là tuổi sinh hay vị trí cung; dòng khác lại cho Kình gặp Hỏa là hạ cách. Kình, Đà, Hỏa, Linh thủ Thân, Mệnh thì lưng gù, còng; câu chép không nói rõ cần đủ bốn sao hay chỉ một trong số đó. Tứ sát gặp cát tinh thì chủ giàu; gặp hung tinh thì là điều kỵ, thành xấu."
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở bốn điểm. Thứ nhất, về hành: bảng sao ghi hành Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Thứ hai, nhãn loại sao: phần lớn các đoạn gọi là phù tinh, một đoạn gọi là trợ tinh; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Thứ ba, về Kình gặp Hỏa: một câu cho là quyền uy áp chúng, câu khác cho là hạ cách. Thứ tư, về độ sáng: bảng đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Tí, Ngọ, Mão, Dậu; bảng đời Minh, hiện chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, Vượng ở Tí, Thân, Dậu, Hợi, hãm ở Mão, Tị, Ngọ. Như vậy theo bảng đời Minh thì Tí và Dậu không phải đất hãm, trong khi câu về Tí, Ngọ, Mão, Dậu (nếu không yểu chiết cũng hình thương) có mặt ở cả bản đời Thanh lẫn bản đời Minh; vì thế chỗ vênh này có ngay trong bản đời Minh, không chỉ giữa hai đời. Các điểm này chưa được phân xử.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về thương tàn, bệnh tật, yểu chiết hay không được chết yên lành là quan niệm của sách cổ, không phải chẩn đoán hay tiên đoán.",
+          "Có một mệnh đề gắn với can năm sinh mà hai bản chép ghi khác nhau cả về can lẫn nội dung, nên chưa được đưa vào phần trên. Theo một bản chép, người sinh Lục Giáp, Lục Canh tất có hung họa, dù phú quý cũng không lâu và cũng không được chết yên lành (bất thiện chung), nếu là người cửu lưu, làm nghề thủ công thì vất vả. Bản kia ghi người Lục Giáp, Lục Mậu, kèm chữ Dần, Thân, có sao thủ mệnh thì cô đơn, không giữ được tổ nghiệp, sống dưới hai họ, sống bằng nghề khéo tay. Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Bảng độ sáng đời Minh chỉ có ở dạng bản chép do AI đọc.",
+          "Tên Lục sát không xuất hiện trong các bản chép được dẫn; một số câu dùng tên tắt có thể chỉ hai sao khác nhau nên không được đưa vào.",
+          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Kình Dương nhập Miếu thì quyền quý, ở đất hãm thì hại chồng, khắc con, cô độc, hình khắc, phá tướng (diện mạo bị hủy hoại), dâm đãng. Bản khác ghi nữ nhập Miếu thêm cát tinh là thượng cách, bị sát tinh, hao tinh xung phá thì phần nhiều chủ hình khắc, là hạ cách. Bài ca về Kình Dương trong mệnh nữ ghi gặp Hỏa Tinh, Thiên Cơ, Cự Môn, sao Kỵ thì tất tầm thường, tam phương lại có hung sát hội về thì nếu không yểu cũng phải lênh đênh sóng gió. Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Sách cũng có bài ca riêng cho lá số nam và nhiều câu luận về đại hạn, tiểu hạn, lưu niên, gồm cả câu tốt (phúc thọ dài, giàu có, tài quan hiển đạt) lẫn câu rất xấu (yểu tuyệt, bệnh nặng, khắc con, hình vợ, mất ruộng vườn, tai thương); các câu dành riêng cho lá số nam và các câu về hạn này không được trình bày ở đây."
+        ],
+        "themeLabelsVi": {
+          "coarse_violent_nature": "Thô bạo, hung hăng hiếu đấu, gian xảo",
+          "authority_when_bright": "Nhập Miếu chủ quyền quý",
+          "disfigurement_injury": "Phá tướng, thương tàn, tàn tật"
+        }
+      },
+      "citationsUsed": [
+        "W2:453-453",
+        "WS1X:32-32",
+        "IZ3:471-471",
+        "W1_E:132-132",
+        "W1_E:126-126",
+        "IZ3:468-468",
+        "W1_E:127-127",
+        "W2:460-461"
+      ],
+      "rationale": [
+        {
+          "finding": "W2 L453 Liêm/Hỏa/Cự/Kỵ clause: 'lại không có kết cục tốt' softens bất thiện chung (HIGH)",
+          "change": "Now 'lại không được chết yên lành (bất thiện chung)', in a sentence opened with 'Theo sách ghi'. Source W2 L453."
+        },
+        {
+          "finding": "Maiming term rendered only 'thương tích' (HIGH)",
+          "change": "Now 'mặt, tay chân bị thương tàn' per W2 L453 (thương tàn)."
+        },
+        {
+          "finding": "'nhiều hình phạt' drops the calamity element of hình họa (HIGH)",
+          "change": "Now 'một đời chuốc nhiều hình họa, tức tai họa hình ngục' per W2 L453."
+        },
+        {
+          "finding": "Same clause dropped the đồng cung condition (other defect found)",
+          "change": "Added 'đồng cung ở đất hãm' per W2 L453 (hãm địa đồng cung)."
+        },
+        {
+          "finding": "General clause 'diện mạo có tì vết' softens phá tướng (MEDIUM)",
+          "change": "Now 'thân vượng nhưng hình thể thô, phá tướng (diện mạo bị hủy hoại)'; women clause given the same gloss; theme label changed to 'Phá tướng, thương tàn, tàn tật'. W2 L453."
+        },
+        {
+          "finding": "Mão/Dậu sentence merged two witnesses and softened thương tàn đới tật (other defect found)",
+          "change": "Split: W2 L453 'gây họa, dấy tai ương, chủ thương tàn, mang tật, hỏng một mắt'; WS1X L32 'gây họa, hình khắc rất nặng'."
+        },
+        {
+          "finding": "'hình khắc phối ngẫu' for Nhật/Nguyệt dropped the sex distinction (other defect found)",
+          "change": "Now 'nam khắc vợ, nữ khắc chồng' per W2 L453."
+        },
+        {
+          "finding": "'nốt ruồi, dấu kín' imprecise for ám chí ban ngân (other defect found)",
+          "change": "Now 'nốt ruồi kín và vết lang, vết sẹo trên thân' per W2 L453."
+        },
+        {
+          "finding": "'hiếu đấu' mild for hiếu dũng đấu ngoan (LOW)",
+          "change": "Now 'hung hăng hiếu đấu, liều lĩnh tàn nhẫn'; theme label updated. W2 L453."
+        },
+        {
+          "finding": "Stem-variant limitation described as only a stem variant of one calamity clause (LOW)",
+          "change": "Limitation now describes both versions in words at full adverse strength (WS1X L32: Lục Giáp/Lục Canh, tất có hung họa, phú quý không lâu, không được chết yên lành, cửu lưu thủ công vất vả; W2 L453: Lục Giáp/Lục Mậu with Dần/Thân, cô đơn, không giữ tổ nghiệp, hai họ, sống bằng nghề khéo tay); still excluded from the main sections and framed as the book's words."
+        },
+        {
+          "finding": "Dispute implied fallen-palace statements follow the Qing notation only, but the Tý/Ngọ/Mão/Dậu verse is also in the Ming witness (LOW)",
+          "change": "Dispute now says the verse is present in both Qing and Ming copies, so the conflict exists within the Ming copy as well. IZ3 L471, W1_E L132, W1_E L126."
+        },
+        {
+          "finding": "Label 'Nhập Miếu có cát tinh, quyền uy' narrows the theme (LOW)",
+          "change": "Label now 'Nhập Miếu chủ quyền quý' (W2 L453, WS1X L32); the cát tinh condition remains in prose tied to the note (IZ3 L468, W1_E L127)."
+        },
+        {
+          "finding": "'một nhận định mang hai mặt chứ không hẳn là cát' is an editorial gloss (LOW)",
+          "change": "Reworded as the page's own classification ('ở đây không xếp hẳn vào điều cát'); restored 'ngang ngược' (hoành lập công danh) and 'đoạt quyền' per W2 L453."
+        },
+        {
+          "finding": "Women verse 'tất thường dung' rendered 'thì tầm thường' (consistency)",
+          "change": "Now 'tất tầm thường' per W2 L461."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    }
+  ]
+}

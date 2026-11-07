@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "80f6d4d1ddc478a1a4d3006dc821cef4b0ca475069c1701f946c3bcb5972bb8d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:46:51Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The statement that Lộc Tồn belongs to the eighteen-star group 'theo thứ tự bảng' rests on the table order, which is not itself among the retained lines; only the closing sentence (W2:85, W1_K:142-143) is retained. The wording already flags that the sentence does not name each star, so this is acceptable.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Gặp Hóa Lộc thành song Lộc' identifies 雙祿 as Lộc Tồn plus Hóa Lộc; IZ3:512 / W1_E:184 only say 雙祿 brings lifelong wealth. The identification is conventional and the same-palace question is correctly left open.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions checked against source: 單守命身 (miser), 逢諸殺 (leaves ancestry, takes other parents), 空劫火鈴沖照 (low pattern), 陷地減福, 命宮官祿田宅為福, 守於財宅, 子午位遷移身命 (ambiguity stated), 敗絕地 rescue (Ming AI-only, unreadable token noted), 祿逢沖破 with the Ming note's 忌 / 身命官 / 三合 scope, and IZ3:476 單守祿存無吉星同垣. None is widened or invented.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are carried at source strength: 'tứ chi tất bị thương tàn' (W2:682), 'hạn đổ, năm ấy vào mộ' (W2:447), 'vợ chồng chia lìa, mãi không hòa hợp' (W2:442), 庶出/螟蛉 and 孤刑 (W2:627), 截路空亡孤單 (W2:594), 破父財 and 刑傷 (W2:840). Favourable women's and men's verse lines are also kept.",
+          "locator": "sections[5].paragraphs[4-6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The favourable period line IZ3:130 (going to 寅申巳亥子午 and meeting 祿存 among auspicious stars: wealth flourishes, additions to the household) is cited only for classification and is not rendered. Omitting a favourable period line does not hide an adverse reading.",
+          "locator": "IZ3:130-130"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'nên có con dòng thứ hoặc một con nuôi' for 宜庶出一螟蛉之子 and 'giữa chừng không tự lập được gia kế' for 中不自成家計 are defensible readings of terse lines; 'vợ nên ít tuổi, xứng đôi' for 並頭 is a plausible gloss.",
+          "locator": "sections[5].paragraphs[6]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Excluded formation lines (明祿暗祿 IZ3:511, 雙祿守命 IZ3:514, 祿逢兩殺 W1_C:52, 兩重華蓋 W1_C:55, 天祿朝垣 W1_G:105-107) are neither presented nor mentioned as existing. Formation meanings are a deferred scope and the core adverse conditions (Không/Kiếp/Hỏa/Linh xung, sát tinh, xung phá) are carried, so this is not a polarity loss; a later revision could add one sentence noting that formation verses exist.",
+          "locator": "claims.excludedScopes (formation)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The brightness conflict (十二宮中皆入廟 note vs 陷地減福 and the women's verse 入命陷宮) is shown neutrally; the 方/亦, 重返/重逢 and 吉也成凶/吉處藏凶 variants are described accurately in Vietnamese words after removal of Han characters, with no dangling sentence.",
+          "locator": "sections[4], sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, longevity, marriage and kin statements are attributed to the old book and each verse/palace block ends with a non-prediction disclaimer; no certain medical, mortality or fertility prediction is made. No stale release/review statement appears.",
+          "locator": "sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text contains no Han/CJK character, no rights or review/approval status, and no source-authentication claim. Qing (IZ3/W2) vs Ming AI-transcribed (W1) attributions match the citation families; describing a witness as 'bản chép của AI' describes what it is, not its verification status.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the six public sections and the facts block against the retained lines W2:68, W2:85, W2:436-447, W2:571-840 (eleven palace entries), IZ3:130, IZ3:476, IZ3:508-515, W1_E:180-187, W1_E:138-139, W1_C:75, W1_C:89-90, W1_K:122/142-143. Element Thổ, Bắc đẩu, 司爵貴壽, character traits, 諸宮降福消災, 起家富貴, the miser/ancestry/low-pattern/陷地 conditions, the 方/亦 and 重返/重逢 variants, the Tý-Ngọ ambiguity, the Ming 敗絕 rescue note, the women's and men's verses, the four period verses (including 'hạn đổ, năm ấy vào mộ') and all eleven palace entries are rendered faithfully at source polarity and strength, with non-prediction framing. No CJK, rights, review-status or authentication text appears. Only LOW observations (unrendered favourable IZ3:130 period line, unmentioned excluded formation lines, conventional 雙祿 identification). Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle loc_ton digest 80f6d4d1ddc4 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

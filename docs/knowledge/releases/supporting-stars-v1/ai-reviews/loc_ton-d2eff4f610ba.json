@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "d2eff4f610ba1874da3c0e1595e6abf70b35a75a8f9cb5809b9c466d6632314a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:59:53Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "IZ3:515 / W1_E:187 also say 起家富貴 (rises to found the family's wealth and rank); the favourable section renders only 厚重多衣祿 and 諸宮降福. Minor favourable omission.",
+          "locator": "IZ3:515-515; sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ming note W1_C:89-90 has an uncertain token ([丁?]) immediately before 祿存化祿扶持; the text paraphrases the clause without saying that one token is unreadable. The paraphrase is the natural reading, but the uncertainty could be named.",
+          "locator": "W1_C:89-90; sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked and kept: 單守命身 for the miser reading, 逢諸殺 for leaving the ancestral home, 空劫火鈴沖照 for 下局, 陷地減福, palaces 命/官祿/田宅 and 財宅, 在命 with Hóa Lộc and Khoa/Quyền, the co-host list 紫府相同梁日月及武曲同宮, the Ming note's 身命官 or 三合 with 忌 as the breaker, and 單守祿存無吉星同垣 within the 羊陀夾忌 note. The Tý/Ngọ line's two readings are left open rather than resolved. Sex-conditioned verses (W2:437-442, 女命…, 女人嫁夫…) are scoped out and not generalised.",
+          "locator": "sections[2]-sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'tốt nhất khi đồng cung với...' slightly strengthens 為妙 (excellent, especially fine).",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are kept at source strength: miser 'nô lệ canh giữ tiền bạc' (看財之奴), 棄祖重拜父母, 下局 with 巧藝多精, 陷地減福, 吉也成兇 when 沖破, and 亦有災殃 when alone without auspicious stars.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview refers readers to 'phần dị bản', but the section is titled 'Khác biệt nguồn'.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The brightness dispute cites 'một bài ca trong cùng sách' for a 陷 Lộc in the Mệnh; that verse (W2:440-442) is the women's-chart verse, which the record otherwise scopes out. Using it as evidence that a 陷 Lộc exists is fair, but its sex scope could be named.",
+          "locator": "W2:442-442; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The single bundle dispute (十二宮中皆入廟 note vs 陷地減福) is shown neutrally and the note is correctly described as a verse note rather than a brightness table; gaps on placement table, 雙祿 same-palace requirement and the withdrawn 天祿 alias are acknowledged.",
+          "locator": "sections[4]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The sentence 'chưa được người đối chiếu với ảnh gốc' (see provenance finding) is a process state that becomes false once the Ming notes are collated; it is true today, so it is recorded here only as LOW, but it must be removed with the provenance fix.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text states source-authentication/collation status written by the authors: 'Một số lời chú đời Minh chỉ có bản đọc do AI chép lại, chưa được người đối chiếu với ảnh gốc'. Under OD-REL-03/04 the authentication disclosure is the platform's single canonical sentence ('...bản chép nguồn chưa được đối chiếu với bản khắc gốc.'), appended exactly once; authors must not write authentication or verification state. This clause duplicates that disclosure in substance and describes a verification process state. A source-faithful revision keeps the genuine witness limitation ('chỉ có bản đọc do AI chép lại', as the Hữu Bật and Tả Phù records do) and deletes 'chưa được người đối chiếu với ảnh gốc'.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the six public sections and the fact labels against W2:68, W2:85, W2:436, W2:442, W1_K:122 and 142-143, IZ3:130, 476, 508-515, W1_E:138-139 and 180-187, W1_C:75 and 89-90, including each condition (單守命身, 逢諸殺, 空劫火鈴沖照, 陷地, the palace lists, the 同宮 co-host list, the Ming 忌 breaker in 身命官/三合, the 羊陀夾忌 note, the two possible readings of the Tý/Ngọ line) and the sex-conditioned verses, which are scoped out rather than generalised. Meaning, conditions and polarity are faithful, and the brightness disagreement is presented neutrally. The record is rejected on one provenance point: the Giới hạn section states, in the authors' words, that the Ming notes have not been checked by a person against the original image, which is source-authentication/verification status reserved to the platform's canonical disclosure. Deleting that clause (keeping 'chỉ có bản đọc do AI chép lại') would resolve the FAIL; the LOW observations are optional.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle loc_ton digest d2eff4f610ba from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

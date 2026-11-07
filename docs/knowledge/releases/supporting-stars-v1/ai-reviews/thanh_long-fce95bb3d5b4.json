@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thanh_long",
+  "reviewedDigest": "fce95bb3d5b4538b392bcd32d2ea02f16ce010d7640958918a1867b30dc79b5a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All meaning statements (thuộc Mộc, chủ hỷ khí) match Q-thanh_long:102 exactly; the Thủy variant matches MING-AI-THANH-LONG:155, which also reads chủ hỷ khí, so the theme itself is not disputed. Nothing beyond the single line is asserted.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source states no palace, sex, brightness or co-star condition and none is invented; Tân Biên 8.4 is used only for placement order.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable hỷ khí kept at source strength; the unfavourable section correctly states no adverse reading is in this line without implying the star is purely favourable.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"chủ hỷ khí, khí vui mừng\" is a doubled gloss; accurate but slightly redundant.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Mộc/Thủy element dispute is stated twice (disputes section and limitations[2]); neutral and accurate, only repetitive. The Ming witness is described by what it is (single-pass AI copy, claimed Ming), with no verification-status wording.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"bảng thuộc tính\" describes the context of line 102 in the derived juan-2 file; the bundle shows only the single line, so the table framing is accepted as a description of the witness rather than independently verified here.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, release or authentication-status wording in public text; no Han characters; attribution to the Toàn Thư copy and Tân Biên 8.4 correct."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block against Q-thanh_long:102 (Thanh Long thuộc Mộc chủ hỷ khí), MING-AI-THANH-LONG:155 (same line reading Thủy) and LR1-BAC:1-12 (Tân Biên 8.4 ring order). Element, theme and the Mộc/Thủy dispute are faithful and neutrally attributed; facts mark the element disputed; no conditions, temporal or combination meanings are invented; no CJK and no rights/review/status wording. Only LOW redundancy notes. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thanh_long digest fce95bb3d5b4 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

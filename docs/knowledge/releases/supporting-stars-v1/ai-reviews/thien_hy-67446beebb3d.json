@@ -1,0 +1,103 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hy",
+  "reviewedDigest": "67446beebb3d8cf13abc8e64215d7d0ff0b81cfb8e10eebce2ea21a659af0a1f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:07:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source line reads 'Vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng'. The public text has 'nét hoà nhã và chuyện đáng mừng', which drops 'vui vẻ' and weakens 'nhiều sự may mắn'. A faithful paraphrase would keep cheerfulness and the bringing of much welcome good fortune. The element Thủy is supported by line 1.",
+          "locator": "sections[1].paragraphs[0]; t1-hy-joy.txt:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text correctly states that the short retained entry has no unfavourable reading. It does not borrow adverse readings from other stars.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Several paragraphs are internal engineering notes, not reader-facing Vietnamese. One is 'Thiên Hỷ là sao riêng; không phải tên mới của Hình và không nhận thay toàn bộ nghĩa Đào–Hồng'. Another is 'Bản nháp chỉ lấy mệnh đề chung được lưu. Các chủ đề khác chưa đưa vào nghĩa này'. A third is 'Theo phần Tân Biên được lưu'. A public reader cannot interpret 'tên mới của Hình', 'bản nháp' or 'được lưu'. The overview gives no description of the star. Revision: give a plain overview (Thiên Hỷ, hành Thủy, per the cited Tân Biên entry, means cheerfulness, gentleness and welcome good fortune) and drop the internal identity/draft notes.",
+          "locator": "sections[0].paragraphs[0]; sections[3].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The text acknowledges that only one short favourable clause is available and refuses to extrapolate to marriage, children or success. Those are appropriate gap statements, and they should be kept in plain reader-facing wording.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'Chưa có registered editorial review; nội dung chưa được phép công bố.' self-describes review and release state. It becomes false and stale the moment the record is released. Revision: remove it.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The overview's identity assertions are not supported by the cited lines (t1-hy-joy.txt L1-2): that Thiên Hỷ is not a new name of Hình and does not take over the Đào–Hồng meanings. They are internal cross-star identity decisions presented as content.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The public text states rights and authentication status: 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED.' Rights and authentication status are internal and must never appear in public text (OD-REL-03/04). The platform appends the canonical source disclosure itself. Revision: remove the sentence.",
+          "locator": "sections[5].paragraphs[3]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The public text states review/approval status: 'Chưa có registered editorial review; nội dung chưa được phép công bố.' Revision: remove the sentence.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Bản PDF làm việc chưa được xác thực là nguyên bản; hash PDF cũ chưa kiểm lại trong đợt này.' is internal authentication and process status ('working PDF', 'old hash not rechecked in this batch'), not a specific limitation of the source text. Revision: remove it, because the platform disclosure covers authentication.",
+          "locator": "sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The cited source is a bounded Vietnamese Tân Biên text (family VN_TAN_BIEN), not a classical Chinese witness. The platform's fixed disclosure 'Diễn giải theo sách cổ Tử Vi' may misdescribe a modern Vietnamese compilation. The owner may want to check that at the platform level. It is not a content defect.",
+          "locator": "citations[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked the single retained source (t1-hy-joy.txt L1-2: 'Thiên Hỷ (Thủy)' / 'Vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng') against every public paragraph and fact. The element Thủy and the one favourable theme are supported, and the absence of an unfavourable reading is stated honestly without borrowing from other stars. The record is rejected. The limitations section publishes rights and authentication status ('Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED') and a review/release-state sentence ('Chưa có registered editorial review; nội dung chưa được phép công bố') that would be false once released. It also includes internal process notes about a working PDF and an unchecked hash. The overview and conditions paragraphs are internal identity and draft notes ('không phải tên mới của Hình', 'Bản nháp'), not reader-facing content. A source-faithful revision would keep the one-clause meaning with fuller paraphrase (cheerful, gentle, bringing much welcome good fortune) and attribute it to the Tân Biên entry. It would keep the genuine single-clause limitation and the no-extrapolation caveat, and remove all rights, authentication, review and draft-state text.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hy digest 67446beebb3d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

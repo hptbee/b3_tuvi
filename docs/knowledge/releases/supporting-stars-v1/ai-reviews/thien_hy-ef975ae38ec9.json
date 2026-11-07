@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hy",
+  "reviewedDigest": "ef975ae38ec9a1e592d32c3ad82d0375bcf36da111745e1016f52895dbc65c60",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:27:20Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thủy (line 1) and the meaning 'vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng' (line 2) are rendered exactly; the reused phrase is one short line, not copying at length. Claims about further favourable topics (tình duyên, công danh, sinh nở) and absence of an adverse clause match the observation note t1-observations.txt line 6.",
+          "locator": "t1-hy-joy.txt:1-2; sections[0..1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No condition invented; the conditions paragraph correctly limits the 'no condition' observation to the retained line and does not generalise it to the whole entry.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity kept at source strength; the absence of an adverse clause is supported by the retained line and by the observation note ('No adverse clause found in this bounded entry'); no adverse reading of other stars is imported. Limitations paragraph avoids amplifying the unretained favourable topics into guarantees.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Phrasing 'phần được giữ lại' and 'ghi chép khảo sát mục sách' is slightly internal-sounding; acceptable as a description of the source limitation but could be smoothed (e.g. 'đoạn trích', 'theo ghi nhận về mục sách').",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Overview and favourable paragraphs repeat the same sentence almost verbatim; redundancy only.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The genuine gap (only the first bullet retained; courtship, career and childbirth topics observed but not retained) is stated honestly and matches the observation note. No dispute exists in the bundle.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain fertility, marriage or success prediction; the text explicitly disclaims guarantees about marriage, children or success. No release/review status claimed.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Attribution to 'sách Tân Biên' matches the citation family VN_TAN_BIEN; the observation note derives from a PDF of the same book family (§3.37), which is consistent but not independently verified by this review. No rights, authentication or review status appears in the public text.",
+          "locator": "sections[0].paragraphs[0]; t1-observations.txt:2,6"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block of the current digest ef975ae38ec9 against the retained source lines t1-hy-joy.txt:1-2 ('Thiên Hỷ (Thủy)' / 'Vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng') and verified the stated source gap against the observation note t1-observations.txt lines 1-8 (line 6: further favourable courtship/career/childbirth topics observed but not retained; no adverse clause in the bounded entry). Element and meaning are faithful; no condition, adverse reading or school dispute is invented; the unretained favourable topics are acknowledged without being presented or amplified, and no marriage/fertility/success guarantee is made. No rights, authentication or review/release status appears in public text. Only LOW wording observations remain; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hy digest ef975ae38ec9 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

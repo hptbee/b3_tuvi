@@ -8,12 +8,13 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STAR_IDS, PROVENANCE_NOTE_VI, buildPublicContent, contentDigestOf } from '../src/knowledge/stars/starContent.js';
-import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, supportingReleaseContentProblems } from '../src/knowledge/stars/supportingStarContent.js';
 import {
     AI_RUBRIC_VERSION, DIMENSIONS, REASONS, RECORDED_DELEGATIONS, RELEASE_POLICY, REVIEWER_MODEL_POLICY, aiReportPath, readAiReviewers, registrationProblem, decisionFromReport, decisionProblem, isOwnerAt, mainAiReleaseEvaluator, readReport,
     readerAddressedTriple, regressionReasons, releasePredictionFindings, reportSha256Of, stripDiacritics, statusProblem, supportingAiReleaseEvaluator, supportingServedTexts, mainServedTexts, textRegressionReasons
 } from '../src/knowledge/stars/aiReleasePolicy.js';
-import { LIBRARIES, aiLedgerDrift, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
+import { LIBRARIES, REPO_ROOT, aiLedgerDrift, deriveRelease, readInputs, readReports, readSupportingInputs, serialize, symlinkedInputs } from '../scripts/buildStarRelease.mjs';
+import { composeSupportingPacket } from '../src/knowledge/stars/supportingAdditions.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -31,9 +32,67 @@ const STAR = 'da_la';
 const resultFor = (evaluation, starId) => evaluation.records.find((r) => r.starId === starId);
 const evalSup = (options = {}, texts = {}) => supportingAiReleaseEvaluator.evaluate({ ...aiFixtureTexts(SUP, PACKET, options), ...texts });
 const reasonsOf = (options, texts) => resultFor(evalSup(options, texts), STAR).reasons;
-// The frozen, unapproved C2 Thương draft has one known blocked disclaimer. No detector bypass.
-const committedRegression = r => r.starId === 'thien_thuong' ? [REASONS.REGRESSION_PREDICTION] : [];
+// No EFFECTIVE committed record (revisions applied) is regression-blocked. The frozen pre-revision C2 Thương draft keeps
+// its one blocked disclaimer (asserted against the canonical, unrevised packet below). No detector bypass.
+const committedRegression = () => [];
+/**
+ * Supporting records whose EFFECTIVE public content carries Han are, by design, not releasable: the release boundary
+ * evaluates them RECORD_MALFORMED (integrity false). Derived from the packet, never a literal list. Such a record must be
+ * one already flagged as needing full original context (source-blocked), so a releasable-class record can never silently
+ * be Han-bearing.
+ */
+const hanBearingIds = (packetText) => {
+    const records = JSON.parse(packetText).records;
+    const ids = new Set(records.filter((r) => supportingReleaseContentProblems(r.publicContent).length > 0).map((r) => r.starId));
+    for (const r of records) if (ids.has(r.starId)) assert.equal(r.sourceEvidence?.fullOriginalReviewRequired, true, `${r.starId}: Han-bearing record must be source-blocked`);
+    return ids;
+};
+const assertHanBlocked = (r) => {
+    assert.deepEqual(r.reasons, [REASONS.RECORD_MALFORMED], r.starId);
+    assert.equal(r.checks.integrity, false, r.starId);
+    assert.equal(r.checks.aiVerification, false, r.starId);
+};
+const THUONG_DISCLAIMER = 'không phải dự báo mất của, bệnh tật hay cái chết của người xem';
+/** The canonical supporting packet BEFORE per-record revisions (the base the committed revisions apply to). */
+const unrevisedSupportingPacket = () => composeSupportingPacket(readSupportingInputs().rawPacket, (p) => { try { return fs.readFileSync(path.join(REPO_ROOT, p), 'utf8'); } catch { return null; } });
+/**
+ * Independent expectation for one committed ledger entry, from its latest decision (the evaluator's rule): eligible
+ * iff the latest decision approves the current digest; a rejection of the current digest is AI_REJECTED; a rejection
+ * of an earlier digest or no decision is AI_NO_DECISION; an approval of an earlier digest is AI_DIGEST_MISMATCH.
+ */
+const expectedAiReason = (entry) => {
+    const latest = entry.aiVerification.at(-1);
+    if (!latest) return REASONS.AI_NO_DECISION;
+    if (latest.decision === 'approved') return latest.reviewedDigest === entry.contentDigest ? null : REASONS.AI_DIGEST_MISMATCH;
+    return latest.reviewedDigest === entry.contentDigest ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION;
+};
 const clone = (value) => JSON.parse(JSON.stringify(value));
+/**
+ * Every served string of every committed record: the EFFECTIVE main and supporting packets (what a release serves) are
+ * all clean; in the canonical UNREVISED supporting packet exactly one string, the Thương disclaimer, is blocked. Every
+ * record of each library is covered (no literal string count: the counts change with legitimate revisions).
+ */
+function assertCommittedServedStrings() {
+    for (const [label, library, packet, texts, blockedExpected] of [
+        ['main', MAIN, readInputs().packet, mainServedTexts, 0],
+        ['supporting (effective)', SUP, readSupportingInputs().packet, supportingServedTexts, 0],
+        ['supporting (unrevised)', SUP, unrevisedSupportingPacket(), supportingServedTexts, 1]
+    ]) {
+        const records = JSON.parse(packet).records;
+        assert.deepEqual(records.map((r) => r.starId), library.starIds, label);
+        let blocked = 0;
+        for (const r of records) {
+            const served = texts(r.publicContent);
+            assert.ok(served.length > 0, `${label}: ${r.starId} serves strings`);
+            for (const t of served) {
+                const expected = blockedExpected && r.starId === 'thien_thuong' && t.includes(THUONG_DISCLAIMER) ? [REASONS.REGRESSION_PREDICTION] : [];
+                blocked += expected.length;
+                assert.deepEqual(textRegressionReasons(t), expected, `${label} ${r.starId}: ${t.slice(0, 60)}`);
+            }
+        }
+        assert.equal(blocked, blockedExpected, `${label}: blocked strings`);
+    }
+}
 const readReportsFor = (root) => readReports(LIBRARIES.starLibraryV2, root);
 
 /** An edit that appends ONE review for STAR, built from an edited report (rehashed), then an edited decision. */
@@ -45,17 +104,30 @@ const reviewWith = ({ report, decision, profile, reviewedAt, keepReport = true }
     entry(STAR).aiVerification.push(d);
 };
 
-test('committed state: the registered AI profiles, one approval (tu_vi at its r2 digest), every status UNRESOLVED, every other record withheld', () => {
+test('committed state: the registered AI profiles, report-backed decisions only (main: one approval, tu_vi at its r2 digest), every status UNRESOLVED, released iff the latest decision approves the current digest', () => {
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         assertCommittedRegistry(assert, inputs.aiReviewers);
+        const registeredProfiles = new Set(JSON.parse(inputs.aiReviewers).profiles.map((p) => p.profileId));
         assert.deepEqual(JSON.parse(inputs.reviewers).reviewers, [], 'authorized-reviewers.json stays empty');
         const ledger = JSON.parse(inputs.aiLedger);
-        // Committed reviews: two rejections of tu_vi (99b7, c1df) and one approval of tu_vi at its r2 digest (bac0);
-        // every committed report is referenced by one decision.
+        // Main: two rejections of tu_vi (99b7, c1df) and one approval of tu_vi at its r2 digest (bac0). Supporting: the
+        // genuine committed editorial decisions. In both, every committed report is referenced by exactly one decision
+        // and every decision is backed by its committed report (sha256 over the LF text, same record/digest/verdict/profile).
         const decisions = ledger.entries.flatMap((e) => e.aiVerification.map((d) => ({ starId: e.starId, ...d })));
         const approvals = decisions.filter((d) => d.decision !== 'rejected');
-        const released = library === MAIN ? RELEASED_STAR_IDS : [];
-        assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), library === MAIN ? [['tu_vi', 'approved', RELEASED_DIGEST, RELEASED_PROFILE_ID, RELEASED_REPORT]] : [], 'exactly one committed approval');
+        for (const d of decisions) {
+            assert.ok(['approved', 'rejected'].includes(d.decision), d.reportPath);
+            assert.equal(d.reportPath, aiReportPath(library.libraryId, d.starId, d.reviewedDigest), d.reportPath);
+            assert.equal(typeof inputs.reports[d.reportPath], 'string', `${d.reportPath}: committed report`);
+            assert.equal(reportSha256Of(inputs.reports[d.reportPath]), d.reportSha256, `${d.reportPath}: report sha256`);
+            const report = readReport(inputs.reports[d.reportPath]).value;
+            assert.deepEqual([report.libraryId, report.starId, report.reviewedDigest, report.decision, report.profileId, report.model, report.reviewedAt], [library.libraryId, d.starId, d.reviewedDigest, d.decision, d.profileId, d.model, d.reviewedAt], d.reportPath);
+            assert.ok(registeredProfiles.has(d.profileId), `${d.reportPath}: registered profile`);
+        }
+        assert.equal(new Set(decisions.map((d) => d.reportPath)).size, decisions.length, 'one decision per report');
+        if (library === MAIN) assert.deepEqual(approvals.map((d) => [d.starId, d.decision, d.reviewedDigest, d.profileId, d.reportPath]), [['tu_vi', 'approved', RELEASED_DIGEST, RELEASED_PROFILE_ID, RELEASED_REPORT]], 'exactly one committed main approval');
+        const released = ledger.entries.filter((e) => expectedAiReason(e) === null).map((e) => e.starId);
+        if (library === MAIN) assert.deepEqual(released, RELEASED_STAR_IDS);
         assert.deepEqual(Object.keys(inputs.reports).sort(), decisions.map((d) => d.reportPath).sort(), 'every committed report is referenced by a committed decision');
         assert.deepEqual(ledger.entries.map((e) => e.starId), library.starIds);
         for (const e of ledger.entries) {
@@ -67,24 +139,36 @@ test('committed state: the registered AI profiles, one approval (tu_vi at its r2
         const evaluation = library.evaluator.evaluate(inputs);
         assert.deepEqual(evaluation.fileReasons, []);
         assert.deepEqual(evaluation.eligibleStarIds, released);
-        const rejectedNow = new Set(ledger.entries.filter((e) => e.aiVerification.at(-1)?.decision === 'rejected' && e.aiVerification.at(-1)?.reviewedDigest === e.contentDigest).map((e) => e.starId));
+        const entryOf = new Map(ledger.entries.map((e) => [e.starId, e]));
+        const han = library === SUP ? hanBearingIds(inputs.packet) : new Set();
+        for (const id of released) assert.ok(!han.has(id), `${id}: no released record is Han-bearing`);
         for (const r of evaluation.records) {
-            if (released.includes(r.starId)) {
-                assert.equal(r.contentDigest, RELEASED_DIGEST);
+            if (han.has(r.starId)) {
+                assertHanBlocked(r);
+            } else if (released.includes(r.starId)) {
+                assert.equal(r.contentDigest, entryOf.get(r.starId).contentDigest, r.starId);
+                assert.equal(r.contentDigest, entryOf.get(r.starId).aiVerification.at(-1).reviewedDigest, r.starId);
+                if (library === MAIN) assert.equal(r.contentDigest, RELEASED_DIGEST);
                 assert.deepEqual(r.reasons, [], r.starId);
                 assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: true }, r.starId);
             } else {
-                assert.deepEqual(r.reasons, [...committedRegression(r), rejectedNow.has(r.starId) ? REASONS.AI_REJECTED : REASONS.AI_NO_DECISION], r.starId);
-                assert.deepEqual(r.checks, { integrity: true, regression: r.starId !== 'thien_thuong', aiVerification: false }, r.starId);
+                assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(entryOf.get(r.starId))], r.starId);
+                assert.deepEqual(r.checks, { integrity: true, regression: true, aiVerification: false }, r.starId);
             }
             assert.deepEqual(r.provenance, { sourceAuthentication: 'unverified' });
             assert.equal(r.rightsStatus, 'UNRESOLVED');
         }
-        // Premise "nothing released", built from the committed files with the approval removed (in memory): every record withheld.
-        const unapproved = library.evaluator.evaluate(withoutApprovals(inputs));
+        // Premise "nothing released", built from the committed files with every approval removed (in memory): every
+        // record withheld, by its remaining latest decision.
+        const stripped = withoutApprovals(inputs);
+        const strippedEntries = new Map(JSON.parse(stripped.aiLedger).entries.map((e) => [e.starId, e]));
+        const unapproved = library.evaluator.evaluate(stripped);
         assert.deepEqual(unapproved.fileReasons, []);
         assert.deepEqual(unapproved.eligibleStarIds, []);
-        for (const r of unapproved.records) assert.deepEqual(r.reasons, [...committedRegression(r), REASONS.AI_NO_DECISION], r.starId);
+        for (const r of unapproved.records) {
+            if (han.has(r.starId)) assertHanBlocked(r);
+            else assert.deepEqual(r.reasons, [...committedRegression(r), expectedAiReason(strippedEntries.get(r.starId))], r.starId);
+        }
     }
 });
 
@@ -304,20 +388,22 @@ test('revision 3: an escalation-tier review must state its escalationReason', ()
     assert.deepEqual(withDelegated(DELEGATED_PROFILE, { report: (r) => { r.escalationReason = '<todo>'; } }), [REASONS.AI_REPORT_PLACEHOLDER]);
 });
 
-test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, 23, 161 withheld)', async () => {
+test('revision 3: one profile serves all three libraries; registration alone releases nothing (14, every supporting, 161 withheld)', async () => {
     const { contextualAiReleaseEvaluator } = await import('../src/knowledge/contextualRelease/contextualReleasePolicy.js');
     const { CONTEXTUAL_LIBRARY, deriveContextualRelease, readContextualInputs } = await import('../scripts/buildContextualRelease.mjs');
     const registered = aiReviewersText([DELEGATED_PROFILE]);
     const now = Date.now(); // after every committed decision (the committed tu_vi review is dated 2026-10-24T17:47:14Z)
     const contextual = readContextualInputs();
-    // Registration alone, over a clean ledger (the committed main ledger with its one approval removed, in memory):
-    // every record of every library withheld.
-    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, readSupportingInputs(), SUPPORTING_STAR_IDS.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
+    // Registration alone, over a clean ledger (the committed main and supporting ledgers with their approvals removed,
+    // in memory): every record of every library withheld.
+    for (const [label, evaluator, texts, count] of [['main', MAIN.evaluator, withoutApprovals(readInputs()), 14], ['supporting', SUP.evaluator, withoutApprovals(readSupportingInputs()), SUPPORTING_STAR_IDS.length], ['contextual', contextualAiReleaseEvaluator, contextual, 161]]) {
         const evaluation = evaluator.evaluate({ ...texts, aiReviewers: registered, now });
         assert.deepEqual(evaluation.fileReasons, [], label);
         assert.deepEqual(evaluation.eligibleStarIds, [], label);
         assert.equal(evaluation.records.length, count, label);
+        const han = label === 'supporting' ? hanBearingIds(texts.packet) : new Set();
         for (const r of evaluation.records) {
+            if (han.has(r.starId)) { assertHanBlocked(r); continue; }
             assert.deepEqual(r.reasons.slice(0,-1),committedRegression(r),r.starId);
             assert.ok([REASONS.AI_NO_DECISION,REASONS.AI_REJECTED].includes(r.reasons.at(-1)),r.starId);
         }
@@ -445,10 +531,14 @@ test('regression validation: certain predictions, raw ids and markup are caught 
     assert.deepEqual(mainResult.reasons, [REASONS.REGRESSION_PREDICTION]);
     assert.deepEqual(regressionReasons(mainServedTexts({ paragraphs: ['Đoạn sạch.'], facts: { themes: [{ labelVi: 'nhãn pha_quan' }] } })), [REASONS.REGRESSION_RAW_ID]);
     assert.deepEqual(supportingServedTexts({ sections: [{ titleVi: 'Tổng quan', paragraphs: ['a'] }], facts: { classification: { groupVi: 'b' }, aliases: ['c'], attributes: { element: { valuesVi: ['d'] }, transformation: { termVi: 'e' } }, themes: [{ labelVi: 'f' }] } }), ['Tổng quan', 'a', 'b', 'c', 'd', 'e', 'f']);
-    // All prior content stays clean; the unapproved C2 disclaimer remains blocked.
+    // All effective committed content (revisions applied) is clean; the pre-revision C2 disclaimer remains blocked.
     for (const [packet, served] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
         for (const r of JSON.parse(packet).records) assert.deepEqual(regressionReasons(served(r.publicContent)), committedRegression(r), r.starId);
     }
+    const unrevisedThuong = JSON.parse(unrevisedSupportingPacket()).records.find((r) => r.starId === 'thien_thuong');
+    assert.deepEqual(regressionReasons(supportingServedTexts(unrevisedThuong.publicContent)), [REASONS.REGRESSION_PREDICTION], 'the unrevised Thương draft stays blocked');
+    const effectiveThuong = JSON.parse(readSupportingInputs().packet).records.find((r) => r.starId === 'thien_thuong');
+    assert.notEqual(effectiveThuong.contentDigest, unrevisedThuong.contentDigest, 'Thương is clean only through a committed revision');
 });
 
 test('regression (review MEDIUM-2): reader-addressed longevity under a frame, unaccented text; faithful attributed longevity stays allowed', () => {
@@ -489,12 +579,8 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     for (const code of [0x00ad, 0x061c, 0x2028, 0x2029, 0x200e, 0x200f, 0x202a, 0x202e, 0x2066, 0x2069, 0x180e, 0xfeff]) {
         assert.deepEqual(textRegressionReasons(`Đoạn${String.fromCharCode(code)}văn.`), [REASONS.REGRESSION_MARKUP], code.toString(16));
     }
-    // Existing clean strings stay clean; the unapproved C2 disclaimer stays blocked.
-    let served = 0;
-    for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
-        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
-    }
-    assert.equal(served, 1062, "all committed strings, including one blocked Thương disclaimer");
+    // Existing clean strings stay clean; the pre-revision C2 disclaimer stays blocked.
+    assertCommittedServedStrings();
 });
 
 test('regression (review pass 2): the reader-addressed triple, framed or not, in any spelling; non-addressed tradition stays allowed', () => {
@@ -525,12 +611,8 @@ test('regression (review pass 2): the reader-addressed triple, framed or not, in
     // A correctly accented homograph is never read as its stripped twin ("bản" is not "bạn", "chi" is a branch).
     assert.equal(readerAddressedTriple('Bản chép không ghi tuổi.'), false);
     assert.equal(readerAddressedTriple('Đương số thuộc chi Dần, tuổi Dần.'), false);
-    // All served strings retain their expected result, including the one blocked C2 disclaimer.
-    let served = 0;
-    for (const [packet, texts] of [[readInputs().packet, mainServedTexts], [readSupportingInputs().packet, supportingServedTexts]]) {
-        for (const r of JSON.parse(packet).records) for (const t of texts(r.publicContent)) { served += 1; assert.deepEqual(textRegressionReasons(t), r.starId==='thien_thuong' && t.includes('không phải dự báo mất của, bệnh tật hay cái chết của người xem') ? [REASONS.REGRESSION_PREDICTION] : [], `${r.starId}: ${t.slice(0, 60)}`); }
-    }
-    assert.equal(served, 1062, "all committed strings, including one blocked Thương disclaimer");
+    // All served strings retain their expected result, including the one blocked pre-revision C2 disclaimer.
+    assertCommittedServedStrings();
 });
 
 test('a standalone nonprediction disclaimer is allowed without exempting real predictions', () => {
@@ -674,19 +756,23 @@ test('file-level failures withhold every record of the library', () => {
     assert(supportingAiReleaseEvaluator.evaluate({ ...base, aiLedger: readInputs().aiLedger }).fileReasons.includes(REASONS.AI_LEDGER_MALFORMED));
 });
 
-test('build: --check passes on the committed state; both artifacts are b3.star-release/2; only tu_vi is released', () => {
+test('build: --check passes on the committed state; both artifacts are b3.star-release/2; main releases only tu_vi; supporting releases exactly the eligible records', () => {
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 45 withheld; b3-release-policy\/3\)/);
+    const supportingReleased = JSON.parse(readSupportingInputs().aiLedger).entries.filter((e) => expectedAiReason(e) === null).map((e) => e.starId);
+    assert.match(result.stdout, new RegExp(`supporting-star-release\\.v1\\.json is up to date \\(${supportingReleased.length} released, ${SUP.starIds.length - supportingReleased.length} withheld; b3-release-policy/3\\)`));
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');
         assert.equal(artifact.policy, 'b3-release-policy/3');
         const records = new Map(JSON.parse(inputs.packet).records.map((r) => [r.starId, r]));
-        const released = library === MAIN ? RELEASED_STAR_IDS : [];
+        const released = library === MAIN ? RELEASED_STAR_IDS : supportingReleased;
+        assert.deepEqual(evaluation.eligibleStarIds, released);
+        // The committed artifact on disk is exactly this derivation (released content = the effective, reviewed record).
+        assert.deepEqual(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, library.paths.artifact), 'utf8')).stars, artifact.stars, `${library.libraryId}: committed artifact`);
         assert.deepEqual(artifact.stars, library.starIds.map((starId) => (released.includes(starId)
-            ? { starId, publication: 'released', contentDigest: RELEASED_DIGEST, publicContent: records.get(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
+            ? { starId, publication: 'released', contentDigest: library === MAIN ? RELEASED_DIGEST : records.get(starId).contentDigest, publicContent: records.get(starId).publicContent, provenance: { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI } }
             : { starId, publication: 'withheld' })));
         // With the approval removed (in memory), the same build releases nothing.
         assert.deepEqual(deriveRelease(library, withoutApprovals(inputs)).artifact.stars, library.starIds.map((starId) => ({ starId, publication: 'withheld' })));

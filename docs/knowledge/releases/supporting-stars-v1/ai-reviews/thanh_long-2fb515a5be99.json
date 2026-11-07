@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thanh_long",
+  "reviewedDigest": "2fb515a5be9960ef5a1ee6447a79455955789c230ae0db68b3dc68e43d9773c6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:09:33Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mộc and 主喜氣 match Q-thanh_long L102 (青龍屬木主喜氣); the Thủy variant matches the retained MING-AI L155 (青龍屬水主喜氣).",
+          "locator": "sections[0..1]; sections[4]; Q-thanh_long:102-102; MING-AI-THANH-LONG:155-155"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Only the favourable 喜氣 reading exists; the unfavourable section states the absence without claiming the star is purely favourable.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes paragraph reads as an internal proposal ('Đề xuất giữ Mộc theo câu nguồn Thanh này ... chờ đối chiếu', 'được giữ tại dòng 155'); reader-facing wording should simply state the two readings and that the Ming reading is an unverified transcription.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Mộc (Qing) vs Thủy (unverified Ming transcription) element disagreement is shown, the element is flagged disputed in facts, and no adjudication is claimed.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'... xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.' self-describes review state and is false once the record is released.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights, review and authentication status: 'Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất.' Under OD-REL-03/04 rights and review status must not appear publicly and the authentication disclosure is appended by the platform. The sentence must be removed; the specific limitation about the Ming AI transcription (sections[5].paragraphs[3]) may stay.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the six public sections against Q-thanh_long L102, the retained Ming AI transcription L155 and T1 §8.4 L1-L12. Element, the 喜氣 reading and the Mộc/Thủy disagreement are faithful and neutrally disclosed. Rejected because the limitations sentence 'xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất' exposes rights and review status in public text, which is forbidden and false once released.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thanh_long digest 2fb515a5be99 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

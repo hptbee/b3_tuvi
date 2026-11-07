@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dieu_khach",
+  "reviewedDigest": "1359d9eacdc082341bd37a2f997f5106968ef0ffa0c1caa0ca1dd3ab4bbdb4b5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:17:02Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against D_DIEU_KHACH:1-5: element Hỏa (line 1), the character traits khinh người / khoe khoang / nói năng không cẩn thận / ham chơi and chủ bệnh tật, đau yếu, tai nạn, tang thương (lines 2-3), and the Tang/Hình clause with its listed misfortunes (lines 4-5) are reported accurately; the obvious typo 'cẩn thân' is normalised to 'cẩn thận' without changing meaning. Nothing invented; the entry is short and the paraphrase does not exceed it."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The only condition (gặp Tang, Hình) is not executed as a rule and is not generalised; the general core is presented as unconditional, as in the source."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Tang/Hình clause is described only as of uncertain affirmation/negation, although its own list ('như tai nạn xe cộ, ngã, bệnh tật, tang thương') makes an adverse reading by far the most natural. The adverse items are stated publicly and the general core already gives bệnh tật, tai nạn, tang thương unconditionally, so nothing is hidden; a future revision may note that the listed examples are all adverse.",
+          "locator": "sections[3].paragraphs[0]; D_DIEU_KHACH:4-5"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source phrase 'không sự chẳng lành' is run into the sentence without quotation marks ('Cụm không sự chẳng lành còn là vấn đề văn bản'), which reads ungrammatically; quoting it would make clear it is the cited wording. 'câu phủ định đang có vấn đề' in the favourable section is likewise opaque without the quotation.",
+          "locator": "sections[4].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The single SOURCE_READING_UNCERTAINTY dispute is shown neutrally without emendation; the single-entry, single-work basis is acknowledged in the limitations section."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The image-collation clause flagged under provenance records a session-scoped state (imageVerification NOT_PERFORMED_THIS_SESSION) as a standing public fact; it is not false today but is stale-prone.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Health and misfortune readings are attributed to the book with an explicit statement that they are not a certain event for an individual. No diagnosis or certain prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Author-written source-verification status: 'Chưa có đối chiếu ảnh hoặc chứng cứ để đổi thành một câu thuận, một câu bất lợi chắc chắn hay một từ khác.' Whether the text has been collated against page images is source-authentication status, carried by policy only in the single platform-appended canonical disclosure; authors must not write their own. The textual-uncertainty point itself is legitimate and should stay, but phrased as a description of the witness rather than of checking not done, e.g. 'Câu này chỉ có trong một bản (văn bản trích từ tệp PDF đăng trên mạng); không có chứng cứ để đổi thành một câu thuận, một câu bất lợi chắc chắn hay một từ khác.'",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights status, review/approval status or release state appears in the public text, although the claims carry RIGHTS_UNRESOLVED and REGISTERED_EDITORIAL_REVIEW_PENDING internally; attribution to Tử Vi Đẩu Số Tân Biên, mục 3.64, matches the citation source definition."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph of the current dieu_khach public content (digest 1359d9eacdc0) against the five retained lines of the single Tân Biên entry 3.64. The element, the adverse character traits and the illness/accident/mourning core are faithful and attributed, no favourable reading is invented, and the problematic 'không sự chẳng lành' Tang/Hình clause is neither emended nor executed; only LOW observations on wording and on noting that the clause's examples are all adverse. The record is rejected because the disputes paragraph states image-collation status ('Chưa có đối chiếu ảnh'), which is source-authentication status reserved for the platform's canonical disclosure; the revision should keep the textual-uncertainty point, describe the witness concretely and drop the status wording.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dieu_khach digest 1359d9eacdc0 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

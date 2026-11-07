@@ -113,7 +113,7 @@ function revisionShape(rev) {
         && typeof rev.base.editorialVersion === 'string' && typeof rev.editorialVersion === 'string'
         && exactKeys(rev.motivatedBy, ['reportPath', 'reviewedDigest', 'decision']) && typeof rev.motivatedBy.reportPath === 'string'
         && DIGEST.test(rev.motivatedBy.reviewedDigest ?? '') && ['approved', 'rejected'].includes(rev.motivatedBy.decision)
-        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_-]+:\d+-\d+$/.test(c))
+        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_.-]+:\d+-\d+$/.test(c))
         && new Set(rev.citationsUsed).size === rev.citationsUsed.length
         && Array.isArray(rev.rationale) && rev.rationale.length > 0 && rev.rationale.every((x) => exactKeys(x, ['finding', 'change']) && text(x.finding, 2000) && text(x.change, 2000))
         && exactKeys(rev.author, ['kind', 'agent', 'model', 'method']) && rev.author.kind === 'ai-agent' && typeof rev.author.agent === 'string' && SLUG.test(rev.author.agent)

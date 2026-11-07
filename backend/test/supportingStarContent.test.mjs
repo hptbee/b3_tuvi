@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { canonicalJson as v2Canonical, contentDigestOf as v2Digest, isSafeText as v2SafeText } from '../src/knowledge/stars/starContent.js';
 import {
-    ATTRIBUTE_KEYS, CLASSIFICATION_VALUES, DIPPER_VALUES, isSupportingSafeText, SECTION_KEYS, SECTION_TITLES, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID,
+    ATTRIBUTE_KEYS, CLASSIFICATION_VALUES, DIPPER_VALUES, isSupportingSafeText, supportingReleaseContentProblems, SECTION_KEYS, SECTION_TITLES, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID,
     SUPPORTING_LIBRARY_SCHEMA, SUPPORTING_STAR_IDS, SUPPORTING_STAR_PROFILE, THEME_POLARITIES, buildSupportingPublicContent,
     canonicalJson, contentDigestOf, supportingDisputedMarkers, supportingPublicContentProblems
 } from '../src/knowledge/stars/supportingStarContent.js';
@@ -180,4 +180,16 @@ test('problems: shape, order, titles, limits, safe text, unknown keys', () => {
     assert.equal(v2SafeText('a\u0085b', 10), true);
     assert.equal(isSupportingSafeText('a\u0085b', 10), false);
     for (const bad of [null, [], 'x', { sections: [] }]) assert.notDeepEqual(supportingPublicContentProblems(bad), [], String(bad));
+});
+
+test('release-boundary check: public content with any Han character is not releasable, the shape check is unchanged', () => {
+    const clean = buildSupportingPublicContent(withDerived(syntheticRecord('loc_ton', { disputed: false })));
+    assert.deepEqual(supportingReleaseContentProblems(clean), []);
+    const dirty = JSON.parse(JSON.stringify(clean));
+    dirty.sections[0].paragraphs[0] += ' (\u535a\u58eb)';
+    assert.deepEqual(supportingPublicContentProblems(dirty), [], 'the shape check alone still accepts it (registered pre-revision records compose)');
+    assert.deepEqual(supportingReleaseContentProblems(dirty), ['public content must not carry Han source text']);
+    const inFacts = JSON.parse(JSON.stringify(clean));
+    inFacts.facts.themes[0].labelVi = 'Nhãn \u535a';
+    assert.notDeepEqual(supportingReleaseContentProblems(inFacts), []);
 });

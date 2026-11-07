@@ -1,0 +1,70 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hy",
+  "reviewedDigest": "638784bd4b26bdc54028f7e9db26b77ca54db2a91bf1811d1143d86757ce648e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:11:24Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable sentence \"chủ vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng\" and element Thủy match t1-hy-joy.txt lines 1-2 exactly.",
+          "locator": "t1-hy-joy.txt:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The text presents the retained excerpt as the whole Tân Biên entry. The T1 observation note for the same working PDF (T1-OBS line 6: \"retained first bullet covers joy/harmony. Further favourable courtship/career/childbirth topics observed, not included in the retained excerpt\") shows the entry continues beyond the one retained bullet. The gap that only the first item was retained is not acknowledged; instead the text says the entry has no conditions and is one sentence. Revision: say that only the first item of the Tân Biên entry was retained and the remaining items are not presented here, without claiming the entry is complete.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "\"Sách chỉ có một mục rất ngắn (một câu) về Thiên Hỷ\" is an assertion about the book that the retained text cannot support and that the T1 observation contradicts (further bullets observed). Likewise \"Sách chỉ nêu nghĩa chung, không kèm điều kiện về cung, độ sáng hay sao đi cùng\" asserts the absence of conditions in unretained text. These statements are likely false at publication time and must be limited to the retained excerpt.",
+          "locator": "sections[4].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Mục ngắn về Thiên Hỷ trong sách không nêu lời luận bất lợi nào\" is consistent with the observation note (\"No adverse clause found in this bounded entry\") but should be phrased as applying to the retained excerpt.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked the five public paragraphs against the only cited source, t1-hy-joy.txt lines 1-2 (heading \"Thiên Hỷ (Thủy)\" and one bullet), and against the Tân Biên observation note T1-OBS line 6 for the same working PDF. The favourable meaning and element are faithful and no adverse reading from other stars is imported. However, the limitations and conditions paragraphs describe the book entry as a single sentence with no conditions, whereas the observation note records further favourable courtship, career and childbirth items in the same entry that were not retained. This misstates the source and hides an evidence gap, so disputes_and_gaps and unsupported_assertions fail. A faithful revision should limit every statement about the entry to the retained first item and state that the rest of the entry is not presented. No rights, review or release status wording appears. Rejected.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hy digest 638784bd4b26 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

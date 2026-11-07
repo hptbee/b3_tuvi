@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "ee8e9c105c42306ccfa73823553b1cb136ba6c2ed2d46a74fa5f3c03872d2464",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:29:11Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Ming witness reads 丑安命十[?]月生者; the unreadable character sits between 十 and 月, so the month is \"tháng mười-something\" (for example 十一 or 十二), not \"tháng mười\" followed by an unreadable character. Wording could be made exact.",
+          "locator": "sections[3].paragraphs[2]; W1_E:170-170"
+        },
+        {
+          "severity": "INFO",
+          "text": "All other statements checked against W2:428, IZQA_AST:6, IZQA_AST:8-11, IZ3:498-506, W1_E:167-179, IZ1F:7 and W1_D:24 are supported; translations of 厚重清秀耿直, 心懷寬恕好施濟, 斑痕暗痣或傷殘帶疾, 遭刑盜, 惡賤遭鉗髡 and 遭傷作盜賊 are faithful."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 入廟 condition on the character traits, the 守身命 condition on literary skill, 三方勿論 and the Mệnh/month restriction on 左右同宮, the 身命無正曜 condition and the 三方合紫微天相天府 exception, and the Thiên Tướng palace grading (丑未亥 / 卯酉) are all kept."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The adverse male-chart verse is silently omitted: 若還殺湊主常庸 and 羊陀空劫三方湊，須知帶疾免災兇 (with malefics an ordinary, mediocre person; with Kình, Đà, Không, Kiếp in the trine, illness). The public text neither renders it at source strength nor says it exists and is not presented (OD-INTERP-02).",
+          "locator": "W2:429-431"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The adverse period verse is silently omitted: 右弼主限遇兇星，掃盡家資百不成，士遭傷敗奴欺主，更教家破主伶仃 (in a period with malefic stars, the family fortune is swept away and the house is ruined). Nothing in the text tells the reader that period readings exist.",
+          "locator": "W2:432-434"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The female-chart note on Hữu Bật with Thiên Tướng, which contains adverse grading (丑未亥宮不貴，子午卯酉皆少福), is omitted without any statement that women's-chart readings exist and are not presented here.",
+          "locator": "IZ3:286-286"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese; classical terms (hạ cục, tứ mộ, ly tông, tể phụ, cung nhàn) are kept with Hán glosses where they matter."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The gender-restricted verses (W2:429-431, IZ3:286, and the women's clauses of W2:428 and IZQA_AST:6) and the period verse (W2:432-434) are excluded from the record, but the limitations section does not say they exist and are not presented. That is a gap left unacknowledged. A source-faithful revision should either render the adverse lines at source strength, without certain prediction, or add one sentence saying that the book also has verses for men's and women's charts and for periods (hạn), which are not presented here.",
+          "locator": "sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Qing star-table reading 北斗 (W2:83) is given without noting that this line is visibly corrupt (善住雨令星); the companion Tả Phù record does note it.",
+          "locator": "sections[4].paragraphs[0]; W2:83-83"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain medical or kin prediction: the moles and illness are framed as traditional notions, and the limitations section frames concubine-born, marriage and illness statements as views of the old book."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval, release or authentication status appears in the public text. Qing, Ming and Q&A attributions match the cited witnesses, and the 財宮 variant is attributed to the Ming copy correctly."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current Hữu Bật text against the retained lines W2:428, W2:83, W2:85, IZQA_AST:6 and 8-11, IZ3:498-506, W1_E:167-179, IZ1F:7, W1_D:24 and W1_K:141-143, as well as the excluded-scope lines. The overview, favourable, unfavourable, conditions and disputes content is faithful. Conditions are kept, including the 左右同宮 restriction to Mệnh with 三方勿論, the 財官/財宮 variant and the Thiên Tướng palace grading, and the four disputes are shown neutrally. The record is rejected because the adverse male-chart verse (W2:429-431), the adverse period verse (W2:432-434) and the women's-chart note with adverse grading (IZ3:286) are omitted with no statement that such readings exist and are not presented. That is a polarity_preservation and disputes_and_gaps failure under OD-INTERP-02. The minimal fix is one limitation sentence acknowledging these verses, or a source-strength rendering without certain prediction. Minor: the Ming month token and the corrupt W2:83 line.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle huu_bat digest ee8e9c105c42 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

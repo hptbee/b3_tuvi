@@ -169,7 +169,7 @@ try {
     const anchored = fixture();
     execFileSync('git', ['init', '-q'], { cwd: anchored.root });
     execFileSync('git', ['add', '.'], { cwd: anchored.root });
-    execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture baseline'], { cwd: anchored.root });
+    execFileSync('git', ['-c', 'commit.gpgsign=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture baseline'], { cwd: anchored.root });
     assert.equal(build(anchored, { trustBase: 'HEAD' }).projection.inputs.trust.mode, 'base_anchored');
     anchored.supportingDocs.tuHoa[0].rows[6].flags = [];
     anchored.write(SUPPORTING_FILES.tuHoa[0], JSON.stringify(anchored.supportingDocs.tuHoa[0])); anchored.refreeze(SUPPORTING_FILES.tuHoa[0]);

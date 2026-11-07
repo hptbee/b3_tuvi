@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_ma",
+  "reviewedDigest": "e61de678cfd0505747540c66cdf7be4780b17e1a5d63c073b9060a81529e5f92",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:15:51Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Ming note reads 遇此得地謂之祿馬交馳 (meeting this, being well placed, is called Lộc Mã giao trì). The public sentence ends 'gọi là đắc địa', which makes 得地 the name; the name in the note is 祿馬交馳 and 得地 is descriptive. Suggest 'như vậy là được đất, gọi là Lộc Mã giao trì'.",
+          "locator": "sections[1].paragraphs[0]; W1_C:86-86"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked against W2:85, W2:87, W2:516, W1_K:142-144, WS1X:2, WS1X:12, IZ3:517-519, W1_E:191-193, W1_C:76, W1_C:85-86, W1_G:53-54: classification, Hỏa element, 最喜會祿存 / 極忌截路空亡, Tử Phủ Xương Khúc 守照為吉, 身命臨之謂之驛馬, the eight named sub-types, 馬遇空亡終身奔走 with the Giáp/Thân monk example, 天馬四生妻宮富貴還當封贈, the W2 Phu Thê clause (加吉/加殺/加權祿, 男為官女封贈), 忌見殺羊火截路空亡多主勞苦 and the 天梁遇馬 female verse are all paraphrased accurately and without long copying."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions kept as stated: Phu Thê reading restricted to Mã in the four 生 branches and, for W2, Mệnh in Thìn/Tuất/Sửu/Mùi; the monk reading kept to the Giáp native with Mệnh at Thân; the 以上犯此數者俱主災病 clause is explicitly flagged as of unresolved scope; Quyền/Lộc ambiguity (Hóa Lộc vs Lộc Tồn) noted. Period verses (W2:517-519, WS1X 大小二限 clause) are correctly left out."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are preserved at source strength: lifelong running about (終身奔走), calamity and illness (災病) for the sub-types, 多主勞苦, 加殺不美, and the female-chart verse 賤而且淫 is stated plainly rather than hidden (OD-INTERP-02). Favourable readings (最喜, 富貴, 必主男為官女封贈) are not amplified."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Một câu về Hỏa Tinh đi với Thiên Mã trong một bản chép chưa được đưa vào đây nên ý nghĩa chưa rõ' is vague for a reader (which sentence, which source); a concrete wording such as 'câu 片火焚天… trong bản Thanh chưa được đưa vào' would be clearer.",
+          "locator": "sections[4].paragraphs[4]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps listed in claims (no brightness/dipper, placement rule not transcribed, 空亡 gloss resting on the Ming note only, scope of 以上犯此…, the uncommitted Hỏa Tinh sentence) are all acknowledged in the Giới hạn section. No school dispute is recorded and none is concealed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The sentence flagged under provenance implies by contrast that the other cited copies (W2, IZ3, WS1X) have been checked against an original image, which nothing in the bundle supports; removing the status clause also removes this implication.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Health wording (tai họa, bệnh tật) is conditional and attributed to the book; the limitations section states no conclusion can be drawn about a person from one star. No certain medical or mortality prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Author-written source-verification status: 'Các lời chú đời Minh được dẫn ở đây chỉ có trong một bản chép chưa được đối chiếu với ảnh gốc.' Whether a witness has been collated against its original image is source-authentication status, which policy carries only in the single platform-appended canonical disclosure; authors must not write their own. This is not a description of what the source is but of what checking has or has not been done: it duplicates the canonical disclosure with different wording, will become false if collation is later performed, and implies the other witnesses were checked. The genuine limitation (the Ming notes are attested in one witness only) should be kept, stated as a description of the witness, e.g. 'Các lời chú đời Minh được dẫn ở đây chỉ có trong một bản chép duy nhất, do AI đọc từ ảnh chụp sách.' and the 'chưa được đối chiếu với ảnh gốc' clause removed.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights status, review/approval status or release state appears in the public text; attribution to 'sách cổ', 'bảng sao', 'lời chú đời Minh' and 'một bản' matches the cited witnesses."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph of the current thien_ma public content (digest e61de678cfd0) against all 22 retained citation spans (W2, W1_K, WS1X, IZ3, W1_E, W1_C, W1_G). Content is faithful: classification and element, the Lộc Tồn/Tử Phủ/Xương Khúc preferences, the eight named sub-types, the Triệt reading with the Ming Giáp/Thân monk example, both Phu Thê clauses with their branch conditions, the 勞苦 and 災病 adverse readings and the female 天梁遇馬 verse are rendered with correct conditions and polarity, and gaps are acknowledged; only a LOW naming slip (得地 vs 祿馬交馳) was found. The record is rejected on one point: the limitations paragraph states the image-collation status of the Ming witness ('chưa được đối chiếu với ảnh gốc'). Source-authentication status belongs only in the platform's canonical disclosure; a source-faithful revision keeps the single-witness limitation, describes the witness concretely (an AI reading of photographed pages) and drops the verification-status clause.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_ma digest e61de678cfd0 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

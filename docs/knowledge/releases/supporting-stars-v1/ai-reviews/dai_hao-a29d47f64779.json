@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dai_hao",
+  "reviewedDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:05Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hỏa, grouping with Tiểu Hao and 大耗退祖 match Q-HAO:103; the T1-BAC placement lines are correctly used only as placement context.",
+          "locator": "Q-HAO:103"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"thoái tổ\" kept as adverse; gloss \"suy giảm cơ nghiệp tổ tiên\" is a reasonable traditional reading and neither amplified nor softened.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "\"quyền sử dụng và review editorial vẫn chưa hoàn tất\" becomes false/stale at publication once the record is released.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights and review status and author-written authentication: \"Bản chép số hóa chưa được xác thực với bản cổ; quyền sử dụng và review editorial vẫn chưa hoàn tất.\" Revision: delete every statement of rights, review/approval or release state from public text, and drop author-written source-authentication wording (the platform appends the single canonical disclosure). Keep only genuine, specific source limitations.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed every public paragraph and facts entry of dai_hao (digest a29d47f64779) against the retained cited lines (Q-HAO:103-103, T1-BAC:1-12; lfSha256Matches true for all). Element, themes and conditions were checked line by line for fidelity, condition retention and polarity strength. Failing dimensions: unsupported_assertions, provenance_and_rights_constraints. Decision rejected because limitations sentence states rights and editorial-review status in public text (stale at release).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dai_hao digest a29d47f64779 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_ma",
+  "reviewedDigest": "4544aff457034911c052093d2d456ad02ce52603a3a689993a8b7f265c3ebc3f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:51:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Mã đầu đới Kiếm gloss renders \"Mã có Nhận đi cùng\" but drops the qualifying note in W1_C L39 that this is not the Ngọ-placement pattern; not misleading because the formation is explicitly listed as not presented here.",
+          "locator": "sections[4].paragraphs[6]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ming tongyuan copy (W1_E L191) reads \"chủ lao khổ\" without the qualifier \"phần nhiều\" that IZ3 L517 carries; the public sentence follows IZ3. Acceptable, wording difference not flagged.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked line by line: classification (W2:85, W1_K:142-143), element Hỏa (W2:87, W2:516, W1_K:144), Lộc Tồn/Tử Phủ/Xương Khúc thủ chiếu (WS1X:12), dịch mã in Thân/Mệnh (WS1X:12), Lộc Mã giao trì with Ming note Giáp/Dần example (W1_C:85-86), Triệt Lộ Không Vong and bôn ba with Ming note Giáp/Thân/tu hành (W2:516, IZ3:519, W1_E:193, W1_C:76), the eight named sub-types and the calamity/illness clause (WS1X:12), Phu Thê four-sheng and W2 Thìn Tuất Sửu Mùi clause (IZ3:518, W1_E:192, W2:516). All supported; no long copying."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview attaches \"khi ấy chủ bôn ba\" directly to Triệt Lộ Không Vong, whereas the bôn ba sentence in the sources is \"Mã gặp không vong\" and its identification with Triệt rests on the Ming note; the unfavourable section and limitations state this precisely, so the compression is tolerable.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings retained at source strength: bôn ba suốt đời, chủ tai họa bệnh tật, phần nhiều vất vả, gặp sát không tốt; the women-only verse (W1_G:53-54, hèn và dâm) and the hung period verse (W2:519, \"người ấy tìm đường chết\") are stated in words at full strength rather than omitted."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Sino-Vietnamese readings of sub-type names verified: chiết tiên, phù dư, phụ thi, chiến, thư hùng, tử/vong, chiết túc mã; \"phiến hỏa phần thiên\" is a correct reading of the WS1 L178 opening phrase as recorded in the gaps."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview states that the listed sub-types bring calamity and illness without the scope caveat; the caveat (the clause follows the whole list, which includes Lộc Mã giao trì) appears in the unfavourable section and limitations.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction: the mortality wording of the period verse is framed as the book's words and explicitly not a prediction about anyone's lifespan; no stale release/review statements."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness attributions checked after removal of Han text: Ming notes correctly said to be only in one AI-read copy (W1_C, MING_NAJ ai_transcription); the women-only verse and the formations correctly attributed to a Ming copy read by AI (W1_G, W1_C); Hy Di tiên sinh correctly attributed (WS1X); the \"phiến hỏa phần thiên\" sentence correctly attributed to the Qing copy (WS1). No rights, review or authentication status in public text; no CJK characters present."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current public text against the retained W2, W1_K, WS1X, IZ3, W1_E, W1_C and W1_G lines: classification, element, the Lộc Tồn/Tử Phủ/Xương Khúc reading, dịch mã, Lộc Mã giao trì with the Ming example, Triệt Lộ Không Vong and the Ming monk/Taoist note, the eight named sub-types with the calamity/illness clause and its unresolved scope, the Phu Thê clauses with the W2 Quyền/Lộc and men/women outcome, the excluded women-only Thiên Lương verse, both period verses (favourable and the hung death-path line) and the five Ming formations. After Han glosses were removed, every reading is still carried in Vietnamese at original strength, no sentence dangles, and witness attributions (Qing vs Ming, AI-read copy) remain accurate. Only LOW observations (overview compression of the Triệt/bôn ba link and of the sub-type scope caveat; an omitted qualifier on Mã đầu đới Kiếm). Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_ma digest 4544aff45703 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

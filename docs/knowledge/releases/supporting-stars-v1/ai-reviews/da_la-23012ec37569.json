@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "23012ec37569e9ab4de867d8cc0bf92fb6cbe5238a7ddbacb9792a202aa5f25b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chữ ở mục Tý trong bảng ấy chưa chắc chắn' is not visible in the retained line W1_E:146 (which carries no uncertainty mark); it reflects the recorded gap. 'bảng chép không có mục nào cho Tị' is true but the same table also lacks Dần, Thân and Ngọ. Both are genuine source limitations, not verification-status statements.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'câu hại vợ này nói theo mệnh nam' is an inference from 傷妻 in W2:467; it narrows rather than widens and is reasonable.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions checked: 守身命 for the Hy Di character lines, 入廟 opening of the W2:467 description (scope uncertainty stated), 在廟財官論 civil/military split, 西北生人 and 四墓生人坐四墓宮加吉星, 無正星獨守命, 陷地逢巨殺 (three readings stated), 陷地加殺, 會日月忌宿 (reading of 忌宿 left open), the Ngọc Thiềm 忌 ambiguity, 昌曲左右 marks, the joint-list ambiguity for Tật Ách and the hunchback line, 巳亥寅申. Nothing generalised or invented.",
+          "locator": "sections[2-3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings kept at strength: 'nếu không yểu chiết cũng gặp hình thương', 'tất hại vợ, khắc con... tàn tật mang bệnh', women-only 'lấn chồng khắc con... không biết liêm sỉ' and 'hình khắc, hạ tiện', women's verse 'dung nhan dâm đãng', men's verse 陷 line, period verses 'giấc mộng Nam Kha' and 'hình vợ khắc con', 'tuyệt tự' (W2:628), 'có thương phá mới kéo dài tuổi thọ' (W2:683).",
+          "locator": "sections[2], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The one-clause summary of the remaining palace entries drops some adverse detail: W2:785 加空劫全無 (Điền Trạch: with Không/Kiếp nothing at all), W2:812 陷地奔馳, W2:658 加空劫東來西去, and favourable W2:658 鬧中生財 / W2:812 加吉星晚年有福. The paragraph states these entries exist, are not presented, and contain severe lines, so the omission is acknowledged rather than hidden.",
+          "locator": "sections[5].paragraphs[6]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'mắt mờ, mù lòa' for 眼目昏肓 and 'tai hại sinh ra bất thường' for 災害不時而生 are acceptable; 'bất ngờ, không lúc nào yên' would be closer for 不時 but the meaning is not distorted.",
+          "locator": "sections[3].paragraphs[1], sections[5].paragraphs[5]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Three disputes (Kim vs Hỏa Kim, 助星 vs 浮星, Qing vs Ming brightness tables) are presented neutrally with no choice made; Ngọc Thiềm clauses about Hình (Kình) are explicitly excluded with reason, and the subject-ambiguous 火鈴凶伴只宜僧道 clause is disclosed. Variants that depended on seeing characters (忌宿, 忌 as Đà vs 'sợ', 在斗司奏) are described in Vietnamese words with no dangling sentence.",
+          "locator": "sections[4], sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh' is an editorial judgement not stated by the sources; it is supported by the independent 四殺 classification (IZ3:252) and harmless.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Illness, injury, early-death, marriage and offspring statements (bệnh lao, ghẻ lở, mắt mờ, yểu chiết, tuyệt tự) are attributed to the old book and framed as non-predictions; none is presented as diagnosis or certain prediction about the reader.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han/CJK character, rights status, review/approval status or authentication claim appears. Hy Di (WS1X:34) and Ngọc Thiềm (WS1X:36) attributions match the retained lines; Qing table (W2:468-469, IZ3:481) vs Ming AI-transcribed table (W1_E:146) are correctly attributed.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph of the six public sections and the facts block against W2:89, W2:467-477, W2:596-842 (ten palace entries), WS1X:34 (Hy Di), WS1X:36 (Ngọc Thiềm), IZ3:252/370/470/473/476/477/481/482/539, IZ1F:17, W1_E:146-147, W1_K:146, W1_D:23, W1_H:27. Classification (Tứ sát, 三夾), element/dipper/Kỵ, the Hy Di and W2:467 character and fortune lines with their 守身命 and 入廟 conditions, the four-tomb/north-west favourable lines, all co-star conditions with their ambiguities, the 巳亥寅申 early-death/injury line, the women-only lines, the men's and women's verses, the period verses and the 羊陀夾忌 formation are rendered at source polarity and strength with non-prediction framing; the three disputes are neutral. No CJK, rights, review-status or authentication text. Only LOW observations, chiefly the compressed summary of remaining palace entries (W2:658/785/812 detail) and minor gloss choices. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle da_la digest 23012ec37569 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

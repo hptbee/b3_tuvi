@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_khong",
+  "reviewedDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:09:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview and favourable/unfavourable paragraphs match W2 L506 (空亡之神, 性惡作事虛空, 不行正道, 成敗多端不聚財, 退祖榮昌, 空多不吉, 名曰斷橋, 有吉禍輕, 四殺加少者平常論多者下賤), IZ3 L495/L364 (殺乃羊鈴空劫 / 兇殺即羊陀空劫), IZ3 L539 (三夾), IZ3 L252 (四殺羊陀火鈴), IZ3 L532/W1_H L18, IZ3 L535/W1_H L23 and IZ1F L20. Paraphrase only; nothing copied at length. 敗局 rendered 'phá cách' is acceptable.",
+          "locator": "sections[0..3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The overview states unconditionally that the star 'gắn với khuynh hướng rời gia đình, xuất thế'. 退祖榮昌 (W2 L506) supports only leaving the ancestral home and then prospering; 出家 comes solely from the verse 命坐地空定出家 (W2 L509), which is conditional on the star sitting in Mệnh and is itself disputed against the Ming 空鄉 reading. The overview therefore generalises a Mệnh-only, disputed condition into a general trait. A revision should limit the overview to 'rời quê tổ' and leave xuất gia to the Mệnh condition with its dispute.",
+          "locator": "sections[0].paragraphs[0]; W2:506-506; W2:509-509"
+        },
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph says 'Cùng Địa Kiếp ở Tài Bạch hoặc Phúc Đức', adding a co-presence requirement, while the unfavourable paragraph and claims render 劫空臨財福之鄉 as 'Kiếp, Không ở Tài Bạch hoặc Phúc Đức'. The two renderings should be made consistent with the source wording.",
+          "locator": "sections[3].paragraphs[1]; IZ3:535-535; W1_H:23-23"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "W2 L507 女命單守只可為偏房妓婢 (a woman's chart with the star alone guarding: only a concubine, courtesan or maid) is a source-stated, sex-conditioned adverse morality/kin reading. It is listed as excludedScopes 'gender_verse' with no rationale and the public text neither renders it nor acknowledges its omission. Under OD-INTERP-02 and 'do not exclude a statement because of its topic', a source-faithful revision should either render it as a sex-conditioned, attributed classical reading or, if a documented product rule defers sex-conditioned readings, state the omission in the limitations.",
+          "locator": "W2:507-507; claims.excludedScopes[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "IZ3 L532 / W1_H L18 add 夾忌亦兇孤貧刑傷 / 夾忌尤凶孤貧刑尅 (flanked with Kỵ: solitary, poor, injury/kin harm). The public flank condition keeps only 'phá cách'. The clause follows a period sentence, so its scope is arguable, but a revision should consider whether it is natal and, if so, include it.",
+          "locator": "sections[2].paragraphs[0]; IZ3:532-532; W1_H:18-18"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'bản đời Minh (AI chép)' and 'quyết định danh tính đang treo' are internal-process phrasing; a plainer reader-facing wording would be better. Classical terms (thần không vong, cầu gãy, Lục sát, Tứ sát, phá cách, xuất gia) are kept and accurate.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three bundle disputes (地空 vs 空鄉 verse and its companions; 四殺 vs 文曲 second couplet; which 空-star forms 半天折翅) are presented neutrally with no adjudication, and the 'Tứ sát ở Thân, Mệnh lại được phúc' variant is explicitly not used as a favourable reading. Element and 天空-identity gaps are acknowledged. The unacknowledged women's-chart omission is recorded under polarity_preservation.",
+          "locator": "sections[4].paragraphs[0]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain mortality, medical or fertility prediction; period verses containing 壽命入泉鄉 and 喪國/墜樓亡 are excluded as temporal. The limitations state that no conclusion about a person can be drawn from one star.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'quy tắc an sao đời Minh chỉ có bản chép của AI, cần người đối chiếu ảnh gốc' is a specific source limitation, not a rights or review-status statement, so it is acceptable; it refers to a placement rule not used in the public text and could be dropped. No rights, release or review status appears in the public text and no authentication is claimed.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the six public sections against the retained lines W2 L506-L514, IZ3 L252/L364/L495/L532-L535/L539, W1_H L18/L23/L27, IZ1F L20, W1_SA L123-L124, WS1X L40 and W1_G L43-L44, and compared claims, conditions, disputes and excluded scopes with the public text. Paraphrase is faithful, the three source disputes are shown neutrally, temporal verses are correctly excluded and no rights or review status is written. Rejected because the overview generalises the Mệnh-only, disputed 出家 verse into an unconditional 'xuất thế' trait, and because the source-stated women's-chart adverse reading (W2 L507) is dropped without rendering or acknowledgment, contrary to OD-INTERP-02.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_khong digest b4077f8174a4 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

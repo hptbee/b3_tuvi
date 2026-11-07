@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_khong",
+  "reviewedDigest": "26d9d5752fc392e215e586b54e8ba631a5023364095aecb7661caf0f2c4c33d8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:28:54Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations paragraph cites a line 'Thiên Không, Địa Kiếp thuộc Hỏa' that is not among the retained citations (the bundle gaps refer to W2 L92 / W1_K L148), so it cannot be checked here. It is used only to explain why no element is given, which is acceptable.",
+          "locator": "sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked: 空亡之神, 斷橋, 空多不吉, 性惡作事虛空, 不行正道, 成敗多端不聚財, 退祖榮昌, 有吉禍輕, 四殺加少者平常論多者下賤 (W2:506); 劫空夾命為敗局 with 夾忌 亦兇/尤凶 variant (IZ3:532, W1_H:18); 劫空臨財福之鄉生來貧賤 (IZ3:535, W1_H:23); 福德遇空劫奔走無力 (IZ1F:20); 紫微卯酉劫空四殺多為脫俗之僧 (IZ3:252); 女命單守只可為偏房妓婢 (W2:507); roster glosses IZ3:364/495/539. All faithfully rendered.",
+          "locator": "W2:506-507; IZ3:532-535; IZ1F:20-20; IZ3:252-252"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 夾忌 clause is correctly flagged as possibly limited to 歲限 by position; the women's 單守 reading is kept to women's charts and its unstated palace acknowledged; the Tử Vi Mão/Dậu condition is kept.",
+          "locator": "sections[3].paragraphs[2]; sections[3].paragraphs[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Retained cited lines contain period verses that are silently omitted: W2:506 tail (太歲二限遇逢，有正曜星加吉者平安 … 項羽英雄，限到天空而喪國), W2:510-511 under the heading 地空入限吉兇訣 (破田莊, 妻子須防有損傷, 財帛多敗失, 更憂壽命入泉鄉), W2:512-514 (Kiếp–Không period verses, both the favourable 卯酉 monk/longevity verse and the adverse 二限最乖張 … 綠珠逢此墜樓亡), IZ3:533 and W1_G:43-44. These include adverse kin, wealth and longevity readings (OD-INTERP-02). The public text neither renders them at source strength nor states that they exist and are not presented; the only allusion is that the 夾忌 clause 'có thể chỉ nói về vận hạn'. The limitations sentence that Thiên Không-named passages are left out does not cover them, since W2:510-511 is headed 地空. A revision should add a neutral statement that the sources carry favourable and severely adverse period verses (including on spouse/children, wealth and lifespan, worded without certain prediction) that are not presented here.",
+          "locator": "W2:506-506; W2:510-514; IZ3:533-533; W1_G:43-44; sections[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the disputes paragraph 受蔭承恩福可佳 is rendered 'được che chở, phúc tốt', dropping 承恩 (receiving favour); minor.",
+          "locator": "sections[4].paragraphs[0]; W2:509-509"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The exclusion of the period verses (W2:506 tail, W2:510-514, IZ3:533, W1_G:43-44) is not acknowledged as a gap in the public text. The three recorded disputes (地空/空鄉 opening, 四殺 vs 文曲 second couplet, 半天折翅 attribution) are themselves shown neutrally and without a verdict.",
+          "locator": "sections[4]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; the limitations disclaim individual conclusions about religious life, marriage or wealth. Lục sát is correctly marked as Vietnamese practice, not a source term.",
+          "locator": "sections[5].paragraphs[0]; sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval or image-verification status in public text; Ming lines attributed to a single AI-read witness described as what it is.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph of the current dia_khong text against the retained lines IZ3:252/364/495/532-535/539, W1_H:18/23/27, W2:506/507/509/510-514, W1_SA:123-124, IZ1F:20, WS1X:40 and W1_G:43-44. The natal readings (空亡之神, 斷橋, conduct, wealth not gathered, 退祖榮昌, grading by 四殺, 劫空夾命 敗局 with the 夾忌 variant and its possible period scope, Tài/Phúc poverty, Phúc Đức 奔走無力, Tử Vi Mão/Dậu monk, the women's 單守 verse) are faithful and conditionally correct, and the three source disputes are shown neutrally. However, the retained period verses, including the 地空入限 verse with adverse spouse/children, wealth and lifespan readings and the Kiếp–Không 二限 verses, are silently omitted with no statement that they exist, failing polarity_preservation and disputes_and_gaps under OD-INTERP-02. Rejected; a revision should add a neutral, non-deterministic note that favourable and adverse period verses exist and are not presented here.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_khong digest 26d9d5752fc3 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
