@@ -237,11 +237,15 @@ jobs:
             test -f /app/docs/knowledge/sources.json
             test -d /app/docs/knowledge/research/fortune/modern-decadal
             if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
-            # Only the three exact runtime domain-decision inputs are admitted; other planning material stays out.
+            # Only the exact runtime adoption/contract inputs are admitted; other planning material stays out.
             test -f /app/docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md
             test -f /app/docs/planning/adoption/M3-D8A.adoption.json
             test -f /app/docs/planning/M3_DECISION_CONTRACT_D8A.md
-            test "$(find /app/docs/planning -type f | wc -l)" -eq 3
+            test -f /app/docs/planning/adoption/M3-D8.adoption.json
+            test -f /app/docs/planning/M3_DECISION_CONTRACT_D8.md
+            planning_expected=$(printf "%s\n" /app/docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/planning/adoption/M3-D8A.adoption.json /app/docs/planning/M3_DECISION_CONTRACT_D8A.md /app/docs/planning/adoption/M3-D8.adoption.json /app/docs/planning/M3_DECISION_CONTRACT_D8.md | sort)
+            planning_actual=$(find /app/docs/planning -type f -o -type l | sort)
+            test "$planning_actual" = "$planning_expected"
             test -f /app/backend/src/knowledge/stars/star-release.v2.json
             test -f /app/backend/scripts/buildStarRelease.mjs
             test -f /app/backend/scripts/buildV3Release.mjs

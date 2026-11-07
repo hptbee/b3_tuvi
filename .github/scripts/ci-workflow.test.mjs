@@ -171,11 +171,14 @@ test('domain-backed backend and frontend tests retain the accepted Git base and 
     assert.doesNotMatch(text, /V3_DOMAIN_AUTHORITY_BASE:.*github\.(sha|head_ref)/, 'a PR cannot choose itself as the authority base');
 });
 
-test('image contract allows only the three exact runtime domain files under planning', () => {
+test('image contract allows only the exact registered runtime domain files under planning', () => {
     const images = jobBody('images');
-    const required = ['adoption/DR-B19D19-LAYER.final-disposition.md', 'adoption/M3-D8A.adoption.json', 'M3_DECISION_CONTRACT_D8A.md'];
+    const required = ['adoption/DR-B19D19-LAYER.final-disposition.md', 'adoption/M3-D8A.adoption.json', 'M3_DECISION_CONTRACT_D8A.md', 'adoption/M3-D8.adoption.json', 'M3_DECISION_CONTRACT_D8.md'];
     for (const file of required) assert.ok(images.includes(`test -f /app/docs/planning/${file}`), file);
-    assert.ok(images.includes('test "$(find /app/docs/planning -type f | wc -l)" -eq 3'), 'extra planning content is rejected');
+    const expected = images.split('\n').find(line => line.includes('planning_expected='));
+    assert.deepEqual(expected.match(/\/app\/docs\/planning\/[A-Za-z0-9_./-]+/g).sort(), required.map(file => `/app/docs/planning/${file}`).sort());
+    assert.ok(images.includes('planning_actual=$(find /app/docs/planning -type f -o -type l | sort)'), 'unexpected files and symbolic links are observed');
+    assert.ok(images.includes('test "$planning_actual" = "$planning_expected"'), 'extra planning content is rejected by exact identity');
     for (const path of ['/app/backend/test', '/app/scripts', '/app/frontend', '/app/.git', '/app/.b3', '/app/backend/.env']) assert.ok(images.includes(path), path);
     assert.ok(images.includes('app code is writable by the runtime user'));
 });
