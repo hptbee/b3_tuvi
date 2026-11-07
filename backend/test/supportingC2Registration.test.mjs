@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 // Actual frozen-source registration and HTTP boundaries; no registered review is simulated in canonical files.
 // Registration identity is checked on the pre-revision canonical packet; later editorial revisions and genuine AI
 // decisions are checked as committed lifecycle data, never by hard-coded release counts or post-review digests.
@@ -106,9 +107,9 @@ async function assertServed(url,id,query,withheldPattern){
 test('C2 registration preserves exact source-ready identities, source revisions and digests',()=>{
  assert.equal(inputs.revisionProblem,null);
  assert.deepEqual(canonical.records.slice(0,12),JSON.parse(read(basePath)).records);
- assert.equal(canonical.records.length,51);assert.equal(packet.records.length,51);
+ assert.deepEqual(canonical.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  assert.deepEqual(canonical.records.slice(13,15),addition.records);
- assert.equal(new Set(packet.records.map(r=>r.starId)).size,51);
+ assert.equal(new Set(packet.records.map(r=>r.starId)).size,CANONICAL_SUPPORTING_STAR_IDS.length);
  // Pre-revision registration pin; any later wording change must go through a committed revision.
  assert.equal(canonical.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
  assertOnlyCommittedRevisions();

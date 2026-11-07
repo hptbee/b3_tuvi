@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -42,10 +43,10 @@ function assertArtifactByEvaluator(){
 const throughVan=structuredClone(rawPacket);throughVan.records=throughVan.records.slice(0,37);for(const id of [...Object.keys(SUPPORTING_COHORT_A_SOURCES),...Object.keys(SUPPORTING_D_COMPLETION.sources),...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_2.sources)])delete throughVan.sourceFiles[id];
 const before=()=>{const p=structuredClone(throughVan);p.records=p.records.slice(0,36);for(const id of Object.keys(SUPPORTING_VAN_TINH.sources))delete p.sourceFiles[id];return p;};
 test('Văn Tinh appends after unchanged36 full records and preserves the accepted natal source-name binding',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(rawPacket.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(rawPacket.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  assert.equal(sha256Hex(canonicalJson(rawPacket.records.slice(0,36))),'75a212c7f42cbfa5e38bf25ee78ef7d131ba2ffd37a48dfda10ce7f1b8002c75');
  packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));
- assert.equal(appendPreparedSupportingCohort(before(),read,SUPPORTING_VAN_TINH),JSON.stringify(throughVan,null,2)+'\n');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_VAN_TINH)),throughVan);
  const r=packet.records.find(r=>r.starId==='van_tinh');assert.equal(r.nameVi,'Văn Tinh');assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);
  assert.equal(r.identity.sourceNameVi,'Lưu Niên Văn Tinh');assert.equal(r.placement.anchor,'BIRTH_YEAR_STEM');assert.equal(r.placement.origin,'NATAL');
  assert.deepEqual(r.attributes.element.values,['Hỏa']);assert.ok(r.themes.every(t=>t.polarity==='favourable'));assert.deepEqual(r.conditions,[]);

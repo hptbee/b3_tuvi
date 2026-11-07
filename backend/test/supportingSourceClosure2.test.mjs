@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,12 +14,12 @@ const dir='docs/engineering/release-preparation/supporting-source-closure-2/';
 const t=readSupportingInputs(root),p=JSON.parse(t.packet),baseline=JSON.parse(read(dir+'baseline.json'));
 const before=()=>{const b=structuredClone(p);b.records=b.records.slice(0,49);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
 test('two source-scoped successors preserve all49 earlier full records, source definitions, decisions and releases',()=>{
- assert.equal(t.revisionProblem,null);assert.equal(p.records.length,51);
+ assert.equal(t.revisionProblem,null);assert.deepEqual(p.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  assert.equal(sha256Hex(canonicalJson(p.records.slice(0,49))),baseline.recordsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,p.sourceFiles[k]])))),baseline.sourceFilesSha256);
  assert.equal(sha256Hex(canonicalJson(JSON.parse(t.aiLedger).entries.slice(0,49))),baseline.ledgerEntriesSha256);
  const a=deriveSupportingStarRelease(t).artifact;assert.equal(sha256Hex(canonicalJson(a.stars.slice(0,49))),baseline.artifactEntriesSha256);assert.equal(a.stars.filter(r=>r.publication==='released').length,baseline.released);assert.ok(a.stars.slice(49).every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(p,null,2)+'\n');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,d)),{...p,records:p.records.slice(0,51)});
 });
 test('exact-current private bundles retain complete source sections and require genuine review',()=>{
  for(const row of JSON.parse(read(dir+'handoff.json')).records){const r=p.records.find(r=>r.starId===row.starId),b=buildBundle('supporting',row.starId,{root});

@@ -62,7 +62,7 @@ it('preserves the complete committed supporting publication index through canoni
 });
 
 it.each([
- ['loc_ton','released'],['thien_quan','withheld'],['tam_thai','unregistered']
+ ['loc_ton','released'],['thien_quan','withheld'],['luu_ha','withheld'],['tam_thai','unregistered']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
  const {star,palace}=selected(chart,starId);const selection={starId,palaceId:functionPalaceId(palace)};

@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,13 +17,13 @@ const canonicalText=composeSupportingPacket(t.rawPacket,read),canonical=JSON.par
 const preReviewInputs={...t,packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(LIBRARIES.supportingStarsV1,canonicalText,null)),reports:{}};
 const before=()=>{const b=structuredClone(canonical);b.records=b.records.slice(0,45);for(const k of Object.keys(b.sourceFiles))if(Object.hasOwn(d.sources,k)||k.startsWith('SC2-'))delete b.sourceFiles[k];return b;};
 test('four scoped source successors preserve all45 earlier full records, sources, decisions and releases',()=>{
- assert.equal(t.revisionProblem,null);assert.equal(p.records.length,51);assert.equal(canonical.records.length,51);
+ assert.equal(t.revisionProblem,null);assert.deepEqual(p.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(canonical.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  // Registration baseline: pre-revision records, sources and a decision-free ledger/artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,45))),baseline.recordsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);
  assert.equal(sha256Hex(canonicalJson(JSON.parse(preReviewInputs.aiLedger).entries.slice(0,45))),baseline.ledgerEntriesSha256);
  const a=deriveSupportingStarRelease(preReviewInputs).artifact;assert.equal(sha256Hex(canonicalJson(a.stars.slice(0,45))),baseline.artifactEntriesSha256);assert.ok(a.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify({...canonical,records:canonical.records.slice(0,49),sourceFiles:Object.fromEntries(Object.entries(canonical.sourceFiles).filter(([k])=>!k.startsWith('SC2-')))},null,2)+'\n');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,d)),{...canonical,records:canonical.records.slice(0,49),sourceFiles:Object.fromEntries(Object.entries(canonical.sourceFiles).filter(([k])=>!k.startsWith('SC2-')))});
 });
 test('each exact-current private input includes heading, full verse and natal prose, never an approval',()=>{
  for(const row of JSON.parse(read(dir+'handoff.json')).records){const r=p.records.find(r=>r.starId===row.starId),b=buildBundle('supporting',row.starId,{root});

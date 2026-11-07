@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 // Canonical registration is distinct from source authentication and publication.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +44,7 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('three bounded original cores preserve all23 preceding records byte-equivalently and exclude limited Dao/Hong',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(base.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(base.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,23))),'29b6cf6d4ab2c966b9b9f857f1bf60898109b859ff6db4714ec970f8f702d403');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_FIVE_CORE)).records,base.records.slice(0,26));
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
@@ -99,7 +100,7 @@ test('canonical evaluator and current-digest bundles verify integrity but grant 
   assert.deepEqual(entry.rights,{status:'UNRESOLVED'});assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
   if(result.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest),id);
  }
- const artifact=derived.artifact;assert.equal(artifact.stars.length,51);
+ const artifact=derived.artifact;assert.deepEqual(artifact.stars.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  for(const s of artifact.stars){const result=derived.evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
   assert.equal(s.publication,result.eligible?'released':'withheld',s.starId);
   if(result.eligible){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}

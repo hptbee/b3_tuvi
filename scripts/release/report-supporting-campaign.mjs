@@ -74,7 +74,8 @@ export function readCampaignInputs(root = ROOT) {
   packet.records.forEach((record, ri) => (record.conditions ?? []).forEach((condition, ci) => {
     const tokens = [condition.palaceToken, condition.functionalPalaceVi,
       ...(condition.kind === 'SOURCE_PROSE_ONLY_CONTEXTUAL' && condition.bodyNotFunctionalPalace ? condition.sourceTokens ?? [] : [])];
-    let palaceIds = [...new Set(tokens.map(token => palaceNames.get(token)).filter(Boolean))];
+    let palaceIds = [...new Set([...tokens.map(token => palaceNames.get(token)).filter(Boolean),
+      ...(palaces.some(p => p.palaceId === condition.palaceId) ? [condition.palaceId] : [])])];
     // Explicit scoped successor: the canonical key and source span identify this disjunction.
     // No general prose search or automatic palace inference is used.
     if (record.starId === 'giai_than' && condition.key === 'dien_or_tai_toa_thu') palaceIds = ['dien_trach', 'tai_bach'];
