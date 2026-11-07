@@ -93,9 +93,9 @@ test('committed runtime: declared records are authorized only with an owner capa
     const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
     const released = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released').length;
-    // The real pinned base carries D-8a only: the D8-REG record (Thien Co 03a) stays authorized (a capability exists) but can never be served until the base carries the D-8 adoption record.
+    // The real pinned base carries D-8a only: the D8-REG record (Thien Co 03a) is dropped (its decision is not active), so it is never served and never makes a selection undetermined, until the base carries the D-8 adoption record.
     assert.deepEqual([...activeDecisions(capability)], [D8A]);
-    assert.equal(on.releasedCount(), released);
+    assert.equal(on.releasedCount(), released - 1);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
     assert.equal(off.releasedCount(), released - DECLARED.length);
     // Thien Co 03a (D8-REG) is never served on the real base: the owner capability does not carry its decision. A positive is undetermined, never APPLIES.
