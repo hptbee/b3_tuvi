@@ -50,7 +50,8 @@ test('the image includes the runtime artifact through backend/src', () => {
 });
 
 test('every registered V3 wave cohort and unit source is copied into the image', () => {
-    const required = [...new Set(V3_WAVE_COHORTS.flatMap(({ cohort, units }) => [cohort, units]))];
+    const required = [...new Set(V3_WAVE_COHORTS.flatMap(({ cohort, units }) => [cohort, units,
+        ...JSON.parse(fs.readFileSync(path.join(root, cohort), 'utf8')).sources.map(source => source.path)]))];
     const missing = required.filter(target => !sources.some(source => copies(source, target)));
     assert.deepEqual(missing, [], 'registered source derivation must not lose cohorts in Git-less images');
 });
@@ -74,6 +75,9 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
         'docs/planning/adoption/M3-D8A.adoption.json',
         'docs/planning/M3_DECISION_CONTRACT_D8A.md',
+        'docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json',
+        'docs/planning/adoption/M3-D8.adoption.json',
+        'docs/planning/M3_DECISION_CONTRACT_D8.md',
         'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md',
         'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',

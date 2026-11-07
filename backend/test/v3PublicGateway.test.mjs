@@ -63,6 +63,9 @@ test('declared production image data supports canonical checks and real released
   'backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
   'docs/planning/adoption/M3-D8A.adoption.json',
   'docs/planning/M3_DECISION_CONTRACT_D8A.md',
+  'docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json',
+  'docs/planning/adoption/M3-D8.adoption.json',
+  'docs/planning/M3_DECISION_CONTRACT_D8.md',
   'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
@@ -147,7 +150,7 @@ test('declared production image data supports canonical checks and real released
  const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});const declaredReleased=records.filter(r=>r.editorialDefinition.servedUnder&&V3_COMMITTED_RELEASED.includes(r.starId));
  // Pin identities, not a count copied from the runtime: the rejected That Sat :19 stays out.
  assert.deepEqual(declaredReleased.map(r=>unitIdOf(r.starId)).sort(),[
-  'M3:menh:cu_mon:08d','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
+  'M3:menh:cu_mon:08d','M3:menh:thien_co:03a','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
   'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
   'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02'
  ].sort());

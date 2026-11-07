@@ -12,7 +12,7 @@ import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpret
 import {prepareV3Chart} from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),corpus=loadP2ExecutionCorpus(root),p4=loadPalaceDossierRuntime(root,corpus),runtime=loadWholeChartRuntime(root,corpus,p4);
 const independent=JSON.parse(readFileSync(new URL('../../docs/knowledge/research/v3-p5-domain-completeness/completeness-evidence.json',import.meta.url)));
 function cast(f){const [year,month,day]=f.solar.split('-').map(Number),input={day,month,year,hour:f.hourIndex*2,gender:f.sex==='female'?-1:1};
@@ -29,7 +29,7 @@ test('Ref001 delta is five separate natal identities; all119 P2 units and all12 
  assert.ok(n.unitIds.every(id=>!Object.hasOwn(after.units,id)&&n.units[id].unit.scope==='NATAL_RELATION'));
  assert.deepEqual(after.gaps.filter(g=>g.status==='NO_UNIT').map(g=>g.gapId),['P5-G-THAN','P5-G-YIN','P5-G-LORD']);
  assert.deepEqual(after.gaps.find(g=>g.gapId==='P5-G-CUC').remainingRelations,['SAME','OVERCOME_BY']);
- assert.ok(after.candidates.every(c=>!c.executableUnit));assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
+ assert.ok(after.candidates.every(c=>!c.executableUnit));assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
 });
 test('all nine P5 fixtures retain independent45 applicability outcomes and prepared source/fact provenance',()=>{
  for(const f of independent.contexts){

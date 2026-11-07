@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { contentDigestOf, canonicalJson } from '../../backend/src/knowledge/stars/starContent.js';
+import { SUPPORTING_ADDITION_IDS } from '../../backend/src/knowledge/stars/supportingRegistrations.js';
+import { copyReleaseDirs } from '../../backend/test/fixtures/revisionFixtures.mjs';
 import { buildSupportingPublicContent } from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import { GATES, starLibraryV2Evaluator, supportingStarEvaluator } from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import { LIBRARIES, deriveRelease, serialize } from '../../backend/scripts/buildStarRelease.mjs';
@@ -18,11 +20,10 @@ import { aiFixtureTexts, withoutApprovals } from '../../backend/test/fixtures/ai
 import { readReviewInputs, buildReviewPackets, buildUnifiedReviewPackets, writeReviewPackets, runCli } from './generate-star-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// After every committed AI decision (the latest, the approval of tu_vi at its r2 digest, is dated 2026-10-24T18:44:41Z),
-// so the evaluation at NOW derives exactly the committed artifact.
-const NOW = Date.parse('2026-10-24T19:00:00Z');
+// Fixed after the committed November editorial history; an October clock cannot reproduce its artifact.
+const NOW = Date.parse('2026-11-08T00:00:00Z');
 const MAIN = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh', 'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong', 'that_sat', 'pha_quan'];
-const SUPPORTING = ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat'];
+const SUPPORTING = ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat', ...SUPPORTING_ADDITION_IDS];
 const INPUT = { main: readReviewInputs(ROOT), supporting: readReviewInputs(ROOT, 'supporting') };
 const LIBRARY = { main: JSON.parse(INPUT.main.packet), supporting: JSON.parse(INPUT.supporting.packet) };
 const CONFIG = { main: LIBRARIES.starLibraryV2, supporting: LIBRARIES.supportingStarsV1 };
@@ -50,8 +51,9 @@ const scratch = t => {
 const installInputs = (root, library, inputs = INPUT[library]) => {
     for (const [key, relative] of Object.entries(CONFIG[library].paths)) {
         fs.mkdirSync(path.dirname(path.join(root, relative)), { recursive: true });
-        fs.writeFileSync(path.join(root, relative), inputs[key] ?? 'null');
+        fs.writeFileSync(path.join(root, relative), (key === 'packet' ? inputs.rawPacket ?? inputs.packet : inputs[key]) ?? 'null');
     }
+    copyReleaseDirs(root, [CONFIG[library]]);
 };
 function assertClosed(library, inputs, id = library === 'main' ? 'tu_vi' : 'loc_ton') {
     let packets;
@@ -95,13 +97,13 @@ for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) {
     });
 }
 
-test('multi-library: unified index has 26 distinct packets, both groups and library-specific links', () => {
+test('multi-library: unified index covers every registered canonical packet, both groups and library-specific links', () => {
     const packets = all();
-    assert.equal(packets.size, 28);
-    assert.equal([...packets.keys()].filter(name => !name.endsWith('index.md')).length, 26);
+    assert.equal(packets.size, MAIN.length + SUPPORTING.length + 2);
+    assert.equal([...packets.keys()].filter(name => !name.endsWith('index.md')).length, MAIN.length + SUPPORTING.length);
     const index = packets.get('index.md');
     assert.match(index, /Main Stars[^\n]*14/i);
-    assert.match(index, /Supporting Stars[^\n]*12/i);
+    assert.match(index, new RegExp(`Supporting Stars[^\\n]*${SUPPORTING.length}`, 'i'));
     for (const [library, ids] of [['main', MAIN], ['supporting', SUPPORTING]]) for (const id of ids) {
         contains(index, fileFor(library, id), `${id} local link`);
         contains(index, LIBRARY[library].records.find(record => record.starId === id).nameVi, `${id} name`);
@@ -139,20 +141,39 @@ test('multi-library: source family, evidence line/hash metadata and rights cavea
         }
         const sources = new Set();
         const sourceKeys = value => {
-            if (!value || typeof value !== 'object') return;
+            if (!value || typeof value !== 'object' || value === record.status) return;
             if (typeof value.source === 'string') sources.add(value.source);
             Object.values(value).forEach(sourceKeys);
         };
         sourceKeys(record);
         for (const key of sources) {
             const source = LIBRARY.supporting.sourceFiles[key];
-            assert.ok(source, `${record.starId}: recorded witness ${key}`);
+            if (!source) {
+                contains(markdown, key, `${record.starId}: unresolved original witness identity`);
+                contains(markdown, 'NOT RECORDED / UNAVAILABLE', `${record.starId}: no invented witness definition`);
+                continue;
+            }
             for (const text of strings(source)) assert.ok(strings(blocks).includes(text), `${record.starId}: witness definition ${key}`);
         }
         assert.match(markdown, /not authenticate|not.*authenticity|not.*verification proof/i);
         assert.match(markdown, /software license|software licen[cs]e|open.source/i);
         assert.match(markdown, /rights|copyright/i);
     }
+});
+
+test('multi-library: status source is not a witness, while an unknown citation remains explicitly unavailable', () => {
+    const packet = structuredClone(LIBRARY.supporting);
+    const record = packet.records.find(r => r.starId === 'thien_tru');
+    record.status.source = 'STATUS_SENTINEL';
+    record.themes[0].evidence.push({source: 'MISSING_WITNESS_SENTINEL', startLine: 1, endLine: 1});
+    const markdown = output('supporting', {...UNAPPROVED.supporting, packet: JSON.stringify(packet)}).get('supporting/thien_tru.md');
+    const witnesses = markdown.split('### Witness\n\n').slice(1);
+    assert.ok(witnesses.every(section => !section.split('Packet source definition')[0].includes('STATUS_SENTINEL')));
+    const missing = witnesses.find(section => section.split('Packet source definition')[0].includes('MISSING_WITNESS_SENTINEL'));
+    assert.ok(missing);
+    assert.match(missing, /NOT RECORDED \/ UNAVAILABLE/);
+    contains(markdown, 'STATUS_SENTINEL', 'complete original record status is preserved');
+    assert.equal(identity(markdown).publicationReadiness, 'WITHHELD');
 });
 
 test('multi-library: generation is deterministic and leaves canonical inputs and ledgers unchanged', () => {
@@ -226,7 +247,7 @@ test('multi-library: synthetic supporting release traverses the real evaluator a
     const texts = { ...aiFixtureTexts(CONFIG.supporting, packet, { approve: ['kinh_duong'] }), ledger: ledgerText(packet) };
     const { artifact, evaluation } = deriveRelease(CONFIG.supporting, texts, { now: NOW });
     assert.deepEqual(evaluation.eligibleStarIds, ['kinh_duong']);
-    const fixtures = { ...INPUT.supporting, ...texts, artifact: JSON.stringify(artifact) };
+    const fixtures = { ...INPUT.supporting, ...texts, rawPacket: packet, revisions: {}, revisionProblem: null, artifact: JSON.stringify(artifact) };
     const markdown = output('supporting', fixtures).get('supporting/kinh_duong.md');
     assert.equal(identity(markdown).evaluatedReleaseEligibility, 'ELIGIBLE');
     assert.equal(identity(markdown).committedArtifactPublication, 'RELEASED');
@@ -293,10 +314,10 @@ test('multi-library: legacy/explicit main, supporting singles and unified CLI wr
     assert.deepEqual(runCli(['--library', 'main', '--star', 'thien_phu'], { root, now: NOW }), ['thien_phu.md']);
     assert.deepEqual(runCli(['--library', 'supporting', '--star', 'loc_ton'], { root, now: NOW }), ['supporting/loc_ton.md']);
     assert.deepEqual(runCli(['--star', 'van_xuong', '--library', 'supporting'], { root, now: NOW }), ['supporting/van_xuong.md']);
-    assert.equal(runCli(['--library', 'supporting', '--all'], { root, now: NOW }).length, 13);
-    assert.equal(runCli(['--library', 'all', '--all'], { root, now: NOW }).length, 28);
+    assert.equal(runCli(['--library', 'supporting', '--all'], { root, now: NOW }).length, SUPPORTING.length + 1);
+    assert.equal(runCli(['--library', 'all', '--all'], { root, now: NOW }).length, MAIN.length + SUPPORTING.length + 2);
     const onDisk = fs.readFileSync(path.join(root, '.b3/star-review/index.md'), 'utf8');
-    assert.match(onDisk, /Main Stars[^\n]*14/i); assert.match(onDisk, /Supporting Stars[^\n]*12/i);
+    assert.match(onDisk, /Main Stars[^\n]*14/i); assert.match(onDisk, new RegExp(`Supporting Stars[^\\n]*${SUPPORTING.length}`, 'i'));
 });
 
 test('multi-library: combined invalid input leaves an existing successful index and packets untouched', t => {

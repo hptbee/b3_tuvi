@@ -7,7 +7,7 @@ import {readV3Inputs, V3_LIBRARY, deriveV3Release} from '../scripts/buildV3Relea
 import {createV3ReleaseRuntime, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 
 const now = Date.parse('2026-10-29T00:00:00Z');
 test('HTTP /2 overlays and V3 publication withhold uncertain natal placements without private evidence', async t => {
@@ -42,7 +42,7 @@ test('HTTP /2 overlays and V3 publication withhold uncertain natal placements wi
         }
     }
     assert.equal(executed, 0);
-    assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
+    assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
     // The committed release is withheld (not_evaluable) for every uncertain calendar too.
     for (const f of calendarSafetyFixtures.filter(f => f.certainty !== 'COMPUTED')) assert.equal(defaultV3Release.interpret(f.input, {starId: 'vu_khuc', palaceId: 'thien_di'}).availability, 'not_evaluable');
 });
