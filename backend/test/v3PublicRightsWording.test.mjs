@@ -22,7 +22,7 @@ test('the rights pattern flags Vietnamese and English rights wording and nothing
 
 test('every released V3 record serves no rights wording and carries the canonical provenance note',()=>{
  const released=artifact.candidates.filter(c=>c.publication==='released');
- assert.equal(released.length,29);
+ assert.equal(released.length,35);
  for(const c of released){
   for(const s of strings(c.publicContent))assert.ok(!PUBLIC_RIGHTS_WORDING.test(s),`${c.candidateId}: ${s.slice(0,60)}`);
   assert.deepEqual(c.provenance,{sourceAuthentication:'unverified',noteVi:PROVENANCE_NOTE_VI},c.candidateId);

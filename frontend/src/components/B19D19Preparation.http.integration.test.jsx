@@ -26,7 +26,7 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it.each(fixture.cases)('B19D19: only the reviewed Hợi/Canh prose reading is published through HTTP/client/React: $id',async f=>{
+it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpublished while 04a is held by the rights-wording gate: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json(),menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
@@ -39,14 +39,11 @@ it.each(fixture.cases)('B19D19: only the reviewed Hợi/Canh prose reading is pu
  const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.availability==='released');
  render(<ChartReadings resource={resource}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
- if(f.proseNecessaryMatch){
-  expect(td).toHaveLength(1);
-  const region=within(panel).getByRole('region',{name:/Thiên Đồng tại cung Mệnh/});
-  for(const text of [...released04a.publicContent.paragraphs,released04a.publicContent.conditionVi,released04a.publicContent.attributionVi])expect(region.textContent).toContain(text);
- }else{
-  expect(td).toHaveLength(0);
-  expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
-  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
- }
+ // M3:menh:thien_dong:04a is approved but held by the V3_PUBLIC_RIGHTS_WORDING gate (#387): until its text is corrected and re-reviewed
+ // nothing is served, including on the Hoi/Canh prose charts.
+ if(f.proseNecessaryMatch)expect(released04a.publication).toBe('withheld');
+ expect(td).toHaveLength(0);
+ expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+ expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
 },15000);
