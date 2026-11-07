@@ -1,7 +1,9 @@
 # Current fourteen held supporting records
 
-Baseline: merged main `c52fb6cd` (2026-11-07). This successor does not revise
-historical handoffs, source captures, canonical records, reports or ledgers.
+Baseline: merged main `c52fb6cd` (2026-11-07). The initial metadata phase preserves historical handoffs, source captures,
+reports and ledgers. Its later rejection-motivated `REVISIONS-7.json` changes
+only Thiên Tài/Giải Thần wording and requires fresh digest-bound review;
+canonical identity sync and artifact regeneration are serialized at integration.
 The [current metadata](handoff.generated.json) binds each identity, current
 content digest, source revision, editorial version, source spans, blockers and
 private-bundle hash. It contains no full review bundle or source passage.

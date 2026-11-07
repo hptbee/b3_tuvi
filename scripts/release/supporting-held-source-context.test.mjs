@@ -41,8 +41,11 @@ test('pypdf completion rejects missing, changed, oversized, symlinked and hardli
  for(const kind of ['missing','changed','oversized','directory','symlink','hardlink','ancestor']){
   const f=fixture(t);fs.unlinkSync(f.file);
   if(kind==='changed')fs.writeFileSync(f.file,'changed');if(kind==='oversized')fs.writeFileSync(f.file,'x'.repeat(65537));if(kind==='directory')fs.mkdirSync(f.file);
-  if(kind==='symlink'||kind==='hardlink'){const other=path.join(f.root,'other');fs.writeFileSync(other,f.text);if(kind==='symlink')fs.symlinkSync(other,f.file);else fs.linkSync(other,f.file);}
-  if(kind==='ancestor'){fs.rmdirSync(f.directory);const other=path.join(f.root,'outside');fs.mkdirSync(other);fs.writeFileSync(path.join(other,path.basename(f.file)),f.text);fs.symlinkSync(other,f.directory);}
+  if(kind==='symlink'||kind==='hardlink'){const other=path.join(f.root,'other');
+   // Windows junctions exercise reparse-point refusal without administrator file-symlink privilege.
+   if(kind==='symlink'&&process.platform==='win32'){fs.mkdirSync(other);fs.symlinkSync(other,f.file,'junction');}
+   else{fs.writeFileSync(other,f.text);if(kind==='symlink')fs.symlinkSync(other,f.file,'file');else fs.linkSync(other,f.file);}}
+  if(kind==='ancestor'){fs.rmdirSync(f.directory);const other=path.join(f.root,'outside');fs.mkdirSync(other);fs.writeFileSync(path.join(other,path.basename(f.file)),f.text);fs.symlinkSync(other,f.directory,process.platform==='win32'?'junction':'dir');}
   assert.throws(()=>withCompleteSourceContext(f.bundle,{root:f.root}),/SOURCE_CONTEXT_(UNAVAILABLE|HASH)|unsafe review output directory/,kind);
  }
 });
