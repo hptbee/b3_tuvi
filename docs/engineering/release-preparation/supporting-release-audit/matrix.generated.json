@@ -1,12 +1,13 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "2d34343d8bc2f4cb7954f8009634609961495bda",
+  "acceptedMain": "3869e828ec15dfb17a4df70b51f0ce240568427c",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 45,
+  "canonical": 49,
   "released": 37,
   "classifications": {
     "RELEASED": 37,
+    "REVIEW_READY": 4,
     "REVISION_REQUIRED": 2,
     "SOURCE_BLOCKED": 6
   },
@@ -34,7 +35,14 @@
     "status": "REVIEW_NOT_PERFORMED",
     "reason": "This tool only prepares handoffs and never invokes a reviewer. The session capability check and actual review results must be reported separately. GPT agents are not eligible substitutes."
   },
-  "batches": [],
+  "batches": [
+    [
+      "thien_quan",
+      "phuong_cac",
+      "long_tri",
+      "thien_phuc"
+    ]
+  ],
   "records": [
     {
       "starId": "loc_ton",
@@ -5502,6 +5510,180 @@
         "path": ".b3/ai-review/supporting/pha_toai.json",
         "canonicalJsonSha256": "ee0bdd5944d59250c8f79b70171e9d68f60d3c6e17d6fa0e6768967af8aa93d1",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star pha_toai"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_quan",
+      "recordId": "supporting-stars-v1.thien_quan",
+      "sourceRevision": "bfced811258c0a75122e707acaa88c16be301cdf3e08fe2ee5d0b76fa85e86e9",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "contentDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 2,
+        "spans": [
+          {
+            "key": "SC1-QUAN:2-2",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-quan.txt",
+            "lfSha256": "a70583d4c9ddfaf67edb24b9327408391cf18a7657be21e2046a025189893508",
+            "checked": true
+          },
+          {
+            "key": "SC1-QUAN:1-3",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-quan.txt",
+            "lfSha256": "c2aa5fdb1a221fe186443e85bf92a9b37dccadc12012e0625fd77133765192cf",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_quan.json",
+        "canonicalJsonSha256": "ad5650fb14d0788d63e33f13e8a83013448c6907de60a7b15aa1b32ffef17bc8",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_quan"
+      },
+      "pr": null
+    },
+    {
+      "starId": "phuong_cac",
+      "recordId": "supporting-stars-v1.phuong_cac",
+      "sourceRevision": "84a78e1bdc2bb32e188e974f5500666c7103ef077954a321d1c03cbe5e68b12f",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "contentDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 2,
+        "spans": [
+          {
+            "key": "SC1-LP:2-2",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+            "lfSha256": "3288a269362aa9b1c3f1181b4e0377c873926e8635987fa1b5b4dbe5b43eb6d5",
+            "checked": true
+          },
+          {
+            "key": "SC1-LP:1-3",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/phuong_cac.json",
+        "canonicalJsonSha256": "58399ca97fe6c857889935497287a2a8eca7abfa7e4d3a29be90de5e4bb7384c",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star phuong_cac"
+      },
+      "pr": null
+    },
+    {
+      "starId": "long_tri",
+      "recordId": "supporting-stars-v1.long_tri",
+      "sourceRevision": "61a2d6aded78ed92fe5cbead0fb720d5936c9cbb5f75b16b4191e80c27c0224f",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "contentDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 2,
+        "spans": [
+          {
+            "key": "SC1-LP:2-2",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+            "lfSha256": "3288a269362aa9b1c3f1181b4e0377c873926e8635987fa1b5b4dbe5b43eb6d5",
+            "checked": true
+          },
+          {
+            "key": "SC1-LP:1-3",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/long_tri.json",
+        "canonicalJsonSha256": "7ea38260365b24d02452553eefe6adffb5189abfc0789647f94bed4c713e4acf",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star long_tri"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_phuc",
+      "recordId": "supporting-stars-v1.thien_phuc",
+      "sourceRevision": "48ad2f341f5f72e8fdccd78840abac4c04d797955dd38e7034e5596874666dd2",
+      "editorialVersion": "supporting-source-closure-1.1",
+      "contentDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "SC1-PHUC:2-2",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-phuc.txt",
+            "lfSha256": "0b2a4c61e8c6e7363b0bbd2b25707c05cc953c10b7b9bf53d15d0a89aeec3d74",
+            "checked": true
+          },
+          {
+            "key": "SC1-PHUC:1-3",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-phuc.txt",
+            "lfSha256": "75b89a1a14d5b196603b691573316aee55b8befb7e58557105687b43352c24fb",
+            "checked": true
+          },
+          {
+            "key": "SC1-PHUC:3-3",
+            "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-phuc.txt",
+            "lfSha256": "e2dac186dd3dae1d98c699180b0d32c0cfce603d8fee6be7fd5d01c4fffba237",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_phuc.json",
+        "canonicalJsonSha256": "51e28e0a42ef387d4453748f5d55a9ed5ef31dc6f666b73cbbeb7a4e4fa024ae",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_phuc"
       },
       "pr": null
     }

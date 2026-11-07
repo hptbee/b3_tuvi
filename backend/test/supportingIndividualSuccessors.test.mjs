@@ -7,7 +7,7 @@ import {composeSupportingPacket} from '../src/knowledge/stars/supportingAddition
 import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
 import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
-import {SUPPORTING_INDIVIDUAL_SUCCESSORS as d} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_INDIVIDUAL_SUCCESSORS as d,SUPPORTING_SOURCE_CLOSURE_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {buildBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
@@ -56,16 +56,17 @@ function assertArtifactFollowsEvaluator(){
   else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
  return a;
 }
-const before=()=>{const b=structuredClone(canonical);b.records=b.records.slice(0,42);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
+const throughIndividual=structuredClone(canonical);throughIndividual.records=throughIndividual.records.slice(0,45);for(const k of Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources))delete throughIndividual.sourceFiles[k];
+const before=()=>{const b=structuredClone(throughIndividual);b.records=b.records.slice(0,42);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
 test('three independent source-scoped additions preserve every previous42 complete record and decision',()=>{
- assert.equal(t.revisionProblem,null);assert.equal(p.records.length,45);assert.equal(canonical.records.length,45);
+ assert.equal(t.revisionProblem,null);assert.equal(p.records.length,49);assert.equal(canonical.records.length,49);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,42))),baseline.recordsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourcesSha256);
  assert.equal(sha256Hex(canonicalJson(JSON.parse(preReviewInputs.aiLedger).entries.slice(0,42))),baseline.ledgerEntriesSha256);
  const preArtifact=deriveSupportingStarRelease(preReviewInputs).artifact;assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,42))),baseline.artifactEntriesSha256);
  assert.ok(preArtifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,d),canonicalText);
+ assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(throughIndividual,null,2)+'\n');
  // Current lifecycle: effective records differ only through committed revisions; every ledger decision is a committed
  // report; publication follows the evaluator (a Han-bearing record is never eligible).
  assertOnlyCommittedRevisions();

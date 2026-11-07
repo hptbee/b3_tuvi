@@ -157,6 +157,7 @@ export const unitTests = [
     'test/supportingDCompletion.test.mjs',
     'test/supportingIndividualSuccessors.test.mjs',
     'test/supportingSourceContext.test.mjs',
+    'test/supportingSourceClosure1.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',

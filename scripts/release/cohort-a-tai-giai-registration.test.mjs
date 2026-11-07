@@ -88,7 +88,7 @@ function assertCurrentBundle(id){
 }
 
 test('proof: all 37 prior records, source definitions, ledger and artifact entries are unchanged',()=>{
- assert.equal(texts.revisionProblem,null);assert.equal(packet.records.length,45);assert.equal(canonical.records.length,45);
+ assert.equal(texts.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(canonical.records.length,49);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,37))),baseline.recordObjectsSha256);
  const oldSources=Object.fromEntries(baseline.sourceKeys.map(key=>[key,canonical.sourceFiles[key]]));
