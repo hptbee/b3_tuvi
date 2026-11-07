@@ -1,13 +1,14 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "3e543071340d287dc005212f98cf69e80dded7ee",
+  "acceptedMain": "3ce47e802e9eea91f53247219981e5d20055b485",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
-  "canonical": 36,
+  "canonical": 42,
   "released": 0,
   "classifications": {
     "REGRESSION_BLOCKED": 1,
-    "REVIEW_READY": 35
+    "REVIEW_READY": 38,
+    "SOURCE_BLOCKED": 3
   },
   "registeredReviewers": [
     {
@@ -80,8 +81,13 @@
       "hi_than",
       "phuc_binh",
       "benh_phu",
-      "thien_y",
-      "kiep_sat"
+      "thien_y"
+    ],
+    [
+      "kiep_sat",
+      "van_tinh",
+      "thien_tai",
+      "giai_than"
     ]
   ],
   "records": [
@@ -4367,6 +4373,351 @@
         "path": ".b3/ai-review/supporting/kiep_sat.json",
         "canonicalJsonSha256": "23cb9ae3e4a4f0f66640a40ed63b15bdd4c6baa5569ac8d6b324f80e412e9bbb",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star kiep_sat"
+      },
+      "pr": null
+    },
+    {
+      "starId": "van_tinh",
+      "recordId": "supporting-stars-v1.van_tinh",
+      "sourceRevision": "e17aaf910d269d330dbb3cc85d1d18648ac69b07371a12a00f1fd0ef09f8a3e1",
+      "editorialVersion": "supporting-van-tinh.1",
+      "contentDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 3,
+        "spans": [
+          {
+            "key": "VT1-T1-MEANING:1-3",
+            "path": "docs/engineering/release-preparation/supporting-van-tinh-1/evidence/van-tinh.txt",
+            "lfSha256": "c92242c57cecbca464356d39a349fd17ad98eb1b97e6a6d1842396a58ef076e7",
+            "checked": true
+          },
+          {
+            "key": "VT1-T1-PLACEMENT:11-15",
+            "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-stem.txt",
+            "lfSha256": "440f59a3147ee27520344b61416e7fb121b853e1ee93e9980dd563359892b02e",
+            "checked": true
+          },
+          {
+            "key": "VT1-F01-IDENTITY:354-358",
+            "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/rules.authored.json",
+            "lfSha256": "6181228c0355957b30f70e55083df5855d13e346e016d43ff56327f8a17efb66",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/van_tinh.json",
+        "canonicalJsonSha256": "180496c2182608c3c40a04c3dffb150be84a1d6ef7848050f7bbb971785e146f",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star van_tinh"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thien_tai",
+      "recordId": "supporting-stars-v1.thien_tai",
+      "sourceRevision": "95fc578f07d40c6039d9cffca4e44d6789e4d9db141721ff1f4aaff14f1080e3",
+      "editorialVersion": "supporting-thien-tai-proposal.1",
+      "contentDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "T1_TAI_HEADER:1-1",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "4c13b352c3db6e85e8f2695805adbbb3bc508c11739fcf196fbc412acdca8fa0",
+            "checked": true
+          },
+          {
+            "key": "T1_TAI_C1:2-2",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "ffbd7d36040d96ca9d97b4b2be97151f1eddc69c07c44a53ba7cdda25da9d734",
+            "checked": true
+          },
+          {
+            "key": "T1_TAI_C2:3-3",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "91061d17cddf73094c6c8b1977ea999ae0dc92635a0773576aca733ac4bc4881",
+            "checked": true
+          },
+          {
+            "key": "T1_TAI_C3:4-4",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "86999c2b91274b49ad3dc9f166de5274f0f833664f18b57982e992885353d37d",
+            "checked": true
+          },
+          {
+            "key": "T1_TAI_C4:5-5",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "324da79875f47e8e63b8a24188ef934ec4ab68dd29549cfd86e977f4044f57ab",
+            "checked": true
+          },
+          {
+            "key": "T1_TAI_C5:6-6",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-tai-anchors.txt",
+            "lfSha256": "349b39dfea73e4d80f23be6dd3bd181bff301ead10d6119260f51467032e6203",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thien_tai.json",
+        "canonicalJsonSha256": "1bc4f2ed47d32864b9ebaaa6f4a01a3952d874e6ec714e66a38d915fbbaac446",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tai"
+      },
+      "pr": null
+    },
+    {
+      "starId": "giai_than",
+      "recordId": "supporting-stars-v1.giai_than",
+      "sourceRevision": "a605be8d84b4843c98bc0955ca8dad4e2f04fbe14853ff2656140843cecb0465",
+      "editorialVersion": "supporting-giai-than.editorial.1",
+      "contentDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
+      "classification": "REVIEW_READY",
+      "source": {
+        "integrity": true,
+        "citationCount": 5,
+        "spans": [
+          {
+            "key": "T1_GIAI_HEADER:1-1",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+            "lfSha256": "76debbbf01d886f209ad02f80fa47090074bd25f21a2f7da1dc436c7ad9323bd",
+            "checked": true
+          },
+          {
+            "key": "T1_GIAI_C3:4-4",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+            "lfSha256": "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5",
+            "checked": true
+          },
+          {
+            "key": "T1_GIAI_C1:2-2",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+            "lfSha256": "0de6671a879e1589f81127a2437b40b021338e596776258999feb4682262cd3f",
+            "checked": true
+          },
+          {
+            "key": "T1_GIAI_C2:3-3",
+            "path": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+            "lfSha256": "10e7ea15ea16b7c3e058b8484e73da6cef7f520192fa129899b6fcaf493fb64f",
+            "checked": true
+          },
+          {
+            "key": "T1_GIAI_PLACEMENT:8-13",
+            "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-an-giai.txt",
+            "lfSha256": "8e25fd5c9dd01669f853a65075c549b9148208ca47aaa4d8859fb3bba8f69dc0",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/giai_than.json",
+        "canonicalJsonSha256": "4e5910ae60a01554093ee9b0cdd9389fc466c39cae4d1a2538a4dc06b96e0acc",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thai_tue",
+      "recordId": "supporting-stars-v1.thai_tue",
+      "sourceRevision": "1ac59e397645922ab423598b5e85337c021e0afba6b5a2a1a59d5af6aa014fcd",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "D4-TUE-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "dc516d56bc7778bd697255f1e83091e839e5cb2a59f96d8fce59d8b0af7482cb",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "91061d17cddf73094c6c8b1977ea999ae0dc92635a0773576aca733ac4bc4881",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-3:4-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "19ab08c3b0817e9aa2f1db76340db0da68a82b3e89a9002d834cfdfdeab5173b",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-4:5-5",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "54bd56ed15a8177e12fc5c2bcbcd72d7486995deaae3e680768e63cee690afa2",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-5:6-6",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "e7d198c32782481084e85659150853e14515072f5245da44d921cabf5aa8b0cc",
+            "checked": true
+          },
+          {
+            "key": "D4-TUE-6:7-7",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+            "lfSha256": "4dd338240debf0c6c6cf3c2994c1bf597565891fad8988bc1e794b8b5cb47032",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thai_tue.json",
+        "canonicalJsonSha256": "9ee5a2923d307f31c648502b3416f5af5998ee44bed7735c89e42e0f34afca98",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thai_tue"
+      },
+      "pr": null
+    },
+    {
+      "starId": "quan_phu_f9",
+      "recordId": "supporting-stars-v1.quan_phu_f9",
+      "sourceRevision": "8d2b6e23ab8090edb151bfda6ec4498057f5d95678b7488e4cd4faea60257cb6",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 6,
+        "spans": [
+          {
+            "key": "D4-PHU-1:2-2",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "f99b20cdd288dc3e4f092023d3a373232028abdd966b6bbb86e9ce5ecbce4bd2",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-2:3-3",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "52206400ccf18a3977f6878e8bbb3d043bf85d1697ce8dfa4a5ebd1c5f427e50",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-3:4-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "7442699b1a167a8c4e8d6b948c73aad2db14e5bb6b836f58a11875eca3e793f9",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-4:5-5",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "3a3db8435823245ee434f04968f98addb33ad4a07e00d72ceb450b4fcbf21fdc",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-5:6-6",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "bddb4de7d4e26585cf7984b63043767c46bd5701a9413f443d727312d48add4a",
+            "checked": true
+          },
+          {
+            "key": "D4-PHU-6:7-7",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/quan_phu_f9-anchors.txt",
+            "lfSha256": "5bd2278e8013083cf9413529b99923fdf4d3073eefea32e991934d2f5d9d2019",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/quan_phu_f9.json",
+        "canonicalJsonSha256": "f31e05d7e4e50bb190b976b2316c21ff14b53e7985373a01decc6c533a952e34",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star quan_phu_f9"
+      },
+      "pr": null
+    },
+    {
+      "starId": "thieu_am",
+      "recordId": "supporting-stars-v1.thieu_am",
+      "sourceRevision": "3f386c0aee08e282a3b02dbffe9f285d94586b4ad9cace327af4fcc1d245e83f",
+      "editorialVersion": "supporting-d-completion.1",
+      "contentDigest": "936037fcace44031b0803e53955f2858b90bc5f8a0e60c05c0e5201a10b3a9b5",
+      "classification": "SOURCE_BLOCKED",
+      "source": {
+        "integrity": true,
+        "citationCount": 1,
+        "spans": [
+          {
+            "key": "D4-AM-1:2-4",
+            "path": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thieu_am-anchors.txt",
+            "lfSha256": "5f65a0d8f10145c71c7889fd85133f2c65e3bf4fe2293ba163c48823e9233acf",
+            "checked": true
+          }
+        ],
+        "fidelity": "REQUIRES_INDEPENDENT_EDITORIAL_VERDICT",
+        "authentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "regression": "PASS",
+      "review": "REVIEW_NOT_PERFORMED",
+      "currentDecisions": [],
+      "release": "withheld",
+      "blockers": [
+        "AI_NO_DECISION",
+        "BLOCKED_FULL_ORIGINAL_CONTEXT"
+      ],
+      "handoff": {
+        "path": ".b3/ai-review/supporting/thieu_am.json",
+        "canonicalJsonSha256": "f130e5f3b56218bfb1bbfdb31b284d6ca55ec2285eb430a24fd234962c1dec5c",
+        "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star thieu_am"
       },
       "pr": null
     }

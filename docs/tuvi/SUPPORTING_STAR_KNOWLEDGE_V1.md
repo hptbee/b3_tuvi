@@ -80,6 +80,6 @@ Rules: sections in that fixed order; `overview`, `favourable`, `unfavourable`, `
 | --- | --- |
 | `GET /api/supporting-stars` (also `/`) | 200 `{ schema: "b3.public-supporting-star-index/1", stars: [envelopes] }` in cohort order |
 | `GET /api/supporting-stars/:starId`, a cohort id | 200 `b3.public-supporting-star-knowledge/1` envelope |
-| anything else | 404 `{ error, code: "STAR_NOT_FOUND" }`, same path rules as `/api/stars` (raw path `^[a-z_]{1,32}$`, no decoding) |
+| anything else | 404 `{ error, code: "STAR_NOT_FOUND" }`, same path rules as `/api/stars` (raw path `^[a-z_][a-z0-9_]{0,31}$`, no decoding) |
 
 Withheld: `{ schema, starId, displayName, scope: "general", publication: { state: "withheld", audience: "public" } }`. Released adds `content` (section 3) and `contentVersion: "supporting-stars-v1"`. `displayName` comes from the engine catalog. Shared `/api` stack: security headers, `no-store`, public rate limit, JSON 404. No query parameter, no birth data, no fallback to `/api/meanings`. `/api/stars` is not changed.
