@@ -6,7 +6,7 @@ The [current metadata](handoff.generated.json) binds each identity, current
 content digest, source revision, editorial version, source spans, blockers and
 private-bundle hash. It contains no full review bundle or source passage.
 
-| Current default disposition | Records | Next action |
+| Baseline default disposition | Records | Next action |
 | --- | --- | --- |
 | REVIEW_READY / AI_NO_DECISION | Thiên Quan, Phượng Các, Long Trì, Thiên Phúc, Thiên Không, Đào Hoa | Separate eligible registered editorial review of the exact current bundle. |
 | REVISION_REQUIRED / AI_REJECTED | Thiên Tài, Giải Thần | Existing genuine rejection-driven wording revision, complete source input and fresh review of the new digest. |
@@ -57,9 +57,10 @@ node scripts/release/prepare-ai-review.mjs --library supporting --star dau_quan 
 node scripts/release/prepare-ai-review.mjs --library supporting --star pha_toai --complete-source-context
 ```
 
-The recovery script pins its parser and PDF bytes, trims PDF line edges and
-reproduces one retained line wrap for Thái Tuế. It writes only four ignored
-hash-named cache files; the existing completion loader then checks section,
+The recovery script pins PyMuPDF 1.26.6, pypdf 6.10.0 and the PDF bytes, trims
+PDF line edges and reproduces one retained line wrap for Thái Tuế. It writes
+six ignored hash-named cache files (the four web-parser contexts and the two
+original pypdf sections); the existing completion loader then checks section,
 clause, range and anchor bindings. No source text is committed. The raw byte
 hash is a new observation, not authentication of the historical source or
 rights clearance. Images were not inspected.
@@ -76,10 +77,38 @@ Separately, pypdf 6.10.0 reproduced the existing section hashes for Thiên Tài
 §3.56/page46 (`152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c`)
 and Giải Thần §3.47/page45
 (`05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda`).
-Their source definitions use `sectionLfSha256`/clause indices/codepoint offsets;
-the current completion loader accepts a different retained web-parser shape.
-A complete section observed privately is **not** a complete canonical review
-bundle until that compatibility gap is addressed and verified.
+Their source definitions use `sectionLfSha256`/clause indices/codepoint offsets.
+The bounded compatibility update recognizes this existing schema alongside the
+six existing web-parser definitions. It checks the section hash, declared PDF
+and extractor identity, each exact clause hash and each codepoint anchor. It
+labels section-local lines separately and invents no global parser coordinates.
+The same regular-file, non-symlink/non-hardlink, 64KiB and four-section limits
+apply. Default preparation discovers the full-context requirement in the cited
+source metadata even though these two records lack the newer record-level flag.
+Anchor-only bundle writes now remain blocked for both records.
+
+The newly authored `REVISIONS-7.json` changes only Thiên Tài and Giải Thần wording,
+using their genuine committed rejections. All five Thiên Tài cases, both
+polarities, the shared three-Giải subject and the individually named Điền Trạch
+OR Tài Bạch adverse clause remain. It removes public rights/review-state prose,
+the extra either-luminary negative inference and the poverty hedge. Claims,
+conditions, exclusions, evidence, status and every other record remain unchanged.
+The new digests require fresh eligible reviews; no previous approval is reused.
+
+```sh
+node scripts/release/prepare-ai-review.mjs --library supporting --star thien_tai --complete-source-context
+node scripts/release/prepare-ai-review.mjs --library supporting --star giai_than --complete-source-context
+```
+
+The campaign metadata must be regenerated after the integration owner performs
+the ordinary identity-only ledger sync and artifact checks for the two revisions.
+Before that sync, preparation correctly fails stale-ledger integrity. Actual
+six-complete-bundle reproduction used a temporary canonical copy with only its
+identity fields synced; no real ledger, report, decision or artifact was written.
+Four earlier bundle hashes remain exact. The revised two have complete private
+source input under the new compatibility path, with unchanged content digests
+between blocked and complete preparation. The default audit still reports their
+source input as blocked unless completion is explicitly selected.
 
 ## Eligible review access
 

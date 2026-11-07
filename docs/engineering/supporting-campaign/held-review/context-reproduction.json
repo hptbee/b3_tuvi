@@ -4,7 +4,7 @@
   "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
   "downloadedPdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
   "pdfPages": 277,
-  "parser": "PyMuPDF 1.26.6",
+  "parser": "PyMuPDF 1.26.6 and pypdf 6.10.0",
   "verification": "BYTE_AND_PARSED_TEXT_INTEGRITY_ONLY",
   "sourceAuthentication": "UNRESOLVED",
   "rights": "UNRESOLVED",
@@ -64,6 +64,30 @@
       ],
       "privateBundle": ".b3/ai-review/supporting/pha_toai.json",
       "review": "REVIEW_NOT_PERFORMED"
+    },
+    {
+      "starId": "thien_tai",
+      "contentDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+      "canonicalBundleSha256": "034af14d5edf3b22903b6196bbd5f7e652a71139f1d6ed6689d74dfebc2651d1",
+      "sourceContextSha256": [
+        "152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c"
+      ],
+      "review": "REVIEW_NOT_PERFORMED",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "privateBundle": ".b3/ai-review/supporting/thien_tai.json"
+    },
+    {
+      "starId": "giai_than",
+      "contentDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+      "canonicalBundleSha256": "8cb0fd7936e02c296ace3bcc1514ab76cdb6ad75ab49ffa288a71767d2031557",
+      "sourceContextSha256": [
+        "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda"
+      ],
+      "review": "REVIEW_NOT_PERFORMED",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "privateBundle": ".b3/ai-review/supporting/giai_than.json"
     }
-  ]
+  ],
+  "includesWordingRevisions": "docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-7.json",
+  "preparationScope": "ISOLATED_CANONICAL_COPY_WITH_IDENTITY_SYNC_ONLY_NO_DECISION_OR_ARTIFACT_WRITES"
 }

@@ -20,7 +20,10 @@ test('held handoff binds exact current canonical ledger identities without publi
 });
 test('existing rejections, missing full source and malformed content remain separate review blockers',()=>{
  const rows=heldHandoff(audit).records,at=id=>rows.find(r=>r.starId===id);
- for(const id of ['thien_tai','giai_than']){assert.equal(at(id).classification,'REVISION_REQUIRED');assert.equal(at(id).currentDecisions.at(-1).decision,'rejected');}
+ for(const id of ['thien_tai','giai_than']){
+  if(at(id).currentDecisions.length){assert.ok(['REVISION_REQUIRED','SOURCE_BLOCKED'].includes(at(id).classification));assert.equal(at(id).currentDecisions.at(-1).decision,'rejected');}
+  else {assert.equal(at(id).classification,'SOURCE_BLOCKED');assert.ok(at(id).blockers.includes('BLOCKED_FULL_ORIGINAL_CONTEXT'));}
+ }
  for(const id of ['thai_tue','quan_phu_f9','thieu_am','tuong_quan','dau_quan','pha_toai']){
   assert.equal(at(id).classification,'SOURCE_BLOCKED');assert.ok(at(id).blockers.includes('BLOCKED_FULL_ORIGINAL_CONTEXT'));
  }

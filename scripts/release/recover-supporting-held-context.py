@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Recover four previously pinned private contexts; grants no source/release authority."""
+"""Recover six previously pinned private contexts; grants no source/release authority."""
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import sys
 
 import fitz  # PyMuPDF 1.26.6; parser version and input bytes are pinned below.
+import pypdf  # The two original section captures pin pypdf 6.10.0.
 
 PDF_SHA256 = '941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458'
 ROWS = [
@@ -17,6 +19,8 @@ ROWS = [
 ]
 
 def recover(pdf_path, root):
+    if pypdf.__version__ != '6.10.0':
+        raise ValueError('PARSER_VERSION_MISMATCH: use pypdf 6.10.0')
     if fitz.VersionBind != '1.26.6':
         raise ValueError('PARSER_VERSION_MISMATCH: use PyMuPDF 1.26.6')
     raw = Path(pdf_path).read_bytes()
@@ -32,7 +36,7 @@ def recover(pdf_path, root):
         if directory.is_symlink():
             raise ValueError('OUTPUT_SYMLINK')
         directory.mkdir(mode=0o700, exist_ok=True)
-    results = []
+    extracted = []
     for star_id, page, start, end, join_at, digest in ROWS:
         lines = [line.strip() for line in document[page - 1].get_text().splitlines()][start - 1:end]
         if join_at is not None:
@@ -41,6 +45,22 @@ def recover(pdf_path, root):
         text = '\n'.join(lines).encode('utf-8')
         if hashlib.sha256(text).hexdigest() != digest:
             raise ValueError('CONTEXT_HASH:' + star_id)
+        extracted.append((star_id, digest, text))
+    reader = pypdf.PdfReader(io.BytesIO(raw))
+    for star_id, page, heading, next_heading, digest in [
+        ('thien_tai', 46, '3.56.', None, '152933c7ba2d1b3f6d4ff075d69be5f2dc5daf97e290fbb107df6f99ad2d329c'),
+        ('giai_than', 45, '3.47.', '3.48.', '05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda'),
+    ]:
+        text = reader.pages[page - 1].extract_text().replace('\r\n', '\n')
+        text = text[text.index(heading):]
+        if next_heading is not None:
+            text = text[:text.index(next_heading)]
+        data = text.strip().encode('utf-8')
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError('CONTEXT_HASH:' + star_id)
+        extracted.append((star_id, digest, data))
+    results = []
+    for star_id, digest, text in extracted:
         target = directory / (digest + '.txt')
         if os.path.lexists(target):
             if target.is_symlink() or not target.is_file() or target.stat().st_nlink != 1 or target.read_bytes() != text:
