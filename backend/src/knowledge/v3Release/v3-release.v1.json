@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "1888d9402f56eb9db4f8bbc6e0ff9e201d08f3171a2356b62f9332528f00470b",
-    "aiLedgerSha256": "91b3df455e7872614d3259c2cb87940290bdb2bed18535d59b66f4a967f4f631",
+    "packetSha256": "16238f5588b75123ce95490ee52954db524170027d48f398ff9c8c46058d338f",
+    "aiLedgerSha256": "49c2e52147d5402b6c7fded048a432aee46ffd06c9939374d028848bd9d3e811",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "c168c05e8e49261e1d705155adc7084f2734ca917d1d3d992dae4fd7696e7ba4"
+    "reportsSha256": "5c5ed176de13205f9b87d707ed075f8d3d1d2bd37c1feb308baf7f2a0a280141"
   },
   "candidates": [
     {
@@ -1615,6 +1615,60 @@
         "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục Thiên Đồng trong phần Phúc Đức cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Phúc Đức.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE",
+      "publication": "released",
+      "contentDigest": "e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "dien_trach",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Liêm Trinh ở cung Điền Trạch: đồng cung Thất Sát thì “tự trí”, tức tự mình tạo lập nhà cửa ruộng đất."
+        ],
+        "conditionVi": "Liêm Trinh và Thất Sát phải cùng ở cung Điền Trạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về nhà cửa, ruộng đất (điền trạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Liêm Trinh không có câu đuôi về sát tinh, và phần Điền Trạch không có mục riêng cho Thất Sát. Lời luận cũng không áp dụng theo các câu của các sao phụ trong cùng phần Điền Trạch: (1) Đà La hoặc Linh Tinh ở cung Điền Trạch: hai mục này đều ghi là lìa bỏ tổ nghiệp; (2) Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn ở cung Điền Trạch cùng với một trong các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp: các mục này ghi là bại tổ nghiệp, lúc tiến lúc lui hoặc ít ruộng đất; (3) Hỏa Tinh ở cung Điền Trạch cùng Địa Không hoặc Địa Kiếp: mục Hỏa Tinh ghi là không còn gì. Lời luận không được hiển thị khi Kình Dương ở cung Điền Trạch (câu của mục này gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận để xác định) hoặc khi Hỏa Tinh ở cung Điền Trạch (câu của mục này nói về trường hợp Hỏa Tinh đứng một mình và trường hợp gặp cát tinh, chưa xác định được khi có chính tinh đồng cung). Khi sát tinh chỉ nằm ở cung đối diện trong trường hợp (2), việc có tính đến hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thất Sát đồng tự trí” nói Liêm Trinh gặp Thất Sát ở cung Điền Trạch thì tự tạo dựng điền sản; câu không nói đến việc được hưởng tổ nghiệp. Câu mở đầu mục Liêm Trinh, “phá tổ” (phá tổ nghiệp), là một lời luận riêng và không được gộp vào lời luận này. Địa Không hoặc Địa Kiếp đứng riêng ở cung Điền Trạch không được câu nào của phần này nêu cho cặp sao này, nên không được dùng làm điều kiện loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Phần Điền Trạch không có mục riêng cho Thất Sát, nên không có câu đối ứng từ phía Thất Sát.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI",
+      "publication": "released",
+      "contentDigest": "a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "dien_trach",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Liêm Trinh ở cung Điền Trạch: đồng cung Thiên Tướng thì “tiên vô hậu hữu”, tức lúc đầu không có nhà cửa ruộng đất, về sau mới có."
+        ],
+        "conditionVi": "Liêm Trinh và Thiên Tướng phải cùng ở cung Điền Trạch (hai sao này chỉ đồng cung ở Tý hoặc Ngọ). Lời luận nói về nhà cửa, ruộng đất (điền trạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Thiên Tướng, sao đồng cung, ghi “Liêm Trinh gia Dương Đà Hỏa Linh Không Kiếp phiêu linh tổ nghiệp”: trong cung Điền Trạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì tổ nghiệp trôi dạt, tan tác; khi đó lời luận này không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Điền Trạch (Đà La, Linh Tinh, Kình Dương, Hỏa Tinh; Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt chưa có lúc đầu lẫn mặt có được về sau; hai vế được trình bày ngang nhau. Đây không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế, và không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Tướng đồng tiên vô hậu hữu” nói Liêm Trinh gặp Thiên Tướng ở cung Điền Trạch thì trước không có, sau mới có điền sản. Câu mở đầu mục Liêm Trinh, “phá tổ”, là một lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Liêm Trinh. Mục Thiên Tướng trong phần Điền Trạch chỉ nói về cặp sao này khi gặp sát tinh (tổ nghiệp trôi dạt); câu ấy được dùng làm điều kiện loại trừ ở trên, không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Liêm Trinh trong phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
