@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "d4550146546fe316cadff55e62b7a2de4fa3d40edeb7ec99bff8c2fd408fd838",
-    "aiLedgerSha256": "15c491d73303cfb4b3f70411614e031bfa894509a184b43fa64d7d6accc16836",
+    "packetSha256": "5e8f27f943d64785bbdbd63f6e7bb6acec8e4a15e0927ec8e90bfd7dc01daf81",
+    "aiLedgerSha256": "b70ebcdbf6858f89ff99291ed75aeb700ed3afd8d2a3edaf647181cc3fac2fd3",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "d512daa1d430f5ccce2efab0ecd5f77f5d763455ed7eeaf944c5fb52d9257d87"
+    "reportsSha256": "b556e5b0c8e82c366dd64b151fd378a65abf73e38cbb3a98340e4a057255dbb5"
   },
   "candidates": [
     {
@@ -1226,6 +1226,114 @@
         "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục Thiên Đồng trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6MQ",
+      "publication": "released",
+      "contentDigest": "b88b75f42574f874999d0536a04274e9589076c9cc58c3bb5e80e2fb548f09c5",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "phuc_duc",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Cơ ở cung Phúc Đức: đồng cung Thiên Lương thì “hưởng phúc”, tức được hưởng phúc."
+        ],
+        "conditionVi": "Thiên Cơ và Thiên Lương phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp bôn tẩu bất đắc ninh tĩnh”: trong cung Phúc Đức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì bôn ba, không được yên ổn; khi đó lời luận này không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Lương đồng hưởng phúc” nói Thiên Cơ gặp Thiên Lương ở cung Phúc Đức thì được hưởng phúc. Câu mở đầu mục Thiên Cơ, “tiên lao hậu dật” (trước vất vả, sau nhàn nhã), là một lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Phần Phúc Đức không có mục riêng cho Thiên Lương, nên không có câu đối ứng từ phía Thiên Lương.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Cơ trong phần cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzox",
+      "publication": "released",
+      "contentDigest": "e3589366a7268e1f94dcffdab691ef130b1480c022e437a5e4fe7d5395587266",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "phuc_duc",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Đồng ở cung Phúc Đức: đồng cung Thiên Lương thì “thanh nhàn khoái lạc”, tức thanh nhàn, vui vẻ."
+        ],
+        "conditionVi": "Thiên Đồng và Thiên Lương phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Thiên Đồng và cả phần Phúc Đức không có câu đuôi về sát tinh cho cặp sao này, nên lời luận chỉ bị loại theo các câu của các sao phụ trong cùng phần Phúc Đức: (1) Hỏa Tinh hoặc Linh Tinh ở cung Phúc Đức: hai mục này đều có lời bất lợi (vất vả, kém yên), nên lời luận không áp dụng; (2) Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Phúc Đức cùng với một trong các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp: các mục này ghi là vất vả, lo nghĩ, không yên, nên lời luận không áp dụng; (3) Kình Dương hoặc Đà La ở cung Phúc Đức, hoặc Văn Xương ở cung Phúc Đức cùng một trong sáu sát tinh ấy: các mục này có câu bất lợi khi sao ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định, nên lời luận không được hiển thị. Khi sát tinh chỉ nằm ở cung đối diện trong trường hợp (2), việc có tính đến hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Lương đồng thanh nhàn khoái lạc” nói Thiên Đồng gặp Thiên Lương ở cung Phúc Đức thì được thanh nhàn, vui vẻ. Câu mở đầu mục Thiên Đồng, “khoái lạc hữu phúc hữu thọ”, là một lời luận riêng và không được gộp vào lời luận này. Địa Không hoặc Địa Kiếp đứng riêng ở cung Phúc Đức không được câu nào của phần này nêu cho cặp sao này, nên không được dùng làm điều kiện loại trừ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Phần Phúc Đức không có mục riêng cho Thiên Lương, nên không có câu đối ứng từ phía Thiên Lương.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Đồng trong phần cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzoy",
+      "publication": "released",
+      "contentDigest": "cfe6f5c2ef9cc51b9e4370d7256beffaca1a58301cb0fedf0a670f131a0f6623",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "phuc_duc",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Đồng ở cung Phúc Đức: đồng cung Thái Âm thì “hưởng phúc”, tức được hưởng phúc."
+        ],
+        "conditionVi": "Thiên Đồng và Thái Âm phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Tý hoặc Ngọ). Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Thiên Đồng không có câu đuôi về sát tinh, nhưng cuối mục Thái Âm, sao đồng cung, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp, hữu ưu hữu hỉ, bất đắc an tĩnh”: trong cung Phúc Đức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có lo có mừng, không được yên; khi đó lời luận này không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thái Âm đồng hưởng phúc” nói Thiên Đồng gặp Thái Âm ở cung Phúc Đức thì được hưởng phúc. Câu mở đầu mục Thiên Đồng, “khoái lạc hữu phúc hữu thọ”, là một lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Đồng. Mục Thái Âm trong phần Phúc Đức cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Đồng trong phần cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzox",
+      "publication": "released",
+      "contentDigest": "d1b1a6b6582efa9cd22f86422714e1803896026410401763b7553afc25ad1f62",
+      "publicContent": {
+        "starId": "thai_am",
+        "palace": "phuc_duc",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thái Âm ở cung Phúc Đức: đồng cung Thiên Đồng thì “an tĩnh vô ưu”, tức yên ổn, không lo âu."
+        ],
+        "conditionVi": "Thái Âm và Thiên Đồng phải cùng ở cung Phúc Đức (hai sao này chỉ đồng cung ở Tý hoặc Ngọ). Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thái Âm, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp, hữu ưu hữu hỉ, bất đắc an tĩnh”: trong cung Phúc Đức gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có lo có mừng, không được yên; khi đó lời luận này không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Đồng đồng an tĩnh vô ưu” nói Thái Âm gặp Thiên Đồng ở cung Phúc Đức thì yên ổn, không lo âu. Câu mở đầu mục Thái Âm, “nhập miếu hưởng phúc khoái lạc”, gắn với độ sáng của Thái Âm, là một lời luận riêng và không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thái Âm. Mục Thiên Đồng trong phần Phúc Đức cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Âm trong phần cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
       },
       "provenance": {
         "sourceAuthentication": "unverified",

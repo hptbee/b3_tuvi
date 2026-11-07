@@ -1,0 +1,76 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "e3589366a7268e1f94dcffdab691ef130b1480c022e437a5e4fe7d5395587266",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T12:04:42Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2-796 clause 天梁同清閑快樂 as “thanh nhàn khoái lạc”, i.e. thanh nhàn, vui vẻ; faithful, short quotation only. Opening clause 快樂有福有壽 correctly kept separate."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition (Thiên Đồng with Thiên Lương in the same Phúc Đức palace) matches the source; the Dần/Thân note is accurate. No age, sex, brightness or Tứ Hóa condition invented."
+        },
+        {
+          "severity": "LOW",
+          "text": "Exclusion of Hỏa Tinh/Linh Tinh in Phúc Đức is applied without considering the source's 加吉星 mitigation (J2-813/814); this is conservative (it suppresses rather than over-serves) and is disclosed in exclusionVi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity kept at source strength; caution states it does not override other, including adverse, readings."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unresolved brightness and the opposite-palace convention (B3-ADJ-v1-016) are disclosed; absence of a Thiên Lương-side entry is stated."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Toàn Thư quyển 2 (iztro transcription); no claim of authentication or rights clearance."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The single favourable clause 天梁同清閑快樂 is rendered faithfully and attributed; conditions are exactly the co-host placement; exclusions derive from the Phúc Đức supporting-star clauses with unresolved brightness and opposite-palace conventions disclosed. Only a LOW note that the Hỏa/Linh exclusion is conservative.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

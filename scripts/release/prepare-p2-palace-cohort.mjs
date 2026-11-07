@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {parseStrictJson} from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson,RELEASE_POLICY} from '../../backend/src/knowledge/stars/starContent.js';
-import {V3_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {V3_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {derivePreparedPalaceCohort} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {loadP2ExecutionCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {createP2IntegrationFromCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Integration.js';
@@ -34,6 +34,7 @@ const COHORTS=Object.freeze({
  [QUAN_LOC_BATCH2_COHORT]:{ids:['P2:that_sat:quan_loc:2'],lines:[753,744,756,757,758,760,761,762,763]},
  'tai-bach-batch2-cohort':{ids:TAI_BACH_BATCH2_UNIT_IDS,lines:[634,636,640,646,647,653,654,655,656]},
  'tai-bach-batch4-cohort':{ids:TAI_BACH_BATCH4_UNIT_IDS,lines:[636,640,647,653,654,655,656]},
+ 'phuc-duc-batch1-cohort':{ids:PHUC_DUC_BATCH1_UNIT_IDS,lines:[791,796,799,806,807,808,809,811,812,813,814]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const rawRead=(root,p)=>{
