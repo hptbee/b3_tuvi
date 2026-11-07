@@ -10,7 +10,7 @@ import http from 'node:http';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { STAR_IDS } from '../src/knowledge/stars/starContent.js';
-import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
+import { CANONICAL_SUPPORTING_STAR_IDS as SUPPORTING_STAR_IDS, supportingReleaseContentProblems, contentDigestOf } from '../src/knowledge/stars/supportingStarContent.js';
 import { createSupportingStarReleaseRuntime } from '../src/knowledge/stars/supportingStarRelease.js';
 import { PROVENANCE_NOTE_VI } from '../src/knowledge/stars/starContent.js';
 import { LIBRARIES, deriveSupportingStarRelease, readSupportingInputs } from '../scripts/buildStarRelease.mjs';
@@ -270,6 +270,8 @@ test('post-review digest tampering stays withheld through HTTP while an intact r
     const damaged = artifact.stars.find(s => s.starId === 'kinh_duong');
     assert.equal(damaged.publication, 'released');
     damaged.publicContent.sections[0].paragraphs[0] = 'QA_UNREVIEWED_CANARY'; // retain the old reviewed digest
+    assert.deepEqual(supportingReleaseContentProblems(damaged.publicContent), [], 'isolate digest rejection from content-shape rejection');
+    assert.notEqual(contentDigestOf(damaged.publicContent), damaged.contentDigest, 'the mutation must actually invalidate the reviewed digest');
     const isolated = await listen(createApp({...limit, supportingStarRelease: createSupportingStarReleaseRuntime(artifact)}));
     try {
         const origin = `http://127.0.0.1:${isolated.address().port}`;
