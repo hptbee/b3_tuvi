@@ -6,5 +6,6 @@ export const committedArtifact = JSON.parse(readFileSync(fileURLToPath(new NodeU
 export const committedReleased = committedArtifact.candidates.filter(c => c.publication === 'released');
 export const committedReleasedCount = committedReleased.length;
 export const committedTotalCount = committedArtifact.candidates.length;
-// Released in the artifact but declared under D-8 (D8-REG), which the pinned D-8a-only authority base does not carry: the runtime keeps it authorized but never serves it (it can only be undetermined), so it has no rendering witness yet.
-export const committedUnservedIds = Object.freeze(['v3u-TTM6bWVuaDp0aGllbl9jbzowM2E']);
+// Released in the artifact but not served by the runtime (declared under a decision the pinned authority base does not carry). Empty since the
+// base moved to the #430 merge, which carries D-8 (D8-REG): Thien Co 03a is now served and has a rendering witness.
+export const committedUnservedIds = Object.freeze([]);

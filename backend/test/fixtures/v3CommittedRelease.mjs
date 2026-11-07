@@ -50,6 +50,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI': '87e1e5eb10e2d83192b5b64a6ef950149ffe0a901deb4a1d919c315e784847ec',
     'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDoy': 'a698f0b3eabf82e376e205785a62e11b8bf19203ce91354024a8ba893ed1a69a',
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60',
+    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjI': 'a6a9315c88dbeb8d3b666b6227d275f03248cc708f606fe99234959c2ac64be4',
     // Thiên Di batch 1: Tử Vi :1 (Thiên Phủ), Tử Vi :2 (Thiên Tướng), Thái Dương :1, Thiên Đồng :1.
     'v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ': '294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a',
     'v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg': '4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd',
@@ -57,9 +58,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox': 'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
-// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry
-// (Thien Co 03a, MDC-D8/1#D8-REG). The real runtime serves V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(['v3u-TTM6bWVuaDp0aGllbl9jbzowM2E']);
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
+// Empty since the base moved to the #430 merge (D-8a and D-8 S1/S2): Thien Co 03a (MDC-D8/1#D8-REG) is served. The real runtime serves
+// V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
+export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

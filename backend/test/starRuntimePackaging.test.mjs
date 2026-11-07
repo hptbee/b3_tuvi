@@ -88,6 +88,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',
         'docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',
+        'docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json',
         'docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',
 
@@ -194,6 +196,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
             `docs/knowledge/research/v3-p2-tai-bach-units-2/${n}`,
             `docs/engineering/release-preparation/tai-bach-batch4-cohort/${n}`,
             `docs/knowledge/research/v3-p2-tai-bach-units-4/${n}`,
+            `docs/engineering/release-preparation/tai-bach-batch5-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-tai-bach-units-5/${n}`,
             `docs/engineering/release-preparation/thien-di-batch1-cohort/${n}`,
             `docs/knowledge/research/v3-p2-thien-di-units/${n}`
         ]),

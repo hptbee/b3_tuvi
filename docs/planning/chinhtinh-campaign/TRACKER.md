@@ -29,7 +29,6 @@ Regenerate the matrix: `node scripts/planning/build-chinhtinh-coverage.mjs` (`--
 
 | Blocker | Affects | Where documented |
 |---|---|---|
-| `V3_DOMAIN_AUTHORITY_BASE` (`b2fe16ff`) predates D-8 S1/S2 (#430); the D-8 declared unit is released but not served | `menh:thien_co` 03a | `docs/planning/CURRENT_STATUS.md` |
 | D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3 VCD borrowing, empty-palace (空亡), CO-1, EX-1, source variants not adopted | gated units stay UNRESOLVED/WITHHELD | `CAMPAIGN_BRIEF.md`, `docs/planning/M3_DECISION_CONTRACTS_INDEX.md` |
 | Rights-wording gate on public `sourceDisclosureVi` | `M3:menh:thien_dong:04a` and matrix-listed withheld units | `docs/planning/CURRENT_STATUS.md` |
 | Only one cell has no located source | `tai_bach:that_sat` | matrix; frozen research states 167/168 |
