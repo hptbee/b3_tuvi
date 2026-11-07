@@ -1,0 +1,49 @@
+{
+  "schema": "b3.supporting-current-content-intake/1",
+  "records": [
+    {
+      "starId": "thien_khong",
+      "recordId": "supporting-stars-v1.thien_khong",
+      "contentDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
+      "sourceRevision": "a2757bf421c1fd5104d3bf24066443641a9cdc32bdfec5201113455837dba35b",
+      "editorialVersion": "supporting-source-closure-2.1",
+      "canonicalBundleSha256": "05b4b9c5a2087b9f24239984953d3af3d41c46a2100d405d608c12f18992b620",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundle": ".b3/ai-review/supporting/thien_khong.json",
+      "sourceCapture": "COMPLETE_BOUNDED_SECTION",
+      "registeredReview": "REVIEW_NOT_PERFORMED",
+      "publication": "WITHHELD"
+    },
+    {
+      "starId": "dao_hoa",
+      "recordId": "supporting-stars-v1.dao_hoa",
+      "contentDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e",
+      "sourceRevision": "8a979b3944a244359d9934a3004e34e9a507b54462c491434cdafaf9712d7981",
+      "editorialVersion": "supporting-source-closure-2.1",
+      "canonicalBundleSha256": "ac6f42705c249b02b4717c62f0cee9865e90ddd60cf762ed551b3f88660cafcf",
+      "currentEvaluation": {
+        "reasons": [
+          "AI_NO_DECISION"
+        ],
+        "checks": {
+          "integrity": true,
+          "regression": true,
+          "aiVerification": false
+        }
+      },
+      "privateBundle": ".b3/ai-review/supporting/dao_hoa.json",
+      "sourceCapture": "COMPLETE_BOUNDED_SECTION",
+      "registeredReview": "REVIEW_NOT_PERFORMED",
+      "publication": "WITHHELD"
+    }
+  ]
+}

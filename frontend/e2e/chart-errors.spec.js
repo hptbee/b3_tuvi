@@ -27,7 +27,7 @@ for (const failure of [
 }
 
 for (const target of [
-  { endpoint: 'interpretations/analyze', panel: 'section.evidence-panel', retry: 'Tải lại cấu trúc cung' },
+  { endpoint: 'interpretations/analyze', panel: 'section[aria-labelledby="evidence-heading"]', retry: 'Tải lại cấu trúc cung' },
   { endpoint: 'combinations/match', panel: '.cach-cuc-panel', retry: 'Thử lại cách cục' },
 ]) {
   for (const failure of [
@@ -80,7 +80,9 @@ test('an explicit lunar link is not silently interpreted as a Gregorian date', a
   await expect(page.locator('.palace-box')).toHaveCount(0);
   // A user must explicitly confirm a Gregorian date; the UI performs no conversion.
   await page.getByPlaceholder('Ngày dương').fill('16');
+  const generated = page.waitForResponse(response => response.url().endsWith('/api/charts/generate') && response.request().method() === 'POST');
   await page.getByRole('button', { name: 'Lập Lá Số', exact: true }).click();
+  expect((await generated).ok()).toBe(true);
   await expect(page.locator('.palace-box')).toHaveCount(12);
   expect(requests.at(-1)).toEqual({ name: '', day: 16, month: 6, year: 1990, hour: 8, gender: 1 });
   expect(new URL(page.url()).searchParams.has('calendar')).toBe(false);

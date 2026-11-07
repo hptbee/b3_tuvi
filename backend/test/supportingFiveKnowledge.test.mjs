@@ -42,7 +42,7 @@ test('unadopted conditions cannot become executable, reviewed, registered or pub
   assert.equal(star.publication,result.eligible?'released':'withheld',id);
   if(star.publication==='released'){assert.equal(e.publication.state,'released');assert.deepEqual(e.content,star.publicContent);assert.equal(contentDigestOf(e.content),star.contentDigest);assert.doesNotMatch(JSON.stringify(e),/proposalDigest|sourceRevision|releasePermission|reviewer|lfSha256|candidates\.authored/);}
   else{assert.equal(e.publication.state,'withheld');assert.equal(Object.hasOwn(e,'content'),false);}};
- assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){if(['thien_hinh','thien_dieu','thien_hy'].includes(id))servedOnlyFromRelease(id);else assert.equal(defaultSupportingStarRelease.entry(id),null);}for(const id of SUPPORTING_STAR_IDS)servedOnlyFromRelease(id);assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
+ assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){if(['thien_hinh','thien_dieu','thien_hy','dao_hoa'].includes(id))servedOnlyFromRelease(id);else assert.equal(defaultSupportingStarRelease.entry(id),null);}for(const id of SUPPORTING_STAR_IDS)servedOnlyFromRelease(id);assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
  // A released Hình/Diêu/Hỷ serves the reviewed canonical digest, not the private proposal's own digest.
  for(const x of p.prepared.filter(x=>['thien_hinh','thien_dieu','thien_hy'].includes(x.record.starId))){const star=stars.find(s=>s.starId===x.record.starId);if(star.publication==='released')assert.notEqual(star.contentDigest,x.handoff.contentDigest);}
 });

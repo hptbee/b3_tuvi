@@ -138,7 +138,7 @@ test('GET /api/supporting-stars/:starId: current publication, catalog identity, 
 });
 
 test('404 STAR_NOT_FOUND: same rules as /api/stars; main-star ids here and supporting ids there; nothing echoed', async () => {
-    const ids = ['tu_vi', 'pha_quan', 'thien_khoi', 'thien_viet', 'thien_khong', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
+    const ids = ['tu_vi', 'pha_quan', 'thien_khoi', 'thien_viet', 'nope', 'LOC_TON', 'Loc_Ton', 'loc-ton', 'loc_ton1', 'loc%5Fton', '%6Coc_ton', 'a'.repeat(33), 'a'.repeat(5000),
         '..%2F..%2Fetc%2Fpasswd', '%2e%2e%2fapp.js', '%E0%A4%A', '%00', 'loc_ton%00', 'loc_ton/extra', 'loc_ton/x/y', '__proto__', 'constructor', 'hasOwnProperty',
         'lộc_tồn', '%C3%BD', 'loc_ton.json', 'loc_ton;x', '..%5C..%5Cwindows'];
     const bodies = new Set();

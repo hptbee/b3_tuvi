@@ -1,3 +1,4 @@
+import { SUPPORTING_ADDITION_FILES } from '../../backend/src/knowledge/stars/supportingRegistrations.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,6 +27,7 @@ function fixture(t) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'b3 vx compatibility '));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const files = new Set([
+        ...SUPPORTING_ADDITION_FILES,
         ...pathsUnder(ROOT, proposalDir), ...Object.keys(proposal.filePins), ...proposal.evidence.map((e) => e.path),
         ...Object.values(LIBRARIES).flatMap((library) => Object.values(library.paths)),
         ...Object.values(CONTEXTUAL_PATHS), ...pathsUnder(ROOT, 'docs/knowledge/releases')

@@ -9,7 +9,7 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.js',
     // Bound jsdom/HTTP host concurrency; retain all assertions and test deadlines.
-    maxWorkers: 2,
+    maxWorkers: 1,
     minWorkers: 1,
     passWithNoTests: true,
     exclude: ['**/node_modules/**', '**/dist/**', 'e2e/**'],

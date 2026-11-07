@@ -245,7 +245,7 @@ test('ledger sync: creates entries from the packet, never drops an entry or touc
     const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'da_la'); });
     assert.equal(syncSupportingLedger(PACKET, missingOne).entries.length, SUPPORTING_STAR_IDS.length);
     const short = syntheticPacket(); short.records.pop();
-    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for thien_phuc/);
+    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for dao_hoa/);
     assert.deepEqual(supportingLedgerDrift(PACKET, approved), []);
     assert.match(supportingLedgerDrift(PACKET, edit((l) => { l.entries[1].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
     assert.match(supportingLedgerDrift(PACKET, null).join('\n'), /supporting-stars-v1: packet or ledger missing/);
@@ -304,7 +304,7 @@ test('runtime envelopes: catalog identity, exact keys, deep freeze, ids outside 
         entry.content.facts, entry.content.facts.classification, entry.content.facts.aliases, entry.content.facts.attributes, entry.content.facts.attributes.element,
         entry.content.facts.themes, entry.content.facts.themes[0], entry.provenance, index.stars]) assert(Object.isFrozen(value));
     assert.throws(() => { entry.content.sections[0].paragraphs[0] = 'x'; }, TypeError);
-    for (const id of ['tu_vi', 'thien_khoi', 'thien_viet', 'thien_khong', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
+    for (const id of ['tu_vi', 'thien_khoi', 'thien_viet', '__proto__', 'constructor', 'LOC_TON', '', null, undefined, 42]) assert.equal(runtime.entry(id), null, String(id));
 });
 
 test('import boundary and packaging: the runtime reads only its artifact; the image carries no supporting packet or ledger', () => {
@@ -377,7 +377,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.equal(run('--write').status, 0);
         result = run('--check');
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 49 withheld; b3-release-policy\/3\)/);
+        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 51 withheld; b3-release-policy\/3\)/);
         // A valid fixture AI approval in the copy: --write releases it; the internal rights status appears in the report only.
         const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, CLI_PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);
