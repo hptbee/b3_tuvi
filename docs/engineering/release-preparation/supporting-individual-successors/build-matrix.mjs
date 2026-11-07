@@ -36,7 +36,7 @@ const rows=listCatalogStars().filter(s=>s.category==='phu_tinh').map(star=>{
   canonicalOnMain:mainIds.has(star.starId),canonicalOnBranch:Boolean(record),editorial:entry?.aiVerification.length?'SEE_CURRENT_LEDGER':'NOT_PERFORMED',released:published,
   blocker:record?(record.sourceEvidence?.fullOriginalReviewRequired?'BLOCKED_FULL_ORIGINAL_CONTEXT; REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED':'SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW'):gap.blocker,
   evidence:record?{recordId:record.recordId,sourceRevision:record.sourceRevision,contentDigest:record.contentDigest}:gap.evidence,
-  historicalInventoryReferences:old.stateEvidence,pr:mainIds.has(star.starId)?'MERGED_MAIN':record?['thai_tue','quan_phu_f9','thieu_am'].includes(star.starId)?'https://github.com/hptbee/b3_tuvi/pull/420':null:null};
+  historicalInventoryReferences:old.stateEvidence,pr:mainIds.has(star.starId)?'MERGED_MAIN':record?['thai_tue','quan_phu_f9','thieu_am'].includes(star.starId)?'https://github.com/hptbee/b3_tuvi/pull/420':'https://github.com/hptbee/b3_tuvi/pull/422':null};
 });
 if(rows.length!==79||new Set(rows.map(r=>r.starId)).size!==79)throw Error('CATALOG');
 const result={schema:'b3.supporting-current-completion/1',mainBaseline:'bff78e83cb9da90c0b76bb86b53d9f57a76ad691',historicalInventoryBaseline:historical.baseline,

@@ -1,6 +1,6 @@
 # Tướng Quân, Đẩu Quân and Phá Toái: individual-source successors
 
-This cohort is stacked on [#420](https://github.com/hptbee/b3_tuvi/pull/420).
+This cohort is [#422](https://github.com/hptbee/b3_tuvi/pull/422), stacked on [#420](https://github.com/hptbee/b3_tuvi/pull/420).
 Main baseline `bff78e83cb9da90c0b76bb86b53d9f57a76ad691` has **39** canonical
 supporting records; #420 has **42**; this branch has **45/79**, all WITHHELD.
 There are **zero** supporting releases and no new editorial decisions.
