@@ -111,6 +111,9 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read(tb5Cohort)).sources)put(ref.path,read(ref.path));
  const tb4Cohort='docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json';put(tb4Cohort,read(tb4Cohort));
  for(const ref of JSON.parse(read(tb4Cohort)).sources)put(ref.path,read(ref.path));
+ // Thiên Di batch 1: its pinned cohort file and every cited source.
+ const td1Cohort='docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json';put(td1Cohort,read(td1Cohort));
+ for(const ref of JSON.parse(read(td1Cohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));

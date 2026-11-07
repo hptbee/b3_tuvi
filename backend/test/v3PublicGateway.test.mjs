@@ -80,6 +80,8 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',
   'docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json',
   'docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json',
+  'docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',
 
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',

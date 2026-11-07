@@ -90,6 +90,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',
         'docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json',
+        'docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',
 
         'backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
         'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
@@ -195,7 +197,9 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
             `docs/engineering/release-preparation/tai-bach-batch4-cohort/${n}`,
             `docs/knowledge/research/v3-p2-tai-bach-units-4/${n}`,
             `docs/engineering/release-preparation/tai-bach-batch5-cohort/${n}`,
-            `docs/knowledge/research/v3-p2-tai-bach-units-5/${n}`
+            `docs/knowledge/research/v3-p2-tai-bach-units-5/${n}`,
+            `docs/engineering/release-preparation/thien-di-batch1-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-thien-di-units/${n}`
         ]),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
         '.b3/ai-review/v3/private.json',

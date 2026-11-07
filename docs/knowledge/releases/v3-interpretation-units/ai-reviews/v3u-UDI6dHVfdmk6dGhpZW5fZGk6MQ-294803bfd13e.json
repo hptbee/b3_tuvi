@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T12:06:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:688 天府同出入通達 faithfully as 'xuất nhập thông đạt' (ra vào, đi lại thông suốt). Quoted exclusion tails match J2:688 加羊陀火鈴空劫在外不安靜 and J2:706 會羊陀火鈴空劫與人多不足意; the Thiên Phủ peer clause 同紫微發福 matches J2:694. Quotations are short."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is Tử Vi and Thiên Phủ in the same Thiên Di palace (Dần/Thân, consistent with engineObservedBranchIds 3 and 9). The pair clause is read as parallel to 破軍同 rather than requiring 左右; this reading is disclosed. No age, sex, brightness or Tứ Hóa condition is invented."},
+        {"severity": "LOW", "text": "exclusionVi states that the reading is withheld when the malefics sit only in the opposite palace. The primary exclusion tree does not encode that case; it comes from the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative being evaluated as unresolved. The text is conservative and accurate only if the runtime withholds whenever alternatives disagree. That is the intended behaviour; it was not verified here."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Favourable polarity and its moderate strength are kept. The adverse tails (bất an tĩnh, đa bất túc ý) are disclosed rather than omitted, and the caution says adverse readings stay in force."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Vietnamese is natural and accurate, and keeps classical terms (xuất nhập thông đạt, đồng cung, tam phương tứ chính, sát tinh)."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The open scope of 會 is disclosed as undetermined, as is the opposite-palace convention. The relation notice keeps the Thiên Phủ entry separate and never nets it against this reading."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The caution says the reading is neither advice nor a guarantee about actual travel. There is no scientific or certain personal claim."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Toàn Thư (iztro transcription, juan 2, Thiên Di, Tử Vi entry) is correct. The unverified-source disclosure is present. Authentication and rights are not claimed and remain UNRESOLVED."}
+      ]
+    }
+  },
+  "summary": "The single favourable pair reading (Tử Vi with Thiên Phủ in Thiên Di, 出入通達) is faithful to J2:688. Its condition is exact. Its exclusions, unresolved Lộc Tồn scope, opposite-palace convention and peer-entry relation are all disclosed without softening. One LOW note: the opposite-palace withholding depends on the runtime treating disagreeing alternatives as unresolved. No blocking findings.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
