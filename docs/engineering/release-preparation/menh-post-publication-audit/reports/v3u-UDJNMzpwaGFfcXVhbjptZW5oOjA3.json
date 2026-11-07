@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3",
+  "reviewedDigest": "7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:32:17Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders J2:367 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小 faithfully: stems Bính/Mậu, Mệnh at Thìn/Tuất/Sửu/Mùi, Tử Vi same palace or opposite, verdict 富貴不小 glossed as giàu sang không nhỏ. The seat geometry note (Tử Vi shares the seat only at Sửu/Mùi, faces it only at Thìn/Tuất) is correct and presented as placement, not as the book's words. No long reproduction.",
+          "locator": "J2:367; publicContent.paragraphs[0]; publicContent.conditionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The male verse J2:379 破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生 bears on a subset of charts where this record is served: male charts with Thân cư Mệnh. At Sửu/Mùi (Tử Phá same seat) Liêm Trinh always sits in the Mệnh trine (Tị/Hợi), so under any 會 zone that includes the tam hợp the adverse verse fires; Kình/Đà/Hỏa can also meet at any of the four seats. The record has no exclusion and no relation to this clause (the unit file encodes it as P2M3:pha_quan:menh:22, NEEDS_PREDICATE), so the favourable wealth reading is served as plain APPLIES where an overriding adverse clause of the same section applies or may apply. Policy §4 says a candidate is not served when a related reading of the same palace and star applies or may apply (Rule E). Needs a peer relation or exclusion (body palace + meeting) that makes such charts unresolved, or at minimum full disclosure.",
+          "locator": "J2:379; definition.condition; definition.exclusion=null; lineage.relations"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The female verse J2:382 opens 破軍女命不宜逢 (Phá Quân is not desirable in a woman's chart) with no seat or stem trigger, then 擎羊加陷便為兇，克害良人非一次. The opening is contrary in polarity for every female chart where this record is served, and under the male heading J2:378 破軍一曜最難當 is likewise an untriggered adverse opening for male charts. Their scope is open (SCOPE-1 openings in the unit file, :24a and :21a), yet the record encodes no relation to either and serves APPLIES on all such charts, silently treating them as not bearing on the reading.",
+          "locator": "J2:378; J2:382; lineage.relations"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The relation notice names the Văn Khúc clause only as 'một lời bất lợi riêng' without its content. The source says 與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折: a poor scholar all his life, and further disability, wealth that does not last and early death. This is a directly contrary wealth verdict (poverty, 雖富不久) against 富貴不小; naming it without content weakens the adverse reading, contrary to Rule E and OD-INTERP-02. A paraphrase at full strength (framed under Rule G, not as a certain health or mortality prediction) is possible without quoting the unreleased peer.",
+          "locator": "J2:367 與文曲同度…夭折; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The adverse male verse J2:379 (body palace with Liêm Trinh, Hỏa, Kình, Đà: if not injury then a short life, only suited to a religious life), the male opening J2:378 破軍一曜最難當 and the female verse J2:382 (not desirable for women; with Kình Dương and 陷 harm to the husband more than once) are not disclosed at all, while the favourable reading and the same-direction table line J2:372 are. Only the favourable side of the section's bearing clauses is shown.",
+          "locator": "J2:378; J2:379; J2:382; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Vietnamese is accurate and natural. 富貴不小 is given in Hán-Việt as phú quý bất tiểu with a correct gloss; 同垣或對居 as đồng viên hoặc đối cư; 僧道宜之 as 'người tu hành thì hợp', acceptable though 僧道 specifically means Buddhist monks and Taoist priests.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source explanation states as fact that the next sentence 遇廉貞羊陀火鈴於陷宮，爭鬥疾病 is 'lời riêng với điều kiện riêng, không phải điều kiện hay ngoại lệ của lời trên'. It follows 富貴不小 directly with no new subject and can be read as qualifying it; its 於陷宮 leaf is an open brightness reading (D-1), and at Sửu/Mùi Liêm Trinh is always in the trine. The attachment and the D-1 reading are open, yet the text resolves them and does not say so. Should say the attachment is not settled by the source.",
+          "locator": "J2:367 遇廉貞羊陀火鈴於陷宮; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The open questions that decide whether the male and female adverse clauses (J2:378, J2:379, J2:382) bear on this reading — the scope of untriggered openings, the 會 zone and quorum, and the body-palace predicate — are neither disclosed nor acknowledged as gaps. The Văn Khúc conflict is disclosed neutrally (no winner chosen), which is correct.",
+          "locator": "J2:378-382; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The caution frames the reading as traditional and symbolic and expressly denies a certain prediction about wealth, status or fate. No scientific or diagnostic claim; no B3 grading is attributed to the book.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phá Quân section, opening prose is correct (J2:366 heading, J2:367 line). The disclosure says the transcription is not collated with the original woodblock edition; authentication and rights stay UNRESOLVED and are not claimed. No internal ids or editor-directed text in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served Vietnamese faithfully renders J2:367 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小, and the encoded condition matches it exactly (Phá Quân in Mệnh; Thìn/Tuất/Sửu/Mùi; stem Bính/Mậu; Tử Vi same palace or opposite, source-stated OR). Attribution, caution and Vietnamese are sound. Reading the whole Phá Quân section (J2:366-382) shows adverse clauses that bear on charts where this record is served but are neither encoded nor disclosed at full strength: (1) J2:379, the male body-palace verse (Liêm Trinh, Hỏa, Kình, Đà meeting: injury or short life), applies on male Thân cư Mệnh charts, and at Sửu/Mùi Liêm Trinh is always in the trine; there is no exclusion or relation, so the wealth reading is served as plain APPLIES (HIGH, CONDITION). (2) The untriggered openings J2:378 破軍一曜最難當 (male) and J2:382 破軍女命不宜逢 (female) are contrary in polarity, open in scope, and neither related nor disclosed (MEDIUM, CONDITION and TEXT). (3) The Văn Khúc conflict is disclosed only as 'một lời bất lợi' without its content (lifelong poverty, wealth not lasting, disability, early death) (MEDIUM, TEXT). (4) The source explanation asserts that 遇廉貞羊陀火鈴於陷宮 is not a qualification of this reading, resolving an open attachment and D-1 reading (MEDIUM, TEXT). Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Read only files in the review directory. sha256 verified by recomputation: bundle.json dd27825bae808bd396832d84044f095591d3c1b5a3d349f76e05eea3c0611cbe; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. All match MANIFEST.txt. J2 line hashes 366, 367, 372 match the citations. API request ids are not visible in this session."
+}

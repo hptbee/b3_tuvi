@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpjdV9tb246MDU",
+  "reviewedDigest": "afbd6af1fc2863f8cd6be938cd04a3e97357592a739e9dd46738893e39d173e6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:32:06Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders J2:292 子午宮安命，丙戊生人孤寡夭折 faithfully (Hán-Việt reading plus gloss cô quả = lẻ loi, góa bụa; yểu chiết = mất sớm). The cited clause, clauseSha256 and LF line hash agree with the J2 transcription and the wave1b unit M3:menh:cu_mon:05. Nothing is invented; quotation is limited to the one target clause.",
+          "locator": "publicContent.paragraphs[0]; J2:292"
+        },
+        {
+          "severity": "LOW",
+          "text": "The female-verse disclosure of J2:306 renders 主淫娼 as 'chủ dâm', dropping 娼, and omits 相貌清奇多近寵. The clause is gated on hãm địa, which the section's own seat table (J2:294 子午宮旺地) does not assign to Tý/Ngọ, so it does not bear on charts where this record is served; the shortfall is cosmetic for this record.",
+          "locator": "publicContent.relationNoticeVi; J2:306"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition = Cự Môn present in Mệnh AND Mệnh branch in {1,7} (Tý, Ngọ, matching the packet's branch numbering where 4 = Mão, 5/11 = Thìn/Tuất) AND birth stem in {Bính, Mậu}. All three nodes are SOURCE_STATED; no sex, brightness, Tứ Hóa or co-host gate is invented, and exclusionVi accurately states that the clause carries none. conditionVi matches the encoding exactly.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Overlapping contrary clauses that can co-apply on served charts (J2:292 石中隱玉格 更會科權祿 終身福厚; J2:305 左右加臨壽更長 for women) are not encoded as exclusions but are disclosed in relationNoticeVi with an explicit statement that the book gives no precedence. The book itself states no priority, so leaving both visible rather than encoding an override is correct.",
+          "locator": "publicContent.relationNoticeVi; J2:292; J2:305"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity is kept at full strength: 'cô quả' and 'yểu chiết (mất sớm)' are stated plainly in the paragraph; the caution frames the image as traditional and non-predictive without euphemising it (OD-INTERP-02). Adverse peers (主困; 會羊陀火鈴化忌 若不夭折 男盜女娼; 化暗 殺星愈肆兇 唇齒有傷; 遇擎羊火鈴事不祥; 女命多有瑕玷) are disclosed at full strength.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Male verse J2:302 此星化暗不宜逢 is rendered 'sao này hóa ám' without 不宜逢 ('không nên gặp'); the following 'gặp thêm sát tinh càng hung' still conveys the adverse baseline, so the softening is slight.",
+          "locator": "publicContent.relationNoticeVi; J2:302"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 吉兇訣 verses are called 'bài phú'; 'bài quyết' or 'bài thơ quyết' would be closer to the heading, but the meaning is clear to Vietnamese readers. Otherwise terms (thạch trung ẩn ngọc, chủ khốn, vượng địa, hãm địa, nhập miếu, bình hòa) are accurate and natural.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Whole J2:291-306 natal block read. Every clause that can bear on a Mệnh Tý/Ngọ, Bính/Mậu chart is disclosed with content: table row J2:294 (both arms), 石中隱玉 with both its favourable and its adverse continuations, male verses J2:301-303, female verses J2:305-306, female prose J2:293, the personality line 作事進退…奔波勞碌, and 喜左右祿存. The two contrary readings are left open with 'sách không nói lời nào được ưu tiên'; nothing is silently resolved. J2:307-310 (入限) is correctly out of natal scope.",
+          "locator": "publicContent.relationNoticeVi; J2:291-306"
+        },
+        {
+          "severity": "LOW",
+          "text": "The appearance clause of J2:292 (入廟身長肥胖敦厚清秀 / 不入廟五短瘦小) is only named ('hình dáng') in sourceExplanationVi, not given in content. It is neutral in valence and outside the kin, health, longevity, morality, wealth or fate domains, so the omission is minor.",
+          "locator": "publicContent.sourceExplanationVi; J2:292"
+        },
+        {
+          "severity": "LOW",
+          "text": "The male verse J2:301 (Tý/Ngọ được cách, tam hợp Khoa Quyền Lộc: quan cao tột phẩm) is disclosed with content but not explicitly marked as standing in contrary direction, unlike the 石中隱玉 and 左右加臨 clauses. It concerns status rather than kin/longevity, so the reader is not misled.",
+          "locator": "publicContent.relationNoticeVi; J2:301"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Theo sách, đây là lời rất bất lợi về gia đạo và tuổi thọ' attaches an editorial intensity ('rất') to the book; the book gives no grade, though 孤寡夭折 plainly supports a strongly adverse reading. No certain personal, medical or mortality prediction is made; cautionVi expressly denies prediction.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, mục Cự Môn, đoạn văn xuôi đầu mục is correct. sourceDisclosureVi states the transcription is not collated with an original print. No public field claims authentication or cleared rights; definition records both as UNRESOLVED. No internal ids, unit codes or editor-directed text appear in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication"
+        }
+      ]
+    }
+  },
+  "summary": "Fresh periodic re-review of digest afbd6af1…d173e6 (Cự Môn in Mệnh, J2:292 子午宮安命，丙戊生人孤寡夭折). The encoded condition (Cự Môn in Mệnh, Mệnh at Tý or Ngọ, birth stem Bính or Mậu, no exclusion) matches the source clause exactly with nothing invented. Unfavourable polarity is preserved at full strength with a non-predictive caution. The whole J2:291-306 natal block was read: all clauses that can co-apply on served charts are disclosed with content, including the same-direction table row 主困, the adverse 石中隱玉 continuation (若不夭折，男盜女娼), the male and female verses, and the female prose; the two contrary readings (石中隱玉 + Khoa Quyền Lộc 終身福厚; female 左右加臨壽更長) are disclosed with an explicit no-precedence statement, so no conflict is silently resolved. Only LOW findings remain: 淫娼 rendered 'chủ dâm' in a hãm-địa clause that does not bear on Tý/Ngọ, 不宜逢 omitted from J2:302, the neutral appearance clause only named, J2:301 not explicitly flagged as contrary, 'bài phú' terminology, and editorial 'rất bất lợi'. All seven dimensions PASS; approved. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Read only files in the review directory; sha256 recomputed and matching MANIFEST.txt: bundle.json f88de915838e97b60b5ba87676a72ff8f2af1d763dc21d38e04957315ee304b8; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave1b-units__SOURCE_EVIDENCE.md 68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313; refs/docs__knowledge__research__v3-m3-menh-wave1b-units__wave1b-units.json 63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624 (policy and gateway files hash-verified, not otherwise relied on). API request ids are not visible in this session."
+}
