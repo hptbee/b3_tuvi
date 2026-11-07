@@ -28,8 +28,9 @@ export function loadPalaceSources(root){
     return freeze({packets:pins.families.map(f=>json(f.packetRef)),context});
 }
 /** Compiles and prepares every pinned palace-family unit beside the complete Ref001/legacy corpus (one registry, all peers intact). */
-export function loadP2Palaces(root){
-    const sources=loadPalaceSources(root),corpus=loadP2ExecutionCorpus(root);
+/** `corpus`: an already-loaded execution corpus of the same root may be shared (read-only, frozen); otherwise it is loaded here. */
+export function loadP2Palaces(root,{corpus:shared}={}){
+    const sources=loadPalaceSources(root),corpus=shared??loadP2ExecutionCorpus(root);
     const relations=corpus.legacy.inputs.documents.relations,known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
     for(const packet of sources.packets)for(const raw of packet.units){
         if(known.has(raw.unitId))fail(`PALACE_DUPLICATE_CANONICAL_ID:${raw.unitId}`);known.add(raw.unitId);
