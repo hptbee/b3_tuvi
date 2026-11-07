@@ -4,21 +4,22 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
-import {SUPPORTING_INDIVIDUAL_SUCCESSORS as d} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_INDIVIDUAL_SUCCESSORS as d,SUPPORTING_SOURCE_CLOSURE_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {buildBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const dir='docs/engineering/release-preparation/supporting-individual-successors/';
 const t=readSupportingInputs(root),p=JSON.parse(t.packet),baseline=JSON.parse(read(dir+'baseline.json'));
-const before=()=>{const b=structuredClone(p);b.records=b.records.slice(0,42);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
+const throughIndividual=structuredClone(p);throughIndividual.records=throughIndividual.records.slice(0,45);for(const k of Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources))delete throughIndividual.sourceFiles[k];
+const before=()=>{const b=structuredClone(throughIndividual);b.records=b.records.slice(0,42);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
 test('three independent source-scoped additions preserve every previous42 complete record and decision',()=>{
- assert.equal(t.revisionProblem,null);assert.equal(p.records.length,45);
+ assert.equal(t.revisionProblem,null);assert.equal(p.records.length,49);
  assert.equal(sha256Hex(canonicalJson(p.records.slice(0,42))),baseline.recordsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,p.sourceFiles[k]])))),baseline.sourcesSha256);
  assert.equal(sha256Hex(canonicalJson(JSON.parse(t.aiLedger).entries.slice(0,42))),baseline.ledgerEntriesSha256);
  const a=deriveSupportingStarRelease(t).artifact;assert.equal(sha256Hex(canonicalJson(a.stars.slice(0,42))),baseline.artifactEntriesSha256);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(p,null,2)+'\n');
+ assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(throughIndividual,null,2)+'\n');
 });
 test('intact digest-bound inspection is distinct from a complete editorial bundle or approval',()=>{
  for(const row of JSON.parse(read(dir+'intake.json')).records){

@@ -21,7 +21,7 @@ test('proof: all 37 prior records, source definitions, ledger and artifact entri
  assert.equal(sha256Hex(canonicalJson(JSON.parse(texts.aiLedger).entries.slice(0,37))),baseline.ledgerEntriesSha256);
  const artifact=deriveSupportingStarRelease(texts).artifact;
  assert.equal(sha256Hex(canonicalJson(artifact.stars.slice(0,37))),baseline.artifactEntriesSha256);
- assert.equal(packet.records.length,45);assert.ok(artifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
+ assert.equal(packet.records.length,49);assert.ok(artifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
  const original=json('docs/engineering/release-preparation/supporting-ten-star-scope/thien-tai.authored.json').records[0];
  assert.deepEqual(packet.records.find(r=>r.starId==='thien_tai').publicContent,buildSupportingPublicContent(original));
  assert.equal(packet.records.find(r=>r.starId==='thien_tai').contentDigest,'ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8');

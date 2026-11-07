@@ -1,6 +1,7 @@
 // Current overlay of the existing 79-identity inventory; no source authoring or permission.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {listCatalogStars} from '../../../../backend/src/engine/starCatalog.js';
 import {readSupportingInputs,deriveSupportingStarRelease} from '../../../../backend/scripts/buildStarRelease.mjs';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
@@ -24,7 +25,10 @@ const groups=[
  [['luu_ha'],'BLOCKED_DOMAIN','Individual T1 meaning exists, but retained Dinh/Canh/Tan natal-placement profile conflict remains OPEN. No default formula adoption or implementation change.','docs/knowledge/research/v3-luu-ha-source-authority/FINDINGS.md']
 ];
 const dispositions=new Map();for(const [ids,state,blocker,evidence]of groups){if(!fs.existsSync(root+evidence))throw Error('MISSING_EVIDENCE:'+evidence);for(const id of ids){if(dispositions.has(id))throw Error('DUPLICATE_DISPOSITION');dispositions.set(id,{state,blocker,evidence});}}
-const mainIds=new Set(packet.records.slice(0,39).map(r=>r.starId));
+const mainBaseline=execFileSync('git',['rev-parse','origin/main'],{cwd:root,encoding:'utf8'}).trim();
+const mainArtifact=JSON.parse(execFileSync('git',['show',mainBaseline+':backend/src/knowledge/stars/supporting-star-release.v1.json'],{cwd:root,encoding:'utf8'}));
+if(mainArtifact.libraryId!=='supporting-stars-v1'||!Array.isArray(mainArtifact.stars)||new Set(mainArtifact.stars.map(r=>r.starId)).size!==mainArtifact.stars.length)throw Error('MAIN_ARTIFACT');
+const mainIds=new Set(mainArtifact.stars.map(r=>r.starId));
 const rows=listCatalogStars().filter(s=>s.category==='phu_tinh').map(star=>{
  const old=historical.rows.find(r=>r.starId===star.starId),record=packet.records.find(r=>r.starId===star.starId);
  const entry=ledger.entries.find(e=>e.starId===star.starId),published=release.stars.find(r=>r.starId===star.starId)?.publication==='released';
@@ -36,12 +40,12 @@ const rows=listCatalogStars().filter(s=>s.category==='phu_tinh').map(star=>{
   canonicalOnMain:mainIds.has(star.starId),canonicalOnBranch:Boolean(record),editorial:entry?.aiVerification.length?'SEE_CURRENT_LEDGER':'NOT_PERFORMED',released:published,
   blocker:record?(record.sourceEvidence?.fullOriginalReviewRequired?'BLOCKED_FULL_ORIGINAL_CONTEXT; REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED':'SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW'):gap.blocker,
   evidence:record?{recordId:record.recordId,sourceRevision:record.sourceRevision,contentDigest:record.contentDigest}:gap.evidence,
-  historicalInventoryReferences:old.stateEvidence,pr:mainIds.has(star.starId)?'MERGED_MAIN':record?['thai_tue','quan_phu_f9','thieu_am'].includes(star.starId)?'https://github.com/hptbee/b3_tuvi/pull/420':'https://github.com/hptbee/b3_tuvi/pull/422':null};
+  historicalInventoryReferences:old.stateEvidence,pr:mainIds.has(star.starId)?'MERGED_MAIN':null};
 });
 if(rows.length!==79||new Set(rows.map(r=>r.starId)).size!==79)throw Error('CATALOG');
-const result={schema:'b3.supporting-current-completion/1',mainBaseline:'bff78e83cb9da90c0b76bb86b53d9f57a76ad691',historicalInventoryBaseline:historical.baseline,
+const result={schema:'b3.supporting-current-completion/1',mainBaseline,historicalInventoryBaseline:historical.baseline,
  notice:'Engineering/source inventory only. No registered editorial review, historical source authentication, rights clearance or publication is inferred. Old task reservations superseded by the current completion assignment.',
- totals:{catalog:79,canonicalMain:39,canonicalBranch:rows.filter(r=>r.canonicalOnBranch).length,newlyRegistered:rows.filter(r=>r.canonicalOnBranch&&!r.canonicalOnMain).length,released:rows.filter(r=>r.released).length,unregistered:rows.filter(r=>!r.canonicalOnBranch).length},rows};
+ totals:{catalog:79,canonicalMain:mainIds.size,canonicalBranch:rows.filter(r=>r.canonicalOnBranch).length,newlyRegistered:rows.filter(r=>r.canonicalOnBranch&&!r.canonicalOnMain).length,released:rows.filter(r=>r.released).length,unregistered:rows.filter(r=>!r.canonicalOnBranch).length},rows};
 const output=root+prep+'supporting-individual-successors/catalog-completion.json';const text=JSON.stringify(result,null,2)+'\n';
 if(process.argv.includes('--check')){if(fs.readFileSync(output,'utf8')!==text)throw Error('STALE_MATRIX');}else fs.writeFileSync(output,text);
 console.log(JSON.stringify(result.totals));

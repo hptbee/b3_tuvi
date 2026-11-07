@@ -1,0 +1,683 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_quan",
+    "phuong_cac",
+    "long_tri",
+    "thien_phuc"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "SC1-LP": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+      "sourceId": "quanji-juan3-destiny-1135494",
+      "editionId": "unidentified-quanji-v3-working-transcription-2009",
+      "family": "QUANJI_VOL3_WORKING_TRANSCRIPTION",
+      "fileLfSha256": "8a7b822fd6d812c51a0b765901d78ed194fb3c0acd4b413425237320a688fdc8",
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "HEADING_VERSE_AND_NATAL_EXPLANATION",
+      "url": "https://destiny.to/ubbthreads/topic/122653",
+      "postNumber": 1135494,
+      "attributedTitle": "紫微斗數全集卷三",
+      "postingAccount": "ILOVELIYU",
+      "postingDateAsDisplayed": "2009-01-20",
+      "originalParserLinesInclusive": [
+        340,
+        342
+      ],
+      "section": "安龍池鳳閣星訣",
+      "printEditionIdentification": "UNVERIFIED",
+      "imageVerification": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "independence": "ONE_WORKING_TRANSCRIPTION; copied verses elsewhere are not independent witnesses"
+    },
+    "SC1-QUAN": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-quan.txt",
+      "sourceId": "quanji-juan3-destiny-1135494",
+      "editionId": "unidentified-quanji-v3-working-transcription-2009",
+      "family": "QUANJI_VOL3_WORKING_TRANSCRIPTION",
+      "fileLfSha256": "9a3b3ab06aeb99556f3628e35d343d3181b31f0c91a6d3bc22a64eb2f259e007",
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "HEADING_VERSE_AND_NATAL_EXPLANATION",
+      "url": "https://destiny.to/ubbthreads/topic/122653",
+      "postNumber": 1135494,
+      "attributedTitle": "紫微斗數全集卷三",
+      "postingAccount": "ILOVELIYU",
+      "postingDateAsDisplayed": "2009-01-20",
+      "originalParserLinesInclusive": [
+        349,
+        351
+      ],
+      "section": "安天官貴人星訣",
+      "printEditionIdentification": "UNVERIFIED",
+      "imageVerification": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "independence": "ONE_WORKING_TRANSCRIPTION; copied verses elsewhere are not independent witnesses"
+    },
+    "SC1-PHUC": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-phuc.txt",
+      "sourceId": "quanji-juan3-destiny-1135494",
+      "editionId": "unidentified-quanji-v3-working-transcription-2009",
+      "family": "QUANJI_VOL3_WORKING_TRANSCRIPTION",
+      "fileLfSha256": "1b0bf5064b03d4d68b3b940e0f086ed3aa331452ec7ca7a66790b1d6eb0db962",
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "HEADING_VERSE_AND_NATAL_EXPLANATION",
+      "url": "https://destiny.to/ubbthreads/topic/122653",
+      "postNumber": 1135494,
+      "attributedTitle": "紫微斗數全集卷三",
+      "postingAccount": "ILOVELIYU",
+      "postingDateAsDisplayed": "2009-01-20",
+      "originalParserLinesInclusive": [
+        352,
+        354
+      ],
+      "section": "安天福貴人星訣",
+      "printEditionIdentification": "UNVERIFIED",
+      "imageVerification": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "independence": "ONE_WORKING_TRANSCRIPTION; copied verses elsewhere are not independent witnesses"
+    },
+    "SC1-T1-LP": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-long.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "cd1ed24eaae51f499831df780552d76cf1c95132337482a8c636b85bffa54bc1",
+      "scope": "PLACEMENT_AND_VIETNAMESE_IDENTITY_ONLY_NOT_GENERAL_MEANING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "SC1-T1-QUAN-PHUC": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-quan-co.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "b0b978ff81c1b064084ec33c716031a0f5771c82b649d6c7a1dee7b79c28a7cd",
+      "scope": "PLACEMENT_AND_VIETNAMESE_IDENTITY_ONLY_NOT_GENERAL_MEANING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-source-closure-1.thien_quan",
+      "starId": "thien_quan",
+      "nameVi": "Thiên Quan",
+      "nameHan": "天官",
+      "aliases": [],
+      "identity": {
+        "status": "SCOPED_HAN_IDENTITY_BY_HEADING_AND_COMPLETE_NATAL_FORMULA_MATCH",
+        "note": "Working Quanjiv3 heading/prose compared with retained Vietnamese T1 natal placement; not a global alias or authenticated edition.",
+        "evidence": [
+          {
+            "source": "SC1-QUAN",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c2aa5fdb1a221fe186443e85bf92a9b37dccadc12012e0625fd77133765192cf"
+          },
+          {
+            "source": "SC1-T1-QUAN-PHUC",
+            "startLine": 1,
+            "endLine": 9,
+            "lfSha256": "066ea5a243f8eebd30853b3f987eaf000dec8ef6bc56df145336cdb350711f6d"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "QUANJI_V3_WORKING_TRANSCRIPTION_WITH_T1_FORMULA_MATCH",
+        "driver": "BIRTH_YEAR_STEM",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC1-QUAN",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "c2aa5fdb1a221fe186443e85bf92a9b37dccadc12012e0625fd77133765192cf"
+          },
+          {
+            "source": "SC1-T1-QUAN-PHUC",
+            "startLine": 1,
+            "endLine": 9,
+            "lfSha256": "066ea5a243f8eebd30853b3f987eaf000dec8ef6bc56df145336cdb350711f6d"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_TRANSCRIPTION",
+        "sourceId": "quanji-juan3-destiny-1135494",
+        "editionId": "unidentified-quanji-v3-working-transcription-2009",
+        "url": "https://destiny.to/ubbthreads/topic/122653",
+        "postNumber": 1135494,
+        "heading": "安天官貴人星訣",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-quan.txt",
+        "sourceLfSha256": "9a3b3ab06aeb99556f3628e35d343d3181b31f0c91a6d3bc22a64eb2f259e007",
+        "printEditionIdentification": "UNVERIFIED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "source_scoped_status",
+          "labelVi": "Quý hiển trong lời an Thiên Quan",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "SC1-QUAN",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "a70583d4c9ddfaf67edb24b9327408391cf18a7657be21e2046a025189893508"
+            },
+            {
+              "source": "SC1-QUAN",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "c2aa5fdb1a221fe186443e85bf92a9b37dccadc12012e0625fd77133765192cf"
+            }
+          ],
+          "subjectUtf8Span": {
+            "startByte": 72,
+            "lengthBytes": 24
+          }
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "T1_SHARED_GROUP_MEANINGS_NOT_DISTRIBUTED"
+        },
+        {
+          "kind": "ANNUAL_AND_EIGHTEEN_FLYING_STAR_PROFILES_NOT_SUBSTITUTED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        }
+      ],
+      "gaps": [
+        "PRINT_EDITION_UNIDENTIFIED",
+        "WORKING_TRANSCRIPTION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Trong mục an Thiên Quan quý nhân của bản chép Toàn Tập quyển ba, sao này có lời luận riêng về quý hiển. Hồ sơ chỉ giữ nghĩa hẹp của câu ấy, không lấy cả lời chung Thiên Quan–Thiên Phúc trong Tân Biên làm nghĩa riêng.",
+        "favourableVi": "Câu kết bài an Thiên Quan nêu quý hiển: địa vị được coi trọng, hiển đạt theo cách nói truyền thống. Đây là lời gắn với sao trong mục nguồn, không bảo đảm một người sẽ có chức tước hoặc thành đạt.",
+        "unfavourableVi": "Đoạn riêng này không nêu nghĩa bất lợi. Không suy từ đó rằng Thiên Quan luôn đem kết quả tốt hoặc loại trừ mọi điều bất lợi trong lá số.",
+        "conditionsVi": "Bài an sao dùng thiên can năm sinh để xác định vị trí Thiên Quan. Câu quý hiển không đặt thêm điều kiện về cung chức năng, sao đi cùng, giới tính hay độ sáng; hồ sơ không tự thêm những điều kiện ấy.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu riêng hẹp trong bản chép mạng tự ghi là Toàn Tập quyển ba. Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.",
+          "Đối chiếu an sao giúp xác định chủ thể và profile natal; an đúng vị trí không tự chứng minh nghĩa sao. Không nhận thêm hành, hóa khí, biệt danh, nghĩa cặp/nhóm hoặc kết luận cho một cá nhân. Xác thực lịch sử, quyền và review editorial chưa hoàn tất."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-1.1"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-source-closure-1.phuong_cac",
+      "starId": "phuong_cac",
+      "nameVi": "Phượng Các",
+      "nameHan": "鳳閣",
+      "aliases": [],
+      "identity": {
+        "status": "SCOPED_HAN_IDENTITY_BY_HEADING_AND_COMPLETE_NATAL_FORMULA_MATCH",
+        "note": "Working Quanjiv3 heading/prose compared with retained Vietnamese T1 natal placement; not a global alias or authenticated edition.",
+        "evidence": [
+          {
+            "source": "SC1-LP",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+          },
+          {
+            "source": "SC1-T1-LP",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "442a9edb8d591173ae3fe7e8a2b5df2e40d1b9ae14ea3ba5040f6c1b4cd323e6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "QUANJI_V3_WORKING_TRANSCRIPTION_WITH_T1_FORMULA_MATCH",
+        "driver": "BIRTH_YEAR_BRANCH",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC1-LP",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+          },
+          {
+            "source": "SC1-T1-LP",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "442a9edb8d591173ae3fe7e8a2b5df2e40d1b9ae14ea3ba5040f6c1b4cd323e6"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_TRANSCRIPTION",
+        "sourceId": "quanji-juan3-destiny-1135494",
+        "editionId": "unidentified-quanji-v3-working-transcription-2009",
+        "url": "https://destiny.to/ubbthreads/topic/122653",
+        "postNumber": 1135494,
+        "heading": "安龍池鳳閣星訣",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+        "sourceLfSha256": "8a7b822fd6d812c51a0b765901d78ed194fb3c0acd4b413425237320a688fdc8",
+        "printEditionIdentification": "UNVERIFIED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "source_scoped_auspiciousness",
+          "labelVi": "Tên gọi cát thần trong lời an Phượng Các",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "SC1-LP",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "3288a269362aa9b1c3f1181b4e0377c873926e8635987fa1b5b4dbe5b43eb6d5"
+            },
+            {
+              "source": "SC1-LP",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+            }
+          ],
+          "subjectUtf8Span": {
+            "startByte": 48,
+            "lengthBytes": 48
+          }
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "T1_SHARED_GROUP_MEANINGS_NOT_DISTRIBUTED"
+        },
+        {
+          "kind": "ANNUAL_AND_EIGHTEEN_FLYING_STAR_PROFILES_NOT_SUBSTITUTED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        }
+      ],
+      "gaps": [
+        "PRINT_EDITION_UNIDENTIFIED",
+        "WORKING_TRANSCRIPTION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Trong bài an Long Trì–Phượng Các của bản chép Toàn Tập quyển ba, nửa câu nêu riêng Phượng Các và gọi là cát thần. Hồ sơ chỉ biên soạn tên gọi thuận này, không nhận toàn bộ nghĩa chung của cặp trong Tân Biên.",
+        "favourableVi": "Phượng Các được gọi là cát thần, mang sắc thái tốt lành trong riêng lời an sao của nguồn. Câu này không nêu riêng kết quả về thi cử, công danh, cưới hỏi, sinh nở hay nhà đất; không bổ sung các kết quả ấy.",
+        "unfavourableVi": "Nửa câu riêng không có nghĩa bất lợi. Không biến sự vắng mặt của lời xấu thành khẳng định sao luôn cát hoặc chắc chắn mang may mắn.",
+        "conditionsVi": "Nguồn xác định Phượng Các từ Tuất, lấy năm Tý làm điểm đầu và đếm nghịch đến chi năm sinh. Câu cát thần là lời về Phượng Các trong cách an natal này, không phải lời của bảng lưu niên hay điều kiện đòi cả Long Trì đồng cung.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu riêng hẹp trong bản chép mạng tự ghi là Toàn Tập quyển ba. Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.",
+          "Đối chiếu an sao giúp xác định chủ thể và profile natal; an đúng vị trí không tự chứng minh nghĩa sao. Không nhận thêm hành, hóa khí, biệt danh, nghĩa cặp/nhóm hoặc kết luận cho một cá nhân. Xác thực lịch sử, quyền và review editorial chưa hoàn tất."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-1.1"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-source-closure-1.long_tri",
+      "starId": "long_tri",
+      "nameVi": "Long Trì",
+      "nameHan": "龍池",
+      "aliases": [],
+      "identity": {
+        "status": "SCOPED_HAN_IDENTITY_BY_HEADING_AND_COMPLETE_NATAL_FORMULA_MATCH",
+        "note": "Working Quanjiv3 heading/prose compared with retained Vietnamese T1 natal placement; not a global alias or authenticated edition.",
+        "evidence": [
+          {
+            "source": "SC1-LP",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+          },
+          {
+            "source": "SC1-T1-LP",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "442a9edb8d591173ae3fe7e8a2b5df2e40d1b9ae14ea3ba5040f6c1b4cd323e6"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "QUANJI_V3_WORKING_TRANSCRIPTION_WITH_T1_FORMULA_MATCH",
+        "driver": "BIRTH_YEAR_BRANCH",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC1-LP",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+          },
+          {
+            "source": "SC1-T1-LP",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "442a9edb8d591173ae3fe7e8a2b5df2e40d1b9ae14ea3ba5040f6c1b4cd323e6"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_TRANSCRIPTION",
+        "sourceId": "quanji-juan3-destiny-1135494",
+        "editionId": "unidentified-quanji-v3-working-transcription-2009",
+        "url": "https://destiny.to/ubbthreads/topic/122653",
+        "postNumber": 1135494,
+        "heading": "安龍池鳳閣星訣",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
+        "sourceLfSha256": "8a7b822fd6d812c51a0b765901d78ed194fb3c0acd4b413425237320a688fdc8",
+        "printEditionIdentification": "UNVERIFIED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "source_scoped_auspiciousness",
+          "labelVi": "Phúc nguyên trong lời an Long Trì",
+          "polarity": "favourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "SC1-LP",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "3288a269362aa9b1c3f1181b4e0377c873926e8635987fa1b5b4dbe5b43eb6d5"
+            },
+            {
+              "source": "SC1-LP",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "039ba9dee3b2f56c63a272d03096c18575bdb85e19999b9f7fcd82e97fac64d0"
+            }
+          ],
+          "subjectUtf8Span": {
+            "startByte": 0,
+            "lengthBytes": 48
+          }
+        }
+      ],
+      "conditions": [],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "T1_SHARED_GROUP_MEANINGS_NOT_DISTRIBUTED"
+        },
+        {
+          "kind": "ANNUAL_AND_EIGHTEEN_FLYING_STAR_PROFILES_NOT_SUBSTITUTED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        }
+      ],
+      "gaps": [
+        "PRINT_EDITION_UNIDENTIFIED",
+        "WORKING_TRANSCRIPTION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Bài an Long Trì–Phượng Các trong bản chép Toàn Tập quyển ba dành riêng nửa đầu cho Long Trì và dùng lời phúc nguyên. Hồ sơ chỉ giữ sắc thái phúc lành này, không phân chia các mô tả chung của cặp trong Tân Biên.",
+        "favourableVi": "Nguồn dùng lời phúc nguyên trong nửa câu an Long Trì, biểu thị tính chất phúc lành theo truyền thống. Đoạn này không xác định riêng tài lộc, khoa bảng, nhà đất hay việc hôn nhân; hồ sơ không suy ra các kết quả cụ thể đó.",
+        "unfavourableVi": "Nửa câu riêng không nêu nghĩa bất lợi. Không suy rằng có Long Trì thì lá số chỉ còn điều tốt hoặc mọi hoàn cảnh đều được phúc.",
+        "conditionsVi": "An Long Trì từ Thìn, lấy năm Tý làm điểm đầu và đếm thuận đến chi năm sinh như lời nguồn. Đây là vị trí natal theo năm sinh, không phải công thức theo giờ của hệ mười tám phi tinh hoặc sao lưu niên.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu riêng hẹp trong bản chép mạng tự ghi là Toàn Tập quyển ba. Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.",
+          "Đối chiếu an sao giúp xác định chủ thể và profile natal; an đúng vị trí không tự chứng minh nghĩa sao. Không nhận thêm hành, hóa khí, biệt danh, nghĩa cặp/nhóm hoặc kết luận cho một cá nhân. Xác thực lịch sử, quyền và review editorial chưa hoàn tất."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-1.1"
+      }
+    },
+    {
+      "recordId": "proposal.supporting-source-closure-1.thien_phuc",
+      "starId": "thien_phuc",
+      "nameVi": "Thiên Phúc",
+      "nameHan": "天福",
+      "aliases": [],
+      "identity": {
+        "status": "SCOPED_HAN_IDENTITY_BY_HEADING_AND_COMPLETE_NATAL_FORMULA_MATCH",
+        "note": "Working Quanjiv3 heading/prose compared with retained Vietnamese T1 natal placement; not a global alias or authenticated edition.",
+        "evidence": [
+          {
+            "source": "SC1-PHUC",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "75b89a1a14d5b196603b691573316aee55b8befb7e58557105687b43352c24fb"
+          },
+          {
+            "source": "SC1-T1-QUAN-PHUC",
+            "startLine": 1,
+            "endLine": 9,
+            "lfSha256": "066ea5a243f8eebd30853b3f987eaf000dec8ef6bc56df145336cdb350711f6d"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "QUANJI_V3_WORKING_TRANSCRIPTION_WITH_T1_FORMULA_MATCH",
+        "driver": "BIRTH_YEAR_STEM",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC1-PHUC",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "75b89a1a14d5b196603b691573316aee55b8befb7e58557105687b43352c24fb"
+          },
+          {
+            "source": "SC1-T1-QUAN-PHUC",
+            "startLine": 1,
+            "endLine": 9,
+            "lfSha256": "066ea5a243f8eebd30853b3f987eaf000dec8ef6bc56df145336cdb350711f6d"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_WORKING_TRANSCRIPTION",
+        "sourceId": "quanji-juan3-destiny-1135494",
+        "editionId": "unidentified-quanji-v3-working-transcription-2009",
+        "url": "https://destiny.to/ubbthreads/topic/122653",
+        "postNumber": 1135494,
+        "heading": "安天福貴人星訣",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/thien-phuc.txt",
+        "sourceLfSha256": "1b0bf5064b03d4d68b3b940e0f086ed3aa331452ec7ca7a66790b1d6eb0db962",
+        "printEditionIdentification": "UNVERIFIED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "tan_quy_ty_emolument",
+          "labelVi": "Tước lộc thuận trong nhánh Tân hoặc Quý tại Tỵ",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC1-PHUC",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "0b2a4c61e8c6e7363b0bbd2b25707c05cc953c10b7b9bf53d15d0a89aeec3d74"
+            },
+            {
+              "source": "SC1-PHUC",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "75b89a1a14d5b196603b691573316aee55b8befb7e58557105687b43352c24fb"
+            }
+          ],
+          "subjectUtf8Span": {
+            "startByte": 72,
+            "lengthBytes": 24
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "key": "tan_or_quy_at_ty",
+          "kind": "SOURCE_PROSE_ONLY",
+          "birthYearStemTokens": [
+            "辛",
+            "癸"
+          ],
+          "birthYearStemsVi": [
+            "Tân",
+            "Quý"
+          ],
+          "connective": "ENUMERATED_SOURCE_ALTERNATIVES",
+          "physicalBranchToken": "巳",
+          "physicalBranchVi": "Tỵ",
+          "notFunctionalPalace": true,
+          "notViewingYear": true,
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "SC1-PHUC",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "0b2a4c61e8c6e7363b0bbd2b25707c05cc953c10b7b9bf53d15d0a89aeec3d74"
+            },
+            {
+              "source": "SC1-PHUC",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "e2dac186dd3dae1d98c699180b0d32c0cfce603d8fee6be7fd5d01c4fffba237"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "T1_SHARED_GROUP_MEANINGS_NOT_DISTRIBUTED"
+        },
+        {
+          "kind": "ANNUAL_AND_EIGHTEEN_FLYING_STAR_PROFILES_NOT_SUBSTITUTED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        },
+        {
+          "kind": "OTHER_EIGHT_STEMS_HAVE_PLACEMENT_BUT_NO_MEANING_CLAUSE_HERE"
+        }
+      ],
+      "gaps": [
+        "PRINT_EDITION_UNIDENTIFIED",
+        "WORKING_TRANSCRIPTION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Hồ sơ Thiên Phúc chỉ biên soạn câu tước lộc thuộc nhánh Tân hoặc Quý, an sao tại Tỵ, trong mục riêng Toàn Tập quyển ba. Các can khác có quy tắc an sao ở đây nhưng chưa có nghĩa riêng được xác lập từ câu này.",
+        "favourableVi": "Ở nhánh Tân hoặc Quý an Thiên Phúc tại Tỵ, câu nguồn dùng lời tước lộc thuận: biểu tượng địa vị và bổng lộc theo truyền thống. Không mở rộng câu thuận này sang mọi can năm sinh hoặc bảo đảm chức tước, thu nhập cá nhân.",
+        "unfavourableVi": "Đoạn riêng không nêu mặt bất lợi cho nhánh này. Các can ngoài Tân, Quý chưa có nghĩa riêng trong phạm vi câu đang biên soạn; không coi chúng là xấu hoặc suy ngược thành thiếu phúc.",
+        "conditionsVi": "Giữ đủ hai điều kiện nguồn nêu: can năm sinh Tân hoặc Quý và Thiên Phúc an tại chi Tỵ. Đó là can năm sinh và chi vật lý, không phải can cung, cung chức năng hoặc năm đang xem. Điều kiện chỉ được lưu như lời nguồn, chưa phải mệnh đề diễn giải tự động.",
+        "limitationsVi": [
+          "Chỉ biên soạn câu riêng hẹp trong bản chép mạng tự ghi là Toàn Tập quyển ba. Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.",
+          "Đối chiếu an sao giúp xác định chủ thể và profile natal; an đúng vị trí không tự chứng minh nghĩa sao. Không nhận thêm hành, hóa khí, biệt danh, nghĩa cặp/nhóm hoặc kết luận cho một cá nhân. Xác thực lịch sử, quyền và review editorial chưa hoàn tất."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-1.1"
+      }
+    }
+  ]
+}
