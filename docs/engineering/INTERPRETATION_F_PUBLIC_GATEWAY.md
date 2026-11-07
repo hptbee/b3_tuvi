@@ -101,6 +101,15 @@ behaves exactly as it would without them: no spurious `not_evaluable`.
 selection is then `not_evaluable`, as for any released record that cannot be
 determined.
 
+**Scope of that statement.** The sentence above describes the D-8a solo-host decision
+(`D8A-SOLO`) only. A record declared under D-8 (`MDC-D8/1#D8-REG`) is served where the
+cross-wave evaluation is lifted by exactly D8-REG. Thiên Cơ 03a (`M3:menh:thien_co:03a`)
+is the first such record, and it applies only where Thiên Lương shares Mệnh. It is
+served only once `V3_DOMAIN_AUTHORITY_BASE` is an accepted main commit that carries the
+D-8 adoption record (`docs/planning/adoption/M3-D8.adoption.json`). Until then the
+pinned capability carries `D8A-SOLO` only, so the record is released in the artifact
+but is never served: its positive result is undetermined, never `APPLIES`.
+
 **Reachability.** Through `crossWave.js`, the server can now reach
 `domainContractBatch.js` and its D-1 and D-3 hooks. Those hooks are built only for
 active decisions, and the published capability carries only `MDC-D8A/1#D8A-SOLO`.

@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9jbzowM2E",
+  "reviewedDigest": "f4dc4e61b576a6dfdbb74775735f879d1b7abd42030f95564a794c1b345fe081",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T06:34:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph transliterates the clause 與天梁會合善談兵 (J2:147) correctly and glosses it as 'giỏi bàn việc binh'. Every statement in detailVi and relationNoticeVi was checked against J2:147-162 (Thiên Cơ section, prose, seat table, male, female and limit verses) and J2:332 and J2:343 (Thiên Lương counterpart line, its continuation 逢天機耗殺清閑僧道受製誥 and 六壬 亥卯未 formula, and the 辰戌機梁 verse). No statement was found that the cited lines do not support. Quotation is limited to the eight-character clause; the rest is paraphrase.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi; J2:147-162, J2:332, J2:343"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paragraph says 'nghĩa là Thiên Cơ ở cung Mệnh hội hợp với Thiên Lương'. The words 'ở cung Mệnh' come from the record's function palace (the project reads the opening prose of a quyển 2 star section as a Mệnh placement), not from the clause. This is the established reading of these sections and the condition field states it, so this is only noted.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Served scope under MDC-D8/1#D8-REG (adopted S1, S2; adoption sha256 6508046b... matches servedUnder): the condition is Thiên Cơ in Mệnh AND (Thiên Lương in Mệnh OR [Thiên Lương in tam phương tứ chính AND UNRESOLVED formation]). Thiên Lương shares Thiên Cơ's palace only at Thìn/Tuất (J2:152, J2:336; evidence line 119), so it applies on exactly the charts with Thiên Cơ in Mệnh at Thìn or Tuất, under the chosen form and both DSP-64 alternatives (ZONE_HOST, ZONE_TAM_HOP). With Thiên Lương in tam phương or xung chiếu only (Mệnh at Tí, Sửu, Dần, Ngọ, Mùi, Thân) the DSP-11 arm is UNRESOLVED, and per the gateway amendment that case is undetermined, not served. conditionVi states this accurately, with no sex gate and no invented brightness, stem or Tứ Hóa condition. exclusionVi correctly says the clause itself carries none.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi; refs D8 contract §4"
+        },
+        {
+          "severity": "INFO",
+          "text": "The scope restriction is disclosed neutrally as the page's reading ('cách đọc của trang, không phải lời của sách'). The open tam phương case is stated as left open by the book and not concluded by the page, so nothing is silently resolved.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity (善談兵) is kept and graded by the page ('Trang xếp lời này là lời tốt'), not by the book. The adverse clauses bearing on the served charts are disclosed at full strength: 下賤孤寡夭折 in the Thiên Lương counterpart line, with its brightness condition; the 辰戌機梁 verse's female line 孤獨，克夫刑子守空房, with its attachment honestly left open; the Thiên Lương + Thiên Cơ + Hao/sát continuation (清閑, 僧道). The other adverse clauses in the Thiên Cơ section are also disclosed at full strength (下局 孤窮 不耐久; 淫賤偏房娼婢 傷夫克子; 退盡家財兼壽夭 飄蓬僧道; 為娼為妾主淫風; 不安寧).",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limit verse's 須知此歲入南柯 is rendered as 'năm ấy “vào Nam Kha”', with a note that it is the book's traditional image and not a prediction. The classical term is kept, but its traditional connotation of grave loss or end of life is not glossed, so a lay reader may take it more lightly than the source means. This is a timing verse, not part of the served natal condition, so it is rated LOW. A short neutral gloss on how the image is traditionally read would match Rule G's example ('theo quan niệm truyền thống').",
+          "locator": "publicContent.relationNoticeVi (Bài quyết vận hạn); J2:162"
+        },
+        {
+          "severity": "LOW",
+          "text": "The seat-table summary gives Sửu/Mùi only as 'hãm địa'. It leaves out the favourable remainder of J2:153 (丙戊丁壬生人財官格，乙壬生人祿合格). Those seats are not served charts, so this does not bear on the served reading, but the shortened row keeps only the unfavourable half.",
+          "locator": "publicContent.relationNoticeVi (Bảng vị trí); J2:153"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Spot-checked renderings are accurate and natural: 居翰苑 'ở hàn uyển (chốn Hàn lâm, tức làm quan văn)'; 出將入相 'ra làm tướng, vào làm tướng quốc'; 非小補 'không phải lợi nhỏ'; 貴無倫 'quý không ai bằng'; 面帝王 'được diện kiến bậc đế vương'; 利益 'lợi địa'; 和平 'bình hòa'; 巨暗 'Cự Môn'; 壽夭 'yểu thọ'. Classical terms (hạ cục, nhập miếu, hãm địa, tam phương tứ chính, chế cáo) are kept.",
+          "locator": "publicContent.relationNoticeVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "下賤 is rendered 'hèn kém', which is slightly milder than 'hạ tiện' or 'hèn hạ'. The other items in the same list (cô quả, yểu chiết) are at full strength, so the overall polarity is intact.",
+          "locator": "publicContent.relationNoticeVi (Thiên Lương counterpart line); J2:332"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The zone ambiguity of 會合, the undefined Hao/sát set, and the attachment of the female line of the 辰戌機梁 verse are each shown as open. The notice says explicitly that it is not exhaustive and that it neither softens nor replaces any reading, including those not listed.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Some co-star lines that bear on the served Thìn/Tuất charts are not listed: J2:336 (Thiên Lương 入廟 at Thìn/Tuất, co-seated with Thiên Cơ, 丁己壬庚 生人財官格, favourable); J2:333 (the Thiên Lương female line; its 入廟富貴 part holds at Thìn/Tuất, and its adverse part is gated on 陷地, which does not hold there); and J2:345-347 (the Thiên Lương limit verses, including the adverse 若遇火鈴羊陀合，須防一厄與家亡). Favourable and adverse lines are left out alike, so polarity is not skewed, and the explicit incompleteness statement covers them. None of them is a continuation of, or contrary to, the 03a clause.",
+          "locator": "publicContent.relationNoticeVi; J2:333, J2:336, J2:345-347"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No personal prediction is made. cautionVi frames 善談兵 as a traditional image of character and talent, not a forecast of career or life. The adverse kin and longevity lines are marked as the book's words, not determinations. There is no scientific or diagnostic claim, and no internal id, convention code or editor-directed text appears in the public fields.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Toàn Thư, electronic transcription, quyển 2, Thiên Cơ section, opening prose) matches J2:146-147. sourceDisclosureVi says the transcription has not been collated with the original woodblock and claims no authentication. The definition records sourceAuthentication and rights as UNRESOLVED. Paraphrase is used apart from the short clause. The book's statements are kept separate from the page's readings and grading (Rule D).",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Independent review of digest f4dc4e61...e081 (Thiên Cơ × Mệnh 03a, 與天梁會合善談兵, revision 1 over rejected base ab1d59a9...). Served under MDC-D8/1#D8-REG, adopted with S1 and S2. The adoption record hash matches servedUnder. The record applies only when Thiên Cơ and Thiên Lương share Mệnh, which happens exactly at Thìn/Tuất. It is robust to both DSP-64 alternatives. The tam phương / xung chiếu case is UNRESOLVED under DSP-11 and not served. conditionVi and cautionVi disclose this accurately and neutrally, as the page's reading and not the book's. Polarity is favourable and graded by the page. The relation notice discloses at full strength every continuation and contrary clause bearing on the served charts: the 03b/03c continuations, the 加巨門…下局 line, the female lines, the seat-table row for Thìn/Tuất, the male, female and limit verses, the Thiên Lương counterpart with 下賤孤寡夭折, the 逢天機耗殺 continuation with its undefined set left open, and the 辰戌機梁 verse with its female line, whose attachment is left open. It states that it is not exhaustive. There are no HIGH or MEDIUM findings. LOW notes: the 入南柯 image is not glossed; the Sửu/Mùi seat row is shortened to 'hãm địa'; 下賤 is rendered as 'hèn kém'; some co-star lines (J2:333, 336, 345-347) are not listed, though the incompleteness statement covers them. Source authentication and rights remain UNRESOLVED; this review clears neither.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Only files in the review directory were read: bundle.json (sha256 85f8d76d0df356728f8992022eb2bc884f154e49a1efa03fd5d0b2481844f424), refs/ derived-juan2.txt (b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7), M3_DECISION_CONTRACT_D8.md (52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0), M3-D8.adoption.json (6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3), INTERPRETATION_F_PUBLIC_GATEWAY.md (ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278), INTERPRETATION_EDITORIAL_POLICY.md (cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), SOURCE_EVIDENCE.md (b117fb39baf18b69434c2358f6da89a2f60f69cd1223e6d3a424b954a525d294, searched) and wave2a-units.json (ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee, hash verified, not read in full). All values were computed with sha256sum and match MANIFEST.txt. API request ids are not visible to this session."
+}

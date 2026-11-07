@@ -9,7 +9,7 @@ import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../sr
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 import {isDeepStrictEqual} from 'node:util';
 const root=fileURLToPath(new URL('../../',import.meta.url)),input={day:10,month:3,year:1993,hour:12,gender:1},selection={starId:'tham_lang',palaceId:'phuc_duc'};
@@ -19,7 +19,7 @@ const runtimeOf=inputs=>createV3ReleaseRuntime(inputs,JSON.stringify(deriveV3Rel
 async function host(t,runtime){const app=createApp({v3Release:runtime,publicRateLimit:{maxRequests:1000}}),server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));const url=`http://127.0.0.1:${server.address().port}`;return {url,post:(body={input,selection},path='/api/released-interpretations/v3')=>fetch(url+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};}
 const privatePattern=/H-MC-|H-HOUR-|NATAL_RELATION|P2:|v3u-|CSI-v|REL-R|docs\/|reviewer|profileId|aiVerification|contentDigest|sourceRevision|editorialVersion|reportPath|rights|QING_IZTRO|勞心不安/u;
 test('default public endpoint serves only the committed release under every client/query flag; errors/private paths disclose no source',async t=>{
- const h=await host(t,defaultV3Release);assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
+ const h=await host(t,defaultV3Release);assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
  // The released pilot (Tham Lang / Phuc Duc, rev 1) is served the same whatever the client asks for: no flag or query selects another unit.
  for(const query of ['','?preview=1','?released=true&unit=P2%3Atham_lang%3Aphuc_duc%3A2','?internal=1&debug=true']){
   const res=await h.post({input,selection},'/api/released-interpretations/v3'+query);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const body=await res.json();assert.equal(body.availability,'released');assert.equal(body.interpretations.length,1);assert.equal(body.interpretations[0].starId,'tham_lang');assert.equal(body.interpretations[0].polarity,'unfavourable');assert.doesNotMatch(JSON.stringify(body),privatePattern);
@@ -53,7 +53,7 @@ test('real existing V3 path, source-defined negative and unsupported contested/m
   const x=approved(),a=deriveV3Release(x,{now:NOW}).artifact,r=createV3ReleaseRuntime(x,JSON.stringify(a),{root,now:NOW,executorFactory:()=>()=>({unitId:PILOT_UNIT_ID,result:status,conventions:[]})});assert.deepEqual(r.interpret(input,selection).interpretations,[]);
  }
  const broken=structuredClone(chart);delete broken.input.hour;assert.equal(execute(broken),null);
- assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
+ assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
 });
 
 test('declared production image data supports canonical checks and real released-fixture execution; missing input withholds',async t=>{

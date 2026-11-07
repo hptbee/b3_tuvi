@@ -60,7 +60,10 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
  // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
  // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
  const capability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
- if(!capability)for(const [id,r] of authorized)if(r.servedUnder)authorized.delete(id);
+ // The same holds per record: one whose declared decisions are not all active under this capability (for example a decision
+ // adopted after the pinned accepted base) is dropped, so it never turns a selection into a spurious not_evaluable either.
+ const active=capability?activeDecisions(capability):new Set();
+ for(const [id,r] of authorized)if(r.servedUnder&&!(capability&&r.servedUnder.decisions.every(d=>active.has(d))))authorized.delete(id);
  return createV3Interpreter(authorized.values(),{root,executorFactory,capability});
 }
 /**

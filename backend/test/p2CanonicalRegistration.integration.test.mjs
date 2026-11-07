@@ -40,7 +40,7 @@ test('exactly one prepared record registers; all four prepared digests and exist
     assert.equal(prepared[3].sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
     assert.deepEqual(prepared.slice(0, 3).map(r => V3_UNIT_IDS.includes(r.definition.unitId)), [false, false, false]);
     const {artifact, evaluation} = deriveV3Release(inputs);
-    assert.equal(artifact.candidates.length, 51); // 43 on main plus the four Tai Bach batch-2 solo openings
+    assert.equal(artifact.candidates.length, 52); // 43 on main plus the four Tai Bach batch-2 solo openings and Thien Co 03a (D8-REG)
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
     assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, []);
     assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),
