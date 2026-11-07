@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "bc346b762594e2e8fa3ce82afa349fe962cf94a6ec89744c0e4ec984f773f1b0",
-    "aiLedgerSha256": "22199c5c0a932ae1a6c51581b6a9566a1a9a4322aa24ed1317c906ae3dc1b955",
+    "packetSha256": "1888d9402f56eb9db4f8bbc6e0ff9e201d08f3171a2356b62f9332528f00470b",
+    "aiLedgerSha256": "91b3df455e7872614d3259c2cb87940290bdb2bed18535d59b66f4a967f4f631",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "7cae85d4d6d09f411c4636a202380c68ae30d58db665955eea3fd7e63c65a0f1"
+    "reportsSha256": "c168c05e8e49261e1d705155adc7084f2734ca917d1d3d992dae4fd7696e7ba4"
   },
   "candidates": [
     {
@@ -1002,7 +1002,30 @@
     },
     {
       "candidateId": "v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d",
+      "publicContent": {
+        "starId": "that_sat",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "liem_trinh"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, trong phần bàn về cung Quan Lộc, ghi ở mục Thất Sát câu “Liêm Trinh đồng, công danh hiển đạt”. Hiểu theo mặt chữ: khi Thất Sát và Liêm Trinh cùng đóng ở Quan Lộc, sách đánh giá đường công danh là hiển đạt, tức vẻ vang và có thành tựu."
+        ],
+        "conditionVi": "Điều kiện B3 mã hóa cho câu này: Thất Sát và Liêm Trinh cùng nằm trong cung Quan Lộc. B3 không lấy thế sáng tối của hai chính tinh ấy làm điều kiện; các sao phụ trong cung chỉ được xét ở phần loại trừ.",
+        "exclusionVi": "Cùng phần luận cung Quan Lộc, sách còn có các mục riêng cho từng sao phụ, và một số mục cho kết quả kém hơn hoặc chậm hơn khi sao đó đóng cùng cung. B3 dùng những mục ấy làm điều kiện loại trừ theo một quy ước nội bộ chưa được thông qua chính thức, và chọn cách đọc thận trọng. Lời luận này không được hiển thị khi trong cung Quan Lộc có Hỏa Tinh (sách nói công danh về già mới toại ý, thuở đầu có thành có bại), hoặc khi Văn Khúc, Tả Phù hay Hữu Bật đi cùng một trong các sao Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp. Khi trong cung có Hữu Bật, Kình Dương hay Linh Tinh, mục của sao đó tùy vào việc sao ở hãm địa, mà B3 chưa có bảng độ sáng được thông qua; khi có Đà La, mục của sao đó tùy vào việc gặp cát tinh, một nhóm sao sách không kể tên. Trong các trường hợp này B3 chưa kết luận được nên cũng không hiển thị lời luận. Nếu Văn Khúc, Tả Phù hay Hữu Bật ở Quan Lộc còn sát tinh chỉ nằm ở cung đối diện, lời luận cũng không được hiển thị, vì việc có xét cung đối diện hay không còn tùy quy ước.",
+        "cautionVi": "Câu này là lời bình cát lợi của sách cổ về đường công danh, không phải lời bảo đảm hay dự báo về thành tựu của người xem. Sách không nói hiển đạt đến mức nào, vào lúc nào hay trong ngành nghề nào, và lời luận không thay thế các câu khác của cùng phần luận.",
+        "sourceExplanationVi": "Từng chữ của câu gốc: Liêm Trinh (廉貞) là chính tinh đồng cung; đồng (同) là cùng một cung; công danh (功名) là danh vị và sự nghiệp; hiển đạt (顯達) là vẻ vang, thành đạt. B3 đọc dừng ở nghĩa chữ ấy, không suy rộng sang điều câu gốc không nói.",
+        "relationNoticeVi": "Sách còn bàn về chính cặp Thất Sát và Liêm Trinh ở Quan Lộc trong một mục khác của cùng phần luận này. Lời luận của hai mục được hiển thị riêng rẽ, không được B3 cộng trừ thành điểm số hay gộp thành một kết luận chung, và B3 không cho rằng chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Nguồn: Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 mà B3 dùng làm nguồn, phần luận cung Quan Lộc, mục Thất Sát; điều kiện loại trừ lấy từ các mục sao phụ của cùng phần.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzox",
@@ -1010,7 +1033,30 @@
     },
     {
       "candidateId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d",
+      "publicContent": {
+        "starId": "liem_trinh",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "that_sat"
+        ],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Tử Vi Đẩu Số Toàn Thư, phần luận cung Quan Lộc, mục Liêm Trinh có câu “Thất Sát đồng, quân lữ xuất thân”. Theo nghĩa chữ: Liêm Trinh đồng cung với Thất Sát tại Quan Lộc thì sách nói đến việc xuất thân hay khởi đầu từ quân ngũ, binh nghiệp."
+        ],
+        "conditionVi": "Liêm Trinh và Thất Sát cùng nằm trong cung Quan Lộc. Đây là điều kiện duy nhất B3 mã hóa cho câu này; B3 không thêm sao phụ, độ sáng hay cung đối chiếu.",
+        "exclusionVi": "Câu không nêu điều kiện loại trừ nào, nên B3 không đặt điều kiện loại trừ. Phần mở đầu mục (廉貞入廟, Liêm Trinh nhập miếu) và các câu khác trong cùng dòng được xét riêng; B3 không coi phần mở đầu đó là điều kiện cổng của câu này. Lý do: theo các bảng độ sáng thông dụng, Liêm Trinh không ở miếu tại hai cung Sửu và Mùi, mà cặp Liêm Trinh và Thất Sát đồng cung chỉ xuất hiện ở hai cung ấy; nếu đặt điều kiện nhập miếu thì câu này gần như không bao giờ áp dụng được. Có nên coi phần mở đầu là điều kiện hay không vẫn là câu hỏi chưa được quyết định, vì quy ước độ sáng chưa được thông qua; B3 cũng chưa quyết định việc gắn các câu khác trong dòng vào câu này.",
+        "cautionVi": "Câu này chỉ nêu nguồn gốc, xuất thân (quân lữ), không nêu tốt hay xấu, thành hay bại; vì vậy B3 đọc nó ở sắc thái trung tính. Đây không phải lời khuyên theo nghề quân, cũng không phải dự đoán chắc chắn về nghề của người xem.",
+        "sourceExplanationVi": "Câu gốc nói: Thất Sát (七殺), đồng (同, cùng cung), quân lữ (軍旅, quân ngũ), xuất thân (出身, xuất thân hoặc buổi đầu bước vào sự nghiệp). Cách đọc dừng ở nghĩa chữ, không gắn thêm đánh giá cát hay hung.",
+        "relationNoticeVi": "Cùng một cặp Liêm Trinh và Thất Sát ở Quan Lộc còn được nhắc ở một mục khác của cùng cung Quan Lộc trong sách. Những lời luận từ các mục riêng biệt không được B3 cộng trừ thành điểm số hay một kết luận chung, và B3 không kết luận chúng mâu thuẫn hay bổ sung cho nhau.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, bản chép quyển 2 được dùng làm nguồn, phần luận cung Quan Lộc, mục sao Liêm Trinh.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV9hbTpxdWFuX2xvYzox",
@@ -1354,6 +1400,112 @@
         "sourceExplanationVi": "Câu “Thiên Đồng xuất ngoại ngộ quý nhân phù trì” là câu mở đầu mục Thiên Đồng trong cung Thiên Di: “xuất ngoại” là ra ngoài, “ngộ quý nhân” là gặp người quý, “phù trì” là nâng đỡ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
         "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Đồng đứng một mình ở Thiên Di. Khi Thiên Đồng đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Đồng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dHVfdmk6bm9fYm9jOjE",
+      "publication": "released",
+      "contentDigest": "776f40edc610827891e1335cc8ae4f5b51977c413090990480756df14e9f7a67",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "thien_tuong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Tử Vi ở cung Nô Bộc: đồng cung Thiên Tướng thì “đắc lực”, tức người giúp việc, kẻ dưới được việc, giúp sức thực sự."
+        ],
+        "conditionVi": "Tử Vi và Thiên Tướng phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Tử Vi ghi “gia Kình Dương Hỏa Linh Đà La khiếm lực” và “gia Không Kiếp chiêu oán đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới kém sức, sinh oán, bỏ đi; khi đó lời luận này không áp dụng. Mục Thiên Tướng, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Tướng đồng đắc lực” là một vế của mục Tử Vi trong cung Nô Bộc, nói Tử Vi gặp Thiên Tướng thì kẻ dưới đắc lực; câu không nói nhiều hay ít người. Chữ “vượng chủ” ở câu mở đầu mục Tử Vi nghĩa là làm cho chủ hưng vượng, không phải chỉ độ sáng của sao. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Tử Vi. Mục Thiên Tướng trong cung Nô Bộc cũng có câu riêng về cặp sao này (“Tử Vi đồng đa nô đa tỳ”); mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox",
+      "publication": "released",
+      "contentDigest": "4e5914344a999f2bee88dd4288e4196aaf8b1c352c1525968b03498b7d9a53db",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "no_boc",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Phủ ở cung Nô Bộc: “đắc lực, nhất hô bách nặc”, tức kẻ dưới được việc, một tiếng gọi có trăm người dạ vâng."
+        ],
+        "conditionVi": "Thiên Phủ ở cung Nô Bộc và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Phủ đồng cung Tử Vi hoặc Vũ Khúc, mục Thiên Phủ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Phủ đồng cung Liêm Trinh, mục Thiên Phủ không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Đà Dương Hỏa Linh Không Kiếp đa bội chủ, đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới nhiều người phản chủ, bỏ trốn; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Phủ đắc lực nhất hô bách nặc” là câu mở đầu mục Thiên Phủ trong cung Nô Bộc: “đắc lực” là được việc, giúp sức; “nhất hô bách nặc” là gọi một tiếng trăm người đáp, ý nói kẻ dưới đông và nghe lời. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Phủ đứng một mình ở Nô Bộc. Khi Thiên Phủ đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzoy",
+      "publication": "released",
+      "contentDigest": "9a02aa1e1a9c03ec9afb61bd280e9a12c9721f4edc4b9c48aa3149c5f9eb98a2",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Phủ ở cung Nô Bộc: đồng cung Tử Vi thì “trợ chủ thiên gia”, tức kẻ dưới giúp đỡ người chủ và việc nhà."
+        ],
+        "conditionVi": "Thiên Phủ và Tử Vi phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Đà Dương Hỏa Linh Không Kiếp đa bội chủ, đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới nhiều người phản chủ, bỏ trốn; khi đó lời luận này không áp dụng. Mục Tử Vi, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Tử Vi đồng trợ chủ thiên gia” là một vế của mục Thiên Phủ trong cung Nô Bộc: “trợ chủ” là giúp chủ; hai chữ “thiên gia” được giữ nguyên như bản chép và ở đây được hiểu là nhà của người chủ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Phủ. Mục Tử Vi trong cung Nô Bộc không có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Phủ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjE",
+      "publication": "released",
+      "contentDigest": "0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "no_boc",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng ở cung Nô Bộc: đồng cung Tử Vi thì “đa nô đa tỳ”, tức có nhiều người giúp việc, cả nam lẫn nữ."
+        ],
+        "conditionVi": "Thiên Tướng và Tử Vi phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp khiếm lực đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới kém sức, bỏ trốn; khi đó lời luận này không áp dụng. Vế này đứng sau câu về Liêm Trinh và được hiểu là áp dụng cho cả mục. Mục Tử Vi, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Tử Vi đồng đa nô đa tỳ” là một vế của mục Thiên Tướng trong cung Nô Bộc: “nô” là đầy tớ nam, “tỳ” là đầy tớ nữ, ý nói kẻ dưới đông; câu không nói họ có đắc lực hay không. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Tướng. Mục Tử Vi trong cung Nô Bộc cũng có câu riêng về cặp sao này (“Thiên Tướng đồng đắc lực”); mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Tướng.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {

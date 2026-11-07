@@ -50,6 +50,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
 
  // Thiên Di batch 1 (thien-di-batch1-cohort), in THIEN_DI_BATCH1_UNIT_IDS order.
  "9abb5c50a9598d0662c2b5ea3c48c152ebb702d911145b89f9420f6c65d47081","2e5475e8ba0d52a3713887ce4fd5f8d9fbbd170af78120f4f8b2a4be54f8d6d7","de73e88430b09a8833ffd48347528e1499ee3357d38ba722ba1a9ed2b043bb20","e2f991f65a5d0c0b96b436aaa8b2d35dfddd2d276d905d6a05d6a0f510545c27",
+ // Nô Bộc batch 1 (no-boc-batch1-cohort), in NO_BOC_BATCH1_UNIT_IDS order.
+ "7a8d73cf2453d3fc10792bad62fe9ab469163154827cc78832a5a73b2bd69023","b6d5b3ecbdd22663aeb46889232c6ba1856daea5484183847b3b54235cb5b076","cd4627653fe73a6e3ad8b3ceb72752eacefdb2fb12afb0f3db418b46512cf8f5","fef93c94b36faa1da949baea964468adc1d520c832957731bdb6492c65b7d684",
  // Phúc Đức batch 1 (phuc-duc-batch1-cohort, palace family), in PHUC_DUC_BATCH1_UNIT_IDS order.
  "93cdd92862cba2a4dabfeb758f3961a5e4c95f484227c5e9a2c838a6206e946e","a297d9272a841b1c42437fdc1ce2346dcf0f7d2d392ce9e227eb42d0a8e26d6f","6e73e81c695fabcfe53e3647083cf4c76f9682fcf7d34382039e29199f37ca94","f2d1e2bf5077d98919035e8a0261a92ff8ffcdd34763586edbd1551a2a3ed21a"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
