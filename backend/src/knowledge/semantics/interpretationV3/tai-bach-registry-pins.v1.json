@@ -12,7 +12,8 @@
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
     "docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json": "85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755",
     "docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json": "fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5",
-    "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf"
+    "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf",
+    "docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json": "480f0e4bf45caa105e49f5008a0ae694a3cd3979f1b3b55154f5436a96d902aa"
   },
   "families": [
     {
@@ -68,6 +69,20 @@
         "P2:cu_mon:tai_bach:2": "2cdd369806eeb21d5611e7c727d9aaa586d951b0ce076f9e1b86ec09edcefcd9",
         "P2:thien_dong:tai_bach:2": "a298a1c643d9985f807baf711b29abb4af00462ad80175e3a84225098bdb998c",
         "P2:cu_mon:tai_bach:3": "3ac3f4554ecb9a93751af7a877ca7d812f8e01368b5e787856feed6adae83bcc"
+      }
+    },
+    {
+      "id": "taibach5",
+      "packetRef": "docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json",
+      "stars": [
+        "thien_phu"
+      ],
+      "packet": "565c51cf948ed747f81f6cd4996468881ecc27ef0dfd1cebd15ff6acbabf444e",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_phu:tai_bach:2": "d0aaf1571a09d41a6177b98c3ae417364a18404e1bcd16ff9ff0de04eac794c8"
       }
     }
   ]
