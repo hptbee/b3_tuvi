@@ -28,7 +28,7 @@ afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpublished while 04a is held by the rights-wording gate: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
- expect(response.status).toBe(200);const chart=await response.json(),menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
+ expect(response.status).toBe(200);const chart=await response.json();expect(chart.calendar.certainty).toBe('COMPUTED');const menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
  const calls=[];let body;
  vi.stubGlobal('fetch',async(url,options)=>{
@@ -43,7 +43,13 @@ it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpu
  // nothing is served, including on the Hoi/Canh prose charts.
  if(f.proseNecessaryMatch)expect(released04a.publication).toBe('withheld');
  expect(td).toHaveLength(0);
- expect(within(panel).getByText(/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+ // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
+ // Current public applicability retains an unresolved Mệnh reading on this engineering fixture, with a certain calendar.
+ const unknown=f.id==='dau_canh_not_prose';
+ const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
+ expect(menhReadings.some(r=>r.availability==='not_evaluable')).toBe(unknown);
+ expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
+ expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
 },15000);

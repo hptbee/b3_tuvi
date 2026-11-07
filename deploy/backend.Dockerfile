@@ -97,6 +97,9 @@ COPY docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json /app/docs/
 COPY docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-batch2-cohort/
 COPY docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json /app/docs/knowledge/research/v3-p2-tai-bach-units-2/
 
+COPY docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-batch4-cohort/
+COPY docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json /app/docs/knowledge/research/v3-p2-tai-bach-units-4/
+
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.
 # Startup (connectDB) creates an empty SQLite schema at SQLITE_PATH and exits if it cannot. No mounted
 # route reads or writes it, so a tmpfs /tmp is enough; no persistent volume is needed.

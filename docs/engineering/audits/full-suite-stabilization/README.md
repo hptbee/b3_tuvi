@@ -2,7 +2,8 @@
 
 Original implementation baseline: `7a96bc40476e66f70332186272d1f0774633adc6`
 (after #409/#410). Reconciled on 2026-11-07 with latest main
-`02e440f05888850e4925548662ee6678ea47beb6` after #411 and #413 merged.
+`02e440f05888850e4925548662ee6678ea47beb6` after #411 and #413 merged, then
+`4a5b39e7c3bd26ed16f0cf6f1b5ab3e36f01285e` after #418/#421 merged.
 Their editorial decisions, canonical interpretations, ledgers and frozen research
 remain outside this diff. Docker validation is explicitly reactivated by this task.
 The rebase retained upstream test corrections; the documentation-inventory
@@ -16,8 +17,8 @@ conflict was resolved by regeneration against this accepted main.
 | domainDecisionRecords.integration | Trusted historical text is canonical LF; a Windows working copy can contain CRLF. | Normalize expected working-copy text to the reader's existing contract; synthetic CRLF history regression verifies unchanged pins and accepted ancestry. No historical bytes or hashes rewritten. |
 | p2TravelCohortPreparation | POSIX 0600 bits and `/dev/null` file-link assumptions are not Windows contracts. | Keep exact 0600 checks on POSIX; assert Windows regular/writable-file semantics without claiming ACL privacy. Use an absolute Windows junction for real reparse-point rejection. |
 | supportingPairProposal | File-symlink privileges are unavailable on ordinary Windows accounts. | Windows junction controls retain redirection and genuine dangling-link rejection; hardlink checks remain. The dangling target is explicitly proven absent before writer rejection. |
-| starRuntimePackaging | Eight actual V3 inputs absent from COPY at the original baseline; two additional #413 batch-2 inputs absent after reconciliation; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
-| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases at the original baseline. The current 39/47 artifact requires renewed image validation after #413. |
+| starRuntimePackaging | Eight actual V3 inputs absent from COPY at the original baseline; two additional #413 batch-2 and two #418 batch-4 inputs absent after reconciliation; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
+| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases at the original baseline. The latest 43/51 artifact requires renewed image validation after #418. |
 | unifiedEvidence; unifiedEvidenceV2; unifiedEvidenceV2Regression | Nine existing remaining-Mệnh relation successors were absent from the old census/checkpoint. They were incorrectly attributed to Quan Lộc. | Independent graph traversal and hash-pinned nine-edge source; append a versioned checkpoint, preserve all historical fixtures. |
 
 The nine-edge [census evidence](census.json) and
@@ -73,11 +74,22 @@ because setup failed (1320 total), plus one unhandled EPIPE. A focused,
 uncontended StructuredAnalysis rerun passed all 225 assertions in about 74
 seconds with unchanged limits. This is not a whole-suite improvement metric.
 
-Current-main acceptance is being rerun from scratch: complete frontend V8
-coverage with one worker, then complete backend c8 coverage with two workers
-and the existing isolated serial phase. They do not overlap. All assertions,
-coverage floors and deadlines remain unchanged. Full-run results and slow-file
-timings are still pending. Native Windows and hosted CI are NOT_RUN locally.
+The next complete frontend V8 run on `bfd57cf6` (based on main `02e440f0`)
+finished in **666.97 seconds**: **84/86 files passed**, 1,318 assertions passed,
+one failed, and five did not execute after an FD06 setup failure (1,324 total).
+The FD06 host reached its unchanged 30-second deadline. The B19D19 Dậu/Canh
+fixture wrongly expected a settled no-reading message where a separate Mệnh
+reading is unresolved. Its calendar is COMPUTED; applicability uncertainty is
+not calendar uncertainty. The corrected test pins both the calendar and public
+availability and retains every withholding/privacy assertion. This update is
+an engineering regression, not a source/domain decision.
+
+The reviewed three-line snapshot guard deduplication from #417 is now integrated
+on this branch (same commit) for combined acceptance. No freeze memo remains.
+Final full backend/frontend validation is pending on the reconciled tree. The
+complete backend c8 run uses two workers and the existing isolated serial phase.
+All assertions, coverage floors and deadlines remain unchanged. Native Windows
+and hosted CI are NOT_RUN locally.
 
 ## Executed focused and image checks
 
