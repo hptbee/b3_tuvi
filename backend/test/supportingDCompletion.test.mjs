@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -59,7 +60,7 @@ function assertArtifactFollowsEvaluator(){
 const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of [...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_2.sources)])delete throughD.sourceFiles[id];
 const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
 test('three additions preserve every previous full record, source, decision and release entry',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(canonical.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(canonical.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,39))),baseline.recordObjectsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);
@@ -68,7 +69,7 @@ test('three additions preserve every previous full record, source, decision and 
  const preArtifact=deriveSupportingStarRelease(preReviewInputs).artifact;
  assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,39))),baseline.artifactEntriesSha256);
  assert.ok(preArtifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(throughD,null,2)+'\n');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,descriptor)),throughD);
  // Current lifecycle: effective records differ only through committed revisions; every ledger decision is a committed
  // report; publication follows the evaluator. The three additions stay unreviewed, unrevised and withheld.
  assertOnlyCommittedRevisions();

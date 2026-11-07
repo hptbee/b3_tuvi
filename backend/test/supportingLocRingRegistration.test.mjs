@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -41,7 +42,7 @@ function historicalBundle(id){
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged26 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(base.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(base.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  assert.equal(sha256Hex(canonicalJson(base.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,base.records.slice(0,30));
  for(const r of base.records)assertOnlyCommittedRevisions(r.starId);

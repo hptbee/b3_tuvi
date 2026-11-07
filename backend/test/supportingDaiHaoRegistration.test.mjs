@@ -1,3 +1,4 @@
+import {CANONICAL_SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 // Registration identity is checked on the pre-revision canonical packet; later editorial revisions and genuine AI
 // decisions are checked as committed lifecycle data, never by hard-coded release counts or post-review digests.
 import test from 'node:test';
@@ -107,7 +108,7 @@ const before=()=>{const p=structuredClone(canonical);p.records=p.records.slice(0
 const canonicalRecord=canonical.records.find(r=>r.starId==='dai_hao');
 
 test('only the source-ready individual natal Đại Hao record is registered, preserving original adverse prose',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(canonical.records.length,51);
+ assert.equal(inputs.revisionProblem,null);assert.deepEqual(packet.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assert.deepEqual(canonical.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  // Registered (pre-revision) record: exactly the original source-ready prose.
  assert.equal(canonicalRecord.recordId,'supporting-stars-v1.dai_hao');assert.equal(canonicalRecord.nameHan,'大耗');assert.deepEqual(canonicalRecord.aliases,[]);
  assert.deepEqual(canonicalRecord.editorial,original.editorial);assert.deepEqual(canonicalRecord.themes,original.themes);assert.deepEqual(canonicalRecord.conditions,[]);
