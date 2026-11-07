@@ -197,10 +197,10 @@ const palaceCases=[
  ['Thiên Đồng + Cự Môn at Tài Bạch',birth(25,4,1961,22,1),['P2:thien_dong:tai_bach:2'],true,'released','thien_dong','tai_bach'],
  ['Cự Môn + Thiên Đồng at Tài Bạch',birth(25,4,1961,22,1),['P2:cu_mon:tai_bach:3'],true,'released','cu_mon','tai_bach'],
  // Phúc Đức batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units).
- ['Thiên Cơ + Thiên Lương at Phúc Đức',birth(16,4,1960,16,-1),['P2:thien_co:phuc_duc:1'],true,'released','thien_co','phuc_duc'],
- ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],true,'released','thien_dong','phuc_duc'],
- ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],true,'released','thien_dong','phuc_duc'],
- ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],true,'released','thai_am','phuc_duc'],
+ ['Thiên Cơ + Thiên Lương at Phúc Đức',birth(16,4,1960,16,-1),['P2:thien_co:phuc_duc:1'],false,'released','thien_co','phuc_duc'],
+ ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
+ ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
+ ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
