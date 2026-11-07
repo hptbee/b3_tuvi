@@ -1,0 +1,220 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-vu-khuc-d8a-1",
+ "about": "Authored Vietnamese editorial content for Vũ Khúc × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+  "sha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda"
+ },
+ "sources": [
+  {
+   "id": "J2-182",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 182,
+   "endLine": 182,
+   "original": "武曲",
+   "sha256": "4193046529567b96c6c767c3776dea676870d934da161e2f57ac8d6556557f4e",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Vũ Khúc)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-183",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 183,
+   "endLine": 183,
+   "original": "武曲金，北鬥化財，為財帛主。武曲性剛果決，心直無毒，形小聲高而量大，有毛發之異。 最喜甲己生人福厚，入廟與昌曲同行，則出將入相，武職最旺，文人多學多能。 會貪遇火化吉為上格，丙丁庚辛壬癸中格斷。 與府相梁月祿馬會主貴，西北生人為福，東南生人平常。 陷地巧藝之人及僧道，更遇廉貞破軍羊忌空劫沖破下局，破家敗祖。 女命入廟權貴，陷地值殺孤單，刑夫克子兼且不正。",
+   "sha256": "29353035b3cd1d0a685f4b7e920beb854dc8f4843f6923c249bd6975c5cc8a2c",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "complete opening prose of the Vũ Khúc section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W1A-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/menh-wave1a-units.json",
+   "sha256": "1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W1A-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1a-units/SOURCE_EVIDENCE.md",
+   "sha256": "a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2M3:vu_khuc:menh:02",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "vu_khuc",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-vu-khuc-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Vũ Khúc: “Vũ Khúc tính cương quả quyết, tâm trực vô độc, hình tiểu thanh cao nhi lượng đại, hữu mao phát chi dị”, nghĩa là người có Vũ Khúc ở cung Mệnh tính cứng rắn, quả quyết; lòng ngay thẳng, không độc ác; dáng người nhỏ, tiếng nói cao mà độ lượng lớn; tóc và lông có điểm khác thường."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Vũ Khúc ở cung Mệnh; và Vũ Khúc là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "Đây là lời tả hình dáng và tính tình theo truyền thống của sách cổ, không phải lời đoán chắc chắn về con người cụ thể. Lời này chỉ được đưa ra khi Vũ Khúc là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này là phần mô tả tính tình, hình dáng ở đầu mục sao Vũ Khúc, quyển 2, ngay sau câu giới thiệu Vũ Khúc thuộc Kim, thuộc Bắc Đẩu, hóa khí là tài, chủ tài bạch. Sách không nói phần mô tả chung này dành riêng cho trường hợp Vũ Khúc đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng đoạn, sách viết tiếp: người sinh năm Giáp, Kỷ được phúc dày nhất; nhập miếu cùng đi với Văn Xương, Văn Khúc thì ra làm tướng, vào làm tướng quốc, võ chức rất vượng, người theo nghề văn học nhiều biết nhiều. Hội Tham Lang gặp Hỏa Tinh mà hóa cát là thượng cách; người sinh năm Bính, Đinh, Canh, Tân, Nhâm, Quý thì luận là trung cách. Hội với Thiên Phủ, Thiên Tướng, Thiên Lương, Thái Âm, Lộc Tồn, Thiên Mã thì chủ quý; người sinh ở phương Tây Bắc được phúc, phương Đông Nam thì bình thường. Ở hãm địa là người làm nghề khéo tay hoặc tăng đạo; lại gặp Liêm Trinh, Phá Quân, Kình Dương, Hóa Kỵ, Địa Không, Địa Kiếp xung phá thì là hạ cách, phá nhà bại tổ. Riêng cho nữ mệnh, câu cuối đoạn viết: nhập miếu thì quyền quý; ở hãm địa gặp sát tinh thì cô đơn, hình khắc chồng, khắc con, lại không đoan chính. Những lời ấy có điều kiện riêng (năm sinh, độ sáng của sao, các sao cùng đi, hội họp hoặc xung phá, phương sinh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Vũ Khúc, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "f0b97cb41b3e53de4f6dd34a38aaf617ea612d54ce6b3e230741d1509209334f",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "57f64588e70f070964ea764fd69522a9309e5be51db99211f1ae5c255fb773fa",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "026f10ec5c79bdcee59e7e7b9216679f8ae4bae2e0b16c11cb7bdaa2f3c0deb9",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "3a1de40e03197947e77eca3f3bd1d150b128bc83d2aed1b4eaa0f22487e40697",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "c02b8f9b9776271983d9d9a4261d7c4f9ea58825f33a01fb18f2edd4a3a5e5ec",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "a8a3f2978bba3a4627ff8202af57f1cbb072de9a435168c4cc87aba5929c1fb2",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-182",
+      "J2-183",
+      "W1A-UNITS",
+      "W1A-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAy",
+  "reviewedDigest": "ed6a5fa3c23251b7e10cf6f54109a93ff44bee4c4cd74a3faf03b8de9bf50974",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:29:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served paragraph renders exactly the clause 體型五短背厚眉寬腰斜，性剛寡合，好爭強 of J2:367 (clauseSha256 bound in the definition). The Hán-Việt reading (thể hình ngũ đoản, bối hậu mi khoan yêu tà, tính cương quả hợp, hảo tranh cường) and the gloss match the characters; the quotation is one short clause, not lengthy copying. detailVi correctly reports the preceding sentence 破軍水，北鬥化耗星，主妻子、奴仆.",
+          "locator": "publicContent.paragraphs[0]; J2:367"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition and(star_present menh pha_quan, or(host_stars exact [pha_quan], unresolved formation)) keeps the only source-stated anchors (host star, Mệnh) and adds no brightness, stem, branch, Tứ Hóa or sex gate; the prose line J2:367 carries none, so 'không phân biệt nam nữ' and exclusionVi are accurate. Under servedUnder MDC-D8A/1#D8A-SOLO the record applies only where Phá Quân is the sole main star in Mệnh, and conditionVi states exactly that, plus that co-hosted charts are left undetermined. This matches MDC-D8A/1 §1 and §4 and the adoption record (S1, S2, sha256 b00cd033…5d21).",
+          "locator": "definition.condition; publicContent.conditionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Rule E / OD-INTERP-02 disclosure gap on cited source lines. The bundle cites J2:380-382 (the 破軍入女命吉兇訣 heading and both female verses) for every field, but no served field discloses them. J2:382 opens with the host-level adverse verdict 破軍女命不宜逢 (Phá Quân is unfavourable for a woman), with no trigger, continued by 擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏 (with Kình Dương and a fallen seat: harming the husband more than once, grief). J2:381 gives the opposite, favourable verdict for women at Tí/Ngọ, including a character statement (性格有能偏出眾). The female opening is an untriggered host verdict scoped like this record (SCOPE-1). It therefore bears on exactly the solo-host charts where this record is served, and conditionVi stresses 'không phân biệt nam nữ'. The analogous male verse J2:378 破軍一曜最難當 (uncited) is also undisclosed. relationNoticeVi covers only the J2:367 paragraph and J2:368. Its closing list of separate conditions ('độ sáng..., sao cùng cung hoặc hội họp, năm sinh, hoặc cung an Mệnh') omits sex. A reader is not told that the same star section carries sex-specific verdicts, adverse and favourable, on the bare placement. Fix: add one neutral sentence disclosing the 男命/女命 verse layer at full strength (at least 破軍女命不宜逢 with its 克害良人 continuation, the favourable J2:381, and 破軍一曜最難當), and add sex to the list of separate conditions.",
+          "locator": "publicContent.relationNoticeVi; citations J2-380, J2-381, J2-382; J2:378"
+        },
+        {
+          "severity": "INFO",
+          "text": "The record itself is correctly NEUTRAL: the source gives physique and temperament with no cát/hung verdict word. 性剛寡合，好爭強 is rendered without softening ('cứng rắn, ít hòa hợp với người, thích tranh hơn thua'). The disclosed J2:367/368 continuations keep their full adverse strength (tàn tật, yểu chiết, cô đơn, hạ tiện, dâm dục) and their favourable ones (uy quyền, tam công, giàu sang không nhỏ).",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In relationNoticeVi, 更入水鄉 is rendered 'lại vào cung thuộc Thủy'. The frozen unit P2M3:pha_quan:menh:04d records 水鄉 as undefined (a birthplace or residence region, or a water seat; RU.READING_OPEN). The disclosure silently picks one reading. A neutral rendering such as 'lại vào thủy hương (vùng/cung thuộc Thủy, sách không định nghĩa rõ)' would be more faithful.",
+          "locator": "publicContent.relationNoticeVi, sentence 2"
+        },
+        {
+          "severity": "LOW",
+          "text": "好博禽捕獵 is rendered 'ham cờ bạc, săn bắt chim thú'. 博 as gambling is a defensible reading, but 博禽 may also be read as catching birds (博 = 搏). This is an acceptable but not unique reading. 五短 rendered 'thân hình ngắn' is adequate (traditionally short stature and limbs).",
+          "locator": "publicContent.relationNoticeVi, sentence 1; paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The decision dependency is disclosed neutrally and accurately. cautionVi says the recorded readings of the clause's scope agree only when Phá Quân is the sole main star, and diverge otherwise. It labels this as a page presentation rule, not a source statement, and picks no REPLACE/ADD/DIRECTIONAL winner, consistent with MDC-D8A/1. detailVi acknowledges that the source does not say whether the opening covers co-hosted cases. The contradiction J2:381 vs J2:382 is not shown here; see the MEDIUM finding under polarity_preservation.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain personal prediction. The reading is attributed ('Toàn Thư chép'), cautionVi states it is a traditional description and not a certain judgment about a specific person, and the adverse health and longevity images in the notice are reported as the book's words. No internal ids, convention codes or editor-directed text appear in any served field.",
+          "locator": "publicContent (all fields)"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, mục Phá Quân, opening prose) matches the J2 locator. sourceDisclosureVi states the transcription is not collated with the original woodblock edition. sourceAuthentication and rights remain UNRESOLVED in the definition and are not claimed. Only a short clause is quoted.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication/rights"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAy (P2M3:pha_quan:menh:02, the Phá Quân physique and temperament opening of J2:367) at digest ed6a5fa3…0974. The served paragraph is faithful to its clause, correctly NEUTRAL and unsoftened. The encoded condition plus the D8A-SOLO declaration restricts serving to charts where Phá Quân is the only main star in Mệnh. conditionVi and cautionVi disclose this dependency accurately and neutrally, consistent with MDC-D8A/1 and its owner adoption record, and invent no condition. Attribution and unresolved provenance are correct, and there is no certain prediction or internal vocabulary. Rejected for one MEDIUM Rule E disclosure gap. The bundle cites the female-chart verses J2:380-382, but relationNoticeVi discloses none of them. That includes the untriggered adverse host verdict 破軍女命不宜逢 with its 克害良人非一次 continuation, the opposing favourable J2:381, and the analogous male verse 破軍一曜最難當 (J2:378). These bear on the same solo-host charts, and the notice's list of separate conditions omits sex. Two LOW wording points: 水鄉 is rendered as one reading of an undefined term, and 博禽 has an alternative reading. Revising relationNoticeVi to disclose the 男命/女命 verse layer at full strength should allow approval on re-review.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files inside the review directory were read, with sha256 recomputed and matched against MANIFEST.txt: bundle.json 8b27582fd755cf4a0f2f3d185a8d93ca1ba49ce77e1daf658936aafafd56ee7d; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 360-390 inspected); refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda (Phá Quân Mệnh units only); refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. API request ids are not visible in this session."
+}

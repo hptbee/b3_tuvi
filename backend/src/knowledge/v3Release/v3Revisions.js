@@ -1,6 +1,6 @@
 // Text-only successor revisions. No mutation of a frozen source packet or prior report.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {readReport,aiReportPath,RELEASE_POLICY} from '../stars/aiReleasePolicy.js';
+import {readReport,aiReportPath,postPublicationReviewsFor,reportSha256Of,RELEASE_POLICY} from '../stars/aiReleasePolicy.js';
 import {V3_LIBRARY_ID,V3_RECORD_IDS,recordOf,exact,equal,validEditorial,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 export const V3_REVISIONS_SCHEMA='b3.v3-editorial-revisions/1';
 /**
@@ -28,7 +28,8 @@ export const RECORDED_V3_CORRECTIONS=Object.freeze({
 });
 const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_KIND&&typeof m.correctionId==='string'&&Object.hasOwn(RECORDED_V3_CORRECTIONS,m.correctionId);
 /**
- * `verifyMotivation(reportPath, digest, starId)` confirms a recorded rejection; `verifyCorrection(digest, starId)` confirms
+ * `verifyMotivation(reportPath, digest, starId)` confirms a recorded rejection (for a listed `-pp` path: a recorded
+ * commissioned post-publication rejection, OD-PP-1); `verifyCorrection(digest, starId)` confirms
  * that the AI ledger records no decision for `digest`. Both default to refusal.
  */
 export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection){
@@ -48,8 +49,13 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
     if(typeof verifyCorrection!=='function'||verifyCorrection(record.contentDigest,rev.starId)!==true)throw Error('V3_REVISION_CORRECTION_BASE_REVIEWED');
     usedCorrections.add(rev.motivatedBy.correctionId);
    }else{
-    if(rev.motivatedBy!==aiReportPath(V3_LIBRARY_ID,rev.starId,record.contentDigest))throw Error('V3_REVISION_REPORT_MISMATCH');
-    const parsed=readReport(reports[rev.motivatedBy]);const report=parsed.value;
+    // The rejection of the base digest at its ordinary report path, or a commissioned post-publication rejection
+    // (OD-PP-1) at its listed -pp path, whose committed bytes must hash to the listed sha256.
+    const commissioned=postPublicationReviewsFor(V3_LIBRARY_ID,rev.starId,record.contentDigest).find(e=>e.reportPath===rev.motivatedBy)??null;
+    if(rev.motivatedBy!==aiReportPath(V3_LIBRARY_ID,rev.starId,record.contentDigest)&&!commissioned)throw Error('V3_REVISION_REPORT_MISMATCH');
+    const reportText=reports&&typeof rev.motivatedBy==='string'&&Object.hasOwn(reports,rev.motivatedBy)?reports[rev.motivatedBy]:undefined;
+    if(commissioned&&(typeof reportText!=='string'||reportSha256Of(reportText)!==commissioned.reportSha256))throw Error('V3_REVISION_REPORT_MISMATCH');
+    const parsed=readReport(reportText);const report=parsed.value;
     if(parsed.reason||report.libraryId!==V3_LIBRARY_ID||report.starId!==rev.starId||report.reviewedDigest!==record.contentDigest||report.decision!=='rejected')throw Error('V3_REVISION_REPORT_MISMATCH');
     if(typeof verifyMotivation!=='function'||!verifyMotivation(rev.motivatedBy,record.contentDigest,rev.starId))throw Error('V3_REVISION_UNREGISTERED_REPORT');
    }

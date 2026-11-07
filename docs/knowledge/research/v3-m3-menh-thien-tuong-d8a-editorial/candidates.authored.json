@@ -1,0 +1,244 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "menh-thien-tuong-d8a-1",
+ "about": "Authored Vietnamese editorial content for Thiên Tướng × Mệnh units whose only blocker is D-8a (SCOPE-1), now owner-adopted (docs/planning/adoption/M3-D8A.adoption.json). Each candidate declares servedUnder, the exact owner decision it may be served under. Release content input, not a review and not a release: every record stays WITHHELD until its own digest-bound registered AI review is recorded (RELEASE_GOVERNANCE_V2).",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude-code",
+  "model": "claude-opus-5-5"
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+  "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b"
+ },
+ "sources": [
+  {
+   "id": "J2-311",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 311,
+   "endLine": 311,
+   "original": "天相",
+   "sha256": "5f907468d536fcccdfe65188ebf84dc7af63c5dce607d621263888490e638f90",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "star-section heading (Thiên Tướng)",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-312",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 312,
+   "endLine": 312,
+   "original": "天相水，南鬥化印，為官祿主。為人相貌敦厚持重，清白好酒食，衣祿豐足。 紫府左右昌曲日月嘉會，財官雙美，位至三公。 與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終，天相又能化廉貞之惡。",
+   "sha256": "373dac2a770e106205894ef6381d7d457911e2dece852133f981294947ef514c",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "opening prose of the Thiên Tướng section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "J2-313",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 313,
+   "endLine": 313,
+   "original": "女命入廟性溫和，衣祿遂心，僧道屯吉。",
+   "sha256": "89fb6b6a1e36a4f81e3930cc764433ae5d9f507113aa3d37db213321ade01ae6",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "role": "female-chart line of the Thiên Tướng section",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "witnessFamily": "QING_IZTRO",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+  },
+  {
+   "id": "W1B-UNITS",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/wave1b-units.json",
+   "sha256": "63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen unit encoding and witnesses"
+  },
+  {
+   "id": "W1B-EVIDENCE",
+   "path": "docs/knowledge/research/v3-m3-menh-wave1b-units/SOURCE_EVIDENCE.md",
+   "sha256": "68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source evidence"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "current product policy"
+  },
+  {
+   "id": "D8A-ADOPTION",
+   "path": "docs/planning/adoption/M3-D8A.adoption.json",
+   "sha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "owner adoption record of D-8a (statements S1, S2), pinned in adoptionPins.json"
+  },
+  {
+   "id": "D8A-CONTRACT",
+   "path": "docs/planning/M3_DECISION_CONTRACT_D8A.md",
+   "sha256": "621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "reviewed D-8a decision contract (SCOPE-1 on solo-host charts)"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "M3:menh:thien_tuong:02",
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "menh",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "editorialVersion": "menh-thien-tuong-d8a-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư chép trong mục sao Thiên Tướng: “vi nhân tướng mạo đôn hậu trì trọng, thanh bạch hảo tửu thực, y lộc phong túc”, nghĩa là người có Thiên Tướng ở cung Mệnh có tướng mạo đôn hậu, chững chạc; thanh bạch, thích ăn uống; cơm áo, lộc ăn đầy đủ. Theo sách, đây là lời tốt."
+    ],
+    "conditionVi": "Lời này áp dụng khi cả hai điều sau cùng đúng: Thiên Tướng ở cung Mệnh; và Thiên Tướng là chính tinh duy nhất trong cung Mệnh, không phân biệt nam nữ. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+    "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa.",
+    "cautionVi": "“Y lộc đầy đủ” là hình ảnh truyền thống của sách cổ; đây không phải lời đoán chắc chắn về tiền bạc hay đời sống của người có lá số. Lời này chỉ được đưa ra khi Thiên Tướng là chính tinh duy nhất ở cung Mệnh, vì khi ấy các cách hiểu đã được ghi nhận về phạm vi của câu đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu ấy cho kết quả khác nhau. Đây là quy tắc trình bày của trang, không phải lời của sách.",
+    "detailVi": "Câu này là phần mô tả chung ở đầu mục sao Thiên Tướng, quyển 2, ngay sau câu giới thiệu Thiên Tướng thuộc Thủy, thuộc Nam Đẩu, hóa khí là ấn, chủ quan lộc. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thiên Tướng đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+    "relationNoticeVi": "Cùng đoạn, sách viết tiếp: gặp Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thái Dương, Thái Âm hội họp tốt đẹp thì tài và quan đều đẹp, làm đến tam công. Nhưng cùng đi với Vũ Khúc, Phá Quân, Kình Dương, Đà La thì làm nghề khéo tay; thêm Hỏa Tinh, Linh Tinh, Cự Môn, Thiên Cơ thì bị thương tật, hình phạt, không được chết yên lành. Cuối đoạn: Thiên Tướng lại hóa giải được cái ác của Liêm Trinh. Riêng cho nữ mệnh, dòng kế tiếp viết: nhập miếu thì tính ôn hòa, cơm áo vừa ý; người tu hành gặp cũng tốt. Những lời ấy có điều kiện riêng (các sao hội họp hoặc cùng đi, độ sáng của sao, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Tướng, đoạn văn xuôi đầu mục.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "1fce6125b4fa725ad97753ecf3e3d6239f80600e8def8bb9090f991c86994dd2",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "628c3a74dd37153f502b91e44f6d2685ffa608ac071eea884a8c1faa5801579c",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "8ccaad2e1cd95839c8a83af979aa186c85c2c55507b11619bbf743fbfd3a0cd7",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "7a6cb2a37c5abb4cfa28a723a80874799700a80592526363b5374bd9a953ce0a",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "30d9a2c0b9a31daf4ef3f5671fc043e840c44859d46e846ac5b7bba07e562f2b",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "ad3cf689c517c85c935917da76c30364de5629cd1780939d3b25d235e424cfce",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "14a167b449cac1949bb986de44c3e4bbded02fdfe8f97c7e3460443e7a83d647",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-311",
+      "J2-312",
+      "J2-313",
+      "W1B-UNITS",
+      "W1B-EVIDENCE",
+      "EDITORIAL-POLICY",
+      "D8A-ADOPTION",
+      "D8A-CONTRACT"
+     ]
+    }
+   ],
+   "servedUnder": {
+    "decisions": [
+     "MDC-D8A/1#D8A-SOLO"
+    ],
+    "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+   }
+  }
+ ]
+}

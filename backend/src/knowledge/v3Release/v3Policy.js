@@ -23,6 +23,11 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Served only under the owner-adopted D-8a decision (cohort schema /2): Tham Lang 05a; Thiên Lương 02, 07a; Thất Sát 19.
  "81a269e4e876467086990e6e8660b754058c9fd0a29229143bf34e176c1b1451","048b3b1d012a8a89f3b880f25593f4a9630f3ff9a65c482cb44f1e43a811ba61",
  "95e641b6d7175894b9aebdf1cae051c1d664982c53b8df42851dc75c11ffbe2e","7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+ // D-8a cohort 2 (cohort schema /2): Phá Quân 02, 03, 24a; Vũ Khúc 02; Cự Môn 08d; Thiên Tướng 02; Thái Âm 02.
+ "7d7320e427bdeaffb57ef080e833420ab774802fa7d2be77827bdf3fcb469fbb","8ee91fe5c8cce9b751fe9d73052bc6023a046f65313f651ac9bfcde6b83632d0",
+ "5d6a912130cf1f51f403fe44bcdde2d4a9093a4b90802464b31d5288ef286d0b","b7e7689c87fc9b57d83daa2568c54608ac34ab8fb64403d96e45163792134aba",
+ "a7267162a32301cae7798f13d2824248f233196831575e89bc14116df65e37bd","71f1f66cf979df97481e7f070f1b0273866b9d9613efcd67442584d397607ae9",
+ "5d2cb67c826811ebac4c6a0e76d07683d91651b52a23017f1c4948286e7b800e",
  // Served only under the owner-adopted D-8 decision (MDC-D8/1#D8-REG, cohort schema /2): Thiên Cơ 03a.
  "1870451185979d35c6d036b336c8f4906d4fa5081c671a593f589b922cc4648e",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.

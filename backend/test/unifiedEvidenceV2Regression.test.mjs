@@ -19,6 +19,7 @@ const acceptedMain = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidence
 const acceptedBaseCheckpoint=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-main-63832b2b.json',import.meta.url),'utf8'));
 const successorCheckpoint=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-b19d19-04a-2941c3d7.json',import.meta.url),'utf8'));
 const combined=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-wave2f-b19d19-merge.json',import.meta.url),'utf8'));
+const remainingMenh=JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-remaining-menh-7a96bc40.json',import.meta.url),'utf8'));
 const wave2f = JSON.parse(readFileSync(new URL('./fixtures/unifiedEvidenceV2/regression-wave2f-6cb144af.json', import.meta.url), 'utf8'));
 
 test('baseline literal is the pinned main output (fixed fingerprint, four charts, every layer digest)', () => {
@@ -110,10 +111,15 @@ test('merged successor changes only the four source/provenance hashes relative t
  for(let i=0;i<combined.charts.length;i++)assert.deepEqual(Object.keys(wave2f.charts[i]).filter(k=>JSON.stringify(wave2f.charts[i][k])!==JSON.stringify(combined.charts[i][k])).sort(),['m3CrossWave','m6Successor','m6SuccessorClaims','publicationEligibility']);
 });
 
-test('current output equals the independently exported research-head Wave2f checkpoint in every field', () => {
+test('current output equals the versioned remaining-Menh engineering checkpoint in every field', () => {
     const run = spawnSync(process.execPath, ['--import', pathToFileURL(hook).href, script], {cwd: backend, encoding: 'utf8', timeout: 10 * 60 * 1000, maxBuffer: 64 * 1024 * 1024});
     assert.equal(run.error, undefined, String(run.error));
     assert.equal(run.status, 0, run.stderr);
     const actual = JSON.parse(run.stdout);
-    assert.deepEqual(actual, combined);
+    assert.deepEqual(actual, remainingMenh);
+});
+
+test('nine remaining-Menh peer edges change only four source-dependent hashes; every other field is unchanged',()=>{
+ assert.equal(remainingMenh.fingerprint,combined.fingerprint);assert.equal(remainingMenh.charts.length,combined.charts.length);
+ for(let i=0;i<combined.charts.length;i++){const a=combined.charts[i],b=remainingMenh.charts[i];assert.deepEqual(Object.keys(b).sort(),Object.keys(a).sort());assert.deepEqual(Object.keys(a).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])).sort(),['m3CrossWave','m6Successor','m6SuccessorClaims','publicationEligibility']);}
 });

@@ -13,7 +13,9 @@ Single navigation entry for human-readable documentation. Runtime knowledge JSON
 
 ## Planning and task tracking
 
-**Start here (synced 2026-11-06, main `7a96bc40`):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) owns live Tử Vi release/feature evidence; [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) owns the active **DATA-FIRST** sequence. Canonical V3 has **35/43 RELEASED** candidates in 20/168 cells (11/14 Mệnh stars); eight are WITHHELD (`04a` held by the rights-wording gate, seven Quan Lộc). D-8a is the only adopted domain decision ([record](planning/adoption/M3-D8A.adoption.json)); the D-1/D-6 brightness proposal is [research](knowledge/research/v3-d1-d6-brightness-authority/DECISION_PROPOSAL.md), not adopted. Supporting-star registry: 39 WITHHELD, 0 released. Older research/interpretation-phase documents are historical/pinned context, not the mutable execution order.
+**Current navigation (artifact snapshot 2026-11-07, `main` `babaaedd`):** [CURRENT_STATUS.md](planning/CURRENT_STATUS.md) is the **sole live status owner**; [MASTER_ROADMAP.md](planning/MASTER_ROADMAP.md) is the **execution order owner**. The committed V3 artifact shows **44/58 RELEASED**, **14 WITHHELD**, **22/168** released main-star×palace cells and **10/14** Mệnh stars with a public unit. General supporting knowledge is **37/49 RELEASED, 12 withheld**, with **49/79 identities registered**. General major-star knowledge is **1/14** RELEASED. #415 released seven Mệnh solo cases, #419 withdrew six after OD-PP-1, and #429 remains blocked research; #428 released 37 supporting records, then #427 registered four more withheld. D-8a is adopted; D-8 S1/S2 is **open PR #430**, not on this main SHA; D-1/D-6/D-3 remain undecided. These are artifact counts, not production or latest merged-SHA full-suite PASS.
+
+Do not execute dated work allocations or recompute status from the older 2026-10-26 [TUVI_ACTIVE_ROADMAP](planning/TUVI_ACTIVE_ROADMAP.md), versioned 168-cell ledgers, PR titles, or phase-contract research packets. Keep the hash-pinned [V3 interpretation phase plan](planning/TUVI_INTERPRETATION_ROADMAP_V3.md) unchanged.
 
 | Document | Role |
 | --- | --- |

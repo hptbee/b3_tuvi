@@ -18,7 +18,9 @@
  *      than every earlier decision), references a committed report whose LF sha256 matches and whose fields equal the
  *      decision, and every rubric dimension is PASS or NOT_APPLICABLE with no HIGH or MEDIUM finding left under it. An
  *      approval's report names its review session (`provenanceEvidence`, a claim the owner checks in the pull request)
- *      and no earlier decision of the list reviewed the same digest or report path (one review per digest).
+ *      and no earlier decision of the list reviewed the same digest or report path (one review per digest). The only
+ *      exception is a commissioned post-publication rejection listed in RECORDED_POST_PUBLICATION_REVIEWS (OD-PP-1),
+ *      which withholds the record (AI_REJECTED) and can never release it.
  * Separate statuses (spec section 4): `sourceAuthentication` and `rights` start UNRESOLVED; any other value needs a basis
  * and a `recordedBy` that is the bootstrap owner or an authorized human product owner of authorized-reviewers.json at
  * `recordedAt` (never an AI profile id), otherwise the record is withheld (STATUS_UNAUTHORIZED). Neither status gates
@@ -99,6 +101,68 @@ export const RECORDED_DELEGATIONS = Object.freeze({
         record: 'docs/tuvi/RELEASE_GOVERNANCE_V2.md#revision-3-b3-release-policy3'
     })
 });
+/**
+ * Commissioned post-publication reviews (owner decision OD-PP-1, docs/planning/adoption/OD-PP-1.decision.md). A
+ * registered review of an ALREADY APPROVED digest is recordable only when it is listed here, and only as a REJECTION:
+ * it is stored at its own `-pp<n>` report path (the approved report is never rewritten), it withholds the record
+ * (AI_REJECTED) and a later revision may cite it on the normal rejection path. Each entry binds the library, the record,
+ * the reviewed digest, the report path and the LF sha256 of the committed report bytes. An entry that does not match a
+ * decision exactly (another digest, another path, another sha256, an approval) is ignored, so the one-review-per-digest
+ * rule then applies as before (AI_DUPLICATE_REVIEW). Adding an entry is a code change under CODEOWNERS, in its own
+ * reviewed change. The six entries below are the commissioned rejections of the 2026-11-07 Mệnh audit
+ * (docs/engineering/release-preparation/menh-post-publication-audit/); its two re-approvals are not listed.
+ */
+export const POST_PUBLICATION_BASIS = 'docs/planning/adoption/OD-PP-1.decision.md';
+/** The report path of commissioned post-publication review `n` of a (record, digest): `<aiReportPath without .json>-pp<n>.json`. */
+export const aiPostPublicationReportPath = (libraryId, starId, digest, n = 1) => aiReportPath(libraryId, starId, digest).replace(/\.json$/, `-pp${n}.json`);
+const ppEntry = (starId, reviewedDigest, reportSha256) => Object.freeze({
+    libraryId: 'v3-interpretation-units', starId, reviewedDigest,
+    reportPath: `docs/knowledge/releases/v3-interpretation-units/ai-reviews/${starId}-${reviewedDigest.slice(0, 12)}-pp1.json`,
+    reportSha256, decision: 'rejected', basis: POST_PUBLICATION_BASIS
+});
+export const RECORDED_POST_PUBLICATION_REVIEWS = Object.freeze({
+    // P2M3:pha_quan:menh:04a
+    'PP1-PHA-QUAN-MENH-04A': ppEntry('v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA0YQ', '8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e', '704fa8222f851bfba15d1503f0ee3377604a01ac075cdcad84146104b7326d65'),
+    // P2M3:pha_quan:menh:05
+    'PP1-PHA-QUAN-MENH-05': ppEntry('v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA1', 'c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb', 'ae50f6f3d92bc4cbfc4c2c1262d8ff9fbcf183a07425a08a219735debb05b542'),
+    // P2M3:pha_quan:menh:07
+    'PP1-PHA-QUAN-MENH-07': ppEntry('v3u-UDJNMzpwaGFfcXVhbjptZW5oOjA3', '7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227', '4f50d210e9e8b0df46cac4484b588a6129b23ef39fdca7209adfe7cccc9a9b6e'),
+    // P2M3:pha_quan:menh:12
+    'PP1-PHA-QUAN-MENH-12': ppEntry('v3u-UDJNMzpwaGFfcXVhbjptZW5oOjEy', '5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5', '916f2263d5c5991a12da3ca0c8118c9456988741e8c9585d253e7eb7444aa033'),
+    // P2M3:pha_quan:menh:14
+    'PP1-PHA-QUAN-MENH-14': ppEntry('v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0', 'f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0', '97c7ba4c87f7dfe33f3c30830e8a0aeeaeeeee8bb29bf63fe3c63864b0bc60e6'),
+    // M3:menh:that_sat:19
+    'PP1-THAT-SAT-MENH-19': ppEntry('v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ', 'cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e', '1f16c29e4c5039468d9a26c8a72321a815a3bed83fa84e537d244cf00c4d0440')
+});
+/** A well-formed listed rejection of (libraryId, starId) whose path is its own `-pp1` path. */
+const listedPostPublication = (e, libraryId, starId) => isObject(e) && e.decision === 'rejected' && e.basis === POST_PUBLICATION_BASIS
+    && e.libraryId === libraryId && e.starId === starId && isDigest(e.reviewedDigest) && isDigest(e.reportSha256)
+    && e.reportPath === aiPostPublicationReportPath(libraryId, starId, e.reviewedDigest);
+/** The listed post-publication reviews of one (record, digest), whatever their sha256 (for the recorder's refusals). */
+export const postPublicationReviewsFor = (libraryId, starId, digest) => Object.values(RECORDED_POST_PUBLICATION_REVIEWS)
+    .filter((e) => listedPostPublication(e, libraryId, starId) && e.reviewedDigest === digest);
+/**
+ * The RECORDED_POST_PUBLICATION_REVIEWS entry that commissions decision `d` of record `starId` (a rejection whose digest,
+ * report path and report sha256 equal the entry), or null. It never says anything about the ledger around `d`.
+ */
+export function commissionedRejectionOf(d, { libraryId, starId }) {
+    if (!isObject(d) || d.decision !== 'rejected') return null;
+    return Object.values(RECORDED_POST_PUBLICATION_REVIEWS).find((e) => listedPostPublication(e, libraryId, starId)
+        && e.reviewedDigest === d.reviewedDigest && e.reportPath === d.reportPath && e.reportSha256 === d.reportSha256) ?? null;
+}
+/**
+ * True when decisions[i] is a commissioned post-publication rejection in its ledger context: it is listed
+ * (commissionedRejectionOf) and the only earlier decision for its digest or report path is ONE approval of that digest at
+ * the ordinary report path. Anything else is not commissioned (and an earlier same-digest decision stays a duplicate).
+ */
+export function isCommissionedRejectionAt(decisions, i, { libraryId, starId }) {
+    if (!Array.isArray(decisions) || !Number.isInteger(i) || i < 1 || i >= decisions.length) return false;
+    const d = decisions[i];
+    if (!commissionedRejectionOf(d, { libraryId, starId })) return false;
+    const earlier = decisions.slice(0, i).filter((x) => x?.reviewedDigest === d.reviewedDigest || x?.reportPath === d.reportPath);
+    return earlier.length === 1 && earlier[0]?.decision === 'approved' && earlier[0].reviewedDigest === d.reviewedDigest
+        && earlier[0].reportPath === aiReportPath(libraryId, starId, d.reviewedDigest);
+}
 // A registering agent's name: a lower-case slug (for example claude-code), never a human login, id or the owner.
 const AGENT = /^[a-z0-9][a-z0-9-]{2,63}$/;
 export const AI_ENTRY_KEYS = Object.freeze(['recordId', 'starId', 'contentDigest', 'sourceRevision', 'editorialVersion', 'aiVerification', 'sourceAuthentication', 'rights']);
@@ -506,7 +570,9 @@ export function decisionProblem(d, { libraryId, starId, contentDigest, profiles,
     if (d.model !== profile.model) return REASONS.AI_MODEL_MISMATCH;
     if (d.rubricVersion !== profile.rubricVersion || d.rubricVersion !== AI_RUBRIC_VERSION) return REASONS.AI_RUBRIC_MISMATCH;
     if (d.reviewedDigest !== contentDigest) return REASONS.AI_DIGEST_MISMATCH;
-    if (d.reportPath !== aiReportPath(libraryId, starId, d.reviewedDigest)) return REASONS.AI_REPORT_PATH_INVALID;
+    // The ordinary report path, or the own `-pp<n>` path of a listed commissioned post-publication rejection (OD-PP-1),
+    // whose committed bytes are then held to the listed sha256 by the hash check below (d.reportSha256 equals it).
+    if (d.reportPath !== aiReportPath(libraryId, starId, d.reviewedDigest) && !commissionedRejectionOf(d, { libraryId, starId })) return REASONS.AI_REPORT_PATH_INVALID;
     const reportText = isObject(reports) && Object.hasOwn(reports, d.reportPath) ? reports[d.reportPath] : null;
     if (typeof reportText !== 'string') return REASONS.AI_REPORT_MISSING;
     if (reportSha256Of(reportText) !== d.reportSha256) return REASONS.AI_REPORT_HASH_MISMATCH;
@@ -588,7 +654,13 @@ export function createAiReleaseEvaluator({ base, servedTexts }) {
         // revision), so the current digest has no decision yet. (A stale approval stays AI_DIGEST_MISMATCH below.)
         if (latest.decision === 'rejected' && latest.reviewedDigest !== contentDigest) return { passed: false, reason: REASONS.AI_NO_DECISION };
         if (decisions.slice(0, -1).some((d) => d.reviewedDigest === latest.reviewedDigest || d.reportPath === latest.reportPath)) {
-            return { passed: false, reason: REASONS.AI_DUPLICATE_REVIEW };
+            // The one exception (OD-PP-1): a listed commissioned rejection of an approved digest withholds the record as a
+            // rejection, once its own report checks out like any other. It can only withhold, never release.
+            if (!isCommissionedRejectionAt(decisions, decisions.length - 1, { libraryId: context.libraryId, starId: entry.starId })) {
+                return { passed: false, reason: REASONS.AI_DUPLICATE_REVIEW };
+            }
+            const problem = decisionProblem(latest, { ...context, starId: entry.starId, contentDigest, requireApproval: false });
+            return { passed: false, reason: problem ?? REASONS.AI_REJECTED };
         }
         const reason = decisionProblem(latest, { ...context, starId: entry.starId, contentDigest });
         return { passed: reason === null, reason };

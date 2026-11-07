@@ -48,6 +48,28 @@ test('the image includes the runtime artifact through backend/src', () => {
 
 test('the image permits only exact V3 governance inputs; no legacy packets/ledgers, private bundles or review tools', () => {
     const v3Inputs = [
+        'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json',
+        'docs/engineering/release-preparation/quan-loc-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',
+        'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',
+        'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
+        'docs/engineering/release-preparation/b19d19-layer/image-observation.json',
+        'docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md',
+
+        'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
+        'docs/planning/adoption/M3-D8A.adoption.json',
+        'docs/planning/M3_DECISION_CONTRACT_D8A.md',
+        'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md',
+        'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
+        'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',
+        'docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',
+        'docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',
+
         'backend/scripts/buildStarRelease.mjs', 'backend/scripts/buildV3Release.mjs',
         'docs/knowledge/releases/ai-reviewers.json', 'docs/knowledge/releases/authorized-reviewers.json',
         'docs/knowledge/releases/v3-interpretation-units',
@@ -141,13 +163,20 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
     ]) assert(included(target), `missing from build context: ${target}`);
     // Every exact research input the V3 COPY lines name (wave cohorts and pinned wave sources) must survive .dockerignore,
     // while sibling builders/validators in those packets stay excluded.
-    for (const target of v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-'))) assert(included(target), `missing from build context: ${target}`);
+    for (const target of v3Inputs) assert(included(target), `missing from build context: ${target}`);
     for (const dir of [...new Set(v3Inputs.filter(p => p.startsWith('docs/knowledge/research/v3-m3-')).map(p => p.slice(0, p.lastIndexOf('/'))))])
         for (const sibling of ['build-units.mjs', 'validate-editorial-cohort.mjs', 'README.md']) if (!v3Inputs.includes(`${dir}/${sibling}`)) assert(!included(`${dir}/${sibling}`), `unexpected build-context input: ${dir}/${sibling}`);
     for (const target of [
         ...['build.mjs','observe.mjs','witnesses.authored.json','image.png'].map(n => `docs/knowledge/research/v3-p6-editorial-cohort/${n}`),
+        ...['README.md','private-bundle.json','build-candidates.mjs'].flatMap(n => [
+            `docs/engineering/release-preparation/tai-bach-batch2-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-tai-bach-units-2/${n}`,
+            `docs/engineering/release-preparation/tai-bach-batch4-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-tai-bach-units-4/${n}`
+        ]),
         'docs/knowledge/research/v3-domain-rulings-p1/build.mjs', 'docs/tuvi/RELEASE_GOVERNANCE_V2.md',
-        '.b3/ai-review/v3/private.json'
+        '.b3/ai-review/v3/private.json',
+        ...['README.md','tool.mjs','private-bundle.json'].map(n=>'docs/knowledge/releases/v3-interpretation-units/cohorts/'+n)
     ]) assert(!included(target), `unexpected build-context input: ${target}`);
     // The one V3-family directory COPY is bounded by the build context: only canonical ledger and JSON
     // review/revision records, never README, local bundles, executable review tools or research builders.

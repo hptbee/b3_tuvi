@@ -30,8 +30,8 @@ test('eight real engine casts preserve positive, false, exclusion and convention
 });
 test('private bundle writing rejects cross-cohort records and symlink outputs',t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'p2-travel-bundle-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));assert.throws(()=>writeDraftBundles(root,records));
- const out=writeDraftBundles(root,records,TRAVEL_COHORT);for(const file of fs.readdirSync(out))assert.equal(fs.statSync(path.join(out,file)).mode&0o777,0o600);
- const file=path.join(out,fs.readdirSync(out)[0]);fs.unlinkSync(file);fs.symlinkSync('/dev/null',file);assert.throws(()=>writeDraftBundles(root,records,TRAVEL_COHORT));
+ const out=writeDraftBundles(root,records,TRAVEL_COHORT);for(const file of fs.readdirSync(out)){const stat=fs.statSync(path.join(out,file));assert.ok(stat.isFile());if(process.platform!=='win32')assert.equal(stat.mode&0o777,0o600);else assert.equal(stat.mode&0o222,0o222);}
+ const file=path.join(out,fs.readdirSync(out)[0]);fs.unlinkSync(file);fs.symlinkSync(process.platform==='win32'?root:'/dev/null',file,process.platform==='win32'?'junction':'file');assert.throws(()=>writeDraftBundles(root,records,TRAVEL_COHORT));
 });
 
 test('verification output can be regenerated repeatedly without content drift',async()=>{const {execFileSync}=await import('node:child_process');const p=path.join(ROOT,dir,'verification.generated.json'),before=fs.readFileSync(p,'utf8');for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/release/prepare-p2-palace-cohort.mjs','--write-verification','--cohort='+TRAVEL_COHORT],{cwd:ROOT,stdio:'pipe'});assert.equal(fs.readFileSync(p,'utf8'),before);});

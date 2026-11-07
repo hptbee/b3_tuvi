@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
-import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle,writeBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
@@ -56,10 +56,10 @@ function assertArtifactFollowsEvaluator(){
  return a;
 }
 // Later appended registrations (individual successors) are removed to reconstruct the D-completion append point.
-const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources))delete throughD.sourceFiles[id];
+const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of [...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources)])delete throughD.sourceFiles[id];
 const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
 test('three additions preserve every previous full record, source, decision and release entry',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);assert.equal(canonical.records.length,45);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(canonical.records.length,49);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,39))),baseline.recordObjectsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);

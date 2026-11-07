@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {RELEASE_POLICY,publicProvenance,sha256Hex} from '../src/knowledge/stars/starContent.js';
-import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,aiReportPath,decisionProblem} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,aiReportPath,decisionProblem,isCommissionedRejectionAt} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
 import {revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
@@ -25,7 +25,12 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
  try{if(symlinkedUnder(root,library.revisionsDir)||symlinkedUnder(root,library.reviewsDir))throw Error('V3_SYMLINKED_INPUT');
   const names=revisionFilesProblem(Object.keys(revisions));if(names)throw Error(names);if(!packet)throw Error(derivation.problem);const registries=v3AiReleaseEvaluator.readRegistries({aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers),now:Date.now()});
   const ledger=v3AiReleaseEvaluator.readLedger(read(library.paths.aiLedger));
-  const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),d=entry?.aiVerification.find(d=>d.reportPath===reportPath);return Boolean(d)&&!registries.reason&&!decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId,contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
+  // A motivating report is a recorded, fully valid decision; one at a path other than the ordinary one must be a recorded
+  // commissioned post-publication rejection in its ledger context (OD-PP-1).
+  const verify=(reportPath,digest,starId)=>{const entry=ledger.value?.get(starId),i=entry?entry.aiVerification.findIndex(d=>d?.reportPath===reportPath):-1,d=i>=0?entry.aiVerification[i]:null;
+   if(!d||registries.reason)return false;
+   if(reportPath!==aiReportPath(V3_LIBRARY_ID,starId,digest)&&!isCommissionedRejectionAt(entry.aiVerification,i,{libraryId:V3_LIBRARY_ID,starId}))return false;
+   return !decisionProblem(d,{libraryId:V3_LIBRARY_ID,starId,contentDigest:digest,profiles:registries.profiles,reports,now:Date.now(),requireApproval:false});};
   // A recorded pre-publication correction is valid only while the ledger holds no decision of any kind for its base
   // digest (a readable ledger is required; an unreadable one refuses the correction).
   const verifyCorrection=(digest,starId)=>{if(ledger.reason||!ledger.value)return false;const entry=ledger.value.get(starId);const basePath=aiReportPath(V3_LIBRARY_ID,starId,digest);return Boolean(entry)&&entry.aiVerification.every(d=>d?.reviewedDigest!==digest&&d?.reportPath!==basePath)&&!Object.hasOwn(reports,basePath);};

@@ -1,0 +1,693 @@
+{
+ "schema": "b3.v3-m3-menh-pp1-witness-verification/1",
+ "publication": "WITHHELD",
+ "releasePermission": "NONE",
+ "evidenceClass": "ENGINE_CAST_SOURCE_COMPARISON_NOT_INDEPENDENT_GOLDEN",
+ "evaluatedWith": "wave 1a lib.mjs evaluateOnChart (Phá Quân) and wave 2b tools/eval-lib.mjs evaluateAll (Thất Sát): evaluateContextualEntry per tree, contract §7.1 incl. LIVE_PEER rows, §7.2 decisive set, on the effective documents",
+ "unitsSha256": "c3da10e43b3efe7b2acb8aa6b341fc229352dc54b270f2a5b5c8ee2418c2ef48",
+ "counts": {
+  "cases": 46,
+  "failures": 0,
+  "byActual": {
+   "CONTESTED": 7,
+   "DOES_NOT_APPLY": 12,
+   "UNRESOLVED": 27
+  }
+ },
+ "observations": [
+  {
+   "id": "P2M3:pha_quan:menh:04a#pos_male_cohost",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#pos_female_cohost",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#contested_van_khuc",
+   "role": "contrary_04c",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04c",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#contested_body_male",
+   "role": "contrary_22",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#contested_female_kinh",
+   "role": "contrary_24b",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:24b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#contested_trine_14",
+   "role": "contrary_14",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [
+    "DSP-64"
+   ],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:14",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#former_pos_cohost",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#neg_nozone",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:04a#neg_absent",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#pos_male",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#pos_female",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#contested_van_khuc",
+   "role": "contrary_04c",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04c",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#contested_body_male",
+   "role": "contrary_22",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#former_pos",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#neg_stem",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:05#neg_seat",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#pos_opposite_male",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#pos_same_female",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#contested_same_male",
+   "role": "contrary_22",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#contested_van_khuc",
+   "role": "contrary_04c_04d",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04c",
+    "P2M3:pha_quan:menh:04d",
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#former_pos_opposite",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#former_pos_same",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#neg_stem",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:07#neg_seat",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:08",
+    "P2M3:pha_quan:menh:10b",
+    "P2M3:pha_quan:menh:22"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#pos_female",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:23"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#pos_male",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#contested_male_20",
+   "role": "contrary_20",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19",
+    "P2M3:pha_quan:menh:20"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#former_pos",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:23"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#neg_stem",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:12#neg_seat",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#pos_female",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04a",
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#contested_male_giap",
+   "role": "contrary_21b",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04a",
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19",
+    "P2M3:pha_quan:menh:21b"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#pos_male_canh_binh",
+   "role": "positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04a",
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#former_pos",
+   "role": "former_positive",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [],
+   "condition": "MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04a",
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09"
+   ],
+   "withoutArms": "CONTESTED"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#neg_stem",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04a",
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "P2M3:pha_quan:menh:14#neg_seat",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": "NO_MATCH",
+   "exclusion": "UNRESOLVED",
+   "livePeers": [
+    "P2M3:pha_quan:menh:04b",
+    "P2M3:pha_quan:menh:09",
+    "P2M3:pha_quan:menh:19"
+   ],
+   "withoutArms": "DOES_NOT_APPLY"
+  },
+  {
+   "id": "M3:menh:that_sat:19#pos_ty_ngo",
+   "role": "positive",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:07a",
+    "M3:menh:that_sat:07b",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#contested_temple_seat",
+   "role": "contrary_09a",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#contested_loc_ton",
+   "role": "contrary_09a",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:07a",
+    "M3:menh:that_sat:07b",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#contested_07a",
+   "role": "contrary_07a",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:07a",
+    "M3:menh:that_sat:07b",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#contested_07b",
+   "role": "contrary_07b",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:07b",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#contested_08a",
+   "role": "contrary_08a",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:08a",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#former_positive",
+   "role": "former_positive",
+   "expected": "CONTESTED",
+   "actual": "CONTESTED",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#unres_cohost",
+   "role": "unresolved",
+   "expected": "UNRESOLVED",
+   "actual": "UNRESOLVED",
+   "decisive": [
+    "SCOPE-1"
+   ],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:09a"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#neg_male",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": [
+    "M3:menh:that_sat:02",
+    "M3:menh:that_sat:05",
+    "M3:menh:that_sat:07a",
+    "M3:menh:that_sat:07b"
+   ]
+  },
+  {
+   "id": "M3:menh:that_sat:19#neg_absent",
+   "role": "negative",
+   "expected": "DOES_NOT_APPLY",
+   "actual": "DOES_NOT_APPLY",
+   "decisive": [],
+   "condition": null,
+   "exclusion": null,
+   "livePeers": []
+  }
+ ],
+ "limitation": "Engine casts (F-01 open), not independent goldens. Expectations are hand-written from the encoding; the engine reproduced them. Not source authentication, editorial approval or release."
+}

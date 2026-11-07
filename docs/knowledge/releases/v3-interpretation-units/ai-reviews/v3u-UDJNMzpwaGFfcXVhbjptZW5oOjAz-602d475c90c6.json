@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjAz",
+  "reviewedDigest": "602d475c90c62b943831fc1e052dafc672e2886c25ad8ecfac05765ed8e8723b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:42:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served clause matches J2:367 chars 37-47 (棄祖發福，好博禽捕獵) exactly; the citation line hashes for J2:366, 367, 368, 380, 381, 382 were recomputed and match, and every editorial field equals the corresponding publicContent field. The relation notice paraphrases J2:367-382 (prose, the 子午入廟 line, the six seat-table rows, four male verses, two female verses) clause by clause without inventing content, and correctly excludes the 入限 verses J2:383-386 as limit-period material.",
+          "locator": "paragraphs; relationNoticeVi; J2:367-382"
+        },
+        {
+          "severity": "LOW",
+          "text": "The leading character 六 in 六癸甲生人 (J2:367) is silently dropped (rendered 'Người sinh năm Quý, Giáp'), whereas the analogous transcription oddity 丙戊寅 is flagged ('bản chép ghi kèm chữ Dần'). The meaning of 六 is unclear and dropping it is a reasonable reading, but the treatment is inconsistent.",
+          "locator": "relationNoticeVi: 'Người sinh năm Quý, Giáp có Mệnh ở Tý hoặc Ngọ'"
+        },
+        {
+          "severity": "LOW",
+          "text": "The star-nature opener of J2:367 (破軍水，北鬥化耗星，主妻子、奴仆, including the 'consumption' star designation 化耗) is not disclosed. It is a star-general descriptor and governance statement rather than a conditioned Mệnh reading, so the omission does not hide an adverse Mệnh verdict.",
+          "locator": "relationNoticeVi: opening 'Câu ngay trước trong cùng đoạn viết'"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition and(star_present menh pha_quan, or(host_stars exact [pha_quan], unresolved formation)) keeps the only source-stated condition (Phá Quân in Mệnh) and adds no sex, brightness, Tứ Hóa, stem or branch gate; 棄祖 is correctly treated as content, not a chart condition. conditionVi states the served gate (Phá Quân as the only main star in Mệnh, either sex) and says the book is silent on co-hosted charts, so the record is not given there, which matches MDC-D8A/1 S1/S2 (main-star solitude via host_stars, not supporting stars) and the gateway rule that declared records are UNRESOLVED on co-hosted charts. servedUnder names MDC-D8A/1#D8A-SOLO and the adoption record hash b00cd033…, which matches the pinned adoption file (status ADOPTED, S1, S2).",
+          "locator": "definition.condition; conditionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The paragraph says the page classes the statement as having both a good and a bad side, then names 'phát phúc' as good and says the book does not grade the gambling and hunting, but never says what the bad side is. Polarity is not softened (an adverse side is conceded and the grading is attributed to the page, not the book), but the reader is left to infer the adverse element (leaving the ancestral home, or the vices).",
+          "locator": "paragraphs: 'Trang xếp lời này là lời có cả mặt tốt và mặt xấu'"
+        },
+        {
+          "severity": "INFO",
+          "text": "Every adverse adjacent and contrary clause is disclosed at full strength: 一生貧士, 殘疾, 雖富不久, 夭折, 孤單, 爭鬥疾病, 殘疾下賤淫欲, 主困, 不耐久, 破祖離宗出遠鄉, 不見傷殘定壽夭, and the bare female verse 破軍女命不宜逢 … 克害良人非一次, alongside the favourable ones (位至三公, 富貴不小, 福厚, 財官格, the 入廟 verses, the favourable female verse). 破軍一曜最難當, which bears directly on the solo-host case, is disclosed. 定壽夭 rendered 'không thương tàn thì cũng yểu thọ' keeps the near-certain idiom; acceptable.",
+          "locator": "relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "破軍不喜在身宮 is rendered 'Phá Quân không ưa ở cung Thân'. In the same notice 'Thân' is also used for the branch 申 ('Dần, Thân đắc địa'), so a reader may confuse the body palace with the branch seat. 'cung an Thân' later in the notice partly disambiguates; 'cung Thân (thân cung)' or 'cung an Thân' here would be clearer.",
+          "locator": "relationNoticeVi: 'Phá Quân không ưa ở cung Thân'"
+        },
+        {
+          "severity": "LOW",
+          "text": "左右雙雙入廟廊 is rendered 'có Tả Phù, Hữu Bật cùng nhập miếu'. 廟廊 commonly denotes the imperial court, so the line can also be read as Tả Hữu both 'entering court', consistent with 佐君王. The chosen rendering is defensible but resolves an ambiguity silently.",
+          "locator": "relationNoticeVi: 'lại có Tả Phù, Hữu Bật cùng nhập miếu'"
+        },
+        {
+          "severity": "INFO",
+          "text": "Hán Việt 'khí tổ phát phúc, hiếu bác cầm bộ liệp' is correct (好 read hiếu), the gloss of 棄祖發福 and 好博禽捕獵 is accurate, the alternative reading of 博禽 as catching birds is disclosed, and 'thủy hương' is kept open. Tone is natural and neutral.",
+          "locator": "paragraphs"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open clause-scope question on co-hosted charts is disclosed neutrally and not resolved: the caution says the record is shown only where all recorded readings agree, that they diverge with another main star, and that this is the page's presentation rule, not the book's. The decision dependency is disclosed without internal ids. The unclear 水鄉, the variant 丙戊寅, the 博禽 alternative and the unranked pair of female verses are all flagged as open.",
+          "locator": "cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the sources and no certain personal prediction: the caution states that the ancestral-home and gambling images are traditional and are not a certain prediction about the reader's family or life; the health and longevity clauses in the relation notice are reported as the book's words. The page's own grading is labelled 'Trang xếp' and not attributed to the book. No internal vocabulary, ids or editor-directed text appear in the served fields.",
+          "locator": "cautionVi; paragraphs"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, mục Phá Quân, opening prose is correct. The source disclosure says the transcription has not been collated with the original woodblock, and claims neither authentication nor rights clearance; definition and citations keep sourceAuthentication and rights UNRESOLVED. Only a short clause is quoted; the rest is paraphrase.",
+          "locator": "attributionVi; sourceDisclosureVi; definition.sourceAuthentication"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves J2:367 棄祖發福，好博禽捕獵 for Phá Quân in Mệnh only when Phá Quân is the sole main star, under the declared owner decision MDC-D8A/1#D8A-SOLO (adoption record hash verified). The encoded condition keeps the single source condition, invents none, and leaves the co-host branch UNRESOLVED; the Vietnamese condition and caution disclose the dependency accurately and neutrally as a page presentation rule. The relation notice covers the whole Phá Quân section (prose, seat table, male and female verses) with every adverse clause at full strength, including 破軍一曜最難當 and 破祖離宗, which bear on the solo case, and excludes only the limit-period verses, which it names. No certain personal prediction, no internal vocabulary, and no authentication or rights claim. Remaining defects are LOW: the unnamed 'mặt xấu' in the page grading; 六 in 六癸甲 dropped silently; star-nature opener 化耗星/主妻子奴仆 not disclosed; 'cung Thân' for 身宮 ambiguous with branch Thân; 入廟廊 rendered as nhập miếu.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session on model claude-opus-5-5, profile claude-opus-editorial, with no authoring context; only files inside the review directory were read. sha256 verified against MANIFEST.txt: bundle.json 30fce0afa4fdb9262971da5073c21ad2b705f40210aa51aada19dcf361e0c923; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/…derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/…SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/…menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278. J2 line hashes and sentence-map hashes recomputed. API request ids are not visible in this session."
+}

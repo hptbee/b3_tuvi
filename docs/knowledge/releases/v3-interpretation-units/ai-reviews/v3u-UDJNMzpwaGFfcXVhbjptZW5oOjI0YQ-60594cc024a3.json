@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjI0YQ",
+  "reviewedDigest": "60594cc024a3af12daea9dd2bb68b96c43756ef9646a32d309d3fa59113f5627",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:29:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The served reading renders J2:382 clause 破軍女命不宜逢 faithfully: Hán-Việt 'Phá Quân nữ mệnh bất nghi phùng' is correct and the gloss 'với lá số nữ, Phá Quân ở cung Mệnh là sao không nên gặp' matches the clause read under heading J2:380 破軍入女命吉兇訣 (入 supports the Mệnh placement). The section description (second verse of the female-chart section, quyển 2) matches J2:380-382. The quotation is seven characters, not lengthy copying.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:380-382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The continuation of the same verse (擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏) and the preceding contrary verse J2:381 (破軍子午為入廟，女命逢之福壽昌，性格有能偏出眾，旺夫益子姓名香) are both paraphrased accurately in relationNoticeVi, not quoted, consistent with the serving rule against quoting an unreleased peer.",
+          "locator": "publicContent.relationNoticeVi; J2:381; J2:382"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition and(native_sex female, star_present menh pha_quan, or(host_stars menh exact [pha_quan], unresolved formation)) keeps the source conditions (female chart from heading J2:380 and the clause's own 女命; Phá Quân in Mệnh) and invents none. Exclusion null and no brightness/Tứ Hóa condition are correct for this clause; exclusionVi states this accurately. Under servedUnder MDC-D8A/1#D8A-SOLO the record is served only when the host_stars exact node matches (Phá Quân the only main star in Mệnh), which is exactly what conditionVi states; co-hosted charts remain UNRESOLVED and are stated as not given. 'chính tinh duy nhất' correctly reflects the contract's main-star-only solitude (not SOLO-DEF supporting stars).",
+          "locator": "definition.condition; editorialDefinition.servedUnder; publicContent.conditionVi; D8A contract §1, §4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the disclosed continuation, 須教悲哭度朝昏 is rendered 'phải buồn khóc sớm tối'. 悲哭 is grief-stricken weeping; 'buồn khóc' is slightly milder than e.g. 'khóc than' or 'bi thương khóc lóc' (the unit gloss uses 'khóc than'). The adverse sense (repeated harm to the husband, weeping morning and evening) remains clear, and 克害良人非一次 is rendered at full strength ('khắc hại chồng không chỉ một lần'), so this is a minor tonal point, not a material softening.",
+          "locator": "publicContent.relationNoticeVi; J2:382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The served statement keeps the source verdict 不宜 as unfavourable ('không nên gặp', 'lời xấu'), neither softened nor amplified. Valence UNFAVOURABLE in the definition matches. The favourable contrary verse J2:381 is disclosed alongside, so Rule E balance is kept in both directions.",
+          "locator": "publicContent.paragraphs[0]; definition.attributes.valence"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and correctly toned. Classical terms are kept: nữ mệnh, chính tinh, nhập miếu, hãm địa, Kình Dương, Tứ Hóa, phúc thọ, vượng chồng lợi con. Hán-Việt of the heading 'Phá Quân nhập nữ mệnh cát hung quyết' and of the quoted clause is correct. 'thêm Kình Dương lại ở hãm địa' keeps the source's ambiguity about which star is in 陷, which is appropriate.",
+          "locator": "publicContent (all fields)"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The decision dependency is disclosed accurately and neutrally: conditionVi says the book does not state whether the line applies with another main star, so it is not given then; cautionVi explains that on a solo-host chart all recorded scope readings agree and labels the solo restriction as a page presentation rule, not the book's words. This matches MDC-D8A/1 §1 and §3 (agreement of REPLACE/ADD/DIRECTIONAL on solo charts) and the gateway rule that the dependency is disclosed in the condition and caution. The contrary verse J2:381 (relation contradicts :23) is disclosed neutrally ('sách để cả lời tốt và lời xấu cùng đứng'), with its own conditions named and without either reading displacing the other.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; publicContent.relationNoticeVi; definition.lineage.relations[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The relation notice covers the female-verse section (J2:381-382) only. The sex-neutral Phá Quân prose at J2:367-368 (e.g. 陷地加殺則殘疾下賤淫欲; 丙戊寅生人命坐子午宮則孤單殘疾…夭折) carries other adverse and favourable readings under separate conditions (stems, branches, co-stars, malefics). They are not continuations of this clause and are not recorded relations of this unit, so their absence here is not a Rule E omission; noted only so readers of the star cell rely on the separately released records for them.",
+          "locator": "J2:367-368; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the sources and no certain personal prediction: cautionVi states 'không nên gặp' is a traditional evaluation, not a certain prediction about marriage or life. The adverse kin reading in the continuation is attributed ('sách viết tiếp') and not stated as fact about the reader. No internal vocabulary, unit ids, convention ids (SCOPE-1, D-8a) or editor-directed text appear in the served text.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription quyển 2, Phá Quân section, female-chart verse) matches citations J2-366/J2-380/J2-382 (sourceId ziwei-quanshu-iztro-transcription). sourceDisclosureVi says the transcription has not been checked against the original woodblock; no authentication or rights clearance is claimed, and sourceAuthentication and rights stay UNRESOLVED in the definition. servedUnder.adoptionRecordSha256 equals the verified sha256 of the adoption record, which records ADOPT of M3-DFR-D8A/1 statements S1, S2; the decision key text and spec hash in that record were not verifiable from the files provided.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; editorialDefinition.servedUnder; refs/docs__planning__adoption__M3-D8A.adoption.json"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves J2:382 破軍女命不宜逢 as an unfavourable reading for a female chart with Phá Quân in Mệnh, only when Phá Quân is the sole main star in Mệnh, under owner-adopted MDC-D8A/1#D8A-SOLO. Source conditions are kept exactly and none are invented; the solo restriction is disclosed as a page rule arising from an open scope question, accurately and neutrally. Polarity is preserved. The same-verse adverse continuation (Kình Dương plus hãm: hung, repeated harm to the husband, weeping morning and evening) and the contrary favourable verse J2:381 are both disclosed with their own conditions and neither is given priority. No internal vocabulary, no certain prediction, attribution correct, authentication and rights left unresolved. Two LOW findings: '悲哭' rendered 'buồn khóc' is slightly milder than the source tone; the sex-neutral star prose J2:367-368 is not mentioned, which is acceptable since it is not a continuation or recorded relation of this clause. All seven dimensions PASS.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files in the review directory were read. sha256 verified with sha256sum against MANIFEST.txt, all matching: bundle.json 8a488fb957fd9b04ba25e85c2d3e812f2e33d4ad1859d402e258c08a68716eb7; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (lines 360-400 read); refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684 (searched); refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda (pha_quan menh units 20-24b and relations extracted); refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624 (searched). API request ids are not visible in this session."
+}

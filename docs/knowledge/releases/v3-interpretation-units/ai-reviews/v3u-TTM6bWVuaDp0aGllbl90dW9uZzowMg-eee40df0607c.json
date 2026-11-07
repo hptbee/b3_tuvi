@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl90dW9uZzowMg",
+  "reviewedDigest": "eee40df0607cdd6a2cb225cf411d8e739770c637007e4b50eb06b4b5f296ba70",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T14:29:38Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi renders the J2:313 clause 僧道屯吉 as 'người tu hành gặp cũng tốt'. The source writes 屯 (truân, hardship/obstruction) before 吉 and has no 亦/也 ('cũng'). The frozen research unit M3:menh:thien_tuong:05b records this exact span as valence MIXED with an open reading ('chữ 屯 (truân) và 吉 (cát) đều có; cách đọc chưa rõ'). The served sentence therefore asserts something the cited line does not support as written: it drops 屯 and supplies 'cũng'.",
+          "locator": "publicContent.relationNoticeVi, sentence 'Riêng cho nữ mệnh...'; J2:313 僧道屯吉; W1B-UNITS M3:menh:thien_tuong:05b"
+        },
+        {
+          "severity": "INFO",
+          "text": "The main paragraph is faithful to J2:312 為人相貌敦厚持重，清白好酒食，衣祿豐足. The Hán-Việt transliteration is correct and the gloss is accurate. The identity sentence (天相水，南鬥化印，為官祿主) is described correctly in detailVi. The quote is the single clause and is not reproduced at length. The other J2:312 continuations (紫府...嘉會; 與武破羊陀同行則為巧藝; 更加火鈴巨機則傷刑不善終; 天相又能化廉貞之惡) are paraphrased accurately.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi; J2:312"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition is and(star_present menh thien_tuong, or(host_stars exact [thien_tuong], unresolved formation)). The source clause has no sex, brightness, branch, stem or Tứ Hóa condition, and none is invented. conditionVi states both gates exactly: Thiên Tướng in Mệnh and Thiên Tướng the only main star (chính tinh) in Mệnh, regardless of sex. That matches host_stars exact (main-star solitude, not SOLO-DEF supporting-star solitude) and MDC-D8A/1 §1 point 1 and §4. Co-hosted charts are correctly said not to be served. exclusionVi correctly says no exclusion, brightness or Tứ Hóa condition is attached.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.exclusionVi; D8A-CONTRACT §1, §4"
+        },
+        {
+          "severity": "INFO",
+          "text": "servedUnder declares MDC-D8A/1#D8A-SOLO with adoptionRecordSha256 b00cd033...5d21, which matches the cited adoption file (status ADOPTED, S1 and S2, decisionId M3-DFR-D8A/1). The contract file itself still carries its pre-adoption status line; the adoption record is the operative authority. The key mapping from M3-DFR-D8A/1 to MDC-D8A/1#D8A-SOLO and the blocker mapping in code cannot be verified from this bundle.",
+          "locator": "editorialDefinition.servedUnder; refs/docs__planning__adoption__M3-D8A.adoption.json"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Rule E / Rule H: in the adjacent female-chart line, 僧道屯吉 is presented as plainly favourable ('cũng tốt'). The 屯 component, which the project's own research treats as a possible unfavourable element (valence MIXED), is dropped. An adjacent clause is therefore not disclosed at its full, mixed strength; its polarity is shifted toward favourable.",
+          "locator": "publicContent.relationNoticeVi; J2:313; W1B-UNITS M3:menh:thien_tuong:05b valence MIXED"
+        },
+        {
+          "severity": "INFO",
+          "text": "The main reading is FAVOURABLE (valence basis 衣祿豐足). It is stated as 'Theo sách, đây là lời tốt' without amplification. The adverse continuation 更加火鈴巨機，則傷刑不善終 is disclosed at full strength ('bị thương tật, hình phạt, không được chết yên lành'), and 巧藝 is rendered neutrally. The notice says the favourable reading neither softens nor replaces them.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'người tu hành gặp cũng tốt' mistranslates 僧道屯吉: 屯 is left out and 'cũng' has no counterpart in the text. Everything else is accurate and natural: 敦厚持重 'đôn hậu, chững chạc'; 清白 'thanh bạch'; 好酒食 'thích ăn uống'; 衣祿豐足 'cơm áo, lộc ăn đầy đủ'; 嘉會 'hội họp tốt đẹp'; 財官雙美 'tài và quan đều đẹp'; 位至三公 'làm đến tam công'; 巧藝 'nghề khéo tay'; 傷刑不善終 'thương tật, hình phạt, không được chết yên lành'; 化廉貞之惡 'hóa giải được cái ác của Liêm Trinh'; 入廟性溫和，衣祿遂心 'nhập miếu thì tính ôn hòa, cơm áo vừa ý'.",
+          "locator": "publicContent.relationNoticeVi; J2:312-313"
+        },
+        {
+          "severity": "LOW",
+          "text": "好酒食 literally names wine and food ('thích rượu và đồ ăn'). 'thích ăn uống' is an acceptable idiomatic rendering.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The reading of 僧道屯吉 is recorded as open (RU.READING_OPEN, '屯吉: verdict wording'). The notice silently picks a favourable reading and does not say the wording is uncertain. Rule D treats picking one side silently as unacceptable. This record is not the female-line unit, so a neutral disclosure is enough: either the literal wording with its uncertainty stated, or a statement that the reading of that clause is unclear.",
+          "locator": "publicContent.relationNoticeVi; W1B-UNITS M3:menh:thien_tuong:05b blockers"
+        },
+        {
+          "severity": "INFO",
+          "text": "The SCOPE-1 dependency is disclosed accurately and neutrally. cautionVi explains that on a solo-host Mệnh the recorded readings of the clause's scope agree, while with another main star they differ. It labels this a page presentation rule, not the book's words, and does not choose a scope winner. detailVi states that the source does not say whether the opening covers co-hosted cases. This is consistent with MDC-D8A/1 §1 and §3.",
+          "locator": "publicContent.cautionVi; publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The notice covers only the J2:312 paragraph and the J2:313 line. It does not mention the seat rows (for example J2:315 甲庚生人主困 at Mão/Dậu, a seat where Thiên Tướng is solo) or the verses (J2:323 羊陀火鈴更為兇; J2:326 孤刑克害六親無...). These are separate, separately conditioned statements, not continuations of the opening, and the notice does not claim completeness ('Cùng đoạn'). Noted for completeness only.",
+          "locator": "publicContent.relationNoticeVi; J2:314-330"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Every reading is framed as what Toàn Thư records. cautionVi says 'y lộc đầy đủ' is traditional imagery, not a certain prediction about money or life. The adverse 不善終 is reported as the source's words with no mortality prediction about the reader (Rule G). There is no scientific or diagnostic claim and no internal id, vocabulary or editor-directed text in the public fields.",
+          "locator": "publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution (Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, Thiên Tướng section, opening prose) matches J2:311-312. sourceDisclosureVi states that the transcription has not been checked against the original woodblock edition. Source authentication and rights stay UNRESOLVED in the definition and are not claimed here. No documented no-reproduction constraint applies; only the single clause is quoted. The cited line hashes for J2:311, 312 and 313 were recomputed and match.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations J2-311..313"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The main reading (J2:312 為人相貌敦厚持重，清白好酒食，衣祿豐足) is faithful and correctly favourable. It is correctly conditioned on Thiên Tướng in Mệnh as the only main star, under the declared owner decision MDC-D8A/1#D8A-SOLO. The SCOPE-1 dependency is disclosed neutrally in conditionVi, cautionVi and sourceExplanationVi, and the J2:312 continuations, including the adverse 傷刑不善終, are disclosed at full strength. One defect blocks approval. relationNoticeVi renders the adjacent J2:313 clause 僧道屯吉 as 'người tu hành gặp cũng tốt': it drops 屯, adds 'cũng', and presents as plainly favourable a clause that the frozen research records as MIXED with an open reading (M3:menh:thien_tuong:05b). That is a fidelity, polarity, translation and silent-dispute defect (MEDIUM in four dimensions). Suggested remedy, not applied: disclose the literal wording and state that its reading is unclear, without choosing favourable or unfavourable. Source authentication and rights remain UNRESOLVED; this review authenticates nothing and clears no rights.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. Only files inside the review directory were read. Their sha256 values were recomputed and match MANIFEST.txt: bundle.json c26b3c43f26eb6d378f9576b2ea1e92bff5a5c31ad8215d8d43a221a4f7f447e; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278; refs/...derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (LF line hashes for 311, 312, 313 also match the citations); refs/...SOURCE_EVIDENCE.md 68bb33af43689c250127ac93773dd5bdc02a62d80e6421652829346782bea313; refs/...wave1b-units.json 63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b; refs/docs__planning__M3_DECISION_CONTRACT_D8A.md 621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29; refs/docs__planning__adoption__M3-D8A.adoption.json b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624. API request ids are not visible to this session."
+}

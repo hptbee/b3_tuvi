@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+  "reviewedDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:32:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The quoted clause matches J2:219 exactly (六丙生人命坐子午卯酉，橫發橫破不耐久) and every line hash of the cited spans (J2:218, 219, 220-225, 226-232, 312, 314, 367, 370) was recomputed and matches. Each item in relationNoticeVi was checked against the Chinese text of the Liêm Trinh prose, seat table and male/female verses, the Thiên Tướng prose and seat row, and the Phá Quân prose and Mão/Dậu seat row; none is invented, and quotation is limited to the clause and one short verse phrase.",
+          "locator": "publicContent.paragraphs[0]; relationNoticeVi; J2:218-232, 312, 314, 367, 370"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The encoded condition (Liêm Trinh in Mệnh, Mệnh branch Tý/Ngọ/Mão/Dậu, birth stem Bính, no exclusion) is exactly what the clause states, with no invented sex, brightness or Tứ Hóa predicate. At Tý/Ngọ the declared successor relation (15b, Thiên Tướng in the same palace, LIVE_PEER, UNRESOLVED) makes the result undetermined, and the gateway serves only convention-free APPLIES, so the record is served only at Mão/Dậu. At Mão/Dậu no clause of the Liêm Trinh section overrides it: the seat row (乙辛癸生人吉) names other stems, and the Phá Quân row J2:370 (甲庚丙生人不耐久) agrees and is disclosed as such.",
+          "locator": "definition.condition; lineage.relationSuccessors[W2B-S1-002]; gateway contract"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi calls the Tý/Ngọ outcome “còn tranh chấp” (contested), while the encoded relation status is UNRESOLVED (scope not yet settled). Both outcomes mean the reading is not shown, so a reader is not misled about when it is served, but “chưa xác định được” would match the encoding more closely.",
+          "locator": "publicContent.conditionVi, sentence 4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both halves (hoạnh phát / hoạnh phá bất nại cửu) are kept at full strength, and the mixed grading is labelled as B3's, not the book's. The adverse disclosures (狗悻狼心, 主殘疾, 縱有財官也不美, 腰足災殘難脫厄, 更加惡殺命該終, 定主刑夫並克子, 只好偏房娼婢容) are given without softening; the favourable ones are not inflated.",
+          "locator": "paragraphs[0]; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi uses system-flavoured, slightly opaque wording: “đi kèm một quan hệ đã ghi trong dữ liệu được ghim theo bản phát hành” and “(phần liên quan)”, “lời đối chiếu chưa rõ phạm vi”. It contains no ids or editor-directed text and the meaning is recoverable, but plainer wording (for example “B3 ghi nhận một lời khác trong cùng mục…”) would read more naturally for a public user.",
+          "locator": "publicContent.conditionVi, sentence 3"
+        },
+        {
+          "severity": "LOW",
+          "text": "Minor paraphrase choices: 為官清顯 is rendered “quan thanh liêm” (closer: thanh hiển, clean and eminent); 眉毛中大克骨亦露 is compressed to “lông mày rậm, xương lộ”; the clause is paraphrased as “phát bất ngờ … phá bất ngờ” in the paragraph and “phát nhanh, phá nhanh” in the notice. None changes polarity or condition.",
+          "locator": "relationNoticeVi; paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The open scope of 此星最喜天相同宮能化其惡 and 天相又能化廉貞之惡 is shown neutrally, including the reading that it may only concern the monastic clause just before it; it is not resolved in either direction. The ambiguity of 閑宮 and the apparent tension between the temperament prose and the first male verse are left open and attributed to B3's reading.",
+          "locator": "relationNoticeVi, sentences 1-3 and the general-statements passage"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Liêm Trinh section's limit verses (廉貞入限吉兇訣, J2:233-235, including 大小二限遇廉貞…破軍貪殺赴幽冥) are not mentioned. They concern đại/tiểu hạn timing rather than the natal Mệnh reading, so they do not bear on this natal record as served, but a brief mention that the section also has limit verses read separately would make the inventory complete.",
+          "locator": "J2:233-235; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "From the co-host Phá Quân section, only the table row J2:370 and the prose clause naming Liêm Trinh (遇廉貞羊陀火鈴於陷宮，爭鬥疾病) are disclosed. Other Phá Quân clauses that can apply on served Mão/Dậu charts are not, e.g. 陷地加殺則殘疾下賤淫欲 (J2:368), 與文曲同度一生貧士 (J2:367), and the male verse 破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭 (J2:379, which names Liêm Trinh, applying when the Thân palace coincides with Mệnh). These belong to Phá Quân's own section and readings, the notice does not claim completeness for Phá Quân, and the Liêm Trinh section itself is disclosed in full, so this is noted as a gap rather than a Rule E defect.",
+          "locator": "relationNoticeVi, Mão/Dậu passage; J2:367, 368, 379"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi states that the book does not say what rises and falls, how much or when, and that the reading is traditional and not a prediction about the reader. Severe health/longevity items (tàn tật, mệnh tới lúc tận) are given as what the book writes, not as a diagnosis or certain prediction. No scientific claim is made.",
+          "locator": "publicContent.cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro electronic transcription, juan 2, Liêm Trinh opening prose is correct. sourceDisclosureVi says the transcription has not been checked against an original woodblock edition; no authentication or rights clearance is claimed, and both statuses remain UNRESOLVED in the definition. No reviewer identity or rights data appears in public fields.",
+          "locator": "publicContent.attributionVi; sourceDisclosureVi; definition.sourceAuthentication/rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record serves the J2:219 clause 六丙生人命坐子午卯酉，橫發橫破不耐久 for Liêm Trinh in Mệnh with Bính birth stem. The encoded condition keeps exactly the source's three conditions and invents none. Through the declared UNRESOLVED live-peer relation with the Thiên Tướng mitigation clause, the record is withheld at Tý/Ngọ and served only at Mão/Dậu. There, the Phá Quân row (甲庚丙生人不耐久) agrees and is disclosed. The relation notice covers the whole Liêm Trinh natal section at full strength: the temperament prose, the favourable and adverse conditional clauses, the seat table and both male and female verses, with severe items (殘疾, 命該終, 刑夫克子, 偏房娼婢) not softened. The open Thiên Tướng scope is shown neutrally. Polarity is mixed and labelled as B3's grading. The caution rules out a personal prediction. Only LOW findings remain: system-flavoured wording in conditionVi; “còn tranh chấp” used for an UNRESOLVED status; minor paraphrase choices; the limit verses (J2:233-235) are not mentioned; and the Phá Quân disclosure is partial (J2:367 Văn Khúc clause, J2:368, J2:379). Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context for this record. It read only files in the review directory: bundle.json (sha256 a8c8e7eed814f80f58a1a1ba262bc3584722b0a3fb4cd50d7b37e2ad8ae7368f), MANIFEST.txt, and refs/ derived-juan2.txt (b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7), INTERPRETATION_EDITORIAL_POLICY.md (cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624), SOURCE_EVIDENCE.md (25b44f3e3e91ccbb9d2ee076e7d8432a06af5ca07769ed2df5843cc328796b5f), wave2b-units.json (93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230) and INTERPRETATION_F_PUBLIC_GATEWAY.md (ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278). All sha256 values were recomputed and match MANIFEST.txt, and the cited J2 line-span hashes were also recomputed and match. API request ids are not visible in this session."
+}

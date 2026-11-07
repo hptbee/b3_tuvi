@@ -1,15 +1,15 @@
 {
   "schema": "b3.supporting-current-completion/1",
-  "mainBaseline": "bff78e83cb9da90c0b76bb86b53d9f57a76ad691",
+  "mainBaseline": "2d34343d8bc2f4cb7954f8009634609961495bda",
   "historicalInventoryBaseline": "a21bd621",
   "notice": "Engineering/source inventory only. No registered editorial review, historical source authentication, rights clearance or publication is inferred. Old task reservations superseded by the current completion assignment.",
   "totals": {
     "catalog": 79,
-    "canonicalMain": 39,
-    "canonicalBranch": 45,
-    "newlyRegistered": 6,
+    "canonicalMain": 45,
+    "canonicalBranch": 49,
+    "newlyRegistered": 4,
     "released": 0,
-    "unregistered": 34
+    "unregistered": 30
   },
   "rows": [
     {
@@ -340,7 +340,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -356,7 +356,7 @@
           "pointer": "/records/0"
         }
       ],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/420"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "thieu_duong",
@@ -456,7 +456,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -472,7 +472,7 @@
           "pointer": "/records/2"
         }
       ],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/420"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "quan_phu_f9",
@@ -496,7 +496,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -512,7 +512,7 @@
           "pointer": "/records/1"
         }
       ],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/420"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "tu_phu",
@@ -981,7 +981,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -992,7 +992,7 @@
         "contentDigest": "b382cd7ac2a630b57c7b1ec54d1c6c32ecfb2c05fbeb3bfd87856b9bbe4d1b08"
       },
       "historicalInventoryReferences": [],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/422"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "tau_thu",
@@ -1875,7 +1875,7 @@
     {
       "starId": "long_tri",
       "nameVi": "Long Trì",
-      "source": "SOURCE_LIMITED",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -1893,13 +1893,17 @@
           }
         ]
       },
-      "l1Authored": "NO_SUPPORTED_INDIVIDUAL_L1",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Shared pair/group general scope; no individually named general core established. Giải Thần’s individual tail cannot be transferred to Thiên/Địa Giải. Preserve natal/annual Đức distinction.",
-      "evidence": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.long_tri",
+        "sourceRevision": "61a2d6aded78ed92fe5cbead0fb720d5936c9cbb5f75b16b4191e80c27c0224f",
+        "contentDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
@@ -1911,7 +1915,7 @@
     {
       "starId": "phuong_cac",
       "nameVi": "Phượng Các",
-      "source": "SOURCE_LIMITED",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -1929,13 +1933,17 @@
           }
         ]
       },
-      "l1Authored": "NO_SUPPORTED_INDIVIDUAL_L1",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Shared pair/group general scope; no individually named general core established. Giải Thần’s individual tail cannot be transferred to Thiên/Địa Giải. Preserve natal/annual Đức distinction.",
-      "evidence": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.phuong_cac",
+        "sourceRevision": "84a78e1bdc2bb32e188e974f5500666c7103ef077954a321d1c03cbe5e68b12f",
+        "contentDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/engineering/release-preparation/supporting-cohort-c-1/blocked.authored.json",
@@ -2220,7 +2228,7 @@
     {
       "starId": "thien_quan",
       "nameVi": "Thiên Quan",
-      "source": "SOURCE_LIMITED",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -2236,13 +2244,17 @@
           }
         ]
       },
-      "l1Authored": "NO_SUPPORTED_INDIVIDUAL_L1",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Individual general-meaning attribution remains unresolved in shared T1 sections3.34/3.35/3.46. Placement/header/element evidence alone does not allocate meaning. Thiên Quý also retains its placement ambiguity.",
-      "evidence": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.thien_quan",
+        "sourceRevision": "bfced811258c0a75122e707acaa88c16be301cdf3e08fe2ee5d0b76fa85e86e9",
+        "contentDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
@@ -2254,7 +2266,7 @@
     {
       "starId": "thien_phuc",
       "nameVi": "Thiên Phúc",
-      "source": "SOURCE_LIMITED",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -2270,13 +2282,17 @@
           }
         ]
       },
-      "l1Authored": "NO_SUPPORTED_INDIVIDUAL_L1",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Individual general-meaning attribution remains unresolved in shared T1 sections3.34/3.35/3.46. Placement/header/element evidence alone does not allocate meaning. Thiên Quý also retains its placement ambiguity.",
-      "evidence": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.thien_phuc",
+        "sourceRevision": "48ad2f341f5f72e8fdccd78840abac4c04d797955dd38e7034e5596874666dd2",
+        "contentDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/engineering/release-preparation/supporting-ten-star-scope/source-audit.json",
@@ -2425,7 +2441,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -2436,7 +2452,7 @@
         "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d"
       },
       "historicalInventoryReferences": [],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/422"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "thien_su",
@@ -2534,7 +2550,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -2545,7 +2561,7 @@
         "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024"
       },
       "historicalInventoryReferences": [],
-      "pr": "https://github.com/hptbee/b3_tuvi/pull/422"
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "dia_giai",
