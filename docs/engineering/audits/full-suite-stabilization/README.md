@@ -186,9 +186,70 @@ releases. No `.git`, `backend/private`, deployment or authorization bypass.
 
 
 Final reconciliation includes #420's three additional canonical supporting
-successors, all WITHHELD. The current backend registry has **327 distinct test
-files** (the original 326 plus its new completion regression). The next complete
+successors, all WITHHELD. That reconciliation had **327 registered test files** (the original 326 plus
+its new completion regression). The exhaustive audit below repairs two further
+existing files omitted from that registry. The next complete
 acceptance run starts from scratch on this accepted main; no interrupted-file
 results are replayed. Image/HTTP results above remain scoped to their explicitly
 identified earlier image. The new supporting registrations will receive a fresh
 image build and metadata/privacy check without modifying their source or policy.
+
+
+## Exhaustive inventory repair and execution scope
+
+The release-ledger/review-tool regressions pass **83/83** on Node 22. The
+separate inventory/EOL/execution-evidence group initially passed 33/34: its
+exhaustive filesystem comparison found two existing V3 tests missing from the
+canonical runner, `v3PrePublicationCorrection.test.mjs` and
+`v3DomainServed.integration.test.mjs`. Both are now registered, with no exemptions
+or assertion changes. The corrected group passes **34/34**. Current inventory:
+**261 unit + 68 integration = 329 unique files**.
+
+The expensive original run remains fixed at `fbd02701` with its actual 327-file
+registry. Both omitted files were executed separately through the existing
+`runPool` and execution-evidence API on the same Node 22/application/test bytes:
+**6/6 correction tests + 7/7 domain-serving tests PASS, zero skipped**. Their
+standard report is complete with exit zero; source hashes are recorded. Their
+V8 coverage was flushed into the main run's coverage directory before its c8
+report stage. No prior interrupted result was replayed or relabeled.
+
+Final verification must validate each report against its actual registry and
+require their disjoint union to equal all 329 current files, unchanged
+application/test bytes, both real command exits zero, and the original coverage
+floors. This is **327 + 2 explicit batches**, never a claim that one 329-file
+command ran. The 327-file report is not accepted as a 329-file report, and the
+existing evidence validator/classifier is unchanged. Full frontend coverage
+waits for both batches. Main-batch completion and final floors remain pending.
+
+## Additional completed production and performance checks
+
+- Current backend image:
+  `sha256:13f3550c9e3c6d0f9ce20a52642af7178788cb6c96d7587c1e82263ad2f203d8`.
+  Actual 43/51 declarations, 39 authorizations, 0/42 supporting releases;
+  nine supporting identities stay WITHHELD under query flags; real Vũ Khúc
+  HTTP/privacy checks and **95/95 smoke checks PASS**. No Git or private backend.
+- Frontend image:
+  `sha256:fb7a032ade3913560dac3262278fe8795f1fe88a4ba1ccf60a142f7161f9ff3f`.
+  The unchanged frontend Dockerfile used a temporary Node 22 build base carrying
+  the environment's public proxy CA with normal TLS verification. Neither that
+  CA nor backend files enter its nginx runtime stage. Actual frontend/backend
+  proxy smoke **104/104 PASS**, including SPA fallback, API origin, headers and
+  sentinel log privacy. Local containers/networks were cleaned up; no deployment.
+- Frontend Node 22 lint and production build PASS. An initial prefix-only asset
+  probe matched legitimate rejection regexes containing `P2:`/`P2M3:`; it was
+  overbroad. Selected complete private identifiers, source passages, packet names
+  and the internal panel heading are absent. The client validators were retained.
+- Separate #417 fixture optimization retains all **11 tests/zero skips**, one
+  default-factory positive/negative integration case, and every existing
+  assertion. Actual executor construction drops **9→2**. Reported instrumented
+  Node test duration is **565,048.7→172,044.5 ms**; candidate whole-process time
+  is 246 s including setup/coverage flush. Baseline process time awaits the
+  canonical report. This is a component measurement with different concurrent
+  workloads, not a whole-suite percentage claim.
+- Standard c8 JSON comparison verifies identical application bytes and covered
+  locations/branch-arm booleans for **243 files, 33,605 statement regions,
+  1,012 function regions and 4,065 branch regions**. No source coverage is lost
+  by that fixture change. Its real-executor factory asserts exact root and null
+  capability; no production cache or authority bypass was added. Independent
+  re-review found no HIGH/MEDIUM issue. The fixed main run retains the original
+  fixture, while the optimized version was tested separately in #417.
