@@ -159,3 +159,17 @@ test('V3 Docker context admits only exact canonical data and two runtime builder
 test('backend checks the canonical V3 release artifact', () => {
     assert.match(jobBody('backend'), /node scripts\/buildV3Release\.mjs --check/);
 });
+
+test('domain-backed backend and frontend tests retain the accepted Git base and real ancestry', () => {
+    for (const name of ['backend', 'frontend']) assert.match(jobBody(name), /uses: actions\/checkout@v4\n\s+with:\n\s+fetch-depth: 0\n/, name);
+    assert.doesNotMatch(text, /V3_DOMAIN_AUTHORITY_BASE:.*github\.(sha|head_ref)/, 'a PR cannot choose itself as the authority base');
+});
+
+test('image contract allows only the three exact runtime domain files under planning', () => {
+    const images = jobBody('images');
+    const required = ['adoption/DR-B19D19-LAYER.final-disposition.md', 'adoption/M3-D8A.adoption.json', 'M3_DECISION_CONTRACT_D8A.md'];
+    for (const file of required) assert.ok(images.includes(`test -f /app/docs/planning/${file}`), file);
+    assert.ok(images.includes('test "$(find /app/docs/planning -type f | wc -l)" -eq 3'), 'extra planning content is rejected');
+    for (const path of ['/app/backend/test', '/app/scripts', '/app/frontend', '/app/.git', '/app/.b3', '/app/backend/.env']) assert.ok(images.includes(path), path);
+    assert.ok(images.includes('app code is writable by the runtime user'));
+});

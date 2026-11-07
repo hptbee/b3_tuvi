@@ -1,6 +1,7 @@
 // Compatibility and zero-publication tests C01-C07 of the inert attestation validator
 // (docs/engineering/M1_ATTESTATION_IMPLEMENTATION_SPEC.md section 9). Run: node --test scripts/release/validate-attestation-compat.test.mjs
 // They prove the validator cannot change any release outcome while revision 3.1 is unadopted. Everything is SYNTHETIC.
+import { SUPPORTING_ADDITION_FILES } from '../../backend/src/knowledge/stars/supportingRegistrations.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -140,7 +141,7 @@ test('C05 the checker cannot see attestations', (t) => {
 function releaseCopy(t) {
     const { tmp, put } = fixtureTree(t);
     const read = (relPath) => lf(fs.readFileSync(path.join(ROOT, relPath), 'utf8'));
-    for (const relPath of new Set([...Object.values(PATHS), ...Object.values(SUPPORTING_PATHS)])) put(relPath, read(relPath));
+    for (const relPath of new Set([...Object.values(PATHS), ...Object.values(SUPPORTING_PATHS), ...SUPPORTING_ADDITION_FILES])) put(relPath, read(relPath));
     for (const relPath of [PATHS.packet, SUPPORTING_PATHS.packet]) {
         for (const def of Object.values(JSON.parse(read(relPath)).sourceFiles ?? {})) if (def?.path && fs.existsSync(path.join(ROOT, def.path))) put(def.path, read(def.path));
     }

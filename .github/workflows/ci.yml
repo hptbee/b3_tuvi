@@ -126,7 +126,10 @@ jobs:
       run:
         working-directory: backend
     steps:
+      # Domain-backed runtime tests need the pinned accepted base and its real ancestry.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -159,7 +162,10 @@ jobs:
       run:
         working-directory: frontend
     steps:
+      # Domain-backed runtime tests need the pinned accepted base and its real ancestry.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -222,13 +228,18 @@ jobs:
           docker run --rm --entrypoint sh "$be" -c '
             set -eu
             test "$(id -u)" != 0
-            for p in /app/backend/test /app/scripts /app/frontend /app/.git /app/.b3 /app/backend/.env /app/docs/planning; do
+            for p in /app/backend/test /app/scripts /app/frontend /app/.git /app/.b3 /app/backend/.env; do
               if [ -e "$p" ]; then echo "unexpected in image: $p"; exit 1; fi
             done
             if [ -e /app/backend/node_modules/c8 ] || [ -e /app/backend/node_modules/nodemon ]; then echo "dev dependency in image"; exit 1; fi
             test -f /app/docs/knowledge/sources.json
             test -d /app/docs/knowledge/research/fortune/modern-decadal
             if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
+            # Only the three exact runtime domain-decision inputs are admitted; other planning material stays out.
+            test -f /app/docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md
+            test -f /app/docs/planning/adoption/M3-D8A.adoption.json
+            test -f /app/docs/planning/M3_DECISION_CONTRACT_D8A.md
+            test "$(find /app/docs/planning -type f | wc -l)" -eq 3
             test -f /app/backend/src/knowledge/stars/star-release.v2.json
             test -f /app/backend/scripts/buildStarRelease.mjs
             test -f /app/backend/scripts/buildV3Release.mjs

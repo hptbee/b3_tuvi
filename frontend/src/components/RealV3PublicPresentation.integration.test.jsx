@@ -14,8 +14,13 @@ beforeAll(async()=>{
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it('synthetic cohort is rendered from real selected star with full adverse conditions/source, separately from the committed release',async()=>{
- expect(host.realReleased).toBe(committedReleasedCount);// The fixture's `now` predates the D-8a adoption, so its four declared records are not authorized, and 04a is held by the rights-wording gate.
- expect(host.fixtureReleased).toBe(committedTotalCount-5);const calls=[];
+ expect(host.realReleased).toBe(committedReleasedCount);
+ // This fixture predates D-8a: all eleven explicitly declared records remain unauthorized, plus the rights-blocked Đồng04a.
+ const preAdoptionUnits=['M3:menh:tham_lang:05a','M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:that_sat:19',
+  'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02',
+  'M3:menh:cu_mon:08d','M3:menh:thien_tuong:02','M3:menh:thai_am:02'];
+ expect(host.declaredUnitIds).toEqual(preAdoptionUnits);
+ expect(host.fixtureReleased).toBe(committedTotalCount-preAdoptionUnits.length-1);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));
