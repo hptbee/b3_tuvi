@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM",
+  "reviewedDigest": "05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:46:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:647 天同同白手成家 accurately as 'đồng cung Thiên Đồng thì bạch thủ thành gia, tay trắng dựng nên gia nghiệp'; only a short clause is quoted. The exclusion paraphrase of 加羊陀火鈴空劫破財多端 (J2:647) is faithful."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is exactly Cự Môn plus Thiên Đồng co-located in Tài Bạch; the Sửu/Mùi note is correct for this pair. 九流人吉 is correctly treated as a non-chart fact and not encoded as a gate. No age, sex, brightness or Tứ Hóa condition is invented."},
+        {"severity": "LOW", "text": "The Văn Xương arm (J2:653) excludes on Văn Xương hãm alone, whereas the source's adverse clause also requires Đà/Hỏa/Linh/Không; this is broader but fail-closed (the brightness leaf is UNRESOLVED) and the exclusion text discloses it correctly, so it does not over-serve the favourable reading."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Favourable polarity kept at source strength; the adverse malefic clause is disclosed with its strength (hao tán tiền của nhiều đường), and the caution states that the reading does not cancel unfavourable readings."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is natural and correctly toned; classical terms (bạch thủ thành gia, cửu lưu, gia kỵ, hao kỵ, sát tinh) are kept and glossed."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Open items are disclosed neutrally: unapproved brightness table, undefined 家忌/耗忌 readings, and the opposite-palace malefic convention (B3-ADJ-v1-016). The Thiên Đồng entry's separate reading of the pair is acknowledged without quoting it or netting it."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "No scientific claim or certain prediction; the caution states it is a classical favourable reading, not a guarantee of actual wealth."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Toàn Thư, iztro transcription juan 2, Tài Bạch, Cự Môn line matches J2:647. Source authentication and rights remain UNRESOLVED and are not claimed; the unverified-source disclosure is present."}
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders the Cự Môn Tài Bạch pair clause 天同同白手成家 with the exact co-host condition, preserves the adverse malefic tail and fail-closed supporting-star exclusions with honest disclosure of unresolved operands, keeps the Thiên Đồng entry's reading separate, and makes no unsupported claim. One LOW note: the Văn Xương exclusion is broader than the source clause but fail-closed and disclosed.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

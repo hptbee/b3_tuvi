@@ -37,7 +37,17 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhdF9zYXQ6dGhpZW5fZGk6NQ': 'd708352c83f481145c62b9ee1a6b403e2852ebc3d5333da2f48699f1ef76707e',
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b',
     // Thien Phu / Tai Bach 1: REVISIONS-9 successor of the rejected c96b5559 digest, approved by a fresh review.
-    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE': '348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409'
+    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE': '348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409',
+    // Tài Bạch batch 2 (solo openings): Tử Vi :2 (REVISIONS-10 successor), Thiên Cơ :1, Thiên Đồng :1, Cự Môn :1.
+    'v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg': '19441fa07f56ab981e08db8d29d86e1a5d76c1b677fb2bab42d81d9e0b548510',
+    'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ': '487c4b3b13c6c22e4ad6200bb70696d3a424b46ee754c204fbba06f682a66b96',
+    'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox': 'c0d7c43edca7bf49afe6d1979a240fa081396ba958c87165e28e265cfc5f7713',
+    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE': '3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3',
+    // Tài Bạch batch 4 (B3) (Cự Môn pairs): Thiên Cơ :2, Cự Môn :2, Thiên Đồng :2, Cự Môn :3.
+    'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6Mg': 'bd339bc44dcfc85506776b2b797cb5bf9afa38fb66d9d9ebcc259a31219229ab',
+    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI': '87e1e5eb10e2d83192b5b64a6ef950149ffe0a901deb4a1d919c315e784847ec',
+    'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDoy': 'a698f0b3eabf82e376e205785a62e11b8bf19203ce91354024a8ba893ed1a69a',
+    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.

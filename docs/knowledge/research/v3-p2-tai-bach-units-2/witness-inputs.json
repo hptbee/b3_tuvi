@@ -1,0 +1,990 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:tu_vi:tai_bach:2#positive",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 28,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "tuong_quan",
+          "dia_giai",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "thien_y",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tài Bạch at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#excluded_malefic",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "van_xuong",
+          "phong_cao",
+          "thien_tho",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Tài Bạch: EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#opposite_only_malefic",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 8,
+        "day": 22,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thien_tho",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "van_xuong",
+          "phong_cao",
+          "thai_tue",
+          "hoa_tinh",
+          "linh_tinh"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#supporting_arm",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 25,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "huu_bat",
+          "bat_toa",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "van_khuc",
+          "thien_giai",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Tài Bạch: the CO-1 arm (家忌 / 耗忌, open readings) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#wrong_host",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#wrong_cohost",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:tu_vi:tai_bach:2#open_cohost_tham_lang",
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "role": "open_cohost_tham_lang",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 22,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "tu_vi",
+          "tham_lang",
+          "thien_y",
+          "thai_phu",
+          "phi_liem",
+          "tang_mon",
+          "thien_dieu",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "thien_quan",
+          "bach_ho"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#positive",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 4,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "tuong_quan",
+          "bat_toa",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "ta_phu",
+          "thai_phu",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tài Bạch at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#excluded_malefic",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "dia_kiep",
+          "thien_khoc"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Tài Bạch: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#opposite_only_malefic",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 16,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "hi_than",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "luc_si",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "bach_ho",
+          "dia_kiep",
+          "thien_khoc"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#supporting_arm",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "tam_thai",
+          "duong_phu",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thai_am",
+          "thien_ma",
+          "da_la",
+          "quan_phu_1ee7",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Tài Bạch: the CO-1 arm (家忌 / 耗忌, open readings) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#wrong_host",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_co:tai_bach:1#wrong_cohost",
+      "unitId": "P2:thien_co:tai_bach:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_quy",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#positive",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_hinh",
+          "dau_quan",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "van_khuc",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tài Bạch at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#excluded_malefic",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Tài Bạch: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#opposite_only_malefic",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 16,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_dong",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thien_y",
+          "thai_phu",
+          "thien_dieu",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thai_am",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "dia_giai",
+          "thien_duc",
+          "hoa_khoa",
+          "kinh_duong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#supporting_arm",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "tau_thu",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_ma",
+          "hoa_khoa",
+          "da_la",
+          "quan_phu_1ee7",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Tài Bạch: the CO-1 arm (家忌 / 耗忌, open readings) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#wrong_host",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "hoa_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#wrong_cohost",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "hoa_khoa",
+          "hoa_tinh",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "phuc_duc",
+          "thien_viet",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:thien_dong:tai_bach:1#open_cohost_thai_am",
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "role": "open_cohost_thai_am",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "tuong_quan",
+          "thien_quy",
+          "hoa_khoa",
+          "thai_tue",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "ta_phu",
+          "thai_phu",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#positive",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 28,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "dau_quan",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "van_khuc",
+          "thien_quy",
+          "van_tinh",
+          "thien_tho",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "truc_phu",
+          "thien_hinh"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tài Bạch at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#excluded_malefic",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_quy",
+          "hoa_tinh",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Tài Bạch: EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#opposite_only_malefic",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "cu_mon",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_co",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#supporting_arm",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_quy",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Tài Bạch: the CO-1 arm (家忌 / 耗忌, open readings) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#wrong_host",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:tai_bach:1#wrong_cohost",
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_quy",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tài Bạch with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "tai_bach#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": null,
+      "why": "Tài Bạch holds no main star (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

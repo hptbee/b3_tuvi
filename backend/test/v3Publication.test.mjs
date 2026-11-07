@@ -104,6 +104,12 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  for(const ref of JSON.parse(read(quanLocCohort)).sources)put(ref.path,read(ref.path));
  // Its r2 successor cohort (P2:that_sat:quan_loc:2) and every cited source are mandatory derivation inputs as well.
  for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
+ // Tài Bạch batch 4 (B3) (Cự Môn pairs): Thiên Cơ :2, Cự Môn :2, Thiên Đồng :2, Cự Môn :3.: its pinned cohort file and every cited source.
+ const tb4Cohort='docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json';put(tb4Cohort,read(tb4Cohort));
+ for(const ref of JSON.parse(read(tb4Cohort)).sources)put(ref.path,read(ref.path));
+ // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.
+ const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
+ for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
  const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);

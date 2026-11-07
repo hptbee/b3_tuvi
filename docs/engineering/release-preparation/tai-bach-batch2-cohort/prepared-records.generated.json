@@ -1,0 +1,66 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 23,
+    "totalCells": 168,
+    "registeredRecords": 51,
+    "releasedRecords": 43,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:tu_vi:tai_bach:2",
+      "token": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg",
+      "contentDigest": "f346e985b8ce847e2bb801cc8f831638637007ee6e8493f73ba441af304e0d6e",
+      "sourceRevision": "e1ef02dd1fe4cbde04ef37a05d4735765f8d81fb6a3e8a0140087da22705a592",
+      "editorialVersion": "3a67705feb683ed2ee123149ddc300e0a9dac9dec58f3bac77c723f856953c0c",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thien_co:tai_bach:1",
+      "token": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ",
+      "contentDigest": "487c4b3b13c6c22e4ad6200bb70696d3a424b46ee754c204fbba06f682a66b96",
+      "sourceRevision": "fbfec9f62d06c481d8d28419419944caa167113f5d7cf731a09b51f2f2c08995",
+      "editorialVersion": "02372f9be66fd2136fe315d9a8b304b96d20a45515b7c28a4ec059a045463dda",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thien_dong:tai_bach:1",
+      "token": "v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox",
+      "contentDigest": "c0d7c43edca7bf49afe6d1979a240fa081396ba958c87165e28e265cfc5f7713",
+      "sourceRevision": "a36f7aa581b6eac6ddab96ac4d997ca4055059b57553cc331a28524959a70b5c",
+      "editorialVersion": "04983b4a00b84bdc4c59747da9f35c013efed2ea33274ab53b6c365e9ef81cbb",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:cu_mon:tai_bach:1",
+      "token": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+      "contentDigest": "3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3",
+      "sourceRevision": "e7d2033771df84854369cd06ecf5f8d5781de97813df7d47c76456a2377cf0ec",
+      "editorialVersion": "324cb03c68e9bc610934f552fb80f9323dcceaca0e73fdf3f456fe10c7423feb",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

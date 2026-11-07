@@ -14,7 +14,7 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
 import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
@@ -76,7 +76,7 @@ function waveRegistry(root){
  */
 function taiBachRegistry(root){
  const loaded=loadP2TaiBach(root),cells=new Map();
- for(const id of TAI_BACH_BATCH1_UNIT_IDS){
+ for(const id of TAI_BACH_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
@@ -125,7 +125,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
-  if(TAI_BACH_BATCH1_UNIT_IDS.includes(unitId)){
+  if(TAI_BACH_UNIT_IDS.includes(unitId)){
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;

@@ -119,8 +119,6 @@ const otherCases=[
  ['Thái Âm two readings',birth(27,1,1969,4,1),['05a','05b'],false,'released','thai_am'],
  ['Thái Âm contested',birth(13,4,1988,0,1),[],false,'not_evaluable','thai_am'],
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),[],false,'no_applicable','thai_am'],
- ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
- ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
  ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
@@ -158,16 +156,33 @@ const palaceCases=[
  ['Thiên Lương + Thiên Cơ at Nô Bộc',birth(5,4,1980,8,1),['P2:thien_luong:no_boc:2'],false,'released','thien_luong','no_boc'],
  ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc'],
  ['Thất Sát + Tử Vi at Thiên Di',birth(1,6,1960,14,1),['P2:that_sat:thien_di:5'],false,'released','that_sat','thien_di'],
- ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],false,'released','tu_vi','tai_bach'],
+ // Undetermined since batch 2: the solo opening P2:tu_vi:tai_bach:2 does not apply here, but its SCOPE-1 ADD alternative would.
+ ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],true,'released','tu_vi','tai_bach'],
  ['Thiên Phủ + Tử Vi at Tài Bạch (REVISIONS-9 successor)',birth(7,1,1960,14,-1),['P2:thien_phu:tai_bach:1'],false,'released','thien_phu','tai_bach'],
+ // Tài Bạch batch 2 (solo openings; engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-2).
+ ['Tử Vi alone at Tài Bạch',birth(28,6,1960,6,1),['P2:tu_vi:tai_bach:2'],false,'released','tu_vi','tai_bach'],
+ ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:1'],false,'released','thien_co','tai_bach'],
+ ['Thiên Đồng alone at Tài Bạch',birth(10,4,1960,2,1),['P2:thien_dong:tai_bach:1'],false,'released','thien_dong','tai_bach'],
+ ['Cự Môn alone at Tài Bạch',birth(28,3,1960,14,1),['P2:cu_mon:tai_bach:1'],false,'released','cu_mon','tai_bach'],
+ // Tài Bạch batch 4 (engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-4); the solo opening of each host is undetermined (SCOPE-1 ADD).,
+ ['Thiên Cơ + Cự Môn at Tài Bạch',birth(16,4,1961,18,1),['P2:thien_co:tai_bach:2'],true,'released','thien_co','tai_bach'],
+ ['Cự Môn + Thiên Cơ at Tài Bạch',birth(16,4,1961,18,1),['P2:cu_mon:tai_bach:2'],true,'released','cu_mon','tai_bach'],
+ ['Thiên Đồng + Cự Môn at Tài Bạch',birth(25,4,1961,22,1),['P2:thien_dong:tai_bach:2'],true,'released','thien_dong','tai_bach'],
+ ['Cự Môn + Thiên Đồng at Tài Bạch',birth(25,4,1961,22,1),['P2:cu_mon:tai_bach:3'],true,'released','cu_mon','tai_bach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(36);expect(committedReleasedCount).toBe(36);
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual([]);
+ expect(artifact.candidates).toHaveLength(51);expect(committedReleasedCount).toBe(43);
+ expect(new Set(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId))).toEqual(new Set(['M3:menh:thien_dong:04a','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url'))));
 
+});
+it.each([['Hợi Canh',birth(23,2,2000,5,-1)],['male peer',birth(23,2,2000,5,1)]])('Thiên Đồng 04a %s: held by the rights-wording gate, so no Thiên Đồng reading is served',async(label,input)=>{
+ const response=await remote('/api/released-interpretations/v3/chart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input})});
+ expect(response.status).toBe(200);const batch=await response.json();
+ const thienDong=batch.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
+ expect(thienDong.some(r=>r.availability==='released')).toBe(false);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};

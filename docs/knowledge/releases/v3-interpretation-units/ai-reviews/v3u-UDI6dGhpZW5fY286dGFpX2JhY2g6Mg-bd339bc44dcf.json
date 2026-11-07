@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6Mg",
+  "reviewedDigest": "bd339bc44dcfc85506776b2b797cb5bf9afa38fb66d9d9ebcc259a31219229ab",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:46:51Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "J2-636 巨門同鬧中求取 is rendered as 'cầu tài, kiếm lợi giữa chốn náo nhiệt, nhiều tranh đua'; 鬧 primarily means noisy/bustling, and 'nhiều tranh đua' / 'tranh giành' (detailVi) is an interpretive gloss consistent with the unit gloss ('bustle and contention') rather than a literal reading. Acceptable, not an invention of polarity."},
+        {"severity": "INFO", "text": "Exclusion arms correctly cite J2-636 tail (一生有成有敗) and J2-647 co-host tail (破財多端); only the short clause is quoted, no lengthy copying."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition (Thiên Cơ in Tài Bạch, same palace with Cự Môn) matches the source; the Mão/Dậu note is correct for this pair and adds no condition. No age, sex, brightness or Tứ Hóa condition is invented, as detailVi states."},
+        {"severity": "INFO", "text": "Unresolved operands (Văn Xương brightness, 家忌, 耗忌, opposite-palace malefics under B3-ADJ-v1-016) fail closed and are disclosed in exclusionVi rather than guessed."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "MIXED valence is preserved: the reading is neither upgraded to wealth nor downgraded to poverty ('câu không nói giàu hay nghèo'), and the adverse tails (hữu thành hữu bại, phá tài đa đoan) are stated, not softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "exclusionVi numbers cases (1) and (2) but then lists Tả Phù, Hữu Bật, Lộc Tồn inside item (2) after a semicolon; slightly awkward enumeration, meaning remains clear."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "relationNoticeVi keeps the separate Cự Môn-entry clause (J2-647) distinct without netting or quoting an unreleased peer; the opposite-palace convention dependency and unapproved brightness table are acknowledged."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi disclaims career advice, guarantees and certain prediction; no scientific or personal certainty claim."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Toàn Thư iztro transcription juan 2, Tài Bạch, Thiên Cơ line is correct; sourceDisclosureVi states the transcription is not collated with the original print; authentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. The Thiên Cơ + Cự Môn Tài Bạch reading faithfully paraphrases J2-636 with MIXED polarity, exact co-host condition, fail-closed exclusions for the six malefics and the unresolved supporting-star clauses, correct attribution and disclosures. Two LOW notes only (interpretive 'tranh đua' gloss; awkward enumeration in exclusionVi).",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
