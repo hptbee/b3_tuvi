@@ -1,0 +1,2133 @@
+{
+  "schema": "b3.supporting-placement-coverage/1",
+  "baseline": "c52fb6cddd13001a6154a490a71c4c6a2421f6ce",
+  "hashConvention": "RAW frozen inputs; LF_TEXT policy reference only (see per-input mode)",
+  "summary": {
+    "identities": 79,
+    "archivedSourceComparisonIdentities": 68,
+    "writtenRuleOnlyIdentities": 11,
+    "indexedExecutableOracleScopeIdentities": 53,
+    "unresolvedQuyIdentities": 1,
+    "newFormulas": 0,
+    "newExpertGoldens": 0
+  },
+  "limits": [
+    "An archived comparison or current source-comparative test is finite evidence, not an authenticated complete chart or all-input proof.",
+    "Every historical comparison retains its original engine/profile epoch. Current adopted Lưu Hà default is recorded separately.",
+    "Oracle references are selected source-comparative checks, not an exhaustive test census. Empty currentOracleScopes does not mean no existing test. Tests listed are reproducible commands; this generated index does not claim execution in the current session.",
+    "Natal/year/hour rules grant no annual, palace-meaning, interaction, editorial or release authorization."
+  ],
+  "inputs": [
+    {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+      "sha256": "8d17c1a4fffe5738cc1ce23bcb73566cc60082446b5a983794f574061a61f5e7",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+      "sha256": "3b0c2e9b6337a0ad6af41e3c7d111a99d398c568a5b6a6b9c6962bc96f726e41",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+      "sha256": "db1198b4a141b307576a9c636d87021a58f7d59c9269e5acfa54777ba3732641",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-source-closure/q1-sources.json",
+      "sha256": "61672a5f4877e5a0021480668076faf9b515b995fafab5b36716f7d5676d6c5e",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-luu-ha-source-authority/contract.json",
+      "sha256": "0f5fcedfaa1e528900bddb8b5de9cd4b9494569caff40ccf7443cb05fa083716",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/knowledge/research/v3-luu-ha-source-authority/fixtures.json",
+      "sha256": "728421647fce08c74503e069e4437c71ce339d380d3c60379fa3d4806d527fe5",
+      "hashMode": "RAW"
+    },
+    {
+      "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+      "sha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+      "hashMode": "LF_TEXT"
+    },
+    {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-tue.txt",
+      "sha256": "8d5e51467807c061ac27120be801963ac1f6dafd39ab7f13f52f7374ea797db8",
+      "hashMode": "RAW"
+    }
+  ],
+  "rows": [
+    {
+      "starId": "kinh_duong",
+      "nameVi": "Kình Dương",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A3:60 sexagenary years x4 sampled births; Khôi/Việt is the explicitly selected modern Canh convention"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "da_la",
+      "nameVi": "Đà La",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A3:60 sexagenary years x4 sampled births; Khôi/Việt is the explicitly selected modern Canh convention"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "hoa_tinh",
+      "nameVi": "Hỏa Tinh",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_LITERAL",
+          "classification": "MATCH",
+          "count": 8,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/0"
+          },
+          "fixtureCount": 8
+        },
+        {
+          "profile": "MODERN_FORWARD_CANDIDATE",
+          "classification": "MATCH",
+          "count": 6,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/2"
+          },
+          "fixtureCount": 6
+        },
+        {
+          "profile": "MODERN_FORWARD_CANDIDATE",
+          "classification": "SCHOOL_VARIANT",
+          "count": 4,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/97"
+          },
+          "fixtureCount": 4
+        },
+        {
+          "profile": "T1_LITERAL",
+          "classification": "SCHOOL_VARIANT",
+          "count": 2,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/476"
+          },
+          "fixtureCount": 2
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "T1 literal and modern forward source profiles disagree on selected rows; sampled matches do not authenticate a universal direction.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "linh_tinh",
+      "nameVi": "Linh Tinh",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_LITERAL",
+          "classification": "MATCH",
+          "count": 10,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/1"
+          },
+          "fixtureCount": 10
+        },
+        {
+          "profile": "MODERN_FORWARD_CANDIDATE",
+          "classification": "MATCH",
+          "count": 5,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/3"
+          },
+          "fixtureCount": 5
+        },
+        {
+          "profile": "MODERN_FORWARD_CANDIDATE",
+          "classification": "SCHOOL_VARIANT",
+          "count": 5,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/288"
+          },
+          "fixtureCount": 5
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "T1 literal and modern forward source profiles disagree on selected rows; sampled matches do not authenticate a universal direction.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dia_khong",
+      "nameVi": "Địa Không",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        },
+        {
+          "file": "backend/test/supportingIdentityPlacement.test.mjs",
+          "scope": "Distinct year/hour Không identities; Canh Khôi/Việt source variant;12hours x30days Quý arithmetic controls, not adjudication"
+        }
+      ],
+      "currentOracleLimit": "Hour-based Địa Không is distinct from birth-year Thiên Không. Classical 天空 textual identity is not resolved by geometric agreement.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dia_kiep",
+      "nameVi": "Địa Kiếp",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_khong",
+      "nameVi": "Thiên Không",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/74"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingIdentityPlacement.test.mjs",
+          "scope": "Distinct year/hour Không identities; Canh Khôi/Việt source variant;12hours x30days Quý arithmetic controls, not adjudication"
+        }
+      ],
+      "currentOracleLimit": "Birth-year Thiên Không is distinct from hour-based Địa Không even where classical 天空 wording overlaps. No global alias or meaning transfer.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dai_hao",
+      "nameVi": "Đại Hao",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/21"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/33"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tieu_hao",
+      "nameVi": "Tiểu Hao",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/15"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/27"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thai_tue",
+      "nameVi": "Thái Tuế",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/0"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thieu_duong",
+      "nameVi": "Thiếu Dương",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/1"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tang_mon",
+      "nameVi": "Tang Môn",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/2"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thieu_am",
+      "nameVi": "Thiếu Âm",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/3"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "quan_phu_f9",
+      "nameVi": "Quan Phù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/4"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tu_phu",
+      "nameVi": "Tử Phù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/5"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tue_pha",
+      "nameVi": "Tuế Phá",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/6"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "long_duc",
+      "nameVi": "Long Đức",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/7"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "bach_ho",
+      "nameVi": "Bạch Hổ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/8"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "phuc_duc",
+      "nameVi": "Phúc Đức",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/9"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dieu_khach",
+      "nameVi": "Điếu Khách",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/10"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "truc_phu",
+      "nameVi": "Trực Phù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/11"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCampaignPlacement.test.mjs",
+          "scope": "Complete12star source order x12birth-year branches xboth sexes xhour/month ends; source is natal only"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "loc_ton",
+      "nameVi": "Lộc Tồn",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A3:60 sexagenary years x4 sampled births; Khôi/Việt is the explicitly selected modern Canh convention"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "bac_si",
+      "nameVi": "Bác Sĩ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/12"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/24"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "luc_si",
+      "nameVi": "Lực Sĩ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/13"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/25"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thanh_long",
+      "nameVi": "Thanh Long",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/14"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/26"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tuong_quan",
+      "nameVi": "Tướng Quân",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/16"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/28"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tau_thu",
+      "nameVi": "Tấu Thư",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/17"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/29"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "phi_liem",
+      "nameVi": "Phi Liêm",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/18"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/30"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "hi_than",
+      "nameVi": "Hỉ Thần",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/19"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/31"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "benh_phu",
+      "nameVi": "Bệnh Phù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/20"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/32"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "phuc_binh",
+      "nameVi": "Phục Binh",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/22"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/34"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "quan_phu_1ee7",
+      "nameVi": "Quan Phủ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/23"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/35"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Quan Phủ in Lộc Tồn ring is not Quan Phù in Thái Tuế ring. A verified placement does not settle cross-source meaning attribution.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_khoi",
+      "nameVi": "Thiên Khôi",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A3:60 sexagenary years x4 sampled births; Khôi/Việt is the explicitly selected modern Canh convention"
+        },
+        {
+          "file": "backend/test/supportingIdentityPlacement.test.mjs",
+          "scope": "Distinct year/hour Không identities; Canh Khôi/Việt source variant;12hours x30days Quý arithmetic controls, not adjudication"
+        }
+      ],
+      "currentOracleLimit": "Canh T1 Ngọ/Dần differs from current modern Sửu/Mùi; preserve named readings without adopting another default.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_viet",
+      "nameVi": "Thiên Việt",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A3:60 sexagenary years x4 sampled births; Khôi/Việt is the explicitly selected modern Canh convention"
+        },
+        {
+          "file": "backend/test/supportingIdentityPlacement.test.mjs",
+          "scope": "Distinct year/hour Không identities; Canh Khôi/Việt source variant;12hours x30days Quý arithmetic controls, not adjudication"
+        }
+      ],
+      "currentOracleLimit": "Canh T1 Ngọ/Dần differs from current modern Sửu/Mùi; preserve named readings without adopting another default.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "van_xuong",
+      "nameVi": "Văn Xương",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "van_khuc",
+      "nameVi": "Văn Khúc",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "ta_phu",
+      "nameVi": "Tả Phù",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "huu_bat",
+      "nameVi": "Hữu Bật",
+      "evidenceStatus": "WRITTEN_RULE_ORACLE_ONLY",
+      "archivedComparisons": [],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/calculationAudit.test.mjs",
+          "scope": "A4:all60 years; one-third month/hour grid xboth sexes; written rule oracle, not all lunar dates"
+        }
+      ],
+      "currentOracleLimit": "Written rule checks independently derive arithmetic; inspect its cited source/profile limits before claiming edition-specific authority.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dao_hoa",
+      "nameVi": "Đào Hoa",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/44"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingFivePlacement.test.mjs",
+          "scope": "All12year branches and bounded hour/month/sex/leap variants;2023Tết and uncertain-date controls"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "hong_loan",
+      "nameVi": "Hồng Loan",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/45"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/47"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        },
+        {
+          "file": "backend/test/supportingFivePlacement.test.mjs",
+          "scope": "All12year branches and bounded hour/month/sex/leap variants;2023Tết and uncertain-date controls"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_hy",
+      "nameVi": "Thiên Hỷ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/46"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_IZTRO_REPORT",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/48"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingFivePlacement.test.mjs",
+          "scope": "All12year branches and bounded hour/month/sex/leap variants;2023Tết and uncertain-date controls"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_dieu",
+      "nameVi": "Thiên Diêu",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/9"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementAxes.test.mjs",
+          "scope": "All10 stems or12months; hour/sex controls; B3 leap convention separate from source month rule"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_y",
+      "nameVi": "Thiên Y",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/10"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementAxes.test.mjs",
+          "scope": "All10 stems or12months; hour/sex controls; B3 leap convention separate from source month rule"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_hinh",
+      "nameVi": "Thiên Hình",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/8"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementAxes.test.mjs",
+          "scope": "All10 stems or12months; hour/sex controls; B3 leap convention separate from source month rule"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_khoc",
+      "nameVi": "Thiên Khốc",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/36"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_hu",
+      "nameVi": "Thiên Hư",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/37"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_ma",
+      "nameVi": "Thiên Mã",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "MODERN_YEAR_BRANCH",
+          "classification": "MATCH",
+          "count": 10,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-independent-placement-audit/audit.json",
+            "pointer": "/rows/4"
+          },
+          "fixtureCount": 10
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "hoa_cai",
+      "nameVi": "Hoa Cái",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/73"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCohortCPlacement.test.mjs",
+          "scope": "All10stems or12year branches; bounded month/hour/sex controls"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "co_than",
+      "nameVi": "Cô Thần",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/22"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "qua_tu",
+      "nameVi": "Quả Tú",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/23"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "long_tri",
+      "nameVi": "Long Trì",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/38"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "phuong_cac",
+      "nameVi": "Phượng Các",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/39"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "giai_than",
+      "nameVi": "Giải Thần",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/15"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "tam_thai",
+      "nameVi": "Tam Thai",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/0"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "bat_toa",
+      "nameVi": "Bát Tọa",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/1"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "an_quang",
+      "nameVi": "Ân Quang",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/2"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_SETUP",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/4"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_quy",
+      "nameVi": "Thiên Quý",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "SOURCE_AMBIGUOUS",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/3"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_SETUP",
+          "classification": "MISMATCH",
+          "count": 18,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/5"
+          },
+          "fixtureCount": 18
+        },
+        {
+          "profile": "MODERN_SETUP",
+          "classification": "MATCH",
+          "count": 2,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/67"
+          },
+          "fixtureCount": 2
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingIdentityPlacement.test.mjs",
+          "scope": "Distinct year/hour Không identities; Canh Khôi/Việt source variant;12hours x30days Quý arithmetic controls, not adjudication"
+        }
+      ],
+      "currentOracleLimit": "SOURCE_AMBIGUOUS_NOT_VERIFIED: reverse day-count then retreat has competing retrace versus absolute-backward readings; source-closure Q1 did not resolve it.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_tai",
+      "nameVi": "Thiên Tài",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/42"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_tho",
+      "nameVi": "Thiên Thọ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/43"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_quan",
+      "nameVi": "Thiên Quan",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/20"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_phuc",
+      "nameVi": "Thiên Phúc",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/21"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_la",
+      "nameVi": "Thiên La",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/18"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dia_vong",
+      "nameVi": "Địa Võng",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/19"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "luu_ha",
+      "nameVi": "Lưu Hà",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 14,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/26"
+          },
+          "fixtureCount": 14
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MISMATCH",
+          "count": 6,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/150"
+          },
+          "fixtureCount": 6
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/luuHaProfile.test.mjs",
+          "scope": "All10stems, both named tables;10independent solar inputs via real HTTP plus1991Tết boundary; source-derived expectations, not source authentication"
+        }
+      ],
+      "currentOracleLimit": "Current T1 table is implemented under OD-CALC-LH-01. Frozen predecision mismatches concern the old default. Legacy table remains compatibility-only with unknown original authority; decision is a recorded delegated instruction, not human-authenticated evidence.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "kiep_sat",
+      "nameVi": "Kiếp Sát",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/24"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "pha_toai",
+      "nameVi": "Phá Toái",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/25"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_su",
+      "nameVi": "Thiên Sứ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/17"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_thuong",
+      "nameVi": "Thiên Thương",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/16"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dau_quan",
+      "nameVi": "Đẩu Quân",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/30"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "dia_giai",
+      "nameVi": "Địa Giải",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/14"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_giai",
+      "nameVi": "Thiên Giải",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/13"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thai_phu",
+      "nameVi": "Thai Phụ",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/40"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "phong_cao",
+      "nameVi": "Phong Cáo",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+            "pointer": "/rows/41"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "quoc_an",
+      "nameVi": "Quốc Ấn",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/11"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementOracle.test.mjs",
+          "scope": "Source-derived year/stem tables and sampled day/month/hour grids; leap14/15/16 and wraparound; not all complete solar charts"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "duong_phu",
+      "nameVi": "Đường Phù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/12"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingCohortCPlacement.test.mjs",
+          "scope": "All10stems or12year branches; bounded month/hour/sex controls"
+        }
+      ],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "nguyet_duc",
+      "nameVi": "Nguyệt Đức",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/7"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_duc",
+      "nameVi": "Thiên Đức",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/6"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "van_tinh",
+      "nameVi": "Văn Tinh",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/29"
+          },
+          "fixtureCount": 20
+        }
+      ],
+      "currentOracleScopes": [],
+      "currentOracleLimit": "Retained comparisons cover named fixtures and source profiles only; no all-input, expert or source-authentication claim.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    },
+    {
+      "starId": "thien_tru",
+      "nameVi": "Thiên Trù",
+      "evidenceStatus": "FINITE_ARCHIVED_SOURCE_COMPARISONS",
+      "archivedComparisons": [
+        {
+          "profile": "T1_TANBIEN",
+          "classification": "MATCH",
+          "count": 20,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/27"
+          },
+          "fixtureCount": 20
+        },
+        {
+          "profile": "MODERN_SETUP",
+          "classification": "SCHOOL_VARIANT",
+          "count": 6,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/28"
+          },
+          "fixtureCount": 6
+        },
+        {
+          "profile": "MODERN_SETUP",
+          "classification": "MATCH",
+          "count": 14,
+          "example": {
+            "file": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/final-audit.json",
+            "pointer": "/primary/121"
+          },
+          "fixtureCount": 14
+        }
+      ],
+      "currentOracleScopes": [
+        {
+          "file": "backend/test/supportingPlacementAxes.test.mjs",
+          "scope": "All10 stems or12months; hour/sex controls; B3 leap convention separate from source month rule"
+        }
+      ],
+      "currentOracleLimit": "Quý=T1Tuất versus modernHợi remains a named source variant; current T1 row does not establish universality.",
+      "profileOrFormulaChange": "NONE",
+      "interpretationOrReleaseAuthority": "NONE"
+    }
+  ]
+}
