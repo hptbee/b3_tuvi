@@ -78,8 +78,8 @@ The next complete frontend V8 run on `bfd57cf6` (based on main `02e440f0`)
 finished in **666.97 seconds**: **84/86 files passed**, 1,318 assertions passed,
 one failed, and five did not execute after an FD06 setup failure (1,324 total).
 The FD06 host reached its unchanged 30-second deadline. The B19D19 Dậu/Canh
-fixture wrongly expected a settled no-reading message where a separate Mệnh
-reading is unresolved. Its calendar is COMPUTED; applicability uncertainty is
+fixture wrongly expected a settled no-reading message when the overall chart
+response is not_evaluable (the selected Mệnh palace itself has no readings). Its calendar is COMPUTED; applicability uncertainty is
 not calendar uncertainty. The corrected test pins both the calendar and public
 availability and retains every withholding/privacy assertion. This update is
 an engineering regression, not a source/domain decision.
@@ -144,3 +144,16 @@ controls. None of that cache or its experimental test is in either PR.
 Current-main read-only independent engineering/security review found no
 confirmed HIGH/MEDIUM issue in the reconciled implementation. This review did
 not execute suites or images and cannot certify native Windows behavior.
+
+
+## Reconciled targeted acceptance
+
+On the reconciled tree including #417, FD06 and corrected B19D19 HTTP/React
+files passed **9/9 assertions across 2/2 files**, with unchanged deadlines.
+This run used **Node 22.23.2**, matching the image and CI major (22). The earlier
+full frontend measurements used the cloud's default Node 24.19.0; their results
+remain historical evidence, not execution on the configured CI runtime.
+The official Linux Node 22.23.2 archive was downloaded over HTTPS and verified
+against its published SHA-256 (`d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307`).
+No package or lockfile was changed. The final complete acceptance run uses Node
+22 with the original coverage configuration and thresholds.

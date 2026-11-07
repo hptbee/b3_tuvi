@@ -44,10 +44,11 @@ it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpu
  if(f.proseNecessaryMatch)expect(released04a.publication).toBe('withheld');
  expect(td).toHaveLength(0);
  // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
- // Current public applicability retains an unresolved Mệnh reading on this engineering fixture, with a certain calendar.
+ // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
  const unknown=f.id==='dau_canh_not_prose';
  const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
- expect(menhReadings.some(r=>r.availability==='not_evaluable')).toBe(unknown);
+ expect(body.availability==='not_evaluable').toBe(unknown);
+ if(unknown)expect(menhReadings).toEqual([]);
  expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
  expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
