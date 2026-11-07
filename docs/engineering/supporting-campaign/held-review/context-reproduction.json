@@ -1,0 +1,69 @@
+{
+  "schema": "b3.supporting-private-context-reproduction/1",
+  "baselineMain": "c52fb6cd",
+  "sourceUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "downloadedPdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "pdfPages": 277,
+  "parser": "PyMuPDF 1.26.6",
+  "verification": "BYTE_AND_PARSED_TEXT_INTEGRITY_ONLY",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "imageVerification": "NOT_PERFORMED",
+  "review": "REVIEW_NOT_PERFORMED",
+  "records": [
+    {
+      "starId": "thai_tue",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "contentDigest": "e2a8bacbd5101ce4dfd12bb0bed33d33e2c9fa3e3208b8dab4713e01cdbedc92",
+      "canonicalBundleSha256": "5b0432e10d230c4f7939a0b52cc7f54315e5a8ca1a632af2900c0c11c98f59c2",
+      "sourceContextSha256": [
+        "3559420875a47988e47a4b9e69e4788391027aa16d5983184c6ef07fb47c3764"
+      ],
+      "privateBundle": ".b3/ai-review/supporting/thai_tue.json",
+      "review": "REVIEW_NOT_PERFORMED"
+    },
+    {
+      "starId": "quan_phu_f9",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "contentDigest": "fea7fd49b7bdd57ce337a96f8a4777b451ad4305012348f87d0e2c1e2500a700",
+      "canonicalBundleSha256": "2f6eed100d1681a752b6118af1ec003ca4a626dfaa98ddccca160f216ac5f693",
+      "sourceContextSha256": [
+        "ab71978ba15268134bba46d2878dfd98cab974907a505cee74342bce53b85e6b"
+      ],
+      "privateBundle": ".b3/ai-review/supporting/quan_phu_f9.json",
+      "review": "REVIEW_NOT_PERFORMED"
+    },
+    {
+      "starId": "thieu_am",
+      "status": "BLOCKED",
+      "reason": "SOURCE_CONTEXT_UNAVAILABLE"
+    },
+    {
+      "starId": "tuong_quan",
+      "status": "BLOCKED",
+      "reason": "Record is not intact (RECORD_MALFORMED); nothing to review"
+    },
+    {
+      "starId": "dau_quan",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "contentDigest": "c661ab6a10e6d56f9ff0e5c7403d698c8b067c4ace19952f8727d186c8a96024",
+      "canonicalBundleSha256": "68a26d87b9e71cb6e33bc28bcfb7fc3854d122541cccd935545ce39de3069bed",
+      "sourceContextSha256": [
+        "f049315b0e8b70e336d8c7a7242d044d34d25a79014f5768df802656a354f499"
+      ],
+      "privateBundle": ".b3/ai-review/supporting/dau_quan.json",
+      "review": "REVIEW_NOT_PERFORMED"
+    },
+    {
+      "starId": "pha_toai",
+      "status": "COMPLETE_PARSED_SOURCE_CONTEXT",
+      "contentDigest": "5a012f7c5a78b6b0d8631c33b9b22ca0233d416caa93c25945caa3b2fa99761d",
+      "canonicalBundleSha256": "87dedf9e6d157682dca534823a172ce500eef8a4b7a44950090bd525055a5907",
+      "sourceContextSha256": [
+        "337f3c953d4f11d5ee99d9af4c94c4ef7ec819f957f3b74c3ed7de784927020c"
+      ],
+      "privateBundle": ".b3/ai-review/supporting/pha_toai.json",
+      "review": "REVIEW_NOT_PERFORMED"
+    }
+  ]
+}
