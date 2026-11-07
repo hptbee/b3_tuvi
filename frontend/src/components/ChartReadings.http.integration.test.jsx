@@ -156,16 +156,21 @@ const palaceCases=[
  ['Thiên Lương + Thiên Cơ at Nô Bộc',birth(5,4,1980,8,1),['P2:thien_luong:no_boc:2'],false,'released','thien_luong','no_boc'],
  ['Thiên Tướng + Vũ Khúc at Quan Lộc',birth(17,1,1980,4,1),['P2:thien_tuong:quan_loc:5'],false,'released','thien_tuong','quan_loc'],
  ['Thất Sát + Tử Vi at Thiên Di',birth(1,6,1960,14,1),['P2:that_sat:thien_di:5'],false,'released','that_sat','thien_di'],
- ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],false,'released','tu_vi','tai_bach'],
+ // Undetermined since batch 2: the solo opening P2:tu_vi:tai_bach:2 does not apply here, but its SCOPE-1 ADD alternative would.
+ ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],true,'released','tu_vi','tai_bach'],
  ['Thiên Phủ + Tử Vi at Tài Bạch (REVISIONS-9 successor)',birth(7,1,1960,14,-1),['P2:thien_phu:tai_bach:1'],false,'released','thien_phu','tai_bach'],
+ // Tài Bạch batch 2 (solo openings; engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-2).
+ ['Tử Vi alone at Tài Bạch',birth(28,6,1960,6,1),['P2:tu_vi:tai_bach:2'],false,'released','tu_vi','tai_bach'],
+ ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:1'],false,'released','thien_co','tai_bach'],
+ ['Thiên Đồng alone at Tài Bạch',birth(10,4,1960,2,1),['P2:thien_dong:tai_bach:1'],false,'released','thien_dong','tai_bach'],
+ ['Cự Môn alone at Tài Bạch',birth(28,3,1960,14,1),['P2:cu_mon:tai_bach:1'],false,'released','cu_mon','tai_bach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(43);expect(committedReleasedCount).toBe(35);
- // Withheld: 04a (rights-wording gate) and the seven Quan Loc batch-1 records (no decision). Thien Phu / Tai Bach 1 was rejected, revised and released (#409).
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId)).toEqual(['M3:menh:thien_dong:04a','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url')));
+ expect(artifact.candidates).toHaveLength(47);expect(committedReleasedCount).toBe(39);
+ expect(new Set(artifact.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId))).toEqual(new Set(['M3:menh:thien_dong:04a','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1'].map(id=>'v3u-'+Buffer.from(id).toString('base64url'))));
 
 });
 it.each([['Hợi Canh',birth(23,2,2000,5,-1)],['male peer',birth(23,2,2000,5,1)]])('Thiên Đồng 04a %s: held by the rights-wording gate, so no Thiên Đồng reading is served',async(label,input)=>{

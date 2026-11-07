@@ -10,7 +10,8 @@
     "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
     "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
-    "docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json": "85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755"
+    "docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json": "85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755",
+    "docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json": "fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5"
   },
   "families": [
     {
@@ -27,6 +28,26 @@
       "units": {
         "P2:tu_vi:tai_bach:1": "a31098568b222661e1cdd4fd349e57ef30f57ec0f2d2597333c6bece2e3d1762",
         "P2:thien_phu:tai_bach:1": "b678466822465f955b40ea3cc244d74dbf78afe3131b2de77b1c808e50631ab9"
+      }
+    },
+    {
+      "id": "taibach2",
+      "packetRef": "docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json",
+      "stars": [
+        "cu_mon",
+        "thien_co",
+        "thien_dong",
+        "tu_vi"
+      ],
+      "packet": "3bc8ca466015542788191db6a539b7bb508579d87909dcb12f997ec2a764e44a",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:tai_bach:2": "07be8581019c23922917dae8a5f57e282194e3c5d793fef93bb722025c390570",
+        "P2:thien_co:tai_bach:1": "2bea934e4434c4084ca45162c9e5fefe414862b4abb29a74c941468dc77ee9c7",
+        "P2:thien_dong:tai_bach:1": "9ed2260d205e5182a4f471f9ec171fe142d9f5008d815c0d149ac690abc2c977",
+        "P2:cu_mon:tai_bach:1": "a581da8b80503ccd5e0ddb237444d16d3a12809281b0a326c6aa506d321d5ae2"
       }
     }
   ]

@@ -154,7 +154,7 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: every earlier release preserved; That Sat / Thien Di 5, the four D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate) and every Quan Loc candidate withheld', () => {
-    assert.equal(artifact.candidates.length, 43, '36 candidates plus the seven Quan Loc batch-1 candidates, none released');
+    assert.equal(artifact.candidates.length, 47, '36 candidates plus the seven Quan Loc batch-1 candidates (none released) plus the four Tai Bach batch-2 solo openings');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
@@ -162,7 +162,7 @@ test('committed artifact: every earlier release preserved; That Sat / Thien Di 5
     // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
     // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a;
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
-    assert.equal(V3_COMMITTED_RELEASED.length, 35, '34 on main plus Thien Phu / Tai Bach 1 at its REVISIONS-9 successor digest');
+    assert.equal(V3_COMMITTED_RELEASED.length, 39, '34 plus Thien Phu / Tai Bach 1 at its REVISIONS-9 successor plus the four Tai Bach batch-2 solo openings');
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
 });
 

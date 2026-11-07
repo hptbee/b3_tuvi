@@ -1,0 +1,196 @@
+{
+ "schema": "b3.v3-editorial-revisions/1",
+ "libraryId": "v3-interpretation-units",
+ "policy": "b3-release-policy/3",
+ "revisions": [
+  {
+   "starId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg",
+   "baseDigest": "f346e985b8ce847e2bb801cc8f831638637007ee6e8493f73ba441af304e0d6e",
+   "revision": 1,
+   "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg-f346e985b8ce.json",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Tài Bạch: khi Tử Vi đứng một mình, không có chính tinh khác cùng cung, thì “phong túc thương tương”, tức tiền của dồi dào đầy đủ, kho lẫm rương hòm sung túc."
+    ],
+    "conditionVi": "Tử Vi ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao, điều này chỉ xảy ra ở Tý hoặc Ngọ). Khi Tử Vi đồng cung Thiên Phủ, Thiên Tướng, Thất Sát hoặc Phá Quân, mục Tử Vi có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tử Vi đồng cung Tham Lang, mục Tử Vi không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Ngay sau câu mở đầu, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp bất vượng”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì không vượng; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: mục các sao này có câu bất lợi gắn với chữ “hao” hoặc chữ “kỵ”, hai chữ chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi phong túc thương tương” là câu mở đầu mục Tử Vi trong cung Tài Bạch: “phong túc” là dồi dào đầy đủ, “thương tương” là kho thóc và rương hòm, chỉ của cải tích chứa. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa. Các câu tiếp theo trong mục nói về Tử Vi khi đồng cung với chính tinh khác và được luận riêng.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Tử Vi đứng một mình ở Tài Bạch. Khi Tử Vi đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Tử Vi.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "8e9a50d9fabdb91edfbc71a1ca9e0eb6171781b9a4a0360b90250d3e6a4a6c38",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "6a5bdbfd80c3ac909d8053608223b8cce851ab8c4ecde0da48b7f97b72d48588",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "5a2781cd204737e649a3b6540bd8caafa87e814b1c7acebea5f1f065462089a6",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "8cef8172cfc46a8ec6e086d084be14e5356f469e75f6d8b5417b6536484a952e",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "7d67c977ac9f8f6b11f5b77f82d4a0495b505e30dd4d604a80742a6dd5d72209",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "458d6f06a7b0b75bde51debc733d3c9a707090acd59f69fe4472373cc678749e",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "f5d2f95aad6af89d0e9108d6813779676c52b412ab1266d38976c63a1c7ce2e5",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-634",
+      "J2-636",
+      "J2-640",
+      "J2-646",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "Rejected (conditional_applicability, MEDIUM): exclusionVi said the reading is not shown whenever Văn Xương is in Tài Bạch, while the encoded J2:653 arm is Văn Xương at a hãm grade. The revision names the hãm condition and the missing brightness table, and keeps Văn Khúc / Tả Phù / Hữu Bật / Lộc Tồn under their open “hao” / “kỵ” readings. Only exclusionVi changes; condition, exclusion and polarity are unchanged."
+  }
+ ]
+}
