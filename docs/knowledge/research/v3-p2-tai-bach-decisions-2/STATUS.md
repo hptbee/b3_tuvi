@@ -1,6 +1,6 @@
 # Tài Bạch: 39 host-configuration status matrix (successor 2)
 
-> Successor of the frozen [STATUS.md](STATUS.md), which the research freeze manifest pins and cannot be rewritten. This file supersedes its rows.
+> Successor of the frozen [STATUS.md](../v3-p2-tai-bach-decisions/STATUS.md), which the research freeze manifest pins and cannot be rewritten. This file supersedes its rows.
 
 > **Update (branch `chinhtinh/tai-bach`, base `feature/chinhtinh` `1fe65288`).** Rows refreshed against the current release: #413 and #418 are merged, so their configurations are RELEASED (10 units, 5 cells, 7 configurations). D-8 S1/S2 (#430, `docs/planning/adoption/M3-D8.adoption.json`) adopts the 11 D8-REG registry conventions (DSP-12, DSP-59, DSP-64, DSP-11, DSP-58, DSP-65, B3-ADJ-v1-016, EX-1, EX-2, EX-4, RD-10) and states what is not decided (S2). It does **not** define the 吉 / 貴 / 四殺 sets (RU.UNDEFINED_SET, A-45, outside D8-REG) and S3 (D8-L-AGREE/2) is not adopted. See "D-8 S1/S2 re-check" below.
 
@@ -30,12 +30,12 @@
 | # | Host | Status | Units / clause ids | Notes |
 | ---: | --- | --- | --- | --- |
 | 1 | Cự Môn | RELEASED | `cu_mon:1` | L647-4/-5 not in the PR |
-| 2 | Liêm Trinh | BLOCKED (D-1, 耗/天空 identity) | L641-1; L641-2; L642-3 | Re-checked: same-entry grade-keyed adverse 陷宮先難後易 (L641-2) keeps L641-1 UNRESOLVED until D-1; end tail 如耗劫天空 needs [耗/天空 identity](D-04-KONG-IDENTITIES.md) (audit J) |
-| 3 | Phá Quân | BLOCKED (D-1) | `pha_quan:1` (withdrawn #416); L651-1/-2/-3, L652-4 | L652-4 also needs 空劫 identity and [EX-1](EX-1-ENTRY-TAILS.md) |
+| 2 | Liêm Trinh | BLOCKED (D-1, 耗/天空 identity) | L641-1; L641-2; L642-3 | Re-checked: same-entry grade-keyed adverse 陷宮先難後易 (L641-2) keeps L641-1 UNRESOLVED until D-1; end tail 如耗劫天空 needs [耗/天空 identity](../v3-p2-tai-bach-decisions/D-04-KONG-IDENTITIES.md) (audit J) |
+| 3 | Phá Quân | BLOCKED (D-1) | `pha_quan:1` (withdrawn #416); L651-1/-2/-3, L652-4 | L652-4 also needs 空劫 identity and [EX-1](../v3-p2-tai-bach-decisions/EX-1-ENTRY-TAILS.md) |
 | 4 | Thái Âm | BLOCKED (D-1, D-8) | L644-1/-2/-6 | `thai_am:1/2` configuration UNKNOWN |
 | 5 | Thái Dương | BLOCKED (D-1) | L637-1/-2/-4 | L637-4 also D-3 and D-8 |
 | 6 | Tham Lang | BLOCKED (D-1) | L645-1/-2/-4 | `tham_lang:1` configuration UNKNOWN |
-| 7 | Thất Sát | NO SOURCE | none | Neutral unavailable message ([VCD.md](VCD.md) §6) |
+| 7 | Thất Sát | NO SOURCE | none | Neutral unavailable message ([VCD.md](../v3-p2-tai-bach-decisions/VCD.md) §6) |
 | 8 | Thiên Cơ | RELEASED | `thien_co:1` | |
 | 9 | Thiên Đồng | RELEASED | `thien_dong:1` | |
 | 10 | Thiên Lương | BLOCKED (D-1, D-04, EX-1) | L649-1/-2, L650-2 | `thien_luong:1` configuration UNKNOWN |
@@ -75,7 +75,7 @@
 ## VCD (1 class, 24 sub-configurations)
 | # | Configuration | Status | Notes |
 | ---: | --- | --- | --- |
-| 39 | Tài Bạch Vô Chính Diệu | NO SOURCE | Borrowing needs [D-5 S3](D-5-S3-VCD-BORROWING.md) (not adopted); neutral unavailable |
+| 39 | Tài Bạch Vô Chính Diệu | NO SOURCE | Borrowing needs [D-5 S3](../v3-p2-tai-bach-decisions/D-5-S3-VCD-BORROWING.md) (not adopted); neutral unavailable |
 
 ## Counts (kept separate)
 | Layer | Count |
