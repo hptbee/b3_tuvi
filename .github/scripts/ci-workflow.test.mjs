@@ -75,6 +75,12 @@ test('scope job runs the routing tests before selecting and passes through its o
     for (const out of ['docs_os', 'backend', 'backend_os', 'frontend', 'images']) assert.match(scope, new RegExp(`\n      ${out}: `), out);
 });
 
+test('research installs locked backend schema dependencies before importing release validators', () => {
+    const research = jobBody('research');
+    assert.match(research, /run: npm ci\n\s+working-directory: backend/);
+    assert.ok(research.indexOf('run: npm ci') < research.indexOf('node --test'));
+});
+
 test('research keeps full history and its mandatory steps; browser E2E keeps its existing routing', () => {
     const research = jobBody('research');
     assert.match(research, /fetch-depth: 0/);

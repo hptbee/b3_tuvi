@@ -77,9 +77,9 @@ jobs:
       - run: node scripts/check-doc-links.mjs
 
   # Knowledge Research integrity. Runs on every push and pull request (no path filter), so a change to research
-  # data, source metadata, approved claims or the validators themselves cannot skip it. It needs no npm install
-  # and no browser. Historical checkpoint validators are not run against the current tree (they are
-  # checkpoint-bound); their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
+  # data, source metadata, approved claims or the validators themselves cannot skip it. Canonical V3 checks use
+  # the locked backend compiler/schema dependencies; no browser is needed. Historical checkpoint validators run only
+  # at their checkpoints; their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
   research:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
@@ -91,6 +91,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+        working-directory: backend
       - name: Research CI regression tests
         run: node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs
       - name: Research EOL-correction and attestation governance tripwire tests
