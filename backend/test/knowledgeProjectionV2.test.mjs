@@ -79,7 +79,7 @@ try {
     const anchored = fixture();
     execFileSync('git', ['init', '-q'], { cwd: anchored.root });
     execFileSync('git', ['add', '.'], { cwd: anchored.root });
-    execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture baseline'], { cwd: anchored.root });
+    execFileSync('git', ['-c', 'commit.gpgsign=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture baseline'], { cwd: anchored.root });
     anchored.docs[2].specs[0].profile = 'forged profile';
     anchored.write(WAVE3_FILES[2], JSON.stringify(anchored.docs[2])); anchored.refreeze(WAVE3_FILES[2]);
     assert.throws(() => build(anchored, { trustBase: 'HEAD' }), error => error.code === 'UNTRUSTED_FILE');
