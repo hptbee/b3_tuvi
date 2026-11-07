@@ -7,14 +7,19 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {ROOT,prepareC2,checkC2,BASE_PACKET} from './prepare-supporting-adverse-c2.mjs';
 import {C2_DIR,deriveC2Records} from '../../backend/src/knowledge/stars/supportingAdditionContent.js';
-import {supportingStarEvaluator} from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import {supportingStarEvaluator,createReleaseEvaluator} from '../../backend/src/knowledge/stars/starReleaseGates.js';
+import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems} from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import {calculateTuVi} from '../../backend/src/engine/tuviRules.mjs';
 import {normalizeChart} from '../../backend/src/engine/normalizeChart.js';
 const ready=JSON.parse(fs.readFileSync(path.join(ROOT,C2_DIR,'ready-records.authored.json'))),sources=JSON.parse(fs.readFileSync(path.join(ROOT,C2_DIR,'sources.json')));
+// Prepared records are the registered pre-revision base, frozen before the release-boundary Han gate existed: they are
+// shape-checked by the unchanged pre-gate profile; the current release gate must still refuse any Han-bearing base record.
+const preGateEvaluator=createReleaseEvaluator({...SUPPORTING_STAR_PROFILE,publicContentProblems:supportingPublicContentProblems});
+const HAN=/[㐀-鿿]/u;
 function copied(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'supporting-c2-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));for(const f of new Set([BASE_PACKET,C2_DIR+'/sources.json',C2_DIR+'/ready-records.authored.json',C2_DIR+'/blocked-records.authored.json',...Object.values(sources).map(s=>s.path)])){const to=path.join(root,f);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(ROOT,f),to);}return root;}
 function change(root,rel,fn){const p=path.join(root,rel),d=JSON.parse(fs.readFileSync(p));fn(d);fs.writeFileSync(p,JSON.stringify(d));}
 test('two exact standalone definitions derive reproducible supporting records and all ten source pins',()=>{
- const a=checkC2();assert.deepEqual(prepareC2(),a);assert.deepEqual(a.addition.records.map(r=>r.starId),['thien_thuong','thien_su']);for(const r of a.addition.records){assert.equal(supportingStarEvaluator.recordProblem(r),null);assert.equal(r.editorial.sourceTextVisibleToAuthor,true);assert.equal(r.attributes.element,undefined);}
+ const a=checkC2();assert.deepEqual(prepareC2(),a);assert.deepEqual(a.addition.records.map(r=>r.starId),['thien_thuong','thien_su']);for(const r of a.addition.records){assert.equal(preGateEvaluator.recordProblem(r),null);assert.equal(supportingStarEvaluator.recordProblem(r),HAN.test(JSON.stringify(r.publicContent))?'RECORD_MALFORMED':null);assert.equal(r.editorial.sourceTextVisibleToAuthor,true);assert.equal(r.attributes.element,undefined);}
  assert.equal(a.addition.records[1].themes[0].polarity,'neutral');assert.equal(a.addition.records[1].conditions.length,0);
 });
 test('normalization keeps exactly one Thương at Nô Bộc and one Sứ at Tật Ách across all twelve physical Mệnh positions',()=>{
