@@ -1,0 +1,181 @@
+/** Read-only campaign census. General knowledge never becomes contextual publication. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {listCatalogStars} from '../../backend/src/engine/starCatalog.js';
+import {listFunctionPalaces} from '../../backend/src/engine/palaceCatalog.js';
+import {CANONICAL_SUPPORTING_STAR_IDS, contentDigestOf} from '../../backend/src/knowledge/stars/supportingStarContent.js';
+import {createSupportingStarReleaseRuntime} from '../../backend/src/knowledge/stars/supportingStarRelease.js';
+import {readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
+import {readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const DEST = 'docs/engineering/supporting-campaign/inventory.generated.json';
+const COMPLETION = 'docs/engineering/release-preparation/supporting-individual-successors/catalog-completion.json';
+const HISTORICAL = 'docs/engineering/release-preparation/supporting-backlog/matrix.generated.json';
+const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
+// Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
+export const EVALUATION_AS_OF = '2026-11-07T16:21:19.000Z';
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const unique = (rows, key, label) => {
+  assert.equal(new Set(rows.map(row => row[key])).size, rows.length, `Duplicate ${label}`);
+  return new Map(rows.map(row => [row[key], row]));
+};
+
+export function verifySourceSpan(text, source, evidence) {
+  assert.ok(source?.path, `Missing source definition: ${evidence.source}`);
+  const lines = text.replaceAll('\r\n', '\n').split('\n');
+  assert.ok(Number.isInteger(evidence.startLine) && evidence.startLine > 0 && Number.isInteger(evidence.endLine) && evidence.endLine >= evidence.startLine && evidence.endLine <= lines.length, 'Invalid source span');
+  const selected = lines.slice(evidence.startLine - 1, evidence.endLine).join('\n');
+  assert.equal(sha256(selected), evidence.lfSha256, `Source span mismatch: ${evidence.source}`);
+  return {file: source.path, source: evidence.source, startLine: evidence.startLine, endLine: evidence.endLine,
+    lfSha256: evidence.lfSha256, sourceFamily: source.family ?? null, editionId: source.editionId ?? null};
+}
+
+export function readCampaignInputs(root = ROOT) {
+  const manifest = new Map();
+  const pin = file => {
+    assert.ok(!path.isAbsolute(file) && !file.split('/').includes('..'), 'Unsafe evidence path');
+    const bytes = fs.readFileSync(path.join(root, file));
+    manifest.set(file, sha256(bytes));
+    return bytes;
+  };
+  const read = file => JSON.parse(pin(file));
+  const texts = readSupportingInputs(root);
+  assert.equal(texts.revisionProblem, null, 'Canonical supporting inputs are invalid');
+  const packet = JSON.parse(texts.packet);
+  const {artifact: derivedArtifact, evaluation} = deriveSupportingStarRelease(texts, {now: Date.parse(EVALUATION_AS_OF)});
+  const artifact = read(ARTIFACT);
+  assert.deepEqual(artifact, derivedArtifact, 'Committed supporting artifact differs from governed derivation');
+  const v3Inputs = readV3Inputs(undefined, root);
+  assert.equal(v3Inputs.revisionProblem, null, 'Canonical V3 inputs are invalid');
+  const v3Packet = JSON.parse(v3Inputs.packet);
+  const v3Artifact = read('backend/src/knowledge/v3Release/v3-release.v1.json');
+  const completion = read(COMPLETION), historical = read(HISTORICAL);
+  for (const file of ['backend/src/engine/starCatalog.js', 'backend/src/engine/palaceCatalog.js',
+    'backend/src/knowledge/stars/supportingRegistrations.js', 'backend/src/knowledge/stars/supportingStarContent.js',
+    'backend/src/knowledge/stars/supportingStarRelease.js']) pin(file);
+  // Pins stay byte-exact. LF source hashes are checked separately without rewriting source bytes.
+  for (const source of Object.values(packet.sourceFiles)) {
+    pin(source.path); // Source families retain different terminal-newline conventions; raw pins never replace their declared hashes.
+  }
+  const span = evidence => {
+    const source = packet.sourceFiles[evidence.source];
+    assert.ok(source, `Missing source definition: ${evidence.source}`);
+    return verifySourceSpan(pin(source.path).toString('utf8'), source, evidence);
+  };
+  const palaces = listFunctionPalaces();
+  const palaceNames = new Map(palaces.map(p => [p.canonicalName, p.palaceId]));
+  const catalog = listCatalogStars().filter(row => row.category === 'phu_tinh');
+  const names = new Map(catalog.map(row => [row.displayName, row.starId]));
+  const contextualClaims = [];
+  packet.records.forEach((record, ri) => (record.conditions ?? []).forEach((condition, ci) => {
+    const tokens = [condition.palaceToken, condition.functionalPalaceVi,
+      ...(condition.kind === 'SOURCE_PROSE_ONLY_CONTEXTUAL' && condition.bodyNotFunctionalPalace ? condition.sourceTokens ?? [] : [])];
+    let palaceIds = [...new Set([...tokens.map(token => palaceNames.get(token)).filter(Boolean),
+      ...(palaces.some(p => p.palaceId === condition.palaceId) ? [condition.palaceId] : [])])];
+    // Explicit scoped successor: the canonical key and source span identify this disjunction.
+    // No general prose search or automatic palace inference is used.
+    if (record.starId === 'giai_than' && condition.key === 'dien_or_tai_toa_thu') palaceIds = ['dien_trach', 'tai_bach'];
+    if (!palaceIds.length) return;
+    assert.ok(condition.evidence?.length, 'A located contextual clause requires source evidence');
+    const anchorIds = [record.starId];
+    if (condition.scope === 'PAIR_ONLY' && condition.sourceSubject && names.has(condition.sourceSubject)) anchorIds.push(names.get(condition.sourceSubject));
+    contextualClaims.push({id: `${record.starId}:conditions:${ci}`, starIds: [...new Set(anchorIds)], palaceIds,
+      canonicalRecordId: record.recordId, effectivePacketPointer: `/records/${ri}/conditions/${ci}`,
+      kind: condition.kind, scope: condition.scope ?? null, operandBinding: condition.operandBinding ?? condition.binding ?? condition.schoolBinding ?? 'NOT_EXECUTABLE',
+      evidence: condition.evidence.map(span)});
+  }));
+  return {catalog, palaceIds: palaces.map(p => p.palaceId), canonicalIds: [...CANONICAL_SUPPORTING_STAR_IDS],
+    artifact, records: packet.records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact,
+    pins: {effectiveSupportingPacketSha256: sha256(texts.packet), effectiveV3PacketSha256: sha256(v3Inputs.packet),
+      files: [...manifest].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([file, hash]) => ({file, sha256: hash}))}};
+}
+
+export function buildSupportingCampaign(input) {
+  const {catalog, palaceIds, canonicalIds, artifact, records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, pins} = input;
+  assert.equal(catalog.length, 79, 'Supporting catalog identity count changed');
+  const stars = unique(catalog, 'starId', 'catalog identity');
+  assert.equal(palaceIds.length, 12); assert.equal(new Set(palaceIds).size, 12);
+  assert.equal(new Set(canonicalIds).size, canonicalIds.length, 'Duplicate canonical identity');
+  const canonical = new Set(canonicalIds), sourceRecords = unique(records, 'starId', 'canonical source record');
+  const items = unique(artifact.stars, 'starId', 'artifact identity');
+  const assessed = unique(evaluation.records, 'starId', 'evaluation identity');
+  for (const set of [new Set(sourceRecords.keys()), new Set(items.keys()), new Set(assessed.keys())]) assert.deepEqual([...set].sort(), [...canonical].sort(), 'Canonical identity mismatch');
+  assert.ok(canonicalIds.every(id => stars.has(id)), 'Canonical identity outside supporting catalog');
+  assert.deepEqual(evaluation.fileReasons, [], 'Invalid source/review inputs');
+  const prior = unique(completion.rows, 'starId', 'prior triage identity');
+  assert.deepEqual([...prior.keys()].sort(), [...stars.keys()].sort(), 'Prior triage catalog mismatch');
+  const history = unique(historical.rows, 'starId', 'historical identity');
+  const runtime = createSupportingStarReleaseRuntime(artifact);
+  assert.equal(runtime.artifactValid, true);
+  const rows = catalog.map(({starId, displayName}) => {
+    const record = sourceRecords.get(starId), item = items.get(starId), result = assessed.get(starId), previous = prior.get(starId);
+    if (record) {
+      assert.equal(record.contentDigest, contentDigestOf(record.publicContent), `Current content digest mismatch: ${starId}`);
+      assert.equal(item.publication, result.eligible ? 'released' : 'withheld', `Release evaluation mismatch: ${starId}`);
+      if (result.eligible) assert.equal(item.contentDigest, record.contentDigest, `Artifact digest mismatch: ${starId}`);
+      assert.equal(runtime.entry(starId)?.publication.state, item.publication, `Runtime projection mismatch: ${starId}`);
+    }
+    return {starId, displayName, identity: record ? {nameHan: record.nameHan ?? null, aliases: record.aliases ?? [], status: record.identity?.status ?? null} : {nameHan: null, aliases: [], status: 'CATALOG_IDENTITY_ONLY_IN_THIS_REPORT'},
+      general: record ? {canonical: true, recordId: record.recordId, sourceRevision: record.sourceRevision, contentDigest: record.contentDigest,
+        editorialVersion: record.editorialVersion, publication: item.publication.toUpperCase(), runtimeProjection: runtime.entry(starId).publication.state.toUpperCase(),
+        releaseReasons: result.reasons, sourceAuthentication: result.provenance?.sourceAuthentication ?? 'unverified',
+        rights: result.rightsStatus, realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'} : {canonical: false, publication: 'NOT_REGISTERED', runtimeProjection: 'NOT_REGISTERED',
+        blockers: ['NOT_REGISTERED', 'INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED'], realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
+      priorTriage: {file: COMPLETION, pointer: `/rows/${completion.rows.indexOf(previous)}`, source: previous.source, authored: previous.l1Authored,
+        recordedBlocker: previous.blocker, authority: 'HISTORICAL_LEAD_NOT_CURRENT_DOMAIN_DECISION'},
+      placement: {scope: 'EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION',
+        classifications: previous.placement?.classifications ?? [], evidence: previous.placement?.evidence ?? history.get(starId)?.placementEvidence ?? []}};
+  });
+  const claims = unique(contextualClaims, 'id', 'contextual claim');
+  for (const claim of claims.values()) {
+    assert.ok(claim.starIds.every(id => stars.has(id)), 'Context claim identity outside catalog');
+    assert.ok(claim.palaceIds.every(id => palaceIds.includes(id)), 'Physical branch/body overlay is not a functional palace');
+    assert.ok(claim.evidence.length && claim.evidence.every(e => /^[a-f0-9]{64}$/u.test(e.lfSha256)), 'Context claim lacks pinned source span');
+  }
+  const v3Records = unique(v3Packet.records, 'starId', 'V3 record');
+  const v3Items = unique(v3Artifact.candidates, 'candidateId', 'V3 candidate');
+  assert.deepEqual([...v3Records.keys()].sort(), [...v3Items.keys()].sort(), 'V3 identity mismatch');
+  // PublicContent carries the authoritative subject; tokens and prose are never parsed for star/palace identity.
+  const supportingUnits = v3Packet.records.filter(record => stars.has(record.publicContent?.starId));
+  const cells = catalog.flatMap(({starId}) => palaceIds.map(palaceId => {
+    const located = contextualClaims.filter(claim => claim.starIds.includes(starId) && claim.palaceIds.includes(palaceId));
+    const units = supportingUnits.filter(record => record.publicContent.palace === palaceId && record.publicContent.starId === starId);
+    return {starId, palaceId, sourceStatus: located.length ? 'LOCATED' : 'UNASSESSED',
+      sourceClaimIds: located.map(claim => claim.id), canonicalUnitIds: units.map(record => record.starId),
+      releasedUnitIds: units.filter(record => v3Items.get(record.starId).publication === 'released').map(record => record.starId),
+      executionStatus: units.length ? 'REGISTERED_UNVERIFIED' : 'UNREGISTERED'};
+  }));
+  const released = rows.filter(row => row.general.publication === 'RELEASED').length;
+  return {schema: 'b3.supporting-campaign-inventory/1', evaluationAsOf: EVALUATION_AS_OF,
+    authority: 'ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION',
+    scope: {general: 'Actual canonical packet, governed artifact and runtime projection', contextual: 'Structured canonical condition anchors only; not a survey of the complete classical corpus',
+      placement: 'Pointers retained from the prior audit; consult successor placement report and adopted profile decisions before using historical classifications'},
+    totals: {identities: catalog.length, canonical: canonical.size, generalReleased: released, generalWithheld: canonical.size - released, unregistered: catalog.length - canonical.size,
+      generalRuntimeProjectedReleased: runtime.releasedStarIds().length, contextualPotentialCells: cells.length, contextualSourceLocatedCells: cells.filter(cell => cell.sourceClaimIds.length).length,
+      contextualCanonicalUnits: supportingUnits.length, contextualReleasedUnits: cells.reduce((n,cell)=>n+cell.releasedUnitIds.length,0),
+      contextualRuntimeAuthorized: 'NOT_EVALUATED', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
+    limitations: ['A source-located general-library clause is not an implemented predicate or released contextual reading.',
+      'Physical branch tokens, Thân overlay, source-subject ambiguity, cohost and school dependencies remain distinct from functional-palace applicability.',
+      'Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).',
+      'No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.',
+      'Inventory execution performs no HTTP/React chart acceptance and no independent new placement verification.'],
+    cellStatusDefinitions: {source: {LOCATED: 'LOCATED_STRUCTURED_SOURCE_CLAUSE', UNASSESSED: 'NOT_ASSESSED_BEYOND_STRUCTURED_CANONICAL_CONDITIONS'},
+      execution: {UNREGISTERED: {predicate: 'NO_REGISTERED_SUPPORTING_UNIT', runtimeAuthorization: 'NO_REGISTERED_SUPPORTING_UNIT', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
+        REGISTERED_UNVERIFIED: {predicate: 'REQUIRES_EXECUTOR_VERIFICATION', runtimeAuthorization: 'NOT_EVALUATED_BY_INVENTORY', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'}}},
+    rows, contextualClaims, cells, pins};
+}
+
+export const serializeCampaign = report => JSON.stringify(report, null, 2) + '\n';
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2);
+  assert.ok(args.length <= 1 && args.every(arg => ['--write', '--check'].includes(arg)), 'Use --write or --check');
+  const report = buildSupportingCampaign(readCampaignInputs());
+  const output = serializeCampaign(report), target = path.join(ROOT, DEST);
+  if (args.includes('--write')) {fs.mkdirSync(path.dirname(target), {recursive: true}); fs.writeFileSync(target, output);}
+  else if (args.includes('--check')) assert.equal(fs.readFileSync(target, 'utf8'), output, 'Campaign inventory is stale; inspect and regenerate explicitly');
+  console.log(JSON.stringify(report.totals));
+}
