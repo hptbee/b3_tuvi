@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDJNMzpwaGFfcXVhbjptZW5oOjE0",
+  "reviewedDigest": "f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:32:44Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The paragraph closes with 'Theo sách, đây là lời không thuận lợi.' The book states only 不耐久. The unfavourable classification is B3's valence label (SOURCE_VERDICT basis). It is well founded, but the sentence attributes B3's grading to the book. Rewording would fix it, e.g. 'Lời này mang nghĩa bất lợi.'",
+          "locator": "publicContent.paragraphs[0]; J2:370"
+        },
+        {
+          "severity": "INFO",
+          "text": "The seat, the co-host, the stem list and the verdict 不耐久 match J2:370 exactly. The Ất/Tân/Quý half of the same row is described accurately and kept apart. 'Theo cách an sao, khi Phá Quân ở Mão, Dậu thì Liêm Trinh luôn đồng cung' is a placement fact and is not attributed to the book. Nothing is copied at length.",
+          "locator": "publicContent.conditionVi; publicContent.sourceExplanationVi; J2:370"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "CONDITION. The encoded condition (Phá Quân in Mệnh at Mão/Dậu, Liêm Trinh in the same palace, stem Giáp/Canh/Bính) is exact for J2:370, and nothing is invented. But the record has exclusion null and relations [], so it is served unchanged on charts where contrary or overriding clauses of the same section plainly apply, and those conflicts are neither encoded nor disclosed. Placement facts that hold on every served chart: (a) a Giáp year puts Hóa Quyền on Phá Quân (and Hóa Lộc on Liêm Trinh) in Mệnh. The male verse J2:378 calls 化祿科權 on Phá Quân 喜異常, a favourable clause that plainly applies to every Giáp male chart served (unit :21b). (b) Lộc Tồn is at Dần for Giáp and at Thân for Canh, so Kình Dương always sits in Mệnh for Giáp-born at Mão and Canh-born at Dậu. On those charts, all of these apply by placement: J2:378 若還陷地仍加殺，破祖離宗出遠鄉 (male), J2:382 擎羊加陷便為兇，克害良人非一次 (female), and for a Thân-in-Mệnh native J2:379 廉貞火羊陀會兇，不見傷殘定壽夭 (male). (c) Bính year puts Hóa Kỵ on Liêm Trinh in Mệnh. The record needs either peer relations to those units (contradicts with :21b; qualifies/shown-together with :21c, :22, :24b), so that Rule E gating or co-display applies, or an explicit disclosure of each conflict. The favourable siblings :13 and :11 carry EX-4 exclusions from these same lines; this adverse row carries no relation to any of them.",
+          "locator": "definition.condition; definition.exclusion; definition.lineage.relations; J2:378; J2:379; J2:382"
+        },
+        {
+          "severity": "INFO",
+          "text": "The seat grade 陷地 is encoded as a branch leaf (seat-label precedent), and conditionVi discloses this. That is faithful to the table row. Saying that the row gives no sex or Tứ Hóa condition is true of the row itself.",
+          "locator": "definition.lineage.unit.precedents; publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "TEXT. The record's own unfavourable polarity (不耐久) is kept at source strength. However, several adverse clauses of the Phá Quân section bear on charts where this record is served and are dropped entirely. relationNoticeVi gives content only for J2:368 陷地加殺 and J2:367 遇廉貞羊陀火鈴於陷宮. It omits: J2:367 與文曲同度一生貧士 (lifelong poor scholar when Văn Khúc shares the palace; possible at Mão/Dậu); J2:378 破軍一曜最難當 and 若還陷地仍加殺，破祖離宗出遠鄉 (male; leaves the ancestral line and home); J2:379 破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生 (male; Liêm Trinh is always present here); J2:382 破軍女命不宜逢；擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏 (female; Kình Dương is necessarily in Mệnh for Giáp-Mão and Canh-Dậu). These are kin and longevity readings (OD-INTERP-02, Rule E). The notice also does not say that the disclosed 陷地加殺 / 羊陀火鈴 clauses apply by placement to every Giáp-Mão and Canh-Dậu chart, and that Liêm Trinh, named in J2:367, is always present. Leaving these out understates the adverse context the section gives for these charts.",
+          "locator": "publicContent.relationNoticeVi; J2:367; J2:378; J2:379; J2:382"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'bất nại cửu' is the correct Hán-Việt reading of 不耐久, and 'không bền lâu' glosses it accurately. 'hãm địa', 'đồng cung', 'sát tinh', 'tàn tật, hạ tiện, dâm dục' and 'tranh đấu, bệnh tật' render J2:368 and J2:367 correctly. The tone is natural and neutral.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "TEXT. Contrary (favourable) clauses of the same section that bear on served charts are not disclosed. (1) J2:378 化祿科權喜異常: every Giáp-born served chart has Phá Quân Hóa Quyền in Mệnh, so this contrary reading is live for those male charts, and it is neither shown nor named. (2) J2:367 喜紫微有威權: Tử Vi sits in the trines of Mệnh on every Liêm–Phá Mão/Dậu chart (Hợi for Mão, Tị for Dậu). Whether a trine meeting satisfies 喜紫微 is an open zone question; it is not disclosed as open. relationNoticeVi states that the other lines 'không làm lời trên nhẹ đi hay đổi chiều'. That is true only of the adverse clauses it names; for the omitted favourable Tứ Hóa clause it is not established. The open conflict is effectively resolved by silence.",
+          "locator": "publicContent.relationNoticeVi; J2:367; J2:378"
+        },
+        {
+          "severity": "LOW",
+          "text": "The co-host entry Liêm Trinh (J2:219) has clauses on the same seat: 六丙生人命坐子午卯酉，橫發橫破不耐久 (consistent with this row's Bính part), 破軍火鈴同，狗悻狼心 (adverse moral reading with Hỏa/Linh), and 逢羊陀火鈴化忌沖破，主殘疾. J2:221 also grades Mão/Dậu 和平 for Liêm Trinh. SOURCE_EVIDENCE records that which entry's counter-verses apply to a co-hosted row is not ruled. The external peer note covers J2:221 only. A brief disclosure that the co-host entry has adverse clauses for this seat would be more complete.",
+          "locator": "J2:219; J2:221; definition.lineage (externalPeers CO_HOST_LINE)"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the source. cautionVi states that the book does not say what fails to last, how much or when, and that the reading is traditional rather than a prediction about health, longevity or fate. There is no certain personal prediction, and nothing is presented as scientific fact.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution names the work, the transcription (iztro), juan 2, the Phá Quân section, the seat table and the Mão/Dậu row, which matches J2:370. The public text discloses that the transcription has not been collated with the original woodblock edition. Source authentication and rights stay UNRESOLVED in the definition and in this report; neither is claimed. No internal ids or editor-directed text appear in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition.sourceAuthentication; definition.rights"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served Vietnamese reproduces J2:370 faithfully: Phá Quân hãm địa at Mão/Dậu with Liêm Trinh, stems Giáp/Canh/Bính, 不耐久. The encoded condition is exact, invents nothing, and the open scope of 不耐久 is acknowledged without a certain prediction. The record fails on Rule E disclosure and on conditional applicability over the whole Phá Quân section (J2:366-382). Placement facts hold on every served chart: Giáp gives Phá Quân Hóa Quyền in Mệnh; Giáp-Mão and Canh-Dậu always put Kình Dương in Mệnh; Bính gives Liêm Trinh Hóa Kỵ; Liêm Trinh is always present. So the male verses J2:378 (化祿科權喜異常, favourable; 陷地仍加殺破祖離宗, adverse) and J2:379 (廉貞火羊陀會兇，不見傷殘定壽夭), the female verse J2:382 (擎羊加陷便為兇，克害良人非一次) and J2:367 (與文曲同度一生貧士; 喜紫微) plainly bear on served charts. relationNoticeVi gives content for only two adverse clauses (J2:368, J2:367 羊陀火鈴) and drops the rest, including kin and longevity readings and the favourable Tứ Hóa contrary clause. The record has exclusion null and relations [], so no Rule E peer gating or co-display exists. Fixes: TEXT, disclose each omitted clause with its condition at full strength and drop the book attribution of B3's valence; CONDITION, add peer relations to units :21b (contradicts), :21c, :22, :24b (and :04c, :04a), or otherwise encode the conflict. Source authentication and rights remain UNRESOLVED.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial. It had no authoring context and was independent of the author and earlier reviewers. Files read only from the review directory, with sha256 recomputed and matching MANIFEST.txt: bundle.json c430a979460073776266a6fff4760c8b829154c3d7e89f5d990e5920bba6d89b; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 (read J2:360-400, which includes the whole Phá Quân section 366-386, and the Liêm Trinh section 218-236); refs/docs__knowledge__research__v3-m3-menh-wave1a-units__SOURCE_EVIDENCE.md a0990f9bbf7d6c6e326d7de7870003f98a25cb1d716307f513def8c851725684; refs/docs__knowledge__research__v3-m3-menh-wave1a-units__menh-wave1a-units.json 1bf3d59d03c23a484e3dcb278ab66e7b59c01519842ed7d1ecdb363bbdf6ebda (the pha_quan units, relations and externalPeers were inspected); refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278 (grep only). API request ids are not visible in this session."
+}
