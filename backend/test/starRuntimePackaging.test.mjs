@@ -2,6 +2,8 @@
 // source of truth: the image must carry the runtime artifact (via backend/src) and must not carry the research
 // general/supporting/contextual packets or ledgers. Sprint F adds only the exact server-side V3 governance inputs
 // needed by the shared canonical release evaluator. This test inspects COPY declarations; it does not build Docker.
+import { deriveV3Packet } from '../src/knowledge/v3Release/v3Inputs.js';
+import { V3_RECORD_IDS } from '../src/knowledge/v3Release/v3Content.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -57,6 +59,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/engineering/release-preparation/b19d19-layer/image-observation.json',
         'docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md',
 
+        'docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-vu-khuc-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
         'docs/planning/adoption/M3-D8A.adoption.json',
         'docs/planning/M3_DECISION_CONTRACT_D8A.md',
@@ -222,4 +229,12 @@ test('the runtime artifact contains paragraph text only for the released record 
         const text = fs.readFileSync(file, 'utf8');
         for (const prefix of prefixes) assert(!text.includes(prefix), `${path.relative(root, file)} carries draft text`);
     }
+});
+
+// Reconstruct through the actual runtime COPY boundary, not the developer checkout's wider source tree.
+test('every registered V3 identity derives from only the image-admitted files', () => {
+    const result = deriveV3Packet(relative => sources.some(source => copies(source, relative))
+        ? fs.readFileSync(path.join(root, relative), 'utf8').replace(/\r\n/g, '\n') : null);
+    assert.equal(result.problem, null);
+    assert.deepEqual(result.packet.records.map(r => r.starId), V3_RECORD_IDS);
 });

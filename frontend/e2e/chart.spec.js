@@ -126,8 +126,13 @@ test('mobile navigation separates the disciplines without page overflow', async 
 });
 
 test('skip link appears on keyboard focus and jumps past the chart to optional tools', async ({ page }) => {
+  const loadedReadings = page.waitForResponse(response => response.url().endsWith('/api/released-interpretations/v3/chart'));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await page.getByRole('button', { name: 'Tải JSON' }).focus();
+  await loadedReadings;
+  const readings = page.getByRole('region', { name: 'Diễn giải theo cung', exact: true });
+  await expect(readings.getByText('Đang tải diễn giải đã phát hành…')).toHaveCount(0);
+  // Palace reading controls now precede the chart; tab from their actual final visible control.
+  await readings.locator('button:visible, select:visible, summary:visible, a[href]:visible').last().focus();
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Bỏ qua lá số' });
   await expect(skip).toBeFocused();

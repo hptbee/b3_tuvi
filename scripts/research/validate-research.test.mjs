@@ -492,9 +492,12 @@ test('freeze --check compares pins with the committed index blob (CRLF pin of an
     const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
     fs.mkdirSync(path.join(root, 'scripts/research'), { recursive: true });
     fs.writeFileSync(path.join(root, 'scripts/research/research-ci.config.json'), JSON.stringify(cfg));
+    git('add', 'scripts/research/research-ci.config.json');
+    git('-c', 'user.name=Freeze Test Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'synthetic freeze baseline');
+    const env = { ...process.env, CI: 'true', GITHUB_ACTIONS: 'true', RESEARCH_CI_BASE: git('rev-parse', 'HEAD').toString().trim() };
     const run = (pin) => {
       fs.writeFileSync(path.join(root, 'm.json'), JSON.stringify({ files: { 'r/a.md': pin } }));
-      return spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs'), '--check'], { cwd: root, encoding: 'utf8' });
+      return spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs'), '--check'], { cwd: root, encoding: 'utf8', env });
     };
     const bad = run(sha256Hex(crlf));
     assert.equal(bad.status, 1, bad.stderr);
@@ -518,14 +521,17 @@ test('freeze write mode exits 1 and leaves the manifest bytes unchanged when a n
     const cfg = { frozenManifest: 'm.json', frozenScope: ['r'], mutablePaths: [], researchRoot: 'r' };
     fs.mkdirSync(path.join(root, 'scripts/research'), { recursive: true });
     fs.writeFileSync(path.join(root, 'scripts/research/research-ci.config.json'), JSON.stringify(cfg));
+    git('add', 'scripts/research/research-ci.config.json');
+    git('-c', 'user.name=Freeze Test Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'synthetic freeze baseline');
+    const env = { ...process.env, CI: 'true', GITHUB_ACTIONS: 'true', RESEARCH_CI_BASE: git('rev-parse', 'HEAD').toString().trim() };
     const before = Buffer.from(JSON.stringify({ files: {} }));
     fs.writeFileSync(path.join(root, 'm.json'), before);
-    const r = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8', env });
     assert.equal(r.status, 1, r.stderr);
     assert.match(r.stderr, /Frozen pin does not match committed \(index\) blob: r\/a\.md/);
     assert.ok(fs.readFileSync(path.join(root, 'm.json')).equals(before), 'manifest must not be written');
     git('add', 'r/a.md');
-    const ok = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8' });
+    const ok = spawnSync(process.execPath, [path.resolve('scripts/research/freeze-research.mjs')], { cwd: root, encoding: 'utf8', env });
     assert.equal(ok.status, 0, ok.stderr);
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'm.json'), 'utf8')).files['r/a.md'], sha256Hex(Buffer.from('edited after staging\n')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }

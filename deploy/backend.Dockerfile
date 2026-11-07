@@ -84,6 +84,13 @@ COPY docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/plann
 COPY docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md /app/docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md
 COPY docs/knowledge/research/contextual-stars-v2/SPECS.json /app/docs/knowledge/research/contextual-stars-v2/
 
+# Exact pinned inputs of the seven already-released D-8a records; no sibling research or reviews.
+COPY docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/
+COPY docs/knowledge/research/v3-m3-menh-vu-khuc-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-vu-khuc-d8a-editorial/
+COPY docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/
+COPY docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/
+COPY docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/
+
 # Exact adopted-domain and current Tài Bạch runtime inputs.
 COPY docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/
 COPY docs/planning/adoption/M3-D8A.adoption.json /app/docs/planning/adoption/
