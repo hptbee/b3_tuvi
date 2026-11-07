@@ -1,6 +1,6 @@
 // Records served under an owner-adopted domain decision (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted
 // decision"). Real engine casts, the real owner capability from the pinned accepted base, and SYNTHETIC in-memory approvals of the
-// eleven declared D-8a records (never written). Undeclared records must behave exactly as before.
+// declared records (the eleven D-8a ones and Thien Co 03a under D-8; never written). Undeclared records must behave exactly as before.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,8 +17,14 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8A = 'MDC-D8A/1#D8A-SOLO';
+const D8REG = 'MDC-D8/1#D8-REG';
 const DECLARED = ['M3:menh:tham_lang:05a', 'M3:menh:thien_luong:02', 'M3:menh:thien_luong:07a', 'M3:menh:that_sat:19',
-    'P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:24a', 'P2M3:vu_khuc:menh:02', 'M3:menh:cu_mon:08d', 'M3:menh:thien_tuong:02', 'M3:menh:thai_am:02'];
+    'P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:24a', 'P2M3:vu_khuc:menh:02', 'M3:menh:cu_mon:08d', 'M3:menh:thien_tuong:02', 'M3:menh:thai_am:02',
+    'M3:menh:thien_co:03a'];
+// Each declared record's decision and adoption record come from its cohort (index into adoptionPins.json).
+const COHORT = {'M3:menh:thien_co:03a': {decision: D8REG, pin: 1}};
+const cohortOf = id => COHORT[id] ?? {decision: D8A, pin: 0};
+const AUTHORIZED = DECLARED.filter(id => cohortOf(id).decision === D8A); // what the real pinned base (D-8a only) authorizes today
 const wave = p => JSON.parse(fs.readFileSync(new URL(`../../docs/knowledge/research/${p}`, import.meta.url), 'utf8'));
 const UNITS = {'M3:menh:tham_lang:05a': 'v3-m3-menh-wave2c-units/wave2c-units.json', 'M3:menh:thien_luong:02': 'v3-m3-menh-wave2a-units/wave2a-units.json',
     'M3:menh:thien_luong:07a': 'v3-m3-menh-wave2a-units/wave2a-units.json', 'M3:menh:that_sat:19': 'v3-m3-menh-wave2b-units/wave2b-units.json',
@@ -26,7 +32,7 @@ const UNITS = {'M3:menh:tham_lang:05a': 'v3-m3-menh-wave2c-units/wave2c-units.js
     'P2M3:pha_quan:menh:02': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'P2M3:pha_quan:menh:03': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json',
     'P2M3:pha_quan:menh:24a': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json', 'P2M3:vu_khuc:menh:02': 'v3-m3-menh-wave1a-units/menh-wave1a-units.json',
     'M3:menh:cu_mon:08d': 'v3-m3-menh-wave1b-units/wave1b-units.json', 'M3:menh:thien_tuong:02': 'v3-m3-menh-wave1b-units/wave1b-units.json',
-    'M3:menh:thai_am:02': 'v3-m3-menh-wave2c-units/wave2c-units.json'};
+    'M3:menh:thai_am:02': 'v3-m3-menh-wave2c-units/wave2c-units.json', 'M3:menh:thien_co:03a': 'v3-m3-menh-wave2a-units/wave2a-units.json'};
 // Literal ENGINE_CAST witnesses of each declared unit, with their source expectation.
 const witnesses = id => wave(UNITS[id]).units.find(u => u.unitId === id).witnesses.filter(w => w.kind === 'ENGINE_CAST');
 // Unit ids are P2M3:<star>:menh:<n> or M3:menh:<star>:<n>.
@@ -56,12 +62,14 @@ test('authority: the pinned accepted base yields exactly the owner D-8a decision
     assert.equal(loadPublishedDomainAuthority(root, Date.now(), '7957930652239e5a18b902e44f3afea771c46c8d'), null);
 });
 
-test('declaration: the eleven declared records carry exactly the D-8a declaration in their digest-bound editorial definition', () => {
-    const adoptionSha = JSON.parse(fs.readFileSync(new URL('../src/knowledge/semantics/domainContracts/adoptionPins.json', import.meta.url), 'utf8'))[0];
+test('declaration: each declared record carries exactly its own cohort decision in its digest-bound editorial definition', () => {
+    const pins = JSON.parse(fs.readFileSync(new URL('../src/knowledge/semantics/domainContracts/adoptionPins.json', import.meta.url), 'utf8'));
     for (const id of DECLARED) {
-        const r = packet.records.find(x => x.starId === tokenOf(id));
-        assert.deepEqual(r.editorialDefinition.servedUnder, {decisions: [D8A], adoptionRecordSha256: adoptionSha}, id);
+        const r = packet.records.find(x => x.starId === tokenOf(id)), {decision, pin} = cohortOf(id);
+        assert.deepEqual(r.editorialDefinition.servedUnder, {decisions: [decision], adoptionRecordSha256: pins[pin]}, id);
     }
+    assert.equal(cohortOf('M3:menh:thien_co:03a').decision, D8REG, 'Thien Co 03a is declared under D-8 (D8-REG), not D8A-SOLO');
+    assert.equal(pins[1], '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3');
     // No other record declares anything.
     assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder).map(r => r.definition.unitId).sort(), [...DECLARED].sort());
 });
@@ -83,19 +91,34 @@ test('declaration: the cohort pin and the declaration rules refuse every missing
         ['adoption not cited', c, u, new Map([...sources].filter(([id]) => id !== 'D8A-ADOPTION'))],
         ['READY unit', c, {...u, encodeStatus: 'READY'}, sources], ['no blocker', c, {...u, blockers: []}, sources],
         ['unmapped blocker', c, {...u, blockers: ['D-8 (DSP-64)']}, sources], ['extra blocker', c, {...u, blockers: [...u.blockers, 'D-1 (SEAT)']}, sources]];
+    // The D-8 cohort (Thien Co 03a) declares D8-REG and its own adoption record, through the same rules.
+    const dc = JSON.parse(read('docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json')), du = wave(UNITS['M3:menh:thien_co:03a']).units.find(x => x.unitId === 'M3:menh:thien_co:03a');
+    assert.deepEqual(servedUnderOf(read, dc.candidates[0], du, new Map(dc.sources.map(s => [s.id, s]))).decisions, [D8REG]);
     for (const [label, cand, unit, src] of bad) assert.throws(() => servedUnderOf(read, cand, unit, src), undefined, label);
 });
 
-test('committed runtime: the released declared records are authorized only with the owner capability', () => {
+test('committed runtime: declared records are authorized only with an owner capability carrying their own decision', () => {
     const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
     const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released'), released = releasedRows.length;
-    // Ten of the eleven declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
+    // Eleven of the twelve declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
     const releasedDeclared = DECLARED.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
     assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
-    assert.equal(on.releasedCount(), released);
+    // The real pinned base carries D-8a only: the D8-REG record (Thien Co 03a) is dropped (its decision is not active), so it is never served and never makes a selection undetermined, until the base carries the D-8 adoption record.
+    assert.deepEqual([...activeDecisions(capability)], [D8A]);
+    assert.equal(on.releasedCount(), released - 1);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
     assert.equal(off.releasedCount(), released - releasedDeclared.length);
+    // Thien Co 03a (D8-REG) is never served on the real base: the owner capability does not carry its decision. A positive is undetermined, never APPLIES.
+    const co = releasedRows.find(c => c.candidateId === tokenOf('M3:menh:thien_co:03a'));
+    assert.ok(co);
+    const coWitnesses = witnesses('M3:menh:thien_co:03a');
+    assert.deepEqual(coWitnesses.map(w => w.expected), ['APPLIES', 'UNRESOLVED', 'DOES_NOT_APPLY', 'DOES_NOT_APPLY']);
+    for (const w of coWitnesses) {
+        const dto = on.interpret({...w.cast, name: ''}, {starId: 'thien_co', palaceId: 'menh'});
+        assert.equal(dto.interpretations.filter(i => i.paragraphs[0] === co.publicContent.paragraphs[0]).length, 0, `03a ${w.id} not served on the real base`);
+        assert.notEqual(dto.availability, 'released', `03a ${w.id}`);
+    }
     for (const id of DECLARED) for (const w of witnesses(id)) {
         const dto = off.interpret({...w.cast, name: ''}, {starId: starOf(id), palaceId: 'menh'});
         const record = packet.records.find(r => r.starId === tokenOf(id));
@@ -105,7 +128,7 @@ test('committed runtime: the released declared records are authorized only with 
     }
 });
 
-test('SYNTHETIC approval: declared records serve only on their literal solo-host positive; negatives and co-hosted charts do not', () => {
+test('SYNTHETIC approval: D-8a records serve only on their literal solo-host positive; negatives and co-hosted charts do not; the D8-REG record is never served on the real base', () => {
     const {texts, artifactText} = synthetic();
     const runtime = createV3ReleaseRuntime(texts, artifactText, {root});
     const off = createV3ReleaseRuntime(texts, artifactText, {root, domainAuthority: () => null});
@@ -115,11 +138,11 @@ test('SYNTHETIC approval: declared records serve only on their literal solo-host
         for (const w of witnesses(id)) {
             const input = {...w.cast, name: ''}, mine = dto => dto.interpretations.filter(i => i.paragraphs[0] === record.publicContent.paragraphs[0]);
             const served = mine(runtime.interpret(input, selection));
-            if (w.expected === 'APPLIES') {
+            if (w.expected === 'APPLIES' && AUTHORIZED.includes(id)) {
                 assert.equal(served.length, 1, `${id} ${w.id} served`);
                 const {applicability, provenance, ...content} = served[0];
                 assert.equal(applicability, 'APPLIES'); assert.ok(provenance); assert.deepEqual(content, record.publicContent);
-            } else assert.equal(served.length, 0, `${id} ${w.id} (${w.expected}) not served`);
+            } else assert.equal(served.length, 0, `${id} ${w.id} (${w.expected}${AUTHORIZED.includes(id) ? '' : ', D8-REG not in the real base'}) not served`);
             // Without the owner capability, or with a simulated one, a declared record is never served.
             assert.equal(mine(off.interpret(input, selection)).length, 0, `${id} ${w.id} off`);
             assert.equal(mine(simulated.interpret(input, selection)).length, 0, `${id} ${w.id} simulated`);

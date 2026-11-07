@@ -32,6 +32,7 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-TTM6bWVuaDpjdV9tb246MDhk': 'e299e23e7ccfbd02fa8169a2c6f40cdc734a77ef539ad6bf0ef5478d4c3cae29',
     'v3u-TTM6bWVuaDp0aGllbl90dW9uZzowMg': 'ecf6e26cde079e07d3c35c28182a5fd371a34d3bab3f8b301d37bdaa34d0c96c',
     'v3u-TTM6bWVuaDp0aGFpX2FtOjAy': '6ddc3f77d4a3cdb58fe6270446aa34354eded60b09d84fd69686b80ac1226113',
+    'v3u-TTM6bWVuaDp0aGllbl9jbzowM2E': 'f4dc4e61b576a6dfdbb74775735f879d1b7abd42030f95564a794c1b345fe081',
     'v3u-UDI6cGhhX3F1YW46cGh1X3RoZToy': 'cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab',
     'v3u-UDI6dGhhbV9sYW5nOnBodWNfZHVjOjM': '18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b',
     'v3u-UDI6bGllbV90cmluaDpwaHVjX2R1Yzo1': 'cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2',
@@ -51,6 +52,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry
+// (Thien Co 03a, MDC-D8/1#D8-REG). The real runtime serves V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
+export const V3_COMMITTED_UNSERVED = Object.freeze(['v3u-TTM6bWVuaDp0aGllbl9jbzowM2E']);
+export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];
 export const releasedIdsOf = artifact => artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId);

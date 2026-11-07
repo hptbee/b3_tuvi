@@ -9,7 +9,7 @@ import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import TuViWorkspace from './TuViWorkspace';
-import {committedReleasedCount} from '../test/v3CommittedArtifact';
+import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
 import {TIME_TEXT} from '../tuvi/vocabulary';
 import {UNDETERMINED_NOTE} from './ReleasedV3Readings';
@@ -38,7 +38,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
   calls.push({pathname,body:JSON.parse(options.body??'null')});
   return remote(pathname,options);
  });
- expect(host.realReleased).toBe(committedReleasedCount);
+ expect(host.realReleased).toBe(committedReleasedCount-committedUnservedIds.length);
  const input=host.cases.find(c=>c.id==='positive-that-sat').input;
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
@@ -195,8 +195,8 @@ const palaceCases=[
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
- expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(58);expect(committedReleasedCount).toBe(44);
+ expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));// Thiên Cơ 03a (D8-REG) is released but not served, so it has no rendering witness yet.
+ expect(artifact.candidates).toHaveLength(59);expect(committedReleasedCount).toBe(45);
  // Withheld: the six OD-PP-1 commissioned rejections, Thiên Đồng 04a (rights wording), the Quan Lộc batch.
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:thien_dong:04a','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 });

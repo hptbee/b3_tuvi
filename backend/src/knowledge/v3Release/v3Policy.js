@@ -28,6 +28,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "5d6a912130cf1f51f403fe44bcdde2d4a9093a4b90802464b31d5288ef286d0b","b7e7689c87fc9b57d83daa2568c54608ac34ab8fb64403d96e45163792134aba",
  "a7267162a32301cae7798f13d2824248f233196831575e89bc14116df65e37bd","71f1f66cf979df97481e7f070f1b0273866b9d9613efcd67442584d397607ae9",
  "5d2cb67c826811ebac4c6a0e76d07683d91651b52a23017f1c4948286e7b800e",
+ // Served only under the owner-adopted D-8 decision (MDC-D8/1#D8-REG, cohort schema /2): Thiên Cơ 03a.
+ "1870451185979d35c6d036b336c8f4906d4fa5081c671a593f589b922cc4648e",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.

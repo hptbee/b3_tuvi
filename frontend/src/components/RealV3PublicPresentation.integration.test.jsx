@@ -7,15 +7,15 @@ import {fork} from 'node:child_process';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import http from 'node:http';
 import TuViChart from './TuViChart';
-import {committedReleasedCount,committedTotalCount} from '../test/v3CommittedArtifact';
+import {committedReleasedCount,committedTotalCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 let child,host;
 beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host startup deadline'));},30000);child.once('message',data=>{clearTimeout(timer);resolve(data);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Public fixture host exited ${code}`));});});
 },35000);
 afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
 it('synthetic cohort is rendered from real selected star with full adverse conditions/source, separately from the committed release',async()=>{
- expect(host.realReleased).toBe(committedReleasedCount);// The fixture's `now` predates the D-8a adoption, so its four declared records are not authorized, and 04a is held by the rights-wording gate.
- expect(host.fixtureReleased).toBe(committedTotalCount-5);const calls=[];
+ expect(host.realReleased).toBe(committedReleasedCount-committedUnservedIds.length);// The fixture's `now` predates the D-8a adoption, so its twelve declared records (eleven D-8a plus Thiên Cơ 03a under D8-REG) are not authorized, and 04a is held by the rights-wording gate.
+ expect(host.fixtureReleased).toBe(committedTotalCount-13);const calls=[];
  vi.stubGlobal('fetch',(url,options={})=>{
   calls.push({url,body:JSON.parse(options.body??'null')});
   if(!String(url).endsWith('/api/released-interpretations/v3'))return Promise.resolve(new Response('{}',{status:404}));

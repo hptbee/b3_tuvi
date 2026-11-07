@@ -83,10 +83,11 @@ test('gate: the decision spec pin (077a0803...) and an absent spec file close th
     assert.ok(codes(check(other, { specText: '{}' })).includes('DECISION_SPEC_CHANGED'));
 });
 
-test('gate: TRUSTED_ADOPTION_RECORD_SHA256 holds only the owner D-8a record pin and is frozen; a well-formed but unpinned record is not adopted', () => {
+test('gate: TRUSTED_ADOPTION_RECORD_SHA256 holds only the owner D-8a and D-8 record pins and is frozen; a well-formed but unpinned record is not adopted', () => {
     assert.ok(Array.isArray(TRUSTED_ADOPTION_RECORD_SHA256));
-    // The single pin is the owner's M3-D8A adoption record (owner-written decision of 2026-11-05).
-    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21']);
+    // The pins are the owner's M3-D8A adoption record (owner-written decision of 2026-11-05) and, appended after it,
+    // the owner's M3-D8 adoption record (owner-written decision of 2026-11-07).
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']);
     assert.ok(Object.isFrozen(TRUSTED_ADOPTION_RECORD_SHA256));
     assert.throws(() => TRUSTED_ADOPTION_RECORD_SHA256.push('x'), TypeError);
     // every field valid, spec missing and not hash-pinned: exactly those two problems
@@ -1027,14 +1028,15 @@ test('static isolation: no domain-contract module reads process.env, writes a fi
     assert.ok(/authorised\(capability\)/.test(app));
 });
 
-test('static isolation: the only adoption record is the owner D-8a record, and it is the pinned one', () => {
+test('static isolation: the only adoption records are the owner D-8a and D-8 records, and they are the pinned ones', () => {
     const adoptionDir = join(root, 'docs', 'planning', 'adoption');
     const records = readdirSync(adoptionDir).filter((n) => /\.adoption\.json$/.test(n));
-    assert.deepEqual(records, ['M3-D8A.adoption.json'], 'an owner adoption record opens the gate only with a code-pinned hash on an accepted base');
+    assert.deepEqual(records.sort(), ['M3-D8.adoption.json', 'M3-D8A.adoption.json'], 'an owner adoption record opens the gate only with a code-pinned hash on an accepted base');
     assert.equal(sha(lfText(readFileSync(join(adoptionDir, 'M3-D8A.adoption.json'), 'utf8'))), 'b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21');
+    assert.equal(sha(lfText(readFileSync(join(adoptionDir, 'M3-D8.adoption.json'), 'utf8'))), '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3');
     const policyDir = join(root, 'docs', 'knowledge', 'releases', 'policy-adoptions');
     if (existsSync(policyDir)) assert.deepEqual(readdirSync(policyDir).filter((n) => /domain|M3|MDC/i.test(n)), []);
-    for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), c.id === 'MDC-D8A/1', c.id);
+    for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), ['MDC-D8A/1', 'MDC-D8/1'].includes(c.id), c.id);
     // the real decision spec pinned in the gate is not present on this branch
     if (!existsSync(join(root, DECISION_SPEC.path))) assert.equal(loadDomainContractAuthority(root, NOW).report.adopted, false);
 });
