@@ -7,7 +7,7 @@ import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {V3_RECORD_IDS,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
-import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RELEASED, V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 import {normalizeChartReadings} from '../../frontend/src/tuvi/chartReadings.js';
 import {loadM5P3Adapter,prepareM5P3Chart,evaluateM5ForP3,projectM5P3Evidence} from '../src/knowledge/semantics/m5P3Adapter/index.js';
 import {committed} from './helpers/m6Fixtures.mjs';
@@ -24,7 +24,8 @@ async function host(t,release=defaultV3Release){
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
 test('actual artifact returns only the released Tham Lang at Phuc Duc and Vu Khuc at Thien Di across twelve palace groups',async t=>{
- assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RELEASED.length);
+ // Thien Co 03a (declared under D-8, not yet on the pinned base) is released in the artifact but not authorized at runtime.
+ assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
@@ -46,7 +47,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc and Vu Khu
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,11);
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,12);
  // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
  // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);

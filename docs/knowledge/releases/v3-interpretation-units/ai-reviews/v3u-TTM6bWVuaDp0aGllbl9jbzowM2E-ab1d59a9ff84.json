@@ -1,0 +1,134 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9jbzowM2E",
+  "reviewedDigest": "ab1d59a9ff84d67cac280ddd3c7e28f1beea8ae9a8b7c6b21f0ebfe7001f7877",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T06:25:43Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "detailVi and relationNoticeVi paraphrase the Thiên Lương section (J2:332: 與天機同行居翰苑，善談兵 … 下賤孤寡夭折), but J2:332 is not among the bundle citations or the sentenceMap sourceIds (only J2:146-162, the W2A files, the policy and the D-8 records). The paraphrase itself is accurate against the transcription; the citation set should name the line it relies on.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi; citations"
+        },
+        {
+          "severity": "LOW",
+          "text": "The paragraph's gloss 'nghĩa là Thiên Cơ ở cung Mệnh hội hợp với Thiên Lương' adds 'ở cung Mệnh', which the clause does not state; it is the conventional reading of a star section's opening prose and is acceptable, but it is phrased as the meaning of the quoted words.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Encoded condition: Thiên Cơ in Mệnh AND (Thiên Lương in Mệnh OR (Thiên Lương in tam phương tứ chính AND UNRESOLVED)). Under MDC-D8/1#D8-REG (DSP-64 chosen zone, DSP-11 placeholder) the record is determinately positive only where Thiên Lương is in Mệnh itself; this arm MATCHes under every recorded DSP-64/DSP-11 alternative, so it is convention-invariant. Geometry checked independently (Lương = 8 − Cơ, branch index): co-seat only at Thìn/Tuất; tam hợp at Tý, Ngọ, Dần, Thân; xung at Sửu, Mùi (UNRESOLVED, not served); outside the zone at Mão, Tị, Dậu, Hợi. conditionVi states exactly this, with no sex gate (none in source) and no invented condition. The scope limitation is disclosed in cautionVi as the page's reading, not the book's words.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The gateway amendment says a declared record is UNRESOLVED on a co-hosted chart; every chart this record can apply on is co-hosted by Thiên Lương. If that rule covers a co-host NAMED_IN_CONDITION, the record would be not_evaluable on all its charts. This does not make the served text inaccurate; it is an engineering applicability question to confirm.",
+          "locator": "refs gateway contract, 'With the capability'"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Rule E / OD-INTERP-02 omission in the counterpart line. relationNoticeVi reproduces J2:332's Cơ-Lương clause and its adverse tail (hãm địa gặp Hỏa, Kình phá cục thì hèn kém, cô quả, yểu chiết) but drops the next clause of the same line, 逢天機耗殺清閑，僧道受製誥 (Thiên Lương meeting Thiên Cơ with Hao and sát stars: thanh nhàn, the monastic path, tăng đạo được phong chế cáo). It names Thiên Cơ explicitly and bears on every served chart (Cơ and Lương together in Mệnh) as the contrary outcome of the same pairing; its operand set (耗殺) is undefined, which is a reason to disclose it as open, not to omit it.",
+          "locator": "publicContent.relationNoticeVi; J2:332"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Rule E omission of the verse most directly about the served seat. J2:343 (Thiên Lương male-chart verses): 辰戌機梁非小補，破軍卯酉不為良，女人得此為孤獨，克夫刑子守空房. It addresses Thiên Cơ + Thiên Lương at Thìn/Tuất, exactly the only charts this record is served on: favourable (không phải lợi nhỏ) for men, and for women an adverse reading (cô độc, khắc chồng, hình con, giữ phòng không) whose attachment (to 辰戌機梁, to 破軍卯酉, or both) is open. Neither the favourable half nor the adverse female half is disclosed, while the notice discloses many clauses that cannot apply at Thìn/Tuất.",
+          "locator": "publicContent.relationNoticeVi; J2:343"
+        },
+        {
+          "severity": "LOW",
+          "text": "The decadal-limit verses of the Thiên Cơ section (J2:161 favourable; J2:162 adverse, ending 須知此歲入南柯) are only named ('Mục này còn có các bài quyết về vận hạn'). They are timing readings, not natal, and both polarities are named equally, so the balance is not skewed; still, a one-line paraphrase would meet the disclosure standard better.",
+          "locator": "publicContent.relationNoticeVi; J2:160-162"
+        },
+        {
+          "severity": "LOW",
+          "text": "Minor softening of favourable wording: 榮膺誥命貴無倫 rendered 'được phong tặng vinh hiển' (drops 貴無倫, quý không ai bằng); 職位高遷面帝王 rendered 'chức vị thăng cao' (drops 面帝王). Adverse clauses are rendered at full strength (dâm tiện, vợ lẽ, kỹ nữ, tì nữ, hại chồng khắc con, yểu thọ, cô quả, yểu chiết).",
+          "locator": "publicContent.relationNoticeVi; J2:155, J2:158"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "利益 (seat-table brightness grade) is rendered 'ở thế lợi ích'; the customary term is 'lợi địa' (or 'lợi'). 居翰苑 is rendered 'ở hàn uyển' without a gloss (Hàn lâm viện, văn quan); readers may not recognise it.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Hán-Việt reading 'dữ Thiên Lương hội hợp thiện đàm binh' and the gloss 'giỏi bàn việc binh' are correct. Other renderings checked against J2:147-159 and J2:332 (thân dài đẫy đà, tính nóng vội mà lòng hiền, mưu cơ hay biến đổi, hạ cục, cô độc nghèo khó, ra làm tướng vào làm tướng quốc, lẳng lơ khéo léo) are accurate and natural.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The closing sentence of relationNoticeVi ('Mỗi lời ấy … lời trên không làm nhẹ, không thay thế lời nào trong số đó') presents the listed clauses as the set bearing on this reading, but two clauses about the Cơ-Lương pairing are absent (J2:332 逢天機耗殺清閑; J2:343 辰戌機梁 … 女人得此為孤獨，克夫刑子守空房). Their open points (the undefined 耗殺 set; which half of J2:343 the 女人得此 line attaches to) are therefore not shown as gaps. The open zone question for 會合 itself is shown neutrally and well.",
+          "locator": "publicContent.relationNoticeVi; J2:332; J2:343"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Theo sách, đây là lời tốt.' The book does not grade the clause; the favourable valence is B3's coding from the wording 善談兵. Wording such as 'Lời sách mang nghĩa tốt' would avoid attributing B3's grading to the book.",
+          "locator": "publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi: 'vì vậy trường hợp cùng cung chắc chắn nằm trong lời “hội hợp”' is a B3 inference from the seat table (J2:152), whereas the research notes keep the meeting relation and the co-seat apart (KRB4-M-CO). 'Chắc chắn' overstates; 'được xem là nằm trong' would be accurate.",
+          "locator": "publicContent.sourceExplanationVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi explicitly says 'giỏi bàn việc binh' is traditional imagery and not a prediction about the reader's career or life. No certain medical, mortality or fertility prediction appears; adverse longevity terms are given as the book's words.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, electronic transcription juan 2, Thiên Cơ section opening prose, is correct for the served clause (J2:147). sourceDisclosureVi states the transcription is not collated with an original print. No authentication or rights clearance is claimed; definition.sourceAuthentication and definition.rights are UNRESOLVED. Classical text is quoted only for the eight-character clause; the rest is paraphrase. No internal ids or editor-directed text appear in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; definition"
+        },
+        {
+          "severity": "LOW",
+          "text": "Statements from the Thiên Lương section are attributed in prose ('Trong mục sao Thiên Lương') but the line (J2:332) is missing from the formal citations (see source_fidelity).",
+          "locator": "citations; sentenceMap"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served clause 與天梁會合善談兵 (J2:147) is quoted and translated accurately, its favourable polarity kept, and the encoded condition matches the source: under MDC-D8/1#D8-REG the record is positive only where Thiên Cơ and Thiên Lương share Mệnh (Thìn/Tuất, geometry verified independently), the tam phương tứ chính arm stays UNRESOLVED and is disclosed as open, and the restriction is disclosed neutrally as the page's reading, not the book's words. The Thiên Cơ section's continuation and contrary clauses (stems and seat list, the Tị/Dậu/Sửu/Hợi hạ cục, the female-chart adverse lines, the seat table, the male and female verses) are disclosed at full strength. Two clauses bearing directly on the served charts are omitted: the J2:332 tail 逢天機耗殺清閑，僧道受製誥 in the counterpart line itself, and the J2:343 verse 辰戌機梁非小補 … 女人得此為孤獨，克夫刑子守空房, which addresses exactly Cơ-Lương at Thìn/Tuất with an adverse female reading of open attachment. The notice's closing sentence implies completeness, so these gaps are not acknowledged. These are MEDIUM defects under Rule E / OD-INTERP-02 (polarity_preservation, disputes_and_gaps). Lesser points: J2:332 missing from citations; 'Theo sách, đây là lời tốt' attributes B3's valence to the book; 'chắc chắn' overstates an inference; 'thế lợi ích' for 利益; limit verses only named; slight softening of two favourable phrases; possible gateway co-host UNRESOLVED behaviour to confirm. Source authentication and rights remain UNRESOLVED; this review clears neither.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context; read only files in the review directory. sha256 verified with sha256sum, all matching MANIFEST.txt: bundle.json a990ccc9adef403442028ea012622c5522b99ac5142c9e277f7923fcabb3b9d7; refs/docs__engineering__INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967f778cb4c29080a07358d0293f98cb7e0e93a99d1a50eb5ae5ff0c278; refs/docs__knowledge__research__juan2-palace__foundational-family-packet__derived-juan2.txt b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; refs/docs__knowledge__research__v3-m3-menh-wave2a-units__SOURCE_EVIDENCE.md b117fb39baf18b69434c2358f6da89a2f60f69cd1223e6d3a424b954a525d294 (searched); refs/docs__knowledge__research__v3-m3-menh-wave2a-units__wave2a-units.json ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee (searched); refs/docs__planning__M3_DECISION_CONTRACT_D8.md 52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0; refs/docs__planning__adoption__M3-D8.adoption.json 6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3; refs/docs__tuvi__INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624. J2 lines 140-165, 55-62 and 331-348 read in full. API request ids are not visible to this session."
+}

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deriveStarRelease, readInputs } from '../scripts/buildStarRelease.mjs';
+import { V3_WAVE_COHORTS } from '../src/knowledge/v3Release/v3Inputs.js';
 import { RELEASED_STAR_IDS, unreleasedTextIn } from './fixtures/aiReleaseFixtures.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -48,6 +49,12 @@ test('the image includes the runtime artifact through backend/src', () => {
     assert(runtime.includes("new URL('./star-release.v2.json', import.meta.url)"), 'the runtime loads the artifact relative to itself');
 });
 
+test('every registered V3 wave cohort and unit source is copied into the image', () => {
+    const required = [...new Set(V3_WAVE_COHORTS.flatMap(({ cohort, units }) => [cohort, units]))];
+    const missing = required.filter(target => !sources.some(source => copies(source, target)));
+    assert.deepEqual(missing, [], 'registered source derivation must not lose cohorts in Git-less images');
+});
+
 test('the image permits only exact V3 governance inputs; no legacy packets/ledgers, private bundles or review tools', () => {
     const v3Inputs = [
         'docs/engineering/release-preparation/p2-palaces-cohort-2/candidates.authored.json',
@@ -70,6 +77,11 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
         'docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md',
         'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-vu-khuc-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json',
+        'docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json',
         'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',
         'docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json',

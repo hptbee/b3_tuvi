@@ -47,7 +47,9 @@ export const V3_WAVE_COHORTS=Object.freeze([
  cohortOf(`${R}v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json`,'89e8986a5bb607b8141759a5ec173638aa638ffc627df54af6f3f4dedb9bbfcf',
   `${R}v3-m3-menh-wave1b-units/wave1b-units.json`,'63b9770b9341bee8bef129895fbcacbef7f4a93b2ac5acce47403bc4a27caa1b',WAVE_UNIT_IDS.slice(31,32)),
  cohortOf(`${R}v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json`,'c942ddca59f6f8d77f7494c0d16d51975b32465d8762ead3349915ffd4030167',
-  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(32,33))]);
+  `${R}v3-m3-menh-wave2c-units/wave2c-units.json`,'477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194',WAVE_UNIT_IDS.slice(32,33)),
+ cohortOf(`${R}v3-m3-menh-thien-co-d8-editorial/candidates.authored.json`,'d9ba63d72fdf3e193d8a9b9b854ad7ba6070b30020bac1536c1eae8db2a1bbb8',
+  `${R}v3-m3-menh-wave2a-units/wave2a-units.json`,'ef645dc1a73e4492fe2a630589c66220ea118a3449a8a84c6612e28f59f91dee',WAVE_UNIT_IDS.slice(33,34))]);
 // Reviewed relation successors (wave2-relation-successors.v1.json) that touch a unit are part of its digest-bound lineage.
 const SUCCESSOR_FILE='backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json';
 const successorLineage=(read,id)=>{const t=lfRead(read,SUCCESSOR_FILE);if(t===null)throw Error();const s=parseStrictJson(t).successors.filter(r=>r.left===id||r.right===id);return s.length?{relationSuccessors:s,relationSuccessorsFileSha256:sha256Hex(t)}:{};};
@@ -84,7 +86,10 @@ export function deriveRef001CohortRecords(read){
 const COHORT_SCHEMAS=Object.freeze(['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2']);
 // Wave 1a writes the same SCOPE-1 blocker without its parenthetical ('D-8a'); both spellings name exactly D-8a.
 const D8A_SOLO=Object.freeze({decision:'MDC-D8A/1#D8A-SOLO',adoptionRecord:'docs/planning/adoption/M3-D8A.adoption.json'});
-export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO});
+// D-8 (M3-DFR-D8/1, statements S1, S2) adopts D8-REG for its named p1 registry entries (contracts.js D8_REG_IDS); a unit blocker that is
+// exactly one of those ids is classified D8_REG (blockerGroups.js). Only the ids a declared unit carries are listed here.
+const D8_REG=Object.freeze({decision:'MDC-D8/1#D8-REG',adoptionRecord:'docs/planning/adoption/M3-D8.adoption.json'});
+export const V3_DECISION_FOR_BLOCKER=Object.freeze({'D-8a (SCOPE-1)':D8A_SOLO,'D-8a':D8A_SOLO,'DSP-11':D8_REG,'DSP-64':D8_REG});
 const ADOPTION_PINS='backend/src/knowledge/semantics/domainContracts/adoptionPins.json';
 export function servedUnderOf(read,c,u,sources){
  if(!exact(c.servedUnder,['decisions','adoptionRecordSha256']))throw Error();

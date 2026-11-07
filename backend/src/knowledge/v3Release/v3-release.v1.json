@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "a9272309d922a3e28d2dd5eef55f89c60a306e5de47fe8779a3cb03b2bc2fb33",
-    "aiLedgerSha256": "17aeb85fce9dcb58b102f32f9870cbf6b01629d7f22e9925150be10c7f666d6e",
+    "packetSha256": "d4550146546fe316cadff55e62b7a2de4fa3d40edeb7ec99bff8c2fd408fd838",
+    "aiLedgerSha256": "15c491d73303cfb4b3f70411614e031bfa894509a184b43fa64d7d6accc16836",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "898816055144c20427628b08bbd7352a374ee376505e34d6663dfc4691b79f0f"
+    "reportsSha256": "d512daa1d430f5ccce2efab0ecd5f77f5d763455ed7eeaf944c5fb52d9257d87"
   },
   "candidates": [
     {
@@ -800,6 +800,33 @@
         "sourceExplanationVi": "Câu này là phần mô tả chung ở đầu mục sao Thái Âm, quyển 2, ngay sau câu giới thiệu Thái Âm thuộc Thủy, thuộc cả Nam Đẩu và Bắc Đẩu, hóa khí là phú, là sao mẹ, lại là sao vợ, chủ điền trạch. Sách không nói phần mô tả chung này dành riêng cho trường hợp Thái Âm đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
         "relationNoticeVi": "Cùng đoạn, sách viết tiếp: cung Thân gặp Thái Âm thì theo mẹ, làm con kế, con nuôi; ở hãm địa dù hóa Khoa, Quyền, Lộc lại luận là hung, ra ngoài, rời tổ thì tốt; lại gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì tửu sắc tà dâm, hạ tiện, yểu chiết. Sách cũng viết: hợp nhất là người sinh năm Nhâm, Mậu lập Mệnh ở Hợi, Mão, Mùi là hợp cách; người sinh năm Ất, Canh, Mậu lập Mệnh ở Hợi là thượng cách, người sinh năm Đinh kém hơn, người sinh năm Ất hợp cách; người sinh năm Đinh, Mậu được hóa Khoa, Quyền, Lộc thì tốt. Riêng cho nữ mệnh, câu cuối đoạn viết: hội Thái Dương nhập miếu thì được phong tặng làm phu nhân; nếu ở hãm địa thì hại chồng, khắc con, thuộc hạng thê thiếp, kỹ nữ. Các dòng kế tiếp nói theo từng cung, trong đó Mão, Thìn, Tỵ là hãm địa, người sinh năm Ất, Nhâm, Mậu thì cô quả, không bền lâu. Những lời ấy có điều kiện riêng (cung Thân, độ sáng của sao, Tứ Hóa, các sao gặp gỡ, năm sinh, cung an Mệnh, hoặc lá số nữ), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thái Âm, đoạn văn xuôi đầu mục.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-TTM6bWVuaDp0aGllbl9jbzowM2E",
+      "publication": "released",
+      "contentDigest": "f4dc4e61b576a6dfdbb74775735f879d1b7abd42030f95564a794c1b345fe081",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "menh",
+        "cohostStarIds": [
+          "thien_luong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư chép trong mục sao Thiên Cơ: “dữ Thiên Lương hội hợp thiện đàm binh”, nghĩa là Thiên Cơ ở cung Mệnh hội hợp với Thiên Lương thì giỏi bàn việc binh. Trang xếp lời này là lời tốt."
+        ],
+        "conditionVi": "Lời này áp dụng khi Thiên Cơ ở cung Mệnh và Thiên Lương cũng ở chính cung Mệnh, tức hai sao cùng một cung (điều này xảy ra khi cung Mệnh ở Thìn hoặc Tuất), không phân biệt nam nữ. Khi Thiên Lương không ở trong cung Mệnh mà chỉ ở một cung tam hợp hoặc cung xung chiếu với Mệnh, lời này chưa được đưa ra.",
+        "exclusionVi": "Câu này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng, năm sinh hay Tứ Hóa.",
+        "cautionVi": "“Giỏi bàn việc binh” là hình ảnh truyền thống về tính cách và tài năng; đây không phải lời dự đoán về nghề nghiệp hay đời sống của người có lá số. Sách chỉ viết “hội hợp”, không nói rõ hai sao phải cùng cung hay chỉ cần gặp nhau trong tam phương tứ chính. Việc chỉ đưa ra lời này khi hai sao cùng ở cung Mệnh là cách đọc của trang, không phải lời của sách; trường hợp Thiên Lương ở cung tam hợp hoặc xung chiếu, sách để ngỏ và trang chưa đưa ra kết luận.",
+        "sourceExplanationVi": "Câu này nằm trong đoạn văn xuôi đầu mục sao Thiên Cơ, quyển 2, ngay sau phần mô tả Thiên Cơ nhập miếu: thân dài đẫy đà, tính nóng vội mà lòng hiền, mưu cơ hay biến đổi. Trong mục sao Thiên Lương, sách cũng có ý tương ứng: Thiên Lương cùng đi với Thiên Cơ thì giỏi bàn việc binh. Bảng vị trí của mục Thiên Cơ ghi rằng ở Thìn, Tuất Thiên Cơ đồng cung với Thiên Lương; vì vậy trang xem trường hợp cùng cung là nằm trong lời “hội hợp”, còn phạm vi rộng hơn thì chưa được xác định.",
+        "relationNoticeVi": "Cùng câu, sách viết tiếp: người sinh năm Ất, Bính, Đinh gặp sao này nhập miếu thì hóa cát; được Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thái Âm tụ hợp, tọa ở Tị, Dậu, Sửu, Hợi, Mão, Mùi thì quyền lộc không nhỏ, văn võ đều đại quý cực phẩm. Nhưng cũng trong đoạn ấy sách viết: thêm Cự Môn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ, ở Tị, Dậu, Sửu, Hợi là hạ cục, cô độc nghèo khó, dù có tài quan hiển quý cũng không bền lâu, chỉ hợp với người buôn bán, làm nghề khéo tay. Về nữ mệnh, sách viết: Thiên Cơ nhập miếu thì tính cương cường, có quyền hành, giữ nhà, giúp chồng, lợi con; nhưng Thiên Lương, Thái Âm, Cự Môn gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung hợp cung Tài Bạch thì dâm tiện, làm vợ lẽ, kỹ nữ, tì nữ, nếu không thì hại chồng khắc con. Bảng vị trí trong mục ghi độ sáng và năm sinh hợp cách cho từng cặp cung; riêng ở Thìn, Tuất, Thiên Cơ ở lợi địa, đồng cung với Thiên Lương, người sinh năm Nhâm, Canh, Đinh là có phúc; ở Tị, Hợi bình hòa, người sinh năm Bính, Nhâm, Mậu hợp cục nhưng không bền; ở Sửu, Mùi là hãm địa. Bài quyết cho nam mệnh viết: Cơ, Nguyệt, Thiên Lương hợp Thái Dương thì người thường giàu đủ, tậu ruộng vườn, người làm quan gặp Khoa, Quyền, Lộc thì chức vị thăng cao, được diện kiến bậc đế vương; nhưng Thiên Cơ hóa Kỵ rơi vào nhàn cung thì dù có tài quan cũng không vinh, tiêu hết gia tài lại thêm yểu thọ, phiêu bạt làm tăng đạo ở trong núi. Bài quyết cho nữ mệnh viết: nữ mệnh Thiên Cơ có cát tinh phù trợ thì làm việc tháo vát hơn chồng, Quyền Lộc thủ chiếu thì được phong cáo mệnh vinh hiển, quý không ai bằng; nhưng Thiên Cơ cùng Thái Âm thì nữ mệnh có dáng vẻ lẳng lơ khéo léo, áo cơm sung túc mà rốt cuộc không tốt đẹp, làm kỹ nữ, làm thiếp, chủ việc dâm. Bài quyết vận hạn trong mục viết: hạn gặp Thiên Cơ có Khoa, Quyền, Lộc thì làm nên việc lớn, ra vào buôn bán hay gặp quý nhân, phát tài phát phúc; nhưng Thiên Cơ chiếu hạn thì không yên ổn, việc nhà rối ren, việc ngoài nhiều, gặp thêm Kình Dương, Đà La cùng Cự Môn thì sách viết năm ấy “vào Nam Kha” (đó là hình ảnh truyền thống của sách về vận hạn, không phải lời đoán định). Trong mục sao Thiên Lương, câu tương ứng viết: cùng đi với Thiên Cơ thì ở hàn uyển (chốn Hàn lâm, tức làm quan văn), giỏi bàn việc binh; có Tả Phù, Hữu Bật, Văn Xương, Văn Khúc hội họp thì ra làm tướng, vào làm tướng quốc; nhưng phải nhập miếu mới phú quý, ở hãm địa gặp Hỏa Tinh, Kình Dương phá cục thì hèn kém, cô quả, yểu chiết. Câu ấy viết tiếp, và cũng gọi tên Thiên Cơ: Thiên Lương gặp Thiên Cơ cùng sao Hao và sát tinh thì sống thanh nhàn, làm tăng đạo mà được ban chế cáo; sách không nói rõ là những sao Hao, sát tinh nào, nên lời này còn để ngỏ. Tiếp đó sách viết: người sinh năm Nhâm, an Mệnh ở Hợi, Mão, Mùi thì phú quý song toàn. Bài quyết cho nam mệnh trong mục Thiên Lương có câu nói thẳng về Thiên Cơ, Thiên Lương ở Thìn, Tuất: Cơ Lương ở Thìn, Tuất không phải lợi nhỏ; Phá Quân ở Mão, Dậu thì không tốt; đàn bà được cách này thì cô độc, khắc chồng, hình con, giữ phòng không. Sách không nói rõ câu về đàn bà gắn với Cơ Lương ở Thìn, Tuất, với Phá Quân ở Mão, Dậu, hay với cả hai; trang để ngỏ điều này, và đây là lời sách, không phải lời đoán định. Những lời nêu trên chưa phải là tất cả: mục sao Thiên Cơ, mục sao Thiên Lương và các phần khác của sách còn những lời liên quan chưa được nêu ở đây. Mỗi lời có điều kiện riêng (có lời phụ thuộc vào độ sáng của sao, năm sinh, Tứ Hóa hoặc sao ở cung khác, có điều kiện hiện chưa xác định được), được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào, kể cả những lời chưa được nêu.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thiên Cơ, đoạn văn xuôi đầu mục.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {
