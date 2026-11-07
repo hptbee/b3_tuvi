@@ -1,5 +1,5 @@
 // Explicit additive registration; historical 12-record source packet stays frozen.
-export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'tuong_quan', 'dau_quan', 'pha_toai', 'thien_quan', 'phuong_cac', 'long_tri', 'thien_phuc']);
+export const SUPPORTING_ADDITION_IDS = Object.freeze(['quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than', 'thai_tue', 'quan_phu_f9', 'thieu_am', 'tuong_quan', 'dau_quan', 'pha_toai', 'thien_quan', 'phuong_cac', 'long_tri', 'thien_phuc', 'thien_khong', 'dao_hoa']);
 export const SUPPORTING_ADDITION_PATH = 'docs/engineering/release-preparation/supporting-blessing-1/registration.json';
 export const SUPPORTING_ADDITION_SHA256 = '65f224199bb3bac5702e06c5472863f6d7f61463408e2913c0f1cba9125a10a0';
 export const SUPPORTING_ADDITION_SOURCE = 'docs/engineering/release-preparation/supporting-blessing-1/evidence/t1-quoc-an.txt';
@@ -257,4 +257,21 @@ export const SUPPORTING_SOURCE_CLOSURE_1 = Object.freeze({
   },
   "requiredMeaning": "BOUNDED_SOURCE_READY"
 });
-export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources)])]);
+export const SUPPORTING_SOURCE_CLOSURE_2 = Object.freeze({
+  "path": "docs/engineering/release-preparation/supporting-source-closure-2/registration.json",
+  "sha256": "04d9f135b52d19bf73ff02a5e94f528549459ab081344b5da26c61edfc492a22",
+  "ids": [
+    "thien_khong",
+    "dao_hoa"
+  ],
+  "recordPrefix": "proposal.supporting-source-closure-2.",
+  "sources": {
+    "SC2-Q-KHONG": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/quanji-khong.txt",
+    "SC2-Q-DAO": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/quanji-dao.txt",
+    "SC2-T1-KHONG": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+    "SC2-P-KHONG": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt",
+    "SC2-P-DAO": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt"
+  },
+  "requiredMeaning": "BOUNDED_SOURCE_READY"
+});
+export const SUPPORTING_ADDITION_FILES = Object.freeze([...new Set([...THROUGH_DAI_HAO_FILES, SUPPORTING_COHORT_C.path, ...Object.values(SUPPORTING_COHORT_C.sources), SUPPORTING_COHORT_D.path, ...Object.values(SUPPORTING_COHORT_D.sources), SUPPORTING_FIVE_CORE.path, ...Object.values(SUPPORTING_FIVE_CORE.sources), SUPPORTING_LOC_RING_1.path, ...Object.values(SUPPORTING_LOC_RING_1.sources),SUPPORTING_LOC_RING_2.path,...Object.values(SUPPORTING_LOC_RING_2.sources),SUPPORTING_LOC_RING_3.path,...Object.values(SUPPORTING_LOC_RING_3.sources),SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources),SUPPORTING_VAN_TINH.path,...Object.values(SUPPORTING_VAN_TINH.sources),SUPPORTING_COHORT_A_PATH,...Object.values(SUPPORTING_COHORT_A_SOURCES),SUPPORTING_D_COMPLETION.path,...Object.values(SUPPORTING_D_COMPLETION.sources),SUPPORTING_INDIVIDUAL_SUCCESSORS.path,...Object.values(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),SUPPORTING_SOURCE_CLOSURE_1.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_1.sources),SUPPORTING_SOURCE_CLOSURE_2.path,...Object.values(SUPPORTING_SOURCE_CLOSURE_2.sources)])]);

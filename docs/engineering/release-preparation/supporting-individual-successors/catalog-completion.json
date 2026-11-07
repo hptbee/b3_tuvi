@@ -1,15 +1,15 @@
 {
   "schema": "b3.supporting-current-completion/1",
-  "mainBaseline": "2d34343d8bc2f4cb7954f8009634609961495bda",
+  "mainBaseline": "015c240be269be06eea9028a0c9ebf929873b0b7",
   "historicalInventoryBaseline": "a21bd621",
   "notice": "Engineering/source inventory only. No registered editorial review, historical source authentication, rights clearance or publication is inferred. Old task reservations superseded by the current completion assignment.",
   "totals": {
     "catalog": 79,
-    "canonicalMain": 45,
-    "canonicalBranch": 49,
-    "newlyRegistered": 4,
-    "released": 0,
-    "unregistered": 30
+    "canonicalMain": 49,
+    "canonicalBranch": 51,
+    "newlyRegistered": 2,
+    "released": 37,
+    "unregistered": 28
   },
   "rows": [
     {
@@ -24,13 +24,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.kinh_duong",
-        "sourceRevision": "5a7c6d153d65cd9cbd33a311916443eae97f235b10eee3fef992da57d2e9db6a",
-        "contentDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2"
+        "sourceRevision": "d978ae4ad0aaf91d655e7ada2603274956e2ff50e446107cec0efdd19c2d4ae8",
+        "contentDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a"
       },
       "historicalInventoryReferences": [
         {
@@ -52,13 +52,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.da_la",
-        "sourceRevision": "b564f43b4866ef39d4c7beaa59c20c8bb1cd023d5ab4277ddc3ae88776ac8532",
-        "contentDigest": "abaeecd28b3dc67ad9a6d4799a6ab5dc9a751a9aae34ac66c3d6bfb780cc655b"
+        "sourceRevision": "577102b4f31606f1ae67252f014b32c13cacad1251278ae2c156e60301834591",
+        "contentDigest": "23012ec37569e9ab4de867d8cc0bf92fb6cbe5238a7ddbacb9792a202aa5f25b"
       },
       "historicalInventoryReferences": [
         {
@@ -80,8 +80,8 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.hoa_tinh",
@@ -108,13 +108,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.linh_tinh",
-        "sourceRevision": "af6bd8e9192e124aaa15896dc0434df2888487fa04ebfc3f8121076a35a89989",
-        "contentDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04"
+        "sourceRevision": "b39bc9b20c95ef5f131bbe08c211f6c0c96b3577c8bda7f6ad12777a4fb1205b",
+        "contentDigest": "9d0b566fc988556500fb9cacba5cc755f2e851d148c1abdc69a7fa6c57216bae"
       },
       "historicalInventoryReferences": [
         {
@@ -136,13 +136,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.dia_khong",
-        "sourceRevision": "d78d4bf36f05d6852f7f92c268ab392a5da5cbd696cd603e06adb081bd611760",
-        "contentDigest": "b4077f8174a44b9e36460c2b7e8b44aed13949d9ccbfd416c87a7a48831497fa"
+        "sourceRevision": "f49dd25ce406db4ec02131c1db16509e63cca43bde7555a4f07ebbec3a61db70",
+        "contentDigest": "b74b490e2050197fd748565d4e2a0195d50832ded35feaba071067ec57766073"
       },
       "historicalInventoryReferences": [
         {
@@ -164,13 +164,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.dia_kiep",
-        "sourceRevision": "61d8fdfc62d6062a2a1b61ec18f3a0b2924dd877d2abacc481a224be30a71afa",
-        "contentDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136"
+        "sourceRevision": "3d06080de8b857512e69156bc087605a81273f41c97e4fe0e97fb902e6ee311c",
+        "contentDigest": "92ea88479ccb284e0c21f26bff7ce8ff62f2ad0508c2f29740c69b3aff00fdbb"
       },
       "historicalInventoryReferences": [
         {
@@ -183,7 +183,7 @@
     {
       "starId": "thien_khong",
       "nameVi": "Thiên Không",
-      "source": "BLOCKED_IDENTITY",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -201,13 +201,17 @@
           }
         ]
       },
-      "l1Authored": "NO_SUPPORTED_INDIVIDUAL_L1",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Classical TianKong versus engine natal-year ThienKhong and DiakHong identities/profile require explicit resolution; one REF001 placement hit is insufficient.",
-      "evidence": "docs/knowledge/research/v3-f01-supporting-placement-audit/supporting-audit.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.thien_khong",
+        "sourceRevision": "a2757bf421c1fd5104d3bf24066443641a9cdc32bdfec5201113455837dba35b",
+        "contentDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/knowledge/research/supporting-stars-v1/SUPPORTING_STARS.json",
@@ -253,13 +257,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.dai_hao",
-        "sourceRevision": "414d04906d8794a5096c7ab63e9f594918b098f236d7a29d4ac915ac831415e8",
-        "contentDigest": "a29d47f647798b9421a347b4a2e10e18bb9139ccf295222aef34a4f3f49e2845"
+        "sourceRevision": "fa6f28af8d6d50c83857197a3fceadc934828be7569d4a4b09c6cc6bca7e5a7d",
+        "contentDigest": "27031ad977409fa2b6afb3a1b468f01ee144e7876ae77c873eb1c15eea5bbe72"
       },
       "historicalInventoryReferences": [
         {
@@ -382,13 +386,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thieu_duong",
-        "sourceRevision": "1f72a6933467a38206614ff35cfd672bbe9ec959977d73ed19d6601eac8e48bc",
-        "contentDigest": "8f8ef549a198d2160009d3242543f151e251225670fa1050db61c6f2d5d2d283"
+        "sourceRevision": "235ea11cf3035704325a2d928be198e1b74f1d6f75b13dc51fe27d72eb905d0f",
+        "contentDigest": "5753981248f65adb7bbd3f71100bd3ba5fded343bc5c69c716b95b0889b74c63"
       },
       "historicalInventoryReferences": [
         {
@@ -574,13 +578,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.tue_pha",
-        "sourceRevision": "117c3c379c40827d38519bda9af9f606b4fd75148ec4c2b196273f30d476e820",
-        "contentDigest": "60262409fce511f62d09b31e615fcddfb4dccbf7b24b4a4fb84c2475a85fa2b2"
+        "sourceRevision": "495c7964556b64e15fb40c319be3f60d8e22b2ebdf5abec2ee680777b101e354",
+        "contentDigest": "bb058837701fcb005b572ed00de9cee1f936b842b8e8a1d11f2313e8d0a070c5"
       },
       "historicalInventoryReferences": [
         {
@@ -722,13 +726,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.dieu_khach",
-        "sourceRevision": "8a878015c6e6b693768949f8d4b74a59ab643ec2cde742b72ce108b0a81945da",
-        "contentDigest": "a3c07f5bc6327f73c380cd75c092c8553039f7e1d6738252a7f972d842f1f901"
+        "sourceRevision": "309d34d2d3b7d09f3dad015811c1ed21064382a19204984298c5cc9349aa9845",
+        "contentDigest": "a78a0216f9299621f178d5ae11c4d01e876d31b6e70b969ca00086f9bd901505"
       },
       "historicalInventoryReferences": [
         {
@@ -786,13 +790,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.loc_ton",
-        "sourceRevision": "16089c4f6ce147e61efaca5e6767aa9537c32574fa51d3410660f44d03889376",
-        "contentDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361"
+        "sourceRevision": "cf262c88fa8b8ddc72a666738409b33d6f45c38c897314a12fb592cf8fc10c4e",
+        "contentDigest": "80f6d4d1ddc478a1a4d3006dc821cef4b0ca475069c1701f946c3bcb5972bb8d"
       },
       "historicalInventoryReferences": [
         {
@@ -839,13 +843,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.bac_si",
-        "sourceRevision": "4ebc9dd74799562d024f73fc8c245c2fdf7891a3069994fe0f2b3bd9e6cd526a",
-        "contentDigest": "c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9"
+        "sourceRevision": "2a86e02c701d69fadd5b74d686be571c6b19728269a85a8d89ed0ed0bcdc24bb",
+        "contentDigest": "e3489ded4975da8abb8e51c287b196816b0af3da3e702af9e2c74282df13b6e8"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -887,13 +891,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.luc_si",
-        "sourceRevision": "c4ed38924af9666e1c9e6127829edc5313abcb94f5f91c0b9fafd604a2fac037",
-        "contentDigest": "94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a"
+        "sourceRevision": "853525ffc9f05969fb006775896b407003ad7616722dc0c8c51275b45e08d6b2",
+        "contentDigest": "8fa27d6fba1e2f28f1a1d88d78cfa383271c52dfb2b3a9660d4edce561af0ef4"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -935,13 +939,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thanh_long",
-        "sourceRevision": "9d954b7dc5aeab406a2fad037680c0db2c19cbfc997db57fd43704a58bbffdb2",
-        "contentDigest": "2fb515a5be9960ef5a1ee6447a79455955789c230ae0db68b3dc68e43d9773c6"
+        "sourceRevision": "d16290ec071f488453dcee7fbbb28e08bf47c28878f2cbe85a5bb92fadf97676",
+        "contentDigest": "fce95bb3d5b4538b392bcd32d2ea02f16ce010d7640958918a1867b30dc79b5a"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1031,13 +1035,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.tau_thu",
-        "sourceRevision": "25adbb32c7fbe3de1ef6c8d2546dbfdbdcae708c0a4a07664eb0e7de51791ea2",
-        "contentDigest": "fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270"
+        "sourceRevision": "3e73a8f91bff659cdde667fefbf3b9b7e7bd740f416bcecb5ced9117cff1513a",
+        "contentDigest": "7f0220ed51cdb3c6222e45f507dcc30d6978cde5134bcf96e8fbe2daa6f2c1db"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1079,13 +1083,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.phi_liem",
-        "sourceRevision": "125fc187999707bc86f91bd3af179d8d8770e33227651a87673b36e9f26c2f99",
-        "contentDigest": "5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330"
+        "sourceRevision": "ecc2d7fa53acb80e046143daa19abdec4c3075796f671cb2e8a131cbfbe40bd4",
+        "contentDigest": "c616ab915f9a613d79b4b6b97e4bbc51455d18220b228aae591994a19a207238"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1127,13 +1131,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.hi_than",
-        "sourceRevision": "bea2e77a9a196fb9d1b68541c9d4a567360d7ab9be5cfd3fe40f13b591e2ef72",
-        "contentDigest": "736a2b439466ccf1ad18db8312a10fc6ee981f84fb69d9b24925165fa0f117cf"
+        "sourceRevision": "20d5c0d41308b0fe9bd8b95c8a296a5c4d17b0a8f4861680a65281e03a2107bc",
+        "contentDigest": "0b93558c8bf35c53ce4dba96e65435818e3e48bc02a88ae7b9fa3b2414284eaa"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1175,13 +1179,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.benh_phu",
-        "sourceRevision": "ba0f0f5e82929a28e8915eeae6d0f2d6bfeed099345f7522c3fbbb93c4905398",
-        "contentDigest": "d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d"
+        "sourceRevision": "5ad43f3e6a34d0a70812fb699e910475ab0c8631d19036bd3bd789c8f962bab6",
+        "contentDigest": "39230a0ba1b4cb3f8c1c0f15c4718e9bfd92d09979471a1816feb489ac6c4357"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1223,13 +1227,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.phuc_binh",
-        "sourceRevision": "aa1a262c7e00be0deb9e3e6abb488dcaeb9bee36d72cc8ecdce4d2bac32a7803",
-        "contentDigest": "b3348704bb31e8f2ac4fcc1bae695d3f78db69cc7561c84779890c11970c5f6a"
+        "sourceRevision": "891a38874beb03a5ddd7c0d241d442b7b88b78e67c07eff7d6b00476ae1dc42c",
+        "contentDigest": "2399146777d3d08d1dd290ed4c39d68365f417ab9f3c622fc53108c45fdd8254"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1339,13 +1343,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.van_xuong",
-        "sourceRevision": "eafa0040a6a6d0e2cd1d10f2615159645dd5948b0799a6b034b3078d50a4ed5d",
-        "contentDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3"
+        "sourceRevision": "05f11535bf8d984cebe86077bb74cb359e30127b3cfed2a45e078de9abdfe289",
+        "contentDigest": "8fdf0ba192b2d7e17d0015b82057be5d036e520e21d6afec5f754e932339590c"
       },
       "historicalInventoryReferences": [
         {
@@ -1367,8 +1371,8 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.van_khuc",
@@ -1395,13 +1399,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.ta_phu",
-        "sourceRevision": "4986dfffa1917d7510c7478ba8ebae1a8872e4284e83ba7af49a96ce31de2a48",
-        "contentDigest": "60ee5b1f000f174e5942646d1d181f373487022da8098f24721d3d1e1596ca23"
+        "sourceRevision": "9224d85a0d4e107e34df69e4ce21269d9f0c237e57e783bf34272f4d7293413e",
+        "contentDigest": "76a1cfe27c350295e29f00ea07dc8eb768c9a74402d68f533cc48d42142237a5"
       },
       "historicalInventoryReferences": [
         {
@@ -1423,13 +1427,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.huu_bat",
-        "sourceRevision": "d0c3b18b84902b94ecb94a7b86863783a0923e7b059ba97761a8b84156dfcd2c",
-        "contentDigest": "85aa1fac4124a5d51b96b5d873ef6efd87988d24902641ee89406f2271f5f63d"
+        "sourceRevision": "4d7af18140f21eb0ae101bd7180d65c51cdc279d33a8d77d9f7c1497480f6ac1",
+        "contentDigest": "87e38fc9f97f881e1d629a6f2d1fae1813f9228bfef5ec813b3f5b0fd8925610"
       },
       "historicalInventoryReferences": [
         {
@@ -1442,7 +1446,7 @@
     {
       "starId": "dao_hoa",
       "nameVi": "Đào Hoa",
-      "source": "SOURCE_LIMITED",
+      "source": "LOCATORS_PINNED_NOT_AUTHENTICATED",
       "placement": {
         "scope": "Retained source/profile audits; a single Ref001 match is not all-input verification.",
         "classifications": [
@@ -1460,13 +1464,17 @@
           }
         ]
       },
-      "l1Authored": "PRIVATE_DRAFT_SOURCE_LIMITED",
+      "l1Authored": "AUTHORED",
       "canonicalOnMain": false,
-      "canonicalOnBranch": false,
+      "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
-      "blocker": "Existing private drafts retain unmaterialized/shared general scope; do not derive independent meanings or Han identity from the names.",
-      "evidence": "docs/engineering/release-preparation/supporting-five-knowledge/candidates.authored.json",
+      "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
+      "evidence": {
+        "recordId": "supporting-stars-v1.dao_hoa",
+        "sourceRevision": "8a979b3944a244359d9934a3004e34e9a507b54462c491434cdafaf9712d7981",
+        "contentDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e"
+      },
       "historicalInventoryReferences": [
         {
           "file": "docs/engineering/release-preparation/supporting-five-knowledge/handoff.generated.json",
@@ -1559,13 +1567,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_hy",
-        "sourceRevision": "32d0ba147c1aa223acde70e2da0c582b9faddd723677d6edd8fa5b4809a0c2a4",
-        "contentDigest": "67446beebb3d8cf13abc8e64215d7d0ff0b81cfb8e10eebce2ea21a659af0a1f"
+        "sourceRevision": "71bb35b77cc0abde613a142234892f9f3ced5e3a094a6d320ffd45ec95860463",
+        "contentDigest": "ef975ae38ec9a1e592d32c3ad82d0375bcf36da111745e1016f52895dbc65c60"
       },
       "historicalInventoryReferences": [
         {
@@ -1597,13 +1605,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_dieu",
-        "sourceRevision": "0763c3356eab6298ae41b1d241efbbd2e378e1ba94e973f4e1f54513a200dd31",
-        "contentDigest": "69182ec8dbca4ab35f2e22c7b85246b95431abb281d21d93b22c62bdf000248b"
+        "sourceRevision": "8e8a77d75dafe2d4fa2bf8f8839052e58a4bea6505930297edfbed51644fb28b",
+        "contentDigest": "110825813129b582a910961b69a86968ff53ce5f1bd836989a0a1103e469da27"
       },
       "historicalInventoryReferences": [
         {
@@ -1635,13 +1643,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_y",
-        "sourceRevision": "d1c42c400727e115076b63022d75f1136f3fceec29e6fa7c9011a9ac0c689563",
-        "contentDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00"
+        "sourceRevision": "50d567554721c20128586f7af5f1fc0fa7ae6477664efe57410f5700c9d028be",
+        "contentDigest": "ba7fc1632f2c269de2b501be08700ae2eec1bf6a5fbe711f944385dcf87f7a23"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -1668,13 +1676,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_hinh",
-        "sourceRevision": "c00a75210be7c5f8c111abe86a9890a3b9e6ecd66789c1e7e498a813a8dde06f",
-        "contentDigest": "dc075faeca88bcf8fee3050140a5e93c28dc587f0550baf8fcbdf786b8e77dea"
+        "sourceRevision": "01e16539cf4d7e91acc3ef8fc952da4fe35d0f5758451c22575ade50f8cbdabb",
+        "contentDigest": "30904f2884e5e779b264f886a68eaafc487a79fd0c55176d8b5f270aa62fbb57"
       },
       "historicalInventoryReferences": [
         {
@@ -1758,13 +1766,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_ma",
-        "sourceRevision": "074969f3df184729946457fffc5a358a444300203197d8aefb5ca9c4cc9e3b2d",
-        "contentDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3"
+        "sourceRevision": "201c977698e12a293616253ef363494c7d78e6b16f01e4630a2be4a899f03a98",
+        "contentDigest": "4544aff457034911c052093d2d456ad02ce52603a3a689993a8b7f265c3ebc3f"
       },
       "historicalInventoryReferences": [
         {
@@ -1798,13 +1806,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.hoa_cai",
-        "sourceRevision": "5e673ddb094db0c53bd8d735fa134e20ad7b3d711f1f70441d2602e523176e95",
-        "contentDigest": "3d156d980f8e19194c8ee284c99f4d8d25366e53c5a47cd55cce6cf42cea9136"
+        "sourceRevision": "fee8fbd8dbc8621c5553e441958d41944b72b4ef3f6a2a1042ec4b31a8cdce43",
+        "contentDigest": "96a6ed2fd4cb6c03a8ced34309ab402e38af6461a57c95579dc218d82e12fb9c"
       },
       "historicalInventoryReferences": [
         {
@@ -1894,7 +1902,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -1910,7 +1918,7 @@
           "pointer": "/records/0"
         }
       ],
-      "pr": null
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "phuong_cac",
@@ -1934,7 +1942,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -1950,7 +1958,7 @@
           "pointer": "/records/1"
         }
       ],
-      "pr": null
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "giai_than",
@@ -1974,7 +1982,7 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
+      "editorial": "SEE_CURRENT_LEDGER",
       "released": false,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
@@ -2167,7 +2175,7 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
+      "editorial": "SEE_CURRENT_LEDGER",
       "released": false,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
@@ -2209,13 +2217,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_tho",
-        "sourceRevision": "8e5b4f09f4fd480ac6159a95c9406e49c21103758385347b5fd2a134f6e4ef97",
-        "contentDigest": "bde5dc232525c5b8f199f7dfb10ecf38bbad40ab51f09c630967ca7fc5d4c7b1"
+        "sourceRevision": "cf7335bb30371c42019a635455c7151f7dba9265a5543337d087366a9cc6ed9d",
+        "contentDigest": "e71619070c76a3651e64038d7ef33ab1727710c924e4d7e66febdfccc29839c3"
       },
       "historicalInventoryReferences": [
         {
@@ -2245,7 +2253,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -2261,7 +2269,7 @@
           "pointer": "/records/0"
         }
       ],
-      "pr": null
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "thien_phuc",
@@ -2283,7 +2291,7 @@
         ]
       },
       "l1Authored": "AUTHORED",
-      "canonicalOnMain": false,
+      "canonicalOnMain": true,
       "canonicalOnBranch": true,
       "editorial": "NOT_PERFORMED",
       "released": false,
@@ -2299,7 +2307,7 @@
           "pointer": "/records/1"
         }
       ],
-      "pr": null
+      "pr": "MERGED_MAIN"
     },
     {
       "starId": "thien_la",
@@ -2410,13 +2418,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.kiep_sat",
-        "sourceRevision": "c58fc917f9e1392cd2abdd92a7b85fb62d63181503e33345677a83a30e4443bd",
-        "contentDigest": "e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7"
+        "sourceRevision": "3de84c05826cfdb17c57defadb2afa77f1deb217c71d3df38d17121ed8534a01",
+        "contentDigest": "ab4998e2f959875659c92ceb27829924c19a7a21a14ed02ffd36d951e572264b"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -2476,13 +2484,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_su",
-        "sourceRevision": "38e4fc3b40ced5f026c6aeb09580a2561df7e0192d6c203beb5e85bb64d7476a",
-        "contentDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99"
+        "sourceRevision": "4de3971560ef8b628a1b26d28dbf9069c19d2bdced0713b73c525c5111646bb0",
+        "contentDigest": "9641fe2a0e17ff19de55dde2449cd946aaf71d3a419a0ffc33039b96e3adff28"
       },
       "historicalInventoryReferences": [
         {
@@ -2514,13 +2522,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_thuong",
-        "sourceRevision": "19a1cdb62fc754ea2d39af9eb482e3de793d4b7635c1e11d433b4a856b65c8cb",
-        "contentDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170"
+        "sourceRevision": "6089d8f8366cefa4c8ae3822e7bee8246f71d6463ec9177a5da45cef89746881",
+        "contentDigest": "b3e4c93dcad580e6c757eac208f8453f025b9a0f9f15261bfcc72c75b26f0abb"
       },
       "historicalInventoryReferences": [
         {
@@ -2725,13 +2733,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.quoc_an",
-        "sourceRevision": "200e82dbca002eeec3e9902cd4cba85387cf47758b5a4ae886370833f2aad6e9",
-        "contentDigest": "43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8"
+        "sourceRevision": "ce1cfae66bc42da5dfc08094aaf401d5cb71cff071c07087438537847acc1f82",
+        "contentDigest": "c4a5857b01860f7bc829762ea7c9172733f3d3135b2dbc7526b09c85ed62e13e"
       },
       "historicalInventoryReferences": [
         {
@@ -2763,13 +2771,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.duong_phu",
-        "sourceRevision": "21f661bd74586bda3faecc9db98a2efe96e9c863f439850bb4b9ad9727addeed",
-        "contentDigest": "30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad"
+        "sourceRevision": "1d8d900795dc9707dbd58dcd2475ff14f47790e043ba77d7c1689751593e164d",
+        "contentDigest": "b4c563be697bfccf0a1aa3f3aca556245b11cdf326930bad9e0d0df3892712a4"
       },
       "historicalInventoryReferences": [
         {
@@ -2869,13 +2877,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.van_tinh",
-        "sourceRevision": "e17aaf910d269d330dbb3cc85d1d18648ac69b07371a12a00f1fd0ef09f8a3e1",
-        "contentDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8"
+        "sourceRevision": "0d583e922fd8f5f8e23635e4b0ea29c391b7b4b710a36bbc1a260a31cca2eefc",
+        "contentDigest": "b79b99b4c360926d0e918e5affe831cf48d8c6881ff561dd5d7a5689e3eed400"
       },
       "historicalInventoryReferences": [],
       "pr": "MERGED_MAIN"
@@ -2910,13 +2918,13 @@
       "l1Authored": "AUTHORED",
       "canonicalOnMain": true,
       "canonicalOnBranch": true,
-      "editorial": "NOT_PERFORMED",
-      "released": false,
+      "editorial": "SEE_CURRENT_LEDGER",
+      "released": true,
       "blocker": "SEE_CANONICAL_RELEASE_AUDIT_AND_REGISTERED_REVIEW",
       "evidence": {
         "recordId": "supporting-stars-v1.thien_tru",
-        "sourceRevision": "e65b7686eeae7d370fbd8ced79d91b411b679134defb958d56c9acca791df2ae",
-        "contentDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50"
+        "sourceRevision": "74667d72269caaf78fdb5b53ba0261686bbde633b9c28944dfb17792d2bc0dca",
+        "contentDigest": "f4b35f63f5841ea025f077ecb9060c3fcc21a4e1499eb3040412724d36676c1c"
       },
       "historicalInventoryReferences": [
         {

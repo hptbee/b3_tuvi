@@ -1,0 +1,596 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "thien_khong",
+    "dao_hoa"
+  ],
+  "publicationIdentity": null,
+  "sources": {
+    "SC2-Q-KHONG": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/quanji-khong.txt",
+      "sourceId": "quanji-juan3-destiny-1135494",
+      "editionId": "unidentified-quanji-v3-working-transcription-2009",
+      "family": "QUANJI_VOL3_WORKING_TRANSCRIPTION",
+      "fileLfSha256": "28c86c7b6f0c23273d1a8caecdd6b60d378e93aea3e47a93100ce1f7c106106d",
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "HEADING_VERSE_AND_NATAL_EXPLANATION",
+      "url": "https://destiny.to/ubbthreads/topic/122653",
+      "postNumber": 1135494,
+      "attributedTitle": "紫微斗數全集卷三",
+      "postingAccount": "ILOVELIYU",
+      "postingDateAsDisplayed": "2009-01-20",
+      "originalParserLinesInclusive": [
+        355,
+        357
+      ],
+      "section": "安天空訣",
+      "printEditionIdentification": "UNVERIFIED",
+      "imageVerification": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "independence": "ONE_WORKING_TRANSCRIPTION; copied verses elsewhere are not independent witnesses"
+    },
+    "SC2-Q-DAO": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/quanji-dao.txt",
+      "sourceId": "quanji-juan3-destiny-1135494",
+      "editionId": "unidentified-quanji-v3-working-transcription-2009",
+      "family": "QUANJI_VOL3_WORKING_TRANSCRIPTION",
+      "fileLfSha256": "027d246b00bb84827ed032c9aa4f9eed6d1eb3f6b3483f3623c461117b50284a",
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "HEADING_VERSE_AND_NATAL_EXPLANATION",
+      "url": "https://destiny.to/ubbthreads/topic/122653",
+      "postNumber": 1135494,
+      "attributedTitle": "紫微斗數全集卷三",
+      "postingAccount": "ILOVELIYU",
+      "postingDateAsDisplayed": "2009-01-20",
+      "originalParserLinesInclusive": [
+        377,
+        379
+      ],
+      "section": "安桃花殺訣",
+      "printEditionIdentification": "UNVERIFIED",
+      "imageVerification": "NOT_PERFORMED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "independence": "ONE_WORKING_TRANSCRIPTION; copied verses elsewhere are not independent witnesses"
+    },
+    "SC2-T1-KHONG": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "section": "3.22. Thiên Không",
+      "originalParserLinesInclusive": [
+        1193,
+        1196
+      ],
+      "parserPageIndex": 39,
+      "witnessKind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+      "captureScope": "COMPLETE_FOUR_LINE_ENTRY_WITH_CONDITIONAL_TAILS",
+      "sourceAuthentication": "UNRESOLVED",
+      "imageVerification": "NOT_PERFORMED",
+      "rights": "UNRESOLVED",
+      "transcriptionNote": "Preserves retained qủy/tọa chủ wording without silent correction; PDF image not authenticated."
+    },
+    "SC2-P-KHONG": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b",
+      "scope": "PLACEMENT_AND_VIETNAMESE_IDENTITY_ONLY_NOT_GENERAL_MEANING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "SC2-P-DAO": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f",
+      "scope": "PLACEMENT_AND_VIETNAMESE_IDENTITY_ONLY_NOT_GENERAL_MEANING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-source-closure-2.thien_khong",
+      "starId": "thien_khong",
+      "nameVi": "Thiên Không",
+      "nameHan": "天空",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_YEAR_IDENTITY",
+        "note": "Natal birth-year Thái Tuế plus one physical branch in T1 §8.36 and Quanjiv3; not a global alias for the hour-based 天空/Địa Không lineage. Historical blocked identity input is unchanged.",
+        "evidence": [
+          {
+            "source": "SC2-Q-KHONG",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "508603c4dae3608973406541cd2f3e638f1c5d5c3371ebe8beba0df8dff377c0"
+          },
+          {
+            "source": "SC2-P-KHONG",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "15ff9f18147f8e42617ecc30c826fa0d37194c7f04d79ff3cf1a41fcc719c37b"
+          },
+          {
+            "source": "SC2-T1-KHONG",
+            "startLine": 1,
+            "endLine": 4,
+            "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "T1_NATAL_YEAR_THAI_TUE_PLUS_ONE_WITH_QUANJI_V3_MATCH",
+        "driver": "BIRTH_YEAR_BRANCH",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC2-Q-KHONG",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "508603c4dae3608973406541cd2f3e638f1c5d5c3371ebe8beba0df8dff377c0"
+          },
+          {
+            "source": "SC2-P-KHONG",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "15ff9f18147f8e42617ecc30c826fa0d37194c7f04d79ff3cf1a41fcc719c37b"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+        "sourceId": "thai-thu-lang-tan-bien",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+        "sourceLfSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+        "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "destructive_unsuccessful",
+          "labelVi": "Hoang hủy, phá tán; gian hùng, quỷ quyệt nhưng chẳng làm nên việc gì",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "1d32dd38ab8c26b2a8119dd3db87c1dd09a49b7ac72df17ca43cc3fc37efd146"
+            },
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+            }
+          ]
+        },
+        {
+          "key": "menh_dao_deceit",
+          "labelVi": "Mệnh có Không–Đào: xảo trá",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            },
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+            }
+          ]
+        },
+        {
+          "key": "menh_dao_resourcefulness",
+          "labelVi": "Mệnh có Không–Đào: đa mưu, túc trí, cùng câu xảo trá",
+          "polarity": "neutral",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            },
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+            }
+          ]
+        },
+        {
+          "key": "menh_hong_retreat",
+          "labelVi": "Mệnh có Không–Hồng: thích ẩn dật, tu hành",
+          "polarity": "neutral",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+            },
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 1,
+              "endLine": 4,
+              "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "menh_dao",
+          "kind": "SOURCE_PROSE_ONLY",
+          "functionalPalaceVi": "Mệnh",
+          "samePalaceCohostSourceName": "Đào",
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "lfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            }
+          ]
+        },
+        {
+          "key": "menh_hong",
+          "kind": "SOURCE_PROSE_ONLY",
+          "functionalPalaceVi": "Mệnh",
+          "samePalaceCohostSourceName": "Hồng",
+          "operandBinding": "NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "SC2-T1-KHONG",
+              "startLine": 4,
+              "endLine": 4,
+              "lfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "kind": "SOURCE_SCOPED_IDENTITY_NOT_GLOBAL_ALIAS",
+          "descriptionVi": "Thiên Không an theo chi năm sinh ở đây không đồng nhất mặc nhiên với chữ 天空 trong phép an theo giờ của truyền thống Địa Không. Không sửa hồ sơ Địa Không hoặc quyết định danh tính chung.",
+          "evidence": [
+            {
+              "source": "SC2-Q-KHONG",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "508603c4dae3608973406541cd2f3e638f1c5d5c3371ebe8beba0df8dff377c0"
+            },
+            {
+              "source": "SC2-P-KHONG",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "15ff9f18147f8e42617ecc30c826fa0d37194c7f04d79ff3cf1a41fcc719c37b"
+            }
+          ]
+        },
+        {
+          "kind": "UNRESOLVED_QUANJI_COMPOUND_CLAUSE",
+          "descriptionVi": "Giữ trọn đoạn 二主祿存 trong chứng cứ định danh nhưng chưa phân giải phép kết hợp, không đưa lời này vào nghĩa đã biên soạn.",
+          "evidence": [
+            {
+              "source": "SC2-Q-KHONG",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "508603c4dae3608973406541cd2f3e638f1c5d5c3371ebe8beba0df8dff377c0"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "HOUR_BASED_DIẠ_KHONG_NOT_ALIASED"
+        },
+        {
+          "kind": "QUANJI_ERZHU_LUC_TON_COMPOUND_NOT_INTERPRETED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        },
+        {
+          "kind": "NO_TEMPORAL_OR_PERSONAL_EVENT_PREDICTION"
+        }
+      ],
+      "gaps": [
+        "SOURCE_IMAGE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Thiên Không trong hồ sơ này là sao an trước Thái Tuế một cung theo chi năm sinh, theo mục riêng Tân Biên. Nghĩa lấy từ mục 3.22; không đồng nhất với Địa Không an theo giờ chỉ vì có cùng chữ Hán trong một truyền thống khác.",
+        "favourableVi": "Mục này không nêu cát nghĩa độc lập. Khi Mệnh có Không–Đào đồng cung, nguồn còn nêu đa mưu, túc trí ngay trong câu có xảo trá; không tách phần trí mưu để bỏ nghĩa bất lợi. Khi Mệnh có Không–Hồng, nguồn nói thích ẩn dật, tu hành, không gọi đó là bảo đảm phúc lộc.",
+        "unfavourableVi": "Tân Biên dùng lời hoang hủy, phá tán, gian hùng, quỷ quyệt, kèm giới hạn nhưng chẳng làm nên việc gì. Với Không–Đào đồng cung Mệnh, nguồn nêu xảo trá cùng đa mưu, túc trí. Đây là mô tả truyền thống có quy chiếu nguồn, không xác định phẩm hạnh hoặc sự kiện của một người.",
+        "conditionsVi": "Hai câu riêng chỉ nói cung Mệnh: Không với Đào đồng cung, hoặc Không với Hồng đồng cung. Không biến chúng thành nghĩa chung ở mọi cung, cũng không áp dụng tự động từ lá số. Phép an định danh dùng chi năm sinh, không dùng giờ sinh hay năm đang xem.",
+        "limitationsVi": [
+          "Tân Biên là bản điện tử đang lưu; chưa kiểm ảnh hoặc xác thực bản in, quyền sử dụng và review editorial còn thiếu. Giữ nguyên chữ trong chứng cứ, kể cả cách chép tọa chủ ở câu Không–Hồng.",
+          "Đoạn Toàn Tập về Thiên Không chỉ hỗ trợ định danh theo phép an; câu ghép hai chủ và Lộc Tồn chưa được phân giải nên không biên soạn thêm nghĩa. Không tạo biệt danh toàn cục, hành hoặc mệnh đề P2/P3 từ mục này."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-2.1",
+        "disputesVi": "Thiên Không theo năm sinh ở đây không tự đồng nhất với Thiên Không theo giờ trong truyền thống Địa Không. Câu ghép hai chủ và Lộc Tồn chưa được phân giải nên không biên soạn thêm nghĩa."
+      }
+    },
+    {
+      "recordId": "proposal.supporting-source-closure-2.dao_hoa",
+      "starId": "dao_hoa",
+      "nameVi": "Đào Hoa",
+      "nameHan": "桃花殺",
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_HAN_NAME_BY_FULL_NATAL_FORMULA_MATCH",
+        "note": "Own natal 桃花殺 heading and four birth-year groups match retained T1 Đào Hoa table. No global alias to 咸池, no annual/day-branch substitution.",
+        "evidence": [
+          {
+            "source": "SC2-Q-DAO",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "e73652c822837ecb8d8d6943d0a5f5a58559cf9d170479f546407fcc7325830f"
+          },
+          {
+            "source": "SC2-P-DAO",
+            "startLine": 1,
+            "endLine": 8,
+            "lfSha256": "508570e77a30f98fb043b5f69b4e01a2b72ab607229839eb7938496fc6f4a526"
+          }
+        ]
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "disputed": false,
+        "scope": "NO_GLOBAL_TAXONOMY_ADOPTION"
+      },
+      "attributes": {},
+      "placement": {
+        "origin": "NATAL",
+        "profile": "QUANJI_V3_NATAL_YEAR_DAO_WITH_T1_FORMULA_MATCH",
+        "driver": "BIRTH_YEAR_BRANCH",
+        "formulaChanged": false,
+        "evidence": [
+          {
+            "source": "SC2-Q-DAO",
+            "startLine": 1,
+            "endLine": 3,
+            "lfSha256": "e73652c822837ecb8d8d6943d0a5f5a58559cf9d170479f546407fcc7325830f"
+          },
+          {
+            "source": "SC2-P-DAO",
+            "startLine": 1,
+            "endLine": 8,
+            "lfSha256": "508570e77a30f98fb043b5f69b4e01a2b72ab607229839eb7938496fc6f4a526"
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "kind": "COMPLETE_BOUNDED_DIGITAL_SECTION",
+        "sourceId": "quanji-juan3-destiny-1135494",
+        "editionId": "unidentified-quanji-v3-working-transcription-2009",
+        "localSourcePath": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/quanji-dao.txt",
+        "sourceLfSha256": "027d246b00bb84827ed032c9aa4f9eed6d1eb3f6b3483f3623c461117b50284a",
+        "url": "https://destiny.to/ubbthreads/topic/122653",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "imageVerification": "NOT_PERFORMED"
+      },
+      "themes": [
+        {
+          "key": "than_ty_thin_dau",
+          "labelVi": "Thân/Tý/Thìn tại Dậu: lời làm rối luân thường",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "6fb86f5912d279cf45140b6b9a822f5074cd3b301ccbc94736f3fc21f662ffcd"
+            },
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "e73652c822837ecb8d8d6943d0a5f5a58559cf9d170479f546407fcc7325830f"
+            }
+          ],
+          "sourceClause": "申子辰雞亂人倫",
+          "subjectUtf8Span": {
+            "startByte": 24,
+            "lengthBytes": 21
+          }
+        },
+        {
+          "key": "hoi_mao_mui_ty",
+          "labelVi": "Hợi/Mão/Mùi tại Tý: lời kỵ chưa định nghĩa chi tiết",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 2,
+              "endLine": 2,
+              "lfSha256": "6fb86f5912d279cf45140b6b9a822f5074cd3b301ccbc94736f3fc21f662ffcd"
+            },
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "e73652c822837ecb8d8d6943d0a5f5a58559cf9d170479f546407fcc7325830f"
+            }
+          ],
+          "sourceClause": "亥卯未鼠當頭忌",
+          "subjectUtf8Span": {
+            "startByte": 48,
+            "lengthBytes": 21
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "key": "than_ty_thin_dau",
+          "kind": "SOURCE_PROSE_ONLY",
+          "birthYearBranchTokens": [
+            "申",
+            "子",
+            "辰"
+          ],
+          "birthYearBranchesVi": [
+            "Thân",
+            "Tý",
+            "Thìn"
+          ],
+          "physicalBranchToken": "酉",
+          "physicalBranchVi": "Dậu",
+          "notFunctionalPalace": true,
+          "notDayBranch": true,
+          "notViewingYear": true,
+          "operandBinding": "NOT_EXECUTABLE",
+          "sourceClause": "申子辰雞亂人倫",
+          "evidence": [
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "e793c7af291f2183b0988520e1dd6dd03bf7895ff68f79897148a31e346a7e2b"
+            }
+          ]
+        },
+        {
+          "key": "hoi_mao_mui_ty",
+          "kind": "SOURCE_PROSE_ONLY",
+          "birthYearBranchTokens": [
+            "亥",
+            "卯",
+            "未"
+          ],
+          "birthYearBranchesVi": [
+            "Hợi",
+            "Mão",
+            "Mùi"
+          ],
+          "physicalBranchToken": "子",
+          "physicalBranchVi": "Tý",
+          "notFunctionalPalace": true,
+          "notDayBranch": true,
+          "notViewingYear": true,
+          "operandBinding": "NOT_EXECUTABLE",
+          "sourceClause": "亥卯未鼠當頭忌",
+          "evidence": [
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 2,
+              "endLine": 3,
+              "lfSha256": "e793c7af291f2183b0988520e1dd6dd03bf7895ff68f79897148a31e346a7e2b"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [
+        {
+          "kind": "TERSE_SOURCE_SCOPE",
+          "descriptionVi": "亂人倫 giữ nghĩa rộng làm rối luân thường, không tự đổi thành một tội danh hoặc sự kiện tình dục. 忌 chỉ là lời kỵ, không tự thêm đối tượng hoặc kết quả.",
+          "evidence": [
+            {
+              "source": "SC2-Q-DAO",
+              "startLine": 1,
+              "endLine": 3,
+              "lfSha256": "e73652c822837ecb8d8d6943d0a5f5a58559cf9d170479f546407fcc7325830f"
+            }
+          ]
+        }
+      ],
+      "excludedScopes": [
+        {
+          "kind": "OTHER_SIX_YEAR_BRANCHES_PLACEMENT_ONLY_NO_MEANING_HERE"
+        },
+        {
+          "kind": "SHARED_DAO_HONG_MEANINGS_NOT_DISTRIBUTED"
+        },
+        {
+          "kind": "NO_SPECIFIC_SEXUAL_OFFENCE_OR_EVENT_INFERRED"
+        },
+        {
+          "kind": "NO_EXECUTABLE_CONTEXTUAL_UNIT_OR_GLOBAL_SCHOOL_ADOPTION"
+        },
+        {
+          "kind": "NO_DAY_BRANCH_OR_ANNUAL_PROFILE_SUBSTITUTION"
+        }
+      ],
+      "gaps": [
+        "SOURCE_IMAGE_AUTHENTICATION_UNRESOLVED",
+        "RIGHTS_UNRESOLVED",
+        "NARROW_CORE_NOT_FULL_STAR_CORPUS",
+        "REGISTERED_EDITORIAL_REVIEW_NOT_PERFORMED"
+      ],
+      "status": {
+        "source": "SOURCE_LOCATED_INDIVIDUAL_CLAUSE",
+        "placement": "EXISTING_F01_VERIFICATION_REUSED_AND_SOURCE_FORMULA_MATCHED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      },
+      "editorial": {
+        "overviewVi": "Mục an Đào Hoa sát trong bản chép Toàn Tập quyển ba có lời bất lợi riêng ở hai nhánh theo chi năm sinh. Hồ sơ chỉ giữ đúng hai nhánh ấy; không lấy nghĩa chung Đào–Hồng làm nghĩa riêng hoặc mở rộng cho mọi người có Đào Hoa.",
+        "favourableVi": "Đoạn riêng này không cho cát nghĩa độc lập. Các nhánh Dần–Ngọ–Tuất và Tỵ–Dậu–Sửu ở đây chỉ nêu vị trí an sao; không suy tốt hoặc xấu cho chúng từ hai nhánh khác.",
+        "unfavourableVi": "Với năm sinh Thân, Tý hoặc Thìn và Đào Hoa an tại Dậu, nguồn dùng lời làm rối luân thường. Với năm sinh Hợi, Mão hoặc Mùi và sao an tại Tý, nguồn chỉ dùng lời kỵ, không nói rõ sự việc. Giữ tính bất lợi của lời cổ nhưng không biến thành kết luận phẩm hạnh, quan hệ hoặc dự báo cho cá nhân.",
+        "conditionsVi": "Giữ đúng chi năm sinh và chi vật lý an sao: Thân/Tý/Thìn tại Dậu, hoặc Hợi/Mão/Mùi tại Tý. Đây không phải chi ngày sinh, năm đang xem hay cung chức năng. Điều kiện được lưu như lời nguồn, chưa là quy tắc diễn giải tự động.",
+        "limitationsVi": [
+          "Bản chép mạng tự ghi Toàn Tập quyển ba, chưa xác định bản in hoặc kiểm ảnh. Xác thực lịch sử, quyền sử dụng và review editorial chưa hoàn tất. Đối chiếu Tân Biên chỉ xác định chủ thể qua đủ bốn nhóm an sao, không xác thực lời luận.",
+          "Không diễn rộng lời làm rối luân thường thành một tội danh hoặc sự kiện cụ thể; không thêm nghĩa cho chữ kỵ. Không nhận tên khác, hành, cát nghĩa cặp Đào–Hồng, bảng theo ngày hoặc sao lưu niên."
+        ],
+        "method": "SOURCE_VISIBLE_BOUNDED_VIETNAMESE_PARAPHRASE",
+        "sourceTextVisibleToAuthor": true,
+        "author": "codex-source-closure",
+        "version": "supporting-source-closure-2.1",
+        "disputesVi": "Giữ nghĩa rộng làm rối luân thường, không tự đổi thành một tội danh hoặc sự kiện tình dục. Lời kỵ chưa nêu đối tượng hoặc kết quả cụ thể."
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
-import {SUPPORTING_VAN_TINH,SUPPORTING_ADDITION_FILES,SUPPORTING_COHORT_A_SOURCES,SUPPORTING_D_COMPLETION,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_VAN_TINH,SUPPORTING_ADDITION_FILES,SUPPORTING_COHORT_A_SOURCES,SUPPORTING_D_COMPLETION,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1,SUPPORTING_SOURCE_CLOSURE_2} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
@@ -39,10 +39,10 @@ function assertArtifactByEvaluator(){
  for(const s of release.artifact.stars){assert.equal(s.publication,eligible.has(s.starId)?'released':'withheld',s.starId);if(s.publication==='withheld')assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
 }
 // Registration is checked on the pre-revision records; revisions are checked separately against them.
-const throughVan=structuredClone(rawPacket);throughVan.records=throughVan.records.slice(0,37);for(const id of [...Object.keys(SUPPORTING_COHORT_A_SOURCES),...Object.keys(SUPPORTING_D_COMPLETION.sources),...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources)])delete throughVan.sourceFiles[id];
+const throughVan=structuredClone(rawPacket);throughVan.records=throughVan.records.slice(0,37);for(const id of [...Object.keys(SUPPORTING_COHORT_A_SOURCES),...Object.keys(SUPPORTING_D_COMPLETION.sources),...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_2.sources)])delete throughVan.sourceFiles[id];
 const before=()=>{const p=structuredClone(throughVan);p.records=p.records.slice(0,36);for(const id of Object.keys(SUPPORTING_VAN_TINH.sources))delete p.sourceFiles[id];return p;};
 test('Văn Tinh appends after unchanged36 full records and preserves the accepted natal source-name binding',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(rawPacket.records.length,49);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,51);assert.equal(rawPacket.records.length,51);
  assert.equal(sha256Hex(canonicalJson(rawPacket.records.slice(0,36))),'75a212c7f42cbfa5e38bf25ee78ef7d131ba2ffd37a48dfda10ce7f1b8002c75');
  packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));
  assert.equal(appendPreparedSupportingCohort(before(),read,SUPPORTING_VAN_TINH),JSON.stringify(throughVan,null,2)+'\n');

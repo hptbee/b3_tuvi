@@ -11,7 +11,7 @@ import { STAR_KNOWLEDGE_ENDPOINTS } from './useStarKnowledge';
 const COHORT = {
   loc_ton: 'Lộc Tồn', kinh_duong: 'Kình Dương', da_la: 'Đà La', hoa_tinh: 'Hỏa Tinh', linh_tinh: 'Linh Tinh',
   dia_khong: 'Địa Không', dia_kiep: 'Địa Kiếp', van_xuong: 'Văn Xương', van_khuc: 'Văn Khúc', thien_ma: 'Thiên Mã',
-  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', quoc_an: 'Quốc Ấn', thien_thuong: 'Thiên Thương', thien_su: 'Thiên Sứ', thien_tru: 'Thiên Trù', thien_tho: 'Thiên Thọ', dai_hao: 'Đại Hao', duong_phu: 'Đường Phù', hoa_cai: 'Hoa Cái', thieu_duong: 'Thiếu Dương', tue_pha: 'Tuế Phá', dieu_khach: 'Điếu Khách', thien_hinh: 'Thiên Hình', thien_dieu: 'Thiên Diêu', thien_hy: 'Thiên Hỷ', bac_si: 'Bác Sĩ', luc_si: 'Lực Sĩ', thanh_long: 'Thanh Long', tau_thu: 'Tấu Thư', phi_liem: 'Phi Liêm', hi_than: 'Hỉ Thần', phuc_binh: 'Phục Binh', benh_phu: 'Bệnh Phù', thien_y: 'Thiên Y', kiep_sat: 'Kiếp Sát', van_tinh: 'Văn Tinh', thien_tai: 'Thiên Tài', giai_than: 'Giải Thần', thai_tue: 'Thái Tuế', quan_phu_f9: 'Quan Phù', thieu_am: 'Thiếu Âm', tuong_quan: 'Tướng Quân', dau_quan: 'Đẩu Quân', pha_toai: 'Phá Toái', thien_quan: 'Thiên Quan', phuong_cac: 'Phượng Các', long_tri: 'Long Trì', thien_phuc: 'Thiên Phúc'
+  ta_phu: 'Tả Phù', huu_bat: 'Hữu Bật', quoc_an: 'Quốc Ấn', thien_thuong: 'Thiên Thương', thien_su: 'Thiên Sứ', thien_tru: 'Thiên Trù', thien_tho: 'Thiên Thọ', dai_hao: 'Đại Hao', duong_phu: 'Đường Phù', hoa_cai: 'Hoa Cái', thieu_duong: 'Thiếu Dương', tue_pha: 'Tuế Phá', dieu_khach: 'Điếu Khách', thien_hinh: 'Thiên Hình', thien_dieu: 'Thiên Diêu', thien_hy: 'Thiên Hỷ', bac_si: 'Bác Sĩ', luc_si: 'Lực Sĩ', thanh_long: 'Thanh Long', tau_thu: 'Tấu Thư', phi_liem: 'Phi Liêm', hi_than: 'Hỉ Thần', phuc_binh: 'Phục Binh', benh_phu: 'Bệnh Phù', thien_y: 'Thiên Y', kiep_sat: 'Kiếp Sát', van_tinh: 'Văn Tinh', thien_tai: 'Thiên Tài', giai_than: 'Giải Thần', thai_tue: 'Thái Tuế', quan_phu_f9: 'Quan Phù', thieu_am: 'Thiếu Âm', tuong_quan: 'Tướng Quân', dau_quan: 'Đẩu Quân', pha_toai: 'Phá Toái', thien_quan: 'Thiên Quan', phuong_cac: 'Phượng Các', long_tri: 'Long Trì', thien_phuc: 'Thiên Phúc', thien_khong: 'Thiên Không', dao_hoa: 'Đào Hoa'
 };
 const SCHEMA = 'b3.public-supporting-star-knowledge/1';
 const section = (key, titleVi, count = 1) => ({ key, titleVi, paragraphs: Array.from({ length: count }, (_, index) => `Đoạn giả lập ${key} ${index + 1}.`) });
@@ -74,7 +74,7 @@ describe('supporting star identity', () => {
     expect(mapSupportingStarIdentity({ starId: 'tu_vi', name: 'Tử Vi' })).toBeNull();
   });
   it.each([
-    null, 'loc_ton', {}, { starId: 'thien_khong', name: 'Thiên Không' }, { starId: 'ta_phu', name: 'Tả Phụ' },
+    null, 'loc_ton', {}, { starId: 'thien_khong', name: 'Địa Không' }, { starId: 'ta_phu', name: 'Tả Phụ' },
     { starId: 'thien_khoi', name: 'Thiên Khôi' }, { starId: 'hoa_loc', name: 'Hóa Lộc' },
     // Alias or confusable names in chart data are not identity.
     { starId: 'dia_khong', name: 'Thiên Không' }, { starId: 'hoa_tinh', name: 'Hóa Tinh' },
@@ -213,7 +213,7 @@ describe('supporting transport', () => {
   it('treats unknown, deferred and unconfigured supporting ids as unsupported without a request', async () => {
     const fetcher = vi.fn();
     const api = client(fetcher);
-    for (const id of ['thien_khoi', 'thien_viet', 'thien_khong', 'Loc_Ton', '__proto__', '']) expect(await api.load(id)).toEqual({ status: 'unsupported' });
+    for (const id of ['thien_khoi', 'thien_viet', 'annual_thien_khong', 'Loc_Ton', '__proto__', '']) expect(await api.load(id)).toEqual({ status: 'unsupported' });
     expect(await createStarKnowledgeClient({ fetcher, endpointForStar: () => '/fixture-main' }).load('loc_ton')).toEqual({ status: 'unsupported' });
     expect(fetcher).not.toHaveBeenCalled();
   });

@@ -72,8 +72,14 @@ test('live canonical audit includes every record, exact handoff identity and act
     for (const r of matrix.records) counts[r.classification] = (counts[r.classification] ?? 0) + 1;
     assert.deepEqual(matrix.classifications, Object.fromEntries(Object.keys(counts).sort().map(k => [k, counts[k]])));
     const ready = matrix.records.filter(r => r.classification === 'REVIEW_READY').map(r => r.starId);
-    assert.deepEqual(matrix.batches, Array.from({length: Math.ceil(ready.length / 5)}, (_, i) => ready.slice(i * 5, i * 5 + 5)));
+    // The existing preparer balances review-ready records across bounded batches, rather than filling five then one.
+    // Verify complete ordered coverage and balance independently; never copy its partition implementation.
+    assert.deepEqual(matrix.batches.flat(), ready);
+    assert.equal(matrix.batches.length, Math.ceil(ready.length / 5));
     assert.ok(matrix.batches.every(b => b.length >= 1 && b.length <= 5));
+    const sizes = matrix.batches.map(b => b.length);
+    if (sizes.length) assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+    if (ready.length === 6) assert.deepEqual(sizes, [3, 3]);
     // Tracked handoff metadata must never duplicate private content/source prose or pretend to be a review.
     assert.doesNotMatch(JSON.stringify(matrix), /"publicContent"|"paragraphs"|"reportTemplate"|"provenanceEvidence"/);
 });
