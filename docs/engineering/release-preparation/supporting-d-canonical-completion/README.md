@@ -77,7 +77,7 @@ rebased on main `bff78e83cb9da90c0b76bb86b53d9f57a76ad691`.
 | `node --test backend/test/supportingDCompletion.test.mjs backend/test/supportingReleaseAudit.test.mjs` | Exit 0; 9 pass, also independently rerun by the engineering reviewer. |
 | Current-source observation verifier above | Exit 0; three records; parsed-text integrity only. |
 | `buildStarRelease.mjs --check`, `buildV3Release.mjs --check`, `buildContextualRelease.mjs --check` | Exit 0 each. |
-| `check-star-ledger.mjs`, `validate-research.mjs` with `RESEARCH_CI_BASE=bff78e83`; `freeze-research.mjs --check` | Exit 0 each; no frozen modifications. |
+| `check-star-ledger.mjs`, `validate-research.mjs` with `RESEARCH_CI_BASE=bff78e83cb9da90c0b76bb86b53d9f57a76ad691`; `freeze-research.mjs --check` | Exit 0 each; no frozen modifications. |
 | Frontend `npm test -- --maxWorkers=2 --minWorkers=1` | Exit 1: 86/87 files, 1263 tests pass; fixture startup deadline prevents 63 tests from running. No assertion failed and no timeout was weakened. |
 | Isolated unchanged `ChartReadings.http.integration.test.jsx`, one worker | Exit 0; all 63 previously unexecuted cases pass. This does not relabel the full run PASS. |
 | Same three V3 frontend control files on pristine main | Exit 0; 69/69 pass. Six failures on the older 3ce47e80 run were resolved by upstream main changes. |
