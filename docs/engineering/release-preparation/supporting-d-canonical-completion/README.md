@@ -65,3 +65,26 @@ The supporting router/profile and revision parser now accept the existing
 digit-bearing catalog ID without stripping its suffix. Runtime membership still
 uses the exact registered cohort, so guessed IDs, Quan Phủ and encoded aliases
 remain unavailable. No reviewer authorization or release-policy rule changes.
+
+## Verification checkpoint
+
+Implementation tree tested: `1b0379bc59269790ce5f44322bc6c6936f11de69`,
+rebased on main `bff78e83cb9da90c0b76bb86b53d9f57a76ad691`.
+
+| Executed check | Result |
+| --- | --- |
+| Optimized backend `runPool`, four workers, 30 registered supporting/release/revision files | Exit 0; 185 tests pass; `RESULT null`. Not the full backend suite. |
+| `node --test backend/test/supportingDCompletion.test.mjs backend/test/supportingReleaseAudit.test.mjs` | Exit 0; 9 pass, also independently rerun by the engineering reviewer. |
+| Current-source observation verifier above | Exit 0; three records; parsed-text integrity only. |
+| `buildStarRelease.mjs --check`, `buildV3Release.mjs --check`, `buildContextualRelease.mjs --check` | Exit 0 each. |
+| `check-star-ledger.mjs`, `validate-research.mjs` with `RESEARCH_CI_BASE=bff78e83`; `freeze-research.mjs --check` | Exit 0 each; no frozen modifications. |
+| Frontend `npm test -- --maxWorkers=2 --minWorkers=1` | Exit 1: 86/87 files, 1263 tests pass; fixture startup deadline prevents 63 tests from running. No assertion failed and no timeout was weakened. |
+| Isolated unchanged `ChartReadings.http.integration.test.jsx`, one worker | Exit 0; all 63 previously unexecuted cases pass. This does not relabel the full run PASS. |
+| Same three V3 frontend control files on pristine main | Exit 0; 69/69 pass. Six failures on the older 3ce47e80 run were resolved by upstream main changes. |
+| `node --test frontend/scripts/v3-preview-security.mjs`; frontend `npm run lint`; `node scripts/check-doc-links.mjs`; `git diff --check` | Exit 0; isolation 7/7. |
+
+Full-run startup variability remains an operational limitation, separately owned
+by the test-stabilization work. Independent source/domain and engineering/security
+reviews found no unresolved HIGH/MEDIUM issues; the incomplete editorial-input
+finding was fixed and re-reviewed. Neither review is a registered publication
+review. No Docker, deployment, hosted CI or browser E2E was run.
