@@ -119,16 +119,7 @@ Exact pins are in:
 - `brightnessProfiles.test.mjs`, which allows the profiles module only through
   `d1Brightness.js`.
 
-**Deployment blocker (Docker DEFERRED, not fixed here).** The documented image omits
-three things this path needs:
-- root `scripts/`, which holds the trust adapter;
-- `.git` and the `git` binary;
-- `docs/planning/` and the new editorial cohorts.
-
-In such an image the adapter fails to load (the runtime survives, because the import
-is optional) and the capability is absent, so the declared records are not
-authorized. The V3 library also needs its cohort inputs copied. Resolve both before
-any packaged release; nothing here claims a deployed release.
+**Packaging/runtime checkpoint (2026-11-07, `main` `0c562209`; not a public contract change).** #433 fixed five missing D-8a editorial cohort JSON files in the image and reported a strict-TLS Docker build and 95/95 actual-image smoke/privacy checks at its tested SHA. The old statement that all recent editorial cohorts were missing from image inputs is obsolete. #430 D-8 S1/S2 adoption is merged, but the runtime authority base is still `b2fe16ff` (D-8a only), leaving #431 Thiên Cơ × Mệnh 03a artifact RELEASED / unserved until separately reviewed trusted-base activation. Git-less images intentionally fail closed for decision-dependent readings (#433 tested 34 such image-authorized V3 records vs 44 in current trusted Git-capable runtime). Neither #433 packaging checks nor #430 adoption prove production deployment or integrated current-main PASS; routine Docker/deployment remains owner-deferred.
 
 **Version 2 (`b3.v3-public-interpretations/2`, 2026-11-01).** Version 1 carried at
 most one item and failed closed when several released records matched one
@@ -157,9 +148,7 @@ proves row equality with the full Wave 1 + Wave 2 cross-registry evaluation on e
 witness cast of the released units. The cross-wave evaluator itself still grants no
 publication authority.
 
-Released records are exactly those whose registered AI review is recorded for their
-current digest (7 of 10 after the Phá Quân × Mệnh cohort: Vũ Khúc/Thiên Di and six
-Phá Quân/Mệnh records); every other candidate stays WITHHELD. Synthetic positive
+Released records require registered exact-digest editorial review, canonical policy/3 release and any active runtime domain authority. The old seven-of-ten Phá Quân cohort example was a historical snapshot: the current V3 artifact has **45/59 RELEASED, 14 WITHHELD**, but only **44** are runtime-authorized on the accepted D-8a-only base; six formerly released Mệnh units were subsequently withheld by OD-PP-1. Synthetic positive
 HTTP cases use isolated registered-review fixtures; real-release cases are pinned in
 `v3WaveRelease.integration.test.mjs`. General Tử Vi and all legacy contextual release
 states are unaffected. The authenticated local preview remains a different,
