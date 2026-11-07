@@ -57,9 +57,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzox': 'd1b1a6b6582efa9cd22f86422714e1803896026410401763b7553afc25ad1f62'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
-// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry
-// (Thien Co 03a, MDC-D8/1#D8-REG). The real runtime serves V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(['v3u-TTM6bWVuaDp0aGllbl9jbzowM2E']);
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
+// Empty since the base moved to the #430 merge (D-8a and D-8 S1/S2): Thien Co 03a (MDC-D8/1#D8-REG) is served. The real runtime serves
+// V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
+export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];
