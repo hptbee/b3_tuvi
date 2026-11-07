@@ -274,11 +274,19 @@ try {
             "import {loadWave1Sources,wave1Blocked} from '../semantics/interpretationV3/wave1Sources.js';",
             "import {loadWave2Sources} from '../semantics/interpretationV3/wave2Sources.js';",
             "import {createP2Integration} from '../semantics/interpretationV3/p2Integration.js';",
-            "import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';"
-        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation and the pinned Wave 1 and Wave 2 cross-wave cell evaluation of the released wave units');
+            "import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';",
+            // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
+            "import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
+            "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
+            "import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';"
+        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the pinned Quan Loc and Tai Bach cohort loaders');
         // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
         const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';
-        assert.deepEqual(semanticsLines(V3_INPUTS), ["import {compileP2Placement} from '../semantics/interpretationV3/p2Encoding.js';"], 'v3Inputs.js compiles frozen units only');
+        assert.deepEqual(semanticsLines(V3_INPUTS), [
+            "import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';",
+            "import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';",
+            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';"
+        ], 'v3Inputs.js compiles frozen units and derives the pinned Quan Loc relation successor and reviewed digests only');
         // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
         assert.deepEqual(semanticsLines(V3_RUNTIME), [
