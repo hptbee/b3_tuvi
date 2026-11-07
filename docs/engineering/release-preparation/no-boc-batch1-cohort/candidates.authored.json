@@ -1,0 +1,859 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "no-boc-batch1-cohort",
+ "about": "Private draft editorial preparation for four READY Nô Bộc units (J2:713, 719, 723 pairs; J2:719 solo opening); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json",
+  "sha256": "05dac8f1df3bbb50709e7710c9382a7a9a5256a1bdceec34c59e166adc76d400"
+ },
+ "sources": [
+  {
+   "id": "J2-713",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 713,
+   "endLine": 713,
+   "sha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微成行得力，旺主生財，加擎羊火鈴陀羅欠力，破軍同先難後有招，天相同得力，加空劫招怨逃走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-719",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 719,
+   "endLine": 719,
+   "sha256": "a754bb26697ff472606b10078d644c4f4803e6ff752a68b27d9c9897bddb2e46",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天府得力一呼百諾，紫微同助主天家，武曲同奴仆有，加陀羊火鈴空劫多背主，逃走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-723",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 723,
+   "endLine": 723,
+   "sha256": "ef45ac25546b3613c0eea5a800f6d2786f2647f3c616f89ee9645e8d28eb385b",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相末年招得，紫微同多奴多婢，武曲同怨主，廉貞同末年可招加羊陀火鈴空劫欠力逃走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-728",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 728,
+   "endLine": 728,
+   "sha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-729",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 729,
+   "endLine": 729,
+   "sha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-730",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 730,
+   "endLine": 730,
+   "sha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-731",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 731,
+   "endLine": 731,
+   "sha256": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json",
+   "sha256": "05dac8f1df3bbb50709e7710c9382a7a9a5256a1bdceec34c59e166adc76d400",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:tu_vi:no_boc:1",
+   "editorialVersion": "no-boc-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Nô Bộc: đồng cung Thiên Tướng thì “đắc lực”, tức người giúp việc, kẻ dưới được việc, giúp sức thực sự."
+    ],
+    "conditionVi": "Tử Vi và Thiên Tướng phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Tử Vi ghi “gia Kình Dương Hỏa Linh Đà La khiếm lực” và “gia Không Kiếp chiêu oán đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới kém sức, sinh oán, bỏ đi; khi đó lời luận này không áp dụng. Mục Thiên Tướng, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Tướng đồng đắc lực” là một vế của mục Tử Vi trong cung Nô Bộc, nói Tử Vi gặp Thiên Tướng thì kẻ dưới đắc lực; câu không nói nhiều hay ít người. Chữ “vượng chủ” ở câu mở đầu mục Tử Vi nghĩa là làm cho chủ hưng vượng, không phải chỉ độ sáng của sao. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Tử Vi. Mục Thiên Tướng trong cung Nô Bộc cũng có câu riêng về cặp sao này (“Tử Vi đồng đa nô đa tỳ”); mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Tử Vi.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [
+     "thien_tuong"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "c0aa15f17d689ef7c9181bfde128e7ccd18bc888d49437afb9f0ebbb620a6d08",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "46822a7edceae36be28dfd2ff84a5c4007d1973419293ad325432549dec56964",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "0ff450fd2400ecfcafa228ef417265af57abf8caa538c407249ad773028233e4",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "950abbecdeca7319f411bc71d9ba095e3a592a38e31183b5bddd219beea95639",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "00df6fabb1e63fcc079984c0fb863607ad4bc2cdf55fec08b18c8fff2879918f",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "396f2510a6ad4c18a6c1be998abb4ebc6f0652395a20a87f89396bc062faa1f8",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "86c66cf4d53f030f517fbe5423cbf57422a1c1fa55de0bd7efe036d8562fb76b",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_phu:no_boc:1",
+   "editorialVersion": "no-boc-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Phủ ở cung Nô Bộc: “đắc lực, nhất hô bách nặc”, tức kẻ dưới được việc, một tiếng gọi có trăm người dạ vâng."
+    ],
+    "conditionVi": "Thiên Phủ ở cung Nô Bộc và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Phủ đồng cung Tử Vi hoặc Vũ Khúc, mục Thiên Phủ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Phủ đồng cung Liêm Trinh, mục Thiên Phủ không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Đà Dương Hỏa Linh Không Kiếp đa bội chủ, đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới nhiều người phản chủ, bỏ trốn; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Phủ đắc lực nhất hô bách nặc” là câu mở đầu mục Thiên Phủ trong cung Nô Bộc: “đắc lực” là được việc, giúp sức; “nhất hô bách nặc” là gọi một tiếng trăm người đáp, ý nói kẻ dưới đông và nghe lời. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Phủ đứng một mình ở Nô Bộc. Khi Thiên Phủ đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Phủ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "fc5a7878928f215b86d80dfc14fa66e9a00c9153309369980431e27aa22729c2",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "4565206820724b7e0a916c4e4e560591048be7f586d25c9f6e9a1037efb74f0f",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "0f09c617ab488f9341cf00b0fd26da32f6a3e8f940f928935a448adc616a12d9",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "950abbecdeca7319f411bc71d9ba095e3a592a38e31183b5bddd219beea95639",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "3cf555b2e6d963afe6aca27ccbe08210c5fe57ae4faa977e893332047e5775d1",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "95335a228750d7a9ae32f9d68370038b4fcc17596bebc7c77040c21a72740fb8",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "dece8204390cb53d1a8247a5602c881bf067c3cb2d166eb7a3c6115fb96dcdd8",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_phu:no_boc:2",
+   "editorialVersion": "no-boc-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Phủ ở cung Nô Bộc: đồng cung Tử Vi thì “trợ chủ thiên gia”, tức kẻ dưới giúp đỡ người chủ và việc nhà."
+    ],
+    "conditionVi": "Thiên Phủ và Tử Vi phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Dần hoặc Thân). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Đà Dương Hỏa Linh Không Kiếp đa bội chủ, đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới nhiều người phản chủ, bỏ trốn; khi đó lời luận này không áp dụng. Mục Tử Vi, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi đồng trợ chủ thiên gia” là một vế của mục Thiên Phủ trong cung Nô Bộc: “trợ chủ” là giúp chủ; hai chữ “thiên gia” được giữ nguyên như bản chép và ở đây được hiểu là nhà của người chủ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Phủ. Mục Tử Vi trong cung Nô Bộc không có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Phủ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "98a7a0320197d73d59eb789e9de0a6a9bd08cfd553c81c9c70c7866994a5188a",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "b58f08a848885c15cce7011e5a4ebc328da612da00fe7f4cc7c1aad92b8a8339",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "a878120668c94ab1de74ff50d2159b459d998fdb7af2c1a1cdddf2fbc3cbaae3",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "950abbecdeca7319f411bc71d9ba095e3a592a38e31183b5bddd219beea95639",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "6d84f04904ff7ca10e2820f5f1e3f7368f0124b572d580947b3c5d377e6a9753",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "da25e7dc3386e2dad173ed7580955b7734b45aaa1f59718913e881760f7db8a1",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "dece8204390cb53d1a8247a5602c881bf067c3cb2d166eb7a3c6115fb96dcdd8",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_tuong:no_boc:1",
+   "editorialVersion": "no-boc-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Nô Bộc: đồng cung Tử Vi thì “đa nô đa tỳ”, tức có nhiều người giúp việc, cả nam lẫn nữ."
+    ],
+    "conditionVi": "Thiên Tướng và Tử Vi phải cùng ở cung Nô Bộc (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp khiếm lực đào tẩu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì kẻ dưới kém sức, bỏ trốn; khi đó lời luận này không áp dụng. Vế này đứng sau câu về Liêm Trinh và được hiểu là áp dụng cho cả mục. Mục Tử Vi, sao đồng cung, cũng có vế bất lợi với các sát tinh này; chúng đã nằm trong điều kiện loại trừ trên. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời bảo đảm hay lời đoán chắc chắn về những người thực tế quanh mình. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi đồng đa nô đa tỳ” là một vế của mục Thiên Tướng trong cung Nô Bộc: “nô” là đầy tớ nam, “tỳ” là đầy tớ nữ, ý nói kẻ dưới đông; câu không nói họ có đắc lực hay không. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Tướng. Mục Tử Vi trong cung Nô Bộc cũng có câu riêng về cặp sao này (“Thiên Tướng đồng đắc lực”); mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thiên Tướng.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "2f5f7886831bd7de6b2c451ac7e4eb47d00ea1469cee3b16c0efaa2f3dbf6121",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "fb552d5860e7dddb28df494507b8af7496a2c257efb15a6abb5a4b3f50f9d417",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "d68e382ef4950f61414c4d2135b9ac8c531e865497e51cff2214b35d2615a7c1",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "950abbecdeca7319f411bc71d9ba095e3a592a38e31183b5bddd219beea95639",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "2193c5fbfdbdbc1c97452ba35ccb19234fb7ca9254084ba41a1fc317c8cead01",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "99b035fecdcb454becb7da7c6025db52394c9fcede6c920dfc4153fb29e04d7f",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "dae672ccceb1ab966bd71df39584edc2117fede13153abb271af4f2ec6e3f9fc",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-713",
+      "J2-719",
+      "J2-723",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

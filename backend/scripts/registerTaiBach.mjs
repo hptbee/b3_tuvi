@@ -14,7 +14,8 @@ export const TAI_BACH_REFS={
     p1Ref:`${R}v3-domain-rulings-p1/conventions.json`,p2Ref:`${R}v3-p2-ref001-star-specs/p2-conventions.json`,specsRef:`${R}contextual-stars-v2/SPECS.json`,
     families:[{id:'taibach1',packetRef:`${R}v3-p2-tai-bach-units/tai-bach-units.json`},{id:'taibach2',packetRef:`${R}v3-p2-tai-bach-units-2/tai-bach-units-2.json`},{id:'taibach4',packetRef:`${R}v3-p2-tai-bach-units-4/tai-bach-units-4.json`},{id:'taibach5',packetRef:`${R}v3-p2-tai-bach-units-5/tai-bach-units-5.json`},
         // Non-Tài Bạch palace families reuse this registration and name their palace explicitly (default tai_bach).
-        {id:'thiendi1',palace:'thien_di',packetRef:`${R}v3-p2-thien-di-units/thien-di-units.json`}],
+        {id:'thiendi1',palace:'thien_di',packetRef:`${R}v3-p2-thien-di-units/thien-di-units.json`},
+        {id:'noboc1',palace:'no_boc',packetRef:`${R}v3-p2-no-boc-units/no-boc-units.json`}],
 };
 const source=json(TAI_BACH_REFS.specsRef).sources.J2;
 const families=TAI_BACH_REFS.families.map(f=>{

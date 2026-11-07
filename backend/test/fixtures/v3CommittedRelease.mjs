@@ -55,7 +55,12 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ': '294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a',
     'v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg': '4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd',
     'v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTox': '9ed1eecd59c6252080086f6be0b706d67a6322f51edc0cd4d9d89126a23d4daa',
-    'v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox': 'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9'
+    'v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox': 'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9',
+    // Nô Bộc batch 1: Tử Vi :1 (Thiên Tướng), Thiên Phủ :1 (solo), Thiên Phủ :2 (Tử Vi), Thiên Tướng :1 (Tử Vi).
+    'v3u-UDI6dHVfdmk6bm9fYm9jOjE': '776f40edc610827891e1335cc8ae4f5b51977c413090990480756df14e9f7a67',
+    'v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox': '4e5914344a999f2bee88dd4288e4196aaf8b1c352c1525968b03498b7d9a53db',
+    'v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzoy': '9a02aa1e1a9c03ec9afb61bd280e9a12c9721f4edc4b9c48aa3149c5f9eb98a2',
+    'v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjE': '0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
