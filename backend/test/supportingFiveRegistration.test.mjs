@@ -67,7 +67,11 @@ test('old source-faithful adverse clauses survive the explicitly versioned discl
  const h=packet.records.find(r=>r.starId==='thien_hinh').editorial,d=packet.records.find(r=>r.starId==='thien_dieu').editorial;
  assert.match(h.unfavourableVi,/nếu không làm tăng hoặc đạo/);assert.match(h.unfavourableVi,/cô độc/);assert.match(h.unfavourableVi,/hình khắc/);assert.match(h.unfavourableVi,/không yểu thì bần/);assert.match(h.unfavourableVi,/cha mẹ, anh em không được toàn vẹn/);
  assert.match(d.unfavourableVi,/âm độc.*phá gia bại sản.*thêm Hồng Loan càng dâm.*thêm Hình và Nhận.*yểu/s);
- assert.match(d.favourableVi,/Tuất, Mão, Dậu/);assert.match(d.favourableVi,/雙魚/);assert.match(d.favourableVi,/không phải nghĩa chung rằng tửu sắc luôn vô hại/);assert.match(d.disputesVi,/六合重逢.*雙魚/s);assert.match(d.disputesVi,/少年夭折/);
+ // The base keeps the Han source phrases; the effective (served) wording is Han-free by design (release-boundary gate)
+ // and carries the same phrases in Vietnamese, including the adverse "thiếu niên yểu chiết" clause.
+ assert.match(db.disputesVi,/thiếu niên yểu chiết/);
+ assert.match(d.favourableVi,/Tuất, Mão, Dậu/);assert.match(d.favourableVi,/song ngư/);assert.match(d.favourableVi,/không phải nghĩa chung rằng tửu sắc luôn vô hại/);assert.match(d.disputesVi,/lục hợp trùng phùng.*song ngư/s);assert.match(d.disputesVi,/thiếu niên yểu chiết/);
+ for(const k of ['favourableVi','unfavourableVi','disputesVi'])assert.doesNotMatch(d[k],/[㐀-鿿]/u);
  for(const p of [base,packet]){const hy=p.records.find(r=>r.starId==='thien_hy');assert.ok(!hy.themes.some(t=>t.polarity==='unfavourable'));}
  assert.equal(proposal.sources['T1-OBS'].evidenceKind,'OBSERVATION_ONLY');
  for(const r of proposal.records)for(const claim of [...r.themes,...r.conditions])assert.ok(claim.evidence.every(e=>e.source!=='T1-OBS'));

@@ -1,13 +1,13 @@
 {
   "schema": "b3.supporting-release-readiness/1",
-  "acceptedMain": "bff78e83cb9da90c0b76bb86b53d9f57a76ad691",
+  "acceptedMain": "a6c7862c5255593658cf968b4e9355d678efae1e",
   "policy": "b3-release-policy/3",
   "catalogSupporting": 79,
   "canonical": 39,
-  "released": 36,
+  "released": 37,
   "classifications": {
-    "RELEASED": 36,
-    "REVISION_REQUIRED": 3
+    "RELEASED": 37,
+    "REVISION_REQUIRED": 2
   },
   "registeredReviewers": [
     {
@@ -350,10 +350,10 @@
     {
       "starId": "kinh_duong",
       "recordId": "supporting-stars-v1.kinh_duong",
-      "sourceRevision": "c0025f36dcac023fad2ca74132f9244344d84ce301b1edac31ec56c38a107da1",
-      "editorialVersion": "supporting-stars-v1.editorial.2+kinh_duong.r1+kinh_duong.r2",
-      "contentDigest": "e7a0760b723b53d1b0afb966a1320b955c9d3ada5e66ad334ccebe383f4f234e",
-      "classification": "REVISION_REQUIRED",
+      "sourceRevision": "d978ae4ad0aaf91d655e7ada2603274956e2ff50e446107cec0efdd19c2d4ae8",
+      "editorialVersion": "supporting-stars-v1.editorial.2+kinh_duong.r1+kinh_duong.r2+kinh_duong.r6",
+      "contentDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a",
+      "classification": "RELEASED",
       "source": {
         "integrity": true,
         "citationCount": 48,
@@ -655,18 +655,18 @@
       "review": "RECORDED_CURRENT_DIGEST",
       "currentDecisions": [
         {
-          "decision": "rejected",
+          "decision": "approved",
           "profileId": "claude-opus-editorial",
           "model": "claude-opus-5-5",
           "rubricVersion": "b3-ai-editorial-rubric/1",
-          "reviewedAt": "2026-11-07T03:51:19Z",
-          "reviewedDigest": "e7a0760b723b53d1b0afb966a1320b955c9d3ada5e66ad334ccebe383f4f234e",
-          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-e7a0760b723b.json",
-          "reportSha256": "ffd2161fdc92fdd101b89ab85d1b2c7214de1ea4f031fd127fd98b8990e4fe6d",
+          "reviewedAt": "2026-11-07T03:59:53Z",
+          "reviewedDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a",
+          "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/kinh_duong-49e06c97ec45.json",
+          "reportSha256": "3f400eb689ae973ace941d2087907220692869360c169633e1841642d4f4f662",
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "PASS",
-            "polarity_preservation": "FAIL",
+            "polarity_preservation": "PASS",
             "vietnamese_accuracy": "PASS",
             "disputes_and_gaps": "PASS",
             "unsupported_assertions": "PASS",
@@ -674,13 +674,11 @@
           }
         }
       ],
-      "release": "withheld",
-      "blockers": [
-        "AI_REJECTED"
-      ],
+      "release": "released",
+      "blockers": [],
       "handoff": {
         "path": ".b3/ai-review/supporting/kinh_duong.json",
-        "canonicalJsonSha256": "bdf006f5ee947c3b0dda127dbe606f9ac35bdb62c803bd5eb024641b7430d2fe",
+        "canonicalJsonSha256": "42e3dc24088b3c0402161e3c45b7397ded09a2ae9a89e2b36ee8b951bac52d34",
         "command": "node scripts/release/prepare-ai-review.mjs --library supporting --star kinh_duong"
       },
       "pr": null

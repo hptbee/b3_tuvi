@@ -1,0 +1,92 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "80f6d4d1ddc478a1a4d3006dc821cef4b0ca475069c1701f946c3bcb5972bb8d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:53:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview says that by the order of the star table Lộc Tồn falls inside the 'mười tám sao' group; only the closing sentence of the table (W2 L85, W1_K L142-143) is cited, not the table order itself. The inference is plausible and labelled as an inference, but the supporting table lines are not retained.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Nô Bộc entry renders 'vệ chủ khởi gia' as 'giúp chủ dựng nhà'; elsewhere the same verb is rendered 'dựng nên cơ nghiệp'. 'Dựng cơ nghiệp' would be more exact than a literal house.",
+          "locator": "W2:731-731; sections[5].paragraphs[5]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions checked and kept: đơn thủ Mệnh/Thân (miser), gặp chư sát (bỏ tổ), Không Kiếp Hỏa Linh xung chiếu (hạ cách), hãm địa (giảm phúc), Mệnh/Quan/Điền, Tài/Điền, the Tý-Ngọ/Thiên Di/Thân-Mệnh ambiguity, song Lộc same-palace gap, Kỵ xung phá at Thân/Mệnh/Quan or tam hợp, and the đơn thủ-without-cát-tinh calamity inside the Kình Đà giáp Kỵ note. None is widened.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Women-only verse (including 'tất thành tai họa' and the quoted spouse-separation line), men-only verse (Đà Hỏa phúc không trọn; Cơ Không Kiếp Kỵ → tăng đạo) and all four period verses (including 'hạn đổ, năm ấy vào mộ') are rendered at source strength and labelled as gender/period-only. All eleven per-palace W2 entries (Huynh Đệ 571, Phu Thê 594, Tử Nữ 627, Tài Bạch 656, Tật Ách 682, Thiên Di 706, Nô Bộc 731, Quan Lộc 759, Điền Trạch 783, Phúc Đức 809, Phụ Mẫu 840) were checked one by one against the retained lines and carry both the favourable and adverse clauses, including 'tứ chi tất bị thương tàn' and the unclear first token of 'mai ám tật diên sinh'.",
+          "locator": "sections[5].paragraphs[3-5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Phu Thê: 'tịnh đầu' is rendered 'xứng đôi'; the term may rather mean 'ngang tuổi / sánh vai'. The reading is not distorted in polarity, but the rendering is one interpretation of an uncertain term.",
+          "locator": "W2:594-594"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness attributions verified after the Han removal: 'mới' (phương) = Qing IZ3 L509, 'cũng' (diệc) = Ming W1_E L181; 'trùng phản' = Qing IZ3 L512, 'trùng phùng' = Ming W1_E L184; 'tốt cũng thành xấu' in both IZ3 L513 and W1_E L185 differing only in two graphic forms; 'trong chỗ tốt ẩn điều xấu' = Ming W1_C L75 with the Kỵ note; all-Miếu note in IZ3 L508 and W1_E L180 versus hãm in W2 L436/L442; the unreadable token before Lộc Tồn Hóa Lộc in W1_C L90. All correct and no sentence is left dangling.",
+          "locator": "sections[3], sections[4], sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Cited formation lines (Minh Lộc Ám Lộc; song Lộc thủ Mệnh with Lã Hậu; Lộc gặp lưỡng sát; lưỡng trùng Hoa Cái = Lộc Tồn Hóa Lộc tọa Mệnh gặp Không Kiếp; Thiên Lộc triều viên) are not mentioned and no sentence says that formations are not presented. Two are adverse, but their substance (Lộc with Không/Kiếp turns low) is carried in the unfavourable section, and formations are outside current scope. A one-sentence notice that formation verses exist and are not presented would close this.",
+          "locator": "IZ3:511, IZ3:514, W1_C:52, W1_C:55, W1_G:105-107"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han/CJK character in public text (scanned programmatically). No rights, review, approval or release status, no image-verification statement and no authentication claim. 'Bản đọc do AI chép lại' only describes what the Ming witnesses are.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Second independent review of the current Lộc Tồn text. I checked every paragraph against the retained lines: W2 L68/L85/L436-447 (star block, men's, women's and period verses), the eleven W2 per-palace entries 571-840, IZ3 L130/L476/L508-515, W1_E L138-139/L180-187, W1_C L75/L89-90, W1_G L105-107 and W1_K L122/L142-143. After the Han removal, every variant is still described correctly in words and assigned to the right copy (Qing 'phương/mới' vs Ming 'diệc/cũng'; Qing 'trùng phản' vs Ming 'trùng phùng'; 'tốt cũng thành xấu' in both IZ3 and W1_E vs 'trong chỗ tốt ẩn điều xấu' in W1_C; all-Miếu note vs hãm statements). Adverse kin, health, marriage and period readings are kept at source strength with gender/period scope stated, and all eleven palace entries are accurate. No CJK, no rights or review status, no certain prediction. Remaining observations are LOW: uncited table-order inference, two renderings ('xứng đôi', 'dựng nhà'), and formation lines not acknowledged. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle loc_ton digest 80f6d4d1ddc4 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

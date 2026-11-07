@@ -51,7 +51,10 @@ test('four exact individual clauses append after unchanged26 records with no sou
  assert.ok(r.publicContent.sections.some(s=>s.key==='disputes'&&s.paragraphs.some(p=>p.includes('chưa được kiểm chứng lại với ảnh'))));
  // A committed wording revision keeps the element dispute (Mộc vs Thủy) visible and unverified.
  const e=packet.records.find(r=>r.starId==='thanh_long');assert.deepEqual(e.publicContent.facts.attributes.element,{valuesVi:['Mộc'],disputed:true});
- const disputes=e.publicContent.sections.find(s=>s.key==='disputes').paragraphs.join('\n');assert.match(disputes,/青龍屬木主喜氣/);assert.match(disputes,/青龍屬水主喜氣/);assert.match(disputes,/tranh chấp/);
+ // The base carries both Han readings; the effective (served) text is Han-free by design and states the same dispute in Vietnamese.
+ const baseDisputes=r.publicContent.sections.find(s=>s.key==='disputes').paragraphs.join('\n');assert.match(baseDisputes,/青龍屬木主喜氣/);assert.match(baseDisputes,/青龍屬水主喜氣/);
+ const disputes=e.publicContent.sections.find(s=>s.key==='disputes').paragraphs.join('\n');assert.match(disputes,/Thanh Long thuộc Mộc/);assert.match(disputes,/thuộc Thủy/);assert.match(disputes,/tranh chấp/);
+ assert.doesNotMatch(JSON.stringify(e.publicContent),/[㐀-鿿]/u);
  assert.ok(SUPPORTING_ADDITION_FILES.includes(SUPPORTING_LOC_RING_1.path));for(const p of Object.values(SUPPORTING_LOC_RING_1.sources))assert.ok(SUPPORTING_ADDITION_FILES.includes(p));
 });
 test('altered, missing and duplicate cohort/source inputs fail closed before any dynamic discovery',()=>{

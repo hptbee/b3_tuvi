@@ -1,0 +1,124 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kinh_duong",
+  "reviewedDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:59:53Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The marks clause adds 'trên thân' (on the body), a location not in the source (W2 暗痣斑痕, IZ3 異痣), and drops the WS1X variant 眼痣 (mole near the eye). The reading is otherwise correct; a revision could say 'nốt ruồi kín, vết lang/sẹo; một bản ghi nốt ruồi ở mắt'.",
+          "locator": "sections[3].paragraphs[1]; W2:453-453, WS1X:36-36"
+        },
+        {
+          "severity": "LOW",
+          "text": "The WS1X summary clause about Kình/Đà with Hỏa/Linh as malefic companions (only suited to monks or Taoists) is not carried. The record does not claim to render the whole paragraph, and a similar monk/Taoist outcome appears through the W2 Liêm/Hỏa/Cự/Kỵ clause, so this is recorded as a minor omission.",
+          "locator": "WS1X:36-36"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "WS1X restricts its character description (thô bạo, cô độc, coi người thân như người dưng, lấy oán báo ân) to the star guarding Thân/Mệnh (守身命); the text says 'người có sao này'. The W2 star block is unconditioned, so the generalisation is small.",
+          "locator": "sections[2].paragraphs[0]; WS1X:32-32"
+        },
+        {
+          "severity": "LOW",
+          "text": "WS1X says natives of the four tomb years are 'not dreaded' (不忌), whereas W2 says they are favoured (喜). 'Lợi cho người tuổi tứ mộ' follows W2 without noting that WS1X is weaker.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The list Liêm Trinh, Hỏa Tinh, Cự Môn 'hoặc' một sao Kỵ reads as any one of them. The source simply lists 廉貞火巨忌星 and does not say whether one or several are required. Other list clauses carry an explicit ambiguity note; this one does not.",
+          "locator": "sections[3].paragraphs[1]; W2:453-453"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked every adverse clause against the source. W2 L453: 身旺形粗破相, 好勇鬥狠/機謀狡詐, 卯酉陷宮作禍興殃傷殘帶疾目眇, the 六甲六戊寅申 orphan/ancestral-loss clause, the Liêm/Hỏa/Cự/Kỵ 陷地 clause (暗疾, injury to face, hands and feet, 不善終, 刑禍, else monk/Taoist) and the women-only 陷地傷夫克子孤刑破相淫蕩 clause. WS1X L32: 性粗行暴, 孤单, 视亲为疏, 翻恩为怨, 刑克极甚, 六甲六庚必有凶祸/不善终, 残疾离祖刑克六亲, and the women's 杀耗冲破刑克下局. W2 L460-461: 必常庸, 不夭終須浪滾濤. All are rendered at source strength, with no dropped condition and no euphemism; 'rất nặng' for 极甚 is acceptable. The men's verses and period verses are disclosed as existing and not presented, with both good and very bad examples.",
+          "locator": "sections[2], sections[3], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the summary of the excluded period verses, 'bệnh nặng' understates W2 L464 定教一疾夢黃泉 (one illness leads to death). Death is still signalled by 'yểu tuyệt' in the same list, and these verses are explicitly not presented, so this stays LOW.",
+          "locator": "sections[5].paragraphs[5]; W2:462-465"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'hung hăng hiếu đấu, liều lĩnh tàn nhẫn' renders the single phrase 好勇鬥狠 twice, which reads slightly heavier than the source. The meaning is still correct.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The stem-clause paragraph says the readings are 'chưa được đưa vào phần trên' and then gives them in full. This is consistent but slightly awkward; 'được trình bày riêng ở đây' would be clearer. The same applies to the women's paragraph.",
+          "locator": "sections[5].paragraphs[1]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All four bundle disputes are shown neutrally and match the sources: element 金 vs 火金, label 浮星 vs 助星, the Kình+Hỏa authority vs 下格 split, and the Qing vs Ming brightness tables, including the correct point that the Ming family itself is inconsistent because W1_E L132 carries the 子午卯酉 verse. The other variants are also described accurately in words: 方論 vs 萬論, the presence or absence of 人 in the 辰戌 note, 西北 vs 北方, and the stem variant 甲庚 vs 甲戊.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The disclosure that some WS1X clauses using an abbreviated 刑 are excluded does not say that those clauses are adverse (暗疾/坏目, 疾病官厄, 面上刺痕). Saying so would make their polarity visible.",
+          "locator": "sections[5].paragraphs[3]; WS1X:36-36"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview phrase 'dễ hình thương' states a general tendency, while the sources tie 刑傷/刑克 to specific branches (卯酉, 子午卯酉) or to the transformation term. It is acceptable as a summary of 化氣為刑 but is slightly broader than the source.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The health, longevity and death clauses are each framed as the old book's view and not a prediction, and the limitations section restates this. No diagnostic or certain prediction is made.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "A script check of publicContent found no Han/CJK characters and no rights, review, approval or image-verification status wording. Ming readings are attributed as AI transcriptions, which describes what the witness is. Attributions to the Qing and Ming copies, to the 玉蟾 summary and to the 卷三 verses are correct. Quotations are short and given in Vietnamese only.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph of the revised public text line by line against the retained source lines. These were W2 L88, L453, L454-455, L456-465 and the palace lines; WS1X L32, L36 and L48; IZ3 L252, L370, L467-479 and L539; IZ1F L17; and the Ming AI transcriptions W1_C, W1_D, W1_E, W1_G, W1_H and W1_K. I also ran a script check for Han characters and status wording. Polarity was compared clause by clause for W2 L453 (including its women-only clause), WS1X L32 and W2 L460-461: every adverse reading (破相, 傷殘帶疾目眇, 刑克极甚, 不善終, 刑禍, 必有凶祸, 残疾离祖刑克六亲, 傷夫克子孤刑破相淫蕩, 必常庸, 不夭終須浪滾濤) appears in Vietnamese at source strength with its condition intact. The men's verses and the 限/流年 verses are disclosed as existing and not presented. The disputes (element, class label, Kình+Hỏa, Qing/Ming brightness and the internal Ming inconsistency) and the textual variants are described accurately. There are no Han characters, rights, review or authentication statements, and no certain predictions. The remaining issues are LOW only: a small added location for the marks, a dropped 眼痣 variant, a minor WS1X omission (Hỏa/Linh as malefic companions), slight generalisation of the 守身命 character clause, 不忌 vs 喜, the unflagged and/or ambiguity in the Liêm/Hỏa/Cự/Kỵ list, and 'bệnh nặng' in the excluded-verse summary. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kinh_duong digest 49e06c97ec45 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

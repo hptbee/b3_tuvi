@@ -9,7 +9,9 @@ import {composeSupportingPacket} from '../src/knowledge/stars/supportingAddition
 import {SUPPORTING_C2_PATH, SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
 import {readSupportingInputs, deriveSupportingStarRelease, LIBRARIES, syncAiLedger} from '../scripts/buildStarRelease.mjs';
 import {SUPPORTING_PATCH_KEYS, revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
-import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {aiReportPath,createAiReleaseEvaluator,supportingServedTexts} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {createReleaseEvaluator} from '../src/knowledge/stars/starReleaseGates.js';
+import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {createApp} from '../src/app.js';
@@ -39,7 +41,20 @@ function assertOnlyCommittedRevisions(){
  });
 }
 // The evaluation before any review: canonical records, a freshly synced ledger with no decision, no report.
-const preReviewEvaluation=lib.evaluator.evaluate({packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(lib,canonicalText,null)),aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers,reports:{},now:Date.now()});
+// Intake bundles were frozen before the release-boundary Han gate (supportingReleaseContentProblems) existed. They are
+// reproduced byte-exactly by the same AI evaluator over the unchanged pre-gate shape check; the current gate is asserted
+// separately (assertHanGateOnBase): any Han-bearing base record is non-releasable, and the effective record is Han-free.
+const preGateEvaluator=createAiReleaseEvaluator({base:createReleaseEvaluator({...SUPPORTING_STAR_PROFILE,publicContentProblems:supportingPublicContentProblems}),servedTexts:supportingServedTexts});
+const preReviewInputs={packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(lib,canonicalText,null)),aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers,reports:{},now:Date.now()};
+const preReviewEvaluation=preGateEvaluator.evaluate(preReviewInputs),baseUnderCurrentGate=lib.evaluator.evaluate(preReviewInputs);
+const HAN=/[㐀-鿿]/u;
+function assertHanGateOnBase(id){
+ const r=canonical.records.find(x=>x.starId===id),now=baseUnderCurrentGate.records.find(x=>x.starId===id),pre=preReviewEvaluation.records.find(x=>x.starId===id);
+ assert.equal(now.eligible,false);
+ if(HAN.test(JSON.stringify(r.publicContent)))assert.deepEqual([now.reasons,now.checks.integrity],[['RECORD_MALFORMED'],false]);
+ else assert.deepEqual(now,pre);
+ assert.doesNotMatch(JSON.stringify(packet.records.find(x=>x.starId===id).publicContent),HAN);
+}
 // The review bundle as it stood at intake: the current bundle with the canonical record and the pre-review evaluation.
 function intakeBundle(id){
  const b=buildBundle('supporting',id,{root}),r=canonical.records.find(x=>x.starId===id),e=preReviewEvaluation.records.find(x=>x.starId===id);
@@ -131,6 +146,7 @@ test('intake bundles disclose the real base regression blocker; current decision
   assert.deepEqual(intake.currentEvaluation,h.currentEvaluation);
   assert.deepEqual(h.currentEvaluation.reasons,starId==='thien_thuong'?['REGRESSION_PREDICTION','AI_NO_DECISION']:['AI_NO_DECISION']);
   assert.equal(h.currentEvaluation.checks.regression,starId!=='thien_thuong');
+  assertHanGateOnBase(starId);
   // Current bundle: the effective record, the evaluator's own verdict, intact citations.
   const b=buildBundle('supporting',starId,{root}),r=packet.records.find(r=>r.starId===starId);
   assert.equal(b.contentDigest,r.contentDigest);assert.equal(b.sourceRevision,r.sourceRevision);

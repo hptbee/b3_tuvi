@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hy",
+  "reviewedDigest": "ef975ae38ec9a1e592d32c3ad82d0375bcf36da111745e1016f52895dbc65c60",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:35:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview attributes the Thủy element to 'ý đầu tiên trong mục'. The element actually comes from the heading 'Thiên Hỷ (Thủy)' (line 1), while the first bullet (line 2) carries the joy meaning. Both are in the cited span, so this is accurate in substance.",
+          "locator": "sections[0].paragraphs[0]; t1-hy-joy.txt:1-2"
+        },
+        {
+          "severity": "LOW",
+          "text": "Two statements rest on the T1 survey note (t1-observations.txt line 6), which the bundle's citations do not include: that no adverse clause was found in the entry, and that the entry has further favourable topics on courtship, career and childbirth. I read line 6 and it supports both statements exactly. The record should cite it for traceability.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No condition is invented. The text correctly declines to say the whole entry is unconditional, because only one bullet was retained.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading is kept without amplification. No adverse reading is retained, and T1 line 6 records none in the entry, so nothing adverse is omitted. The unretained favourable topics are disclosed rather than silently dropped.",
+          "locator": "sections[1]; sections[2]; sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview and favourable paragraphs repeat almost the same sentence. This is a style point only.",
+          "locator": "sections[0]; sections[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The single retained bullet and the existence of unretained courtship, career and childbirth topics are acknowledged. The bundle lists no disputes, and none is apparent.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text explicitly disclaims any guarantee about marriage, children or success, so there is no fertility or other certain prediction. There is no claim about the whole book and no stale review or release wording.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to sách Tân Biên, consistent with family VN_TAN_BIEN. There is no rights, review, authentication or image-verification status wording. The reuse of the short source phrase 'đem lại nhiều sự may mắn đáng mừng' is brief and not copying at length.",
+          "locator": "sections[0]; sections[1]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph against t1-hy-joy.txt lines 1-2 (heading 'Thiên Hỷ (Thủy)' and the first bullet on joy and harmony) and, as permitted, against t1-observations.txt lines 1-8 (line 6 is the HY entry note). The element and favourable meaning are faithful. The text says correctly that no adverse clause appears either in the retained text or in the entry survey. It does not claim the whole entry is unconditional. It discloses the unretained courtship, career and childbirth topics without asserting them, and disclaims guarantees about marriage, children or success. There is no rights or review-status wording. The remaining LOW observations: the element is attributed to 'ý đầu tiên' when it comes from the heading, the T1 note that supports two statements is not cited in the bundle, and two paragraphs repeat each other. All dimensions PASS; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hy digest ef975ae38ec9 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

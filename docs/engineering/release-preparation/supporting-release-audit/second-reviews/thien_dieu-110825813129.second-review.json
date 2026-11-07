@@ -1,0 +1,79 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_dieu",
+  "reviewedDigest": "110825813129b582a910961b69a86968ff53ce5f1bd836989a0a1103e469da27",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:51:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against Q-YAO L1-10: thủ thân mệnh âm độc, đa nghi, hay sợ, thiện nhan sắc, phong lưu, nhiều tỳ nữ, chủ dâm (L3); miếu vượng phú quý nhiều người hầu, Hợi có học thức, gặp ác tinh phá gia bại sản vì sắc phạm hình (L4); lục hợp trùng phùng thiếu niên yểu chiết and the hạn/mai mối clause (L5); Tử Vi cát tinh cương nhu tương tế chủ phong tao, Hồng Loan càng dâm, Hình Nhận chủ yểu (L6); poem lines L8-10 including bại tinh, đất khách, luyến sắc tham hoa, sinh vượng vị đăng cực phẩm diệc phong tao. Placement rule checked against T1-MONTH L20-22 and MONTH-HINH-YAO L2540. All supported."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The clause \"hoặc Tử Vi, cát tinh thêm vào\" (Q-YAO L5-6) follows the hạn/mai mối sentence and could be read as part of it; the text presents it as a natal condition. Both readings are defensible and the text adds that it does not cancel the adverse readings.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings retained at source strength (âm độc, chủ dâm, phá gia bại sản, phạm hình, chủ yểu, cả đời vất vả); the early-death phrase thiếu niên yểu chiết is stated, not hidden; the period clause is described in words. The poem's favourable \"không tai không họa\" is correctly restricted to the listed positions."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"giữ nguyên mức độ của nguồn\" in the unfavourable paragraph is slightly editorial/process-flavoured wording for a reader; harmless.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unresolved phrases (song ngư, lục hợp trùng phùng, thiện nhan sắc, tính trửu hung) are flagged as unresolved rather than guessed; the Riêu/Diêu correspondence is bounded to the month rule and naming files; absence of element and of a Tân Biên meaning passage is acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributions remain accurate after Han removal: meaning paragraphs attributed to the Hy Di question-answer and the poem (Q-YAO, Qing transcription); the month rule to Tân Biên and a Chinese-language placement rhyme (MONTH-HINH-YAO), which is not called ancient. No rights, review or authentication status in public text; internal gaps codes are not exposed; no CJK characters present."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence of the current public text against Q-YAO L1-10, T1-MONTH L17-22, MONTH-HINH-YAO L2538-2540 and the modern naming lines. All natal readings, favourable and adverse, are carried in Vietnamese at source strength with their conditions (thủ thân mệnh, miếu vượng, Hợi, ác tinh, bại tinh, Hồng Loan, Hình Nhận, poem positions); the early-death phrase and the period clause are stated rather than silently dropped; unresolved terms are flagged as unresolved; the Riêu/Diêu correspondence and the Thiên Y distinction match the placement evidence. No Han characters remain, no dangling sentence after quotation removal, no rights or review status. Only LOW observations. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_dieu digest 110825813129 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

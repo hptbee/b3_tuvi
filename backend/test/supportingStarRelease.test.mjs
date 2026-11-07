@@ -437,7 +437,13 @@ test('Codex handoff: the merged supporting adapter and the additive provenance k
     assert.equal(normalizedFixture.status, 'available');
     assert.deepEqual(normalizedFixture.record.provenance, provenance);
     // Withheld envelopes are unchanged.
-    assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry('loc_ton')), 'loc_ton').status, 'withheld');
+    // Always probed on an isolated synthetic withheld entry (nothing approved), then on every star the committed
+    // artifact actually withholds (derived from the artifact, never a literal star).
+    assert.equal(normalizeSupportingStarKnowledge(clone(createSupportingStarReleaseRuntime(fixtureArtifact([])).entry('loc_ton')), 'loc_ton').status, 'withheld');
+    const released = new Set(defaultSupportingStarRelease.releasedStarIds());
+    for (const starId of SUPPORTING_STAR_IDS.filter((id) => !released.has(id))) {
+        assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry(starId)), starId).status, 'withheld', starId);
+    }
     // BLOCKER: every RELEASED entry of the committed artifact must be `available` through the merged adapter and must
     // carry the unverified-source disclosure into the normalized record.
     for (const starId of defaultSupportingStarRelease.releasedStarIds()) {

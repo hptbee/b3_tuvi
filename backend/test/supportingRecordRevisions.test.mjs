@@ -18,6 +18,13 @@ const unrevisedText = composeSupportingPacket(inputs.rawPacket, p => { try { ret
 const packet = JSON.parse(unrevisedText);
 const original = packet.records.find(r => r.starId === 'thien_thuong');
 const correction = () => prepareThuongCorrection(original);
+// The pinned base carries a Han gloss in disputesVi, which the release boundary (supportingReleaseContentProblems) refuses,
+// so evaluating that base closes as RECORD_MALFORMED before the regression detector runs. Probes that must reach the
+// regression detector additionally patch disputesVi with the committed, reviewed Han-free wording of the effective record.
+const HAN = /[㐀-鿿]/u;
+const hanFreeDisputes = JSON.parse(inputs.packet).records.find(r => r.starId === 'thien_thuong').editorial.disputesVi;
+const hanFree = patch => ({...patch, disputesVi: hanFreeDisputes});
+const evaluate = text => deriveSupportingStarRelease({...inputs, packet: text, aiLedger: serialize(syncSupportingAiLedger(text, inputs.aiLedger))}).evaluation.records.find(r => r.starId === original.starId);
 function fixture(patch = correction().proposedEditorial) {
     const base = Object.fromEntries(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion'].map(k => [k, original[k]]));
     const report = fixtureReport(packet.libraryId, original.starId, original.contentDigest, {decision: 'rejected'});
@@ -46,14 +53,25 @@ test('supporting revision supports actual sections and hyphenated source IDs, ch
     assert.equal(revised.contentDigest, contentDigestOf(revised.publicContent));
     for (const r of packet.records) if (r.starId !== original.starId) assert.deepEqual(next.records.find(n => n.starId === r.starId), r);
     for (const key of ['themes', 'conditions', 'disputedReadings', 'attributes', 'gaps', 'status']) assert.deepEqual(revised[key], original[key]);
-    const aiLedger = serialize(syncSupportingAiLedger(out.text, inputs.aiLedger));
-    // Grants nothing: no committed decision reviews the synthetic digest, so the record's committed history (an
-    // approval or rejection of another digest) cannot release it.
+    // The exact prepared correction keeps the base's Han gloss in disputesVi: the release boundary refuses it.
+    assert.match(revised.editorial.disputesVi, HAN);
+    const closed = evaluate(out.text);
+    assert.deepEqual([closed.eligible, closed.reasons, closed.checks.integrity], [false, ['RECORD_MALFORMED'], false]);
+    // The same correction plus the committed Han-free disputes wording passes integrity and regression, yet grants nothing:
+    // no committed decision reviews the synthetic digest, so the record's committed history (an approval or rejection of
+    // another digest) cannot release it.
+    assert.doesNotMatch(hanFreeDisputes, HAN);
+    const clean = apply(fixture(hanFree(correction().proposedEditorial)));
+    assert.equal(clean.reason, undefined, clean.detail);
+    const cleanRecord = JSON.parse(clean.text).records.find(r => r.starId === original.starId);
+    assert.doesNotMatch(JSON.stringify(cleanRecord.publicContent), HAN);
+    const aiLedger = serialize(syncSupportingAiLedger(clean.text, inputs.aiLedger));
     const entry = JSON.parse(aiLedger).entries.find(e => e.starId === original.starId);
-    assert.equal(entry.contentDigest, revised.contentDigest);
-    assert.ok(entry.aiVerification.every(d => d.reviewedDigest !== revised.contentDigest), 'no committed review of the synthetic digest');
+    assert.equal(entry.contentDigest, cleanRecord.contentDigest);
+    assert.ok(entry.aiVerification.every(d => d.reviewedDigest !== cleanRecord.contentDigest), 'no committed review of the synthetic digest');
     const latest = entry.aiVerification.at(-1);
-    const evaluated = deriveSupportingStarRelease({...inputs, packet: out.text, aiLedger}).evaluation.records.find(r => r.starId === original.starId);
+    const evaluated = evaluate(clean.text);
+    assert.equal(evaluated.checks.integrity, true);
     assert.equal(evaluated.checks.regression, true);
     assert.equal(evaluated.eligible, false);
     assert.deepEqual(evaluated.reasons, [latest?.decision === 'approved' ? 'AI_DIGEST_MISMATCH' : 'AI_NO_DECISION']);
@@ -80,7 +98,13 @@ test('no report, wrong digest, unknown source and unsafe content remain closed',
     const unsafe = apply(fixture({unfavourableVi: '<script>test</script>'}));
     assert.equal(unsafe.reason, 'REVISION_CONTENT_INVALID');
     // Text revisions never exempt a genuine certain personal prediction from the existing detector.
-    const out = apply(fixture({unfavourableVi: 'Bạn sẽ chết sớm.'}));
+    // Built on the Han-free disputes wording so the integrity check passes and the regression detector is reached.
+    const out = apply(fixture(hanFree({unfavourableVi: 'Bạn sẽ chết sớm.'})));
     assert.equal(out.reason, undefined, out.detail);
-    assert.ok(deriveSupportingStarRelease({...inputs, packet: out.text}).evaluation.records.find(r => r.starId === original.starId).reasons.includes('REGRESSION_PREDICTION'));
+    const probed = evaluate(out.text);
+    assert.equal(probed.checks.integrity, true);
+    assert.equal(probed.checks.regression, false);
+    assert.ok(probed.reasons.includes('REGRESSION_PREDICTION'));
+    // Control: the identical Han-free fixture with the prepared (non-predictive) wording does not trip the detector.
+    assert.equal(evaluate(apply(fixture(hanFree(correction().proposedEditorial))).text).checks.regression, true);
 });

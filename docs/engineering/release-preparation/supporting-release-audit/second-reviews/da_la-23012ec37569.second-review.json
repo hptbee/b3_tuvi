@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "23012ec37569e9ab4de867d8cc0bf92fb6cbe5238a7ddbacb9792a202aa5f25b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:54:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The note at Tị/Hợi/Dần/Thân is given only in the Qing wording ('chủ người sinh ra có phá tướng', IZ3 L482). The Ming copy (W1_E L147) reads more strongly, roughly 'người xấu, tướng khác thường', with uncertain tokens; the difference is not mentioned. Same polarity, so not a defect of substance.",
+          "locator": "sections[2].paragraphs[0]; IZ3:482, W1_E:147"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Câu hại vợ này nói theo mệnh nam' is an editorial inference (the clause names the wife) rather than a source statement; acceptable but could be phrased as 'câu này nhắc đến vợ, tức nói theo góc nhìn mệnh nam'.",
+          "locator": "sections[3].paragraphs[2]; W2:467"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions restatement at Tị/Hợi/Dần/Thân says 'chủ hình thương' without the 'nếu không yểu chiết' clause; the full source-strength wording is present in the unfavourable section, so the reading is not lost, but the two statements should match.",
+          "locator": "sections[3].paragraphs[1]; IZ3:482"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the compressed summary of the remaining per-palace entries, conditions are dropped: Thiên Di 'gặp quý nhân' requires cát tinh and 'chuốc thị phi' requires hãm địa with sát; Phúc Đức 'phúc lộc' is the nhập Miếu case while độc thủ is vất vả and hãm địa bôn ba; Điền Trạch with Không Kiếp is 'toàn vô'. The paragraph states these entries are not presented, so this is a summary limitation, not a widened reading.",
+          "locator": "sections[5].paragraphs[5]; W2:658, W2:708, W2:785, W2:812"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked at source strength: tai ương / hung thần mọi cung; 'nếu không yểu chiết cũng gặp hình thương'; tất hại vợ khắc con, tàn tật; Kình Đà ở Tật Ách mắt mờ mù lòa; lưng gù; women-only lines (nội ngoan ngoại hư, lăng phu khắc tử, vô liêm sỉ; hình khắc hạ tiện; dung nhan dâm đãng; phòng phân ly); men-only verse both cát and hung; period verses (giấc mộng Nam Kha; hình vợ khắc con; mặt có sẹo; tai hại bất thường); Phu Thê sinh ly, Tử Nữ tuyệt tự, Tật Ách 'có thương phá mới kéo dài tuổi thọ'. Favourable readings (tứ mộ, tây bắc, võ nhân hoạnh phát, tăng đạo cát lợi, tứ sát gặp cát thì giàu) are kept too.",
+          "locator": "sections[1]-sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The compressed per-palace summary omits a few adverse clauses (Tài Bạch 'gặp Không Kiếp đông đi tây lại', Điền Trạch 'gặp Không Kiếp thì không còn gì', Phúc Đức 'hãm địa bôn ba') and a few favourable ones (Tài Bạch 'náo trung sinh tài', Nô Bộc 'nhập Miếu thêm cát tinh thì có phần'). The paragraph explicitly says the entries exist, are not presented and contain heavy adverse readings, so this is not silent omission; naming each palace and these clauses would make the summary complete.",
+          "locator": "sections[5].paragraphs[5]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness attributions verified after the Han removal: Kim = star table (W2 L89, W1_K L146) vs Hỏa Kim = star block W2 L467 and Ngọc Thiềm WS1X L36; trợ tinh (W2 L89/W1_K) vs phù tinh (W2 L467/WS1X L36); Qing brightness Miếu Thìn Tuất Sửu Mùi, hãm Dần Thân Tị Hợi (W2 L468-469, IZ3 L481) vs Ming AI-only table Miếu Thìn Tuất Sửu Mùi, hãm Mão Dậu, địa Tý Hợi (W1_E L146); 'hội Nhật Nguyệt kỵ túc' uncertainty and the 'Kỵ' = Đà vs 'kỵ, sợ' ambiguity in WS1X L36; 'tại Đẩu ty tấu'; the Cự/Sát three-way ambiguity; the Hình-only clauses explicitly excluded. All accurate; no dangling sentence.",
+          "locator": "sections[0], sections[3], sections[4], sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitation says the Ming table has no entry for Tị; it also has no entry for Dần or Thân (it lists only Thìn Tuất Sửu Mùi, Mão Dậu, Tý Hợi). Stating only Tị understates the gap. The uncertainty of the Tý token is not visible in the retained line itself (it rests on an internal note) but is phrased as a genuine source limitation.",
+          "locator": "sections[5].paragraphs[2]; W1_E:146"
+        },
+        {
+          "severity": "LOW",
+          "text": "Ten W2 per-palace entries are cited (596, 628, 658, 683, 708, 733, 761, 785, 812, 842); the paragraph names only the marriage, children and one unnamed entry (Tật Ách, L683), so a reader cannot tell which palace each summarised item belongs to.",
+          "locator": "sections[5].paragraphs[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Quy tắc đời Minh chỉ có bản chép của AI' refers to a placement rule that is not among the retained cited lines; it is a gap statement, not a reading, so it is acceptable.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han/CJK character in public text (scanned programmatically). No rights, review, approval or release status, no image-verification statement and no authentication claim. Hy Di and Ngọc Thiềm attributions match WS1X L34 and L36; 'một bản chép' consistently refers to the W2 block.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Second independent review of the current Đà La text. I checked every paragraph against the retained lines: W2 L89 (table), W2 L467-477 (star block, brightness, men's, women's, period verses), the ten W2 per-palace entries 596-842, WS1X L34 (Hy Di) and L36 (Ngọc Thiềm), IZ3 L252/L370/L470/L473/L476/L477/L481/L482/L539, IZ1F L17, W1_E L146-147, W1_D L23, W1_H L27 and W1_K L146. After the Han removal, element, star-class label and brightness disputes are still described accurately and assigned to the right witness. The uncertain 'kỵ túc' phrase, the 'Kỵ' reading in Ngọc Thiềm's paragraph, the Cự/Sát ambiguity and the exclusion of Hình-only clauses are all stated in words. Adverse health, kin, marriage, women-only, men-only and period readings are kept at source strength, with scope labels and 'not a prediction' framing. No CJK, no rights or review status. The LOW observations are: the per-palace summary is compressed (dropped conditions and a few clauses, palaces unnamed), the Ming table gap lists only Tị, the Ming wording of the phá tướng note is not given, and the conditions restatement drops 'nếu không yểu chiết'. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle da_la digest 23012ec37569 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
