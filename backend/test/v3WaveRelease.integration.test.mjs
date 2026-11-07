@@ -37,12 +37,14 @@ const taUnit = n => `M3:menh:thai_am:${n}`;
 const input = (day, month, year, hour, gender) => ({day, month, year, hour, gender});
 // [input, availability, undetermined, served unit suffixes in artifact order]
 const CASES = Object.freeze([
-    ['04a only', input(17, 11, 1995, 18, -1), 'released', true, ['04a']],
-    ['04a then 07', input(22, 11, 1996, 20, -1), 'released', true, ['04a', '07']],
-    ['05 then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['05', '10a', '02', '03']],
-    ['10a then 12', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '12', '02', '03']],
-    ['14 with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'released', true, ['14']],
-    ['10a with contested 05 (unreleased Van Khuc peer)', input(12, 9, 1974, 16, 1), 'released', true, ['10a', '02', '03']],
+    // 04a, 05, 07, 12 and 14 are withheld by their OD-PP-1 commissioned rejections: they are never served, and a chart
+    // where only they would apply is undetermined (never a settled negative).
+    ['04a only (withheld, OD-PP-1)', input(17, 11, 1995, 18, -1), 'not_evaluable', false, []],
+    ['04a then 07 (both withheld, OD-PP-1)', input(22, 11, 1996, 20, -1), 'not_evaluable', false, []],
+    ['05 (withheld, OD-PP-1) then 10a', input(6, 1, 1974, 14, 1), 'released', false, ['10a', '02', '03']],
+    ['10a then 12 (withheld, OD-PP-1)', input(27, 3, 1996, 6, 1), 'released', false, ['10a', '02', '03']],
+    ['14 (withheld, OD-PP-1) with convention-dependent 04a', input(26, 8, 1964, 21, 1), 'not_evaluable', false, []],
+    ['10a with 05 withheld (OD-PP-1)', input(12, 9, 1974, 16, 1), 'released', false, ['10a', '02', '03']],
     ['only convention-dependent 04a', input(21, 8, 1993, 17, 1), 'not_evaluable', false, []],
     ['Pha Quan not in Menh', input(10, 3, 1993, 12, 1), 'no_applicable', false, []],
     ['uncertain calendar boundary', input(7, 7, 1967, 18, 1), 'not_evaluable', false, []]
@@ -153,7 +155,7 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved; That Sat / Thien Di 5 and the eleven D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), and every Quan Loc candidate withheld', () => {
+test('committed artifact: every earlier release preserved except the six OD-PP-1 rejections; That Sat / Thien Di 5, the D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), Pha Quan 04a/05/07/12/14, That Sat 19 and every Quan Loc candidate withheld', () => {
     assert.equal(artifact.candidates.length, 50, '36 candidates, the seven Quan Loc batch-1 candidates (none released) and the seven D-8a Menh cohort-2 records');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
@@ -162,9 +164,12 @@ test('committed artifact: every earlier release preserved; That Sat / Thien Di 5
     // and That Sat 19 under the owner-adopted D-8a decision (menh-d8a-cohort-1); 35 with the first Tai Bach batch (Tu Vi /
     // Thien Tuong released; Thien Phu / Tai Bach 1 withheld); 34 once the rights-wording gate holds M3:menh:thien_dong:04a;
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
-    // 42 with the seven D-8a Menh cohort-2 records served under decision.
-    assert.equal(V3_COMMITTED_RELEASED.length, 42, '35 on main plus the seven D-8a cohort-2 records');
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' ? 'withheld' : 'released', id);
+    // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
+    // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
+    assert.equal(V3_COMMITTED_RELEASED.length, 36, '42 less the six OD-PP-1 rejections');
+    const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14', 'M3:menh:that_sat:19'];
+    for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' || PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {
@@ -320,6 +325,7 @@ test('real HTTP rejects unit/chart injection; an uncertain calendar never reache
     assert.equal(uncertain.availability, 'not_evaluable'); assert.equal(uncertain.undetermined, false); assert.deepEqual(uncertain.interpretations, []);
     assert.deepEqual([prepared, executed], [0, 0]);
     // Parity: the same committed records served through the spy equal the default runtime on a certain chart.
+    // (CASES[1]: no D-8a record is served there, so the spy without the owner capability is comparable.)
     const certain = CASES[1][1];
     assert.deepEqual(spy.interpret({...certain, name: ''}, SELECTION), defaultV3Release.interpret({...certain, name: ''}, SELECTION));
     assert.ok(executed >= 1);
@@ -327,7 +333,7 @@ test('real HTTP rejects unit/chart injection; an uncertain calendar never reache
 
 test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the same items as the single selection', async t => {
     const h = await host(t);
-    const birth = CASES[1][1];
+    const birth = CASES[2][1];
     const single = (await h.post('', {input: birth, selection: SELECTION})).body;
     const {text, body} = await h.post('/chart', {input: birth});
     assert.equal(body.schema, 'b3.v3-public-chart-readings/2');
@@ -336,9 +342,9 @@ test('real HTTP chart readings /2: the Pha Quan reading under Menh carries the s
     const reading = menh.readings.find(r => r.selection.starId === 'pha_quan');
     assert.ok(reading, 'Pha Quan reading under Menh');
     assert.deepEqual(reading, single);
-    assert.equal(reading.interpretations.length, 2);
-    reading.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(['04a', '07'][i])));
-    assert.equal(reading.undetermined, CASES[1][3]);
+    assert.equal(reading.interpretations.length, 3);
+    reading.interpretations.forEach((item, i) => assert.deepEqual(item, servedItem(['10a', '02', '03'][i])));
+    assert.equal(reading.undetermined, CASES[2][3]);
     assert.equal(body.synthesis.interpretation, null); assert.equal(body.formations.interpretation, null);
     privacy(text, 'chart readings');
     // Every reading anywhere in the chart is the single-selection answer for that star and palace.

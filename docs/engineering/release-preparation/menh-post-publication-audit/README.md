@@ -1,6 +1,6 @@
 # Mệnh post-publication audit (2026-11-07)
 
-**Status: evidence only. This dossier changes no release and records no decision.**
+**Status (updated 2026-11-07): the owner chose K-PP-1** (docs/planning/adoption/OD-PP-1.decision.md). The six commissioned rejections are now recorded under their own `-pp1` report paths, through the code-owned list `RECORDED_POST_PUBLICATION_REVIEWS`, and the six records are WITHHELD (AI_REJECTED). The two re-approvals are not recorded, because a second decision on an approved digest adds nothing. The text below is the pre-decision dossier.
 
 The eight reports in `reports/` are genuine independent registered editorial reviews of digests that are already RELEASED. They are **not** in `ai-reviews/` and **not** in the AI ledger. Governance allows exactly one review per digest (`RELEASE_GOVERNANCE_V2.md`), and `record-ai-review.mjs` refuses a second report for a reviewed digest. That refusal is correct, and nothing here works around it.
 
@@ -44,7 +44,7 @@ Each rejection has a **condition-level** defect, so rewording the text cannot fi
 
 Fixing them takes new research-unit encodings: peer relations and exclusions, plus the body_palace predicate. Successor records would then be registered and reviewed in the usual way. That is research work, not an editorial revision.
 
-## Owner decision needed (not adopted; nobody has decided this)
+## Options offered to the owner (K-PP-1 chosen)
 
 The owner chooses one of these:
 
@@ -52,4 +52,4 @@ The owner chooses one of these:
 - **K-PP-2. Leave published.** The six stay released until successor units with corrected conditions are registered, reviewed and released through a supersession path. That path would also need defining.
 - **K-PP-3. Withhold now by owner instruction.** The owner names the six records to withhold pending successors. That requires a code-owned withhold list (CODEOWNERS), like `RECORDED_V3_CORRECTIONS`.
 
-No such decision is recorded in this repository. The agent who prepared this dossier has no authority to make it.
+The owner chose K-PP-1 in chat on 2026-11-07. The agent recorded that instruction and did not make the decision.

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+  "reviewedDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:30:37Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The quoted verse and its rendering match J2:361 (女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛). The heading attribution (七殺入女命吉兇訣, J2:360) and the paraphrase of J2:362 in relationNoticeVi are faithful. Only one 28-character verse is quoted, which is not reproduction at length.",
+          "locator": "publicContent.paragraphs[0]; J2:360-362"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The encoded condition (female, Thất Sát in Mệnh, solo-host gate) keeps the verse's own conditions and invents none. But the record has no exclusion and no peer relation for the contrary prose clause of the same section, J2:349 女人入廟加權祿，旺夫益子 (unit that_sat:09a, female, Thất Sát in Mệnh, Miếu grade, Hóa Quyền/Hóa Lộc/Lộc Tồn). Solo-host Thất Sát Mệnh seats Dần/Thân/Thìn/Tuất are Miếu in J2:350-355, so on some served charts 09a is MATCH or UNRESOLVED. There it gives the opposite kin verdict (prospers husband and children) to this record's 無男女 / 刑夫. The only relation encoded is with that_sat:20. exclusionVi says the verse has no brightness or Tứ Hóa condition. That is literally true, but on those charts it is misleading, because the same section sets exactly such conditions for an overriding favourable kin reading.",
+          "locator": "definition.exclusion=null; definition.relations; publicContent.exclusionVi; J2:349 女人入廟加權祿"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "愁逢 is rendered 'ngại gặp', a little milder than 'sợ gặp' / 'lo gặp' (the unit's own glossVi has 'sợ gặp'). The adverse content (không có con trai con gái, hình khắc chồng, trải nhiều cay đắng) is kept at full strength, and the favourable traits are kept too.",
+          "locator": "publicContent.paragraphs[0] 'nữ mệnh ngại gặp Thất Sát'"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The renderings are accurate and natural: 作事果斷又聰明 'làm việc quả quyết lại thông minh', 氣高誌大 'khí cao chí lớn', 無男女 'không có con trai con gái', 刑夫 'hình khắc chồng', 歷苦辛 'trải nhiều cay đắng'. In relationNoticeVi, 偏房為使婢 'vợ lẽ, tì thiếp' is acceptable, although 使婢 is closer to 'tì nữ / người hầu'.",
+          "locator": "publicContent.paragraphs[0]; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Rule E / OD-INTERP-02 nondisclosure. The Thất Sát star section has a female-chart clause that directly contradicts this record on kin: J2:349 女人入廟加權祿，旺夫益子 (a woman with Thất Sát in a temple seat, with Quyền and Lộc added, prospers husband and children). Its adverse counterpart is 陷地遇羊火，則以傷克下賤論. Neither is disclosed anywhere in the public fields. relationNoticeVi discloses only J2:362. A user with a female solo Thất Sát Mệnh chart at Dần/Thân/Thìn/Tuất (Miếu) is told 無男女, 刑夫 with no notice that the same section gives the opposite verdict under brightness plus Quyền/Lộc. Rule E requires that when the source gives both outcomes, both are kept, each with the conditions that decide it. The precedence between the generic verse and the conditioned prose is an open reading. It is silently resolved in favour of the verse and must be disclosed neutrally.",
+          "locator": "publicContent.relationNoticeVi; J2:349 女人入廟加權祿，旺夫益子 / 陷地遇羊火"
+        },
+        {
+          "severity": "LOW",
+          "text": "The adverse prose clause J2:349 陷地遇羊火，則以傷克下賤論 (that_sat:09b) is also not mentioned. Thất Sát's seat table has no 陷 seat, so that clause stays UNRESOLVED on these charts. This is a lesser gap, but it belongs in the same disclosure.",
+          "locator": "J2:349 陷地遇羊火; publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The SCOPE-1 open scope on co-hosted charts is disclosed accurately in conditionVi and cautionVi and is not silently resolved.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Theo sách, đây là lời có cả mặt tốt và mặt xấu.' presents B3's own valence grading (MIXED, valenceBasis SOURCE_WORDING) as the book's statement. The book grades nothing as mixed. Its framing word is 愁逢 ('dreads meeting'), which leans adverse. The grading must be labelled as the page's classification, or the sentence removed.",
+          "locator": "publicContent.paragraphs[0] last sentence"
+        },
+        {
+          "severity": "INFO",
+          "text": "cautionVi correctly states that the kin, marriage and hardship images are traditional and not certain predictions (Rule G). There is no medical or scientific claim.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi correctly names Tử Vi Đẩu Số Toàn Thư, electronic transcription, quyển 2, Thất Sát section, female verse. sourceDisclosureVi states that the copy has not been collated with the original woodblock edition. No authentication or rights clearance is claimed, and both stay UNRESOLVED. There are no internal ids or editor-directed text in public fields.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. The served Vietnamese renders J2:361 faithfully, keeps its adverse kin and hardship images at full strength, keeps the verse's own conditions without invention, and discloses the SCOPE-1 co-host gap and the next verse J2:362 accurately. The whole Thất Sát section (J2:348-365) was read, however, and the prose line J2:349 has a female Mệnh clause, 女人入廟加權祿，旺夫益子, which gives the opposite verdict on husband and children. It applies, as MATCH or UNRESOLVED, on part of the charts where this record is served: solo Thất Sát at the Miếu seats Dần/Thân/Thìn/Tuất. The record has no exclusion and no peer relation to that unit (that_sat:09a), and no public field discloses it or its adverse counterpart 陷地遇羊火，則以傷克下賤論. This violates Rule E / OD-INTERP-02 (HIGH, disputes_and_gaps), and exclusionVi is misleading on those charts (MEDIUM, conditional_applicability). Separately, the closing sentence attributes B3's MIXED grading to the book (MEDIUM, unsupported_assertions). Fixes: add a peer relation or exclusion with that_sat:09a, disclose J2:349's female clauses neutrally at full strength, and relabel or remove the 'Theo sách' grading sentence. No source authentication or rights clearance is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, with no authoring context. Only the review directory was read. sha256 values were verified against MANIFEST.txt and all match: bundle.json a25bc820…4a75a3; refs/derived-juan2.txt b824c61e…72d4a7 (whole Thất Sát section J2:348-365 read); SOURCE_EVIDENCE.md 25b44f3e…796b5f; wave2b-units.json 93a2103c…c230 (units that_sat:09a, 09b, 19, 20 and relations inspected); M3_DECISION_CONTRACT_D8A.md 621a8ba9…c29; M3-D8A.adoption.json b00cd033…5d21; INTERPRETATION_EDITORIAL_POLICY.md cf165d06…24 (Rule E); INTERPRETATION_F_PUBLIC_GATEWAY.md ceda0967…0c278 (keyword-searched only). API request ids are not visible inside this session."
+}

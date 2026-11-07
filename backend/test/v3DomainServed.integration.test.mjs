@@ -86,13 +86,16 @@ test('declaration: the cohort pin and the declaration rules refuse every missing
     for (const [label, cand, unit, src] of bad) assert.throws(() => servedUnderOf(read, cand, unit, src), undefined, label);
 });
 
-test('committed runtime: the eleven reviewed declared records are authorized only with the owner capability', () => {
+test('committed runtime: the released declared records are authorized only with the owner capability', () => {
     const artifactText = fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8');
     const on = createV3ReleaseRuntime(inputs, artifactText, {root}), off = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: () => null});
-    const released = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released').length;
+    const releasedRows = JSON.parse(artifactText).candidates.filter(c => c.publication === 'released'), released = releasedRows.length;
+    // Ten of the eleven declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
+    const releasedDeclared = DECLARED.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
+    assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
     assert.equal(on.releasedCount(), released);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - DECLARED.length);
+    assert.equal(off.releasedCount(), released - releasedDeclared.length);
     for (const id of DECLARED) for (const w of witnesses(id)) {
         const dto = off.interpret({...w.cast, name: ''}, {starId: starOf(id), palaceId: 'menh'});
         const record = packet.records.find(r => r.starId === tokenOf(id));

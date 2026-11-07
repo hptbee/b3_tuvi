@@ -100,6 +100,22 @@ V3 text revisions (`b3.v3-editorial-revisions/1`, `backend/src/knowledge/v3Relea
 - **Trade-off (stated plainly).** This is the K1b shape of that document: the genuine earlier approval is cited only by sha256 and stays outside the append-only ledger. That weakens the review-shopping control (§7 "Known limits") for this one unit; the K1a shape would have kept it in the ledger as non-publishing history, but needs checker changes for a chained approval.
 - **Unchanged.** The corrected digest is withheld until its own independent review is recorded. One review per digest, the rubric, digest binding, regression validation and automatic publication (OD-REL-02) apply as before. The correction carries no review and grants nothing.
 
+#### V3 post-publication rejection (OD-PP-1)
+
+Owner decision [OD-PP-1](../planning/adoption/OD-PP-1.decision.md) (K-PP-1 of the [Mệnh post-publication audit](../engineering/release-preparation/menh-post-publication-audit/README.md)) opens one narrow exception to "one review per digest" for a digest that is already approved and released.
+
+- **Mechanism.** `RECORDED_POST_PUBLICATION_REVIEWS` in `backend/src/knowledge/stars/aiReleasePolicy.js` (code-owned, frozen) lists each commissioned review by id (`PP1-…`). An entry binds the library, the record, the reviewed digest, its own report path (`<starId>-<digest12>-pp1.json`, next to the approved report), the LF sha256 of the report bytes, `decision: rejected` and this decision as its basis.
+  - `record-ai-review.mjs` accepts a second report for a decided digest only when an entry matches its record, digest, decision and sha256, the earlier decision for that digest is one approval at the ordinary path, and the review is later than the latest decision. It writes the report to the `-pp1` path (never over an existing file) and appends the decision.
+  - The evaluator then withholds the record with `AI_REJECTED` instead of `AI_DUPLICATE_REVIEW`. The `-pp1` report must pass the same presence, sha256 and consistency checks as any report.
+  - A V3 text revision may cite the `-pp1` path as `motivatedBy`, on the normal rejection path. The build confirms that it is a recorded commissioned rejection of that record's base digest. The revised digest is withheld until its own fresh review.
+- **Recorded entries.** The six rejections of the 2026-11-07 Mệnh audit: Phá Quân × Mệnh 04a, 05, 07, 12 and 14, and Thất Sát × Mệnh 19. The audit's two re-approvals (Cự Môn 05, Liêm Trinh 09) are not listed and not recorded. Their earlier approvals stand.
+- **Limits.**
+  - Only a listed **rejection** is accepted. An approval, an unlisted report, a report whose bytes differ from the listed sha256, an entry for another digest or record, or a second commissioned report all stay refused (`AI_DUPLICATE_REVIEW`, `AI_REPORT_HASH_MISMATCH` or `AI_REPORT_PATH_INVALID`).
+  - The mechanism can only withhold. Nothing in it releases or unwithholds a record.
+  - Adding an entry is its own reviewed code change under CODEOWNERS.
+  - The phase-1 attestation validator (inert until its adoption) still expects the ordinary report path; it would need its own change before it is enforced on a `-pp` report.
+- **Unchanged.** One review per digest for ordinary reviews, the rubric, registered profiles, digest binding, regression validation, source authentication and rights. OD-3 for unrecorded approvals is not answered.
+
 **Revision 2 policy id:** `b3-release-policy/2` (superseded by revision 3 above).
 
 **Owner decisions (2026-10-24, recorded from the owner's instruction in the governance sprint):**

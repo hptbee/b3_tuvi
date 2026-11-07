@@ -14,7 +14,8 @@ import {tokenOf,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 
 const wave=loadP2Wave1(fileURLToPath(new URL('../../',import.meta.url)));
 test('Wave1 private positive and negative real charts never authorize public release or expose source data',async t=>{
-    const source=wave.sources.contexts[0].packet.units.find(u=>u.unitId==='P2M3:pha_quan:menh:05');
+    // 10a: a Wave1 unit still released (05 is withheld by its OD-PP-1 commissioned rejection).
+    const source=wave.sources.contexts[0].packet.units.find(u=>u.unitId==='P2M3:pha_quan:menh:10a');
     const {artifact}=deriveV3Release(readV3Inputs());
     const released=artifact.candidates.filter(c=>c.publication==='released');
     const server=createApp({publicRateLimit:{maxRequests:1000}}).listen(0,'127.0.0.1');
@@ -34,7 +35,8 @@ test('Wave1 private positive and negative real charts never authorize public rel
         // only committed records whose own unit applies are served, each exactly as the artifact publishes it.
         const served=dto.interpretations.map(item=>released.find(c=>isDeepStrictEqual({...c.publicContent,applicability:'APPLIES',provenance:c.provenance},item))?.candidateId);
         assert.ok(served.every(Boolean),'every served item is a committed released record, unchanged');
-        assert.equal(dto.availability,served.length?'released':'no_applicable');
+        // Nothing served is never 'released'; it is a settled negative or, when a convention or contest leaves the chart open, undetermined.
+        if(served.length)assert.equal(dto.availability,'released');else assert.ok(['no_applicable','not_evaluable'].includes(dto.availability),dto.availability);
         assert.equal(served.includes(tokenOf(source.unitId)),w.expected==='APPLIES','the Wave1 unit is served exactly when its own predicate applies');
         assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection','undetermined']);
         assert.equal(dto.schema,'b3.v3-public-interpretations/2');
