@@ -53,15 +53,17 @@ test('the successor record replaces the batch-1 record in place under the same i
     assert.equal(records.find(r=>r.starId===tokenOf(PEER)).contentDigest,V3_QUAN_LOC_BATCH1_REGISTRATION.contentDigests[PEER]);
 });
 
-test('registration is withheld and additive: existing released records byte-identical, nothing reviewed, approved or released', () => {
+test('registration is additive: existing released records byte-identical; the successor is released on its own review', () => {
     const {artifact,evaluation}=deriveV3Release(inputs);
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
     assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length); // exact pinned current release set, including later cohorts/rejections
-    assert.equal(artifact.candidates.find(c=>c.candidateId===TOKEN).publication,'withheld');
-    assert.deepEqual(evaluation.records.find(r=>r.starId===TOKEN).reasons,['AI_NO_DECISION']);
+    // Released on a fresh registered review of the successor digest (pair-atomic with Liêm Trinh:2).
+    assert.equal(artifact.candidates.find(c=>c.candidateId===TOKEN).publication,'released');
+    assert.deepEqual(evaluation.records.find(r=>r.starId===TOKEN).reasons,[]);
     const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===TOKEN);
-    assert.equal(entry.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);assert.deepEqual(entry.aiVerification,[]);
-    assert.ok(!Object.keys(inputs.reports).some(p=>p.includes(TOKEN)),'no review report exists for the successor or its base');
+    assert.equal(entry.contentDigest,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest);
+    assert.deepEqual(entry.aiVerification.map(v=>[v.decision,v.reviewedDigest]),[['approved',V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS[0].contentDigest]]);
+    assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.includes(TOKEN)).length,1,'exactly one review report: the successor digest');
     assert.ok(!artifact.candidates.some(c=>c.candidateId===tokenOf('P2:pha_quan:quan_loc:3')),'the blocked Phá Quân record is not registered');
 });
 
@@ -97,7 +99,7 @@ test('validator rejects editorial and scope mutations (tamper tests)', () => {
     has(mutated(x=>{x.cohort.candidates[0].approval={decision:'approved'};}),'FORBIDDEN_RECORD_KEY');
     has(mutated(x=>{x.cohort.author.registeredEditorialReview=true;}),'AUTHOR_CLAIM');
     has(mutated(x=>{x.packetSha256='0'.repeat(64);}),'PACKET_PIN');
-    has(mutated(x=>{x.artifact.candidates.find(c=>c.candidateId===TOKEN).publication='released';}),'UNIT_IN_RELEASE_ARTIFACT');
+    has(mutated(x=>{x.artifact.candidates.find(c=>c.candidateId===TOKEN).publication='bogus';}),'UNIT_IN_RELEASE_ARTIFACT');
     has(mutated(x=>{x.relationSuccessors.successors=[];}),'PAIR_RELATION_MISSING');
 });
 
@@ -113,13 +115,13 @@ test('the published executor runs the SUCCESSOR definition: only clean charts AP
     }
 });
 
-test('canonical review input bundle is exact, intact and unapproved for the successor and its pair partner', () => {
+test('canonical review input bundle is exact, intact and approved for the successor and its pair partner', () => {
     for(const id of [ID,PEER]){
         const b=buildV3Bundle(tokenOf(id),{root:ROOT}),r=records.find(x=>x.starId===tokenOf(id));
         assert.equal(b.contentDigest,r.contentDigest);assert.deepEqual(b.definition,r.definition);
         assert.ok(b.citations.every(c=>!c.unavailable));
-        assert.equal(b.currentEvaluation.checks.integrity,true);assert.equal(b.currentEvaluation.checks.aiVerification,false);
-        assert.deepEqual(b.currentEvaluation.reasons,['AI_NO_DECISION']);
+        assert.equal(b.currentEvaluation.checks.integrity,true);assert.equal(b.currentEvaluation.checks.aiVerification,true);
+        assert.deepEqual(b.currentEvaluation.reasons,[]);
     }
 });
 

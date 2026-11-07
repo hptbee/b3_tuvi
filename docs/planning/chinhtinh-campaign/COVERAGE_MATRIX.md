@@ -9,16 +9,16 @@ Inputs: `v3-release.v1.json` (68 candidates), `ai-release-ledger.json`, `v3-p2-c
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 54 / 68 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 29 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 14 | in 8 cells (7 with nothing released) |
-| Runtime-authorized units | 54 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
-| Runtime-authorized cells | 29 | derived as above |
+| Artifact RELEASED units | 56 / 68 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 31 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 12 | in 8 cells (5 with nothing released) |
+| Runtime-authorized units | 56 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
+| Runtime-authorized cells | 31 | derived as above |
 | Menh stars with a released reading | 11 / 14 | artifact |
 | Menh stars runtime-authorized | 11 / 14 | derived as above |
 | Cells with a recorded school/source dispute | 27 | ledger snapshot |
 
-> MISMATCH: derived runtime figures (54 units / 29 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
+> MISMATCH: derived runtime figures (56 units / 31 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
 
 `runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.
 
@@ -32,7 +32,7 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | phu_mau | . | . | . | . | . | . | c | . | . | . | . | . | . | . |
 | phuc_duc | . | . | . | . | . | R | . | R | . | . | . | . | . | . |
 | dien_trach | . | . | . | . | . | . | . | . | c | . | . | . | . | . |
-| quan_loc | W | . | W | . | . | W | W | . | . | R | . | . | W | . |
+| quan_loc | W | . | W | . | . | R+W | W | . | . | R | . | . | R+W | . |
 | no_boc | R | R | . | . | c | . | . | . | . | R | . | R | . | . |
 | thien_di | R | . | R | R | R | . | . | . | . | . | . | . | R | . |
 | tat_ach | . | . | c | . | . | . | . | . | . | . | . | . | . | . |
@@ -106,14 +106,14 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | quan_loc | thai_duong | `P2:thai_duong:quan_loc:1` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:thai_duong:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | quan_loc | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | quan_loc | thien_dong | - | NONE | n/a (nothing released) | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
-| quan_loc | liem_trinh | `P2:liem_trinh:quan_loc:1`<br>`P2:liem_trinh:quan_loc:2` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:liem_trinh:quan_loc:1: withheld, last AI decision none; P2:liem_trinh:quan_loc:2: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| quan_loc | liem_trinh | `P2:liem_trinh:quan_loc:2`<br>`P2:liem_trinh:quan_loc:1` | RELEASED+WITHHELD | yes | LOCATED | 0 | P2:liem_trinh:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | quan_loc | thai_am | `P2:thai_am:quan_loc:1` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:thai_am:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | quan_loc | tham_lang | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | quan_loc | cu_mon | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | quan_loc | thien_tuong | `P2:thien_tuong:quan_loc:5` | RELEASED | yes | LOCATED | 7 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:2 EXECUTABLE:5) | - | Review 6 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:2 EXECUTABLE:5); unadopted owner decisions keep them UNRESOLVED |
 | quan_loc | thien_co | - | NONE | n/a (nothing released) | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 | quan_loc | thien_luong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
-| quan_loc | that_sat | `P2:that_sat:quan_loc:1`<br>`P2:that_sat:quan_loc:2` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:that_sat:quan_loc:1: withheld, last AI decision none; P2:that_sat:quan_loc:2: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| quan_loc | that_sat | `P2:that_sat:quan_loc:2`<br>`P2:that_sat:quan_loc:1` | RELEASED+WITHHELD | yes | LOCATED | 0 | P2:that_sat:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | quan_loc | pha_quan | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | no_boc | tu_vi | `P2:tu_vi:no_boc:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | no_boc | thien_phu | `P2:thien_phu:no_boc:1`<br>`P2:thien_phu:no_boc:2` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |

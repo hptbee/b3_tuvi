@@ -41,7 +41,7 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  // The six OD-PP-1 commissioned post-publication rejections withhold their approved digests with AI_REJECTED.
  const PP1_REJECTED=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'].map(tokenOf);
  assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':r.starId===REJECTED?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
- // The Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair is held: its approvals were removed from this branch (CO-1 supporting-star arms missing), so both are AI_NO_DECISION.
+ // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));

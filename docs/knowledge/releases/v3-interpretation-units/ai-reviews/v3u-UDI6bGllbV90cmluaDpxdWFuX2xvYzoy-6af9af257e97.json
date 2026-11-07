@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy",
+  "reviewedDigest": "6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T14:02:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2-744 clause 七殺同軍旅出身 literally (Thất Sát đồng cung, xuất thân từ quân lữ/quân ngũ). Only the seven-character clause is quoted; the rest of the line is not reproduced. No invented content."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes exactly Liêm Trinh with Thất Sát in Quan Lộc (star_present + same_palace), as the clause states. The entry opener 廉貞入廟 is not encoded as a gate; this is disclosed in exclusionVi with its rationale (Liêm-Sát co-location only at Sửu/Mùi, where common tables do not grade Liêm Trinh miếu) and is explicitly left as an undecided question pending a brightness convention. No condition is invented; none is silently dropped."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "出身 states an origin, not a cát/hung verdict; NEUTRAL valence matches the source, and cautionVi states this without softening or amplifying."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese; classical terms quân lữ, xuất thân, đồng cung, nhập miếu kept with correct glosses in detailVi."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Gaps acknowledged: unadopted brightness convention and unresolved attachment of the entry opener and sibling clauses. The peer reading from the Thất Sát entry (J2-753) is disclosed neutrally without quoting it, netting it, or labelling it contradictory, consistent with SHOWN_TOGETHER relation QL1-REL-001 and the serving rules."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific or certain personal prediction; cautionVi explicitly denies career advice or certain vocational prediction."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, quyển 2 transcription, Quan Lộc, Liêm Trinh entry is correct. Unverified-source disclosure present. Source authentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully and literally renders 七殺同軍旅出身 (J2-744) with neutral polarity, encodes only the stated co-host condition in Quan Lộc, transparently discloses the non-encoded 入廟 opener as an undecided question, discloses the peer Thất Sát-entry reading without netting or quoting it, avoids certain predictions, and attributes correctly with source and rights left UNRESOLVED. No HIGH or MEDIUM findings.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

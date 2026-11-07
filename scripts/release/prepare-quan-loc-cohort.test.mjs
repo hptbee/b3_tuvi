@@ -67,9 +67,13 @@ test('registration is additive and withheld: every existing record is unchanged 
     assert.equal(artifact.candidates.length,V3_RECORD_IDS.length);// exact registered identities; later cohorts append independently
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
     const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf);
-    // None of the seven is released. The Thất Sát:2 / Liêm Trinh:2 pair was released (commit 146cc699) and is held again: its approvals were removed
-    // from this unmerged branch (the Thất Sát:2 encoding omits the CO-1 supporting-star arms). P2:thai_duong:quan_loc:1 has no decision either.
-    for(const t of tokens){
+    // The Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh registered reviews of its current digests; the five others have no decision.
+    const PAIR=['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'].map(tokenOf);
+    for(const t of PAIR){
+        assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'released');
+        assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification.map(v=>v.decision),['approved']);
+    }
+    for(const t of tokens.filter(t=>!PAIR.includes(t))){
         assert.equal(artifact.candidates.find(c=>c.candidateId===t).publication,'withheld');
         assert.deepEqual(evaluation.records.find(r=>r.starId===t).reasons,['AI_NO_DECISION']);
         assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===t).aiVerification,[]);
@@ -83,7 +87,7 @@ test('registration is additive and withheld: every existing record is unchanged 
 });
 
 test('canonical review input bundles are exact, intact and unapproved', () => {
-    for(const id of QUAN_LOC_BATCH1_UNIT_IDS){
+    for(const id of QUAN_LOC_BATCH1_UNIT_IDS.filter(id=>!['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'].includes(id))){
         const b=buildV3Bundle(tokenOf(id),{root:ROOT}),r=quan.find(x=>x.definition.unitId===id);
         assert.equal(b.contentDigest,r.contentDigest);
         assert.deepEqual(b.definition,r.definition);
@@ -187,7 +191,7 @@ test('the pair relation is required: validator rejects a missing successor row o
     has(mutated(x=>{const m=x.cohort.candidates.find(c=>c.unitId==='P2:that_sat:quan_loc:2').sentenceMap.find(s=>s.field==='relationNoticeVi');m.sourceIds=m.sourceIds.filter(i=>i!=='QUAN-LOC-RELATIONS');}),'PAIR_RELATION_NOT_CITED');
 });
 
-test('the release artifact is checked through decoded tokens: the seven units are withheld and the four blocked units can never be candidates', () => {
+test('the release artifact is checked through decoded tokens: the pair is released, the five others withheld, and the four blocked units can never be candidates', () => {
     assert.deepEqual(validateQuanLocCohort(valid()),[]);
     assert.deepEqual(BLOCKED_UNIT_IDS,['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1']);
     const has=(problems,code)=>assert.ok(problems.some(p=>p.startsWith(code)),`${code} in ${problems.join(' | ')}`);
@@ -197,9 +201,8 @@ test('the release artifact is checked through decoded tokens: the seven units ar
     has(mutated(flip('P2:liem_trinh:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
     has(mutated(flip('P2:thai_am:quan_loc:1')),'BLOCKED_UNIT_NOT_WITHHELD');
     has(mutated(flip('P2:thai_duong:quan_loc:1')),'UNIT_IN_RELEASE_ARTIFACT');
-    // The held pair is no longer tolerated as released.
-    has(mutated(flip('P2:that_sat:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
-    has(mutated(flip('P2:liem_trinh:quan_loc:2')),'UNIT_IN_RELEASE_ARTIFACT');
+    // The pair is released; a withheld state for it is valid too (the validator tolerates released only for the pair).
+    assert.deepEqual(mutated(x=>{for(const id of ['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'])x.artifact.candidates.find(c=>c.candidateId===tokenOf(id)).publication='withheld';}),[]);
     has(mutated(x=>{x.artifact.candidates=x.artifact.candidates.filter(c=>c.candidateId!==tokenOf('P2:that_sat:quan_loc:2'));}),'ARTIFACT_UNIT_MISSING');
     has(mutated(x=>{x.artifact.candidates[0].candidateId='v3u-!!';}),'ARTIFACT_TOKEN');
 });
