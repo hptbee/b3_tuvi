@@ -49,6 +49,18 @@ Editorial corrections applied to all seven: "sách xếp vào cách …" became 
 
 - `M3:menh:thien_dong:04a` (candidate text, `docs/knowledge/releases/v3-interpretation-units/cohorts/menh-thien-dong-04a.json`) carries public rights wording in `sourceDisclosureVi`. That unit is WITHHELD and belongs to the Mệnh / other session; this branch does not change it. The rights-wording guard (`v3PublicRightsWording.test.mjs`) covers only released and Quan Lộc records, so it would not catch 04a before release.
 
+## Release update (fresh reviews, branch `chinhtinh/quan-loc`)
+
+- `P2:that_sat:quan_loc:2` (r2 successor digest `6349d685…`) and `P2:liem_trinh:quan_loc:2` (`6af9af25…`) had no ledger decision. Each received one genuine fresh review by an independent Opus subagent that read only the canonical `prepare-ai-review` bundle and the editorial policy; both were **approved** and recorded with `record-ai-review.mjs`. The pair is now **RELEASED** atomically. The `that_sat:2` reviewer's findings were plain strings, and the report schema needs `{severity,text}` objects. The parent session reshaped them mechanically, without changing any content, before recording. The first submission was refused as `AI_REPORT_MALFORMED`, so nothing had been recorded before the reshape.
+- The other five remain **WITHHELD** (`AI_NO_DECISION`), and none was put forward for review. An independent re-check against J2:737-764 confirms each block:
+  - `tu_vi:1`: the co-host Thiên Phủ entry J2:745 (無羊陀火鈴空耗全美) carries 耗, so it fails closed (耗 is not assumed to be Đại Hao). The same entry is also grade-keyed (入廟).
+  - `thai_duong:1`: the co-host Thái Âm entry J2:746 has the grade-keyed adverse clause 陷地氣高橫破難顯達. The co-host is always present, so the clause is UNRESOLVED on every chart until D-1.
+  - `liem_trinh:1`: the co-host Tham Lang entry J2:747 has 陷宮貪汙之官, which is D-1.
+  - `thai_am:1`: the host's own entry J2:746 has 陷地… (D-1), and the co-host Thiên Đồng entry J2:743 has 陷宮胥更論.
+  - `that_sat:1`: the co-host Vũ Khúc tail J2:742 (陷宮及陀鈴劫忌功名無分) contains 忌 (D-3) and is grade-keyed (D-1).
+
+  Re-encoding any of these five with that exclusion would make it never servable, so no successor is authored.
+
 ## Files
 
 | File | Kind |

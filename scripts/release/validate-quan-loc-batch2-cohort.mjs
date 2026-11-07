@@ -31,7 +31,7 @@ const BOOK='Tử Vi Đẩu Số Toàn Thư';
 const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
 const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
 // Released units of this cohort: none. A successor is released only on a registered AI review of its own digest.
-const RELEASED_UNIT_IDS=[];
+const RELEASED_UNIT_IDS=["P2:that_sat:quan_loc:2"];
 const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
 const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3|CO-1|R-GRADE|B3-ADJ|EX-[0-9])/u;
 const sentences=t=>String(t).split(/(?<=[.;])\s+/u).map(s=>s.trim()).filter(s=>s.length>=40);

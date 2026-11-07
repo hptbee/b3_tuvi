@@ -1,8 +1,6 @@
-// End-to-end behaviour of the HELD Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair (SHOWN_TOGETHER) through the real public route, with real
-// engine casts and the committed release (no synthetic records, no ledger or approval written). Witness casts come from the frozen
-// Quan Lộc units packet. The pair was released (commit 146cc699) and is held again on this unmerged branch: the Thất Sát:2 encoding has
-// exclusion null, so it omits the CO-1 supporting-star arms of J2:755-763 (its own positive_b has Kình Dương + Hỏa Tinh in Quan Lộc, which the
-// chosen CO-1 excludes). Liêm Trinh:2 is pair-atomic with it. Nothing of the pair may be served on any chart until a fresh review.
+// End-to-end behaviour of the released Quan Lộc Thất Sát:2 (r2 successor, CO-1 supporting-star arms) / Liêm Trinh:2 pair (SHOWN_TOGETHER)
+// through the real public route, with real engine casts and the committed release. Witness casts come from the frozen batch-1 and r2 packets.
+// The pair is released atomically on fresh registered reviews of both current digests; nothing is netted or scored.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,6 +15,8 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const THAT_SAT='P2:that_sat:quan_loc:2',LIEM_TRINH='P2:liem_trinh:quan_loc:2';
 const packet=JSON.parse(fs.readFileSync(root+'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json','utf8'));
 const witness=(unit,role)=>packet.units.find(u=>u.unitId===unit).witnesses.find(w=>w.role===role).cast;
+const r2=JSON.parse(fs.readFileSync(root+'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json','utf8'));
+const r2witness=role=>r2.units.find(u=>u.unitId===THAT_SAT).witnesses.find(w=>w.role===role).cast;
 const records=JSON.parse(readV3Inputs().packet).records;
 const record=unit=>records.find(r=>r.starId===tokenOf(unit));
 const sel=starId=>({starId,palaceId:'quan_loc'});
@@ -44,37 +44,49 @@ const quanLocStars=cast=>{
  return {branchId:palace.branchId,stars:palace.stars.map(s=>s.starId)};
 };
 
-test('both pair records are withheld (held), with no decision on file, and everything else in the Quan Lộc batch stays withheld',()=>{
+test('both pair records are released on fresh reviews of their current digests; the five other Quan Lộc batch-1 units stay withheld',()=>{
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
- for(const id of [THAT_SAT,LIEM_TRINH,'P2:thai_duong:quan_loc:1','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ for(const id of [THAT_SAT,LIEM_TRINH])assert.equal(state(id),'released',id);
+ for(const id of ['P2:thai_duong:quan_loc:1','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8'));
  for(const id of [THAT_SAT,LIEM_TRINH]){
   const entry=ledger.entries.find(e=>e.starId===tokenOf(id));
-  assert.equal(entry.contentDigest,record(id).contentDigest,id);assert.deepEqual(entry.aiVerification,[],id);
-  assert.deepEqual(Object.keys(art.candidates.find(c=>c.candidateId===tokenOf(id))).sort(),['candidateId','publication'],'a withheld candidate carries no public content');
+  assert.deepEqual(entry.aiVerification.map(v=>[v.decision,v.reviewedDigest]),[['approved',record(id).contentDigest]],id);
  }
- // The current Thất Sát:2 record is its r2 successor (CO-1 supporting-star exclusion, a new digest); no decision on the held digest transfers.
+ // The current Thất Sát:2 record is its r2 successor (CO-1 supporting-star exclusion); the held batch-1 digest never received a decision here.
  const sat=record(THAT_SAT).definition;
  assert.ok(sat.exclusion&&sat.exclusion.op==='or',"successor exclusion");assert.equal(sat.lineage.unit.supersedes.unitId,THAT_SAT);
  assert.notEqual(record(THAT_SAT).contentDigest,'fea8e81474b26ca321b2067992d921802caefac748338f004f56e6bbc41027b0');
  assert.equal(record(LIEM_TRINH).contentDigest,'6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d');
- for(const name of fs.readdirSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-reviews'))
-  for(const id of [THAT_SAT,LIEM_TRINH])assert.ok(!name.startsWith(tokenOf(id)+'-'),'no approval report is on file for a held unit');
+ assert.equal(record(THAT_SAT).publicContent.polarity,'favourable');assert.equal(record(LIEM_TRINH).publicContent.polarity,'neutral');
 });
 
-test('real POST: a Thất Sát + Liêm Trinh chart in Quan Lộc at Sửu/Mùi serves NEITHER held reading (including positive_b with Kình Dương + Hỏa Tinh)',async t=>{
+test('real POST: clean Thất Sát + Liêm Trinh charts serve BOTH readings with their relation notices; CO-1 arm charts never serve Thất Sát:2',async t=>{
  const post=await host(t);
  for(const role of ['positive_a','positive_b']){
-  const cast=witness(THAT_SAT,role);
+  const cast=r2witness(role);
   const {branchId,stars}=quanLocStars(cast);
   assert.ok([2,8].includes(branchId),`${role}: Quan Lộc is Sửu or Mùi`);
   assert.ok(stars.includes('that_sat')&&stars.includes('liem_trinh'),role);
-  if(role==='positive_b')assert.ok(stars.includes('kinh_duong')&&stars.includes('hoa_tinh'),'positive_b carries the CO-1 arms the old encoding ignored');
-  for(const starId of ['that_sat','liem_trinh']){
+  const served=[];
+  for(const [starId,polarity,peer,unit] of [['that_sat','favourable','liem_trinh',THAT_SAT],['liem_trinh','neutral','that_sat',LIEM_TRINH]]){
    const {res,dto}=await post(cast,sel(starId));
-   assert.equal(res.status,200,`${role} ${starId}`);assert.deepEqual(dto.interpretations,[],`${role} ${starId}`);assert.notEqual(dto.availability,'released',`${role} ${starId}`);
+   assert.equal(res.status,200,`${role} ${starId}`);assert.equal(dto.availability,'released',`${role} ${starId}`);
+   assert.equal(dto.interpretations.length,1,`${role} ${starId}`);
+   const [item]=dto.interpretations;
+   assert.equal(item.starId,starId);assert.equal(item.palace,'quan_loc');assert.equal(item.polarity,polarity);assert.equal(item.applicability,'APPLIES');
+   assert.deepEqual(item.cohostStarIds,[peer]);
+   assert.equal(item.relationNoticeVi,record(unit).publicContent.relationNoticeVi);
+   served.push(item);
   }
+  assert.equal(new Set(served.map(i=>i.paragraphs.join('|'))).size,2);
+  for(const i of served)assert.deepEqual(Object.keys(i).filter(k=>/score|net|total|weight/iu.test(k)),[]);
+ }
+ for(const role of ['excluded_hoa_tinh','excluded_minor_malefic','former_positive_b','unresolved_kinh_duong','unresolved_linh_tinh','unresolved_da_la','unresolved_huu_bat','under_convention_opposite']){
+  const {res,dto}=await post(r2witness(role),sel('that_sat'));
+  assert.equal(res.status,200,role);
+  assert.ok(dto.interpretations.every(i=>i.relationNoticeVi!==record(THAT_SAT).publicContent.relationNoticeVi),role);
  }
 });
 
