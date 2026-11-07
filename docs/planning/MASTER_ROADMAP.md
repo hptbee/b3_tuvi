@@ -1,6 +1,6 @@
 # Tử Vi master roadmap
 
-> **LATEST CANONICAL STATUS — 2026-11-06, `main` `7a96bc40` (after #387–#410):** V3 **35 RELEASED / 43 candidates, 8 WITHHELD**; **20/168** released cells; **11/14** Mệnh stars. D-8a is adopted (#391); D-1/D-6, D-8 REG and D-3 are not. `M3:menh:thien_dong:04a` is held by the new rights-wording gate; the seven Quan Lộc batch-1 records are registered and withheld; Tử Vi × Tài Bạch :1 and Thiên Phủ × Tài Bạch :1 (after a rejection and revision, #409) are released. Full detail is in [CURRENT_STATUS](CURRENT_STATUS.md).
+> **LATEST CANONICAL STATUS — 2026-11-07, `main` `4a5b39e7` (after #411–#421):** V3 **43 RELEASED / 51 candidates, 8 WITHHELD**; **23/168** released cells; **11/14** Mệnh stars. Tài Bạch: 10 units in 5 cells, 7/39 host configurations served; the rest wait on owner decisions D-1, D-3, D-8, 空亡, CO-1, EX-1, source variants and D-5 S3 ([decision packets](../knowledge/research/v3-p2-tai-bach-decisions/README.md), all AWAITING OWNER). D-8a remains the only adopted decision of that set; `04a` and the seven Quan Lộc batch-1 records stay withheld. Full detail is in [CURRENT_STATUS](CURRENT_STATUS.md).
 > - **Next, in order:** (1) correct and genuinely re-review the `04a` text so Thiên Đồng × Mệnh returns; (2) the remaining Mệnh stars (Thiên Cơ, Thái Dương) need D-8 REG and D-1 decisions; (3) review the Quan Lộc and other registered non-Mệnh candidates one by one; (4) generate a cell ledger from the artifact (v13 predates the `04a` hold); (5) supporting-star meanings stay gated on genuine editorial review. M0/M1, Docker and hosted CI stay deferred.
 
 > **HISTORICAL (superseded 2026-11-06) STATUS — 2026-11-05, base `main` `674313a2` (after #381) plus branch `claude/menh-p0-withheld`:**
@@ -49,7 +49,7 @@
 | General main-star knowledge released | 1/14 (`tu_vi`) | Separate from contextual V3 |
 | Legacy contextual / supporting records released | 0/161 / 0/39 registered | Not evidence of V3 coverage. The supporting registry holds 36 WITHHELD records (2026-11-06). |
 | **V3 records released** | **35/43** (`main` `7a96bc40`, 2026-11-06) | 8 WITHHELD: `04a` (rights-wording gate) and seven Quan Lộc batch-1 records (no decision) |
-| **Released major-star×palace cells** | **20/168** (2026-11-06, counted from the artifact) | 11 Mệnh cells and 9 others (Phúc Đức ×2, Quan Lộc, Nô Bộc, Thiên Di ×2, Phu Thê, Tài Bạch ×2); multiple units in a cell count once. Ledger v13 counts 21 (it predates the `04a` hold). |
+| **Released major-star×palace cells** | **23/168** (2026-11-07, counted from the artifact) | 11 Mệnh cells and 12 others (Tài Bạch ×5, Phúc Đức ×2, Quan Lộc, Nô Bộc, Thiên Di ×2, Phu Thê); multiple units in a cell count once. |
 | **Mệnh stars with ≥1 released V3 unit** | **11/14** (2026-11-06) | Thiên Cơ and Thái Dương have none (unadopted D-8 REG / D-1); Thiên Đồng lost its only unit when `04a` was held by the rights-wording gate |
 | Cells with counted authored-or-better units | **27/168** | Other states: 15 compiled-only, 1 SOURCE_LIMITED, 140 NO_UNIT (ledger v7) |
 | M3 wave registered / compiled units | **338 / 328** | Thiên Đồng included; compilation is not release |
@@ -222,7 +222,7 @@ Historical M0/M1 choices, signed commits, Owner keys, hosted Actions and attesta
 | V3 contextual records | **35 RELEASED / 43 candidates; eight WITHHELD** (2026-11-06, `main` `7a96bc40`) | Exact active release artifact; withheld: `04a` (rights wording) and seven Quan Lộc batch-1 records. |
 | Major-star × functional-palace cells | **20/168 RELEASED** (2026-11-06) | Eleven Mệnh and nine non-Mệnh; one cell can have multiple released units. Ledger v13 (21) predates the `04a` hold. |
 | Mệnh major stars with any released V3 unit | **11/14** (2026-11-06) | Thiên Cơ and Thái Dương need D-8 REG and D-1; Thiên Đồng needs the `04a` text corrected and re-reviewed. Review is not a release. |
-| Non-Mệnh major-star cells released | **9/154** (2026-11-06) | Distinct 11-palace cells; adds Tử Vi and Thiên Phủ × Tài Bạch (#406, #409). |
+| Non-Mệnh major-star cells released | **12/154** (2026-11-07) | Distinct 11-palace cells; Tài Bạch ×5 (#406, #409, #413, #418). |
 | Authored-or-better major-star cells | **27/168** (v9 research observation) | SOURCE_LIMITED and NO_UNIT stay distinct; remeasure after new releases. |
 | Main-star host-pattern signatures | **39 global placement signatures** (1 VCD, 14 single, 24 double) | An engine configuration inventory, **not** 39 authored/verified/released interpretations or 39 cases at every fixed branch. |
 | Host-pattern meaning release coverage | **NOT_MEASURED** | Count only source-defined function-palace/branch/host-pattern units with actual review and real-chart evidence. |
