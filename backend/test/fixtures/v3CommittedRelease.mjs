@@ -50,6 +50,12 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI': '87e1e5eb10e2d83192b5b64a6ef950149ffe0a901deb4a1d919c315e784847ec',
     'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDoy': 'a698f0b3eabf82e376e205785a62e11b8bf19203ce91354024a8ba893ed1a69a',
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60',
+    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjI': 'a6a9315c88dbeb8d3b666b6227d275f03248cc708f606fe99234959c2ac64be4',
+    // Thiên Di batch 1: Tử Vi :1 (Thiên Phủ), Tử Vi :2 (Thiên Tướng), Thái Dương :1, Thiên Đồng :1.
+    'v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ': '294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a',
+    'v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg': '4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd',
+    'v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTox': '9ed1eecd59c6252080086f6be0b706d67a6322f51edc0cd4d9d89126a23d4daa',
+    'v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox': 'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9',
     // Phúc Đức batch 1 (palace family): Thiên Cơ :1, Thiên Đồng :1, Thiên Đồng :2, Thái Âm :1.
     'v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6MQ': 'b88b75f42574f874999d0536a04274e9589076c9cc58c3bb5e80e2fb548f09c5',
     'v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzox': 'e3589366a7268e1f94dcffdab691ef130b1480c022e437a5e4fe7d5395587266',

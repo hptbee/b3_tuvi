@@ -107,8 +107,13 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // Its r2 successor cohort (P2:that_sat:quan_loc:2) and every cited source are mandatory derivation inputs as well.
  for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  // Tài Bạch batch 4 (B3) (Cự Môn pairs): Thiên Cơ :2, Cự Môn :2, Thiên Đồng :2, Cự Môn :3.: its pinned cohort file and every cited source.
+ const tb5Cohort='docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json';put(tb5Cohort,read(tb5Cohort));
+ for(const ref of JSON.parse(read(tb5Cohort)).sources)put(ref.path,read(ref.path));
  const tb4Cohort='docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json';put(tb4Cohort,read(tb4Cohort));
  for(const ref of JSON.parse(read(tb4Cohort)).sources)put(ref.path,read(ref.path));
+ // Thiên Di batch 1: its pinned cohort file and every cited source.
+ const td1Cohort='docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json';put(td1Cohort,read(td1Cohort));
+ for(const ref of JSON.parse(read(td1Cohort)).sources)put(ref.path,read(ref.path));
  const pd1Cohort='docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json';put(pd1Cohort,read(pd1Cohort));
  for(const ref of JSON.parse(read(pd1Cohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.

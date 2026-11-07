@@ -76,7 +76,7 @@ function checkedContext(input) {
     if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
     if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
     if(family3 && (raw.palace!=='quan_loc' || !family3.stars.includes(raw.starId)))fail('QUAN_LOC_INVALID_ANCHOR');
-    if(family4 && (raw.palace!=='tai_bach' || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
+    if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
     return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,quanLocR2:!!familyR2};

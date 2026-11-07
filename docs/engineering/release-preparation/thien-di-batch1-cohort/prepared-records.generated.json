@@ -1,0 +1,66 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 29,
+    "totalCells": 168,
+    "registeredRecords": 68,
+    "releasedRecords": 54,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "a93eb4ea2fec458f308353c1e751148bea7e553a6428cd2ae16b3c0bda914c6b",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:tu_vi:thien_di:1",
+      "token": "v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ",
+      "contentDigest": "294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a",
+      "sourceRevision": "9abb5c50a9598d0662c2b5ea3c48c152ebb702d911145b89f9420f6c65d47081",
+      "editorialVersion": "dc793698859cce1fae802c6a75d3815235efdc7f120875e8d23ce149b8e4bd65",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:tu_vi:thien_di:2",
+      "token": "v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg",
+      "contentDigest": "4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd",
+      "sourceRevision": "2e5475e8ba0d52a3713887ce4fd5f8d9fbbd170af78120f4f8b2a4be54f8d6d7",
+      "editorialVersion": "15b760e99ae994a20c30da9fdd8a6a973a4a9be23f1258480e45457894233262",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thai_duong:thien_di:1",
+      "token": "v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTox",
+      "contentDigest": "9ed1eecd59c6252080086f6be0b706d67a6322f51edc0cd4d9d89126a23d4daa",
+      "sourceRevision": "de73e88430b09a8833ffd48347528e1499ee3357d38ba722ba1a9ed2b043bb20",
+      "editorialVersion": "f06bd51bb726f20a7b7975fe4d38d6f1c66ca5987be1778b9587a52e431aa5ab",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thien_dong:thien_di:1",
+      "token": "v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox",
+      "contentDigest": "c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9",
+      "sourceRevision": "e2f991f65a5d0c0b96b436aaa8b2d35dfddd2d276d905d6a05d6a0f510545c27",
+      "editorialVersion": "1bff9e92ead4b5295067dc89eb80b990c92c9915e573ee512c824a8db971e139",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

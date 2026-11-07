@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox",
+  "reviewedDigest": "c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T12:09:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph renders J2:692 天同出外遇貴人扶持 accurately as 'ra ngoài gặp quý nhân nâng đỡ'; the end tail 加羊陀火鈴空劫在外少遂誌 and J2:706 祿存 clause are paraphrased correctly with only short quotations."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo scope (host_stars exact) matches the entry's separate pair clauses for Cự Môn, Thái Âm, Thiên Lương; the listed branches (Mão, Thìn, Tỵ, Dậu, Tuất, Hợi) are consistent with the placement note. The opposite-palace-only malefic case is withheld in prose via the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative carrying an unresolved formation operand; the primary exclusion tree checks only Thiên Di, so this relies on alternatives being evaluated as divergent/UNRESOLVED, which is consistent with the stated conventions."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity is kept without amplification; the unfavourable malefic tail (ra ngoài ít được toại chí) is disclosed, and the caution states that adverse readings elsewhere are not erased."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hán-Việt readings (xuất ngoại, ngộ quý nhân, phù trì, gia, tại ngoại thiểu toại chí, hội, dữ nhân đa bất túc ý) are correct and glossed naturally."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unresolved scope of 會 for the Lộc Tồn arm and the convention-dependent treatment of opposite-palace malefics are acknowledged neutrally and fail closed; no school conflict is silently resolved."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Thiên Di, Thiên Đồng entry is correct; the source-unverified disclosure is present; authentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Independent review finds the Thiên Đồng in Thiên Di solo-opening reading faithful to J2:692, correctly conditioned (solo scope, malefic and Lộc Tồn exclusions, opposite-palace case withheld as unresolved), polarity preserved, Vietnamese accurate, gaps disclosed, no certain predictions, and attribution correct. Approved with informational notes only.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
