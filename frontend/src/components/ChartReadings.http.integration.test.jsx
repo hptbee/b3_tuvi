@@ -206,7 +206,8 @@ const palaceCases=[
  // Nô Bộc batch 1 (engine-cast witnesses of docs/knowledge/research/v3-p2-no-boc-units).
  ['Tử Vi + Thiên Tướng at Nô Bộc',birth(16,1,1960,4,1),['P2:tu_vi:no_boc:1'],false,'released','tu_vi','no_boc'],
  ['Thiên Phủ alone at Nô Bộc',birth(16,1,1960,18,1),['P2:thien_phu:no_boc:1'],false,'released','thien_phu','no_boc'],
- ['Thiên Phủ + Tử Vi at Nô Bộc',birth(22,2,1960,10,1),['P2:thien_phu:no_boc:2'],false,'released','thien_phu','no_boc'],
+ // undetermined: the solo opening P2:thien_phu:no_boc:1 is DOES_NOT_APPLY here only under SCOPE-1 (its SOLO_GATE_REMOVE alternative applies).
+ ['Thiên Phủ + Tử Vi at Nô Bộc',birth(22,2,1960,10,1),['P2:thien_phu:no_boc:2'],true,'released','thien_phu','no_boc'],
  ['Thiên Tướng + Tử Vi at Nô Bộc',birth(16,1,1960,4,1),['P2:thien_tuong:no_boc:1'],false,'released','thien_tuong','no_boc'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
