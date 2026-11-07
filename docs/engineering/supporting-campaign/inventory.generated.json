@@ -9,10 +9,10 @@
   },
   "totals": {
     "identities": 79,
-    "canonical": 51,
+    "canonical": 52,
     "generalReleased": 37,
-    "generalWithheld": 14,
-    "unregistered": 28,
+    "generalWithheld": 15,
+    "unregistered": 27,
     "generalRuntimeProjectedReleased": 37,
     "contextualPotentialCells": 948,
     "contextualSourceLocatedCells": 9,
@@ -3053,16 +3053,21 @@
       "identity": {
         "nameHan": null,
         "aliases": [],
-        "status": "CATALOG_IDENTITY_ONLY_IN_THIS_REPORT"
+        "status": "SOURCE_SCOPED_NATAL_NAMED_INDIVIDUAL"
       },
       "general": {
-        "canonical": false,
-        "publication": "NOT_REGISTERED",
-        "runtimeProjection": "NOT_REGISTERED",
-        "blockers": [
-          "NOT_REGISTERED",
-          "INDIVIDUAL_SOURCE_AND_IDENTITY_REASSESSMENT_REQUIRED"
+        "canonical": true,
+        "recordId": "supporting-stars-v1.luu_ha",
+        "sourceRevision": "21f3f04b330f25588e9a207fc26274a6c8db19a0fb79504847b0bed12695cd86",
+        "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
+        "editorialVersion": "supporting-luu-ha.1",
+        "publication": "WITHHELD",
+        "runtimeProjection": "WITHHELD",
+        "releaseReasons": [
+          "AI_NO_DECISION"
         ],
+        "sourceAuthentication": "unverified",
+        "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
       },
       "priorTriage": {
@@ -3961,6 +3966,54 @@
           "startLine": 4,
           "endLine": 4,
           "lfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "luu_ha:conditions:1",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.luu_ha",
+      "effectivePacketPointer": "/records/51/conditions/1",
+      "scope": null,
+      "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/luu-ha.txt",
+          "source": "LH1-T1-MEANING",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "luu_ha:conditions:2",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.luu_ha",
+      "effectivePacketPointer": "/records/51/conditions/2",
+      "scope": null,
+      "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/pha-toai-context.txt",
+          "source": "LH1-T1-EXCEPTION",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1",
           "sourceFamily": "VN_TAN_BIEN",
           "editionId": "tan-bien-retypeset-277-cover-1956"
         }
@@ -10790,7 +10843,9 @@
       "palaceId": "menh",
       "sourceStatus": "LOCATED",
       "sourceClaimIds": [
-        "pha_toai:conditions:0"
+        "pha_toai:conditions:0",
+        "luu_ha:conditions:1",
+        "luu_ha:conditions:2"
       ],
       "canonicalUnitIds": [],
       "releasedUnitIds": [],
@@ -12521,7 +12576,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "52165d5063ab3224decfa4b962cbd69bae2181328b365e3763b07d5e80a8bb5c",
+    "effectiveSupportingPacketSha256": "3bd346422b36f1e0a30f88a2f8384db8d7ef0f7f9f4548fb9af8a36884fe052e",
     "effectiveV3PacketSha256": "d4550146546fe316cadff55e62b7a2de4fa3d40edeb7ec99bff8c2fd408fd838",
     "files": [
       {
@@ -12534,11 +12589,11 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "7fe81bd7fef78ed8fbecaa5aa054e03715356337af3bbbf68deff6a00cb2102c"
+        "sha256": "b9fbf55c099e2b2d92fe39aa26077aee3c10eb5d6bf86aac6433f2bb26c7757f"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",
-        "sha256": "2a12e4a73b508bf1468de13e78c4d897cb8136cb4073b5d8d65d2ba15b9238da"
+        "sha256": "e00039338032a97a5877f19dcbc0c313066d1316fddb030c6051d1d43e01854a"
       },
       {
         "file": "backend/src/knowledge/stars/supportingStarContent.js",
@@ -12639,6 +12694,14 @@
       {
         "file": "docs/engineering/release-preparation/supporting-individual-successors/evidence/tuong_quan-anchors.txt",
         "sha256": "68d7782115ee8a7b1e47a1620e90a904d0d94f6f48996c5844f6c7b4fe1b519c"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/luu-ha.txt",
+        "sha256": "2a35cdf20f1a6d5f7c9c6418d5f2dfde298585df12a2786a32de46eadd1a50aa"
+      },
+      {
+        "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/pha-toai-context.txt",
+        "sha256": "af0cc573243f70e6802a2c6ffa5d8736c5192d8f7fe36c37852d17142acb8485"
       },
       {
         "file": "docs/engineering/release-preparation/supporting-source-closure-1/evidence/long-phuong.txt",
