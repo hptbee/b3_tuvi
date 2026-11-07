@@ -75,11 +75,12 @@ function block(value, language = '') {
 }
 const json = (value) => block(value, 'json');
 const textSection = (title, values) => `### ${title}\n\n${list(values).length ? values.map((value) => block(value)).join('\n') : `${missing}\n`}`;
-function sourceKeys(value, keys = new Set()) {
-    if (Array.isArray(value)) for (const item of value) sourceKeys(item, keys);
+function sourceKeys(value, keys = new Set(), status = value?.status) {
+    if (Array.isArray(value)) for (const item of value) sourceKeys(item, keys, status);
     else if (object(value)) {
-        if (typeof value.source === 'string') keys.add(value.source);
-        for (const item of Object.values(value)) sourceKeys(item, keys);
+        // Record status.source is a disposition, not a witness ID; unresolved citations elsewhere remain visible.
+        if (value !== status && typeof value.source === 'string') keys.add(value.source);
+        for (const item of Object.values(value)) sourceKeys(item, keys, status);
     }
     return keys;
 }

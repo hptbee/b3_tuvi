@@ -2,6 +2,7 @@
 // Real HTTP against createApp(). They pin response SHAPES (keys, types, enums, bounds),
 // withheld fields, absence of private metadata, and error envelopes -- not computed values.
 // Birth inputs are synthetic cohort cases; no value here is a domain golden.
+import { SUPPORTING_ADDITION_IDS } from '../src/knowledge/stars/supportingRegistrations.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -899,8 +900,8 @@ test('GET /api/supporting-stars and /:starId: per-star envelopes, STAR_NOT_FOUND
     assertNoStoreJson(index, 'supporting stars index');
     sameKeys(index.json, ['schema', 'stars'], 'supporting stars index');
     assert.equal(index.json.schema, 'b3.public-supporting-star-index/1');
-    // The 12 general records, then the 2026-11 source-bound registrations (all WITHHELD): the committed supporting-star-release.v1.json order.
-    assert.deepEqual(index.json.stars.map((e) => e.starId), ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat', 'quoc_an', 'thien_thuong', 'thien_su', 'thien_tru', 'thien_tho', 'dai_hao', 'duong_phu', 'hoa_cai', 'thieu_duong', 'tue_pha', 'dieu_khach', 'thien_hinh', 'thien_dieu', 'thien_hy', 'bac_si', 'luc_si', 'thanh_long', 'tau_thu', 'phi_liem', 'hi_than', 'phuc_binh', 'benh_phu', 'thien_y', 'kiep_sat', 'van_tinh', 'thien_tai', 'giai_than']);
+    // Canonical additive registrations extend the original twelve identities; publication is tested separately.
+    assert.deepEqual(index.json.stars.map(e => e.starId), ['loc_ton', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'van_xuong', 'van_khuc', 'thien_ma', 'ta_phu', 'huu_bat', ...SUPPORTING_ADDITION_IDS]);
     for (const entry of index.json.stars) {
         const released = entry.publication.state === 'released';
         sameKeys(entry, ['schema', 'starId', 'displayName', 'scope', 'publication', ...(released ? ['content', 'contentVersion', 'provenance'] : [])], `supporting star ${entry.starId}`);
