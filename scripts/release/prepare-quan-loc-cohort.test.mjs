@@ -64,7 +64,7 @@ test('registration is additive and withheld: every existing record is unchanged 
     assert.equal(inputs.revisionProblem,null);
     assert.equal(quan.length,7);
     const {artifact,evaluation}=deriveV3Release(inputs);
-    assert.equal(artifact.candidates.length,47);// 36 (incl. Tai Bach batch 1) plus the seven Quan Loc records plus the four Tai Bach batch-2 records
+    assert.equal(artifact.candidates.length,51);// 36 (incl. Tai Bach batch 1) plus the seven Quan Loc records plus the four Tai Bach batch-2 records
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c=>c.publication==='released').map(c=>[c.candidateId,c.contentDigest])),V3_COMMITTED_RELEASED_DIGESTS);
     const tokens=QUAN_LOC_BATCH1_UNIT_IDS.map(tokenOf);
     // None of the seven is released. The Thất Sát:2 / Liêm Trinh:2 pair was released (commit 146cc699) and is held again: its approvals were removed
@@ -77,8 +77,8 @@ test('registration is additive and withheld: every existing record is unchanged 
     }
     assert.equal(evaluation.records.filter(r=>!r.eligible).length,8);// seven Quan Loc records plus M3:menh:thien_dong:04a (rights-wording gate)
     // The four Tai Bach batch-2 records are appended after the Quan Loc batch-1 records.
-    assert.deepEqual(V3_UNIT_IDS.slice(-11,-4),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every earlier unit');
-    assert.deepEqual(V3_RECORD_IDS.slice(-11,-4),tokens);
+    assert.deepEqual(V3_UNIT_IDS.slice(-15,-8),QUAN_LOC_BATCH1_UNIT_IDS,'appended after every earlier unit');
+    assert.deepEqual(V3_RECORD_IDS.slice(-15,-8),tokens);
     assert.deepEqual(PREPARED_PALACE_UNIT_IDS,['P2:that_sat:thien_di:5'],'the earlier bounded registration is untouched');
 });
 
