@@ -1,0 +1,93 @@
+{
+  "schema": "b3.supporting-contextual-engine-controls/1",
+  "notice": "Real engine casts check chart geometry only. These are not independent placement or medical-truth evidence. No interpretation evaluator is invoked.",
+  "observations": [
+    {
+      "id": "thien_khoc-host",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1988,
+        "hour": 14,
+        "gender": 1
+      },
+      "palaceId": "3",
+      "functionId": "tat_ach",
+      "branchId": 3,
+      "calendarCertainty": "COMPUTED",
+      "structuralMatch": true,
+      "formalConjunctionWithUnresolvedContext": "UNKNOWN",
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "thien_hu-host",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1988,
+        "hour": 22,
+        "gender": 1
+      },
+      "palaceId": "11",
+      "functionId": "tat_ach",
+      "branchId": 11,
+      "calendarCertainty": "COMPUTED",
+      "structuralMatch": true,
+      "formalConjunctionWithUnresolvedContext": "UNKNOWN",
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "thien_khoc-nonhost",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1988,
+        "hour": 0,
+        "gender": 1
+      },
+      "palaceId": "10",
+      "functionId": "tat_ach",
+      "branchId": 10,
+      "calendarCertainty": "COMPUTED",
+      "structuralMatch": false,
+      "formalConjunctionWithUnresolvedContext": "FALSE",
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "thien_hu-nonhost",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 10,
+        "month": 3,
+        "year": 1988,
+        "hour": 0,
+        "gender": 1
+      },
+      "palaceId": "10",
+      "functionId": "tat_ach",
+      "branchId": 10,
+      "calendarCertainty": "COMPUTED",
+      "structuralMatch": false,
+      "formalConjunctionWithUnresolvedContext": "FALSE",
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "uncertain-calendar",
+      "class": "ENGINE_CAST",
+      "input": {
+        "day": 20,
+        "month": 7,
+        "year": 1967,
+        "hour": 12,
+        "gender": 1
+      },
+      "calendarCertainty": "BOUNDARY_UNCERTAIN",
+      "structuralMatch": null,
+      "formalConjunctionWithUnresolvedContext": "NOT_EVALUABLE",
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    }
+  ]
+}

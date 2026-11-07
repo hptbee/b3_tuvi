@@ -1,0 +1,57 @@
+{
+  "schema": "b3.supporting-contextual-source-acquisition/1",
+  "source": {
+    "title": "Tử Vi đẩu số tân biên",
+    "attributedAuthor": "Vân Đằng Thái Thứ Lang",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "sourceId": "thai-thu-lang-tan-bien",
+    "family": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPages": 277,
+    "acquisition": "Fresh direct HTTP download of the known working-edition URL; matching bytes independently rehashed. Not an authenticated original printing.",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "independence": "One Tân Biên digital witness; extraction by a second parser is not an independent source."
+  },
+  "extraction": {
+    "pythonPackage": "pypdf",
+    "version": "6.10.0",
+    "procedure": "PdfReader.pages[pdfPage1Based-1].extract_text(); CRLF to LF; exact substring startText to endTextExclusive; strip(); append one LF; UTF-8."
+  },
+  "sources": {
+    "t1-tat-context.txt": {
+      "path": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-context.txt",
+      "pdfPage1Based": 181,
+      "startText": "11. TẬT ÁCH",
+      "endTextExclusive": "11.1.",
+      "fileLfSha256": "7ae72a8f766676123562d6e814e4aa6a8a193ad61959ffee1411efdecf89e3b2",
+      "lineCount": 20,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "t1-tat-adverse-heading.txt": {
+      "path": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-adverse-heading.txt",
+      "pdfPage1Based": 182,
+      "startText": "11.2. Ảnh hưởng",
+      "endTextExclusive": "11.2.1.",
+      "fileLfSha256": "2ce9d4816b79145f6825a0a97f6e8e545a013d0110f9b4dbb215f3851eadad42",
+      "lineCount": 1,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "t1-khoc-hu.txt": {
+      "path": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt",
+      "pdfPage1Based": 187,
+      "startText": "11.2.24. Thiên Khốc",
+      "endTextExclusive": "11.2.26.",
+      "fileLfSha256": "a441baa7443f2888d9048accc2e46ec42ed12c587b8fded50e2f621839f8d5f0",
+      "lineCount": 4,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "imageVerification": "NOT_PERFORMED"
+    }
+  }
+}
