@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "bac_si",
+  "reviewedDigest": "c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:53:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Q-bac_si:100 line is 博士屬水主聰明. The content renders it as Bác Sĩ (博士) thuộc Thủy, chủ sự thông minh (聰明), which matches the element and the attributed meaning exactly. The Tân Biên placement lines (LR1-BAC 1-12, LR1-BAC-ANCHOR 1-2) are used only to state that placement is recorded separately and adds no meaning. Only a short term is quoted; nothing is copied at length.",
+          "locator": "sections[0].paragraphs[0]; Q-bac_si:100"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source line states no palace, sex, brightness or co-star condition. The content says so and invents no condition. It also explicitly declines to derive meaning from the Lộc Tồn placement rule.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading 主聰明 is kept at its source strength and not amplified. The unfavourable section states that the retained line gives no unfavourable meaning and that this does not establish the star as only favourable. That is neutral and does not soften anything.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chủ sự thông minh' is slightly stilted; 'chủ thông minh' would mirror 主聰明 more directly. The meaning is accurate and the classical term 'chủ' is kept.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes are present in the bundle. The gaps are acknowledged: no unfavourable evidence in scope, no comparison against an old edition, and authentication and rights unresolved.",
+          "locator": "sections[2]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the source. The content states explicitly that this is a traditional attribution and not a conclusion about an individual.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations line says 'review editorial chưa hoàn tất'. If the record is published after this AI editorial verification, the line becomes stale. It understates rather than overclaims, so it does not mislead toward trust, but it should be refreshed in a later editorial version.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to 'bản chép Toàn Thư' matches citation family QING_QUANSHU (pinned transcription). Placement is attributed to Tân Biên. Source authentication and rights are recorded as unresolved and are not claimed.",
+          "locator": "sections[0]; sections[3]; citations"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every publicContent statement and the facts (element Thủy, favourable theme 'thông minh', unclassified) against Q-bac_si:100 (博士屬水主聰明) and the Tân Biên placement lines. Every statement is supported and no condition is invented. Polarity is kept without amplification, the absence of unfavourable evidence is stated neutrally, and authentication and rights remain unresolved. The two LOW findings, a slightly stilted phrasing and a stale 'review chưa hoàn tất' line, do not affect fidelity. The record is approved.",
+  "provenanceEvidence": "Claude Code session subagent acc625f0d58972ff4 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "luc_si",
+  "reviewedDigest": "94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:53:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Q-luc_si:101 line is 力士屬火主權勢. The content renders it as Lực Sĩ (力士) thuộc Hỏa, chủ quyền thế (權勢), an exact rendering of the element and the attributed meaning. The Tân Biên ring lines (LR1-BAC 1-12, which name Lực Sỹ first after Lộc Tồn) support only the statement that placement is recorded separately. No long copying.",
+          "locator": "sections[0].paragraphs[0]; Q-luc_si:101"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source line states no condition, and the content invents none. It does not turn the ring placement into a condition or a meaning.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The reading 主權勢 is kept as favourable at its source strength, with nothing amplified. The content notes that the absence of an unfavourable reading in this line does not make the star purely favourable.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'quyền thế' is the standard Sino-Vietnamese reading of 權勢, and 'chủ' is kept as the classical term. The text is natural and correct.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The bundle records no disputes. The gaps (no unfavourable evidence in scope, no old-edition collation, authentication and rights unresolved) are acknowledged.",
+          "locator": "sections[2]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim goes beyond the source and nothing predicts anything about the reader. The content explicitly says the reading is not a conclusion about an individual.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations line says 'review editorial chưa hoàn tất', which becomes stale after this AI editorial verification. It understates rather than overclaims; it should be refreshed in a later editorial version.",
+          "locator": "sections[4].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to 'bản chép Toàn Thư' matches QING_QUANSHU, and placement is attributed to Tân Biên. Authentication and rights remain unresolved and are not claimed.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every publicContent statement and the facts (element Hỏa, favourable theme 'quyền thế', unclassified) against Q-luc_si:101 (力士屬火主權勢) and the Tân Biên Lộc Tồn ring lines. The content is an exact, bounded rendering. It invents no condition, keeps polarity without amplification, acknowledges the gaps neutrally and leaves authentication and rights unresolved. Only a LOW finding remains, a stale 'review chưa hoàn tất' line. The record is approved.",
+  "provenanceEvidence": "Claude Code session subagent acc625f0d58972ff4 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

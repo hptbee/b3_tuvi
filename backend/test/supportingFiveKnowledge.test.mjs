@@ -7,6 +7,7 @@ import os from 'node:os';
 import {ROOT,DIR,IDS,prepareSupportingFive} from '../../scripts/release/prepare-supporting-five.mjs';
 import {supportingPublicContentProblems,contentDigestOf,SUPPORTING_STAR_IDS} from '../src/knowledge/stars/supportingStarContent.js';
 import {defaultSupportingStarRelease} from '../src/knowledge/stars/supportingStarRelease.js';
+import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
 const p=prepareSupportingFive(),candidate=DIR+'/candidates.authored.json';
 function copied(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'supporting-five-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));for(const f of new Set([candidate,'backend/test/fixtures/supportingFiveSourcePins.json',...Object.values(p.proposal.sources).map(s=>s.path)])){const to=path.join(root,f);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(ROOT,f),to);}return root;}
 function change(root,mutate){const file=path.join(root,candidate),data=JSON.parse(fs.readFileSync(file));mutate(data);fs.writeFileSync(file,JSON.stringify(data));}
@@ -35,7 +36,19 @@ test('editorial and source revisions invalidate handoffs without inheriting appr
 });
 test('unadopted conditions cannot become executable, reviewed, registered or public through proposal fields',t=>{
  for(const mutate of [d=>d.publicationIdentity='supporting-stars-v1.thien_hinh',d=>d.records[0].condition={op:'true'},d=>d.records[0].conditions[0].op='true',d=>d.records[0].status.publication='RELEASED',d=>d.records[0].status.editorialReview='APPROVED',d=>d.records[0].classification.value='sat_tinh',d=>d.records[0].attributes={element:{values:['Hỏa'],evidence:[d.records[0].identity.evidence[0]]}}]){const root=copied(t);change(root,mutate);assert.throws(()=>prepareSupportingFive(root));}
- assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){const entry=defaultSupportingStarRelease.entry(id);if(['thien_hinh','thien_dieu','thien_hy'].includes(id)){assert.equal(entry.publication.state,'withheld');assert.equal(Object.hasOwn(entry,'content'),false);}else assert.equal(entry,null);}for(const id of SUPPORTING_STAR_IDS){const e=defaultSupportingStarRelease.entry(id);assert.equal(e.publication.state,'withheld');assert.equal(Object.hasOwn(e,'content'),false);}assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
+ // Public state follows only the committed artifact (canonical registration + recorded AI decisions), never proposal fields:
+ // unregistered proposals stay absent, and anything released serves the registered record's digest after an approval of it.
+ const inputs=readSupportingInputs(),effective=JSON.parse(inputs.packet),artifact=deriveSupportingStarRelease(inputs).artifact;
+ const ledger=JSON.parse(inputs.aiLedger);
+ const followsArtifact=id=>{const entry=defaultSupportingStarRelease.entry(id),served=artifact.stars.find(s=>s.starId===id);
+  assert.equal(entry.publication.state,served.publication,id);
+  if(served.publication==='released'){
+   const record=effective.records.find(r=>r.starId===id);assert.equal(served.contentDigest,record.contentDigest,id);
+   assert.ok(ledger.entries.find(e=>e.starId===id).aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===record.contentDigest),id);
+   assert.ok(Object.hasOwn(entry,'content'),id);
+  }else assert.equal(Object.hasOwn(entry,'content'),false,id);
+  assert.doesNotMatch(JSON.stringify(entry),/reviewer|reviewedDigest|sourceRevision|reportTemplate|[㐀-鿿]{5,}/u);};
+ assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of IDS){if(['thien_hinh','thien_dieu','thien_hy'].includes(id))followsArtifact(id);else{assert.equal(defaultSupportingStarRelease.entry(id),null);assert.ok(!artifact.stars.some(s=>s.starId===id));}}for(const id of SUPPORTING_STAR_IDS)followsArtifact(id);assert.equal(p.handoff.newCanonicalVerified,0);assert.equal(p.handoff.newReleased,0);
 });
 
 

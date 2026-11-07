@@ -140,7 +140,9 @@ export function effectivePacket(library, rawPacket, revisions = {}, reports = {}
 }
 
 /**
- * Texts (null = missing) of one library: the EFFECTIVE packet (revisions applied; rawPacket is the committed one), the
+ * Texts (null = missing) of one library: the EFFECTIVE packet (revisions applied; rawPacket is the committed file;
+ * canonicalPacket is the composed packet before per-record revisions: for supporting stars the frozen packet plus
+ * registrations, otherwise rawPacket), the
  * legacy ledger, the AI ledger, both reviewer files, its reports and its revision files. Every consumer (build, ledger
  * sync and check, review tools) reads the packet through here, so all see the same records.
  */
@@ -155,7 +157,7 @@ export function readLibraryInputs(library, root = REPO_ROOT) {
     const revisions = readRevisions(library, root);
     const { packet, revisionProblem } = effectivePacket(library, canonicalPacket, revisions, reports);
     return {
-        packet, rawPacket, revisions, revisionProblem, ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
+        packet, rawPacket, canonicalPacket, revisions, revisionProblem, ledger: readText(root, library.paths.ledger), reviewers: readText(root, library.paths.reviewers),
         aiLedger: readText(root, library.paths.aiLedger), aiReviewers: readText(root, library.paths.aiReviewers), reports
     };
 }

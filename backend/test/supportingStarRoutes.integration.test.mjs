@@ -65,7 +65,7 @@ function assertHeaders(response, label) {
     assert.equal(response.headers.get('access-control-allow-origin'), '*', label);
 }
 
-// Leak scan: no locator, path, record id, digest, review data, internal key or Han source text.
+// Leak scan: no locator, path, record id, digest, review data, internal key or Han source text (a run of 5+ Han characters).
 const FORBIDDEN_KEY = /locator|approval|approved|recordId|reviewer|evidence|lfSha256|confidence|secondReview|digest|revision|ledger|gates|decision|reviewed|startLine|endLine|sourceFile|sourceFamilies|derivedFrom|editorial|disputedReadings|excludedScopes|gaps|nameHan|status|method|summaryEn|conditions$/i;
 const draftOf = (r) => [...r.publicContent.sections.flatMap((s) => s.paragraphs), ...r.themes.map((t) => t.labelVi)];
 // Shared boilerplate (the common limitation paragraph) may legitimately appear in a released star.
@@ -89,7 +89,9 @@ function assertNoLeak(body, label, { withheld = () => true, records = packet.rec
     for (const id of [...committedReviewerIds, ...Object.values(ROLE_HOLDER), 'fixture-bot', 'hptbee', FIXTURE_PROFILE.profileId, FIXTURE_PROFILE.model, 'claude-opus', 'claude-fable']) assert(!text.includes(id), `${label}: reviewer id ${id}`);
     assert(!/CLEARED|NOT_REQUIRED|UNRESOLVED|AUTHENTICATED|b3-ai-editorial-rubric|"rights"/.test(text), `${label}: internal release status`);
     assert(!/test fixture|synthetic|fixture-source|fixture-editorial/i.test(text), `${label}: internal metadata`);
-    assert(!/[㐀-鿿]/.test(text), `${label}: Han source text`);
+    // Same rule as the main library (starRoutes.integration): a short Han term (at most 4 characters, e.g. a star name)
+    // may be shown; a run of 5 or more is source text and must not be served (owner decision, supporting release PR 412).
+    assert(!/[㐀-鿿]{5,}/.test(text), `${label}: Han source text`);
     for (const record of records) assert(!text.includes(record.contentDigest) && !text.includes(record.sourceRevision), `${label}: ${record.starId} digest`);
     for (const draft of withheldDraft(withheld, records)) assert(!text.includes(draft), `${label}: withheld draft text`);
 }

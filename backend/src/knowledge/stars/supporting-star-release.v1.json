@@ -5,10 +5,10 @@
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
     "packetSha256": "08ab87f73bf2e3a17fd8c560238bae21480a1a454bc79629d421d1e7e55a294c",
-    "aiLedgerSha256": "1a3711a7bbebf37cee6f359c68a25efefb3f4e500c68ff28f5e754b8b44cf4d2",
+    "aiLedgerSha256": "be07c8926ba719eef770191bec1c7a5d64c5033f2f2f362c7debebba72f0dec4",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "9a56f1c132c4ace192af6acb69a5211350b0ad7d52645f5aa007cd1cd034d803",
+    "reportsSha256": "3709ff777abd5e83de536b5719bdeda808f56171ed1d3ee87aaed0cf1a270890",
     "revisionsSha256": "6f756f56cf855bbfbaac0854daf4285b1a07b240c3592a7b92e3da69779a4e9c"
   },
   "stars": [
@@ -2533,11 +2533,153 @@
     },
     {
       "starId": "bac_si",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Bác Sĩ (博士) thuộc Thủy, chủ sự thông minh (聰明)."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Bác Sĩ chủ sự thông minh. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng được giữ không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ biên soạn câu bảng cá biệt; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao.",
+              "Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "intelligence",
+              "labelVi": "Thông minh theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "luc_si",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Lực Sĩ (力士) thuộc Hỏa, chủ quyền thế (權勢)."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Lực Sĩ chủ quyền thế. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng được giữ không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ biên soạn câu bảng cá biệt; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao.",
+              "Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "authority",
+              "labelVi": "Quyền thế theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thanh_long",
@@ -2545,11 +2687,153 @@
     },
     {
       "starId": "tau_thu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Tấu Thư (奏書) thuộc Kim, chủ phúc lộc (福祿)."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Tấu Thư chủ phúc lộc. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng được giữ không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ biên soạn câu bảng cá biệt; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao, màu giao diện hoặc thứ tự vòng sao.",
+              "Bản chép số hóa chưa đối chiếu bản cổ; xác thực nguồn, quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "blessing_emolument",
+              "labelVi": "Phúc lộc theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "phi_liem",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Phi Liêm (飛廉) thuộc Hỏa, chủ cô (孤). Đây là Phi Liêm trong vòng Bác Sĩ, phân biệt với 蜚廉 của nguồn tên hiện đại."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu bảng được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ cô” (主孤): chủ sự cô độc theo thuật ngữ truyền thống. Không tự mở rộng câu ngắn thành góa bụa, mất người thân hoặc sự kiện chắc chắn."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+              "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "solitude",
+              "labelVi": "Cô theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "hi_than",
@@ -2628,11 +2912,146 @@
     },
     {
       "starId": "phuc_binh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b3348704bb31e8f2ac4fcc1bae695d3f78db69cc7561c84779890c11970c5f6a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Phục Binh (伏兵) thuộc Hỏa, chủ khẩu thiệt (口舌)."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu bảng được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ khẩu thiệt”: chủ điều tiếng, tranh chấp bằng lời theo nghĩa truyền thống. Không lược bỏ nghĩa bất lợi, cũng không tự mở rộng thành kiện tụng, phản bội hoặc một sự kiện chắc chắn."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được giữ riêng, không dùng vị trí để tạo điều kiện diễn giải."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ biên soạn câu bảng riêng được giữ; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy hành hoặc nghĩa từ màu, tên sao hay thứ tự vòng.",
+              "Bản chép số hóa và nguồn tên hiện đại chưa xác thực bản cổ; quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "verbal_disputes",
+              "labelVi": "Khẩu thiệt theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "benh_phu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh” (病符主病). Câu bảng được giữ không ghi hành của sao."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu được giữ không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ bệnh” (主病), giữ ý nghĩa bất lợi về bệnh tật theo quy thuộc truyền thống. Đây là lời quy thuộc Tử Vi truyền thống; không có căn cứ chẩn đoán sức khỏe cá nhân từ câu này."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được giữ riêng; không dùng vị trí để tạo thêm kết luận sức khỏe."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ giữ ý nghĩa “chủ bệnh” của câu riêng; không bổ sung loại bệnh, bộ phận cơ thể, mức độ, thời điểm hoặc điều trị.",
+              "Không có hành trong câu nguồn; không suy Thổ hay Mộc từ màu giao diện hoặc nguồn không được trích.",
+              "Chưa mở rộng sang cung, tổ hợp, vận hạn; xác thực bản cổ, quyền sử dụng và review editorial chưa hoàn tất."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "illness_symbolism",
+              "labelVi": "Chủ bệnh theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_y",

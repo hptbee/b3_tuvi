@@ -71,7 +71,13 @@ const SUPPORTING_RELEASED = Object.freeze({
     dieu_khach: ['e4f41471b7acfb8283b5465c403aaa5555e2acabd3ff931fd1ca4e566ed50d0b', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/dieu_khach-e4f41471b7ac.json'],
     thien_hinh: ['1b06d943f11e92385f461ee96538f3ff821be7429a0a7efbd5810e050daf1537', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hinh-1b06d943f11e.json'],
     thien_dieu: ['424dc98d9db7d89eeda48a6ea2774e32306396c5ca66e095d30a8d452643c2b6', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_dieu-424dc98d9db7.json'],
+    bac_si: ['c9e39da70bc7976f60b53edea2eafcd1a87b885b2fffc0eba614a07fa4d16fa9', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/bac_si-c9e39da70bc7.json'],
+    luc_si: ['94f8e5c8484792c0142ae25371c56281f75b7ef24b75c8c5026c098f1ae1c18a', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/luc_si-94f8e5c84847.json'],
+    tau_thu: ['fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/tau_thu-fa53ce844dd3.json'],
+    phi_liem: ['5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/phi_liem-5e3430670ae1.json'],
     hi_than: ['e3c5b2120960af51af568d9be0346b78351afad1f5b1507676ebe1ac278c1105', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/hi_than-e3c5b2120960.json'],
+    phuc_binh: ['b3348704bb31e8f2ac4fcc1bae695d3f78db69cc7561c84779890c11970c5f6a', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/phuc_binh-b3348704bb31.json'],
+    benh_phu: ['d006828d14e99eadb452beb3aafe8732cd54425c1d51884687881f08861b4d3d', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/benh_phu-d006828d14e9.json'],
     thien_y: ['ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_y-ad64e4521aa3.json'],
     kiep_sat: ['e7688d06d9c55f817c408b580b5f80c48fd97298f98ac63029f34ac7c752ecb7', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/kiep_sat-e7688d06d9c5.json'],
     van_tinh: ['db61002e18d914ca2eb6b37e16a5bf7ed4b41e7039c5bf28e8853da76972db6f', 'docs/knowledge/releases/supporting-stars-v1/ai-reviews/van_tinh-db61002e18d9.json'],
@@ -711,7 +717,7 @@ test('build: --check passes on the committed state; both artifacts are b3.star-r
     const result = spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/buildStarRelease.mjs', import.meta.url)), '--check'], { encoding: 'utf8', env: { ...process.env, STAR_RELEASE_ROOT: '' } });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /star-release\.v2\.json is up to date \(1 released, 13 withheld; b3-release-policy\/3\)/);
-    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(28 released, 9 withheld; b3-release-policy\/3\)/);
+    assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(34 released, 3 withheld; b3-release-policy\/3\)/);
     for (const [library, inputs] of [[MAIN, readInputs()], [SUP, readSupportingInputs()]]) {
         const { artifact, evaluation } = deriveRelease(library, inputs);
         assert.equal(artifact.schema, 'b3.star-release/2');

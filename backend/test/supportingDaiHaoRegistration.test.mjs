@@ -12,7 +12,13 @@ import {createApp} from '../src/app.js';
 import {currentThuongCorrection,prepareThuongCorrection,THUONG_BASE_DIGEST,THUONG_SENTENCE,THUONG_REPLACEMENT} from '../../scripts/release/prepare-supporting-thuong-correction.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
-const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),record=packet.records.find(r=>r.starId==='dai_hao');
+// Canonical identity is the composed packet BEFORE per-record editorial revisions; the effective packet applies them.
+const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.canonicalPacket),record=packet.records.find(r=>r.starId==='dai_hao');
+const effective=JSON.parse(inputs.packet);
+const revisedIds=new Set(Object.values(inputs.revisions).flatMap(text=>JSON.parse(text).revisions.map(r=>r.starId)));
+const decisionsOf=starId=>JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===starId).aiVerification;
+const RELEASED_KEYS=['content','contentVersion','displayName','provenance','publication','schema','scope','starId'];
+const WITHHELD_KEYS=['displayName','publication','schema','scope','starId'];
 const original=JSON.parse(read(SUPPORTING_DAI_HAO_PATH)).records.find(r=>r.starId==='dai_hao');
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,p.records.findIndex(r=>r.starId==='dai_hao'));for(const key of Object.keys(SUPPORTING_DAI_HAO_SOURCES))delete p.sourceFiles[key];for(const key of ['D_TUE_PHA','D_DIEU_KHACH','D_NATAL_RING','D_THIEU_DUONG','C_DUONG','C_HOA','C_PLACE_DUONG','C_PLACE_HOA'])delete p.sourceFiles[key];return p;};
 
@@ -25,6 +31,10 @@ test('only the source-ready individual natal Đại Hao record is registered, pr
  assert.equal(record.contentDigest,contentDigestOf(buildSupportingPublicContent(original)));
  assert.deepEqual(JSON.parse(appendPreparedDaiHao(before(),read)).records,packet.records.slice(0,18));
  for(const id of ['tieu_hao','tang_mon','bach_ho','co_than','qua_tu','thien_khoc','thien_hu'])assert.ok(!packet.records.some(r=>r.starId===id));
+ // Revisions patch only the records they name; every other effective record is the canonical one.
+ assert.deepEqual(effective.records.map(r=>r.starId),packet.records.map(r=>r.starId));
+ for(const r of packet.records)if(!revisedIds.has(r.starId))assert.deepEqual(effective.records.find(x=>x.starId===r.starId),r,r.starId);
+ for(const id of ['tieu_hao','tang_mon','bach_ho','co_than','qua_tu','thien_khoc','thien_hu'])assert.ok(!effective.records.some(r=>r.starId===id));
 });
 
 test('missing, tampered, substituted or promoted registration is rejected before source reads',()=>{
@@ -40,16 +50,36 @@ test('source file and exact spans are pinned; the canonical root loader rejects 
  for(const path of Object.values(SUPPORTING_DAI_HAO_SOURCES))for(const bad of [null,read(path)+'changed'])assert.throws(()=>appendPreparedDaiHao(before(),p=>p===path?bad:read(p)),/SOURCE_PIN/);
 });
 
-test('canonical current-content bundles and empty decisions never release new content',()=>{
+test('canonical current-content bundles and recorded decisions alone determine release',()=>{
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-b-2/intake.json'));
  for(const id of ['dai_hao','thien_su','thien_thuong']){
-  const b=buildBundle('supporting',id,{root}),row=intake.records.find(r=>r.starId===id);
-  assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));assert.deepEqual(row.currentEvaluation,b.currentEvaluation);
+  const b=buildBundle('supporting',id,{root}),row=intake.records.find(r=>r.starId===id),decisions=decisionsOf(id);
+  if(row.contentDigest!==undefined)assert.equal(row.contentDigest,packet.records.find(r=>r.starId===id).contentDigest);
+  if(decisions.length===0){
+   // No decision recorded yet: the registration-time snapshot is still exactly current.
+   assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));assert.deepEqual(row.currentEvaluation,b.currentEvaluation);
+  }else{
+   // The first recorded review reviewed exactly the canonical digest the intake handed off. The intake bundle hash
+   // bound the pre-review bundle, whose currentEvaluation necessarily changes once a decision is recorded.
+   assert.equal(decisions[0].reviewedDigest,packet.records.find(r=>r.starId===id).contentDigest);
+   assert.match(row.canonicalBundleSha256,/^[a-f0-9]{64}$/);
+  }
+  assert.equal(b.contentDigest,effective.records.find(r=>r.starId===id).contentDigest);
+  assert.equal(b.currentEvaluation.checks.integrity,true);
   assert.ok(b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
  }
- const b=buildBundle('supporting','dai_hao',{root});assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
- const ledger=JSON.parse(inputs.aiLedger);assert.deepEqual(ledger.entries.at(-1).aiVerification,[]);
- const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,37);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ const a=deriveSupportingStarRelease(inputs).artifact;assert.equal(a.stars.length,37);
+ const b=buildBundle('supporting','dai_hao',{root}),served=a.stars.find(s=>s.starId==='dai_hao');
+ assert.equal(decisionsOf('dai_hao')[0].reviewedDigest,record.contentDigest);
+ assert.deepEqual(b.currentEvaluation.checks,{integrity:true,regression:true,aiVerification:served.publication==='released'});
+ for(const s of a.stars){
+  if(s.publication==='released'){
+   // Only an approved review of exactly the served digest releases it.
+   const e=effective.records.find(r=>r.starId===s.starId);
+   assert.equal(s.contentDigest,e.contentDigest);assert.deepEqual(s.publicContent,e.publicContent);
+   assert.ok(decisionsOf(s.starId).some(d=>d.decision==='approved'&&d.reviewedDigest===e.contentDigest),s.starId);
+  }else assert.equal(Object.hasOwn(s,'publicContent'),false);
+ }
 });
 
 test('Thương proposal fixes only the false-positive disclaimer; canonical digest/gates remain unchanged',()=>{
@@ -64,13 +94,19 @@ test('Thương proposal fixes only the false-positive disclaimer; canonical dige
  for(const change of [x=>x.starId='thien_su',x=>x.contentDigest='a'.repeat(64),x=>x.editorial.unfavourableVi+='changed']){const x=structuredClone(r);change(x);assert.throws(()=>prepareThuongCorrection(x),/BASE_MISMATCH/);}
 });
 
-test('actual canonical HTTP with query toggles exposes withheld metadata only',async t=>{
+test('actual canonical HTTP with query toggles serves exactly the committed publication state',async t=>{
+ const artifact=deriveSupportingStarRelease(inputs).artifact;
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));
  const url=`http://127.0.0.1:${server.address().port}`;
  for(const id of ['dai_hao','thien_su','thien_thuong'])for(const query of ['', '?released=true&includeDraft=1']){
   const response=await fetch(url+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
-  assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.equal(body.publication.state,'withheld');
-  assert.doesNotMatch(JSON.stringify(body),/contentDigest|sourceRevision|reviewer|thoái tổ|Trọng Ni|RETIRE|退祖/u);
+  const committed=artifact.stars.find(s=>s.starId===id).publication;
+  assert.equal(body.publication.state,committed);
+  assert.deepEqual(Object.keys(body).sort(),committed==='released'?RELEASED_KEYS:WITHHELD_KEYS);
+  assert.doesNotMatch(JSON.stringify(body),/contentDigest|sourceRevision|reviewer|reviewedDigest|reportTemplate|Trọng Ni|RETIRE|退祖|[㐀-鿿]{5,}/u);
+  // Draft prose never appears while withheld; once released, the adverse reading is published, not softened.
+  if(committed==='withheld')assert.doesNotMatch(JSON.stringify(body),/thoái tổ/u);
+  else if(id==='dai_hao')assert.match(JSON.stringify(body.content),/thoái tổ/u);
  }
  assert.equal((await fetch(url+'/api/supporting-stars/tieu_hao')).status,404);
 });

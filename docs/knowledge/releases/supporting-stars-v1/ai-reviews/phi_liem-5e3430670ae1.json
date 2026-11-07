@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phi_liem",
+  "reviewedDigest": "5e3430670ae19332451a55d0c3e41405e409fd38ca86b4909acab5402e502330",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Q-phi_liem:106 reads 飛廉屬火主孤; the overview (Hỏa, chủ cô 孤) and the unfavourable paragraph render it exactly. The distinction from 蜚廉 is supported by M-ALIASES:14-22, where the modern name mapping lists both 'Phi Liêm(蜚廉)': 'feilian' and 'Phi Liêm(飛廉)': 'faylian', and by M-ZH:79-90 where faylian 飛廉 sits in the 博士 sequence.",
+          "locator": "Q-phi_liem:106-106; M-ALIASES:14-22"
+        },
+        {
+          "severity": "LOW",
+          "text": "The label 'vòng Bác Sĩ' is not the wording of the cited Tân Biên span (which heads it 'Lộc Tồn tinh hệ' and starts the order at Lực Sỹ); it is supported only indirectly by the M-ZH list beginning with boshi 博士. Conventional naming, not a meaning claim; no change required.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No palace, sex, brightness or co-star condition is stated in the source and none is invented; placement is kept separate from interpretation.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unfavourable reading 主孤 is kept and stated plainly as cô độc; it is not softened. Declining to expand it into widowhood or loss of kin is a refusal to add unsupported content, not a euphemism, and the theme remains unfavourable. The favourable section correctly says the line gives no favourable reading.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Phi Liêm / 飛廉, thuộc Hỏa, chủ cô (cô độc) are accurate; the classical term 孤 is retained alongside its gloss.",
+          "locator": "sections[0]-sections[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 蜚廉/飛廉 name collision is disclosed neutrally rather than silently merged; gaps on authentication, rights and review are acknowledged, including that the modern name source is not historical authentication.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction, no kin/mortality claim, no inference from name, colour or ring order.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Meaning attributed to the Toàn Thư transcription; the modern iztro mapping is used only for name disambiguation, consistent with its witnessKind pinned_software_name_mapping_only. Rights and authentication stay UNRESOLVED; only a six-character line is quoted.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "Checked publicContent against Q-phi_liem:106 (飛廉屬火主孤), the Tân Biên ring order LR2-BAC:1-12, and the modern name mappings M-ALIASES:14-22 and M-ZH:79-90. Element Hỏa and the unfavourable theme cô are rendered faithfully without softening or amplification, the 蜚廉 homophone is correctly distinguished, no conditions are invented, and rights/authentication remain unresolved. Only a LOW naming note ('vòng Bác Sĩ' versus the Tân Biên heading 'Lộc Tồn tinh hệ'); approved.",
+  "provenanceEvidence": "Claude Code session subagent ab7f2a9f9f84c9393 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

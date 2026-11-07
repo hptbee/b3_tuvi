@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tau_thu",
+  "reviewedDigest": "fa53ce844dd32428ec69c3f65cafcffe1fe872bccfe0eb9c9cc0dbe6ffe46270",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T15:55:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Q-tau_thu:105 reads 奏書屬金主福祿. The overview (Kim, chủ phúc lộc 福祿) and the favourable paragraph render it exactly; nothing is added beyond the line. The Tân Biên span (LR1-BAC:1-12) is used only to state that placement is recorded separately, which it supports (line 11 lists Tấu Thư in the Lộc Tồn ring order).",
+          "locator": "Q-tau_thu:105-105"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source line states no palace, sex, brightness or co-star condition; the content says so and invents none. Theme marked conditional:false, consistent with the line.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 主福祿 is kept without amplification and framed as a traditional attribution, not a personal prediction. The unfavourable section explicitly says the absence of a hung reading in this span does not establish the star as purely favourable, which avoids implying a one-sided star.",
+          "locator": "sections[1]-sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tấu Thư / 奏書, thuộc Kim, chủ phúc lộc are correct readings of the Hán text; register is neutral and natural.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No disputes recorded; none apparent in the cited spans. Gaps (unauthenticated edition, unresolved rights, pending review) are acknowledged in the limitations section.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claims beyond the line, no scientific or certain predictions; the content explicitly refuses to infer meaning from the star name, UI colour or ring order.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to the Toàn Thư transcription (QING_QUANSHU pinned transcription) and Tân Biên placement rule; authentication and rights are both UNRESOLVED in the source definitions and the content states verification and rights are not complete. Only a seven-character line is quoted, no lengthy reproduction.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every publicContent statement and fact against Q-tau_thu:105 (奏書屬金主福祿) and LR1-BAC:1-12 (Tân Biên Lộc Tồn ring order). Element Kim and the favourable theme phúc lộc are faithfully rendered, no conditions are invented, the absence of an unfavourable reading is acknowledged without implying the star is purely favourable, and authentication/rights remain unresolved. No defects found; approved.",
+  "provenanceEvidence": "Claude Code session subagent ab7f2a9f9f84c9393 (separate review session given only this record's review bundle); the Agent tool was asked for model alias \"opus\". The actual served model id and the API request id are not visible to the lead session, so profileId/model are the registered profile requested, not verified. The owner must check this evidence in the PR (RELEASE_GOVERNANCE_V2.md section 7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
