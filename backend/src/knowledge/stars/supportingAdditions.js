@@ -1,5 +1,5 @@
 import {appendPreparedSupportingCohort} from './supportingPreparedCohort.js';
-import {SUPPORTING_FIVE_CORE,SUPPORTING_LOC_RING_1,SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3,SUPPORTING_Y_KIEP,SUPPORTING_VAN_TINH,SUPPORTING_COHORT_A} from './supportingRegistrations.js';
+import {SUPPORTING_FIVE_CORE,SUPPORTING_LOC_RING_1,SUPPORTING_LOC_RING_2,SUPPORTING_LOC_RING_3,SUPPORTING_Y_KIEP,SUPPORTING_VAN_TINH,SUPPORTING_COHORT_A,SUPPORTING_D_COMPLETION} from './supportingRegistrations.js';
 import {appendPreparedCohortD} from './supportingCohortDAddition.js';
 import {appendPreparedDaiHao} from './supportingDaiHaoAddition.js';
 import {appendPreparedTruTho,appendPreparedCohortC} from './supportingPreparedAdditions.js';
@@ -66,5 +66,6 @@ export function composeSupportingPacket(rawPacket, read) {
     const withRing3 = appendPreparedSupportingCohort(JSON.parse(withRing2),read,SUPPORTING_LOC_RING_3);
     const withYKiep = appendPreparedSupportingCohort(JSON.parse(withRing3),read,SUPPORTING_Y_KIEP);
     const withVanTinh = appendPreparedSupportingCohort(JSON.parse(withYKiep),read,SUPPORTING_VAN_TINH);
-    return appendPreparedSupportingCohort(JSON.parse(withVanTinh),read,SUPPORTING_COHORT_A);
+    const withA = appendPreparedSupportingCohort(JSON.parse(withVanTinh),read,SUPPORTING_COHORT_A);
+    return appendPreparedSupportingCohort(JSON.parse(withA),read,SUPPORTING_D_COMPLETION);
 }

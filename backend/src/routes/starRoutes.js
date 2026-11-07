@@ -9,7 +9,7 @@
 import { defaultStarRelease } from '../knowledge/stars/starReleaseV2.js';
 import { defaultSupportingStarRelease } from '../knowledge/stars/supportingStarRelease.js';
 
-const STAR_ID_PATH = /^\/([a-z_]{1,32})\/?$/;
+const STAR_ID_PATH = /^\/([a-z_][a-z0-9_]{0,31})\/?$/;
 const NOT_FOUND = Object.freeze({ error: 'Không tìm thấy sao.', code: 'STAR_NOT_FOUND' });
 
 /** Router over a release runtime ({ entry(id), index() }); ids outside the runtime's cohort are 404. */

@@ -1,5 +1,18 @@
 # Canonical supporting-star release audit
 
+Current branch checkpoint from main `3ce47e802e9eea91f53247219981e5d20055b485`:
+**42 canonical / 79 catalog; 0 released; 38 REVIEW_READY, one
+REGRESSION_BLOCKED, three SOURCE_BLOCKED**. The three additions are
+[Thái Tuế, Quan Phù and Thiếu Âm](../supporting-d-canonical-completion/README.md).
+All 561 citation occurrences match their retained text hashes. Their minimal
+anchors do not provide complete editorial source context: actual bundle output
+is blocked, dry-run reports `BLOCKED_FULL_ORIGINAL_CONTEXT`, and these three
+are excluded from review batches. No new review or publication was performed.
+Main remains at 39 until this branch merges.
+
+## Historical engineering checkpoint (36 records)
+
+
 Baseline: `3e543071340d287dc005212f98cf69e80dded7ee` (latest main fetched for this work). The [live matrix](matrix.generated.json) covers **79 catalog supporting identities, 36 canonical knowledge records, 0 RELEASED / 36 WITHHELD**. It includes exact sourceRevision, editorialVersion, contentDigest, retained source locators/hashes, regression, decision history, public state, blockers and reproducible current-digest bundle commands for every canonical record. General major stars and V3 are separate libraries.
 
 ## Actual outcome

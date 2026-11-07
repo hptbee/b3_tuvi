@@ -126,6 +126,7 @@ export function buildBundle(libraryName, starId, { root = REPO_ROOT } = {}) {
         sourceRevision: record.sourceRevision,
         editorialVersion: record.editorialVersion,
         currentEvaluation: { reasons: result.reasons, checks: result.checks },
+        ...(record.sourceEvidence?.fullOriginalReviewRequired === true ? {reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT'} : {}),
         publicContent: record.publicContent,
         claims,
         disputes: record.disputedReadings ?? [],
@@ -262,6 +263,7 @@ export function checkAncestors(target) {
 /** Writes the bundle to <root>/.b3/ai-review/<library>/<starId>.json only; returns the repository-relative path. */
 export function writeBundle(root, libraryName, starId, bundle) {
     if (!Object.hasOwn(REVIEW_LIBRARIES, libraryName) || !REVIEW_LIBRARIES[libraryName].starIds.includes(starId)) throw new Error('Invalid review output entry');
+    if (bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT') throw new Error('Full original source context is required before writing a review bundle');
     const directory = path.join(path.resolve(root), OUTPUT_DIRECTORY, libraryName);
     checkAncestors(directory);
     const target = path.join(directory, `${starId}.json`);
@@ -294,7 +296,7 @@ function selection(args) {
 
 export function runPrepare(args, { root = REPO_ROOT } = {}) {
     const { libraryName, starId, dryRun } = selection(args);
-    if(dryRun){const b=buildBundle(libraryName,starId,{root});return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation};}
+    if(dryRun){const b=buildBundle(libraryName,starId,{root});return {libraryId:b.libraryId,recordId:b.recordId,contentDigest:b.contentDigest,reportPath:b.reportPath,currentEvaluation:b.currentEvaluation,...(b.reviewInputReadiness ? {reviewInputReadiness:b.reviewInputReadiness} : {})};}
     return writeBundle(root, libraryName, starId, buildBundle(libraryName, starId, { root }));
 }
 
