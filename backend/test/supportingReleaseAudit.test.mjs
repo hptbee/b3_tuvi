@@ -1,25 +1,79 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditSupportingRelease, classifyReadiness} from '../../scripts/release/audit-supporting-release.mjs';
+import {deriveSupportingStarRelease, readSupportingInputs} from '../scripts/buildStarRelease.mjs';
+import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
+import {supportingReleaseContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 
 test('live canonical audit includes every record, exact handoff identity and actual independent gate outcomes', () => {
     const matrix = auditSupportingRelease();
+    // Independent expectation from the committed inputs (effective packet, ledger, reports) through the real evaluator;
+    // never a literal release count.
+    const inputs = readSupportingInputs();
+    const {evaluation, artifact} = deriveSupportingStarRelease(inputs);
+    assert.deepEqual(evaluation.fileReasons, []);
+    const packet = JSON.parse(inputs.packet), ledger = JSON.parse(inputs.aiLedger);
     assert.equal(matrix.catalogSupporting, 79);
     assert.equal(matrix.canonical, matrix.records.length);
     assert.equal(new Set(matrix.records.map(r => r.starId)).size, matrix.canonical);
-    assert.deepEqual(matrix.classifications, {REGRESSION_BLOCKED: 1, REVIEW_READY: matrix.canonical - 1});
-    assert.equal(matrix.released, 0);
-    assert.equal(matrix.records.find(r => r.starId === 'thien_thuong').classification, 'REGRESSION_BLOCKED');
-    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 548);
+    assert.deepEqual(matrix.records.map(r => r.starId), packet.records.map(r => r.starId));
+    assert.equal(matrix.released, evaluation.eligibleStarIds.length);
+    assert.deepEqual(matrix.records.filter(r => r.release === 'released').map(r => r.starId), evaluation.eligibleStarIds);
+    // Han-bearing effective public content is, by design, not releasable (RECORD_MALFORMED, integrity false) and has no
+    // review bundle. Such records may only be ones already flagged as needing full original context, and never released.
+    const hanBearing = new Set(packet.records.filter(p => supportingReleaseContentProblems(p.publicContent).length > 0).map(p => p.starId));
+    const fullContextIds = new Set(packet.records.filter(p => p.sourceEvidence?.fullOriginalReviewRequired === true).map(p => p.starId));
+    for (const id of hanBearing) assert.ok(fullContextIds.has(id), `${id}: Han-bearing record must be source-blocked`);
+    for (const id of evaluation.eligibleStarIds) assert.ok(!hanBearing.has(id), `${id}: released record must not carry Han`);
+    // Citation total derived independently from each record's actual review bundle (Han-bearing records have none).
+    let citationTotal = 0;
+    for (const p of packet.records) {
+        if (hanBearing.has(p.starId)) { assert.throws(() => buildBundle('supporting', p.starId, {}), /RECORD_MALFORMED/, p.starId); continue; }
+        citationTotal += buildBundle('supporting', p.starId, {}).citations.length;
+    }
+    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), citationTotal);
     for (const r of matrix.records) {
-        for (const key of ['contentDigest', 'sourceRevision']) assert.match(r[key], /^[a-f0-9]{64}$/);
+        const record = packet.records.find(p => p.starId === r.starId);
+        const entry = ledger.entries.find(e => e.starId === r.starId);
+        const result = evaluation.records.find(e => e.starId === r.starId);
+        const current = entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest);
+        for (const key of ['contentDigest', 'sourceRevision']) { assert.match(r[key], /^[a-f0-9]{64}$/); assert.equal(r[key], record[key], `${r.starId}: ${key}`); }
+        assert.equal(r.editorialVersion, record.editorialVersion, r.starId);
         assert.match(r.handoff.canonicalJsonSha256, /^[a-f0-9]{64}$/);
         assert.ok(r.source.spans.every(c => c.checked));
-        assert.equal(r.review, 'REVIEW_NOT_PERFORMED');
-        assert.equal(r.release, 'withheld');
+        if (hanBearing.has(r.starId)) {
+            assert.deepEqual(result.reasons, ['RECORD_MALFORMED'], r.starId);
+            assert.equal(result.checks.integrity, false, r.starId);
+            assert.equal(result.eligible, false, r.starId);
+            assert.equal(r.source.integrity, false, r.starId);
+            assert.equal(r.source.citationCount, 0, r.starId);
+            assert.deepEqual(r.source.spans, [], r.starId);
+            assert.equal(r.release, 'withheld', r.starId);
+            assert.equal(r.classification, 'SOURCE_BLOCKED', r.starId);
+        } else {
+            assert.equal(r.source.integrity, true, r.starId);
+            assert.equal(r.regression, 'PASS', r.starId);
+        }
+        // A record that requires full original source context cannot be handed to review (SOURCE_BLOCKED).
+        const fullContextBlocked = record.sourceEvidence?.fullOriginalReviewRequired === true;
+        assert.deepEqual(r.blockers, [...result.reasons, ...(fullContextBlocked ? ['BLOCKED_FULL_ORIGINAL_CONTEXT'] : [])], r.starId);
+        assert.deepEqual(r.currentDecisions, current, r.starId);
+        assert.equal(r.review, current.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED', r.starId);
+        assert.equal(r.release, artifact.stars.find(s => s.starId === r.starId).publication, r.starId);
+        // Released iff the evaluator finds the record eligible; otherwise a validated rejection of the current digest
+        // requires a revision, and anything else (no decision on the current digest) is ready for review.
+        const expected = fullContextBlocked ? 'SOURCE_BLOCKED' : result.eligible ? 'RELEASED' : current.at(-1)?.decision === 'rejected' ? 'REVISION_REQUIRED' : 'REVIEW_READY';
+        assert.equal(r.classification, expected, r.starId);
+        assert.equal(r.release, result.eligible ? 'released' : 'withheld', r.starId);
+        assert.deepEqual(r.source.authentication, 'UNRESOLVED', r.starId);
+        assert.deepEqual(r.source.rights, 'UNRESOLVED', r.starId);
     }
-    assert.deepEqual(matrix.batches.flat().sort(), matrix.records.filter(r => r.classification === 'REVIEW_READY').map(r => r.starId).sort());
-    assert.ok(matrix.batches.every(b => b.length >= 3 && b.length <= 5));
+    const counts = {};
+    for (const r of matrix.records) counts[r.classification] = (counts[r.classification] ?? 0) + 1;
+    assert.deepEqual(matrix.classifications, Object.fromEntries(Object.keys(counts).sort().map(k => [k, counts[k]])));
+    const ready = matrix.records.filter(r => r.classification === 'REVIEW_READY').map(r => r.starId);
+    assert.deepEqual(matrix.batches, Array.from({length: Math.ceil(ready.length / 5)}, (_, i) => ready.slice(i * 5, i * 5 + 5)));
+    assert.ok(matrix.batches.every(b => b.length >= 1 && b.length <= 5));
     // Tracked handoff metadata must never duplicate private content/source prose or pretend to be a review.
     assert.doesNotMatch(JSON.stringify(matrix), /"publicContent"|"paragraphs"|"reportTemplate"|"provenanceEvidence"/);
 });
@@ -37,4 +91,11 @@ test('readiness classification refuses source gaps, stale approvals and forged r
     const eligible = {...ready, result: {...ready.result, eligible: true, reasons: []}};
     assert.equal(classifyReadiness(eligible), 'REVIEWED_RELEASE_ELIGIBLE');
     assert.equal(classifyReadiness({...eligible, publication: 'released'}), 'RELEASED');
+});
+
+test('a decision on an older digest that a revision superseded leaves the new digest REVIEW_READY, never other stale states', () => {
+    const base = {result: {checks: {integrity: true, regression: true}, eligible: false, reasons: ['AI_DIGEST_MISMATCH']}, citations: [], decisions: [], publication: 'withheld'};
+    assert.equal(classifyReadiness({...base, supersededByRevision: true}), 'REVIEW_READY');
+    assert.throws(() => classifyReadiness(base), /Unclassified release gate/);
+    assert.throws(() => classifyReadiness({...base, supersededByRevision: true, result: {...base.result, reasons: ['AI_DIGEST_MISMATCH', 'AI_REPORT_MISSING']}}), /Unclassified release gate/);
 });

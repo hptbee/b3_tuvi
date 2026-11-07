@@ -1,11 +1,17 @@
 // Actual frozen-source registration and HTTP boundaries; no registered review is simulated in canonical files.
+// Registration identity is checked on the pre-revision canonical packet; later editorial revisions and genuine AI
+// decisions are checked as committed lifecycle data, never by hard-coded release counts or post-review digests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {SUPPORTING_C2_PATH, SUPPORTING_ADDITION_FILES} from '../src/knowledge/stars/supportingRegistrations.js';
-import {readSupportingInputs, deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
+import {readSupportingInputs, deriveSupportingStarRelease, LIBRARIES, syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {SUPPORTING_PATCH_KEYS, revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {aiReportPath,createAiReleaseEvaluator,supportingServedTexts} from '../src/knowledge/stars/aiReleasePolicy.js';
+import {createReleaseEvaluator} from '../src/knowledge/stars/starReleaseGates.js';
+import {SUPPORTING_STAR_PROFILE,supportingPublicContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {createApp} from '../src/app.js';
@@ -16,13 +22,96 @@ const inputs=readSupportingInputs(root), packet=JSON.parse(inputs.packet);
 const addition=JSON.parse(read(SUPPORTING_C2_PATH));
 const ids=['thien_thuong','thien_su'];
 
+// ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
+const lib=LIBRARIES.supportingStarsV1;
+// The canonical packet before any per-record editorial revision (registrations composed, nothing patched).
+const canonicalText=composeSupportingPacket(inputs.rawPacket,read), canonical=JSON.parse(canonicalText);
+const revisionChain=id=>Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+// Effective records differ from the canonical ones only through a committed revision chain of reviewed wording.
+function assertOnlyCommittedRevisions(){
+ const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;
+ assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
+ a.forEach((r,i)=>{const c=b[i],chain=revisionChain(r.starId);assert.equal(r.starId,c.starId);
+  if(!chain.length){assert.deepEqual(r,c);return;}
+  assert.deepEqual(chain[0].base,{recordId:c.recordId,contentDigest:c.contentDigest,sourceRevision:c.sourceRevision,editorialVersion:c.editorialVersion});
+  assert.equal(r.editorialVersion,[c.editorialVersion,...chain.map(x=>x.revisionId)].join('+'));
+  assert.ok(chain.every(x=>typeof inputs.reports[x.motivatedBy.reportPath]==='string'));
+  assert.deepEqual(withoutRevisable(r),withoutRevisable(c));
+ });
+}
+// The evaluation before any review: canonical records, a freshly synced ledger with no decision, no report.
+// Intake bundles were frozen before the release-boundary Han gate (supportingReleaseContentProblems) existed. They are
+// reproduced byte-exactly by the same AI evaluator over the unchanged pre-gate shape check; the current gate is asserted
+// separately (assertHanGateOnBase): any Han-bearing base record is non-releasable, and the effective record is Han-free.
+const preGateEvaluator=createAiReleaseEvaluator({base:createReleaseEvaluator({...SUPPORTING_STAR_PROFILE,publicContentProblems:supportingPublicContentProblems}),servedTexts:supportingServedTexts});
+const preReviewInputs={packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(lib,canonicalText,null)),aiReviewers:inputs.aiReviewers,reviewers:inputs.reviewers,reports:{},now:Date.now()};
+const preReviewEvaluation=preGateEvaluator.evaluate(preReviewInputs),baseUnderCurrentGate=lib.evaluator.evaluate(preReviewInputs);
+const HAN=/[㐀-鿿]/u;
+function assertHanGateOnBase(id){
+ const r=canonical.records.find(x=>x.starId===id),now=baseUnderCurrentGate.records.find(x=>x.starId===id),pre=preReviewEvaluation.records.find(x=>x.starId===id);
+ assert.equal(now.eligible,false);
+ if(HAN.test(JSON.stringify(r.publicContent)))assert.deepEqual([now.reasons,now.checks.integrity],[['RECORD_MALFORMED'],false]);
+ else assert.deepEqual(now,pre);
+ assert.doesNotMatch(JSON.stringify(packet.records.find(x=>x.starId===id).publicContent),HAN);
+}
+// The review bundle as it stood at intake: the current bundle with the canonical record and the pre-review evaluation.
+function intakeBundle(id){
+ const b=buildBundle('supporting',id,{root}),r=canonical.records.find(x=>x.starId===id),e=preReviewEvaluation.records.find(x=>x.starId===id);
+ return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:{reasons:e.reasons,checks:e.checks},publicContent:r.publicContent,
+  claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
+}
+const currentEvaluation=lib.evaluator.evaluate({...inputs,now:Date.now()});
+// Every ledger decision is backed by exactly one committed report whose sha256, star, digest and decision match;
+// eligibility requires an approval of the exact current digest. Source authentication and rights stay unresolved.
+function assertDecisionsBackedByReports(id){
+ const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id),r=packet.records.find(x=>x.starId===id);
+ for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string');assert.equal(sha256Hex(text),d.reportSha256);
+  const report=JSON.parse(text);assert.equal(report.starId,id);assert.equal(report.reviewedDigest,d.reviewedDigest);assert.equal(report.decision,d.decision);assert.equal(d.reportPath,aiReportPath(lib.libraryId,id,d.reviewedDigest));}
+ assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entry.aiVerification.map(d=>d.reportPath).sort());
+ assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
+ const ev=currentEvaluation.records.find(x=>x.starId===id);
+ if(ev.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest));
+ return ev;
+}
+// Released iff the evaluator finds the record eligible; withheld items carry metadata only.
+function assertArtifactFollowsEvaluator(){
+ const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.equal(a.stars.length,packet.records.length);
+ for(const s of a.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
+  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+  else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
+}
+const served=JSON.parse(read('backend/src/knowledge/stars/supporting-star-release.v1.json'));
+const PRIVATE=/contentDigest|sourceRevision|editorialVersion|reviewer|reportPath|reportSha256|profileId|UNRESOLVED|docs\/knowledge|\.b3\//;
+// One HTTP response: exactly the served artifact item (released public content + public provenance, or metadata only).
+async function assertServed(url,id,query,withheldPattern){
+ const response=await fetch(url+'/api/supporting-stars/'+id+query),body=await response.json();
+ assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(body.starId,id);
+ const item=served.stars.find(s=>s.starId===id);
+ if(item.publication==='released'){
+  const r=packet.records.find(x=>x.starId===id),entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id);
+  assert.equal(item.contentDigest,r.contentDigest);assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===item.contentDigest));
+  assert.equal(body.publication.state,'released');
+  assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);
+  assert.deepEqual(body.content,{sections:item.publicContent.sections,facts:item.publicContent.facts});assert.deepEqual(body.provenance,item.provenance);
+ }else{
+  assert.equal(body.publication.state,'withheld');
+  assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+  assert.doesNotMatch(JSON.stringify(body),withheldPattern);
+ }
+ assert.doesNotMatch(JSON.stringify(body),PRIVATE);
+ return body;
+}
+
 test('C2 registration preserves exact source-ready identities, source revisions and digests',()=>{
  assert.equal(inputs.revisionProblem,null);
- assert.deepEqual(packet.records.slice(0,12),JSON.parse(read(basePath)).records);
- assert.equal(packet.records.length,39);
- assert.deepEqual(packet.records.slice(13,15),addition.records);
- assert.equal(new Set(packet.records.map(r=>r.starId)).size,39);
- assert.equal(packet.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
+ assert.deepEqual(canonical.records.slice(0,12),JSON.parse(read(basePath)).records);
+ assert.equal(canonical.records.length,49);assert.equal(packet.records.length,49);
+ assert.deepEqual(canonical.records.slice(13,15),addition.records);
+ assert.equal(new Set(packet.records.map(r=>r.starId)).size,49);
+ // Pre-revision registration pin; any later wording change must go through a committed revision.
+ assert.equal(canonical.records.find(r=>r.starId==='quoc_an').contentDigest,'43091cda885dbc5425308c0eacb08ae616363881585b7d80aa7bddeec59327e8');
+ assertOnlyCommittedRevisions();
 });
 
 test('missing, altered or cross-record registration is refused before reading its source',()=>{
@@ -47,35 +136,37 @@ test('all C2 sources are mandatory and pinned; natal position cannot authorize a
  assert.deepEqual(su.conditions,[]);assert.deepEqual(su.themes.map(t=>t.polarity),['neutral']);
 });
 
-test('current-content bundles disclose real regression blockers and grant no approval',()=>{
+test('intake bundles disclose the real base regression blocker; current decisions are only committed genuine reports',()=>{
  for(const starId of ids){
+  // Intake snapshot: the exact pre-review bundle, including the real Thương regression blocker at its base.
+  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-thuong-su-1/intake.json')).records.find(x=>x.starId===starId);
+  const h=intakeBundle(starId);
+  assert.equal(intake.contentDigest,h.contentDigest);assert.equal(intake.sourceRevision,h.sourceRevision);
+  assert.equal(intake.canonicalBundleSha256,sha256Hex(canonicalJson(h)));
+  assert.deepEqual(intake.currentEvaluation,h.currentEvaluation);
+  assert.deepEqual(h.currentEvaluation.reasons,starId==='thien_thuong'?['REGRESSION_PREDICTION','AI_NO_DECISION']:['AI_NO_DECISION']);
+  assert.equal(h.currentEvaluation.checks.regression,starId!=='thien_thuong');
+  assertHanGateOnBase(starId);
+  // Current bundle: the effective record, the evaluator's own verdict, intact citations.
   const b=buildBundle('supporting',starId,{root}),r=packet.records.find(r=>r.starId===starId);
   assert.equal(b.contentDigest,r.contentDigest);assert.equal(b.sourceRevision,r.sourceRevision);
-  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-thuong-su-1/intake.json')).records.find(x=>x.starId===starId);
-  assert.equal(intake.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
-  assert.deepEqual(intake.currentEvaluation,b.currentEvaluation);
   assert.ok(b.citations.length);assert.ok(b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
-  assert.deepEqual(b.currentEvaluation.reasons,starId==='thien_thuong'?['REGRESSION_PREDICTION','AI_NO_DECISION']:['AI_NO_DECISION']);
+  const ev=assertDecisionsBackedByReports(starId);
+  assert.deepEqual(b.currentEvaluation,{reasons:ev.reasons,checks:ev.checks});
   assert.equal(b.currentEvaluation.checks.integrity,true);
-  assert.equal(b.currentEvaluation.checks.regression,starId!=='thien_thuong');
-  const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===starId);
-  assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
  }
- const a=deriveSupportingStarRelease(inputs).artifact;
- assert.equal(a.stars.length,39);assert.ok(a.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assertArtifactFollowsEvaluator();
 });
 
-test('real HTTP exposes only withheld metadata, never new meaning, source or approval internals',async t=>{
+test('real HTTP serves exactly the release artifact, never draft meaning, source or approval internals',async t=>{
  const server=createApp().listen(0,'127.0.0.1');
  await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
  t.after(()=>new Promise(resolve=>server.close(resolve)));
  const url=`http://127.0.0.1:${server.address().port}`;
- for(const id of ids)for(const suffix of ['', '?approved=true&includeDraft=1']){
-  const response=await fetch(url+'/api/supporting-stars/'+id+suffix),body=await response.json();
-  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
-  assert.equal(body.publication.state,'withheld');assert.equal(body.starId,id);
-  assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
-  assert.doesNotMatch(JSON.stringify(body),/sourceRevision|reviewer|虛耗|傳使|Trọng Ni|Đặng Thông|contentDigest/);
+ for(const id of ids){
+  const plain=await assertServed(url,id,'',/虛耗|傳使|Trọng Ni|Đặng Thông/);
+  // Query toggles cannot release, unhide or change anything.
+  assert.deepEqual(await assertServed(url,id,'?approved=true&includeDraft=1',/虛耗|傳使|Trọng Ni|Đặng Thông/),plain);
  }
  for(const id of ['co_than','qua_tu','thien_khoc','thien_hu'])assert.equal((await fetch(url+'/api/supporting-stars/'+id)).status,404);
 });

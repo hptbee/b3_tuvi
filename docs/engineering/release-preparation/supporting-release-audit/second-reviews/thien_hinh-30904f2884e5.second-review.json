@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "30904f2884e5e779b264f886a68eaafc487a79fd0c55176d8b5f270aa62fbb57",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:51:36Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Line-by-line check of Q-HINH:1-7: 希夷先生 rendered Hy Di tiên sinh; L3 \"keep Mệnh/Thân, if not monk or Daoist surely solitude and punishment, if not short-lived then poor; parents and siblings not whole; entering temple auspicious\" fully carried; L5 \"not necessarily a malefic; in temple called Thiên Hỷ thần; with Xương, Khúc and auspicious stars surely presents plans at the royal court\" carried; L6 \"at Dần, Dậu, Tuất, and at Mão self-bright; meeting literary stars achieves great enterprise, commands a million troops at the frontier\" carried; L7 monk/Daoist solitary body and Thiên Khốc arriving, finally hard to escape being a person with illness, carried.",
+          "locator": "sections[1]-[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "L6 \"必遇文星\" can be read either as a condition (if it meets literary stars) or as a prediction (will surely meet literary stars); the public text takes the conditional reading. Defensible, not a FAIL.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview summary \"rất bất lợi\" is an editorial gloss for L3, not a source word; it is consistent with the strong wording \"tất chủ ... không yểu thì bần\".",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions kept per clause: Mệnh/Thân and not monk/Daoist for solitude/short life/poverty; temple plus Xương/Khúc/auspicious stars for the court reading; Dần/Dậu/Tuất/Mão plus literary stars for great enterprise; Thiên Khốc arriving for the illness line.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse kin (parents/siblings not whole), longevity (yểu), poverty and illness readings are kept at source strength (\"tất\", \"rốt cuộc khó tránh\"). The period verse (nhị hạn meeting Thiên Hình: renounce home, official trouble, prison, loss of money) is stated at full strength and marked as outside the general scope, satisfying the rule on period verses. No sex-restricted verse exists in the cited lines.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"tam bất tử hề\" is the correct Hán Việt reading of the four characters, but a Vietnamese reader may hear \"tử\" as death (bất tử = immortal); the phrase \"kể cả về con cái\" signals the child sense. Consider noting that \"tử\" here is the character for child. Not a fidelity defect.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness attribution verified in words: Qing poem (Q-HINH:6) lists Dần, Dậu, Tuất, Mão; the T1 observation (T1-OBS:3) is correctly described as a summary note on Tân Biên, not its text, differing at Thân/Tuất; no side chosen. The epithet Thiên Hỷ thần is correctly distinguished from the star Thiên Hỷ. Unread Tân Biên military/medical/adverse clauses and its Fire element are stated as existing and not presented.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"đoạn gốc ... chưa được chép lại để đối chiếu\" describes absence of retained text, a genuine source limitation, not an image-verification status.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Severe readings are framed as words of the old book with \"không phải chẩn đoán hay lời đoán chắc chắn\"; no certain medical or mortality prediction.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Limitations[0] says content rests only on the Qing dialogue and poem, while disputes/limitations also use the T1 observation note; the note is used only to signal differences and gaps, so the statement holds for the readings themselves.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph clause by clause against the seven retained Qing lines Q-HINH:1-7 and the T1 observation note T1-OBS:1-7. All readings are carried in Vietnamese at source strength with their own conditions: Mệnh/Thân solitude, punishment, short life or poverty and kin not whole; temple auspiciousness and court/military success with Xương, Khúc, literary stars and the Dần/Dậu/Tuất/Mão brightness list; the Thiên Khốc illness line; and the period verse stated and scoped out. Variant attribution survived the Han removal: Qing vs Tân Biên note at Thân/Tuất, epithet vs star Thiên Hỷ, unclear four-character phrase given in Hán Việt and not interpreted. No CJK, no rights/review/authentication statement, no certain prediction. LOW observations only. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hinh digest 30904f2884e5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

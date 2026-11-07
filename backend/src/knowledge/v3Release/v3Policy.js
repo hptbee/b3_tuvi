@@ -37,7 +37,12 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Quan Lộc batch 1 (quan-loc-batch1-cohort), registered WITHHELD in QUAN_LOC_BATCH1_UNIT_IDS order. No editorial approval is supplied.
  // P2:that_sat:quan_loc:2 is bound to its r2 successor definition (quan-loc-batch2-cohort, CO-1 supporting-star exclusion); the batch-1
  // definition fa5680db4cfec9762419d11849a9788e2c53bd240a33f7cf17ff12167e02a193 it supersedes is no longer a current definition.
- "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","94d55005486c7a31db8b9f08b1299690ea8a880843fdf0aed2126cea6613ac5d","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6"]);
+ "a0491db591d17491de9e9f5a4071f013530a4e01a6d1536c6edf69c91b8f6ec8","94d55005486c7a31db8b9f08b1299690ea8a880843fdf0aed2126cea6613ac5d","7c186fc3d91a606e0dad2cdea1281bd6af4972dae2269262266381bbf79986c8","c4d4a232020218e3f04f6a199c11225304c37adf13766e16d402a50a7b46b5ef","c3695c4f5a267b43f7f2f49161da9bae2dcff70f4322c334a931466f1ccf386d","a036ca785e90c034b99209eb3baa28aeebef531e5d4f36e85135d5806362b18e","b52a133ee98833f4b17bdc42c358fc6762fef103b63173d983d0dafbadc6ecd6",
+ // Tài Bạch batch 2 (tai-bach-batch2-cohort), registered in TAI_BACH_BATCH2_UNIT_IDS order (appended after Quan Lộc batch 1).
+ "e1ef02dd1fe4cbde04ef37a05d4735765f8d81fb6a3e8a0140087da22705a592","fbfec9f62d06c481d8d28419419944caa167113f5d7cf731a09b51f2f2c08995",
+ "a36f7aa581b6eac6ddab96ac4d997ca4055059b57553cc331a28524959a70b5c","e7d2033771df84854369cd06ecf5f8d5781de97813df7d47c76456a2377cf0ec",
+ // Tài Bạch batch 4 (tai-bach-batch4-cohort), in TAI_BACH_BATCH4_UNIT_IDS order.
+ "036fa85f45b6ab681bb890d23f60835c7f8d9636c900bf259b4f0093cb2e0344","a415eeb37d68dcb1ebe05a1ad06a38c4d0fe0c5cd04eb3fb9d10f3540cdcc2c5","0f7eda15a9d3eef468d69c3c8bdbbbcc62d80355660915b31843877baafdd45c","145873cff17dfeed974a4a3b6bc2ca007afa75bd1ca5bad226825705903bc662"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

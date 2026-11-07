@@ -108,12 +108,12 @@ function revisionsOf(source, libraryId) {
 /** Shape problems of one revision (reason or null), before it is matched against the record. */
 function revisionShape(rev) {
     if (!exactKeys(rev, REVISION_KEYS)) return R.REVISION_MALFORMED;
-    const ok = typeof rev.starId === 'string' && typeof rev.revisionId === 'string' && new RegExp(`^${rev.starId.replace(/[^a-z_]/g, '')}\\.r[1-9]\\d{0,2}$`).test(rev.revisionId)
+    const ok = typeof rev.starId === 'string' && /^[a-z_][a-z0-9_]{0,31}$/.test(rev.starId) && typeof rev.revisionId === 'string' && new RegExp(`^${rev.starId}\\.r[1-9]\\d{0,2}$`).test(rev.revisionId)
         && exactKeys(rev.base, REVISION_BASE_KEYS) && typeof rev.base.recordId === 'string' && DIGEST.test(rev.base.contentDigest ?? '') && DIGEST.test(rev.base.sourceRevision ?? '')
         && typeof rev.base.editorialVersion === 'string' && typeof rev.editorialVersion === 'string'
         && exactKeys(rev.motivatedBy, ['reportPath', 'reviewedDigest', 'decision']) && typeof rev.motivatedBy.reportPath === 'string'
         && DIGEST.test(rev.motivatedBy.reviewedDigest ?? '') && ['approved', 'rejected'].includes(rev.motivatedBy.decision)
-        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_-]+:\d+-\d+$/.test(c))
+        && Array.isArray(rev.citationsUsed) && rev.citationsUsed.length > 0 && rev.citationsUsed.every((c) => typeof c === 'string' && /^[A-Za-z0-9_.-]+:\d+-\d+$/.test(c))
         && new Set(rev.citationsUsed).size === rev.citationsUsed.length
         && Array.isArray(rev.rationale) && rev.rationale.length > 0 && rev.rationale.every((x) => exactKeys(x, ['finding', 'change']) && text(x.finding, 2000) && text(x.change, 2000))
         && exactKeys(rev.author, ['kind', 'agent', 'model', 'method']) && rev.author.kind === 'ai-agent' && typeof rev.author.agent === 'string' && SLUG.test(rev.author.agent)

@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tho",
+  "reviewedDigest": "e71619070c76a3651e64038d7ef33ab1727710c924e4d7e66febdfccc29839c3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:58:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thổ (L1) and the traits điềm đạm, hòa nhã, nhân hậu, từ thiện plus gia tăng phúc thọ (L2) are reproduced accurately; nothing is added.",
+          "locator": "THIEN_THO:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source gives no palace, co-host or brightness condition, and the content correctly states none.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable \"gia tăng phúc thọ\" is kept; the added note that it is not a forecast of the reader's lifespan is a required longevity safeguard, not a weakening of the source reading. The unfavourable section truthfully notes the entry has no adverse reading without claiming the star is free of adversity.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single short entry, no independent source, and absence of Han name/group/hóa khí/Bắc-Nam Đẩu are acknowledged.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Attribution uses the short title \"Tân Biên\"; correct (sourceId thai-thu-lang-tan-bien, mục 3.41) though the full title would be clearer to the public. No rights/review/release status in public text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block against Tân Biên mục 3.41 (THIEN_THO lines 1-2). All traits, element Thổ and the favourable phúc thọ reading are supported and not amplified; the longevity reading carries a non-prediction safeguard as policy requires; no conditions are invented; gaps (single short entry, no Han identity) are acknowledged; no rights, authentication or review status appears in public text. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_tho digest e71619070c76 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

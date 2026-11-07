@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hi_than",
+  "reviewedDigest": "9c1c74624d9688bafe4030722932cfd83ecb7d756a11e150f7cad1fa59ec56d2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:58:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Hỏa and chủ hỷ khí match Q-hi_than:107 (喜神屬火主喜氣); Tân Biên spelling Hỷ Thần matches LR2-BAC:11; distinctness from 天喜 is supported by M-TIANXI:36 vs M-ZH:86.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable hỷ khí kept; the content declines to turn it into marriage or childbirth events (no fertility prediction) and does not claim the star is only favourable.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Mixed spelling Hỉ Thần (name) vs hỷ khí / Tân Biên Hỷ Thần; acceptable since the variant is explained, but one spelling for the star name would read better.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Not acknowledged: other Tân Biên material on Hỷ Thần (if any) was not examined; see unsupported_assertions.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The public sentence \"Tân Biên chỉ ghi cách an Hỉ Thần theo thứ tự trong vòng sao an từ Lộc Tồn\" is an absolute claim about the whole of Tân Biên, but the only Tân Biên evidence in the bundle is the section 8.4 placement passage (LR-BAC:1-12). Nothing in the bundle shows that Tân Biên has no meaning entry for Hỉ Thần; Tân Biên has a section-3 catalogue of supporting-star meanings (cf. entries 3.39, 3.41, 3.45 in sibling records), and Vietnamese practice commonly gives meanings for the Bác Sĩ-ring stars, so the statement is unsupported and may be false, which would also conceal existing source material. A source-faithful revision should limit the claim to the cited passage (e.g. \"Đoạn Tân Biên được dẫn ở đây chỉ ghi cách an ...\") or verify and cite Tân Biên's star catalogue and, if an entry exists, present or acknowledge it.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Toàn Thư transcription and Tân Biên correctly attributed; no rights, authentication, review or release status in public text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph and the facts block against Q-hi_than:107 (喜神屬火主喜氣), the Tân Biên placement passage LR2-BAC:1-12 and the iztro name mappings. Element Hỏa, chủ hỷ khí, the Tân Biên spelling and the separation from Thiên Hỷ are supported; polarity is preserved with no event or fertility prediction; no rights/review status appears publicly. The conditions paragraph, however, asserts that Tân Biên only records how to place the star, which the single cited placement passage cannot support and which may conceal an existing Tân Biên meaning entry. Rejected on unsupported_assertions; restrict the sentence to the cited passage or verify the Tân Biên catalogue.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle hi_than digest 9c1c74624d96 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

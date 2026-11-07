@@ -1,0 +1,144 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {readSupportingInputs,deriveSupportingStarRelease,LIBRARIES,syncAiLedger} from '../scripts/buildStarRelease.mjs';
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
+import {SUPPORTING_PATCH_KEYS,revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
+import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS,SUPPORTING_SOURCE_CLOSURE_1} from '../src/knowledge/stars/supportingRegistrations.js';
+import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
+import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
+import {buildBundle,writeBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
+import {verifyObservation} from '../../scripts/research/verify-supporting-d-capture.mjs';
+import {createApp} from '../src/app.js';
+import {applyRecordRevisions} from '../src/knowledge/stars/recordRevisions.js';
+import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
+const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
+const dir='docs/engineering/release-preparation/supporting-d-canonical-completion/';
+const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),baseline=JSON.parse(read(dir+'baseline.json'));
+// ---- lifecycle helpers (derived from committed files; no literal release counts or post-review digests)
+// The registration baseline was pinned before any genuine review or per-record revision. It is checked on the
+// pre-revision canonical packet with a freshly synced, decision-free ledger; the current lifecycle (committed revisions,
+// report-backed decisions, evaluator-derived publication) is checked separately.
+const lib=LIBRARIES.supportingStarsV1;
+const canonicalText=composeSupportingPacket(inputs.rawPacket,read),canonical=JSON.parse(canonicalText);
+const revisionChain=id=>Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,t])=>JSON.parse(t).revisions).filter(r=>r.starId===id);
+const withoutRevisable=r=>{const x=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete x[k];for(const k of SUPPORTING_PATCH_KEYS)delete x.editorial[k];for(const t of x.themes)delete t.labelVi;return x;};
+function assertOnlyCommittedRevisions(){
+ const {records:a,...effectiveRest}=packet,{records:b,...canonicalRest}=canonical;
+ assert.deepEqual(effectiveRest,canonicalRest);assert.equal(a.length,b.length);
+ a.forEach((r,i)=>{const c=b[i],chain=revisionChain(r.starId);assert.equal(r.starId,c.starId);
+  if(!chain.length){assert.deepEqual(r,c);return;}
+  assert.deepEqual(chain[0].base,{recordId:c.recordId,contentDigest:c.contentDigest,sourceRevision:c.sourceRevision,editorialVersion:c.editorialVersion});
+  assert.equal(r.editorialVersion,[c.editorialVersion,...chain.map(x=>x.revisionId)].join('+'));
+  assert.ok(chain.every(x=>typeof inputs.reports[x.motivatedBy.reportPath]==='string'));
+  assert.deepEqual(withoutRevisable(r),withoutRevisable(c));
+ });
+}
+const preReviewInputs={...inputs,packet:canonicalText,aiLedger:JSON.stringify(syncAiLedger(lib,canonicalText,null)),reports:{}};
+const currentEvaluation=lib.evaluator.evaluate({...inputs,now:Date.now()});
+function assertDecisionsBackedByReports(id){
+ const entry=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id),r=packet.records.find(x=>x.starId===id);
+ assert.deepEqual([entry.recordId,entry.contentDigest,entry.sourceRevision,entry.editorialVersion],[r.recordId,r.contentDigest,r.sourceRevision,r.editorialVersion]);
+ for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string');assert.equal(sha256Hex(text),d.reportSha256);
+  const report=JSON.parse(text);assert.equal(report.starId,id);assert.equal(report.reviewedDigest,d.reviewedDigest);assert.equal(report.decision,d.decision);assert.equal(d.reportPath,aiReportPath(lib.libraryId,id,d.reviewedDigest));}
+ assert.deepEqual(Object.keys(inputs.reports).filter(p=>p.startsWith(`${lib.reviewsDir}/${id}-`)).sort(),entry.aiVerification.map(d=>d.reportPath).sort());
+ assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
+ const ev=currentEvaluation.records.find(x=>x.starId===id);
+ if(ev.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest));
+ return ev;
+}
+function assertArtifactFollowsEvaluator(){
+ const {artifact:a,evaluation}=deriveSupportingStarRelease(inputs);assert.equal(a.stars.length,packet.records.length);
+ for(const s of a.stars){const ev=evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
+  if(ev.eligible){assert.equal(s.publication,'released');assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}
+  else assert.deepEqual(s,{starId:s.starId,publication:'withheld'});}
+ return a;
+}
+// Later appended registrations (individual successors) are removed to reconstruct the D-completion append point.
+const throughD=structuredClone(canonical);throughD.records=throughD.records.slice(0,42);for(const id of [...Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources),...Object.keys(SUPPORTING_SOURCE_CLOSURE_1.sources)])delete throughD.sourceFiles[id];
+const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
+test('three additions preserve every previous full record, source, decision and release entry',()=>{
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(canonical.records.length,49);
+ // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
+ assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,39))),baseline.recordObjectsSha256);
+ assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,canonical.sourceFiles[k]])))),baseline.sourceFilesSha256);
+ const preLedger=JSON.parse(preReviewInputs.aiLedger);
+ assert.equal(sha256Hex(canonicalJson(preLedger.entries.slice(0,39))),baseline.ledgerEntriesSha256);
+ const preArtifact=deriveSupportingStarRelease(preReviewInputs).artifact;
+ assert.equal(sha256Hex(canonicalJson(preArtifact.stars.slice(0,39))),baseline.artifactEntriesSha256);
+ assert.ok(preArtifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
+ assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(throughD,null,2)+'\n');
+ // Current lifecycle: effective records differ only through committed revisions; every ledger decision is a committed
+ // report; publication follows the evaluator. The three additions stay unreviewed, unrevised and withheld.
+ assertOnlyCommittedRevisions();
+ for(const r of packet.records)assertDecisionsBackedByReports(r.starId);
+ const artifact=assertArtifactFollowsEvaluator();
+ for(const id of descriptor.ids){
+  assert.equal(revisionChain(id).length,0);
+  assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id).aiVerification,[]);
+  assert.deepEqual(artifact.stars.find(s=>s.starId===id),{starId:id,publication:'withheld'});
+ }
+});
+test('exact source/content bundle bindings are valid, with no review or source/rights attestation',()=>{
+ const intake=JSON.parse(read(dir+'intake.json'));
+ for(const row of intake.records){
+  const r=packet.records.find(r=>r.starId===row.starId),b=buildBundle('supporting',row.starId,{root});
+  for(const k of ['recordId','sourceRevision','editorialVersion','contentDigest'])assert.equal(row[k],r[k]);
+  assert.equal(sha256Hex(canonicalJson(b)),row.canonicalBundleSha256);
+  assert.equal(b.reviewInputReadiness,'BLOCKED_FULL_ORIGINAL_CONTEXT');
+  assert.throws(()=>writeBundle(root,'supporting',row.starId,b),/Full original source context/);
+  assert.equal(runPrepare(['--library','supporting','--star',row.starId,'--dry-run'],{root}).reviewInputReadiness,'BLOCKED_FULL_ORIGINAL_CONTEXT');
+  assert.ok(b.citations.length&&b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
+  assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
+  const e=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===row.starId);assert.deepEqual(e.aiVerification,[]);
+  assert.deepEqual(e.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(e.rights,{status:'UNRESOLVED'});
+ }
+});
+test('natal source, identities, adverse scope and both explicit OR branches remain unchanged',()=>{
+ const old=JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json'));
+ for(const r of packet.records.slice(39,42)){
+  const prior=old.records.find(p=>p.starId===r.starId);
+  for(const field of ['overviewVi','favourableVi','unfavourableVi','conditionsVi','disputesVi'])assert.deepEqual(r.editorial[field],prior.editorial[field]);
+  assert.deepEqual(r.conditions.map(({evidence,...c})=>c),prior.conditions);
+  assert.equal(r.placement.origin,'NATAL');assert.equal(r.placement.yearDriver,'BIRTH_YEAR_BRANCH');
+  assert.equal(r.sourceEvidence.pdfBytesIndependentlyRehashed,false);assert.equal(r.sourceEvidence.imageVerification,'NOT_PERFORMED');
+  assert.equal(r.sourceEvidence.sourceAuthentication,'UNRESOLVED');
+ }
+ assert.equal(packet.records.find(r=>r.starId==='thieu_am').conditions[0].operandBinding,'NOT_EXECUTABLE');
+ assert.equal(packet.records.some(r=>r.starId==='quan_phu_1ee7'),false);
+ assert.equal(sha256Hex(read(old.originalProposal??'docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json')),baseline.originalProposalLfSha256);
+});
+test('forged/missing source, changed claims and duplicate registration fail closed',()=>{
+ for(const path of [descriptor.path,...new Set(Object.values(descriptor.sources))])for(const replacement of [null,read(path)+'changed']){
+  assert.throws(()=>appendPreparedSupportingCohort(before(),p=>p===path?replacement:read(p),descriptor),/REGISTRATION_PIN|SOURCE_PIN/);
+ }
+ const changed=read(descriptor.path).replace('SOURCE_EXPLICIT_OR','SOURCE_EXPLICIT_AND');
+ assert.throws(()=>appendPreparedSupportingCohort(before(),p=>p===descriptor.path?changed:read(p),descriptor),/REGISTRATION_PIN/);
+ assert.throws(()=>appendPreparedSupportingCohort(packet,read,descriptor),/SOURCE_COLLISION|IDENTITY/);
+});
+test('parsed-context verifier detects source, offsets and authentication mutations (synthetic mechanics only)',()=>{
+ const observation={schema:'b3.parsed-source-observation/1',rawPdfSha256Verified:false,sourceUrl:'fixture-only',records:descriptor.ids.map(id=>({id,section:'fixture',range:[1,1],pdfPage1Based:1,originalLines:[{line:1,text:'synthetic clause'}]}))};
+ const registration={records:descriptor.ids.map(starId=>({starId,sourceEvidence:{url:'fixture-only',localSourcePath:starId}})),sources:Object.fromEntries(descriptor.ids.map(id=>[id,{path:id,fileLfSha256:sha256Hex('synthetic clause\n'),rawPdfBytesIndependentlyRehashed:false,imageVerification:'NOT_PERFORMED',sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',originalContext:{section:'fixture',pdfPage1Based:1,parserLinesInclusive:[1,1],clauseParserLinesInclusive:[1,1],parsedSectionLfSha256:sha256Hex('synthetic clause'),parsedClauseLfSha256:sha256Hex('synthetic clause'),anchorUtf8Offset:0,anchorUtf8Length:9}}]))};
+ assert.equal(verifyObservation(observation,registration,()=> 'synthetic clause\n').rawPdfVerified,false);
+ for(const [field,value,reason] of [['parsedSectionLfSha256','0'.repeat(64),'CONTEXT_HASH'],['parsedClauseLfSha256','0'.repeat(64),'CLAUSE_HASH'],['anchorUtf8Offset',100,'ANCHOR_MAPPING']]){
+  const bad=structuredClone(registration);bad.sources[descriptor.ids[0]].originalContext[field]=value;assert.throws(()=>verifyObservation(observation,bad,()=> 'synthetic clause\n'),new RegExp(reason));
+ }
+ const forged=structuredClone(registration);forged.sources[descriptor.ids[0]].sourceAuthentication='AUTHENTICATED';assert.throws(()=>verifyObservation(observation,forged,()=> 'synthetic clause\n'),/EVIDENCE_LIMITS/);
+});
+test('real public HTTP is metadata-only for all three, digit identity is exact and private evidence stays unavailable',async t=>{
+ const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
+ for(const id of descriptor.ids)for(const query of ['', '?approved=1&includeDraft=true']){
+  const response=await fetch(base+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(body.publication.state,'withheld');assert.equal(body.starId,id);assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);
+ }
+ for(const path of ['/api/supporting-stars/quan_phu_1ee7','/api/supporting-stars/quan_phu_f8','/api/supporting-stars/1quan_phu','/api/supporting-stars/quan_phu_%669','/'+descriptor.path,...new Set(Object.values(descriptor.sources).map(p=>'/'+p))])assert.equal((await fetch(base+path)).status,404,path);
+});
+
+test('digit-bearing Quan Phù revision keeps exact identity and cannot omit a genuine motivating report',()=>{
+ const r=packet.records.find(r=>r.starId==='quan_phu_f9');
+ const id=r.starId+'.r1';
+ const rev={revisionId:id,starId:r.starId,base:Object.fromEntries(['recordId','contentDigest','sourceRevision','editorialVersion'].map(k=>[k,r[k]])),editorialVersion:r.editorialVersion+'+'+id,motivatedBy:{reportPath:aiReportPath(packet.libraryId,r.starId,r.contentDigest),reviewedDigest:r.contentDigest,decision:'rejected'},patch:{overviewVi:'TEST FIXTURE ONLY'},citationsUsed:['D4-PHU-0:1-1'],rationale:[{finding:'TEST FIXTURE',change:'TEST FIXTURE'}],author:{kind:'ai-agent',agent:'fixture',model:'fixture',method:'synthetic identity test'}};
+ const apply=v=>applyRecordRevisions(inputs.packet,JSON.stringify({schema:'b3.star-record-revisions/1',libraryId:packet.libraryId,revisions:[v]}),{reports:{}});
+ assert.equal(apply(rev).reason,'REVISION_REPORT_MISSING');
+ assert.equal(apply({...rev,revisionId:'quan_phu_f.r1'}).reason,'REVISION_MALFORMED');
+});

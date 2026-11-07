@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "tue_pha",
+  "reviewedDigest": "bb058837701fcb005b572ed00de9cee1f936b842b8e8a1d11f2313e8d0a070c5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:10:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"Cung Mệnh, Thân có Tuế Phá tọa thủ: răng xấu, hay đau\" is kept bound to Mệnh/Thân tọa thủ; the comma ambiguity (both or either) is disclosed; Thân is correctly explained as the body position, not a functional palace.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"không suy thành một tổn thất có mức độ hoặc sự kiện chắc chắn\" is a reasonable guard; the adverse traits ngang ngược, phá tán are stated without softening.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The dental clause is framed as a positional reading, not a diagnosis or personal forecast, per policy.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên mục 3.62; no rights, review or authentication status in public text.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph against D_TUE_PHA:1-3 (Tân Biên §3.62). Element Hỏa, the unconditional adverse traits ngang ngược, phá tán, and the positional clause (Mệnh, Thân tọa thủ: răng xấu, hay đau) are reproduced faithfully with the condition kept exactly, the comma ambiguity disclosed and Thân correctly treated as the body position. No favourable meaning, classification, brightness or temporal (lưu niên) extension is invented; the health clause is not presented as diagnosis. No process, rights or review-state wording appears. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle tue_pha digest bb058837701f from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

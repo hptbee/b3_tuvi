@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "72b37fb7339d4da3cbfeda4c1753001063cf704cdd10919094b0a66be8c97361",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:06:33Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable paragraph omits the W2 L436 clause 文人有聲名 (scholars gain renown). Not a polarity inversion, but a source-faithful revision could add it.",
+          "locator": "sections[1].paragraphs[0]; W2:436-436"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview says the cited witnesses record no 'chức chủ quản' for Lộc Tồn, but the record's own gaps note that 安命主 (W1_K L90) assigns 祿存 as Mệnh chủ for Mệnh at Dần/Tuất. If 'chức chủ quản' means the mệnh-chủ/thân-chủ role, the sentence is inaccurate. It should either be reworded or the placement-system role should be mentioned neutrally.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Vietnamese parses 祿存子午位遷移身命逢之利祿宜 as '(Tý/Ngọ in Thiên Di) or (met in Thân/Mệnh)'. That parse drops the Tý/Ngọ position for Thân/Mệnh. The line can also be read with Tý/Ngọ governing the whole clause, with Thân/Mệnh receiving the star from Thiên Di. The parse ambiguity should be disclosed, or the narrower reading kept.",
+          "locator": "sections[3].paragraphs[1]; IZ3:510-510; W1_E:182-182"
+        },
+        {
+          "severity": "LOW",
+          "text": "The clause 'Lộc Tồn đứng một mình ... cũng mang tai họa' comes from a note under 羊陀夾忌 (IZ3 L476, W1_E L138-139). The public text drops that framing. The effect is small, because Lộc Tồn is structurally flanked by Kình/Đà.",
+          "locator": "sections[3].paragraphs[2]; IZ3:476-476"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are all present with source strength: miser when alone (看財之奴), leaving the ancestral home and taking other parents with the malefics (棄祖重拜父母, kin), low pattern when struck by Không/Kiếp/Hỏa/Linh, reduced fortune in a 陷 palace, good turning bad when broken by clash, and calamity when guarding alone. None is euphemised.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The branch is spelled 'Tí' here, while 'Tý' is the usual spelling elsewhere in the library. Keep the spelling consistent.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The dispute paragraph is not neutral. It says the all-廟 note is not a brightness table 'và Lộc Tồn thực ra chỉ đóng ở tám chi', then calls the conflict unadjudicated. 'Thực ra' takes a side against one alternative. The 'tám chi' premise comes from no cited line. It also contradicts the record's own limitation that the star's placement is unverified from these sources ('vị trí sao chưa được kiểm chứng từ nguồn trong bộ hồ sơ này'). Revision: state both readings and their locators (IZ3 L508 / W1_E L180 versus W2 L436 / W2 L442) without the eight-branch argument.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Lộc Tồn thực ra chỉ đóng ở tám chi' is a placement assertion that no cited line supports. The record itself says no cited Chinese witness gives the stem-to-palace table (sections[5].paragraphs[1]; gaps[0]). The claim goes beyond the bundle's evidence. It should be removed, or sourced to a committed placement witness.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public text has no rights, review, approval or release-state statement. The remarks that some Ming notes exist only as AI transcriptions not compared with page images are genuine, specific source limitations, and they are acceptable. Attribution to the Qing and Ming witnesses matches the citations. There is no authentication claim.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph against the retained source lines: W2 L68/L85/L436/L442; IZ3 L130/L476/L508-515; W1_E L138-139/L180-187; W1_C L75/L89-90; W1_K L122/L142-143; W1_G L105-107. The element, dipper and 司爵貴壽 lines match. So do the character list (老成持重心慈耿直有機變多學多能), 看財之奴, 棄祖重拜父母, 空劫火鈴沖照下局巧藝, 陷地減福, the palace and co-star conditions, 雙祿, 祿逢沖破 with the Ming Hóa Kỵ note, and the 敗絕 rescue note. Adverse kin and character readings are preserved at source strength, and there is no rights or review-state text. The record is rejected because the dispute paragraph asserts 'Lộc Tồn thực ra chỉ đóng ở tám chi'. No cited line supports it, it contradicts the record's own limitation that placement is unverified from these sources, and it argues against one side of a dispute the text then calls unadjudicated. Remove that clause and present both brightness readings neutrally. The LOW findings are optional: the Tý/Ngọ parse ambiguity at IZ3 L510, 'chức chủ quản' versus the 安命主 role, and the omitted 文人有聲名.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle loc_ton digest 72b37fb7339d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

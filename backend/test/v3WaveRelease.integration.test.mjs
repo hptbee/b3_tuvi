@@ -156,7 +156,7 @@ const privacy = (text, label) => {
 };
 
 test('committed artifact: every earlier release preserved except the six OD-PP-1 rejections; That Sat / Thien Di 5, the D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), Pha Quan 04a/05/07/12/14, That Sat 19 and every Quan Loc candidate withheld', () => {
-    assert.equal(artifact.candidates.length, 50, '36 candidates, the seven Quan Loc batch-1 candidates (none released) and the seven D-8a Menh cohort-2 records');
+    assert.equal(artifact.candidates.length, 58, '36 candidates, the seven Quan Loc batch-1 candidates (none released) the seven D-8a Menh cohort-2 records and the Tai Bach batches on main');
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
@@ -166,7 +166,7 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 36, '42 less the six OD-PP-1 rejections');
+    assert.equal(V3_COMMITTED_RELEASED.length, 44, '42 less the six OD-PP-1 rejections plus the eight Tai Bach releases on main');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14', 'M3:menh:that_sat:19'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
     for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' || PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);

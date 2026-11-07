@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "duong_phu",
+  "reviewedDigest": "b4c563be697bfccf0a1aa3f3aca556245b11cdf326930bad9e0d0df3892712a4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:01:02Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable paragraph is very close to a verbatim rendering of lines 2-3 (e.g. \"làm cho nhà đất thêm cao đẹp, rộng rãi\"). The entry is a short attributed descriptor list, so this is not reproduction at length, but a lighter paraphrase would be preferable.",
+          "locator": "sections[1].paragraphs[0]; C_DUONG:2-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The arrest/imprisonment reading is restricted exactly to \"gặp Hổ đồng cung\"; the favourable reading is unconditional as in the source; the bare token \"Hổ\" is not silently resolved to a specific star.",
+          "locator": "sections[3].paragraphs[0]; C_DUONG:4-4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable (đường bệ, uy nghi, công danh, nhà đất) and adverse conditional (bắt bớ, tù đày) readings are both kept at source strength.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Ambiguity of \"Hổ\" acknowledged; single short section (mục 3.40) and missing classification/brightness/hóa data stated.",
+          "locator": "sections[3]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked every paragraph against C_DUONG lines 1-4 (Tân Biên mục 3.40). Element Mộc matches line 1; the favourable dignity, career and property readings match lines 2-3 without amplification; the adverse \"bắt bớ, tù đày\" reading is confined to the source condition Hổ đồng cung (line 4), with the unidentified \"Hổ\" token disclosed and not resolved. Nothing invented, no certain prediction, no rights/authentication/review status in public text. Approved with a LOW note on close-to-verbatim wording.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle duong_phu digest b4c563be697b from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

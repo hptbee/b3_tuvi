@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "a763aaa98cec03e7b04bf8ce5607beead472f07b1777e8e901ac044d608f0a93",
-    "aiLedgerSha256": "c92b44ebf156118107a92ccce2d92f8c1f5d3e1b3c0addaf9299cc59091ac68b",
+    "packetSha256": "a9272309d922a3e28d2dd5eef55f89c60a306e5de47fe8779a3cb03b2bc2fb33",
+    "aiLedgerSha256": "17aeb85fce9dcb58b102f32f9870cbf6b01629d7f22e9925150be10c7f666d6e",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "73b44aa3e83d4a0e66047f5bed3698ea3513dba29f02157d77e770ceb60f6fa3"
+    "reportsSha256": "898816055144c20427628b08bbd7352a374ee376505e34d6663dfc4691b79f0f"
   },
   "candidates": [
     {
@@ -996,6 +996,214 @@
     {
       "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6MQ",
       "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg",
+      "publication": "released",
+      "contentDigest": "19441fa07f56ab981e08db8d29d86e1a5d76c1b677fb2bab42d81d9e0b548510",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Tử Vi ở cung Tài Bạch: khi Tử Vi đứng một mình, không có chính tinh khác cùng cung, thì “phong túc thương tương”, tức tiền của dồi dào đầy đủ, kho lẫm rương hòm sung túc."
+        ],
+        "conditionVi": "Tử Vi ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao, điều này chỉ xảy ra ở Tý hoặc Ngọ). Khi Tử Vi đồng cung Thiên Phủ, Thiên Tướng, Thất Sát hoặc Phá Quân, mục Tử Vi có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tử Vi đồng cung Tham Lang, mục Tử Vi không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Ngay sau câu mở đầu, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp bất vượng”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì không vượng; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: mục các sao này có câu bất lợi gắn với chữ “hao” hoặc chữ “kỵ”, hai chữ chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Tử Vi phong túc thương tương” là câu mở đầu mục Tử Vi trong cung Tài Bạch: “phong túc” là dồi dào đầy đủ, “thương tương” là kho thóc và rương hòm, chỉ của cải tích chứa. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa. Các câu tiếp theo trong mục nói về Tử Vi khi đồng cung với chính tinh khác và được luận riêng.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Tử Vi đứng một mình ở Tài Bạch. Khi Tử Vi đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ",
+      "publication": "released",
+      "contentDigest": "487c4b3b13c6c22e4ad6200bb70696d3a424b46ee754c204fbba06f682a66b96",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Cơ ở cung Tài Bạch: khi Thiên Cơ đứng một mình, không có chính tinh khác cùng cung, thì “lao tâm phí lực sinh tài”, tức phải nhọc lòng, tốn sức mới làm ra tiền của."
+        ],
+        "conditionVi": "Thiên Cơ ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Sửu, Tỵ, Ngọ, Mùi hoặc Hợi). Khi Thiên Cơ đồng cung Cự Môn, Thiên Lương hoặc Thái Âm, mục Thiên Cơ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì một đời có thành có bại; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi trong cung Tài Bạch có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn: các mục của những sao này trong cùng phần Tài Bạch có câu bất lợi mà điều kiện (độ sáng của sao, chữ “hao”, chữ “kỵ”) chưa xác định được. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ về cách làm ra tiền của, gồm cả phần nhọc nhằn đi kèm; không phải lời bảo đảm hay lời đoán chắc chắn về thu nhập thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Cơ lao tâm phí lực sinh tài” là câu mở đầu mục Thiên Cơ trong cung Tài Bạch: “lao tâm” là nhọc lòng, “phí lực” là tốn sức, “sinh tài” là làm ra của. Câu nói có làm ra được của nhưng phải bỏ nhiều tâm sức; câu không nói giàu lớn hay nghèo khó. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Cơ đứng một mình ở Tài Bạch. Khi Thiên Cơ đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDox",
+      "publication": "released",
+      "contentDigest": "c0d7c43edca7bf49afe6d1979a240fa081396ba958c87165e28e265cfc5f7713",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Đồng ở cung Tài Bạch: khi Thiên Đồng đứng một mình, không có chính tinh khác cùng cung, thì “bạch thủ sinh tài vãn phát”, tức tay trắng làm ra tiền của, nhưng phát đạt muộn."
+        ],
+        "conditionVi": "Thiên Đồng ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Mão, Thìn, Tỵ, Dậu, Tuất hoặc Hợi). Khi Thiên Đồng đồng cung Cự Môn hoặc Thiên Lương, mục Thiên Đồng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Đồng đồng cung Thái Âm, mục Thiên Đồng không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Đồng, sách ghi “gia tứ sát Không Kiếp hoặc cửu lưu nhân sinh tài thành gia”: trường hợp trong cung Tài Bạch gặp tứ sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) hoặc Địa Không, Địa Kiếp có lời luận riêng của sách, chưa được biên soạn ở đây; vì vậy khi một trong sáu sao này ở cung Tài Bạch, lời luận này không được hiển thị. Lời luận cũng không được hiển thị khi trong cung Tài Bạch có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn: các mục của những sao này trong cùng phần Tài Bạch có câu bất lợi mà điều kiện (độ sáng của sao, chữ “hao”, chữ “kỵ”) chưa xác định được. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, gồm cả ý tự gây dựng và ý phát muộn; không phải lời bảo đảm hay lời đoán chắc chắn về của cải hay thời điểm thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Đồng bạch thủ sinh tài vãn phát” là câu mở đầu mục Thiên Đồng trong cung Tài Bạch: “bạch thủ” là tay trắng, “sinh tài” là làm ra của, “vãn phát” là phát đạt muộn. Câu nói tự gây dựng, không nhờ vốn có sẵn, và thành tựu đến muộn; sách không nói muộn đến tuổi nào. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Đồng đứng một mình ở Tài Bạch. Khi Thiên Đồng đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Đồng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjE",
+      "publication": "released",
+      "contentDigest": "3bebc3dd7f31f00027f27a8eb6cff41011801caa2b6db060a8ab275a8cfe6ba3",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Cự Môn ở cung Tài Bạch: khi Cự Môn đứng một mình, không có chính tinh khác cùng cung, thì “bạch thủ sinh tài thành gia, nghi náo trung thủ, khí cao chi nhân hoạnh phá”, tức tay trắng làm ra của, dựng nên cơ nghiệp, nên cầu tài nơi náo nhiệt, tranh đua; nhưng người khí cao, tự phụ thì bị phá bại bất ngờ."
+        ],
+        "conditionVi": "Cự Môn ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Thìn, Tỵ, Ngọ, Tuất hoặc Hợi). Khi Cự Môn đồng cung Thái Dương, Thiên Cơ hoặc Thiên Đồng, mục Cự Môn có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì hao tán tiền của nhiều đường; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi trong cung Tài Bạch có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn: các mục của những sao này trong cùng phần Tài Bạch có câu bất lợi mà điều kiện (độ sáng của sao, chữ “hao”, chữ “kỵ”) chưa xác định được. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ gồm cả vế cát lợi lẫn vế bất lợi; hai vế được trình bày ngang nhau, không vế nào được làm nhẹ đi. Vế “khí cao chi nhân hoạnh phá” nói về tính cách con người, không phải điều kiện tính được từ lá số, nên lá số không cho biết ai thuộc trường hợp này. Đây không phải lời bảo đảm hay lời đoán chắc chắn về của cải thực tế, và không xóa bỏ các lời luận khác trong lá số.",
+        "sourceExplanationVi": "Câu này là câu mở đầu mục Cự Môn trong cung Tài Bạch. “Bạch thủ sinh tài thành gia” là tay trắng làm ra của và dựng nên cơ nghiệp; “nghi náo trung thủ” là nên cầu tài nơi náo nhiệt, nhiều tranh đua; “khí cao chi nhân hoạnh phá” là người khí cao, tự phụ thì bị phá bại bất ngờ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Cự Môn đứng một mình ở Tài Bạch. Khi Cự Môn đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6Mg",
+      "publication": "released",
+      "contentDigest": "bd339bc44dcfc85506776b2b797cb5bf9afa38fb66d9d9ebcc259a31219229ab",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "cu_mon"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Cơ ở cung Tài Bạch: đồng cung Cự Môn thì “náo trung cầu thủ”, tức cầu tài, kiếm lợi giữa chốn náo nhiệt, nhiều tranh đua."
+        ],
+        "conditionVi": "Thiên Cơ và Cự Môn phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Mão hoặc Dậu). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại”, và cuối mục Cự Môn, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ về cách thức cầu tài, không phải lời khuyên nghề nghiệp, lời bảo đảm hay lời đoán chắc chắn về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Cự Môn đồng, náo trung cầu thủ” nói Thiên Cơ gặp Cự Môn ở cung Tài Bạch thì tiền của đến từ chốn ồn ào, tranh giành; câu không nói giàu hay nghèo. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Cơ. Mục Cự Môn trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI",
+      "publication": "released",
+      "contentDigest": "87e1e5eb10e2d83192b5b64a6ef950149ffe0a901deb4a1d919c315e784847ec",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "thien_co"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Cự Môn ở cung Tài Bạch: đồng cung Thiên Cơ thì “tài khí sinh thân, sở tác bất nhất”, tức tiền của có sinh cho bản thân, nhưng việc làm không chuyên nhất, hay đổi thay."
+        ],
+        "conditionVi": "Cự Môn và Thiên Cơ phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Mão hoặc Dậu). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”, và cuối mục Thiên Cơ, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt được lẫn mặt chưa ổn định của tiền của; các vế được trình bày ngang nhau. Đây không phải lời bảo đảm hay lời đoán chắc chắn về của cải thực tế, và không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Cơ đồng, tài khí sinh thân, sở tác bất nhất” gồm hai vế: “tài khí sinh thân” là tiền của sinh cho bản thân; “sở tác bất nhất” là việc làm không nhất định. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục Thiên Cơ trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDoy",
+      "publication": "released",
+      "contentDigest": "a698f0b3eabf82e376e205785a62e11b8bf19203ce91354024a8ba893ed1a69a",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "cu_mon"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Đồng ở cung Tài Bạch: đồng cung Cự Môn thì “tài khí tiến thoái”, tức tiền của lúc tiến lúc lui, không ổn định."
+        ],
+        "conditionVi": "Thiên Đồng và Cự Môn phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Đồng, sách ghi “gia tứ sát Không Kiếp hoặc cửu lưu nhân sinh tài thành gia”: trường hợp gặp tứ sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) hoặc Địa Không, Địa Kiếp có lời luận riêng của sách, chưa được biên soạn ở đây; cuối mục Cự Môn, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”. Vì vậy khi một trong sáu sao này ở cung Tài Bạch, lời luận này không được hiển thị. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt được lẫn mặt chưa ổn định của tiền của; các vế được trình bày ngang nhau. Đây không phải lời bảo đảm hay lời đoán chắc chắn về của cải thực tế, và không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Cự Môn đồng, tài khí tiến thoái” nói Thiên Đồng gặp Cự Môn ở cung Tài Bạch thì tài khí khi tiến khi lui. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Đồng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM",
+      "publication": "released",
+      "contentDigest": "05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "tai_bach",
+        "cohostStarIds": [
+          "thien_dong"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Cự Môn ở cung Tài Bạch: đồng cung Thiên Đồng thì “bạch thủ thành gia”, tức tay trắng dựng nên gia nghiệp."
+        ],
+        "conditionVi": "Cự Môn và Thiên Đồng phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì hao tán tiền của nhiều đường; khi đó lời luận này không áp dụng. Mục Thiên Đồng, sao đồng cung, cũng có câu riêng cho trường hợp gặp các sao này. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Đồng đồng, bạch thủ thành gia” nói Cự Môn gặp Thiên Đồng ở cung Tài Bạch thì tự tay gây dựng cơ nghiệp. Ngay sau đó sách ghi “cửu lưu nhân cát”, tức người thuộc cửu lưu thì tốt; đây là lời nói về nghề nghiệp, thân phận của người, không phải điều kiện tính được từ lá số, nên không được dùng làm điều kiện của lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục Thiên Đồng trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     }
   ]
 }

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_thuong",
+  "reviewedDigest": "76961f8583292f72b0f9bb502a9f813046ac2f7c1d3cdba2750833332d422170",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:44:02Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"thần hư hao trên trời\" faithfully renders 天傷乃上天虛耗之神 (C2-Q-SHANG-SHI:3), and the 傷使 heading plus 天傷加惡曜仲尼絕糧鄧通亡 is matched in both the Qing (C2-Q-SHANG-ADVERSE:536-537) and Ming (C2-M-SHANG-ADVERSE:24-25, 粮 variant) witnesses. Nothing is copied at length. However, the clause \"An ở Nô Bộc là quy tắc vị trí\" asserts a placement rule that no cited line in this bundle supports; it is a placement fact, not an interpretation, but a revision should either cite the placement source or drop it from the public meaning text.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 加惡曜 condition is kept as stated, no star set is invented, and the temporal 太歲二限 clauses (C2-Q-SHANG-SHI:3-5) are not generalised into a natal reading. The wording \"chưa định nghĩa tập sao hay tạo bộ luật tổ hợp\" is engineering phrasing that a public reader will not follow; a plainer form would be that the source does not name which ác diệu are meant.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The unfavourable polarity of the definition and the 加惡曜 allusion is preserved, and the content correctly refuses to convert the general 吉多為福其禍稍輕 mitigation into a favourable star meaning. Two observations: (a) the allusions Trọng Ni tuyệt lương and Đặng Thông vong are left unexplained, so a reader cannot see the source's strength (destitution, running out of food, dying ruined); a brief neutral gloss would preserve the polarity better than the bare names; (b) the source's severe temporal reading (C2-Q-SHANG-SHI:4, 必主官災，喪亡破敗 under 無吉 plus listed stars in 太歲/二限) is only alluded to as 'các câu hạn chung được lưu làm bối cảnh'. Deferring temporal prose is within scope, but a revision could say plainly that the source also gives a conditional adverse reading for yearly/limit periods that is not developed here, so the adverse reading is not hidden (OD-INTERP-02).",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese is generally accurate. 'registered editorial review' in sections[5].paragraphs[3] is untranslated English inside public Vietnamese text (that sentence must be removed anyway, see provenance). 'tạo bộ luật tổ hợp' is internal jargon.",
+          "locator": "sections[5].paragraphs[3]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The shared 傷使 heading is handled correctly: the clause names 天傷 and is not transferred to Thiên Sứ. The 天殤 spelling in the Qing attribute table (C2-Q-SPELLING:93, 天殤天使屬水) is disclosed as a source-name difference and is not used as an alias or as a basis for an element; the absence of a sourced favourable meaning is acknowledged.",
+          "locator": "sections[4].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "\"Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt.\" self-describes review/release state; once this record is released this statement becomes false/stale in the public text. Remove it.",
+          "locator": "sections[5].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The regression-flagged wording is the sentence \"Đây là lời bất lợi có điều kiện của bản chép, không phải dự báo mất của, bệnh tật hay cái chết của người xem.\" It is a negated disclaimer that explicitly denies a certain prediction about the reader; it is not a certain medical, mortality or financial prediction. On its merits it does not violate the no-certain-prediction rule.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "\"Nguồn chưa xác thực lịch sử và quyền sử dụng vẫn UNRESOLVED.\" states rights status ('quyền sử dụng', 'UNRESOLVED') and source-authentication status in public text, contrary to OD-REL-03/04; authentication disclosure is supplied by the platform's fixed canonical sentence. Remove this paragraph.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "\"Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt.\" states review/approval status in public text, which is internal and forbidden by OD-REL-03/04. Remove this paragraph.",
+          "locator": "sections[5].paragraphs[3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Bản Minh đối chiếu là AI chép ảnh, chưa được xác thực độc lập với ảnh gốc.\" is a genuine, specific limitation of the Ming witness (witnessKind ai_image_transcription) and may be kept, but it overlaps the canonical disclosure; keep it focused on the transcription method rather than on authentication status.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph against the retained source lines: the definition 天傷乃上天虛耗之神 (C2-Q-SHANG-SHI:3), the full Q&A context lines 1-5 including the temporal 太歲二限 clauses, the 傷使 heading and 天傷加惡曜仲尼絕糧鄧通亡 in both Qing (536-537) and Ming (24-25) witnesses, and the 天殤天使屬水 spelling line (C2-Q-SPELLING:93). The overview, unfavourable and disputes sections are faithful: the definition is rendered correctly, the 加惡曜 condition is kept without inventing a star set, the clause is not transferred to Thiên Sứ, the 天殤 spelling is not aliased, and the general mitigation is not turned into a favourable meaning. Minor observations: the Nô Bộc placement statement is uncited, the historical allusions are unexplained, and the source's severe temporal adverse reading could be named as deferred rather than only alluded to. The regression-flagged sentence ('không phải dự báo mất của, bệnh tật hay cái chết của người xem') is a negated disclaimer, not a certain prediction. The record is rejected because limitations paragraphs 3 and 4 state rights/authentication status ('quyền sử dụng vẫn UNRESOLVED') and review/release state ('registered editorial review', 'không phải quyết định duyệt') in public text, contrary to OD-REL-03/04, and the latter becomes false once released. A source-faithful revision should delete those two paragraphs, keep the specific Ming transcription limitation, and optionally gloss the allusions and cite or drop the placement clause.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_thuong digest 76961f858329 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

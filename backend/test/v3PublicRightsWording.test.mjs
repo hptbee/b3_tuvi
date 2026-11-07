@@ -9,6 +9,7 @@ import {v3AiReleaseEvaluator,RIGHTS_WORDING_SERVED} from '../src/knowledge/v3Rel
 import {PUBLIC_RIGHTS_WORDING,rightsWordingIn,servedTexts,recordOf,tokenOf,QUAN_LOC_BATCH1_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const artifact=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
@@ -22,7 +23,7 @@ test('the rights pattern flags Vietnamese and English rights wording and nothing
 
 test('every released V3 record serves no rights wording and carries the canonical provenance note',()=>{
  const released=artifact.candidates.filter(c=>c.publication==='released');
- assert.equal(released.length,29);
+ assert.deepEqual(released.map(c=>c.candidateId).sort(),[...V3_COMMITTED_RELEASED].sort());
  for(const c of released){
   for(const s of strings(c.publicContent))assert.ok(!PUBLIC_RIGHTS_WORDING.test(s),`${c.candidateId}: ${s.slice(0,60)}`);
   assert.deepEqual(c.provenance,{sourceAuthentication:'unverified',noteVi:PROVENANCE_NOTE_VI},c.candidateId);

@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_y",
+  "reviewedDigest": "9e0efc4f223e9f7dd76f709c612a679b66a05077bb292a05100b5cd25ff696f5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:01:02Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source line reads \"Sạch sẽ, cẩn thận, cứu giải bệnh tật.\" The public text renders \"Sạch sẽ\" as \"thanh sạch\" (\"chủ thanh sạch, cẩn thận...\"). \"Thanh sạch\" commonly connotes moral purity/integrity (trong sạch, thanh liêm), a shift beyond the source's plain cleanliness; it also contradicts the record's own theme label \"Sạch sẽ\". A source-faithful revision should say \"sạch sẽ\" (or an equivalent plain-cleanliness paraphrase) and keep the theme label and prose consistent.",
+          "locator": "sections[1].paragraphs[0]; YK1-T1-Y:2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The meaning line carries no palace or co-star condition, and none is invented; the placement fact (Thiên Y with Thiên Riêu, YK1-P-Y:22) is not turned into an interpretive condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three readings remain favourable; \"cứu giải bệnh tật\" is not amplified into a cure claim.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Prose/label inconsistency (\"thanh sạch\" vs theme label \"Sạch sẽ\") should be resolved together with the fidelity fix.",
+          "locator": "sections[1].paragraphs[0]; facts.themes[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single short line (mục 3.49) acknowledged.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Non-diagnostic, non-treatment disclaimer present for the illness-relief theme.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked every paragraph against YK1-T1-Y lines 1-2 (Tân Biên mục 3.49) and confirmed the placement citation YK1-P-Y:17-22 is not used as an interpretive condition. Element Thủy, carefulness and illness-relief match the source with polarity preserved and a non-diagnostic disclaimer; no invented conditions and no rights/authentication/review status in public text. However, the favourable paragraph renders the source's \"Sạch sẽ\" as \"thanh sạch\", which shifts plain cleanliness toward moral purity and contradicts the theme label \"Sạch sẽ\"; in a one-line record this is a material fidelity drift. Rejected; revise to \"sạch sẽ\" and keep label and prose consistent.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_y digest 9e0efc4f223e from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

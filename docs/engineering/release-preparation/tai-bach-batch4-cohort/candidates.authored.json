@@ -1,0 +1,861 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "tai-bach-batch4-cohort",
+ "about": "Private draft editorial preparation for four READY Tài Bạch Cự Môn pair units (J2:636, 640, 647); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json",
+  "sha256": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf"
+ },
+ "sources": [
+  {
+   "id": "J2-636",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 636,
+   "endLine": 636,
+   "sha256": "a41e2c92935aff69625f57ffde88fa0224f0c7414e8f85502bcb5b673a138dd1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機勞心費力生財，巨門同鬧中求取，天梁同機關巧計生外財，太陰同陷宮成敗，加羊陀火鈴空劫一生有成有敗。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-640",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 640,
+   "endLine": 640,
+   "sha256": "e2676e81747847f8436be4c118127a2cbeae575f937e34c1e039a2280f059a1e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天同白手生財晚發，巨門同財氣進退，天梁同財大旺，加四殺空劫或九流人生財成家。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-647",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 647,
+   "endLine": 647,
+   "sha256": "d8bfc0f3dcb7febdc684fca6a131706229193469b96cb5a76b4c12087aa36044",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "太陽同入廟守見成家計，天機同財氣生身，所作不一，天同同白手成家，九流人吉，加羊陀火鈴空劫破財多端。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-653",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 653,
+   "endLine": 653,
+   "sha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-654",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 654,
+   "endLine": 654,
+   "sha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-655",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 655,
+   "endLine": 655,
+   "sha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-656",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 656,
+   "endLine": 656,
+   "sha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json",
+   "sha256": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_co:tai_bach:2",
+   "editorialVersion": "tai-bach-batch4-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Cơ ở cung Tài Bạch: đồng cung Cự Môn thì “náo trung cầu thủ”, tức cầu tài, kiếm lợi giữa chốn náo nhiệt, nhiều tranh đua."
+    ],
+    "conditionVi": "Thiên Cơ và Cự Môn phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Mão hoặc Dậu). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại”, và cuối mục Cự Môn, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ về cách thức cầu tài, không phải lời khuyên nghề nghiệp, lời bảo đảm hay lời đoán chắc chắn về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Cự Môn đồng, náo trung cầu thủ” nói Thiên Cơ gặp Cự Môn ở cung Tài Bạch thì tiền của đến từ chốn ồn ào, tranh giành; câu không nói giàu hay nghèo. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Cơ. Mục Cự Môn trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Cơ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_co",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [
+     "cu_mon"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "91a9b960ea16e82c0a5042ca8a8db16d93e0cba1ef7c71109cd921b49e6cef63",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "56a664d33fa112d991c1a0f35ad2a374ba4447b3ce9494d386f6f1f37989dd33",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "95415471c7ba756992d93a6e23c33315ad1c0a221509ec2f6844287fbc53f136",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "87e517fc6476c9d182753c533af848235e7a37536e5bfb02976179b5f919f2cd",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "95f61b855945074e057fd0d2083bbc6c04420b3e8e1c86bb0ffeadc40d2385c9",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "e936cf8c48a84c66d2d7e97b736c6f0fc94f86277e807866eaf0febc91f41e6e",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "347b6b9a7502d2b5a11ea70d69839d0c0a687898c2a4ce55b360bfedad54cd89",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:cu_mon:tai_bach:2",
+   "editorialVersion": "tai-bach-batch4-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Cự Môn ở cung Tài Bạch: đồng cung Thiên Cơ thì “tài khí sinh thân, sở tác bất nhất”, tức tiền của có sinh cho bản thân, nhưng việc làm không chuyên nhất, hay đổi thay."
+    ],
+    "conditionVi": "Cự Môn và Thiên Cơ phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Mão hoặc Dậu). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”, và cuối mục Thiên Cơ, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp nhất sinh hữu thành hữu bại”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lời luận này không áp dụng. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt được lẫn mặt chưa ổn định của tiền của; các vế được trình bày ngang nhau. Đây không phải lời bảo đảm hay lời đoán chắc chắn về của cải thực tế, và không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Cơ đồng, tài khí sinh thân, sở tác bất nhất” gồm hai vế: “tài khí sinh thân” là tiền của sinh cho bản thân; “sở tác bất nhất” là việc làm không nhất định. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục Thiên Cơ trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "cu_mon",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [
+     "thien_co"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "c35b548c255dc2724e9adfd6486fe631e5053cb3843f0a3497b5dd222985ac87",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "ef43c872ee7f51c35392d01c06a4ee671e8e0c4739f6718e553d89e30c2415e6",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "21229cca84b84ae423ef53872e814da323363bd47d47d685ada12ddb5c441043",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "9191ad721056dd61358b513ae64284f1d188bf4e9c3df88480b2d9e006cd10c6",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "e8b1afbcc5536d1863ee287e38278f9619c0951c85e94133885470764cec8dac",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "9c4f0020fbf5c5169e7417896cb447502aa94bb8a627ab043a2cac9a1c54991a",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6907c5f84fa0883c1870c38745d1f17c3b9b82e0b9b2fc4562d02185bad969d8",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_dong:tai_bach:2",
+   "editorialVersion": "tai-bach-batch4-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Đồng ở cung Tài Bạch: đồng cung Cự Môn thì “tài khí tiến thoái”, tức tiền của lúc tiến lúc lui, không ổn định."
+    ],
+    "conditionVi": "Thiên Đồng và Cự Môn phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Đồng, sách ghi “gia tứ sát Không Kiếp hoặc cửu lưu nhân sinh tài thành gia”: trường hợp gặp tứ sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) hoặc Địa Không, Địa Kiếp có lời luận riêng của sách, chưa được biên soạn ở đây; cuối mục Cự Môn, sao đồng cung, cũng ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”. Vì vậy khi một trong sáu sao này ở cung Tài Bạch, lời luận này không được hiển thị. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt được lẫn mặt chưa ổn định của tiền của; các vế được trình bày ngang nhau. Đây không phải lời bảo đảm hay lời đoán chắc chắn về của cải thực tế, và không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Cự Môn đồng, tài khí tiến thoái” nói Thiên Đồng gặp Cự Môn ở cung Tài Bạch thì tài khí khi tiến khi lui. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Thiên Đồng. Mục Cự Môn trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Thiên Đồng.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_dong",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [
+     "cu_mon"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "7df66d14cfe02a97a5cba5b897d0ae2cb722edb5894f3618e1d4e300999514a9",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "2baa35375c489cc58860629d9be0031a4958644c044c6315d9a81ba0ef4a04ba",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "afd5fd5d2ec4ddefc2ce91e33af618b54e693d0233585df141855b5589e275e9",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "9191ad721056dd61358b513ae64284f1d188bf4e9c3df88480b2d9e006cd10c6",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "da64c4ea1ba96b57523dd83f8d0a0a696f8163f5ec3320e0df81d2a2d07622b5",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "7ff61214b52b61842dd87c545e16d971d7ed79f5d4286fccb1af27c0e9d61a6b",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "7d5d4d2272a123fe166674444bdd1ce90aaf2d85cb4dfc660aefaa14932a2697",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:cu_mon:tai_bach:3",
+   "editorialVersion": "tai-bach-batch4-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Cự Môn ở cung Tài Bạch: đồng cung Thiên Đồng thì “bạch thủ thành gia”, tức tay trắng dựng nên gia nghiệp."
+    ],
+    "conditionVi": "Cự Môn và Thiên Đồng phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về tiền của; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp phá tài đa đoan”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì hao tán tiền của nhiều đường; khi đó lời luận này không áp dụng. Mục Thiên Đồng, sao đồng cung, cũng có câu riêng cho trường hợp gặp các sao này. Lời luận cũng không được hiển thị trong các trường hợp sau, vì điều kiện của câu bất lợi trong cùng phần Tài Bạch chưa xác định được: (1) Văn Xương ở cung Tài Bạch: mục Văn Xương có câu bất lợi khi sao này ở thế hãm, mà độ sáng của sao chưa có bảng được chấp nhận để xác định Văn Xương có hãm hay không; (2) Văn Khúc ở cung Tài Bạch: câu bất lợi của mục Văn Khúc gắn với chữ “gia kỵ”; Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: câu bất lợi của các mục này gắn với chữ “hao kỵ”; các chữ này chưa xác định được nghĩa cụ thể. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm về của cải thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Đồng đồng, bạch thủ thành gia” nói Cự Môn gặp Thiên Đồng ở cung Tài Bạch thì tự tay gây dựng cơ nghiệp. Ngay sau đó sách ghi “cửu lưu nhân cát”, tức người thuộc cửu lưu thì tốt; đây là lời nói về nghề nghiệp, thân phận của người, không phải điều kiện tính được từ lá số, nên không được dùng làm điều kiện của lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này thuộc mục Cự Môn. Mục Thiên Đồng trong cung Tài Bạch cũng có câu riêng về cặp sao này; mỗi câu được trình bày theo sao được chọn và không được gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tài Bạch, dòng Cự Môn.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "cu_mon",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [
+     "thien_dong"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "7d78795b7776e9ebdbc4a77b2077630bed7df80bc8317bd974cc9326c1c90dc9",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "74373c3b81550a17d4f3996d9075d6723aa57217226915be782baca68b9cbdbb",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "5c6badd6351f6adb0eb6a38cc21a496468e440ae93d4d365bf7a9bb92ab9d5a8",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "8cef8172cfc46a8ec6e086d084be14e5356f469e75f6d8b5417b6536484a952e",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "4d2e0e19daae44b46d4b8fd791e993ae6a1851d7e5879f2e3c27290ba615469b",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "050fb1fbe3c2c7851b5dba631dc0ed3bbc4428357e57caf3f6bc7328559995fc",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6907c5f84fa0883c1870c38745d1f17c3b9b82e0b9b2fc4562d02185bad969d8",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-636",
+      "J2-640",
+      "J2-647",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

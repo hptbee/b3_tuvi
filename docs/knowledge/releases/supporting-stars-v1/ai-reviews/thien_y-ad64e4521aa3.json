@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_y",
+  "reviewedDigest": "ad64e4521aa393c051e22995140b7c79b4e6d1d0c5114e7cda1519f84884bb00",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:41Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Tân Biên ghi tính cẩn thận, sạch sẽ' adds 'tính' (character), slightly framing the bare source list 'Sạch sẽ, cẩn thận, cứu giải bệnh tật' (line 2) as personality; a reasonable reading but not stated by the source. Element Thủy (line 1) and 'cứu giải bệnh tật' are supported.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source meaning lines carry no palace or co-star condition; the content says so and invents none.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All three source items are favourable and kept as such without amplification; unfavourable section correctly states none given.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text self-describes a private, unreviewed state: 'Đây là biên soạn riêng tư từ nguồn được ghi nhận; xác thực, quyền sử dụng và review editorial chưa hoàn tất.' 'biên soạn riêng tư' and 'review editorial chưa hoàn tất' are false/stale once the record is released.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân' exposes internal permission/execution state. Keep the non-diagnosis note (important here because 'cứu giải bệnh tật' concerns health) and state plainly that this is general knowledge, not a personal prediction.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal rights and review status (OD-REL-03/04): 'xác thực, quyền sử dụng và review editorial chưa hoàn tất.' Rights/review status must never appear publicly; authentication is covered by the platform's canonical disclosure. Revision: delete sections[4].paragraphs[0].",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against Tân Biên YK1-T1-Y:1-2 (§3.49); the placement lines YK1-P-Y:17-22 are cited only for an excluded scope and not used in public text. Element Thủy and the favourable readings sạch sẽ, cẩn thận, cứu giải bệnh tật are faithful, unconditioned as in the source and not amplified, with a non-diagnosis disclaimer. Rejected because the limitations section publicly describes the record as a private compilation with rights and editorial review incomplete, which is prohibited internal status and false once released, and because 'Chưa cho phép thực thi diễn giải' exposes internal permission state. A revision should delete the first limitations paragraph and rephrase the second as a plain non-prediction/non-diagnosis note.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_y digest ad64e4521aa3 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

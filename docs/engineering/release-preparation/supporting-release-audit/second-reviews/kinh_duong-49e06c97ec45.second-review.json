@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kinh_duong",
+  "reviewedDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T04:03:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The rendering 'một đời chuốc nhiều hình họa, tức tai họa hình ngục' narrows the source's 'nhiều hình họa' (punishment calamities, which can mean legal punishment or bodily harm) to prison/legal punishment. The strength is not reduced, but the gloss 'tức tai họa hình ngục' goes beyond the source. Better: 'tai họa hình thương, hình ngục'.",
+          "locator": "sections[3].paragraphs[1]; W2:453-453"
+        },
+        {
+          "severity": "LOW",
+          "text": "The note on the Tí/Ngọ/Mão/Dậu verse also carries the formation name Mã đầu đới kiếm for Ngọ. The public text leaves it out. That is acceptable because formations are out of scope, and the Ngọ-worst ordering and the 'nhiều cát tinh thì không luận' note are kept.",
+          "locator": "sections[2].paragraphs[0]; IZ3:471-471; W1_E:132-132"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Liêm Trinh / Hỏa / Cự Môn / Kỵ clause is rendered disjunctively ('Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ đồng cung ở đất hãm'). The source gives a bare list. Reading 'any one of' is the natural one, but unlike the Tật Ách and Tứ sát clauses the text does not flag that the list is open. The hãm (đất hãm) and same-palace (đồng cung) conditions are kept.",
+          "locator": "sections[3].paragraphs[1]; W2:453-453"
+        },
+        {
+          "severity": "LOW",
+          "text": "In WS1X the character traits (thô bạo, cô độc, coi người thân như người dưng) are stated for Kình Dương guarding Thân/Mệnh. The public text says 'người có sao này' without naming Thân/Mệnh. For a general star reading this is acceptable, since Mệnh is implied.",
+          "locator": "sections[2].paragraphs[0]; WS1X:32-32"
+        },
+        {
+          "severity": "INFO",
+          "text": "The other conditions are kept exactly. These are: Mão/Dậu as hãm for the harm and one-eye clause; Tí/Ngọ/Mão/Dậu with the Ngọ > Mão > Tí/Dậu ordering; Miếu with the cát-tinh note (Ming 'phương' versus Qing 'vạn'); women-only Miếu versus hãm; Hỏa/Kỵ/Kiếp/Không xung phá; and the Ming Tử Vi-at-Ngọ note. The ambiguity on the Tật Ách pair and on the four malefics is stated openly.",
+          "locator": "sections[2]-sections[5]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Each adverse source clause was compared with its Vietnamese rendering, and none is softened. W2 L453: phá tướng; at Mão/Dậu gây họa, dấy tai ương, thương tàn, mang tật, hỏng một mắt; with Liêm/Hỏa/Cự/Kỵ in hãm: bệnh kín, thương tàn mặt/tay chân, không được chết yên lành, nhiều hình họa, otherwise tăng đạo. The W2 L453 Lục Giáp/Lục Mậu clause is rendered as cô đơn, không giữ tổ nghiệp, sống dưới hai họ, sống bằng nghề khéo tay. The women-only clause is rendered as Miếu quyền quý; hãm hại chồng, khắc con, cô độc, hình khắc, phá tướng, dâm đãng, at full strength. WS1X L32: thô bạo, cô độc, coi thân như sơ, lấy oán báo ân; hình khắc rất nặng; Lục Giáp/Lục Canh tất có hung họa, phú quý không lâu, không được chết yên lành, cửu lưu/công nghệ thì vất vả; tàn tật, rời tổ, hình khắc lục thân; the women's thượng cách/hạ cách. W2 L460-461 women verse: tất tầm thường; with hung sát in tam phương, nếu không yểu cũng lênh đênh sóng gió. No condition was dropped.",
+          "locator": "W2:453-453; WS1X:32-32; W2:460-461"
+        },
+        {
+          "severity": "LOW",
+          "text": "The excluded men's and period verses are disclosed as existing and not presented, with a mixed good/bad summary. In that summary, 'bệnh nặng' slightly understates the period verse in which one illness leads to death. The list does not claim to be exhaustive, and 'yểu tuyệt' is present, so the summary is acceptable as a disclosure.",
+          "locator": "sections[5].paragraphs[5]; W2:459-459; W2:464-464"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Three renderings go slightly past the source: 'người dưng' for treating kin as distant, 'tốt nhất' for 'giai' set against 'thứ đến', and 'lợi' for the WS1X 'không kỵ' on tứ mộ natives. 'Lợi' is supported by the W2 wording 'hỉ'. All three are acceptable. Classical terms are kept: hóa khí, Miếu, hãm, tứ mộ, lục thân, bất thiện chung, thượng cách/hạ cách.",
+          "locator": "sections[1]-sections[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations say 'Có một mệnh đề gắn với can năm sinh' was not presented. IZ3 L472 (Kình meeting Lực Sĩ, the 'Lý Quảng nan phong' stem-branch condition, 'thêm sát thì hung') is also a stem-tied excluded clause and is not mentioned. It is formation-like and out of scope, but 'một' could be read as exhaustive.",
+          "locator": "sections[5].paragraphs[1]; IZ3:472-472"
+        },
+        {
+          "severity": "INFO",
+          "text": "The four disputes are stated neutrally and match their witnesses: element (Kim versus Hỏa Kim), class label (phù tinh versus trợ tinh), Kình+Hỏa (uy quyền versus hạ cách), and the Qing and Ming brightness tables. The Ming table is transcribed correctly (Miếu Thìn Tuất Sửu Mùi; Vượng Tí Thân Dậu Hợi; hãm Mão Tị Ngọ). The text also notes that the Tí/Ngọ/Mão/Dậu verse appears in the Ming witness too. The Ming-versus-Qing difference over the 'nhân' character in the Kình+Hỏa note is also correct.",
+          "locator": "sections[4].paragraphs[0]; W1_E:126-126; IZ3:469-469; W1_E:128-128"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The health, longevity and death readings (mù lòa, yểu chiết, không được chết yên lành) are each attributed to the source. The text repeatedly marks them as the classical view, not a diagnosis or prediction. No release or review status is stated.",
+          "locator": "sections[2]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness attributions were checked and are correct. 'Bản đời Minh … bản chép do AI đọc' is used for the W1 witnesses (Ming, AI transcription) only. 'Một bản chép khác' and 'một bản chép ghi phương bắc' refer to WS1X. 'Bản đời Thanh' refers to IZ3 and W2. The public text contains no Han/CJK characters (checked programmatically) and no sentence is left dangling after a removed quotation. There is no rights, review or approval status, no authentication claim, and no image-collation status.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "The current digest was reviewed against every retained citation line. Each paragraph of the six public sections was compared with W2 L88, L453, L454-455 and L456-465, WS1X L32 and L36, IZ3 L467-479, L252, L370 and L539, the W1 Ming lines (E126-144, D18, D23, K145, C48, G80, H27) and IZ1F L17. Particular care went to the adverse clauses. These are W2 L453, including its Liêm/Hỏa/Cự/Kỵ hãm clause, its Lục Giáp/Lục Mậu clause and its women-only clause; WS1X L32 (Lục Giáp/Lục Canh, tàn tật/hình khắc lục thân, the women's hạ cách); and the W2 L460-461 women's verse. All are rendered at source strength and polarity with their conditions kept. The men's and period verses are disclosed as existing and not presented. The disputes (element, class label, Kình+Hỏa, Qing versus Ming brightness) and the variant attributions (Ming phương versus Qing vạn; Ming without 'nhân') match the witnesses. The public text contains no Han characters and states no rights, review or authentication status. Only LOW/INFO observations remain: the disjunctive reading of the Liêm clause, the 'hình ngục' gloss, 'bệnh nặng' in the excluded-verse summary, and the unmentioned IZ3 L472 stem clause. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kinh_duong digest 49e06c97ec45 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_thuong",
+  "reviewedDigest": "3a7b69134fce69c2aa77116e728c52912e3d88be4a06ceadcc1e4ee9d503644c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:10:07Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations paraphrase of the general 限 clause drops 不問得地否 (regardless of whether the star is well placed). Not a misstatement, since that clause is explicitly not developed here, but a fuller paraphrase should keep it.",
+          "locator": "sections[5].paragraphs[0] vs C2-Q-SHANG-SHI:3-4"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse sentence is kept bound to 天傷加惡曜 (C2-Q-SHANG-ADVERSE:537, C2-M-SHANG-ADVERSE:25); no list of 惡曜 is invented; the 傷使 heading is not transferred to Thiên Sứ.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The general 限 clause reads 其年必主官災，喪亡破敗; the paraphrase renders it as \"thì năm ấy chủ quan tai, tang vong, phá bại\", dropping 必 (certainly). This is defensible under the no-certain-mortality-prediction policy and the clause is explicitly not developed, but a revision could say the source states it emphatically.",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The allusions Trọng Ni tuyệt lương / Đặng Thông vong are named but their adverse content (running out of food, poverty and death) is not glossed for the reader; polarity is still stated as bất lợi.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "上天虛耗之神 rendered \"thần hư hao trên trời\" is accurate; 夫子在陳也絕糧 gloss \"Phu tử ở nước Trần cũng hết lương\" is accurate.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "天殤 vs 天傷 spelling (C2-Q-SPELLING:93) and the shared 傷使 heading are shown neutrally; element 水 from that disputed line is correctly not adopted.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Editorial-method / process wording remains in public text: \"Không tự lấy lời giảm họa ở đoạn luận hạn chung để gán thành khả năng cứu giải của sao\" and \"Lời luận hạn này được ghi nhận nhưng chưa triển khai ở đây\". The substance (no favourable reading attributable to the star; the 限 clause is not applied) is true, but it should be phrased as a reader-facing source scope statement, not as the authors' working state.",
+          "locator": "sections[1].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text self-describes the witness/authentication status: \"Bản Minh dùng để đối chiếu là bản chép lại từ ảnh bằng AI, chưa được so lại độc lập với ảnh gốc\". Source-authentication status is not to be written by authors; the platform appends the fixed canonical disclosure once, so this duplicates and expands it with internal process detail (AI image transcription, not independently re-checked). The specific textual variant (the Ming copy writes 粮 for 糧) is a genuine source limitation and may stay. Revision: delete the AI-transcription / not-re-checked clause and keep only \"bản Minh ghi chữ 粮 thay cho 糧\".",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current public text against C2-Q-SHANG-SHI:1-5 (Qing Toàn Thư Q&A), C2-Q-SHANG-ADVERSE:536-537, C2-M-SHANG-ADVERSE:24-25 (Ming copy) and C2-Q-SPELLING:93. The definition 天傷乃上天虛耗之神, the conditional adverse clause 天傷加惡曜仲尼絕糧鄧通亡 bound to 惡曜, the non-transfer to Thiên Sứ, and the 天殤 spelling dispute are all faithful and conditions are not widened. The record is rejected because the last limitations paragraph writes the source-authentication/witness status into public text (\"bản chép lại từ ảnh bằng AI, chưa được so lại độc lập với ảnh gốc\"), which the platform's canonical disclosure already covers and authors must not write. Smaller observations: residual process wording (\"chưa triển khai ở đây\", \"Không tự lấy ... để gán\"), the dropped 必 and 不問得地否 in the 限 paraphrase, and unglossed allusions.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_thuong digest 3a7b69134fce from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

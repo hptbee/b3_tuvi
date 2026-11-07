@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tru",
+  "reviewedDigest": "947aa6d548048f06bf0d9b0ef9798e291bdf58c9e72db5f8770e779224d05c50",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:06Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Thổ, \"hay ăn uống, thích rượu thịt\", \"gia tăng tài lộc\" match THIEN_TRU:1-2.",
+          "locator": "THIEN_TRU:1-2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights/authentication status: \"Chưa đối chiếu nguồn độc lập, xác thực bản in hoặc tình trạng quyền.\" Revision: delete every statement of rights, review/approval or release state from public text, and drop author-written source-authentication wording (the platform appends the single canonical disclosure). Keep only genuine, specific source limitations.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed every public paragraph and facts entry of thien_tru (digest 947aa6d54804) against the retained cited lines (THIEN_TRU:1-2; lfSha256Matches true for all). Element, themes and conditions were checked line by line for fidelity, condition retention and polarity strength. Failing dimensions: provenance_and_rights_constraints. Decision rejected because limitations text states rights/authentication status (\"tình trạng quyền\").",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_tru digest 947aa6d54804 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -18,6 +18,8 @@ import {REF001, committed} from './helpers/m6Fixtures.mjs';
 import {loadUnifiedEvidenceSource, prepareUnifiedChart, evaluateUnifiedEvidence, projectUnifiedEvidence, validateUnifiedEvidence, UNIFIED_VERSION, UNIFIED_LIMITS}
     from '../private/unifiedEvidence/index.js';
 
+// Nine UNRESOLVED remaining-Mệnh LIVE_PEER successors add bound edges only;
+// remainingMenhGuards.test.mjs independently pins this nine-relation source delta.
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 const ORDER = ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'];
 const SECOND = {year: 1984, month: 6, day: 15, hour: 6, gender: -1}; // gender is +1 / -1 in the engine input contract
@@ -64,7 +66,7 @@ test('M3 Rule E stats literal and unified M3 claims equal a direct cross-wave ev
     const chart = castLocalChart(REF001).normalizedChart;
     const v3 = prepareV3Chart(chart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(REF001.hour)});
     const direct = evaluateP2CrossWave([wave1.registry, wave2.registry], v3.handle, {expectedRevision: inspectV3Chart(v3.handle).contextId});
-    assert.deepEqual(direct.plan.stats, {units: 640, relations: 608, components: 339, largestComponent: 52, crossRegistryEdges: 0, missingPeers: 141, multiRegistryUnits: 0});
+    assert.deepEqual(direct.plan.stats, {units: 640, relations: 617, components: 333, largestComponent: 59, crossRegistryEdges: 0, missingPeers: 141, multiRegistryUnits: 0});
     assert.deepEqual(A.layers.m3.stats, direct.plan.stats);
     for (const [id, u] of Object.entries(direct.units)) {
         const c = claim(`M3:unit:${id}`);
@@ -247,7 +249,7 @@ test('not-integrated disclosure is fixed, sorted and carries the measured counts
     for (const code of ['M5_STAR_UNIT_PEERS_NOT_INTEGRATED', 'M5_P3_FORMATION_ALIAS_UNVERIFIED', 'M5_ANCHOR_SEMANTICS_DIFFER_FROM_P3', 'M6_P3_FORMATIONS_NO_M5_MAPPING', 'CROSS_LAYER_RELATIONS_NONE_TRUSTED'])
         assert.ok(count(code), code);
     assert.ok(!count('UNIFIED_CORPUS_MISMATCH'), 'corpora match on REF001');
-    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 608, 467, 141], ['M5', 1, 1, 0]]);
+    assert.deepEqual(A.crossLayer.peerContexts.map(p => [p.layer, p.relations, p.bound, p.unresolvedMissingPeer]), [['M3', 617, 476, 141], ['M5', 1, 1, 0]]);
 });
 
 test('provenance binds every claim to the chart revision and the layer source revision; no per-preparation UUIDs', () => {

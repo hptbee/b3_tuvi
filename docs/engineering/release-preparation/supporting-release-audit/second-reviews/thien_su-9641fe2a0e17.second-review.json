@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_su",
+  "reviewedDigest": "9641fe2a0e17ff19de55dde2449cd946aaf71d3a419a0ffc33039b96e3adff28",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:11:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source question 太歲二限逢之不問得地否 (applies regardless of đắc địa) is not rendered; the omission does not widen or narrow any reading.",
+          "locator": "C2-Q-SHANG-SHI:3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked: readings are confined to Thái Tuế / đại, tiểu hạn meeting Thiên Thương, Thiên Sứ; 吉多 lightens; 無吉 plus Cự Môn, Kình Dương, Đà La, Hỏa, Linh, Kỵ, Thiên Cơ brings 官災喪亡破敗. The 大耗/天傷/Khổng Tử line is correctly kept with Thiên Thương and not transferred to Thiên Sứ.",
+          "locator": "C2-Q-SHANG-SHI:4-5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "必主官災，喪亡破敗 rendered as \"ắt chủ quan tai, tang vong, phá bại\"; 人共忌 and 石崇破家亡 kept; favourable lightening kept as only a mitigation, not inflated into a positive star meaning.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph on 喪亡 ends with a statement that it is a classical temporal reading, not a certain prediction for a chart.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked each paragraph against C2-Q-SHANG-SHI lines 3-5. The definition 天使乃上天傳使之神 and its pairing with 天傷虛耗之神 are accurate; the text correctly says the cited passage gives no separate favourable meaning and only a mitigation when 吉多; the adverse limit reading keeps the Thái Tuế / two-limit context, the 無吉 condition, the full list of co-stars and the severe outcome (官災, 喪亡, 破敗) and the 石崇 allusion; the 天傷/孔子 line is not reassigned to Thiên Sứ; no placement or name-derived meaning is invented. No rights, review or release status wording appears. Only a LOW omission of 不問得地否. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_su digest 9641fe2a0e17 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thanh_long",
+  "reviewedDigest": "bfdc6eccdd83302985965a466ca56654314dc846ca119dded772618e5acbb94e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:26:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mộc and 主喜氣 match Q-thanh_long:102 (青龍屬木主喜氣); the Thủy variant matches MING-AI-THANH-LONG:155 (青龍屬水主喜氣). Ring placement matches LR1-BAC:9-12.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable 喜氣 kept at source strength and explicitly not turned into a personal conclusion; the hung section correctly states the line gives no adverse meaning without implying the star is purely favourable. No gender or period verses in the retained lines.",
+          "locator": "sections[1..2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'phán quyết chọn dị bản' is editorial-process jargon rather than natural reader-facing Vietnamese.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Limitation 1 says the content relies only on one short table line, while the disputes section also uses the Ming AI line; minor internal inconsistency in scope wording.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states the image-verification status of a witness: 'So sánh hành Thủy chỉ dựa vào bản chép AI một lượt, không phải kiểm chứng trên ảnh hay phán quyết chọn dị bản.' Stating that the witness was not checked against the image ('không phải kiểm chứng trên ảnh') is verification/authentication status, which project rules reserve for the single platform disclosure and forbid in authored public text. A source-faithful revision should keep only what the witness is (e.g. 'bản do AI chép một lượt từ ảnh, được cho là theo bản đời Minh', already said in sections[4]) and that the element remains disputed, and delete the verification and adjudication-process clause.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph against Q-thanh_long:102, the Ming AI transcription line 155 and Tân Biên 8.4. Meaning (主喜氣), element Mộc, the Thủy variant and ring placement are all faithfully reported, the dispute is shown neutrally and the facts block marks the element disputed. However, the third limitation sentence states that the Ming comparison is not a verification on the image ('không phải kiểm chứng trên ảnh'), which is witness image-verification status that must not appear in public text, and it uses process jargon ('phán quyết chọn dị bản'). Rejected on provenance_and_rights_constraints; removing that clause (keeping the witness description and the disputed status) would resolve it.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thanh_long digest bfdc6eccdd83 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

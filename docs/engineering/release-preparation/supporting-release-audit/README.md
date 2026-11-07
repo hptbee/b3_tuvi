@@ -1,49 +1,48 @@
-# Canonical supporting-star release audit
+# Canonical supporting-star release audit and editorial release
 
-Baseline: `3e543071340d287dc005212f98cf69e80dded7ee` (latest main fetched for this work). The [live matrix](matrix.generated.json) covers **79 catalog supporting identities, 36 canonical knowledge records, 0 RELEASED / 36 WITHHELD**. It includes exact sourceRevision, editorialVersion, contentDigest, retained source locators/hashes, regression, decision history, public state, blockers and reproducible current-digest bundle commands for every canonical record. General major stars and V3 are separate libraries.
+Baseline: `origin/main` `2d34343d`. The [live matrix](matrix.generated.json) covers **79 catalog supporting identities and 45 canonical knowledge records**. Outcome of this change: **37 RELEASED, 8 WITHHELD** (two rejected for missing source text, six `SOURCE_BLOCKED` and never reviewed).
 
-## Actual outcome
+## What happened
 
-**35 REVIEW_READY; one REGRESSION_BLOCKED (Thiên Thương).** Every record passes canonical integrity. All **534 per-record citation occurrences** have retained text and matching span hashes. These are source-integrity and review-readiness checks, not historical authentication or an editorial verdict. Unknown authentication/rights do not themselves block publication (OD-REL-03/04). No source was authenticated and no rights clearance is claimed.
+1. The refreshed audit (36 review-ready records, Thiên Thương regression-blocked, plus the two records Thiên Tài / Giải Thần that main added; the six later additions Thái Tuế, Quan Phù, Thiếu Âm, Tướng Quân, Đẩu Quân and Phá Toái are source-blocked and were not reviewed) was reviewed by independent Claude Opus reviewers (profile `claude-opus-editorial`, model `claude-opus-5-5`, delegated registration OD-P2-02) through the existing tools: bundles from `prepare-ai-review.mjs`, decisions recorded only with `record-ai-review.mjs`.
+2. The first pass reviewed all 39 records at their base digests and **rejected 37**, approving two (Vân Khúc, Hỏa Tinh; four further first-pass approvals were overturned by a second independent reviewer and treated as rejections). The dominant defects were real: public text that states rights, review or authentication status (forbidden by OD-REL-03/04 and false once released); softened or widened source conditions and polarity; adverse women's-chart, men's-chart and period (hạn/lưu niên) readings left out without saying so (OD-INTERP-02); misattributed witnesses/variants; and process or jargon wording.
+3. Each rejected record was revised through the existing per-record revision lifecycle (`docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-1..6.json`: 63 revisions of 35 records, each motivated by a committed report), by separate author sessions, and then reviewed afresh at the new digest. **Every released record has two independent approvals at its current digest**; any disagreement was treated as a rejection and revised again (a record went through up to five revisions). One approval is the recorded decision; the second independent review report is kept under [second-reviews/](second-reviews/INDEX.json).
+4. A late check found a real defect in the content, not in a reviewer: 20 released records carried Han (Chinese) characters in the public Vietnamese text. The public contract forbids that ("Never present … Han source text"; the route leak scan rejects any CJK character). The Han was removed from the wording of all 20, and the interim approvals on the superseded digests were dropped from this unmerged change (their reports are kept outside the repository) and replaced by fresh reviews of the Han-free digests. The release evaluator and the runtime loader now refuse any supporting public content containing Han (`supportingReleaseContentProblems`).
+5. A further audit pass found two approved records that still lacked a disclosure (Linh Tinh: three standalone period verses and the per-palace lines; Thiên Hình: further clauses in the source entry). Their fixes were folded into their first revision so that no approval binds a superseded digest (an append-only rule of `check-star-ledger.mjs`, which is unchanged).
 
-All 36 exact-current bundles were prepared using the existing review tool under ignored `.b3/ai-review/supporting/`. They contain complete public content, claims, adverse/conditional readings, disputes, exact source text, the seven-dimension rubric and an uncompleted report template. The matrix splits the 35 ready records into seven independent five-star batches. Existing current handoffs were reused by regenerating the same canonical identities; no re-authoring or registration occurred.
+## Counts
 
-**REVIEW_NOT_PERFORMED:** the authoring session exposes GPT agents, no eligible Claude invocation tool, no `claude` executable on PATH or in the checked local binary directory, and no configured Anthropic/Claude environment credential. No provider request was sent. No request ID, transcript, Claude identity, registered editorial decision or approval was invented. A separate GPT source audit is independent engineering preparation, not an eligible substitute.
+| | |
+| --- | --- |
+| Canonical records | 45 |
+| RELEASED | 37 |
+| WITHHELD | 8 (`thien_tai`, `giai_than`; `thai_tue`, `quan_phu_f9`, `thieu_am`, `tuong_quan`, `dau_quan`, `pha_toai`) |
+| Decisions recorded (ledger) | 102 = 37 approvals + 65 rejections |
+| Records revised | 35 (63 revisions, six files) |
+| Reviewer sessions | independent Opus reviewers per batch; second independent reviewer for every released record |
 
-For **each of the seven batches**: newly registered discovered **0**, genuinely reviewed **0**, approved **0**, rejected **0**, canonically revised **0**, newly RELEASED **0**; total **0/36**. All batches share the missing eligible-reviewer access. One preparatory handoff per record is retained; repeated unchanged-digest review shopping and repeated zero-release batch PRs are avoided. The single engineering PR fixes concrete revision and HTTP-test defects.
+Per released record the matrix and [second-reviews/INDEX.json](second-reviews/INDEX.json) list the current content digest, the recorded report path and the second review report.
 
-## Thiên Thương and actual fixes
+## Remaining blockers
 
-The existing [correction proposal](../supporting-cohort-b-2/thuong-correction.json) is still private and unapplied. Its negated disclaimer triggers `READER_ADDRESSED_TRIPLE` and `ADDRESS_WITH_TOPIC`. Independent inspection reproduced a narrow disclaimer false positive, not a certain assertion by that sentence. The replacement retains hư hao, the thêm ác diệu condition and Trọng Ni/Đặng Thông allusions at their original strength. The global detector is unchanged.
+- **`thai_tue`, `quan_phu_f9`, `thieu_am`, `tuong_quan`, `dau_quan` and `pha_toai`** (Thái Tuế, Quan Phù, Thiếu Âm, Tướng Quân, Đẩu Quân, Phá Toái) were registered on main with only minimal anchors ([supporting-d-canonical-completion](../supporting-d-canonical-completion/README.md), [supporting-individual-successors](../supporting-individual-successors/README.md)). The audit classifies them `SOURCE_BLOCKED` (`BLOCKED_FULL_ORIGINAL_CONTEXT`): no review bundle is written and no review was attempted or recorded. They need the complete original source context retained before any editorial review.
+- **`thien_tai` and `giai_than`** were rejected on their only review: the retained source text for their meaning clauses is only single-word fragments, so none of the clauses or their conditions (same palace, brightness, Sửu/Mùi, the Điền Trạch / Tài Bạch placement) can be checked against any retained line. Wording cannot fix this; they need the missing source text acquired and retained, then a new review. No source was authenticated and no rights clearance is claimed.
+- **Claims metadata, not wording:** for a few records the claims list still marks as excluded a scope that the revised public text now renders or discloses (for example Địa Không's women-only line, Thiên Sứ's period clause, Địa Kiếp's `boat_on_waves` disputed flag, Đà La's theme flags). Structured claims cannot be patched through the revision lifecycle; the public wording is consistent with the retained source.
+- **Not run on this host:** `supportingPairProposal.test.mjs` symlink test (EPERM: Windows host without symlink privilege). No full-project suite, browser E2E, hosted CI, Docker or deployment check was run (deferred by AGENTS.md).
 
-The existing `recordRevisions.js` mechanism previously could neither patch supporting section fields nor accept their hyphenated C2 locator IDs; it also always used major-star content derivation. It now selects the existing supporting schema/deriver only for `supporting-stars-v1`, accepts only its Vietnamese section fields and existing theme labels, and retains exact source membership, base identity, motivating-report, append-only ledger, chained revision/digest and fresh-review gates. Main-star field semantics remain unchanged. Synthetic in-memory tests demonstrate the prepared new digest and regression clearance, while the revised test record remains WITHHELD with `AI_NO_DECISION`.
+## Provenance caveats (read before merging)
 
-Remaining real step: obtain a genuine registered base review, record its actual decision, apply the reviewed correction through this existing lifecycle, then obtain a fresh independent review of the changed digest. No canonical revision, review, digest, frozen packet or release artifact was changed here.
-
-Seven existing supporting HTTP→React suites failed on pristine main with `ERR_REQUIRE_ASYNC_MODULE`: synchronous `createRequire` cannot load the backend's top-level-await V3 runtime. Their bootstrap now uses a shared ESM subprocess running the actual mounted backend on an ephemeral loopback port. Content and privacy assertions remain unchanged; there is no preview route or synthetic production authorization.
-
-Three review-tool tests also failed on pristine main: their temporary root copied only the frozen twelve-record packet, omitting canonical additive registrations and their pinned sources. The fixture now copies the existing `SUPPORTING_ADDITION_FILES` set, as other canonical fixtures already do. No assertion, registry pin or production source requirement was relaxed.
-
-## Source-review caveats retained
-
-The independent preparatory source audit found no confirmed additional material fidelity blocker within the registered scopes. The eligible reviewer must still judge every rubric dimension. Thanh Long's Mộc/Thủy dispute, Thiếu Dương's bright Nhật plus đồng cung condition, Điếu Khách's malformed Tang/Hình clause, Hoa Cái's uncertain tokens, Hình/Diêu's adverse clauses, Phi Liêm's distinct Han identity, Hỉ Thần versus Thiên Hỷ, and Thiên Y/Kiếp Sát's traditional health/adverse symbolism remain visible. Dependent transcriptions are not independent witnesses. Historical raw `NO_CANONICAL_REGISTRATION` gaps on Thiên Trù/Thiên Thọ are not current registration blockers.
+Model provenance is a claim, not proof (RELEASE_GOVERNANCE_V2.md section 7). The reviews were produced by Claude Code subagents spawned with the `opus` model option; the harness exposes no API request id to a subagent, and each approval's `provenanceEvidence` says so and claims none. Several `reviewedAt` values were taken from the Node clock once per run, so reports of one run can share a second. Nothing here authenticates a source, clears rights or substitutes for the merging owner's check.
 
 ## Reproduce
 
 ```sh
 node scripts/release/audit-supporting-release.mjs --prepare
 node scripts/release/audit-supporting-release.mjs --check
-node scripts/release/prepare-supporting-thuong-correction.mjs --check
-node --test backend/test/supportingRecordRevisions.test.mjs backend/test/supportingReleaseAudit.test.mjs backend/test/recordRevisions.test.mjs
 node backend/scripts/buildStarRelease.mjs --check
-RESEARCH_CI_BASE=3e543071340d287dc005212f98cf69e80dded7ee node scripts/release/check-star-ledger.mjs
+RESEARCH_CI_BASE=$(git rev-parse origin/main) node scripts/release/check-star-ledger.mjs
+node --test backend/test/supporting*.test.mjs backend/test/aiReleasePolicy.test.mjs backend/test/recordRevisions.test.mjs
 npm run test --prefix frontend -- Supporting SupportingStarMeaning supportingStarKnowledge --maxWorkers=1 --minWorkers=1
 ```
 
-`--prepare` writes private local bundles and the metadata matrix, never a report or decision. Do not commit the bundles. `--check` recomputes identities and checks the committed matrix/artifact. A stale or invalid approval is not labelled review-ready; a rejection requires full reviewer/report validation before it can motivate the readiness category. The tool does not invoke a model, grant publication or replace the canonical release builder.
-
-## Independent review
-
-Separate source-readiness and engineering/security agents reviewed this work without authoring the content or modifying files. One MEDIUM finding, **R-SUP-01**, was fixed: an unvalidated rejection could be mislabelled `REVISION_REQUIRED`. Classification now requires full existing policy validation and the sole evaluator reason `AI_REJECTED`; forged/stale/duplicate cases stay closed. Final independent review found no remaining confirmed HIGH/MEDIUM issue. This is not registered editorial approval.
-
-Local test outcomes and failed attempts are recorded in the delivery PR. No full-project suite, browser E2E, hosted CI, source authentication, Docker or deployment PASS is claimed. No content became public.
+`--prepare` writes private local bundles and the metadata matrix, never a report or a decision. Do not commit the bundles.

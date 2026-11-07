@@ -1,0 +1,97 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "da_la",
+  "reviewedDigest": "b0e86245e1af202df51e7bbc1f3a376e502f7c7929231f493cee798a643802c0",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:30:15Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The shared summary paragraph is called 'đoạn tổng luận' throughout; the retained line attributes it to 玉蟾先生 (WS1X L36). Naming the speaker, as is done for Hy Di tiên sinh, would make the attribution exact.",
+          "locator": "sections[0].paragraphs[0]; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Cũng bản chép ấy ghi gặp Thái Dương, Thái Âm (會日月忌宿…)' follows directly after a Hy Di (WS1X L34) sentence; the clause is from W2 L467. 'bản chép ấy' grammatically points back to the earlier 'Một bản chép' (W2), but a reader may attach it to Hy Di. Name the witness explicitly.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Với người tu hành, sách cho Đà La là thuận lợi' (僧道吉利, W2 L467) stands directly after the 陷地逢巨殺 clause; the text treats it as unconditional. The source punctuation allows that, so acceptable, but a note that it follows the fallen-palace clause would be more careful.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The conditions paragraph says the summary passage, on Đà meeting Nhật/Nguyệt, gives only 'nữ khắc chồng, nam khắc vợ, không nhắc đến Kỵ'. The same retained line WS1X L36 defines 陀化氣曰忌 and then states 忌同日月則傷親損目 (Đà with Sun/Moon harms kin and damages the eyes). Whether 忌 is read as Đà's own name or as 'dreads', this adverse kin and eye reading applies to Đà with Nhật/Nguyệt. It is omitted from the very sentence that describes that combination, and 'không nhắc đến Kỵ' implies the passage has nothing more on it. Same for 忌與殺暗同度招凌辱而生暗疾 (humiliation and hidden illness). Revision: render 傷親損目 (and 招凌辱而生暗疾) at source strength, attributed to 玉蟾先生, with any parse doubt stated, or delete the 'không nhắc đến Kỵ' contrast and name these adverse kin and health clauses specifically in the limitations.",
+          "locator": "WS1X:36-36; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'sách cổ xem là dấu hiệu lao tổn vì tửu sắc' slightly softens 因酒色以成痨 (WS1X L34: becomes consumptive through wine and women). Acceptable under the no-certain-prediction policy, but 'dấu hiệu' is weaker than the source.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Process-style wording, 'Theo chú giải của phần biên soạn này (không có trong các dòng nguồn)' and 'không được ghi nhận riêng', reads as internal editorial jargon in public text.",
+          "locator": "sections[0].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Limitation 3 explains the omission of summary-passage clauses as 'một số mệnh đề dùng tên tắt … nên không được ghi nhận riêng'. But WS1X L36 itself defines the abbreviations (羊化氣曰刑，陀化氣曰忌), so the reason given is weak. The note also does not say that the omitted clauses carry adverse kin, eye and hidden-illness readings (傷親損目, 招凌辱而生暗疾) and a 忌三合臨身命 caution. The Linh Tinh record, by contrast, names the kin content it omits. State what the omitted clauses concern, or render them.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The formation 羊陀夾忌為敗局 (IZ3 L476: 命歲兇孤貧刑克) is excluded and is only loosely covered by 'được kể trong các thế giáp xấu' in the overview. A short mention that a Kình–Đà flanking-Kỵ formation exists and is not presented would close the gap.",
+          "locator": "IZ3:476-476; sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'chữ ở các vị trí Tý, Tị trong bảng chưa đọc rõ': the bundle gap says only that these two cells need checking, and the AI table W1_E L146 has no 巳 entry at all. Rephrase as uncertainty about those cells rather than asserting they are unreadable.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked each public paragraph and the facts block against W2 L89 and L467-469, W1_K L146, WS1X L34 and L36, IZ3 L252/L370/L470/L473/L481/L482/L539, W1_E L146-147, IZ1F L17, and the excluded lines W2 L470-477, L596-842, IZ3 L476-477. Most of the record is faithful and carefully conditioned: element Kim vs Hỏa Kim, Bắc đẩu, 化忌 with a labelled gloss, the Hy Di description, the W2 入廟-prefixed description with its scope caveat, 寅申巳亥 非夭折而刑傷 plus the commentator's 離祖 note, the 巨殺 ambiguity, no-major-star Mệnh, Tật Ách, hunchback and four-malefics lines, and the women-only and verse exclusions rendered or declared. It is rejected because the treatment of 玉蟾先生's summary paragraph (WS1X L36) omits the adverse 忌同日月則傷親損目 reading (harm to kin and eyes) and 招凌辱而生暗疾 in the very sentence that discusses Đà with Nhật/Nguyệt. That sentence also adds 'không nhắc đến Kỵ', and the limitation gives an abbreviation reason that the same line resolves. This conflicts with OD-INTERP-02 on kin and health readings. A revision should render or specifically disclose those clauses. No rights, review or authentication status appears in public text.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle da_la digest b0e86245e1af from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

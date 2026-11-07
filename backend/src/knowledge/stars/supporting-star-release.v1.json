@@ -4,161 +4,3558 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "10f0ef5293b4f5b9392b161ab5109b6d46521ebd9c3e2a304e6dbbd47460f3fb",
-    "aiLedgerSha256": "4f6c34c463b3336929a130e7e23815d469ec3fc6918b600400919064d3921759",
+    "packetSha256": "aca0a1af8bc5ee205abf8d5da7bdc4d47cee9740ff416ad04dcda8ce1534ff58",
+    "aiLedgerSha256": "1df06d3d8168f844cdb5e4ac0260d0e5ef55ce7b538633103c68799f0990e88c",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "revisionsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "reportsSha256": "d0f80df379726a36c3a98ddcf1b625732cec08749837517ca6b8cf65a12e2cd5",
+    "revisionsSha256": "997207027121b0ac867ee7b185f572822135c093fa048d5eed0e189773867892"
   },
   "stars": [
     {
       "starId": "loc_ton",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "80f6d4d1ddc478a1a4d3006dc821cef4b0ca475069c1701f946c3bcb5972bb8d",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Lộc Tồn là một cát tinh trong hệ thống Tử Vi. Sách cổ ghi sao này hành Thổ, thuộc Bắc đẩu, và xếp vào hàng sao mang phúc, giải tai ở các cung. Bảng sao trong các bản chép có mục Lộc Tồn nằm trong đoạn kết bằng câu “từ Tử Vi đến Phụ Bật, mười tám sao đều là chính diệu của Nam Bắc đẩu”; câu này không kể tên từng sao, nhưng theo thứ tự bảng thì Lộc Tồn thuộc nhóm ấy, rộng hơn khái niệm mười bốn chính tinh của Việt Nam; các bản được dẫn cũng không dùng tên nhóm nào của Việt Nam, như Lục cát, để gọi sao này. Theo sách cổ, Lộc Tồn chủ quý hiển, thọ và y lộc dồi dào; nhưng khi đơn thủ Mệnh, Thân, khi bị sát tinh xung phá hay ở đất hãm thì phúc giảm hoặc chuyển xấu. Các bản dẫn không ghi hóa khí hay quy tắc an sao cho Lộc Tồn, và không có bảng độ sáng theo từng cung; về độ sáng chỉ có những câu ghi trái nhau, nêu ở phần khác biệt nguồn."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Lộc Tồn chủ quý hiển và thọ, đem lại y lộc đầy đủ, vững vàng; đóng ở Mệnh thì chủ giàu và có địa vị, người làm văn thì có tiếng tăm. Về tính cách, sách mô tả người có sao này là người chín chắn, điềm đạm, nhân hậu, ngay thẳng, biết tùy cơ ứng biến, học rộng và đa năng. Sách cũng xem Lộc Tồn là sao ban phúc, giải trừ tai họa ở các cung, và ghi sao chủ dựng nên cơ nghiệp giàu sang."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Lộc Tồn một mình thủ Mệnh hoặc Thân thì thành người giữ của mà không hưởng được của, tức kẻ keo kiệt, sách ví như nô lệ canh giữ tiền bạc. Gặp sát tinh thì chủ bỏ quê cha đất tổ, làm con nuôi hoặc nhận cha mẹ khác. Bị Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh xung chiếu thì thành cách thấp, là người sống bằng nhiều tay nghề khéo. Ở đất hãm thì phúc của sao bị giảm, dù điểm này mâu thuẫn với một câu chú cho rằng sao nhập Miếu ở cả mười hai cung."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện dưới đây là những nhận định theo bối cảnh mà sách cổ nêu; luận đoán thực tế còn tùy toàn bộ lá số.",
+              "Về cung: sách cổ cho Lộc Tồn ở Mệnh, Quan Lộc, Điền Trạch là được phúc; ở Tài Bạch hoặc Điền Trạch thì của cải chồng chất; lời chú tiếp theo về Mệnh có hai cách chép: bản đời Minh ghi ở Mệnh cũng đáng mừng, bản đời Thanh ghi ở Mệnh mới đáng mừng; hai bản chỉ khác nhau một chữ, bản Minh dùng chữ “diệc” nghĩa là “cũng”, bản Thanh dùng chữ “phương” nghĩa là “mới”; cả hai đều ghi có Hóa Lộc, cùng Hóa Khoa, Hóa Quyền thì càng tốt. Một câu phú ghi rằng Lộc Tồn ở vị trí Tý, Ngọ, Thiên Di, Thân, Mệnh gặp sao này thì có lợi lộc; câu này có thể đọc là Lộc Tồn ở Tý, Ngọ tại Thiên Di hoặc gặp ở Thân, Mệnh, cũng có thể đọc là điều kiện Tý, Ngọ áp cho cả câu, và các dòng được dẫn không phân định. Theo một lời chú đời Minh, chỉ có bản chép của AI, Mệnh ở đất Bại, Tuyệt mà có Lộc Tồn hoặc Hóa Lộc phù trợ thì chuyển thành tốt; ngay trước cụm Lộc Tồn, Hóa Lộc trong lời chú này có một chữ không đọc rõ.",
+              "Về sao đi cùng: đồng cung với Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Đồng, Thiên Lương, Thái Dương, Thái Âm hoặc Vũ Khúc thì sách cho là đẹp. Gặp Hóa Lộc thành song Lộc, sách cổ cho là giàu sang trọn đời; các dòng được dẫn không nói rõ có cần đồng cung hay không. Khi Lộc bị xung phá thì điều tốt chuyển thành xấu; lời chú đời Minh nêu đích danh sao Kỵ xung phá khi Lộc ở Thân, Mệnh, Quan Lộc hoặc tam hợp. Trong lời chú về cách Kình Dương, Đà La giáp Hóa Kỵ là bại cục, sách còn ghi: nếu đơn thủ Lộc Tồn mà không có cát tinh nào đồng cung thì cũng có tai ương."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Về độ sáng, các nguồn ghi khác nhau. Một câu chú đặt dưới mục Lộc Tồn trong phần phú, có ở cả bản đời Thanh lẫn bản đời Minh do AI chép, ghi sao nhập Miếu ở cả mười hai cung; đây là lời chú, không phải bảng độ sáng. Phần mô tả sao trong sách đời Thanh lại ghi Lộc Tồn ở đất hãm thì phúc giảm, và một bài ca dành cho nữ mệnh trong cùng sách cũng nói đến Lộc Tồn vào Mệnh ở cung hãm. Các nguồn không thống nhất ở điểm này."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát về một sao, không phải luận giải cá nhân; không thể kết luận về một lá số chỉ từ việc có Lộc Tồn.",
+              "Các dòng chữ Hán được dẫn không có bảng an Lộc Tồn theo Thiên can, nên không thể xác định vị trí sao chỉ từ các dòng này.",
+              "Một số lời chú đời Minh chỉ có bản đọc do AI chép lại. Các bản chép khác chữ ở câu song Lộc: bản đời Thanh ghi song Lộc “trùng phản” nghĩa là trở lại, bản đời Minh ghi song Lộc “trùng phùng” nghĩa là gặp lại, nhưng cả hai đều kết luận giàu sang trọn đời. Lời chú về Mệnh cũng khác một chữ (“mới” so với “cũng”) như đã nêu ở phần điều kiện. Riêng câu Lộc bị xung phá thì bản đời Thanh và bản đời Minh ở cùng một chỗ đều ghi Lộc gặp xung phá thì tốt cũng thành xấu; hai bản chỉ khác cách viết của hai chữ, nghĩa như nhau. Một đoạn khác trong sách đời Minh, có lời chú nêu sao Kỵ xung phá, lại chép câu này là Lộc gặp xung phá thì trong chỗ tốt ẩn điều xấu.",
+              "Tên Thiên Lộc không được ghi là tên gọi khác của Lộc Tồn: chứng cứ duy nhất là lời chú đời Minh do AI chép, và chính các lời chú ấy cũng dùng tên này cho cả Hóa Lộc.",
+              "Sách cổ còn có bài ca riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Bài ca ghi nữ mệnh gặp Lộc Tồn, có Tử Vi, Thiên Phủ thêm vào thì trăm việc yên, gặp thêm Thiên Đồng, Liêm Trinh hợp lại thì định là bậc phu nhân; nhưng Lộc Tồn vào Mệnh ở cung hãm, gặp Không, Kiếp, Hỏa, Linh thì bài ca cho là tất thành tai họa, nếu không có cát tinh hội về thì “vợ chồng chia lìa, mãi không hòa hợp”. Phần mô tả sao còn ghi nữ mệnh thì trong sạch, thanh tú, có chí khí như nam nhi; lời chú trong phần phú ghi người nữ lấy chồng, kén rể thì vượng tài. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và các bài ca về hạn. Bài ca cho lá số nam ghi người gặp Lộc Tồn tính cương cường, trăm việc thành, quan viên hội Văn Xương, Văn Khúc thì thăng chức, y lộc làm rạng môn đình; nhưng Lộc Tồn thủ Mệnh chớ gặp xung, Đà La, Hỏa Tinh cùng đến thì phúc không trọn, gặp Thiên Cơ, Không, Kiếp, Kỵ hội lại thì vào cửa không làm tăng, làm đạo sĩ mà được thanh nhàn. Các bài ca về hạn ghi Lộc Tồn chủ hạn là rất tốt: mưu việc đều cát tường, quan lại chuyển chức, thường dân đủ tiền lương, thọ kéo dài, có Khoa, Quyền, Tả, Hữu thì hạn ấy giàu, Lộc Tồn cùng Lộc chủ thì giàu đủ, có cưới gả, thêm con nối dõi, lại có Khoa, Lộc cùng cung thì chủ vinh hoa, hưởng phúc dày; nhưng khi hạn gặp Lộc Tồn giao trì, sợ nhất là Không, Kiếp cùng đến, lại thêm Thái Tuế, ác tinh xung, thì bài ca ghi “hạn đổ, năm ấy vào mộ”. Lời chú đời Minh về Lộc bị xung phá cũng ghi hạn đi đến vị trí Lộc mà hung tinh tụ lại thì cũng là hung. Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán về tuổi thọ hay hôn nhân của ai.",
+              "Sách đời Thanh còn có các mục luận Lộc Tồn theo từng cung, không được trình bày ở các phần trên; trong đó có cả câu tốt lẫn câu hung nặng, và phần lớn đều kèm điều xấu khi gặp sát tinh. Huynh Đệ: tương sinh thì có anh em, gặp sát tinh thì khắc hại, chuốc oán. Phu Thê: tương sinh thì không khắc, vợ nên ít tuổi, xứng đôi, và nên lấy muộn; thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, gặp Triệt Lộ Không Vong thì cô đơn. Tử Nữ: Lộc Tồn chủ cô, nên có con dòng thứ hoặc một con nuôi; thêm cát tinh thì có một người, thêm Hỏa Tinh và các sát tinh thì cô độc, hình khắc. Tài Bạch: giàu đủ, kho lẫm chất vàng chồng ngọc, thêm cát tinh thì không nhọc mà của tự đến; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ thì trước không sau có. Tật Ách: theo sách ghi, tuổi nhỏ nhiều tai ách, thêm cát tinh thì ít tai; gặp Kình, Đà, Hỏa, Linh thì tứ chi tất bị thương tàn; thêm Không, Kiếp thì có bệnh kín, bản chép ghi “mai ám tật diên sinh”, trong đó chữ đầu, đọc là “mai”, không rõ nghĩa trong câu. Thiên Di: ra ngoài thì y lộc vừa ý; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì với người phần nhiều không được như ý. Nô Bộc: nhiều người dưới, thêm cát tinh thì họ giúp chủ dựng nhà; gặp Kình, Đà, Hỏa, Linh, Hao, Kỵ thì thiếu sức. Quan Lộc: hội cát tinh thì văn võ đều tốt, tài quan song mỹ, con cháu có tước phẩm, ở các cung đều đẹp. Điền Trạch: ruộng vườn nhiều, tự tạo, hội cát tinh thì kế thừa tổ nghiệp vẻ vang; thêm Kình, Đà, Hỏa, Linh, Không, Kiếp thì ít ruộng nhà. Phúc Đức: suốt đời phúc dày, sống yên tĩnh, thêm cát tinh thì có hỷ có phúc; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì thân tâm không yên. Phụ Mẫu: không khắc; thêm Không, Kiếp, Kình, Đà, Hỏa, Linh thì tuổi nhỏ có phá tán của cha, lại có hình thương, giữa chừng không tự lập được gia kế. Các câu về Tài Bạch, Điền Trạch ở phần điều kiện lấy từ đoạn khác; các mục theo cung này cho thấy chính những cung ấy cũng có điều xấu khi gặp sát tinh. Đây là lời sách cổ, không phải lời tiên đoán về anh em, hôn nhân, con cái, sức khỏe hay cha mẹ của ai."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "bac_dau",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "rank_and_longevity",
+              "labelVi": "Chủ quý hiển và thọ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "steady_upright_character",
+              "labelVi": "Điềm đạm, nhân hậu, ngay thẳng",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_and_emolument",
+              "labelVi": "Y lộc dồi dào, giàu có",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "blessing_in_all_palaces",
+              "labelVi": "Ban phúc giải tai mọi cung",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "miser_when_alone",
+              "labelVi": "Đơn thủ Mệnh, Thân thành kẻ keo kiệt",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "leaves_ancestry_with_malefics",
+              "labelVi": "Gặp sát tinh, bỏ tổ làm con nuôi",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "low_grade_when_struck",
+              "labelVi": "Bị Không Kiếp Hỏa Linh xung, hạ cách",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "diminished_in_fallen_palace",
+              "labelVi": "Ở đất hãm, phúc giảm",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "kinh_duong",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "49e06c97ec45378ab6e94eb908084a9c130b731f9d8a8a6b939ff94a18d6e24a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Kình Dương là sát tinh, thuộc nhóm Tứ sát cùng Đà La, Hỏa Tinh, Linh Tinh. Theo sách cổ, sao hành Kim, thuộc Bắc đẩu, hóa khí thành Hình; chữ Hình ở đây được hiểu là gắn với hình phạt và tổn thương. Phần tổng luận chung xem Kình Dương là một tai ương trong số mệnh, là hung thần của mọi cung, và cùng Đà La được kể trong các thế giáp xấu. Sách cổ mô tả tính chất thô bạo, cô độc, dễ hình thương; song khi nhập Miếu thì sách chép sao chủ quyền quý; một lời chú đặt thêm điều kiện có cát tinh đi cùng (xem phần cát). Nhóm Lục sát, tức Tứ sát thêm Địa Không và Địa Kiếp, là cách gọi của thực hành Việt Nam, không phải thuật ngữ của các bản chép được dẫn."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép rằng khi Kình Dương nhập Miếu thì cương quyết, quả đoán, có mưu lược táo bạo, đem lại quyền hành và chức vị, giàu sang, danh tiếng vang xa. Lời chú kèm câu “Kình Dương nhập Miếu phú quý thanh dương” đặt điều kiện có cát tinh: theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, thì chỉ khi có cát tinh đi cùng mới luận như vậy; bản đời Thanh chép lời chú này khác một chữ: chỗ bản Minh viết “phương” (mới) thì bản Thanh viết “vạn”. Sách cũng ghi người có sao này lập công danh một cách ngang ngược bằng sức mạnh, và có thể đoạt quyền người quân tử; câu này mang hai mặt nên ở đây không xếp hẳn vào điều cát. Ngoài ra, Kình Dương được xem là lợi cho người sinh ở phương tây bắc (một bản chép ghi phương bắc) và người tuổi tứ mộ."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Kình Dương là tai ương trong số mệnh và hung thần ở mọi cung. Sách mô tả người có sao này hành xử thô bạo, cứng cỏi, hung hăng hiếu đấu, liều lĩnh tàn nhẫn, đa mưu và gian xảo; tính cô độc, coi người thân như người dưng, lấy oán báo ân. Về thân thể, sách ghi thân vượng nhưng hình thể thô, phá tướng (diện mạo bị hủy hoại); ở Mão, Dậu là cung hãm thì gây họa, dấy tai ương, chủ thương tàn, mang tật, hỏng một mắt; một bản chép khác ghi ở Mão, Dậu thì gây họa, hình khắc rất nặng. Ở Tí, Ngọ, Mão, Dậu thì nếu không yểu chiết cũng gặp hình thương, trong đó Ngọ nặng nhất, rồi đến Mão, sau là Tí và Dậu. Đây là quan niệm của sách cổ, không phải lời tiên đoán; lời chú kèm câu ấy cũng dặn có nhiều cát tinh thì không luận như vậy."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là những nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về năm sinh và cung: sách cổ cho là lợi cho người sinh phương tây bắc (một bản chép ghi phương bắc) và người tuổi Thìn, Tuất, Sửu, Mùi. Mệnh ở bốn cung tứ mộ, nơi sao nhập Miếu, thì hợp; người các tuổi ấy thành cách giàu có, có chức vị. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Sách chép Kình Dương, Đà La thủ cung Tật Ách thì mắt mờ, mù lòa; câu chép không nói rõ phải có cả hai sao hay chỉ một sao cũng đủ.",
+              "Về sao đi cùng: gặp Thái Dương hoặc Thái Âm thì sách chép nam khắc vợ, nữ khắc chồng. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi kín và vết lang, vết sẹo trên thân. Theo sách ghi, Kình Dương cùng Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ đồng cung ở đất hãm thì mang bệnh kín, hoặc mặt, tay chân bị thương tàn, lại không được chết yên lành (bất thiện chung), một đời chuốc nhiều hình họa, tức tai họa hình ngục; nếu không thì làm tăng, đạo sĩ. Bị Hỏa Tinh, một sao Kỵ, Địa Kiếp, Địa Không xung phá thì tàn tật, rời bỏ tổ nghiệp quê nhà, hình khắc lục thân; chữ Kỵ trong câu này có thể chỉ Hóa Kỵ hoặc Đà La (sao hóa khí là Kỵ), sách không nói rõ. Một lời chú đời Minh, chỉ có bản đọc của AI, cho rằng cách Tử Vi cư Ngọ (tuổi Giáp, Đinh, Kỷ đến công khanh) mà gặp Kình Dương thì chỉ còn bình thường.",
+              "Về Tứ sát hội họp: Kình cùng Hỏa Tinh đồng cung, một dòng chép là quyền uy áp chúng, lời chú bản đời Thanh ghi người Thìn, Tuất tốt nhất, Sửu, Mùi thứ đến, tức chỉ người sinh năm ấy; bản đời Minh không có chữ “nhân” (người), nên không rõ là tuổi sinh hay vị trí cung; dòng khác lại cho Kình gặp Hỏa là hạ cách. Kình, Đà, Hỏa, Linh thủ Thân, Mệnh thì lưng gù, còng; câu chép không nói rõ cần đủ bốn sao hay chỉ một trong số đó. Tứ sát gặp cát tinh thì chủ giàu; gặp hung tinh thì là điều kỵ, thành xấu."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở bốn điểm. Thứ nhất, về hành: bảng sao ghi hành Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Thứ hai, nhãn loại sao: phần lớn các đoạn gọi là phù tinh, một đoạn gọi là trợ tinh; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Thứ ba, về Kình gặp Hỏa: một câu cho là quyền uy áp chúng, câu khác cho là hạ cách. Thứ tư, về độ sáng: bảng đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Tí, Ngọ, Mão, Dậu; bảng đời Minh, hiện chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, Vượng ở Tí, Thân, Dậu, Hợi, hãm ở Mão, Tị, Ngọ. Như vậy theo bảng đời Minh thì Tí và Dậu không phải đất hãm, trong khi câu về Tí, Ngọ, Mão, Dậu (nếu không yểu chiết cũng hình thương) có mặt ở cả bản đời Thanh lẫn bản đời Minh; vì thế chỗ vênh này có ngay trong bản đời Minh, không chỉ giữa hai đời. Các điểm này chưa được phân xử."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về thương tàn, bệnh tật, yểu chiết hay không được chết yên lành là quan niệm của sách cổ, không phải chẩn đoán hay tiên đoán.",
+              "Có một mệnh đề gắn với can năm sinh mà hai bản chép ghi khác nhau cả về can lẫn nội dung, nên chưa được đưa vào phần trên. Theo một bản chép, người sinh Lục Giáp, Lục Canh tất có hung họa, dù phú quý cũng không lâu và cũng không được chết yên lành (bất thiện chung), nếu là người cửu lưu, làm nghề thủ công thì vất vả. Bản kia ghi người Lục Giáp, Lục Mậu, kèm chữ Dần, Thân, có sao thủ mệnh thì cô đơn, không giữ được tổ nghiệp, sống dưới hai họ, sống bằng nghề khéo tay. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Bảng độ sáng đời Minh chỉ có ở dạng bản chép do AI đọc.",
+              "Tên Lục sát không xuất hiện trong các bản chép được dẫn; một số câu dùng tên tắt có thể chỉ hai sao khác nhau nên không được đưa vào.",
+              "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Kình Dương nhập Miếu thì quyền quý, ở đất hãm thì hại chồng, khắc con, cô độc, hình khắc, phá tướng (diện mạo bị hủy hoại), dâm đãng. Bản khác ghi nữ nhập Miếu thêm cát tinh là thượng cách, bị sát tinh, hao tinh xung phá thì phần nhiều chủ hình khắc, là hạ cách. Bài ca về Kình Dương trong mệnh nữ ghi gặp Hỏa Tinh, Thiên Cơ, Cự Môn, sao Kỵ thì tất tầm thường, tam phương lại có hung sát hội về thì nếu không yểu cũng phải lênh đênh sóng gió. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Sách cũng có bài ca riêng cho lá số nam và nhiều câu luận về đại hạn, tiểu hạn, lưu niên, gồm cả câu tốt (phúc thọ dài, giàu có, tài quan hiển đạt) lẫn câu rất xấu (yểu tuyệt, bệnh nặng, khắc con, hình vợ, mất ruộng vườn, tai thương); các câu dành riêng cho lá số nam và các câu về hạn này không được trình bày ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": "Tứ sát",
+            "disputed": false
+          },
+          "aliases": [
+            "Dương Nhận"
+          ],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": true
+            },
+            "dipper": {
+              "value": "bac_dau",
+              "disputed": false
+            },
+            "transformation": {
+              "termVi": "Hình",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "calamity_star",
+              "labelVi": "Tai ương, hung thần mọi cung",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "coarse_violent_nature",
+              "labelVi": "Thô bạo, hung hăng hiếu đấu, gian xảo",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "estranged_from_kin",
+              "labelVi": "Cô độc, lấy oán báo ân",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "authority_when_bright",
+              "labelVi": "Nhập Miếu chủ quyền quý",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "forceful_rise",
+              "labelVi": "Lập công bằng sức mạnh",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "disfigurement_injury",
+              "labelVi": "Phá tướng, thương tàn, tàn tật",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "calamity_in_fallen_branches",
+              "labelVi": "Vị trí hãm, hình thương hoặc yểu chiết",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "da_la",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "23012ec37569e9ab4de867d8cc0bf92fb6cbe5238a7ddbacb9792a202aa5f25b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Đà La là sát tinh thuộc nhóm Tứ sát; cùng Kình Dương, sao được kể trong các thế giáp xấu. Bảng sao ghi hành Kim, thuộc Bắc đẩu, hóa khí thành Kỵ; phần mô tả riêng và lời Ngọc Thiềm tiên sinh trong đoạn tổng luận chung về Kình, Đà lại ghi hành Hỏa Kim. Lời Ngọc Thiềm tiên sinh ghi Kình hóa khí là Hình, Đà hóa khí là Kỵ, và xem Đà La, như Kình Dương, là tai ương trong số mệnh, hung thần của mọi cung. Khi Đà La thủ Thân, Mệnh, sách mô tả tính khí cứng cỏi, lòng dạ không ngay, đời sống chợt thành chợt bại, phiêu bạt; ở Miếu thì người theo nghiệp võ phát đột ngột, thăng tiến cao. Các bản dẫn không ghi rõ một chức chủ quản cho sao này; lời Ngọc Thiềm tiên sinh chỉ có cụm “tại Đẩu ty tấu”, có thể đọc là một chức phận nhưng nghĩa chưa rõ. Các bản dẫn cũng không có một bảng độ sáng thống nhất cho sao này."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo lời Hy Di tiên sinh, người tuổi Thìn, Tuất, Sửu, Mùi được phúc; Đà La ở Miếu, xét theo của cải và chức vị, thì người theo văn không bền, còn người theo võ phát đột ngột và thăng tiến cao. Một bản chép khác ghi hai điều riêng: người sinh phương tây bắc thì được phúc; người tuổi tứ mộ (Thìn, Tuất, Sửu, Mùi) lại có Đà ở cung tứ mộ, gặp nhiều cát tinh thì cũng được phúc. Bản này cũng ghi Đà La ở Thìn, Tuất, Sửu, Mùi là nhập Miếu, có lợi cho người tuổi Thìn, Tuất, Sửu, Mùi. Ngay sau câu về đất hãm gặp Cự, Sát, bản chép ấy ghi với tăng, đạo thì thuận lợi; dòng chép không nói rõ câu này có gắn với điều kiện đất hãm ấy hay không. Tứ sát gặp cát tinh thì sách cổ cho là chủ giàu."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo lời Ngọc Thiềm tiên sinh trong đoạn tổng luận của sách cổ, Đà La là tai ương và hung thần ở mọi cung. Lời Hy Di tiên sinh ghi rằng khi Đà La thủ Thân, Mệnh thì lòng dạ và hành vi không ngay thẳng, nước mắt thầm rơi dai dẳng; tính cứng, dữ, oai mãnh; làm việc tiến lui do dự; chợt thành chợt bại, phiêu bạt không định. Một bản chép khác mở đầu phần mô tả bằng chữ “nhập Miếu” rồi kể: thân hình to, thô chắc, tính cương cường, diện mạo có tì vết (phá tướng), khí ngạo; chợt phát chợt phá, không giữ được tổ nghiệp, phiêu bạt, không ở nơi sinh ra; làm việc hay hối hận, có đầu không có cuối. Không rõ điều kiện nhập Miếu bao trùm đến đâu trong đoạn mô tả này. Ở Tị, Hợi, Dần, Thân thì nếu không yểu chiết cũng gặp hình thương. Lời chú ở cùng chỗ ghi thêm rằng sao ở các cung này chủ người sinh ra có phá tướng. Đây là quan niệm của sách cổ, không phải lời tiên đoán."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện dưới đây là nhận định theo bối cảnh của sách cổ, còn tùy toàn bộ lá số.",
+              "Về cung và vị trí: Đà La ở Tật Ách chủ bệnh kín kéo dài. Câu phú ghi Kình, Đà thủ Tật Ách thì mắt mờ, mù lòa; câu này liệt kê hai sao mà không nói rõ phải có đủ cả hai hay chỉ cần một. Đà thủ Mệnh không có chính tinh thì cô độc, bỏ tổ, ở rể nhà khác, mang hai họ, sống bằng tay nghề khéo. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Ở Tị, Hợi, Dần, Thân thì chủ hình thương và chủ người sinh ra có phá tướng, song lời chú ghi nhiều người rời tổ lập nghiệp nơi khác lại khá. Bảng độ sáng đời Thanh ghi Đà La Miếu ở Thìn, Tuất, Sửu, Mùi và hãm ở Dần, Thân, Tị, Hợi.",
+              "Về sao đi cùng: lời Hy Di tiên sinh ghi cùng độ với Tham Lang thì vì tửu sắc mà thành bệnh lao; lời Ngọc Thiềm tiên sinh cũng ghi Kỵ hợp Tham Lang thì vì hoa tửu mà quên thân. Cùng Hỏa Tinh, Linh Tinh thì ghẻ lở, dịch bệnh nhưng không đến chết. Một bản chép ghi ở đất hãm gặp Cự, Sát thì tất hại vợ, khắc con, trái với lục thân, tàn tật mang bệnh; câu hại vợ này nói theo mệnh nam. Cụm “gặp Cự, Sát” có thể đọc là gặp Cự Môn hoặc sát tinh, gặp Cự Môn cùng sát tinh, hoặc gặp Cự Môn cùng Thất Sát; các dòng được dẫn không phân định. Lời Hy Di tiên sinh ghi ở thế hãm gặp sát tinh thì hình khắc, chuốc hung họa, phải mang hai họ mà sống. Phần mô tả riêng, tức bản chép có câu Cự, Sát ở trên, ghi gặp Thái Dương, Thái Âm thì nam khắc vợ, nữ khắc chồng, thêm Kỵ thì mắt cũng tổn; nguyên câu chép là “hội Nhật Nguyệt kỵ túc”, và cách đọc hai chữ “kỵ túc” trong cụm này chưa rõ. Lời Ngọc Thiềm tiên sinh ghi gặp Nhật, Nguyệt thì nữ khắc chồng, nam khắc vợ; Kỵ cùng Nhật, Nguyệt thì hại người thân, tổn mắt; Kỵ cùng sát tinh và Ám đồng độ thì chuốc lăng nhục và sinh bệnh kín. Trong lời ấy chữ Kỵ ở đầu các câu này đứng sau câu ghi Đà hóa khí là Kỵ, nên có thể hiểu là chỉ Đà La, song cũng có thể đọc là “kỵ, sợ”; dòng chép không giải thích chữ Ám chỉ sao nào. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín; lời Ngọc Thiềm tiên sinh đặt câu này sau cụm “Kỵ ở tam hợp chiếu Thân, Mệnh” và ghi thêm nốt ruồi ở mắt. Câu phú ghi Kình, Đà, Linh, Hỏa thủ Thân, Mệnh thì lưng gù; câu này liệt kê cả nhóm mà không nói rõ phải đủ bốn sao hay chỉ cần một. Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở ba điểm. Về hành: bảng sao ghi Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Về nhãn loại sao: các đoạn gọi là trợ tinh hoặc phù tinh; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Về bảng độ sáng: bản đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Dần, Thân, Tị, Hợi; bản đời Minh, chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Mão, Dậu, đắc địa ở Tý, Hợi. Không có kết luận chọn bên nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về bệnh tật, thương tật, yểu chiết hay hôn nhân chỉ là quan niệm của sách cổ.",
+              "Các dòng đời Thanh được dẫn không có quy tắc an Đà La; quy tắc đời Minh chỉ có bản chép của AI.",
+              "Bảng độ sáng đời Minh chỉ có trong một bản chép của AI; chữ ở mục Tý trong bảng ấy chưa chắc chắn, và bảng chép không có mục nào cho Tị.",
+              "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: một bản chép ghi nữ mệnh có Đà La thì trong độc ngoài hư, lấn chồng khắc con, lục thân bất hòa, lại không biết liêm sỉ; lời Hy Di tiên sinh, ngay sau mệnh đề ở thế hãm gặp sát tinh, ghi nữ nhân thì hình khắc, hạ tiện. Các bài quyết riêng cho nam mệnh, nữ mệnh, cho hạn, một cách cục giáp và các mục luận riêng theo từng cung cũng không được trình bày ở các phần trên; nội dung chính của chúng được nêu ở các đoạn dưới đây. Các câu về Tật Ách và các cung kỵ nêu ở phần điều kiện lấy từ những đoạn khác.",
+              "Trong lời Ngọc Thiềm tiên sinh, các câu nói về Hình (tức Kình Dương) như Hình cùng Đào Hoa, Hình cùng Ám, Quyền và Hình hợp Sát không thuộc về Đà La nên không được đưa vào đây. Câu cùng Hỏa, Linh làm bạn hung thì chỉ hợp tăng, đạo không nói rõ chủ ngữ là Kình, Đà hay cả hai, nên cũng không được trình bày ở trên.",
+              "Bài quyết Đà La vào nam mệnh, chỉ dành cho lá số nam, có một câu cát: Đà La ở trong Mệnh, câu tiếp theo ghi “càng mừng người sinh ở tứ mộ”, được Tử Vi, Văn Xương, Thiên Phủ hợp thì tài lộc dồi dào, danh vang xa. Bài ấy cũng có một câu hung: Đà La ở đất hãm thì chẳng đáng nghe, khẩu thiệt quan phi suốt đời, của tán người lìa, cô độc, làm gì cũng không như ý. Bài quyết Đà La vào nữ mệnh, chỉ dành cho lá số nữ, ghi nữ mệnh gặp Đà La mà có cát tinh thêm vào thì dung nhan dâm đãng; hung sát ở tam phương chiếu phá thì phải phòng phân ly với chủ nhân ông.",
+              "Về vận hạn, chỉ áp dụng cho hạn hoặc lưu niên: bài quyết Đà La nhập hạn ghi hạn gặp Đà La thì nhiều việc, phải nhẫn nại, khiêm hòa; nếu không có cát tinh cùng hội thì như một giấc mộng Nam Kha. Bài ấy ghi tiếp: Đà, Dương giáp Thân, giáp Mệnh, Hỏa, Linh, Không, Kiếp lại đến làm hại, Thiên Lộc không gặp đất sinh vượng thì hình vợ khắc con, chẳng tốt. Câu phú ghi Kình, Đà, Linh gặp ở lưu niên thì mặt có sẹo, vết; lời Ngọc Thiềm tiên sinh ghi Tham, Hao ở lưu niên thì mặt có vết thích, hai hạn lại gặp như thế thì tai hại sinh ra bất thường. Cách cục Kình, Đà giáp Kỵ là bại cục, ví như Mệnh ở Thân có Kỵ, Kình ở Dậu, Đà ở Mùi giáp lại, thì Mệnh và năm vận hung, cô, bần, hình khắc; nếu chỉ có Lộc Tồn thủ mà không có cát tinh cùng cung thì cũng có tai ương. Đây là lời của sách cổ, không phải lời tiên đoán.",
+              "Một bản chép còn có các mục luận Đà La theo từng cung, không được trình bày ở trên. Trong đó có những câu hung nặng. Về hôn nhân: Kình, Đà nhập Miếu thêm cát tinh thì lấy muộn để tránh hình khắc hoặc lâu bền; ở đất hãm thì khắc sớm, thêm Nhật, Nguyệt, Cự, Cơ, Hỏa, Linh, Vũ, Sát thì chủ sinh ly. Về con cái: Kình, Đà ở cung hãm thì cô đơn, có cát tinh miếu vượng thì có một người, cung đối có nhiều cát tinh không bị sát xung thì cũng có ba bốn người, gặp Hao, Sát, Kỵ ở bản cung thì tuyệt tự. Một mục khác ghi Đà La thì tuổi nhỏ gặp tai, mài mòn môi răng đầu mặt, có thương phá mới kéo dài tuổi thọ. Các mục còn lại nói về cầu tài vất vả, ra ngoài gặp quý nhân hoặc chuốc thị phi, người dưới thiếu sức và oán chủ, chức vị bình thường hoặc chỉ hư danh, rời tổ vất vả, có phúc lộc khi nhập Miếu, và tuổi nhỏ hình thương, rời tổ, mang hai họ. Đây là quan niệm của sách cổ, không phải lời tiên đoán về hôn nhân, con cái hay tuổi thọ của ai."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": "Tứ sát",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": true
+            },
+            "dipper": {
+              "value": "bac_dau",
+              "disputed": false
+            },
+            "transformation": {
+              "termVi": "Kỵ",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "calamity_star",
+              "labelVi": "Tai ương, hung thần mọi cung",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "crooked_heart_hidden_tears",
+              "labelVi": "Lòng không ngay, lệ thầm dai dẳng",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "fierce_unyielding_nature",
+              "labelVi": "Cứng cỏi, dữ dằn, kiêu ngạo",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "sudden_rise_sudden_ruin_drifting",
+              "labelVi": "Chợt thành chợt bại, phiêu bạt",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wavering_no_completion",
+              "labelVi": "Tiến lui do dự, có đầu không cuối",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "leaves_ancestral_estate",
+              "labelVi": "Không giữ được tổ nghiệp",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "disfigurement",
+              "labelVi": "Thân thô, diện mạo tì vết",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "bright_military_rise",
+              "labelVi": "Ở Miếu, võ nghiệp phát đột ngột",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "hoa_tinh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Hỏa Tinh là sát tinh thuộc nhóm Tứ sát. Sách cổ ghi sao hành Hỏa, thuộc Nam đẩu; không bảng nào ghi hóa khí cho sao này. Sách mô tả Hỏa Tinh là sao không tốt ở cung nào, chủ tính cứng mạnh, nổi bật khác người, và mang theo thương tích trên thân thể. Mức hung cát của sao được sách phân theo phương sinh, chi năm sinh và độ sáng; chỉ trong vài tổ hợp, như cùng độ với Tham Lang nhập Miếu hoặc ở đất Vượng, Hỏa Tinh mới thành cách giàu sang. Các nguồn ghi không thống nhất trục phân độ sáng của sao này."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép rằng chỉ khi Hỏa Tinh cùng độ với Tham Lang ở Miếu, Vượng thì sớm lập công nơi biên ải, thành cách giàu có, có chức vị. Hỏa Tinh và Linh Tinh gặp nhau thì tiếng tăm vang dội; Hỏa, Linh ở cung Vượng cũng được luận là có phúc. Theo một dòng, Kình Dương cùng Hỏa Tinh đồng cung là quyền uy áp chúng, tuổi Thìn, Tuất tốt nhất. Người sinh phương đông nam được xem là hợp với sao này, và có nhiều cát tinh thì được phúc."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Hỏa Tinh không tốt ở bất cứ cung nào. Sách ghi người có sao này hay bị thương ở môi, răng, tay chân, tóc khác thường, tướng mạo dị biệt. Cùng Kình Dương đồng cung thì chủ tai họa từ lúc thơ ấu, cô độc, hình khắc người thân, thành cách thấp; sách cho chỉ làm con nuôi nhà khác hoặc nhận cha mẹ khác mới đỡ. Theo một dòng khác, Kình gặp Hỏa, Linh là hạ cách. Đây là quan niệm của sách cổ, không phải lời tiên đoán."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế tùy toàn bộ lá số. Về phương sinh và năm sinh: sách cổ cho Hỏa Tinh lợi cho người sinh phương đông nam, bất lợi cho phương tây bắc; người tuổi Dần, Mão, Tị, Ngọ chịu họa nhẹ hơn. Bản đời Thanh còn chia theo tam hợp chi năm sinh của đương số: tuổi Dần, Ngọ, Tuất thì hợp; tuổi Thân, Tí, Thìn thì hãm, tai ương khốn đốn; tuổi Tị, Dậu, Sửu thì đắc địa, tốt; tuổi Hợi, Mão, Mùi thì có lợi; gặp nhiều cát tinh thì được phúc. Hai bản khác dùng chính các tam hợp ấy nhưng xếp theo cung, xem phần dị bản.",
+              "Về độ sáng và cung: bảng ở phần phú ghi Hỏa Tinh nhập Miếu ở Dần, Ngọ, Tuất, đắc địa ở Tị, Dậu, Sửu, hãm ở Thân, Tí, Thìn; Hỏa, Linh ở cung Vượng được luận là phúc. Hỏa, Linh ở Thiên Di thì chủ đi xa cô độc.",
+              "Về sao đi cùng: Hỏa và Linh gặp nhau thì danh tiếng vang dội; nhưng Hỏa, Linh giáp Mệnh thì thành phá cách, có nhiều cát tinh vẫn tạm được, nặng nhất là khi giáp sao Kỵ. Kình cùng Hỏa đồng cung thì quyền uy, Thìn, Tuất tốt nhất; Kình gặp Hỏa, Linh lại là hạ cách. Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh thì lưng gù; Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở ba điểm. Về trục độ sáng, một bản gắn các nhóm tam hợp với chi năm sinh của đương số, còn hai bản khác gắn chính các nhóm ấy với cung; cả hai cách được giữ như những hồ sơ song song. Về nhãn loại sao, các đoạn dùng hai tên gọi khác nhau; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Về Kình gặp Hỏa, một câu cho là quyền uy, câu khác cho là cách thấp. Không có phán quyết chọn bên."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về thương tích, cô độc hay yểu chiết là quan niệm của sách cổ.",
+              "Cách an Hỏa Tinh theo chiều thuận nghịch mà phần mềm dùng không có trong các dòng chữ Hán được dẫn; chỉ có cung khởi đời Minh do AI chép.",
+              "Không bảng nào ghi hóa khí cho Hỏa Tinh; một lời chú có lẽ không chỉ sao này nên không được dùng.",
+              "Câu chú về nghèo khó, yểu chiết khi Kình gặp Hỏa, Linh ở đất hãm chỉ nói về nữ mệnh nên không được dùng ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": "Tứ sát",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "nam_dau",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "strong_outstanding_nature",
+              "labelVi": "Tính cứng mạnh, nổi bật",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "bodily_marks_injury",
+              "labelVi": "Thương tích môi răng tay chân",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "unfavourable_in_all_palaces",
+              "labelVi": "Không tốt ở cung nào",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": true
+            },
+            {
+              "key": "frontier_merit_with_tham_lang",
+              "labelVi": "Cùng Tham Lang Miếu Vượng, lập công biên ải",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "infant_calamity_with_kinh",
+              "labelVi": "Đồng cung Kình, tai họa thơ ấu, cô khắc",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "linh_tinh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "9d0b566fc988556500fb9cacba5cc755f2e851d148c1abdc69a7fa6c57216bae",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Linh Tinh là sát tinh thuộc nhóm Tứ sát, đi đôi với Hỏa Tinh. Sách cổ ghi sao hành Hỏa, thuộc Nam đẩu; các bản chép được dẫn không ghi hóa khí. Sách mô tả Linh Tinh tính độc, hình thần phá tướng, tức diện mạo có tì vết, nhưng cũng gan dạ, xuất chúng. Sao được luận tốt cho người tuổi Dần, Ngọ, Tuất và trong vài tổ hợp sao, còn ở đất hãm thì sách cổ gắn với hình thương, yểu chiết hoặc ly tổ. Các bảng độ sáng của Linh Tinh giữa các bản không thống nhất."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Linh Tinh đem lại quyền hành và chức vị cho người tuổi Dần, Ngọ, Tuất; người sinh phương đông nam thì hạn vận phúc dày. Linh Tinh nhập Miếu gặp Tham Lang hoặc Vũ Khúc thì uy trấn biên cương; nếu lại hội Tử Vi, Thiên Phủ và Tả Phù, Hữu Bật thì không quý cũng giàu. Hỏa và Linh gặp nhau thì danh tiếng vang dội; Hỏa, Linh ở cung Vượng cũng được luận là có phúc; Tứ sát gặp cát tinh thì chủ giàu."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Linh Tinh tính độc; hình thần phá tướng, tức diện mạo có tì vết. Ở đất hãm, sách ghi hoặc yểu chiết, hoặc mặt mang thương tích mà lại được kéo dài tuổi thọ, hoặc phải rời tổ nhận cha mẹ khác. Người sinh phương tây bắc thì hạn vận thăng trầm, dù có giàu sang cũng không bền. Hỏa, Linh giáp Mệnh thì phá cách; nếu nhiều cát tinh thì còn tạm được, chỉ khi giáp sao Kỵ thì đặc biệt hung. Kình gặp Hỏa, Linh thì hạ cách. Các dấu hiệu về tuổi thọ ở đây là quan niệm của sách cổ, không phải lời tiên đoán."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế tùy toàn bộ lá số. Về năm sinh và phương sinh: người tuổi Dần, Ngọ, Tuất được Linh Tinh đem lại quyền chức; người sinh phương đông nam thì hạn vận phúc dày, người sinh tây bắc thì hạn vận thăng trầm, giàu sang không bền.",
+              "Về độ sáng và cung: Hỏa, Linh ở cung Vượng được luận là phúc; Linh Tinh ở đất hãm thì chủ yểu, thương tích ở mặt hoặc ly tổ. Hỏa, Linh ở Thiên Di thì đi xa cô độc.",
+              "Về sao đi cùng: Linh Tinh nhập Miếu gặp Tham Lang hoặc Vũ Khúc thì uy trấn biên cương, hội thêm Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì không quý cũng giàu. Hỏa và Linh gặp nhau thì danh tiếng lớn, nhưng giáp Mệnh thì phá cách: nhiều cát tinh thì còn tạm được, chỉ khi giáp sao Kỵ thì đặc biệt hung. Kình gặp Hỏa, Linh là cách thấp. Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh thì lưng gù; Tứ sát gặp cát tinh thì giàu, gặp hung tinh thì là điều kỵ, thành xấu."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở hai điểm. Về bảng độ sáng, một bản đời Thanh ghi bảng giống hệt bảng của Hỏa Tinh, có lẽ là chép lại, đây chỉ là suy đoán; còn bản đời Minh do AI chép cho một bảng riêng. Về nhãn loại sao, các đoạn dùng hai tên gọi khác nhau; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Không có phán quyết chọn bên."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về yểu chiết hay thương tích là quan niệm của sách cổ, không phải tiên đoán.",
+              "Phần hỏi đáp riêng về Linh Tinh trong một bản chép chưa được dùng ở đây.",
+              "Bảng độ sáng đời Minh là bản duy nhất của loại này và chỉ có bản chép của AI.",
+              "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: lời chú rằng khi Kình gặp Hỏa, Linh thì nữ mệnh ở Miếu, Vượng còn tạm được, ở đất hãm thì hạ tiện, nghèo khó, yểu chiết; và câu trong mục chính rằng nữ mệnh tính cương, trái lục thân, hại chồng khắc con, gặp cát tinh mới được đủ đầy. Các bài phú riêng cho nam mệnh, nữ mệnh và cho hạn cũng không được trình bày ở đây.",
+              "Sách cổ còn chép thêm mấy câu riêng về hạn và lưu niên có Linh Tinh đi cùng sao khác (Cự Môn, Hỏa Tinh gặp ác hạn; Kình Dương, Linh Tinh thủ Mệnh gặp lưu niên Bạch Hổ; Kình, Đà ở lưu niên gặp Linh Tinh), cùng các câu luận Linh Tinh ở từng cung, trong đó có lời về anh em và về hình khắc người thân. Các câu ấy có trong sách nhưng không được trình bày ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": "Tứ sát",
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "nam_dau",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "venomous_nature_disfigured",
+              "labelVi": "Tính độc, diện mạo tì vết",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "bold_outstanding",
+              "labelVi": "Gan dạ, xuất chúng",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "authority_for_yin_ngo_tuat_natives",
+              "labelVi": "Tuổi Dần Ngọ Tuất được quyền chức",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "awe_on_frontier_with_tham_vu",
+              "labelVi": "Nhập Miếu gặp Tham Vũ, uy trấn biên cương",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "rich_or_noble_with_tu_phu_ta_huu",
+              "labelVi": "Thêm Tử Phủ Tả Hữu, giàu hoặc quý",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "fallen_early_death_or_disfigured",
+              "labelVi": "Đất hãm, yểu, thương mặt hoặc ly tổ",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "limits_fortunate_southeast",
+              "labelVi": "Sinh đông nam, hạn vận phúc dày",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "wealth_not_lasting_northwest",
+              "labelVi": "Sinh tây bắc, hạn vận thăng trầm, giàu sang không bền",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "dia_khong",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b74b490e2050197fd748565d4e2a0195d50832ded35feaba071067ec57766073",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Địa Không là sát tinh, đi đôi với Địa Kiếp. Thực hành Việt Nam xếp sao vào nhóm Lục sát, một tên gọi không có trong các bản chép. Lời chú tính Kiếp, Không vào hàng hung sát (cùng Kình, Đà, hoặc Kình, Linh tùy câu) và thế giáp xấu; Tứ sát của sách chỉ gồm Kình, Đà, Hỏa, Linh. Các bản dẫn không ghi hành, Nam Bắc đẩu, hóa khí hay độ sáng cho Địa Không. Sách cổ mô tả sao là thần không vong, gọi là cầu gãy, chủ việc làm trống rỗng, của cải khó tụ; rời quê tổ thì lại vinh hiển."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Các nguồn được dẫn ghi ít ý nghĩa tốt cho Địa Không. Sách cổ chép rằng có cát tinh thì họa nhẹ hơn; rời quê tổ thì lại phát đạt. Câu phú cho rằng Địa Không thủ Mệnh thì chủ xuất gia, và nếu có Văn Xương, Thiên Tướng thì thật đáng khen; câu phú này có dị bản (xem phần dị bản)."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Địa Không là thần không vong, được gọi là cầu gãy; nhiều không thì không tốt. Sách mô tả tính ác, việc làm trống rỗng, không đi đường ngay; đời nhiều thành bại, không tích được của. Gặp ít sao trong Tứ sát thì tầm thường, gặp nhiều thì hèn kém. Kiếp, Không giáp Mệnh thì thành bại cục; lời chú nói thêm giáp Kỵ thì cũng hung, cô độc, nghèo, hình thương (bản đời Minh ghi càng hung, cô bần, hình khắc), nhưng câu này có thể chỉ nói về vận hạn (xem phần điều kiện). Kiếp, Không ở Tài Bạch hoặc Phúc Đức thì sinh ra nghèo hèn; Phúc Đức gặp Không, Kiếp thì bôn ba mà không có sức. Với nữ mệnh, sách cổ ghi Địa Không đơn thủ (một mình giữ cung) thì chỉ có thể làm thiếp, kỹ nữ hoặc tì nữ."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+              "Về cung: câu phú cho rằng Địa Không ở Mệnh thì chủ xuất gia, có Văn Xương và Thiên Tướng thì được khen; câu này có dị bản. Kiếp, Không ở Tài Bạch hoặc Phúc Đức thì sinh ra nghèo hèn; Phúc Đức gặp Không, Kiếp thì bôn ba vô lực.",
+              "Về sao đi cùng: có cát tinh thì họa giảm; gặp ít sao trong Tứ sát thì tầm thường, nhiều thì hèn kém. Kiếp, Không giáp Mệnh thì thành bại cục; giáp Kỵ thì cũng hung, cô độc, nghèo, hình thương, nhưng câu về giáp Kỵ đứng ngay sau câu nói về vận hạn nên chưa rõ có áp cho lá số gốc hay chỉ cho hạn. Tử Vi ở Mão, Dậu gặp Kiếp, Không và Tứ sát thì thường là người tu hành. Câu cho rằng Tứ sát ở Thân, Mệnh lại được phúc là một dị bản, không dùng làm nghĩa tốt; xem phần dị bản.",
+              "Về giới: lời về nữ mệnh có Địa Không đơn thủ (chỉ làm thiếp, kỹ nữ, tì nữ) chỉ được sách ghi cho nữ mệnh; câu này không nói rõ cung nào."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở ba điểm. Câu phú về Địa Không ở Mệnh có dị bản: bản đời Thanh ghi gặp Tứ sát ở Thân, Mệnh thì được che chở, chịu ơn, phúc tốt, trái với nhận định nhiều sát thì hèn kém trong chính mục này; bản đời Minh ở cùng chỗ ghi Văn Khúc ở Thân, Mệnh thì được che chở, thanh nhàn, phúc tốt. Câu mở đầu của bài phú ấy cũng khác chữ: bản đời Thanh nêu đích danh Địa Không cùng Văn Xương, Thiên Tướng, bản đời Minh chỉ nói chung về đất không (không hương) và văn tinh. Ngoài ra, các bản không thống nhất sao nào tạo nên hình ảnh cánh gãy giữa trời lúc sinh: một nguồn gán cho cả cặp Kiếp, Không, nguồn khác chỉ nêu Thiên Không (câu mang tên Thiên Không này chỉ được nhắc để cho thấy chỗ khác nhau, không dùng làm nghĩa của Địa Không). Không có phán quyết chọn bên."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về đường tu, hôn nhân hay tài sản của ai chỉ từ một sao.",
+              "Hành Hỏa chỉ được ghi cho tên Thiên Không trong câu Thiên Không, Địa Kiếp thuộc Hỏa; các nguồn chưa làm rõ Thiên Không và Địa Không có phải cùng một sao hay không, nên ở đây không ghi hành cho Địa Không và các đoạn mang tên Thiên Không cũng chưa được đưa vào.",
+              "Các câu bản đời Minh được dẫn chỉ có trong một bản chép duy nhất, là bản đọc do AI chép từ ảnh chụp sách.",
+              "Việc xếp vào Lục sát là thực hành Việt Nam, không phải thuật ngữ của các bản chép.",
+              "Sách cổ còn có những câu riêng cho vận hạn, chỉ áp dụng cho hạn, không được trình bày ở các phần trên. Đoạn mô tả chính của Địa Không kết thúc bằng câu: Thái Tuế, hai hạn gặp sao này mà có chính tinh thêm cát tinh thì bình an, rồi dẫn lời kinh rằng Hạng Vũ anh hùng, hạn đến Thiên Không mà mất nước; một bản chép đời Minh, bản đọc do AI, có câu tương tự, với lời chú là cả đại hạn và tiểu hạn đều gặp Thiên Không. Bài quyết về cát hung khi Địa Không nhập hạn, tuy câu thơ ghi tên Thiên Không, chép: hạn gặp sao này thì phá ruộng vườn, vợ con phải phòng tổn thương, tiền của không chỉ hao mất nhiều mà còn lo thọ mệnh về suối vàng. Bài quyết Địa Kiếp, Địa Không cùng nhập hạn có một câu cát: Cực ở Mão, Dậu mà Kiếp, Không đến thì làm tăng, làm đạo, phúc hưng thịnh, vui hưởng núi rừng, có pháp hiệu, phúc thọ song toàn đến tuổi già. Bài ấy cũng có một câu hung: Kiếp, Không ở hai hạn là rất trái ngang, phu tử ở nước Trần cũng hết lương, Hạng Vũ anh hùng từng mất nước, Lục Châu gặp cảnh này mà gieo lầu chết. Một câu phú khác cũng ghi Kiếp, Không đến hạn thì Sở vương mất nước, Lục Châu mất. Đây là lời của sách cổ, dùng điển tích, không phải lời tiên đoán về gia đình, tài sản hay tuổi thọ của ai."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "emptiness_spirit_broken_bridge",
+              "labelVi": "Thần không vong, cầu gãy",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": true
+            },
+            {
+              "key": "evil_empty_conduct",
+              "labelVi": "Tính ác, việc làm trống rỗng",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_not_gathered",
+              "labelVi": "Nhiều thành bại, của không tụ",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "prosper_after_leaving_ancestry",
+              "labelVi": "Rời quê tổ thì phát",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "graded_by_malefics",
+              "labelVi": "Ít sát tầm thường, nhiều sát hèn kém",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "renunciation_in_ming",
+              "labelVi": "Ở Mệnh, câu phú cho chủ xuất gia",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "dia_kiep",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "92ea88479ccb284e0c21f26bff7ce8ff62f2ad0508c2f29740c69b3aff00fdbb",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Địa Kiếp là sát tinh. Trong thực hành Việt Nam, sao được xếp vào nhóm Lục sát cùng Địa Không và Tứ sát; tên Lục sát không phải thuật ngữ của các bản chép được dẫn. Lời chú tính Kiếp, Không vào hàng hung sát (cùng Kình, Đà, hoặc Kình, Linh tùy câu) và thế giáp xấu; Tứ sát của sách chỉ gồm Kình, Đà, Hỏa, Linh. Sách cổ ghi Địa Kiếp hành Hỏa; các bản chép được dẫn không ghi Nam Bắc đẩu, hóa khí hay độ sáng. Sao được mô tả là thần cướp đoạt, sát hại, chủ hành vi liều lĩnh lệch lạc, bệnh tật và bất ổn khi ở Mệnh."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Các nguồn được dẫn ghi rất ít ý nghĩa tốt cho Địa Kiếp. Điều gần nhất với mặt cát là nhận định rằng khi có cát tinh đi cùng thì họa của sao được giảm nhẹ; sách không nói sao tự thân đem lại phúc."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Sách cổ gọi Địa Kiếp là thần của cướp đoạt và sát hại. Sách mô tả tính ác, làm việc ngông cuồng liều lĩnh, dù động hay tĩnh cũng làm tăng điều ác, không đi đường ngay, hay làm điều lệch lạc. Ở Mệnh thì xưa nay chủ bệnh tật và nhiều phiền nhiễu; gặp ở Mệnh, sách ví như chèo thuyền trên sóng, và lời chú đời Minh ghi là tầm thường, của cải không giữ được, thêm sát tinh và Hóa Kỵ thì càng hung. Khi nhiều sát tinh hội ở tam phương tứ chính, sách cổ luận là thọ không dài; đây là quan niệm của sách cổ, không phải tiên đoán về tuổi thọ của ai."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+              "Về cung: Kiếp, Không ở Tài Bạch hay Phúc Đức thì sách cổ cho là sinh ra nghèo hèn. Phúc Đức gặp Không, Kiếp thì bôn ba mà không có sức. Ngoài ra, Kiếp, Không lúc sinh được ví như cánh gãy giữa trời, nhưng các bản không thống nhất sao nào tạo nên hình ảnh này.",
+              "Về thế giáp và sao đi cùng: Kiếp, Không giáp Mệnh thì phá cách, đến năm hạn gặp cũng xấu; giáp sao Kỵ thì càng nặng, chủ cô độc, nghèo, hình thương, hình khắc. Địa Kiếp ở Mệnh cùng Kình Dương và Hỏa Tinh thì vất vả giữ nhà, phải đề phòng chuyện nội thất (phòng the). Tử Vi ở Mão, Dậu gặp Kiếp, Không và Tứ sát thì thường là người tu hành xuất thế. Có cát tinh đi cùng thì họa nhẹ hơn; nhiều sát tinh hội ở tam phương tứ chính thì luận là thọ không dài."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau về sao tạo nên hình ảnh cánh gãy giữa trời lúc sinh: một nguồn gán cho cả cặp Kiếp, Không; một nguồn chỉ nêu một sao; một nguồn khác cũng chỉ nêu một sao nhưng kèm lời chú riêng. Câu hỏi này gắn với việc xác định danh tính hai sao Kiếp, Không vẫn còn để ngỏ, nên không có phán quyết. Còn hình ảnh thuyền trên sóng thì cả hai nguồn đều gán cho Kiếp ở Mệnh; điểm khác biệt chỉ nằm ở nửa câu về cánh gãy."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về bệnh tật hay thọ yểu là quan niệm của sách cổ.",
+              "Việc xếp Địa Kiếp vào Lục sát là thực hành Việt Nam, không phải thuật ngữ trong các bản chép được dẫn, và các bản liệt kê không nhất quán.",
+              "Các bảng được dẫn không ghi Nam Bắc đẩu cho Kiếp, Không; một ví dụ về thế giáp trong hai bản in một vị trí không thể giáp được, có lẽ là lỗi in chung.",
+              "Phần hỏi đáp về sao này trong một bản chép chưa được dùng ở đây.",
+              "Mục chính của sao còn một câu riêng cho nữ mệnh: sách cổ cho rằng nữ mệnh chỉ có thể làm thiếp, kỹ nữ hoặc tì nữ mà thôi. Câu này chỉ nói về nữ mệnh nên không được tính vào các nhận định chung ở trên; đây là quan niệm của sách cổ, không phải lời tiên đoán.",
+              "Các câu luận về hạn (đại hạn, tiểu hạn, lưu niên) gặp Kiếp, Không và một số cách cục có tên riêng không được trình bày ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "sat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "robbery_killing_spirit",
+              "labelVi": "Thần cướp đoạt, sát hại",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "evil_reckless_conduct",
+              "labelVi": "Tính ác, liều lĩnh, không đi đường ngay",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "lighter_with_auspicious",
+              "labelVi": "Gặp cát tinh, họa nhẹ hơn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "short_life_with_many_malefics",
+              "labelVi": "Tam phương tứ chính nhiều sát, thọ không dài",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "illness_and_troubles_in_ming",
+              "labelVi": "Ở Mệnh, bệnh tật, nhiều phiền nhiễu",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "boat_on_waves",
+              "labelVi": "Như thuyền trên sóng, của không giữ",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "van_xuong",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "8fdf0ba192b2d7e17d0015b82057be5d036e520e21d6afec5f754e932339590c",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Văn Xương là cát tinh, trong thực hành Việt Nam thuộc nhóm Lục cát gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt; tuy vậy tên Lục cát không phải thuật ngữ của các bản chép được dẫn, nơi nhóm cát tinh gồm một tập sao khác. Sách cổ ghi sao hành Kim, thuộc cả Nam đẩu và Bắc đẩu, và tính sao trong các thế giáp tốt. Văn Xương chủ khoa cử, đứng đầu các văn tinh, gắn với dung mạo thanh tú và tài học đa năng. Ở đất hãm, đơn độc gặp sát tinh thì mang bệnh tật; Xương, Khúc ở cung hãm bị hung sát phá thì chỉ có hư danh; Xương, Khúc cùng Phá Quân ở Dần, Mão bị sát tinh, Kình Dương xung phá thì bôn ba vất vả."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa. Văn Xương cùng Vũ Khúc thì học rộng, giỏi nhiều việc; lời chú kèm câu này giới hạn ở Thân, Mệnh tại bốn cung tứ mộ (Thìn, Tuất, Sửu, Mùi), Mão, Dậu hoặc Tị, Hợi, và dặn phải xét tam phương (bản đời Thanh ghi rõ Khoa, Quyền, Lộc). Văn Xương, Vũ Khúc ở Thân, Mệnh thì theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, là văn võ kiêm toàn; bản đời Thanh ở chỗ chữ “võ” lại chép chữ “chính”. Cùng Tả Phù thì chức vị lên tới hàng tam đài."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Văn Xương ở đất hãm, đơn độc lại gặp sát tinh thì mang bệnh tật, tuy vẫn có thể kéo dài tuổi thọ. Xương, Khúc ở cung hãm bị hung sát phá, gồm Kình, Đà, Không, Kiếp, thì chỉ có hư danh. Xương, Khúc cùng Liêm Trinh ở Tị, Hợi thì chủ gặp hình phạt, không tốt, lại hay khoe khoang. Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba. Xương, Khúc ở nơi hung địa thì “lâm tuyền lãnh đạm”, tức lạnh lẽo chốn rừng suối; câu này thường được hiểu là sống ẩn dật, không được trọng dụng."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về vị trí: một câu phú cho Thìn, Tị là Vượng địa của Văn Xương, Ngọ là có lợi, Mão, Dậu là không ưa, và sao không lợi cho người sinh thuộc Hỏa; câu phú không nói rõ Hỏa ở đây là gì, cách hiểu thường gặp là mệnh nạp âm Hỏa. Bảng độ sáng đời Thanh và đời Minh như nhau, ghi Miếu ở Tị, Dậu, Sửu, đắc địa ở Thân, Tí, Thìn, hãm ở Dần, Ngọ, Tuất. Xương, Khúc ở Tị, Hợi thì không quý cũng rất giàu. Xương, Khúc ở Sửu, Mùi với người sinh giờ Mão, Dậu thì được gần thiên nhan, nhưng chỉ khi ở Mệnh và có hóa cát. Văn Xương ở đất hãm thì trước khó sau dễ.",
+              "Về sao đi cùng: gặp Kình Dương, Hỏa Tinh, Linh Tinh thì thành người sống bằng nghề, kỹ năng; Xương, Khúc và Tả, Hữu gặp Kình, Đà thì có nốt ruồi lạ. Văn Xương ở Vượng địa thì có nốt ruồi kín, hãm thì có vết ban, vết đốm. Xương, Khúc gặp Lộc Tồn thì đặc biệt tốt.",
+              "Về thế giáp: Xương, Khúc giáp Mệnh là cách rất quý, không quý cũng giàu, ví dụ Mệnh ở Sửu, Xương ở Dần, Khúc ở Tí; nhưng chỉ luận như vậy khi có nhiều cát tinh."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau về cung tốt và cung xấu của Văn Xương. Một câu phú cho Thìn, Tị là Vượng địa, Ngọ có lợi, Mão, Dậu không ưa. Các bảng độ sáng lại xếp Dậu vào Miếu và Ngọ vào đất hãm, cùng với Dần, Tuất. Một đoạn khác lại gọi Dần, Ngọ, Tuất là đắc địa, kèm điều kiện Thiên can (người sinh năm Đinh, Kỷ, Giáp, Canh thành cách tài quan). Vì vậy các nhận định dựa vào “đất hãm” ở trên tùy thuộc vào cách ghi được dùng. Chưa có phán quyết."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về học vấn hay khoa danh của ai chỉ từ một sao.",
+              "Không có quy tắc an Văn Xương trong các dòng được dẫn; vai trò của sao trong Tứ Hóa không được trình bày ở đây.",
+              "Tên Lục cát là thực hành Việt Nam; phần hỏi đáp riêng về sao trong một bản chép chưa được trình bày ở đây.",
+              "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Văn Xương nhập Miếu thì bình thường, thêm cát tinh thì giàu sang, ở đất hãm gặp Kình Dương, Hỏa Tinh, Cự Môn, Thiên Cơ, sát tinh, sao Kỵ thì hạ tiện, dâm, làm kỹ nữ, tôi tớ. Bản khác ghi phụ nữ có Xương, Khúc thì thông minh, giàu sang nhưng nhiều dâm. Bài ca về Văn Xương trong mệnh nữ có câu tốt: Văn Xương ở Thân, Mệnh thì thanh tú, phúc dài, có Tử Vi, Thiên Phủ xung chiếu hay tam hợp chiếu thì giàu sang; lại có câu xấu: Văn Xương gặp Liêm Trinh ở đất hãm cùng Kình Dương, Hỏa Tinh, sao Kỵ thì nếu không làm kỹ nữ thì rốt cuộc yểu thọ, làm vợ lẽ cũng bị chủ coi nhẹ. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Sách cũng có bài ca riêng cho lá số nam và nhiều câu luận về đại hạn, tiểu hạn, lưu niên, gồm cả câu tốt (chí lớn, của nhiều, đỗ đạt khoa danh) lẫn câu rất xấu (yểu chiết, hình thương, quan phi, khẩu thiệt, phá gia tài, lo nạn sông nước); các câu dành riêng cho lá số nam và các câu về hạn này không được trình bày ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "nam_bac_dau",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "head_of_literary_stars_exams",
+              "labelVi": "Chủ khoa cử, đứng đầu văn tinh",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "refined_handsome_appearance",
+              "labelVi": "Mày mắt thanh tú, tướng đẹp",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "clever_versatile",
+              "labelVi": "Khéo léo, học rộng, đa tài",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_fame_with_yang_liang_lu",
+              "labelVi": "Gặp Dương Lương Lộc, giàu sang hiển danh",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "fallen_hard_then_easy",
+              "labelVi": "Đất hãm, trước khó sau dễ",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "craftsman_with_malefics",
+              "labelVi": "Gặp Kình Hỏa Linh, sống bằng nghề",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "fallen_alone_illness",
+              "labelVi": "Hãm, đơn độc gặp sát, mang bệnh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "marks_by_brightness",
+              "labelVi": "Vượng có nốt ruồi kín, hãm có vết ban",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "van_khuc",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Văn Khúc là cát tinh, đi đôi với Văn Xương; trong thực hành Việt Nam thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn. Sách cổ ghi sao hành Thủy, thuộc Bắc đẩu. Văn Khúc chủ khoa cử; gặp Văn Xương và cát tinh thì đỗ đạt, đi với Tham Lang, Hỏa Tinh thì thành cách tướng soái. Ngược lại, khi đơn độc gặp sát tinh hoặc ở thế hãm cùng các sát tinh, sách cổ cho là hạng người vô danh, xảo ngôn, thậm chí gắn với dấu hiệu yểu chiết."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Văn Khúc chủ khoa cử; gặp Văn Xương cùng cát tinh thì đỗ đạt. Cùng Tham Lang và Hỏa Tinh đồng cung hay tam hợp thì là mệnh tướng soái, công khanh. Cùng Thiên Đồng, Thiên Lương, Vũ Khúc ở cung Vượng thì thông minh, quả quyết. Ở Hợi, Mão, Mùi là Vượng địa, cùng Thiên Lương, Thiên Tướng thì thông minh, học rộng. Văn Khúc và Vũ Khúc nhập Miếu gặp Tả Phù, Hữu Bật là bậc tướng tài."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Văn Khúc đơn thủ Thân, Mệnh lại gặp sát tinh thì là kẻ vô danh, xảo ngôn nịnh bợ. Ở nơi hãm cùng Vũ Khúc hoặc Liêm Trinh, Kình Dương, Thất Sát, Phá Quân, Tham Lang thì chủ mất mạng, yểu chiết; một bản khác ghi ở Ngọ, Tuất bị Cự Môn, Kình, Đà xung thì yểu và gặp hiểm nạn sông nước. Cùng Thiên Đồng, Thiên Lương, Vũ Khúc mà bị Kình, Đà, Hỏa, Linh xung, hoặc cùng Lương, Tướng mà bị phá, thì chỉ hợp đường tu hành. Các dấu hiệu về tuổi thọ ở đây là quan niệm truyền thống, không phải tiên đoán."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về độ sáng: bảng đời Minh, do AI chép, và các dòng của một bản đời Thanh có ghi vị trí Miếu, Vượng, hãm; Văn Khúc ở Vượng địa thì có nốt ruồi kín, hãm thì có vết, sẹo. Văn Khúc và Vũ Khúc ở cung Vượng thì danh tiếng uy nghi, Văn Khúc đứng đầu ở Tí, thứ đến Mão, Dậu.",
+              "Về vị trí: Xương, Khúc ở Tị, Hợi thì không quý cũng rất giàu; ở Sửu, Mùi với người sinh giờ Mão, Dậu thì được gần thiên nhan, nhưng chỉ khi ở Mệnh và có hóa cát. Ở hung địa thì cô quạnh nơi rừng suối, không được trọng dụng.",
+              "Về sao đi cùng và thế giáp: Xương, Khúc giáp Mệnh là cách rất quý, không quý cũng giàu, chỉ luận vậy khi có nhiều cát tinh. Gặp Lộc Tồn thì đặc biệt tốt. Ở cung hãm bị Kình, Đà, Không, Kiếp phá thì hư danh. Cùng Liêm Trinh ở Tị, Hợi thì hình phạt, khoe khoang. Gặp Phá Quân ở Dần, Mão lại bị phá thì vất vả phiêu bạt. Xương, Khúc và Tả, Hữu gặp Kình, Đà thì có nốt ruồi lạ."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Về bảng độ sáng, các nguồn ghi khác nhau: bảng ở phần phú đời Thanh giống hệt bảng của Văn Xương, có lẽ là chép lại, đây chỉ là suy đoán; còn bảng đời Minh do AI chép và các dòng của bản đời Thanh cho một cách phân khác, xếp Hợi, Mão, Mùi vào Vượng địa và Ngọ, Tuất vào đất hãm. Các dòng đời Thanh ấy có trong hai bản số hóa của cùng một văn bản, nên việc chúng khớp nhau chỉ cho thấy văn bản được chép lại nhất quán, không phải xác nhận độc lập. Chưa có phán quyết."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về yểu chiết hay hiểm nạn là quan niệm của sách cổ, không phải tiên đoán.",
+              "Phần mở đầu hỏi đáp về sao trong một bản chép chưa được đưa vào; vai trò Tứ Hóa của sao được để lại cho phần nghiên cứu riêng.",
+              "Một lời chú gán cho Văn Khúc một vai trò trong hệ thống an sao theo vị trí Mệnh; vai trò này không được ghi như một thuộc tính."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "bac_dau",
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "governs_examinations",
+              "labelVi": "Chủ khoa cử",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "degree_with_wen_chang",
+              "labelVi": "Gặp Văn Xương, cát tinh, đỗ đạt",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "glib_nobody_with_malefics",
+              "labelVi": "Đơn thủ gặp sát, vô danh xảo ngôn",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "generalship_with_tham_hoa",
+              "labelVi": "Cùng Tham Hỏa, mệnh tướng soái",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "early_death_fallen_with_malefics",
+              "labelVi": "Hãm cùng sát tinh, yểu chiết",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "clever_decisive_with_dong_liang_vu",
+              "labelVi": "Cùng Đồng Lương Vũ, thông minh quả quyết",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "learned_with_liang_tuong",
+              "labelVi": "Cùng Lương Tướng, thông minh học rộng",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "marks_by_brightness",
+              "labelVi": "Vượng có nốt ruồi kín, hãm có vết sẹo",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": true
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_ma",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "4544aff457034911c052093d2d456ad02ce52603a3a689993a8b7f265c3ebc3f",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Thiên Mã được bảng sao xếp là cát tinh, nhưng không thuộc hàng chính diệu (chính tinh) trong bảng ấy; các bản chép được dẫn không ghi tên nhóm nào cho sao này, và ở đây sao không được xếp vào nhóm nào theo thực hành Việt Nam. Sách cổ ghi sao hành Hỏa; không ghi Nam Bắc đẩu, hóa khí hay độ sáng. Ý nghĩa của Thiên Mã phụ thuộc mạnh vào sao đi cùng: sách cổ cho Thiên Mã ưa nhất gặp Lộc Tồn, tạo thành thế Lộc Mã giao trì, và tốt khi có Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc thủ chiếu; ngược lại rất kỵ Triệt Lộ Không Vong (tức Triệt), khi ấy chủ bôn ba; sách còn ghi phạm vào các biến cách được kể tên thì chủ tai họa, bệnh tật."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Thiên Mã ưa nhất gặp Lộc Tồn; có Tử Vi, Thiên Phủ và Văn Xương, Văn Khúc thủ chiếu thì tốt. Lộc và Mã cùng hội, gọi là giao trì, được xem là điều đáng mừng nhất; lời chú đời Minh hiểu là Lộc và Mã đồng cung, với ví dụ người can Giáp có Lộc ở Dần, sinh năm Thân, Tý hoặc Thìn thì Mã cũng ở Dần; gặp như vậy là được đất (đắc địa), gọi là Lộc Mã giao trì. Thiên Mã ở bốn đất sinh (Dần, Thân, Tỵ, Hợi) tại cung Phu Thê thì giàu sang, được phong tặng; một bản ghi rõ hơn rằng khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Mã ở Phu Thê, hội cát tinh thì giàu sang, thêm Quyền, Lộc chiếu thì ắt nam làm quan, nữ được phong tặng."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách cổ, Thiên Mã rất kỵ Triệt Lộ Không Vong (tức Triệt). Mã gặp không vong thì bôn ba suốt đời; lời chú đời Minh hiểu không vong ở đây là Triệt và nêu ví dụ người tuổi Giáp có Triệt ở Thân, nếu Mệnh lập ở Thân thì bôn ba cả đời, hợp làm người tu hành (tăng, đạo). Sách cổ kể một danh sách biến cách của Thiên Mã (xem phần điều kiện) rồi ghi phạm vào các cách ấy thì đều chủ tai họa, bệnh tật; phạm vi chính xác của câu này chưa rõ, vì câu đứng sau cả danh sách và danh sách ấy có cả thế Lộc Mã giao trì. Thế Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì phần nhiều vất vả. Khi Mệnh ở Thìn, Tuất, Sửu, Mùi mà Thiên Mã ở cung Phu Thê, gặp sát tinh thì không tốt."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về sao đồng cung: sách cổ đặt tên cho từng biến cách của Thiên Mã: cùng Lộc Tồn là chiết tiên mã, cũng gọi Lộc Mã giao trì; cùng Tử Vi, Thiên Phủ là phù dư mã; cùng hình sát là phụ thi mã; cùng Hỏa Tinh là chiến mã; cùng Thái Dương, Thái Âm là thư hùng mã; gặp không vong là tử mã, vong mã; ở đất Tuyệt, Tử cũng là tử mã; gặp Đà La là chiết túc mã. Ý nghĩa riêng của từng biến cách không được ghi đầy đủ trong các đoạn được dẫn.",
+              "Về cung: khi Thiên Mã ở cung Mệnh hoặc cung Thân, sao được gọi là dịch mã. Ở cung Phu Thê tại bốn đất sinh thì giàu sang, được phong tặng; một bản ghi thêm rằng khi Mệnh ở Thìn, Tuất, Sửu, Mùi và Mã ở Phu Thê, hội cát tinh thì giàu sang, gặp sát tinh thì không tốt, có Quyền, Lộc chiếu thì ắt nam làm quan, nữ được phong tặng.",
+              "Về thế phá: Mã gặp Triệt Lộ Không Vong thì bôn ba; Lộc Mã giao trì gặp sát tinh, Kình Dương, Hỏa Tinh, Triệt thì vất vả."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về việc đi lại, hôn nhân hay sức khỏe của ai chỉ từ một sao.",
+              "Không bản nào được dẫn ghi độ sáng hay Nam Bắc đẩu cho Thiên Mã; quy tắc an sao chưa được chép.",
+              "Các lời chú đời Minh được dẫn ở đây chỉ có trong một bản chép duy nhất, là bản đọc do AI chép từ ảnh chụp sách. Cách hiểu không vong trong câu Mã gặp không vong là Triệt chỉ dựa vào lời chú ấy; phạm vi câu về tai họa, bệnh tật của các biến cách chưa được giải quyết.",
+              "Chữ Quyền, Lộc trong câu về cung Phu Thê không nói rõ Lộc là Hóa Lộc hay Lộc Tồn.",
+              "Bản chép đời Thanh còn một câu khác, mở đầu bằng bốn chữ đọc là “phiến hỏa phần thiên”, có nhắc đến Hỏa Tinh cùng Thiên Mã; câu ấy chưa được đưa vào đây. Danh sách biến cách chỉ gọi Hỏa Tinh đồng cung là chiến mã mà không nói tốt xấu, nên ý nghĩa của Hỏa Tinh đi với Thiên Mã chưa rõ.",
+              "Câu sách đời Minh cho rằng nữ mệnh an ở Dần, Thân, Tỵ, Hợi có Thiên Mã tọa thủ mà tam phương gặp Thiên Lương hợp chiếu thì hèn và dâm là một cách cục liên cung, chưa được trình bày ở các phần trên.",
+              "Sách cổ còn có những câu riêng cho vận hạn, chỉ áp dụng khi Thiên Mã đến hạn hoặc gặp ở lưu niên, không được trình bày ở các phần trên. Lời Hy Di tiên sinh ghi đại, tiểu hạn gặp Thiên Mã lại có Lộc Tồn, Tử Vi, Thiên Phủ thì lưu Xương tất lợi; câu kết của đoạn ấy dặn lưu niên gặp các biến cách kể trên thì cũng theo đó mà đoán. Bài quyết về cát hung khi Thiên Mã nhập hạn có một câu cát: hạn gặp Thiên Mã là tốt nhất, gặp Tử Phủ, Lộc Tồn thì phi thường, quan chức gặp thì hiển đạt, sĩ tử gặp thì vào trường thi. Theo sách ghi, bài ấy cũng có một câu hung: Thiên Mã giữ hạn thì không yên, lại sợ Kiếp, Không cùng gặp, thêm Thái Tuế ở cung ấy thì hạn đến, người ấy tìm đường chết. Đây là lời của sách cổ, không phải lời tiên đoán về tuổi thọ của ai.",
+              "Một bản chép đời Minh, bản đọc do AI, còn nêu một số cách cục có Thiên Mã, không được trình bày ở trên: Tài Lộc giáp Mã (Mã thủ Mệnh, Vũ Khúc và Lộc giáp hai bên, gặp đất sinh vượng càng đẹp), Lộc Mã bội Ấn, Mã đầu đới Kiếm (Mã có Nhận đi cùng), Lã Hậu chuyên quyền (Lộc Tồn, Hóa Lộc và Thiên Mã cùng thủ Mệnh), và Mã lạc Không Vong: Mã đã rơi vào không vong thì dù có Lộc xung hội cũng vô dụng, chủ bôn ba."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "delights_in_loc_ton_tu_phu_chang_qu",
+              "labelVi": "Ưa Lộc Tồn, Tử Phủ, Xương Khúc",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "post_horse_in_ming",
+              "labelVi": "Ở Thân Mệnh gọi là dịch mã",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "lu_ma_jiao_chi",
+              "labelVi": "Lộc Mã giao trì, rất đáng mừng",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "dreads_jie_lu_kong_wang",
+              "labelVi": "Rất kỵ Triệt Lộ Không Vong (tức Triệt), bôn ba",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "calamity_illness_bad_subtypes",
+              "labelVi": "Phạm các biến cách, chủ tai bệnh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "toil_when_jiaochi_spoiled",
+              "labelVi": "Giao trì gặp sát, Kình, Hỏa, Triệt, vất vả",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "ta_phu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "76a1cfe27c350295e29f00ea07dc8eb768c9a74402d68f533cc48d42142237a5",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tả Phù, sách đọc là Tả Phụ, là cát tinh được sách cổ gọi là thiện tinh phò tá mệnh lệnh của đế tinh. Trong thực hành Việt Nam, sao thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn; bảng sao tính Tả Phù trong nhóm mười tám chính diệu của Nam Bắc đẩu. Sách cổ ghi sao hành Thổ, thuộc cả Nam đẩu và Bắc đẩu, dù bảng sao trong sách đời Thanh ghi Bắc đẩu. Tả Phù thủ Thân, Mệnh thì đem phúc cho các cung, gắn với hình mạo đôn hậu, khảng khái, phong lưu; nhưng bị Hỏa Tinh, Hóa Kỵ xung phá thì dù giàu sang cũng không bền. Bài ca chung của Tả, Hữu cho rằng không gặp Tử Vi thì vô dụng."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Tả Phù là thiện tinh phò tá đế tinh, là sao chủ tể nơi đế cực; thủ Thân, Mệnh thì đem phúc cho các cung. Người có sao này được mô tả hình mạo đôn hậu, khảng khái, phong lưu. Cùng Tử Vi, Thiên Phủ, Lộc, Quyền qua tam hợp hoặc xung chiếu thì văn võ đại quý; hội Thiên Phủ, Thiên Tướng, Thiên Cơ, Văn Xương, Tham Lang, Vũ Khúc, lại thêm Hữu Bật đồng cung, thì giàu sang không nhỏ, quan lộc và tài lộc đều có. Phần hỏi đáp còn ghi người tu hành thì thanh nhàn; câu kế tiếp, dịch sát chữ, là “cho nên ôn hòa, trầm trọng, hiền và sáng suốt”; ở đất Vượng thì được phong tặng."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo phần hỏi đáp trong sách cổ, Tả Phù bị Hỏa Tinh và Hóa Kỵ xung phá thì dù giàu sang cũng không lâu, luận là trung cục. Phần mô tả sao trong cùng sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ thì là trung cục; ngay sau đó dòng này ghi ở cung Vượng thì có nốt ruồi kín, và cách ngắt câu không cho biết điều này có còn gắn với việc gặp các sát tinh ấy hay không. Kế đến, gặp ba sát tinh mà ở đất hãm, lại thêm Cự Môn, Thất Sát, Thiên Cơ, thì thành hạ cục; dòng nguồn không nói rõ chữ hãm chỉ cung của Tả Phù hay của các sát tinh. Lời chú ghi Tả, Hữu đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, là con dòng thứ; Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp. Theo bài ca chung của hai sao: ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì tất có hai vợ; cùng Liêm Trinh thì xấu xa, thấp hèn, chịu hình phạt gông cùm, cạo đầu; ở cùng Hình, Tù thì bị thương tổn, làm trộm cướp. Các dòng được dẫn không nói rõ Hình, Tù chỉ sao nào."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+              "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ. Câu “Tả, Hữu đồng cung thì mặc áo tía, quan cao” được lời chú giới hạn ở chính cung Mệnh, với những vị trí an Mệnh và tháng sinh được liệt kê, và không xét tam phương; không phải cứ hai sao cùng một cung là đủ. Bản đời Thanh ghi: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; rồi an Mệnh ở Sửu, ở Mão, Hợi với tháng tư, tháng sáu, tháng mười hai (cách ngắt câu trong bản này không rõ). Bản đời Minh ghi khác: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; an Mệnh ở Sửu, sinh tháng mười mấy (giữa chữ “mười” và chữ “tháng” có một chữ không đọc được); an Mệnh ở Mùi, sinh tháng tư; an Mệnh ở Mão, Hợi, và dòng chú dừng ở đó. Gặp Tử Vi và Thiên Phủ thì phẩm vị cao nhất, và Tử Phủ hoàn toàn nhờ vào hai sao này; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Bài ca chung của hai sao cho rằng không gặp Tử Vi thì vô dụng, ở cung Tử Vi thì tước lộc khỏi phải bàn, sao ưa ở cạnh Thái Dương, Thái Âm, còn ở cung nhàn thì không tước không danh.",
+              "Về cung và thế giáp: Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu, ví dụ Mệnh ở Sửu, Tả ở Tý, Hữu ở Dần. Ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn. Sách đời Thanh chép Tả, Hữu ở Tài, Quan kiêm giáp, củng thì y lộc phong phú; bản đời Minh, ở chỗ chữ Quan, lại chép chữ cung, nên câu trong bản ấy chỉ nói cung Tài. Câu này có thể hiểu là sao ở, giáp hay chiếu Tài Bạch, Quan Lộc, nhưng các dòng được dẫn không nói rõ giáp, củng là đối với cung nào. Đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông, nhưng nếu tam hợp có Tử Vi, Thiên Tướng, Thiên Phủ thì lại tốt. Về nốt ruồi kín: phần mô tả sao ghi điều này ở cung Vượng, đặt trong đoạn nói về việc gặp Kình, Đà, Hỏa, Kỵ; lời chú ghi Tả, Hữu, Văn Xương, Văn Khúc gặp Kình Dương, Đà La thì sinh nốt ruồi kín."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở ba điểm. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi hai sao Phụ, Bật thuộc Bắc đẩu, khác với phần mô tả sao Tả Phụ của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi liền các chữ tư, bảy, mười, một rồi đến chữ tháng, cách ngắt không rõ (có thể đọc là tháng tư, tháng bảy, tháng mười một), còn bản đời Minh do AI chép ghi tháng chín, tháng mười một. Về cung Phu Thê, bài ca chung của Tả, Hữu ghi ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì tất có hai vợ; còn mục luận cung Phu Thê trong sách đời Thanh ghi Tả Phụ, Hữu Bật ở đó thì vợ chồng sống với nhau đến già, và nếu thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, Tham, Liêm cùng ở đó thì nên lấy vợ lớn tuổi, tính cứng cỏi. Các nguồn không thống nhất ở những điểm này."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về dòng thứ, hôn nhân hay hình phạt là quan niệm của sách cổ, không phải điều khẳng định về một người.",
+              "Các bản được dẫn không có bảng độ sáng cho Tả Phù; quy tắc an sao không có trong các dòng được dẫn.",
+              "Bài ca về Tả Phù và Hữu Bật là bài chung cho cả hai sao; các câu trong đó được gán cho cặp sao chứ không riêng sao nào.",
+              "Bài này dùng tên Tả Phù; sách chép là Tả Phụ. Hai tên chỉ cùng một sao, không phải dị bản.",
+              "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Phần mô tả sao ghi nữ mệnh hội cát tinh thì vượng phu ích tử; lời chú về Tả, Hữu cùng Thiên Khôi, Thiên Việt cũng ghi nữ mệnh gặp thì vượng phu ích tử. Bài ca về Tả Phụ trong lá số nữ ghi người nữ hiền và hào sảng, giỏi giang, chí khí cao, hợp Tử Vi, Thiên Phủ thì được đội mũ vàng, được phong tặng; nhưng gặp Hỏa Tinh, Đà La thì không tốt, gặp Thất Sát, Phá Quân thì thọ không dài, chỉ làm vợ lẽ mới được giàu đủ, nhờ thông minh được sủng ái mà qua ngày. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và bài ca về hạn. Bài ca cho lá số nam ghi Tả Phụ giáng phúc, người phong lưu, đôn hậu, thông kim cổ, hội Tử Phủ, Lộc, Quyền, Tham, Vũ thì văn quan võ chức đều thanh quý; nhưng Kình, Đà, Hỏa, Linh chiếu tam phương thì dù có tài quan cũng không phải điềm tốt, Liêm Trinh, Phá Quân, Cự Môn lại xung đến thì “nếu không thương tàn thì rốt cuộc cũng yểu”. Bài ca về hạn ghi Tả Phụ vào hạn thì phúc khí sâu, người thường giàu đủ nghìn vàng, quan viên được Khoa, Quyền chiếu thì thăng chức; nhưng vào hạn không nên gặp sát tinh tụ, chủ bi ai, Hỏa, Linh, Không, Kiếp tụ lại thì “của mất người chết, việc việc đều đau buồn”. Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [
+            "Tả Phụ"
+          ],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            },
+            "dipper": {
+              "value": "nam_bac_dau",
+              "disputed": true
+            }
+          },
+          "themes": [
+            {
+              "key": "assists_emperor_blessing",
+              "labelVi": "Phò tá đế tinh, ban phúc các cung",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "generous_dignified_character",
+              "labelVi": "Đôn hậu, khảng khái, phong lưu",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "great_rank_with_ziwei_fu",
+              "labelVi": "Gặp Tử Phủ Lộc Quyền, đại quý",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "not_lasting_struck_by_hoa_ky",
+              "labelVi": "Bị Hỏa Kỵ phá, giàu sang không bền",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "low_grade_fallen_with_malefics",
+              "labelVi": "Gặp sát ở đất hãm, thành cách thấp",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "hidden_mole_in_bright",
+              "labelVi": "Ở cung Vượng có nốt ruồi kín",
+              "polarity": "neutral",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "clergy_pure_leisure",
+              "labelVi": "Người tu hành thanh nhàn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "huu_bat",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "87e38fc9f97f881e1d629a6f2d1fae1813f9228bfef5ec813b3f5b0fd8925610",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Hữu Bật là cát tinh, đi đôi với Tả Phù; sách cổ gọi là thiện tinh phò tá đế tinh. Trong thực hành Việt Nam sao thuộc nhóm Lục cát, một tên gọi không có trong các bản chép được dẫn. Phần mô tả sao trong sách đời Thanh ghi Hữu Bật hành Thủy, thuộc cả Nam đẩu và Bắc đẩu; bảng đời Minh ghi chung hai sao Phụ, Bật hành Thổ, và bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi Bắc đẩu. Sách cổ cho Hữu Bật ban phúc ở các cung, đặc biệt tốt ở bốn cung tứ mộ; khi nhập Miếu thì người ngay thẳng, khoan dung, và thủ Thân, Mệnh thì thông thạo văn chương. Gặp sát tinh thì cát giảm: phần hỏi đáp luận là hạ cục, phần mô tả sao chỉ nói phúc mỏng."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách cổ chép Hữu Bật là thiện tinh phò tá đế tinh, ban phúc ở mọi cung. Khi nhập Miếu, người có sao này được mô tả đôn hậu, chững chạc, thanh tú, ngay thẳng, khoan dung, thích bố thí, nhiều mưu kế; ở Thân, Mệnh thì thông thạo văn chương. Cùng Tử Vi, Thiên Phủ và cát tinh đồng cung thì có quan lộc, tài lộc, văn võ đều được; hội Tử Vi, Thiên Phủ, Thiên Tướng, Văn Xương, Văn Khúc thì phúc dồi dào suốt đời. Sao đặc biệt tốt ở bốn cung tứ mộ; với người tu hành thì thanh nhàn."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo phần hỏi đáp trong sách cổ, Hữu Bật bị Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ xung phá thì luận là cách thấp (hạ cục). Phần mô tả sao trong cùng sách ghi nhẹ hơn: cùng các sát tinh, hoặc bị Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ xung hợp, thì chỉ phúc mỏng, cũng không thành hung, nhưng có vết, nốt ruồi kín, hoặc thương tàn, mang tật. Sách chép Tả, Hữu đơn thủ hay chiếu cung Mệnh thì ly tông, là con dòng thứ (lời chú: khi Thân, Mệnh không có chính tinh); Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp; lời chú trong bản đời Thanh còn ghi Tả, Hữu, Văn Xương, Văn Khúc gặp Kình Dương, Đà La thì sinh nốt ruồi kín. Bài ca chung của hai sao còn ghi: ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì tất có hai vợ; cùng Liêm Trinh thì xấu xa, thấp hèn, chịu hình phạt gông cùm, cạo đầu; ở cùng Hình, Tù thì bị thương tổn, làm trộm cướp. Các dòng được dẫn không nói rõ Hình, Tù chỉ sao nào. Các dấu hiệu bệnh tật ở đây là quan niệm truyền thống."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số.",
+              "Về cung và vị trí: Hữu Bật ở bốn cung tứ mộ đặc biệt tốt. Hữu, Tả ở Mệnh hoặc Thiên Di thì phúc dồi dào cả đời, ở tam phương thì kém hơn. Sách đời Thanh chép Tả, Hữu ở Tài, Quan kiêm giáp, củng thì y lộc phong phú; bản đời Minh, ở chỗ chữ Quan, lại chép chữ cung, nên câu trong bản ấy chỉ nói cung Tài. Câu này có thể hiểu là sao ở, giáp hay chiếu Tài Bạch, Quan Lộc, nhưng các dòng được dẫn không nói rõ giáp, củng là đối với cung nào. Tả, Hữu giáp Mệnh là cách quý, không quý cũng rất giàu. Tả, Hữu đơn thủ hay chiếu cung Mệnh mà Thân, Mệnh không có chính tinh thì ly tông; nếu tam phương hội Tử Vi, Thiên Tướng, Thiên Phủ thì tốt.",
+              "Về sao đồng cung: Tả, Hữu cùng Văn Xương thì chức vị đến hàng tể phụ. Câu “Tả, Hữu đồng cung thì mặc áo tía, quan cao” được lời chú giới hạn ở chính cung Mệnh, với những vị trí an Mệnh và tháng sinh được liệt kê, và không xét tam phương; không phải cứ hai sao cùng một cung là đủ. Bản đời Thanh ghi: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; rồi an Mệnh ở Sửu, ở Mão, Hợi với tháng tư, tháng sáu, tháng mười hai (cách ngắt câu trong bản này không rõ). Bản đời Minh ghi khác: an Mệnh ở Thìn, Tuất, sinh tháng giêng, tháng bảy; an Mệnh ở Sửu, sinh tháng mười mấy (giữa chữ “mười” và chữ “tháng” có một chữ không đọc được); an Mệnh ở Mùi, sinh tháng tư; an Mệnh ở Mão, Hợi, và dòng chú dừng ở đó. Gặp Tử Vi, Thiên Phủ thì phẩm vị cao nhất; cùng Thiên Khôi, Thiên Việt, ba sao ở Mệnh thì phúc thọ toàn mỹ. Hữu Bật cùng Thiên Tướng thì phúc đến, nhưng lời chú phân cung: ở Sửu, Mùi, Hợi thì không quý, dù quý cũng không lâu, mà chủ về giàu; ở Mão, Dậu là cung hãm thì ít được như ý. Bài ca chung cho rằng không gặp Tử Vi thì vô dụng, ở cung nhàn thì không tước không danh, và sao ưa ở cạnh Thái Dương, Thái Âm, người làm văn gặp thì như qua cửa Vũ Môn."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Các nguồn ghi khác nhau ở năm điểm. Về hành, phần mô tả sao đời Thanh và bài ca hỏi đáp ghi Thủy, còn bảng đời Minh ghi chung hai sao Phụ, Bật hành Thổ. Về mức độ khi gặp sát tinh, phần hỏi đáp cho là hạ cục, trong khi phần mô tả sao của cùng sách chỉ nói phúc mỏng, không thành hung. Về Nam Bắc đẩu, bảng sao trong sách đời Thanh, ở một dòng có chỗ hỏng chữ, ghi hai sao Phụ, Bật thuộc Bắc đẩu, khác với phần mô tả sao của cùng sách và bảng đời Minh, đều ghi Nam Bắc đẩu. Về tháng sinh trong lời chú về Tả, Hữu giáp Mệnh, bản đời Thanh ghi liền các chữ tư, bảy, mười, một rồi đến chữ tháng, cách ngắt không rõ (có thể đọc là tháng tư, tháng bảy, tháng mười một), còn bản đời Minh ghi tháng chín, tháng mười một. Về cung Phu Thê, bài ca chung của Tả, Hữu ghi ở Phu Thê thì chủ hai lần kết hôn, cung thê gặp sao này thì tất có hai vợ; còn mục luận cung Phu Thê trong sách đời Thanh ghi Tả Phụ, Hữu Bật ở đó thì vợ chồng sống với nhau đến già, và nếu thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, Tham, Liêm cùng ở đó thì nên lấy vợ lớn tuổi, tính cứng cỏi. Các nguồn không thống nhất ở những điểm này."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về bệnh tật, dòng thứ hay hôn nhân là quan niệm của sách cổ.",
+              "Các bản được dẫn không có bảng độ sáng cho Hữu Bật; chỉ có những câu văn xuôi nói về nhập Miếu, cung hãm và bốn cung tứ mộ.",
+              "Bài ca về Tả Phù và Hữu Bật là bài chung, các câu trong đó được gán cho cả cặp sao.",
+              "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Phần mô tả sao ghi nữ mệnh hội cát tinh thì vượng phu ích tử; phần hỏi đáp ghi phụ nữ hiền lương, có chí, dù bị Tứ sát xung phá cũng không thành hạ tiện; lời chú về Tả, Hữu cùng Thiên Khôi, Thiên Việt cũng ghi nữ mệnh gặp thì vượng phu ích tử. Lời chú cho nữ mệnh về Thiên Tướng, Hữu Bật ghi các cung đều tốt: ở Tý với người sinh năm can Quý, ở Dần với can Quý, Kỷ, ở Thân với can Giáp, Canh, Quý đều là cách quý; nhưng ở Sửu, Mùi (ở chỗ chữ Mùi, bản chép ghi một chữ khác là chữ Mạt), Hợi thì không quý, ở Tý, Ngọ, Mão, Dậu đều ít phúc. Đây là lời sách cổ, không phải lời tiên đoán.",
+              "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và bài ca về hạn. Bài ca cho lá số nam ghi Hữu Bật vào Mệnh thì trọng hậu, thông minh, không gặp Hỏa, Kỵ, Kình, Đà mà thêm cát tinh thì tài quan hơn người; nhưng sát tinh tụ lại thì là người tầm thường, Kình, Đà, Không, Kiếp hội ở tam phương thì “nên biết: mang tật, khỏi tai hung”. Bài ca về hạn ghi Hữu Bật vào hạn là rất vinh, tài lộc hưng vượng, quan viên thăng chức, người tu hành vui, học trò đỗ đạt hiển danh; nhưng Hữu Bật chủ hạn gặp hung tinh thì quét sạch gia tư, trăm việc không thành, kẻ sĩ gặp thương bại, tôi tớ lấn chủ, nhà tan, chủ nhân lẻ loi. Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "cat_tinh",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": true
+            },
+            "dipper": {
+              "value": "nam_bac_dau",
+              "disputed": true
+            }
+          },
+          "themes": [
+            {
+              "key": "assists_emperor_blessing",
+              "labelVi": "Phò tá đế tinh, ban phúc mọi cung",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "upright_generous_character",
+              "labelVi": "Ngay thẳng, khoan dung, thích bố thí",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "literary_mastery",
+              "labelVi": "Ở Thân Mệnh, thông thạo văn chương",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "wealth_rank_with_ziwei_fu",
+              "labelVi": "Cùng Tử Phủ, quan tài song toàn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "best_in_four_tombs",
+              "labelVi": "Tốt nhất ở bốn cung tứ mộ",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "struck_by_malefics",
+              "labelVi": "Bị sát tinh phá, hạ cách hoặc tật",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": true
+            },
+            {
+              "key": "clergy_pure_leisure",
+              "labelVi": "Người tu hành thanh nhàn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "quoc_an",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "c4a5857b01860f7bc829762ea7c9172733f3d3135b2dbc7526b09c85ed62e13e",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo Tử Vi Đẩu Số Tân Biên, Quốc Ấn thuộc hành Thổ. Mục riêng của sao nêu cả mặt thuận lợi về công danh và mặt bất lợi khi bị Tuần, Triệt án ngữ."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Nguồn này luận Quốc Ấn có lợi cho thi cử và cầu công danh, đồng thời giúp gìn giữ chức vị, quyền hành."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Khi gặp Tuần, Triệt án ngữ, nguồn luận mọi công việc bị ngăn trở, bế tắc, thất bại và bị bãi miễn chức vị."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Nguồn ghi điều kiện “gặp Tuần, Triệt án ngữ” mà không nói rõ phải gặp cả hai sao hay chỉ cần một trong hai; nội dung ở đây giữ đúng cách ghi đó. Đây là kiến thức chung về sao, không phải luận đoán cho một lá số cụ thể."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ trình bày mục Quốc Ấn (mục 3.39) trong Tử Vi Đẩu Số Tân Biên, gồm vài dòng ngắn; chưa có nguồn độc lập để đối chiếu.",
+              "Mục này không ghi tên Hán, nhóm sao, Bắc/Nam Đẩu hay hóa khí của sao. Không đồng nhất chữ Ấn đứng riêng với Quốc Ấn.",
+              "Các luận giải truyền thống không bảo đảm kết quả cá nhân."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "exams_and_office",
+              "labelVi": "Thuận lợi thi cử, công danh và gìn giữ chức quyền",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "obstructed_office",
+              "labelVi": "Bế tắc, thất bại và mất chức khi bị Tuần, Triệt án ngữ",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_thuong",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b3e4c93dcad580e6c757eac208f8453f025b9a0f9f15261bfcc72c75b26f0abb",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Trong đoạn hỏi–đáp Toàn Thư được lưu, Thiên Thương được định nghĩa riêng là thần hư hao trên trời. Đây là biểu tượng truyền thống của nguồn, không phải suy đoán thương tích từ chữ Thương."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Phần định nghĩa này không ghi nghĩa thuận riêng nào của Thiên Thương. Câu “nhiều cát tinh thì là phúc, họa nhẹ bớt” thuộc lời luận hạn chung cho cả Thiên Thương và Thiên Sứ, không phải nghĩa cứu giải riêng của sao này."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Định nghĩa trong nguồn gọi Thiên Thương là thần hư hao trên trời; đó là nét bất lợi cơ bản của sao. Một câu nguồn khác ghi Thiên Thương thêm ác diệu, dùng hai điển cố: Trọng Ni tuyệt lương (Trọng Ni hết lương thực) và Đặng Thông vong (Đặng Thông mất). Điển Trọng Ni tuyệt lương cũng xuất hiện trong một câu luận hạn của đoạn hỏi–đáp Toàn Thư, ghi rằng hạn đến Đại Hao gọi là Thiên Thương, Phu tử ở nước Trần cũng hết lương. Đây là lời bất lợi có điều kiện của bản chép; lời luận truyền thống này không xác định sự kiện thực tế của một cá nhân."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bất lợi chỉ áp dụng khi Thiên Thương thêm ác diệu, đúng như nguồn ghi. Nguồn không nêu cụ thể những sao nào được tính là ác diệu, nên không tự liệt kê thêm sao hay ghép thành tổ hợp riêng; lời định nghĩa chung cũng không tự trở thành kết luận về một cung hay một người."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Câu bất lợi nằm dưới tiêu đề chung Thương–Sứ nhưng nêu đích danh Thiên Thương, nên không chuyển sang Thiên Sứ. Bảng thuộc tính lại viết chữ “thương” trong tên sao bằng một chữ Hán khác, đồng âm (chữ mang nghĩa chết yểu, không phải chữ mang nghĩa tổn thương dùng trong tên Thiên Thương ở các đoạn trên), trong câu ghi Thiên Thương cùng Thiên Sứ thuộc Thủy; nguồn không cho biết hai cách viết ấy có chỉ cùng một sao hay không, nên câu này không được dùng làm tên gọi khác hay để định ngũ hành cho Thiên Thương."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ luận biểu tượng và câu có chủ thể riêng của Thiên Thương. Đoạn hỏi–đáp còn có lời luận hạn chung cho Thiên Thương và Thiên Sứ: Thái Tuế hay nhị hạn gặp hai sao này thì không kể đắc địa hay không; nhiều cát tinh thì là phúc, họa nhẹ bớt; nếu không có cát tinh mà gặp Cự Môn, Kình Dương–Đà La, Hỏa Tinh–Linh Tinh, Hóa Kỵ, Thiên Cơ thì nguồn dùng lời khẳng định mạnh rằng năm ấy tất chủ quan tai, tang vong, phá bại. Phần luận giải sao này không bao gồm lời luận hạn đó.",
+              "Câu thêm ác diệu còn có trong một bản Minh, là bản chép do AI đọc từ ảnh; bản Minh viết chữ “lương” trong cụm tuyệt lương bằng một tự dạng khác với bản Thanh."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "symbolic_depletion",
+              "labelVi": "Biểu tượng hư hao trong định nghĩa nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "adverse_allusion",
+              "labelVi": "Điển cố bất lợi khi thêm ác diệu",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_su",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "9641fe2a0e17ff19de55dde2449cd946aaf71d3a419a0ffc33039b96e3adff28",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Toàn Thư (bản đời Thanh) định nghĩa Thiên Sứ là thần truyền sứ trên trời, nêu cùng câu với Thiên Thương là thần hư hao. Ngoài câu định nghĩa này, đoạn sách được dẫn chỉ nói đến Thiên Sứ trong lời luận vận hạn."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Đoạn sách được dẫn không ghi một ý nghĩa tốt riêng cho Thiên Sứ. Trong lời luận hạn, sách chỉ nói khi gặp Thiên Thương, Thiên Sứ mà cát tinh nhiều thì là phúc, họa nhẹ bớt."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Sách cổ gắn Thiên Sứ với lời luận hạn rất xấu. Khi Thái Tuế hoặc đại, tiểu hạn gặp Thiên Thương, Thiên Sứ mà không có cát tinh, lại gặp Cự Môn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Hóa Kỵ, Thiên Cơ, thì sách cho rằng năm ấy ắt chủ quan tai, tang vong, phá bại. Bài ca còn nói hạn Thiên Sứ đến thì ai cũng kỵ, dẫn tích Thạch Sùng giàu lớn mà nhà tan, thân vong. Đây là lời của sách cổ về vận hạn, không phải lời đoán chắc chắn cho một lá số cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Các lời trên về Thiên Sứ đều đặt trong luận vận hạn (Thái Tuế, đại hạn, tiểu hạn) và có điều kiện: cát tinh nhiều thì họa nhẹ; không có cát tinh mà gặp các sao kể trên thì mới chủ tai họa. Đoạn sách được dẫn không ghi vị trí an sao của Thiên Sứ. Câu về hạn đến Đại Hao gọi là Thiên Thương, với tích Khổng Tử ở nước Trần tuyệt lương, nói về Thiên Thương, không chuyển sang Thiên Sứ."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
+              "Nguồn được dẫn chỉ có một câu định nghĩa ngắn và một đoạn luận hạn ngắn về Thiên Sứ; không thấy sách ghi tính chất riêng của sao ngoài vận hạn.",
+              "Không suy từ tên sao ra khả năng cứu giải, may mắn hay tai họa ngoài những gì sách ghi."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "symbolic_messenger",
+              "labelVi": "Thần truyền sứ trên trời",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_tru",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "f4b35f63f5841ea025f077ecb9060c3fcc21a4e1499eb3040412724d36676c1c",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo Tân Biên, Thiên Trù thuộc Thổ; nguồn mô tả khuynh hướng hay ăn uống, thích rượu thịt và gia tăng tài lộc."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Nguồn luận gia tăng tài lộc."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục trích này không nêu luận hung hoặc điều kiện bất lợi; không suy ra rằng sao miễn trừ mọi bất lợi trong các nguồn khác."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục riêng được trích không đặt điều kiện theo cung, sao đi cùng hay độ sáng. Không tự bổ sung tương tác hoặc điều kiện áp dụng."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ trình bày mục Thiên Trù (mục 3.45) trong Tân Biên, gồm một dòng luận ngắn; chưa có nguồn độc lập để đối chiếu.",
+              "Mục này không ghi tên Hán, nhóm sao, hóa khí hay Bắc/Nam Đẩu của sao, nên những điều đó không được gán ở đây.",
+              "Đây không phải luận đoán cá nhân."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "food_preference",
+              "labelVi": "Khuynh hướng ăn uống, thích rượu thịt",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "wealth_and_emoluments",
+              "labelVi": "Gia tăng tài lộc",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_tho",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "e71619070c76a3651e64038d7ef33ab1727710c924e4d7e66febdfccc29839c3",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo Tân Biên, Thiên Thọ thuộc Thổ; nguồn mô tả tính điềm đạm, hòa nhã, nhân hậu, từ thiện và gia tăng phúc thọ."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Nguồn luận gia tăng phúc thọ theo quan niệm truyền thống; đây không phải dự báo tuổi thọ của người đọc."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục trích này không nêu luận hung hoặc điều kiện bất lợi; không suy ra rằng sao miễn trừ mọi bất lợi trong các nguồn khác."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mục riêng được trích không đặt điều kiện theo cung, sao đi cùng hay độ sáng. Không tự bổ sung tương tác hoặc điều kiện áp dụng."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ trình bày mục Thiên Thọ (mục 3.41) trong Tân Biên, gồm một dòng luận ngắn; chưa có nguồn độc lập để đối chiếu.",
+              "Mục này không ghi tên Hán, nhóm sao, hóa khí hay Bắc/Nam Đẩu của sao, nên những điều đó không được gán ở đây.",
+              "Đây không phải luận đoán cá nhân."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thổ"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "gentle_charitable",
+              "labelVi": "Điềm đạm, hòa nhã, nhân hậu, từ thiện",
+              "polarity": "neutral",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "blessing_longevity",
+              "labelVi": "Gia tăng phúc thọ theo cách luận truyền thống",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "dai_hao",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "27031ad977409fa2b6afb3a1b468f01ee144e7876ae77c873eb1c15eea5bbe72",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư nêu Đại Hao thuộc Hỏa, cùng Tiểu Hao, rồi ghi riêng “Đại Hao thoái tổ”."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu bảng này không nêu nghĩa thuận riêng của Đại Hao; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “thoái tổ”: nét bất lợi hướng về sự suy giảm cơ nghiệp tổ tiên. Câu rất ngắn, chưa đủ để quy thành mức tổn thất cụ thể, sự kiện chắc chắn hay kết luận cho toàn lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hay sao đi cùng. Không tự bổ sung điều kiện; quy tắc an sao theo Tân Biên được ghi riêng, không phải chứng cứ cho một kết luận cá nhân."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nguồn được trích chỉ có một câu thuộc tính ngắn; chưa triển khai hạn hoặc tổ hợp với sao khác.",
+              "Nghĩa “thoái tổ” giữ nguyên thuật ngữ nguồn; chưa mở rộng thành nghèo đói, mất sạch tài sản hoặc định lượng."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "ancestral_decline",
+              "labelVi": "Thoái tổ theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "duong_phu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b4c563be697bfccf0a1aa3f3aca556245b11cdf326930bad9e0d0df3892712a4",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo mục riêng trong Tử Vi Đẩu Số Tân Biên, Đường Phù thuộc Mộc; lời luận nêu cả mặt thuận và điều kiện bất lợi."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Nguồn gắn sao này với dáng đường bệ, uy nghi; có lợi cho việc cầu công danh; giúp việc mua tậu nhà đất được dễ dàng, làm cho nhà đất thêm cao đẹp, rộng rãi."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Khi gặp Hổ đồng cung, nguồn luận có sự bắt bớ, tù đày. Đây là lời bất lợi có điều kiện của sách, không phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời bất lợi chỉ thuộc trường hợp Đường Phù gặp Hổ đồng cung; không áp khi chỉ biết Đường Phù xuất hiện. Nguồn chỉ ghi chữ “Hổ”, không nói rõ tên đầy đủ của sao Hổ, nên không tự xác định đó là sao nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một mục riêng ngắn (mục 3.40) trong Tử Vi Đẩu Số Tân Biên.",
+              "Nguồn không nêu phân loại cát/sát, Bắc/Nam Đẩu, độ sáng hay hóa khí; ngũ hành Mộc là theo nguồn.",
+              "Các nghĩa chung này không thay cho diễn giải tại một cung cụ thể; điều kiện gặp Hổ chỉ được thuật lại như lời sách."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "dignity_career_property",
+              "labelVi": "Uy nghi, công danh và nhà đất theo nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "arrest_imprisonment_with_ho",
+              "labelVi": "Bắt bớ, tù đày khi gặp Hổ đồng cung theo nguồn",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "hoa_cai",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "96a6ed2fd4cb6c03a8ced34309ab402e38af6461a57c95579dc218d82e12fb9c",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo mục Hoa Cái trong Tử Vi Đẩu Số Tân Biên, sao thuộc Kim và được luận về vẻ uy nghi, phú quý, quyền thế, công danh; nguồn cũng có lời bất lợi có điều kiện."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Phần nghĩa chung của nguồn nêu vẻ đẹp, phong thái uy nghi, phú quý và quyền thế, đồng thời luận thuận lợi cho việc cầu công danh."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Theo sách, Hoa Cái gặp Mộc, Riêu hội hợp thì có tính dâm đãng. Đây là lời luận có điều kiện của sách, không phải phán xét chắc chắn về một cá nhân."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Lời bất lợi chỉ gắn với trường hợp sách nêu: gặp Mộc, Riêu hội hợp. Sách viết hai chữ cách nhau bằng dấu phẩy, không nói rõ phải gặp cả Mộc lẫn Riêu hay chỉ cần một, và cũng không nói rõ phạm vi hội hợp. Không nên coi đây là bản tính vốn có của Hoa Cái trong mọi trường hợp."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Câu nói về cung Mệnh ở cuối mục có một chữ in là «Tấn», chưa xác định được nghĩa; chữ này không được tự sửa thành «Tấu». Vì vậy câu đó, cùng các câu về bộ Hổ, Long, Phượng trong mục, chưa được đưa vào phần luận ở đây."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Ngũ hành Kim là do bản Tân Biên này nêu; không có nghĩa mọi trường phái đều đồng thuận.",
+              "Các nghĩa trên chỉ dựa vào một ấn bản Tân Biên; các câu về bộ Hổ, Long, Phượng và câu về cung Mệnh chưa đủ rõ để áp dụng cho từng lá số.",
+              "Mục nguồn không ghi tên chữ Hán của sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "dignity_status_career",
+              "labelVi": "Vẻ uy nghi, phú quý và công danh theo nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "sexual_character_under_source_condition",
+              "labelVi": "Tính dâm đãng trong điều kiện nguồn nêu",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thieu_duong",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "5753981248f65adb7bbd3f71100bd3ba5fded343bc5c69c716b95b0889b74c63",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Sách Tân Biên có một câu nói riêng về Thiếu Dương khi gặp Nhật sáng sủa ở cùng cung. Phần này chỉ trình bày nghĩa có điều kiện đó, không lấy toàn bộ lời chung của mục Thiếu Dương – Thiếu Âm."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách, Thiếu Dương gặp Nhật sáng sủa đồng cung thì rất rực rỡ tốt đẹp. Nghĩa này cần đủ cả hai điều: Nhật sáng sủa và ở cùng cung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu riêng này không nêu nghĩa bất lợi; không suy rằng thiếu điều kiện sẽ tự động có kết quả xấu."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Cần đủ cả hai điều sách nêu: Nhật sáng sủa và ở cùng cung với Thiếu Dương. Sách không định nghĩa thế nào là sáng sủa, nên phần này không tự áp một bảng độ sáng nào; cũng không thay điều kiện cùng cung bằng xung chiếu."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Đây là sao Thiếu Dương an theo chi năm sinh, không phải chính tinh Thái Dương, cũng không phải sao lưu niên.",
+              "Mục nguồn đặt chung Thiếu Dương và Thiếu Âm dưới một tiêu đề; lời chung của mục không cho biết câu nào thuộc riêng sao nào, nên chưa được đưa vào đây. Một câu khác của mục nói về Khoa cũng chưa được đối chiếu đầy đủ nên chưa đưa vào.",
+              "Các đoạn nguồn không nêu ngũ hành hay tên chữ Hán của sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "favourable_with_bright_nhat_same_palace",
+              "labelVi": "Rất rực rỡ tốt đẹp khi gặp Nhật sáng sủa cùng cung theo nguồn",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "tue_pha",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "bb058837701fcb005b572ed00de9cee1f936b842b8e8a1d11f2313e8d0a070c5",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Trong mục riêng của Tử Vi Đẩu Số Tân Biên, Tuế Phá thuộc Hỏa và được luận theo nét bất lợi về tính ngang ngược, phá tán."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Mục trích không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung khả năng cứu giải hay kết quả tốt."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn gắn Tuế Phá với tính ngang ngược và sự phá tán. Giữ nguyên mặt bất lợi này, không suy thành một tổn thất có mức độ hoặc sự kiện chắc chắn."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Nguồn ghi khi cung Mệnh, Thân có Tuế Phá tọa thủ thì răng xấu, hay đau. Đây là lời luận gắn với vị trí ấy, không phải nghĩa chung, cũng không phải chẩn đoán hay dự báo cho một cá nhân. Câu chữ chỉ ngăn Mệnh và Thân bằng dấu phẩy, không nói rõ cần cả hai hay chỉ một trong hai; Thân ở đây là vị trí an Thân, không phải một cung riêng ngoài mười hai cung."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một mục ngắn (mục 3.62) trong Tử Vi Đẩu Số Tân Biên; không mở rộng sang Tuế Phá lưu niên.",
+              "Hỏa là ngũ hành nguồn nêu; nguồn không nêu phân loại cát/sát, độ sáng hay hóa khí, nên không suy thêm các thuộc tính đó."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "contrariness_dissipation",
+              "labelVi": "Ngang ngược, phá tán theo nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "dieu_khach",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "a78a0216f9299621f178d5ae11c4d01e876d31b6e70b969ca00086f9bd901505",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Mục Điếu Khách trong Tử Vi Đẩu Số Tân Biên nêu thuộc Hỏa, với những lời luận bất lợi về tính cách và tai họa; một câu phối sao còn có chữ nghĩa chưa rõ."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Phần nghĩa riêng của sao không có lời thuận rõ ràng; không suy ra lợi ích từ tên sao hoặc từ câu có cụm “không sự chẳng lành”."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Sách nêu tính khinh người, hay khoe khoang, nói năng không cẩn thận và ham chơi; đồng thời luận sao này chủ bệnh tật, đau yếu, tai nạn và tang thương. Đây là lời luận của sách, không phải lời đoán định cho một cá nhân."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu gặp Tang, Hình có cụm phủ định bất thường “không sự chẳng lành”, rồi liệt kê các ví dụ đều là điều bất lợi: tai nạn xe cộ, ngã, bệnh tật và tang thương. Chưa đủ căn cứ xác định câu này khẳng định hay phủ định; không tự sửa chữ, không áp điều kiện này như một quy tắc."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Cụm “không sự chẳng lành” là một chỗ khó đọc trong văn bản. Câu này chỉ có trong một bản (văn bản trích từ tệp PDF đăng trên mạng); không có chứng cứ để đổi thành một câu thuận, một câu bất lợi rõ ràng hay một từ khác."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một mục ngắn (mục 3.64) trong Tử Vi Đẩu Số Tân Biên.",
+              "Chỉ diễn đạt phần nghĩa chung có câu chữ rõ; câu gặp Tang, Hình được ghi nhận cùng vấn đề văn bản, chưa được giải nghĩa để áp vào lá số."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "adverse_character_health_misfortune",
+              "labelVi": "Lời luận bất lợi về tính cách, đau yếu và tai họa",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_hinh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "30904f2884e5e779b264f886a68eaafc487a79fd0c55176d8b5f270aa62fbb57",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Trong đoạn hỏi–đáp của Toàn Thư (bản đời Thanh), Hy Di tiên sinh luận Thiên Hình theo hai chiều: giữ Mệnh, Thân thì rất bất lợi, nhập miếu thì cát. Bài ca nói Thiên Hình chưa hẳn là hung tinh; nhập miếu thì gọi là Thiên Hỷ thần. Đây là tên gọi của chính Thiên Hình khi nhập miếu, không phải sao Thiên Hỷ."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Sách ghi Thiên Hình nhập miếu thì cát; có Văn Xương, Văn Khúc và cát tinh hội hợp thì ắt hiến kế nơi triều đình. Bài ca nói Thiên Hình ở Dần, Dậu, Tuất, lại ở Mão thì tự sáng; ở đó gặp văn tinh thì thành đại nghiệp, nắm trăm vạn quân nơi biên cương."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Với Thiên Hình giữ Mệnh, Thân, lời cổ ghi rõ: nếu không làm tăng hoặc đạo sĩ thì tất chủ cô độc, hình khắc, không yểu thì bần; cha mẹ, anh em không được toàn vẹn. Bài ca nói thêm làm tăng làm đạo là thân cô độc, và khi Thiên Khốc cùng đến thì rốt cuộc khó tránh là người có tật bệnh. Đây là lời sách cổ, không phải chẩn đoán hay lời đoán chắc chắn cho một lá số."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mỗi câu có điều kiện riêng: lời cô hình, yểu, bần gắn với Thiên Hình giữ Mệnh, Thân và với điều kiện không làm tăng, đạo; lời cát gắn với nhập miếu và có Xương, Khúc, cát tinh; lời thành đại nghiệp, nắm quân gắn với Dần, Dậu, Tuất, Mão và gặp văn tinh; lời tật bệnh gắn với Thiên Khốc cùng đến. Sách còn có câu nhị hạn (đại, tiểu hạn) gặp Thiên Hình thì chủ xuất gia, việc quan, lao ngục, mất của; đó là lời về vận hạn, không thuộc phạm vi ý nghĩa chung ở đây."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bài ca bản đời Thanh nêu Thiên Hình sáng ở Dần, Dậu, Tuất, Mão. Một ghi chép sơ lược về sách Tân Biên (Việt Nam) cho thấy danh sách đất tốt ở đó khác bản Thanh ở Thân và Tuất, nhưng đoạn gốc của Tân Biên chưa được chép lại để đối chiếu. Không chọn bên nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nội dung chỉ dựa vào một đoạn hỏi–đáp và bài ca về Thiên Hình trong Toàn Thư bản đời Thanh; đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
+              "Chưa giải được nghĩa cụm bốn chữ ở đầu câu cuối bài ca, đọc theo âm Hán Việt là “tam bất tử hề”; không suy ra quy tắc nào, kể cả về con cái, từ cụm này.",
+              "Ghi chép về sách Tân Biên có nói Thiên Hình hành Hỏa, nhưng đoạn gốc chưa được chép lại nên ở đây không ghi hành cho sao.",
+              "Ghi chép về sách Tân Biên còn cho biết mục Thiên Hình ở đó có thêm những câu về việc binh, về bệnh tật và những lời bất lợi khác; đoạn gốc các câu này chưa được chép lại nên chúng không được trình bày ở đây."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "adverse_body_life",
+              "labelVi": "Cô hình, yểu hoặc bần trong lời cổ về thân–mệnh",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "temple_literary",
+              "labelVi": "Nhập miếu gặp Xương Khúc, cát tinh: hiến kế, quyền võ",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_dieu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "110825813129b582a910961b69a86968ff53ce5f1bd836989a0a1103e469da27",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản hỏi–đáp cổ (lời Hy Di tiên sinh) dùng tên Thiên Diêu. Quy tắc an Thiên Riêu trong sách Tân Biên (khởi cung Sửu là tháng Giêng, đếm thuận đến tháng sinh) trùng với khẩu quyết an Thiên Diêu trong bản chữ Hán, vốn ghi Thiên Diêu khởi tháng Giêng tại cung Sửu, đếm thuận đến tháng sinh thì dừng. Thiên Y được an cùng cung với Thiên Riêu nhưng là một sao riêng, không mang nghĩa của Thiên Diêu."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo lời cổ, Thiên Diêu nhập miếu, vượng thì chủ phú quý, nhiều người hầu; ở cung Hợi thì có học thức. Bài ca nói Thiên Diêu ở Tuất, Mão, Dậu và vào “song ngư” (chưa rõ chỉ cung nào) thì phúc dày, ham rượu và sắc mà không tai không họa suốt đời; lời này chỉ gắn với các vị trí bài ca nêu, không phải nghĩa chung rằng tửu sắc luôn vô hại. Bài ca cũng nói nếu sao ở đất sinh vượng thì địa vị lên bậc cao nhất mà vẫn phong tao."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Lời cổ nói Thiên Diêu thủ thân, mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm. Gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; thêm Hồng Loan càng dâm; thêm Hình và Nhận thì chủ yểu. Bài ca nói Thiên Diêu cùng bại tinh thì mang danh xưng đọc là “nhân gian tảo khí hiêu”, cả đời vất vả, không yên chỗ, sống nơi đất khách; người gặp Thiên Diêu thì luyến sắc tham hoa, tính “trửu hung” (chưa giải nghĩa chắc chắn). Đây là lời luận của sách cổ, giữ nguyên mức độ của nguồn, không phải lời đoán chắc chắn về một người cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Mỗi lời luận trên gắn với điều kiện nguồn nêu: thủ thân hoặc mệnh; miếu, vượng; cung Hợi; gặp ác tinh; cùng bại tinh; thêm Hồng Loan; thêm Hình, Nhận; và các vị trí trong bài ca. Lời cổ nói khi có Tử Vi hoặc cát tinh thêm vào thì cương nhu tương tế nhưng vẫn chủ phong tao; câu này không xóa các lời bất lợi khác. Câu nói khi vào hạn thì không qua mai mối mà thành hôn thuộc phần luận hạn, không trình bày ở đây."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Hai cụm “lục hợp trùng phùng” và “song ngư” chưa giải được; không suy ra quan hệ sao, số lượng hay cung nào từ hai cụm này. Theo sách ghi, câu “lục hợp trùng phùng” đi kèm lời “thiếu niên yểu chiết”; vì chưa rõ điều kiện nên lời này chỉ được ghi lại như trong sách, không dùng để đoán cho ai. Các cụm “thiện nhan sắc” và “tính trửu hung” cũng chưa được giải nghĩa chắc chắn."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Thiên Riêu (tên trong Tân Biên) và Thiên Diêu được đối chiếu qua quy tắc an sao theo tháng sinh và tên gọi hiện đại; đây là đối chiếu tên gọi giữa các bản được dùng, chưa phải kết luận chung cho mọi trường phái.",
+              "Ngoài quy tắc an sao, chưa có đoạn luận nghĩa đầy đủ của Tân Biên về Thiên Riêu để đối chiếu; phần nghĩa ở đây dựa vào bản hỏi–đáp và bài ca chữ Hán.",
+              "Các đoạn nguồn không nêu ngũ hành của Thiên Diêu; không lấy nghĩa của Thiên Y sang Thiên Diêu.",
+              "Đây là biểu tượng truyền thống, giữ nguyên thuật ngữ và điều kiện của nguồn; không dùng để chẩn đoán hay phán xét đạo đức."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [
+            "Thiên Riêu"
+          ],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "adverse_conduct",
+              "labelVi": "Đa nghi, dục tình và hình phạt trong điều kiện nguồn",
+              "polarity": "unfavourable",
+              "conditional": true,
+              "disputed": false
+            },
+            {
+              "key": "temple_status",
+              "labelVi": "Miếu/vượng: phú quý; Hợi: học thức",
+              "polarity": "favourable",
+              "conditional": true,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_hy",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "ef975ae38ec9a1e592d32c3ad82d0375bcf36da111745e1016f52895dbc65c60",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Theo ý đầu tiên trong mục Thiên Hỷ của sách Tân Biên (phần được giữ lại ở đây), sao thuộc hành Thủy và được luận về tính vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo ý đầu tiên trong mục Thiên Hỷ của sách Tân Biên, Thiên Hỷ chủ vui vẻ, hòa nhã, đem lại nhiều sự may mắn đáng mừng."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Phần văn bản được giữ lại về Thiên Hỷ không nêu lời luận bất lợi nào, và ghi chép khảo sát mục sách này cũng không ghi nhận lời bất lợi nào; phần này không lấy lời bất lợi của các sao khác để bổ sung."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Phần văn bản được giữ lại chỉ nêu nghĩa chung, không kèm điều kiện về cung, độ sáng hay sao đi cùng. Các ý còn lại của mục sách không được trình bày ở đây, nên không thể kết luận rằng toàn mục không có điều kiện nào."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ ý đầu tiên (một câu) trong mục Thiên Hỷ của sách Tân Biên được giữ lại và trình bày ở đây. Ghi chép khảo sát mục sách cho biết mục này còn có các ý thuận lợi khác về tình duyên, công danh và sinh nở, nhưng nội dung các ý đó không được giữ lại nên không được trình bày.",
+              "Không thể suy từ phần được giữ lại ra lời bảo đảm về hôn nhân, con cái hay thành công."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "joy",
+              "labelVi": "Vui vẻ, hòa nhã và nhiều may mắn đáng mừng",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "bac_si",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "e3489ded4975da8abb8e51c287b196816b0af3da3e702af9e2c74282df13b6e8",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Bác Sĩ thuộc Thủy, chủ sự thông minh."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Bác Sĩ chủ sự thông minh. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "intelligence",
+              "labelVi": "Thông minh theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "luc_si",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "8fa27d6fba1e2f28f1a1d88d78cfa383271c52dfb2b3a9660d4edce561af0ef4",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Lực Sĩ thuộc Hỏa, chủ quyền thế."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Lực Sĩ chủ quyền thế. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "authority",
+              "labelVi": "Quyền thế theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thanh_long",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "fce95bb3d5b4538b392bcd32d2ea02f16ce010d7640958918a1867b30dc79b5a",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Thanh Long thuộc Mộc, chủ hỷ khí, khí vui mừng."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Thanh Long chủ hỷ khí, khí vui mừng. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu nguồn trong bảng thuộc tính không nêu nghĩa hung riêng cho Thanh Long. Trong phạm vi câu này không có căn cứ để bổ sung; điều đó cũng không có nghĩa là sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Thanh Long theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "disputes",
+            "titleVi": "Khác biệt nguồn",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Thanh Long thuộc Mộc. Một bản chép khác, do AI chép một lượt và được cho là theo bản đời Minh, lại ghi thuộc Thủy. Nội dung ở đây theo hành Mộc của bản Toàn Thư; hành của sao vẫn còn tranh chấp giữa hai bản."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nghĩa của sao chỉ dựa trên một câu ngắn trong bảng thuộc tính; bản chép ghi hành Thủy chỉ được dùng để nêu sự khác biệt về hành. Không mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao hay thứ tự trong vòng sao.",
+              "Hành Thủy chỉ thấy trong một bản chép khác (do AI chép một lượt, được cho là theo bản đời Minh); hai bản ghi khác nhau nên hành của sao vẫn còn tranh chấp.",
+              "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên không được dùng cho sao này."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Mộc"
+              ],
+              "disputed": true
+            }
+          },
+          "themes": [
+            {
+              "key": "joy",
+              "labelVi": "Hỷ khí theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "tau_thu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "7f0220ed51cdb3c6222e45f507dcc30d6978cde5134bcf96e8fbe2daa6f2c1db",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bảng thuộc tính trong bản chép Toàn Thư ghi Tấu Thư thuộc Kim, chủ phúc lộc."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu bảng này, Tấu Thư chủ phúc lộc. Đây là lời quy thuộc truyền thống trong nguồn, chưa phải kết luận về một cá nhân."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu bảng này không nêu nghĩa hung riêng. Chưa có chứng cứ trong phạm vi trích này để bổ sung; điều đó không xác lập sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo thêm nghĩa hay điều kiện."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Kim"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "blessing_emolument",
+              "labelVi": "Phúc lộc theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "phi_liem",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "c616ab915f9a613d79b4b6b97e4bbc51455d18220b228aae591994a19a207238",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Phi Liêm thuộc Hỏa, chủ cô. Đây là Phi Liêm trong vòng sao an từ Lộc Tồn; một sao khác cũng phiên âm là Phi Liêm nhưng chữ Phi trong tên được viết bằng một chữ Hán khác thì không thuộc nội dung này."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu nguồn trong bảng thuộc tính không nêu nghĩa thuận riêng cho Phi Liêm; không có căn cứ để bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ cô”: theo thuật ngữ truyền thống, chữ cô chỉ sự cô độc, lẻ loi. Câu nguồn quá ngắn, không giải thích thêm chữ này, nên ở đây không mở rộng thành góa bụa, mất người thân hay một sự kiện cụ thể."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Phi Liêm theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao.",
+              "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên chưa được đối chiếu cho sao này."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "solitude",
+              "labelVi": "Cô theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "hi_than",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "0b93558c8bf35c53ce4dba96e65435818e3e48bc02a88ae7b9fa3b2414284eaa",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Hỉ Thần thuộc Hỏa, chủ hỷ khí. Tân Biên viết tên sao là Hỷ Thần, một sao trong vòng sao an từ Lộc Tồn (vòng Bác Sĩ); sao này khác với Thiên Hỷ."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo câu nguồn, Hỉ Thần chủ hỷ khí, khí vui mừng. Chưa có căn cứ riêng trong câu bảng để quy thành hôn lễ, sinh con hoặc một sự kiện cụ thể."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Câu nguồn trong bảng thuộc tính không nêu nghĩa hung riêng cho Hỉ Thần; không coi sự thiếu vắng này là chứng minh sao chỉ có nghĩa thuận."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Hỉ Thần theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao.",
+              "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên chưa được đối chiếu cho sao này."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "joy",
+              "labelVi": "Hỷ khí theo câu nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "phuc_binh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "2399146777d3d08d1dd290ed4c39d68365f417ab9f3c622fc53108c45fdd8254",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi Phục Binh thuộc Hỏa, chủ khẩu thiệt."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu bảng này không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ khẩu thiệt”: chủ điều tiếng, tranh chấp bằng lời theo nghĩa truyền thống. Câu nguồn chỉ nói khẩu thiệt, không mở rộng thành kiện tụng, phản bội hoặc một sự kiện chắc chắn."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo điều kiện diễn giải."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+              "Không suy nghĩa từ tên sao hay thứ tự vòng sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "verbal_disputes",
+              "labelVi": "Khẩu thiệt theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "benh_phu",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "39230a0ba1b4cb3f8c1c0f15c4718e9bfd92d09979471a1816feb489ac6c4357",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh”. Câu này không ghi hành của sao."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Câu nguồn này không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn ghi “chủ bệnh”, giữ ý nghĩa bất lợi về bệnh tật theo quy thuộc truyền thống. Đây là lời quy thuộc Tử Vi truyền thống; không có căn cứ chẩn đoán sức khỏe cá nhân từ câu này."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được ghi riêng; không dùng vị trí để tạo thêm kết luận sức khỏe."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Câu nguồn chỉ ghi “chủ bệnh”; không bổ sung loại bệnh, bộ phận cơ thể, mức độ, thời điểm hoặc điều trị.",
+              "Câu nguồn không ghi hành của sao, nên không nêu hành cho Bệnh Phù.",
+              "Chưa mở rộng sang cung, tổ hợp, vận hạn."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {},
+          "themes": [
+            {
+              "key": "illness_symbolism",
+              "labelVi": "Chủ bệnh theo câu nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_y",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "ba7fc1632f2c269de2b501be08700ae2eec1bf6a5fbe711f944385dcf87f7a23",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên ghi Thiên Y thuộc Thủy."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Tân Biên ghi Thiên Y chủ sạch sẽ, cẩn thận. Sao này cũng được ghi là cứu giải bệnh tật."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Đoạn nguồn này không nêu nghĩa hung riêng."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Đoạn nghĩa không nêu điều kiện cung hoặc sao đi cùng."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một dòng nghĩa ngắn (mục 3.49) trong Tử Vi Đẩu Số Tân Biên.",
+              "Đây là kiến thức chung theo sách, không phải lời đoán cho một cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Thủy"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "cleanliness",
+              "labelVi": "Sạch sẽ",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "carefulness",
+              "labelVi": "Cẩn thận",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "illness_relief",
+              "labelVi": "Cứu giải bệnh tật theo nguồn",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "kiep_sat",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "ab4998e2f959875659c92ceb27829924c19a7a21a14ed02ffd36d951e572264b",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Tân Biên ghi Kiếp Sát thuộc Hỏa."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Đoạn nguồn này không nêu nghĩa cát riêng."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Nguồn luận Kiếp Sát chủ sát phạt, giết chóc, gây tai họa, và chủ sự đâm chém, mổ cắt, châm chích. Đây là lời luận của sách, không phải dự báo chắc chắn cho một cá nhân."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Riêng khi tọa thủ cung Mệnh hoặc cung Tật Ách, nguồn nói Kiếp Sát có đặc tính như Địa Kiếp, thường gọi là “Địa Kiếp thứ hai”. Đây là cách gọi so sánh về đặc tính trong điều kiện ấy, không có nghĩa Kiếp Sát là Địa Kiếp."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Chỉ dựa trên một mục ngắn (mục 3.53) trong Tử Vi Đẩu Số Tân Biên.",
+              "Đây là kiến thức chung theo sách, không phải lời đoán cho một cá nhân; không dùng để chẩn đoán hay quyết định điều trị."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "severe_adversity",
+              "labelVi": "Sát phạt, tai họa theo nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "cutting_piercing",
+              "labelVi": "Đâm chém, mổ cắt, châm chích theo nguồn",
+              "polarity": "unfavourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "van_tinh",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b79b99b4c360926d0e918e5affe831cf48d8c6881ff561dd5d7a5689e3eed400",
+      "publicContent": {
+        "sections": [
+          {
+            "key": "overview",
+            "titleVi": "Tổng quan",
+            "paragraphs": [
+              "Văn Tinh thuộc hành Hỏa theo sách Tân Biên. Sách ghi tên mục là Lưu Niên Văn Tinh nhưng an sao theo Can của năm sinh (ví dụ sinh năm Bính Ngọ thì an ở cung Thân), nên ở đây sao được đọc như một sao trên lá số gốc."
+            ]
+          },
+          {
+            "key": "favourable",
+            "titleVi": "Ý nghĩa cát",
+            "paragraphs": [
+              "Theo sách Tân Biên, Văn Tinh chủ thông minh, chuộng bằng sắc; lợi ích cho việc học hành thi cử, cầu công danh."
+            ]
+          },
+          {
+            "key": "unfavourable",
+            "titleVi": "Ý nghĩa hung",
+            "paragraphs": [
+              "Mục Văn Tinh trong sách không nêu nghĩa bất lợi."
+            ]
+          },
+          {
+            "key": "conditions",
+            "titleVi": "Điều kiện và tương tác",
+            "paragraphs": [
+              "Sách không nêu điều kiện riêng về cung, độ sáng hay sao đi cùng cho các nghĩa trên."
+            ]
+          },
+          {
+            "key": "limitations",
+            "titleVi": "Giới hạn",
+            "paragraphs": [
+              "Tên mục trong sách là Lưu Niên Văn Tinh, nhưng cách an dựa vào Can năm sinh; vì vậy phần này chỉ đọc sao trên lá số gốc, không dùng để luận năm đang xem hay vận hạn.",
+              "Mục nguồn rất ngắn (hai câu) và không ghi tên chữ Hán của sao."
+            ]
+          }
+        ],
+        "facts": {
+          "classification": {
+            "value": "unclassified",
+            "groupVi": null,
+            "disputed": false
+          },
+          "aliases": [],
+          "attributes": {
+            "element": {
+              "valuesVi": [
+                "Hỏa"
+              ],
+              "disputed": false
+            }
+          },
+          "themes": [
+            {
+              "key": "intelligence",
+              "labelVi": "Thông minh",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "credentials",
+              "labelVi": "Chuộng bằng sắc",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "study_examination",
+              "labelVi": "Học hành, thi cử",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            },
+            {
+              "key": "career_aspiration",
+              "labelVi": "Cầu công danh",
+              "polarity": "favourable",
+              "conditional": false,
+              "disputed": false
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "starId": "thien_tai",
@@ -166,6 +3563,46 @@
     },
     {
       "starId": "giai_than",
+      "publication": "withheld"
+    },
+    {
+      "starId": "thai_tue",
+      "publication": "withheld"
+    },
+    {
+      "starId": "quan_phu_f9",
+      "publication": "withheld"
+    },
+    {
+      "starId": "thieu_am",
+      "publication": "withheld"
+    },
+    {
+      "starId": "tuong_quan",
+      "publication": "withheld"
+    },
+    {
+      "starId": "dau_quan",
+      "publication": "withheld"
+    },
+    {
+      "starId": "pha_toai",
+      "publication": "withheld"
+    },
+    {
+      "starId": "thien_quan",
+      "publication": "withheld"
+    },
+    {
+      "starId": "phuong_cac",
+      "publication": "withheld"
+    },
+    {
+      "starId": "long_tri",
+      "publication": "withheld"
+    },
+    {
+      "starId": "thien_phuc",
       "publication": "withheld"
     }
   ]

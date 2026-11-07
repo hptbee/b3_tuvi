@@ -79,6 +79,7 @@ try {
     fs.writeFileSync(out, serializeProjection(otherProjection)); assert.throws(() => verify(), /artifact differs/);
     fs.writeFileSync(out, before);
     // A locally available but different commit is not automatically the operator's chosen anchor.
+    repo.git(['config', 'commit.gpgsign', 'true']); // synthetic fixture ignores inherited signing, not real trust checks
     repo.git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-qm', 'another revision']);
     assert.throws(() => verify({ trustBase: repo.git(['rev-parse', 'HEAD']) }), /artifact differs/);
     const cfg = 'scripts/research/research-ci.config.json';

@@ -1,0 +1,81 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "linh_tinh",
+  "reviewedDigest": "9d0b566fc988556500fb9cacba5cc755f2e851d148c1abdc69a7fa6c57216bae",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:29:25Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview summarises the fallen-palace reading as 'hình thương, yểu chiết hoặc ly tổ'; the source W2 L485 says 夭折破相延壽，或離祖重拜父母 (facial damage that prolongs life), not a general 'hình thương'. The unfavourable section renders it exactly, so the overview wording is a loose summary only.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh thì lưng gù' reads IZ3 L470 羊陀鈴火守身命 as requiring all four together; the line only lists the group. A plausible literal reading, but the Đà La record notes the ambiguity and this one does not.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Conditions paragraph 2 shortens the fallen reading to 'chủ yểu, thương tích ở mặt hoặc ly tổ', dropping 延壽 and blurring the either/or structure; the unfavourable section keeps the full three-way alternative.",
+          "locator": "sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Readings conditioned on 入廟 / 陷地 / 旺宮 are given, but the disputes section does not state the branches of either brightness table (IZ3 L488: 廟寅午戌 地巳酉丑 陷申子辰; W1_E L155 AI: 廟寅卯午戌 地辰巳未申 陷子丑酉亥), so a reader cannot apply the conditions. The dispute is disclosed, so this is an omission of useful detail, not a misstatement.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Women-only adverse clauses (IZ3 L490 note; W2 L485 女命…傷夫克子) are rendered at source strength; the male/female/period verses (W2 L486-497) and the period lines IZ3 L440, L474, L477 and palace-specific kin lines are stated to exist and are not silently omitted.",
+          "locator": "sections[5].paragraphs[3]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Về nhãn loại sao, các đoạn dùng hai tên gọi khác nhau' does not name them (助星 W2 L91/W1_K L147 vs 浮星 W2 L485); naming them would be clearer.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked every public sentence against W2 L91 and L485, W1_K L147, IZ3 L252/L470/L473/L485/L486/L488-490, W1_E L151/L155-157, IZ1F L17 and the excluded lines W2 L486-497, L574-844, IZ3 L440/L474/L477. Element Hỏa, Nam đẩu and 'no 化氣' match the table lines; the main entry (性毒形神破相, 膽大出眾, 寅午戌 權貴, south-east/north-west limits, 入廟 + 貪武 威鎮邊夷, + 紫府左右 不貴即富, 陷地 夭折/破相延壽/離祖重拜父母) is rendered with its conditions and polarity; the flank (吉多尚可，惟夾忌尤凶), 下格, hunchback, Thiên Di and four-malefics lines are faithful. Women-only adverse readings are rendered at strength and the excluded gender, period and palace-specific verses are acknowledged. The brightness-table conflict and the AI-only Ming witness are disclosed neutrally; no rights, review or authentication status appears. Findings are LOW only (overview looseness, an all-four reading of the hunchback line, missing table values); approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle linh_tinh digest 9d0b566fc988 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

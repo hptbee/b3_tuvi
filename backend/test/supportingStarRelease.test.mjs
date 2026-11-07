@@ -245,7 +245,7 @@ test('ledger sync: creates entries from the packet, never drops an entry or touc
     const missingOne = edit((l) => { l.entries = l.entries.filter((e) => e.starId !== 'da_la'); });
     assert.equal(syncSupportingLedger(PACKET, missingOne).entries.length, SUPPORTING_STAR_IDS.length);
     const short = syntheticPacket(); short.records.pop();
-    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for giai_than/);
+    assert.throws(() => syncSupportingLedger(serialize(short), approved), /packet has no record for thien_phuc/);
     assert.deepEqual(supportingLedgerDrift(PACKET, approved), []);
     assert.match(supportingLedgerDrift(PACKET, edit((l) => { l.entries[1].contentDigest = 'f'.repeat(64); })).join('\n'), /out of sync/);
     assert.match(supportingLedgerDrift(PACKET, null).join('\n'), /supporting-stars-v1: packet or ledger missing/);
@@ -377,7 +377,7 @@ test('CLI (policy V2): report, --write, --check and --sync-ledger cover both lib
         assert.equal(run('--write').status, 0);
         result = run('--check');
         assert.equal(result.status, 0, result.stderr);
-        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 39 withheld; b3-release-policy\/3\)/);
+        assert.match(result.stdout, /supporting-star-release\.v1\.json is up to date \(0 released, 49 withheld; b3-release-policy\/3\)/);
         // A valid fixture AI approval in the copy: --write releases it; the internal rights status appears in the report only.
         const texts = aiFixtureTexts(LIBRARIES.supportingStarsV1, CLI_PACKET, { approve: ['kinh_duong'], profiles: [FIXTURE_PROFILE] });
         put(SUPPORTING_PATHS.aiLedger, texts.aiLedger);
@@ -437,7 +437,13 @@ test('Codex handoff: the merged supporting adapter and the additive provenance k
     assert.equal(normalizedFixture.status, 'available');
     assert.deepEqual(normalizedFixture.record.provenance, provenance);
     // Withheld envelopes are unchanged.
-    assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry('loc_ton')), 'loc_ton').status, 'withheld');
+    // Always probed on an isolated synthetic withheld entry (nothing approved), then on every star the committed
+    // artifact actually withholds (derived from the artifact, never a literal star).
+    assert.equal(normalizeSupportingStarKnowledge(clone(createSupportingStarReleaseRuntime(fixtureArtifact([])).entry('loc_ton')), 'loc_ton').status, 'withheld');
+    const released = new Set(defaultSupportingStarRelease.releasedStarIds());
+    for (const starId of SUPPORTING_STAR_IDS.filter((id) => !released.has(id))) {
+        assert.equal(normalizeSupportingStarKnowledge(clone(defaultSupportingStarRelease.entry(starId)), starId).status, 'withheld', starId);
+    }
     // BLOCKER: every RELEASED entry of the committed artifact must be `available` through the merged adapter and must
     // carry the unverified-source disclosure into the normalized record.
     for (const starId of defaultSupportingStarRelease.releasedStarIds()) {
