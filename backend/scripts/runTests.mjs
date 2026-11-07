@@ -149,6 +149,7 @@ export const unitTests = [
     'test/supportingCohortCPlacement.test.mjs',
     'test/supportingCohortCRegistration.test.mjs',
     'test/supportingCohortDPlacement.test.mjs',
+    'test/supportingCampaignPlacement.test.mjs',
     'test/supportingCohortDRegistration.test.mjs',
     'test/supportingFiveRegistration.test.mjs',
     'test/supportingLocRingRegistration.test.mjs',
