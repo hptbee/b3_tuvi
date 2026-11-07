@@ -14,7 +14,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileS
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['bac_si','luc_si','thanh_long','tau_thu'];
 const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,26);for(const id of Object.keys(SUPPORTING_LOC_RING_1.sources))delete p.sourceFiles[id];return p;};
 test('four exact individual clauses append after unchanged26 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,packet.records.slice(0,30));
  assert.deepEqual(packet.records.slice(26,30).map(r=>[r.starId,r.sourceDefinition.clause]),[['bac_si','博士屬水主聰明'],['luc_si','力士屬火主權勢'],['thanh_long','青龍屬木主喜氣'],['tau_thu','奏書屬金主福祿']]);
@@ -51,5 +51,5 @@ test('current-digest intake and release evaluator verify technical integrity but
 test('real HTTP never leaks current private meanings, source paths or reviewer provenance via flags',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
  for(const id of ids)for(const query of ['', '?approved=1&includeDraft=true']){const response=await fetch(base+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/博士|Q-bac|chủ quyền thế|reviewer|sourceRevision|contentDigest/);}
- for(const target of ['/api/supporting-stars/tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(base+target)).status,404);
+ for(const target of ['/api/supporting-stars/annual_tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(base+target)).status,404);
 });

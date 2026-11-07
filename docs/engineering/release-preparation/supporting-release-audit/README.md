@@ -1,13 +1,13 @@
 # Canonical supporting-star release audit
 
 Current branch checkpoint from main `3ce47e802e9eea91f53247219981e5d20055b485`:
-**42 canonical / 79 catalog; 0 released; 38 REVIEW_READY, one
-REGRESSION_BLOCKED, three SOURCE_BLOCKED**. The three additions are
+**45 canonical / 79 catalog; 0 released; 38 REVIEW_READY, one
+REGRESSION_BLOCKED, six SOURCE_BLOCKED**. The three additions are
 [Thái Tuế, Quan Phù and Thiếu Âm](../supporting-d-canonical-completion/README.md).
-All 561 citation occurrences match their retained text hashes. Their minimal
+All 575 citation occurrences match their retained text hashes. Their minimal
 anchors do not provide complete editorial source context: actual bundle output
-is blocked, dry-run reports `BLOCKED_FULL_ORIGINAL_CONTEXT`, and these three
-are excluded from review batches. No new review or publication was performed.
+is blocked, dry-run reports `BLOCKED_FULL_ORIGINAL_CONTEXT`, and all six new records
+are excluded from review batches. The next [individual-source cohort](../supporting-individual-successors/README.md) adds Tướng Quân, Đẩu Quân and Phá Toái with the same blocked input boundary. No new review or publication was performed.
 Main remains at 39 until this branch merges.
 
 ## Historical engineering checkpoint (36 records)

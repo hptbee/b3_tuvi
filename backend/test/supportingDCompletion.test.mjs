@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
-import {SUPPORTING_D_COMPLETION as descriptor} from '../src/knowledge/stars/supportingRegistrations.js';
+import {SUPPORTING_D_COMPLETION as descriptor,SUPPORTING_INDIVIDUAL_SUCCESSORS} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {buildBundle,writeBundle,runPrepare} from '../../scripts/release/prepare-ai-review.mjs';
@@ -14,16 +14,17 @@ import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const dir='docs/engineering/release-preparation/supporting-d-canonical-completion/';
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),baseline=JSON.parse(read(dir+'baseline.json'));
-const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
+const throughD=structuredClone(packet);throughD.records=throughD.records.slice(0,42);for(const id of Object.keys(SUPPORTING_INDIVIDUAL_SUCCESSORS.sources))delete throughD.sourceFiles[id];
+const before=()=>{const p=structuredClone(throughD);p.records=p.records.slice(0,39);for(const id of Object.keys(descriptor.sources))delete p.sourceFiles[id];return p;};
 test('three additions preserve every previous full record, source, decision and release entry',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,42);
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,45);
  assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,39))),baseline.recordObjectsSha256);
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,packet.sourceFiles[k]])))),baseline.sourceFilesSha256);
  assert.equal(sha256Hex(canonicalJson(JSON.parse(inputs.aiLedger).entries.slice(0,39))),baseline.ledgerEntriesSha256);
  const artifact=deriveSupportingStarRelease(inputs).artifact;
  assert.equal(sha256Hex(canonicalJson(artifact.stars.slice(0,39))),baseline.artifactEntriesSha256);
  assert.ok(artifact.stars.every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
- assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(packet,null,2)+'\n');
+ assert.equal(appendPreparedSupportingCohort(before(),read,descriptor),JSON.stringify(throughD,null,2)+'\n');
 });
 test('exact source/content bundle bindings are valid, with no review or source/rights attestation',()=>{
  const intake=JSON.parse(read(dir+'intake.json'));
@@ -42,7 +43,7 @@ test('exact source/content bundle bindings are valid, with no review or source/r
 });
 test('natal source, identities, adverse scope and both explicit OR branches remain unchanged',()=>{
  const old=JSON.parse(read('docs/engineering/release-preparation/supporting-cohort-d-followup/drafts.authored.json'));
- for(const r of packet.records.slice(39)){
+ for(const r of packet.records.slice(39,42)){
   const prior=old.records.find(p=>p.starId===r.starId);
   for(const field of ['overviewVi','favourableVi','unfavourableVi','conditionsVi','disputesVi'])assert.deepEqual(r.editorial[field],prior.editorial[field]);
   assert.deepEqual(r.conditions.map(({evidence,...c})=>c),prior.conditions);
