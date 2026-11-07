@@ -82,11 +82,11 @@ function taiBachRegistry(root){
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
   cells.set(id,Object.freeze({palaceId:row[0].palaceId,starId:row[0].starId}));
  }
- return {registries:[loaded.registry],cells};
+ return {registries:[loaded.registry],cells,corpus:loaded.corpus};
 }
 /** P2 palace families (Phúc Đức, Điền Trạch, ...; wave 5): same shape as the Tài Bạch family, one registry beside the full corpus. */
-function palaceRegistry(root){
- const loaded=loadP2Palaces(root),cells=new Map();
+function palaceRegistry(root,corpus){
+ const loaded=loadP2Palaces(root,{corpus}),cells=new Map();
  for(const id of PALACE_FAMILY_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
@@ -124,7 +124,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
  let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
- let palaces;try{palaces=palaceRegistry(root);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
+ let palaces;try{palaces=palaceRegistry(root,taiBach?.corpus);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
