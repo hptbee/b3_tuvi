@@ -47,7 +47,9 @@ for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
   walk(js(f));
 }
 const D8A_ACTIVE = true;  // MDC-D8A/1 adopted in #391; the pin carries it (CURRENT_STATUS).
-const D8_ACTIVE = false;  // MDC-D8/1 adopted in #430 after the pin; CURRENT_STATUS: unserved until the pin moves.
+// MDC-D8/1 (#430) is active only when the pin is an accepted base carrying its adoption record (the #430 merge 57eee207 or a reviewed later one).
+const D8_BASES = new Set(['57eee2073cd44fc8c19cfb8aad15f92f2804af3f']);
+const D8_ACTIVE = D8_BASES.has(pin);
 const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : null);
 
 const lastAi = (id) => {
@@ -134,15 +136,15 @@ out.push(`| Cells with located source | ${M.located} / ${M.cells} | ${ledgerDir}
 out.push(`| Artifact RELEASED units | ${M.releasedUnits} / ${M.registeredCandidates} candidates | \`v3-release.v1.json\` |`);
 out.push(`| Artifact RELEASED cells | ${M.releasedCells} / ${M.cells} | distinct star x palace with at least one released unit |`);
 out.push(`| Artifact WITHHELD units | ${M.withheldUnits} | in ${M.withheldCells} cells (${M.withheldOnlyCells} with nothing released) |`);
-out.push(`| Runtime-authorized units | ${M.runtimeUnits} | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 44 units / 22 cells / 10 of 14 Menh stars |`);
+out.push(`| Runtime-authorized units | ${M.runtimeUnits} | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |`);
 out.push(`| Runtime-authorized cells | ${M.runtimeCells} | derived as above |`);
 out.push(`| Menh stars with a released reading | ${M.menhReleasedStars} / 14 | artifact |`);
 out.push(`| Menh stars runtime-authorized | ${M.menhRuntimeStars} / 14 | derived as above |`);
 out.push(`| Cells with a recorded school/source dispute | ${M.disputedCells} | ledger snapshot |`, '');
-const dm = M.runtimeUnits !== 44 || M.runtimeCells !== 22 || M.menhRuntimeStars !== 10;
+const dm = M.runtimeUnits !== 45 || M.runtimeCells !== 23 || M.menhRuntimeStars !== 11;
 out.push(dm
-  ? `> MISMATCH: derived runtime figures (${M.runtimeUnits} units / ${M.runtimeCells} cells / ${M.menhRuntimeStars} Menh stars) differ from the CURRENT_STATUS statement (44/22/10). Treat the runtime columns as UNKNOWN until reconciled.`
-  : '> Derived runtime figures agree with the CURRENT_STATUS statement (44 units, 22 cells, 10 of 14 Menh stars). The one released-but-unserved unit declares `MDC-D8/1#D8-REG`, adopted after the pin.');
+  ? `> MISMATCH: derived runtime figures (${M.runtimeUnits} units / ${M.runtimeCells} cells / ${M.menhRuntimeStars} Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.`
+  : '> Derived runtime figures agree with the CURRENT_STATUS statement (45 units, 23 cells, 11 of 14 Menh stars). Every released unit is served; Thien Co 03a (`MDC-D8/1#D8-REG`) is active from the #430 base.');
 out.push('', '`runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.', '');
 out.push('## Grid', '', 'R released and runtime-served (derived); r released, not runtime-served; R+W released plus a withheld sibling; W withheld only; c registered units in the snapshot, none in the artifact; SL source limited; . no unit and nothing registered.', '');
 out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
