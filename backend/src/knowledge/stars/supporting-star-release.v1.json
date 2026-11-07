@@ -4,8 +4,8 @@
   "libraryId": "supporting-stars-v1",
   "contentVersion": "supporting-stars-v1",
   "derivedFrom": {
-    "packetSha256": "52165d5063ab3224decfa4b962cbd69bae2181328b365e3763b07d5e80a8bb5c",
-    "aiLedgerSha256": "072a58309f3fc013c8443424695755716517beada7811ee45f9a3da52a565847",
+    "packetSha256": "3bd346422b36f1e0a30f88a2f8384db8d7ef0f7f9f4548fb9af8a36884fe052e",
+    "aiLedgerSha256": "b1c971785db31546059622acbd4f38de2df8f377269a4346677e71637126aa0e",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
     "reportsSha256": "d0f80df379726a36c3a98ddcf1b625732cec08749837517ca6b8cf65a12e2cd5",
@@ -3611,6 +3611,10 @@
     },
     {
       "starId": "dao_hoa",
+      "publication": "withheld"
+    },
+    {
+      "starId": "luu_ha",
       "publication": "withheld"
     }
   ]

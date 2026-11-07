@@ -575,3 +575,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 ## Supporting Cohort D
 
 `supportingCohortDPlacement.test.mjs` compares actual engine placements against independently source-transcribed natal-ring offsets for ten assigned stars across all year branches, both sexes and first/last month/hour controls. It separately locks catalog Quan Phù/Phủ and star/palace/origin boundaries. `supportingCohortDRegistration.test.mjs` uses the pre-D18-record engineering checksum, exact source captures and synthetic mutation controls; it is not an expert natal golden or editorial verdict. `SupportingCohortD.http.integration.test.jsx` verifies actual canonical HTTP→strict client→React withholding, without synthetic publication approvals.
+
+- `supportingLuuHaRegistration.test.mjs`: complete Tân Biên source-span/condition/registration/privacy regressions; existing Lưu Hà profile suite provides independent natal placement witnesses. No editorial approval or new engine formula.

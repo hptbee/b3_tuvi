@@ -1,0 +1,329 @@
+{
+  "schema": "b3.supporting-star-cohort-proposal/1",
+  "scope": "GENERAL_PRIVATE_PROPOSALS",
+  "cohort": [
+    "luu_ha"
+  ],
+  "publicationIdentity": null,
+  "sourceAcquisition": {
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "method": "Actual downloaded working PDF; hash verified; pypdf6.10.0 extraction. No image verification, authentication, rights clearance or independent tradition claimed."
+  },
+  "sources": {
+    "LH1-T1-MEANING": {
+      "path": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/luu-ha.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "2a35cdf20f1a6d5f7c9c6418d5f2dfde298585df12a2786a32de46eadd1a50aa",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 46,
+      "section": "3.54",
+      "extractor": "pypdf6.10.0; page45.extract_text; LF; heading-inclusive to next-heading-exclusive; strip + LF",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "LH1-T1-EXCEPTION": {
+      "path": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/pha-toai-context.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "af0cc573243f70e6802a2c6ffa5d8736c5192d8f7fe36c37852d17142acb8485",
+      "witnessKind": "COMPLETE_BOUNDED_WORKING_PDF_SECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "pdfPage1Based": 46,
+      "section": "3.55",
+      "extractor": "pypdf6.10.0; page45.extract_text; LF; heading-inclusive to next-heading-exclusive; strip + LF",
+      "imageVerification": "NOT_PERFORMED"
+    },
+    "LH1-T1-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-final-placement-and-boundary-audit/evidence/n-t1-stem.txt",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "family": "VN_TAN_BIEN",
+      "fileLfSha256": "ccf0e58a3e67812f01d5f3df83e1369e0e927c958480235f33d590f85c18e40d",
+      "witnessKind": "REUSED_FROZEN_SOURCE_PLACEMENT",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  },
+  "records": [
+    {
+      "recordId": "proposal.supporting-luu-ha.luu_ha",
+      "starId": "luu_ha",
+      "nameVi": "Lưu Hà",
+      "nameHan": null,
+      "aliases": [],
+      "identity": {
+        "status": "SOURCE_SCOPED_NATAL_NAMED_INDIVIDUAL",
+        "evidence": [
+          {
+            "source": "LH1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+          },
+          {
+            "source": "LH1-T1-PLACEMENT",
+            "startLine": 1,
+            "endLine": 15,
+            "lfSha256": "c689b1bd303802e4a8ade6481449e6b7b451688599355a19305daa4c4c9acedc"
+          }
+        ],
+        "note": "The retained Vietnamese headings identify the natal star; Han/aliases not supplied, not inferred from its name."
+      },
+      "classification": {
+        "value": "unclassified",
+        "groupVi": null,
+        "evidence": [
+          {
+            "source": "LH1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+          }
+        ]
+      },
+      "attributes": {
+        "element": {
+          "values": [
+            "Thủy"
+          ],
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        }
+      },
+      "sourceDefinition": {
+        "scope": "INDIVIDUAL_GENERAL_WITH_SEPARATE_CONDITIONAL_CLAUSES",
+        "evidence": [
+          {
+            "source": "LH1-T1-MEANING",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+          },
+          {
+            "source": "LH1-T1-EXCEPTION",
+            "startLine": 1,
+            "endLine": 5,
+            "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+          }
+        ],
+        "clause": "Complete sections retained; the favourable exception belongs to Lưu at Mệnh with Phá co-host, not every Phá Toái placement."
+      },
+      "placement": {
+        "profile": "t1-tan-bien-8-31",
+        "origin": "NATAL",
+        "anchor": "BIRTH_YEAR_STEM",
+        "evidence": [
+          {
+            "source": "LH1-T1-PLACEMENT",
+            "startLine": 1,
+            "endLine": 15,
+            "lfSha256": "c689b1bd303802e4a8ade6481449e6b7b451688599355a19305daa4c4c9acedc"
+          }
+        ],
+        "decision": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+        "rule": "REUSE_EXISTING_T1_DEFAULT; compatibility b3-legacy-initial not authenticated school; no formula or source-authority decision here"
+      },
+      "themes": [
+        {
+          "key": "harmful_character",
+          "labelVi": "Thâm trầm, gian hiểm, độc ác theo nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "violence_calamity",
+          "labelVi": "Sát phạt, giết chóc, gây tai họa theo nguồn",
+          "polarity": "unfavourable",
+          "conditional": false,
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "kiep_sat_same_palace",
+          "labelVi": "Gặp Kiếp Sát đồng cung: tác họa khủng khiếp",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "menh_sex_condition",
+          "labelVi": "Mệnh có Lưu: lời đoán tử vong phân biệt nam nữ",
+          "polarity": "unfavourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "pha_toai_menh_exception",
+          "labelVi": "Lưu tại Mệnh, Phá đồng cung: võ nghiệp, uy danh",
+          "polarity": "favourable",
+          "conditional": true,
+          "evidence": [
+            {
+              "source": "LH1-T1-EXCEPTION",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "key": "kiep_sat_same_palace",
+          "starId": "luu_ha",
+          "cohostStarId": "kiep_sat",
+          "geometry": "SAME_PALACE",
+          "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "menh_sex_condition",
+          "starId": "luu_ha",
+          "palaceId": "menh",
+          "sexAlternatives": [
+            "male",
+            "female"
+          ],
+          "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            }
+          ]
+        },
+        {
+          "key": "pha_toai_menh_exception",
+          "starId": "luu_ha",
+          "palaceId": "menh",
+          "cohostStarId": "pha_toai",
+          "geometry": "SAME_PALACE",
+          "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+          "evidence": [
+            {
+              "source": "LH1-T1-EXCEPTION",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+            }
+          ]
+        }
+      ],
+      "disputedReadings": [],
+      "excludedScopes": [
+        {
+          "kind": "NO_AUTOMATIC_CONTEXTUAL_OR_INTERACTION_EXECUTION",
+          "evidence": [
+            {
+              "source": "LH1-T1-MEANING",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895"
+            },
+            {
+              "source": "LH1-T1-EXCEPTION",
+              "startLine": 1,
+              "endLine": 5,
+              "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1"
+            }
+          ]
+        },
+        {
+          "kind": "NO_ANNUAL_OR_VIEW_YEAR_RULE",
+          "evidence": [
+            {
+              "source": "LH1-T1-PLACEMENT",
+              "startLine": 1,
+              "endLine": 15,
+              "lfSha256": "c689b1bd303802e4a8ade6481449e6b7b451688599355a19305daa4c4c9acedc"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "HAN_NOT_SUPPLIED",
+        "ORIGINAL_EDITION_UNAUTHENTICATED",
+        "RIGHTS_UNRESOLVED",
+        "REGISTERED_EDITORIAL_REVIEW_PENDING",
+        "LEGACY_TABLE_SOURCE_AUTHORITY_UNRESOLVED"
+      ],
+      "editorial": {
+        "method": "source_visible_bounded_editorial",
+        "author": "codex-phutinh",
+        "sourceTextVisibleToAuthor": true,
+        "version": "supporting-luu-ha.1",
+        "overviewVi": "Tân Biên ghi Lưu Hà thuộc Thủy. Mục riêng quy thuộc sao này tính thâm trầm, gian hiểm, độc ác và sự sát phạt, giết chóc, gây tai họa.",
+        "favourableVi": "Ở mục Phá Toái, nguồn nêu riêng trường hợp Lưu Hà tọa Mệnh và Phá Toái đồng cung, gọi là toán quân lưỡng phá: dũng mãnh, hiển đạt về võ nghiệp, uy danh lừng lẫy. Câu thuận này giữ đủ hai sao, đồng cung và cung Mệnh.",
+        "unfavourableVi": [
+          "Nguồn ghi Lưu Hà gặp Kiếp Sát đồng cung thì tác họa một cách khủng khiếp.",
+          "Với Lưu Hà tọa Mệnh, sách nêu lời đoán tử vong khác nhau theo giới: nam chết ở đường xá, nữ chết khi lâm bồn. Đây là quy thuộc trong sách Tử Vi truyền thống, không phải kết luận về cái chết hay sinh nở của một người."
+        ],
+        "conditionsVi": "Giữ riêng ba điều kiện: Kiếp Sát đồng cung; Lưu Hà tọa Mệnh với lời đoán phân biệt nam, nữ; và Lưu Hà tọa Mệnh gặp Phá Toái đồng cung. Không chuyển trường hợp thuận của bộ Lưu–Phá thành nghĩa chung ở mọi cung hoặc loại bỏ các câu bất lợi.",
+        "limitationsVi": [
+          "Đây là nghĩa chung và các trường hợp có điều kiện trong một bản Tân Biên; không phải kết luận áp dụng riêng cho lá số đang xem.",
+          "Bản trích không cung cấp tên Hán hay một truyền thống độc lập để đối chiếu. Không suy thêm diễn giải vận hạn hoặc cách chữa bệnh."
+        ]
+      },
+      "status": {
+        "source": "SOURCE_LOCATED",
+        "authoring": "AUTHORED",
+        "meaning": "BOUNDED_SOURCE_READY",
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD"
+      }
+    }
+  ]
+}
