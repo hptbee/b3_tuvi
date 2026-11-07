@@ -23,6 +23,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Served only under the owner-adopted D-8a decision (cohort schema /2): Tham Lang 05a; Thiên Lương 02, 07a; Thất Sát 19.
  "81a269e4e876467086990e6e8660b754058c9fd0a29229143bf34e176c1b1451","048b3b1d012a8a89f3b880f25593f4a9630f3ff9a65c482cb44f1e43a811ba61",
  "95e641b6d7175894b9aebdf1cae051c1d664982c53b8df42851dc75c11ffbe2e","7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+ // Served only under the owner-adopted D-8 decision (MDC-D8/1#D8-REG, cohort schema /2): Thiên Cơ 03a.
+ "1870451185979d35c6d036b336c8f4906d4fa5081c671a593f589b922cc4648e",
  // Ref001 co-host cohort (ref001-cohost-1): pha_quan phu_the 2, tham_lang phuc_duc 3, liem_trinh phuc_duc 5.
  "9c93d4e8e4ce8cbf1004525a68d8f528f8cbb1c0f3cdbcea48c518b13932f790","88e59b8a18dfb790fe404fd8f19dbf4a20118a4fd3a83b9c6db6dc94f51fc392","1d6c63e7a76487e499ae083eaf0316fdc1dd8326bbf35d5a1b2f2f4c48da0c35",
  // One bounded prepared palace registration: Thất Sát / Thiên Di :5. No editorial approval is supplied.
