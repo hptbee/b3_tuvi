@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_xuong",
+  "reviewedDigest": "8fdf0ba192b2d7e17d0015b82057be5d036e520e21d6afec5f754e932339590c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:51:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The note to the Xương/Khúc with Liêm Trinh at Tị/Hợi line is not rendered. The Ming copy reads that in other palaces affairs go topsy-turvy, and that at Tý/Thân with many auspicious stars it is noble and fine; the Qing copy has a different first token. The main clause (hình phạt, không tốt, khoe khoang) is rendered at strength. This is an incompleteness, not a distortion.",
+          "locator": "sections[2].paragraphs[0]; IZ3:367-367; W1_D:176-176"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings checked at source strength: fallen-alone-with-malefics illness, kept together with 'vẫn có thể kéo dài tuổi thọ'; empty fame when broken by Kình, Đà, Không, Kiếp; Liêm Trinh at Tị/Hợi; Phá Quân at Dần/Mão; 'lâm tuyền lãnh đạm'. The women-only W2 L388 clause (hạ tiện, dâm, làm kỹ nữ, tôi tớ), IZ3 L371 (nhiều dâm) and the W2 L398 verse (nếu không làm kỹ nữ thì rốt cuộc yểu thọ; làm vợ lẽ bị coi nhẹ) are rendered at full strength, alongside the favourable women verse. Men-only and period verses are disclosed with good and very bad examples (yểu chiết, hình thương, quan phi, khẩu thiệt, phá gia tài, nạn sông nước).",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[3]; sections[5].paragraphs[4]; W2:388-401; IZ3:364-371"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'cách rất quý' for the source's 'tối vi kỳ' (most remarkable) is slightly interpretive; 'là cách hết sức đặc biệt' would be closer. The Qing note does add 'thử vi quý', so the sense is supported.",
+          "locator": "sections[3].paragraphs[2]; IZ3:360-360; W1_D:166-166"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The branch dispute (verse: Thìn/Tị vượng, Ngọ lợi, Mão/Dậu không ưa; tables: Miếu Tị Dậu Sửu, hãm Dần Ngọ Tuất; W2 L389: Dần Ngọ Tuất đắc địa with the stem condition) is stated neutrally and its effect on 'đất hãm' readings is noted. The Ming 'văn võ' vs Qing 'văn chính' variant and the Qing-only explicit Khoa/Quyền/Lộc in the Vũ Khúc note are described accurately in words. Missing placement rule, Tứ Hóa role and the uncommitted Q&A body are acknowledged.",
+          "locator": "sections[4].paragraphs[0]; sections[1].paragraphs[0]; sections[5].paragraphs[1]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Two glosses go beyond the source text but are marked as common interpretations: 'lâm tuyền lãnh đạm' read as reclusive or unemployed, and the 'Hỏa' of the verse read as nạp âm Hỏa. Both are hedged ('thường được hiểu', 'cách hiểu thường gặp') and acceptable.",
+          "locator": "sections[2].paragraphs[0]; sections[3].paragraphs[0]; IZ1F:12-12; WS1X:4-4"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In the women-only paragraph, 'Bản khác ghi phụ nữ có Xương, Khúc thì thông minh, giàu sang nhưng nhiều dâm' cites IZ3 L371. IZ3 is a different juan (chapter) of the same Qing transcription family as W2, not a different copy; 'một đoạn khác' would be more exact. The reading itself is correctly carried.",
+          "locator": "sections[5].paragraphs[3]; IZ3:371-371; W2:388-388"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han/CJK character in public text. No rights, review or approval status and no image-verification status is stated. The Ming-only 'văn võ kiêm toàn' reading is attributed to the AI-read Ming copy, and Lục cát is correctly flagged as Vietnamese practice rather than a witness term.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Second independent review of the current digest only. I checked each paragraph against the retained lines W2 L81, L85, L388-401; W1_K L137, L142-143; WS1X L4, L8; IZ3 L130, L349-371, L498, L539; W1_D L154-179; W1_H L27; IZ1F L12. Public text has no Han characters. Every reading is carried in Vietnamese with its conditions and polarity, including vượng/hãm marks, illness with prolonged life, empty fame, the Liêm Trinh, Phá Quân and Lộc Tồn conditions, the flank example and the Sửu/Mùi with Mão/Dậu hour condition. The witness variants replaced by words are accurate: 'văn võ' versus 'văn chính', and the Qing-only Khoa/Quyền/Lộc. The women-only adverse clauses are rendered at full source strength (hạ tiện, dâm, kỹ nữ, tôi tớ; nhiều dâm; nếu không làm kỹ nữ thì rốt cuộc yểu thọ, làm vợ lẽ bị coi nhẹ). Men-only and period verses are disclosed with both good and very bad examples. The branch-brightness dispute is shown neutrally. Remaining observations are LOW: an unrendered note to the Liêm Trinh line, 'bản khác' for a different chapter of the same transcription, and two hedged glosses. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_xuong digest 8fdf0ba192b2 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "dc075faeca88bcf8fee3050140a5e93c28dc587f0550baf8fcbdf786b8e77dea",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:09:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Readings match Q-HINH L3-L7 (天刑守命身不為僧道定主孤刑不夭則貧, 父母兄弟不得全, 入廟則吉, 天刑未必是兇星, 昌曲吉星來湊合定然獻策到王庭, 必遇文星成大業掌握邊疆百萬兵, 天哭二星皆同到終是難逃有疾人). 定然獻策 is rendered 'có thể hiến kế', which weakens the source's 'certainly'; a closer rendering is preferable.",
+          "locator": "sections[1].paragraphs[0]; Q-HINH:1-7"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The favourable paragraph says 'Bài ca gắn việc gặp văn tinh với thành tựu và quyền chỉ huy quân đội' without the branch condition the poem states immediately before it: 刑居寅上並酉戌，更臨卯位自光明 (at Dần, Dậu, Tuất, Mão it is bright), then 必遇文星成大業. The branches appear only in the disputes section as a grade list, detached from the reading. A revision should attach Dần/Dậu/Tuất/Mão to the military-command reading.",
+          "locator": "sections[1].paragraphs[0]; sections[4].paragraphs[0]; Q-HINH:6"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Adverse readings (cô hình, không yểu thì bần, kin incomplete, bệnh tật with Thiên Khốc) are preserved with the monk/Daoist condition. 父母兄弟不得全 rendered 'khó toàn' is slightly softer than 'không được toàn'; minor.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text contains internal jargon unusable by readers: 'chưa áp dụng bảng sáng tối vào lá số' (favourable), 'không được biến thành số con hay predicate' (conditions), 'Tân Biên từ xa' and 'Không chọn một bảng độ sáng bằng mặc định' (disputes), 'bản chép Qing có pin' and 'chưa đưa vào facts của bản nháp nguồn Qing này' (limitations). A revision should use plain reader-facing Vietnamese.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]; sections[4].paragraphs[0]; sections[5].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Thân/Tuất difference from Tân Biên is acknowledged as based on unretained observations (T1-OBS is AI observation only) and 三不子兮 is left uninterpreted; 天喜神 is correctly treated as an epithet of Hình, not Thiên Hỷ.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'Chưa có registered editorial review; nội dung chưa được phép công bố.' self-describes review/release state and is false once this record is released.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states review and rights/authentication status: 'Chưa có registered editorial review; nội dung chưa được phép công bố.' and 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED.'; also 'không phải nguồn đã xác thực lịch sử' duplicates the platform's canonical authentication disclosure. Under OD-REL-03/04 these must be removed.",
+          "locator": "sections[5].paragraphs[3]; sections[5].paragraphs[4]; sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each public paragraph against the retained Q-HINH L1-L7 text and poem and the T1-OBS observation note. Adverse readings (cô hình, yểu or bần, kin, illness with Thiên Khốc) and the monk/Daoist condition are preserved, period clauses are excluded and unresolved tokens are not guessed. Rejected because the limitations state review/release and rights/authentication status, which is forbidden in public text and false once released; because the favourable military-command reading drops the poem's Dần/Dậu/Tuất/Mão condition; and because the public Vietnamese carries internal jargon (predicate, pin, facts, bản nháp, bảng độ sáng mặc định).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hinh digest dc075faeca88 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

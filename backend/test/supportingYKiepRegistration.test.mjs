@@ -10,15 +10,48 @@ import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {calculateTuVi} from '../src/engine/tuviRules.mjs';
 import {findStarOnChart} from '../src/engine/starNames.js';
 import {createApp} from '../src/app.js';
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
+import {SECTION_FIELDS} from '../src/knowledge/stars/supportingStarContent.js';
+import {defaultSupportingStarRelease} from '../src/knowledge/stars/supportingStarRelease.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['thien_y','kiep_sat'];
-const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,34);for(const id of Object.keys(SUPPORTING_Y_KIEP.sources))delete p.sourceFiles[id];return p;};
+// Pre-revision composed packet; committed per-record revisions are the only permitted difference from it.
+const rawPacket=JSON.parse(composeSupportingPacket(inputs.rawPacket,read));
+const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
+const identityOf=r=>({recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion});
+const wordingFree=r=>{const c=structuredClone(r);for(const k of ['editorialVersion','sourceRevision','contentDigest','publicContent'])delete c[k];for(const f of Object.values(SECTION_FIELDS))delete c.editorial[f];c.themes=c.themes.map(({labelVi,...t})=>t);return c;};
+function assertOnlyRevised(effective,raw){
+ const chain=revisionChain(raw.starId);
+ if(!chain.length)return assert.deepEqual(effective,raw,raw.starId);
+ assert.deepEqual(chain[0].base,identityOf(raw),raw.starId);
+ for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,raw.starId);
+ assert.equal(effective.editorialVersion,chain.at(-1).editorialVersion,raw.starId);
+ assert.deepEqual(wordingFree(effective),wordingFree(raw),raw.starId);
+}
+const release=deriveSupportingStarRelease(inputs),eligible=new Set(release.evaluation.records.filter(r=>r.eligible).map(r=>r.starId));
+// Release only by the evaluator: every recorded decision is backed by a committed report with the pinned sha256.
+function assertReleaseByEvaluator(id){
+ const r=packet.records.find(r=>r.starId===id),ev=release.evaluation.records.find(r=>r.starId===id),e=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id);
+ for(const d of e.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string',d.reportPath);assert.equal(sha256Hex(text),d.reportSha256,d.reportPath);const rep=JSON.parse(text);assert.equal(rep.starId,id);for(const k of ['reviewedDigest','decision','profileId','model','rubricVersion','reviewedAt'])assert.equal(rep[k],d[k],k);}
+ if(ev.eligible){const last=e.aiVerification.at(-1);assert.equal(last.decision,'approved');assert.equal(last.reviewedDigest,r.contentDigest);}
+ assert.deepEqual(e.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(e.rights,{status:'UNRESOLVED'});
+ return ev;
+}
+function assertArtifactByEvaluator(){
+ for(const s of release.artifact.stars){assert.equal(s.publication,eligible.has(s.starId)?'released':'withheld',s.starId);if(s.publication==='withheld')assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
+}
+// Registration is checked on the pre-revision records; revisions are checked separately against them.
+const before=()=>{const p=structuredClone(rawPacket);p.records=p.records.slice(0,34);for(const id of Object.keys(SUPPORTING_Y_KIEP.sources))delete p.sourceFiles[id];return p;};
 test('two complete individual entries append after unchanged34 records; no Han/alias or medical claim is invented',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);
- assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,34))),'137cf629d94874232cb56a0187bd7711376b3a743e5e9bdb590604f962ca8243');
- assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_Y_KIEP)).records,packet.records.slice(0,36));
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(rawPacket.records.length,49);
+ assert.equal(sha256Hex(canonicalJson(rawPacket.records.slice(0,34))),'137cf629d94874232cb56a0187bd7711376b3a743e5e9bdb590604f962ca8243');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_Y_KIEP)).records,rawPacket.records.slice(0,36));
+ packet.records.forEach((r,i)=>assertOnlyRevised(r,rawPacket.records[i]));
  for(const id of ids){const r=packet.records.find(r=>r.starId===id);assert.equal(r.nameHan,null);assert.deepEqual(r.aliases,[]);assert.deepEqual(r.conditions,[]);}
- const k=packet.records.find(r=>r.starId==='kiep_sat');assert.ok(k.themes.every(t=>t.polarity==='unfavourable'));assert.match(k.editorial.unfavourableVi,/sát phạt giết chóc.*đâm chém, mổ cắt, châm chích/);assert.match(k.editorial.conditionsVi,/Mệnh hoặc Tật Ách.*so sánh có điều kiện, không phải bí danh/);
+ const k=packet.records.find(r=>r.starId==='kiep_sat');assert.ok(k.themes.every(t=>t.polarity==='unfavourable'));// The registered wording and any committed revision keep the full adverse reading (OD-INTERP-02).
+ assert.match(rawPacket.records.find(r=>r.starId==='kiep_sat').editorial.unfavourableVi,/sát phạt giết chóc.*đâm chém, mổ cắt, châm chích/);assert.match(k.editorial.unfavourableVi,/sát phạt,? giết chóc.*đâm chém, mổ cắt, châm chích/);assert.match(rawPacket.records.find(r=>r.starId==='kiep_sat').editorial.conditionsVi,/Mệnh hoặc Tật Ách.*so sánh có điều kiện, không phải bí danh/);
+ // Revised wording still limits the Địa Kiếp comparison to Mệnh/Tật Ách and still denies an alias.
+ assert.match(k.editorial.conditionsVi,/Mệnh hoặc (cung )?Tật Ách.*so sánh.*điều kiện.*(không phải bí danh|không có nghĩa Kiếp Sát là Địa Kiếp)/);
  assert.equal(packet.records.find(r=>r.starId==='thien_y').placement.leapMonthConvention,'UNRESOLVED_SOURCE_SILENT');
  for(const p of [SUPPORTING_Y_KIEP.path,...Object.values(SUPPORTING_Y_KIEP.sources)])assert.ok(SUPPORTING_ADDITION_FILES.includes(p));
 });
@@ -36,17 +69,19 @@ test('Kiếp Sát engine positions match four literal independent natal triads o
  }
  // Thiên Y's all-month/end-hour and silent-leap limitations reuse supportingPlacementAxes + F01 checks.
 });
-test('exact current review bundles verify source spans but no independent registered review or release exists',()=>{
+test('exact current review bundles verify source spans; decisions only from committed reports and release only by the evaluator',()=>{
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-y-kiep-1/intake.json'));
- for(const id of ids){const b=buildBundle('supporting',id,{root}),r=packet.records.find(r=>r.starId===id),row=intake.records.find(r=>r.starId===id);
-  for(const key of['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],r[key]);assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));assert.ok(b.citations.length&&b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
-  assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
-  const e=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===id);assert.deepEqual(e.aiVerification,[]);assert.deepEqual(e.rights,{status:'UNRESOLVED'});assert.deepEqual(e.sourceAuthentication,{status:'UNRESOLVED'});
+ for(const id of ids){const b=buildBundle('supporting',id,{root}),r=packet.records.find(r=>r.starId===id),raw=rawPacket.records.find(r=>r.starId===id),row=intake.records.find(r=>r.starId===id);
+  // The intake binds the registered (pre-revision) record; the current bundle binds the current record.
+  for(const key of['recordId','contentDigest','sourceRevision','editorialVersion']){assert.equal(row[key],raw[key]);assert.equal(b[key],r[key]);}
+  if(r.contentDigest!==raw.contentDigest)assert.notEqual(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
+  assert.ok(b.citations.length&&b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
+  const ev=assertReleaseByEvaluator(id);assert.deepEqual(b.currentEvaluation,{reasons:ev.reasons,checks:ev.checks});assert.equal(b.currentEvaluation.checks.integrity,true);assert.equal(b.currentEvaluation.checks.regression,true);
  }
- assert.ok(deriveSupportingStarRelease(inputs).artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ assertArtifactByEvaluator();
 });
-test('real HTTP discloses only WITHHELD metadata; source/private files and invented aliases remain unavailable',async t=>{
+test('real HTTP discloses only the committed publication state; source/private files and invented aliases remain unavailable',async t=>{
  const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
- for(const id of ids)for(const query of ['', '?approved=1&includeDraft=true']){const response=await fetch(base+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/sát phạt|cứu giải|reviewer|sourceRevision|contentDigest/);}
+ for(const id of ids)for(const query of ['', '?approved=1&includeDraft=true']){const response=await fetch(base+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const expected=defaultSupportingStarRelease.entry(id),released=expected.publication.state==='released';assert.deepEqual(body,expected);assert.deepEqual(Object.keys(body).sort(),released?['content','contentVersion','displayName','provenance','publication','schema','scope','starId']:['displayName','publication','schema','scope','starId']);const text=JSON.stringify(body);assert.doesNotMatch(text,/reviewer|sourceRevision|contentDigest|UNRESOLVED|supporting-stars-v1\./);for(const r of packet.records)assert.ok(!text.includes(r.contentDigest)&&!text.includes(r.sourceRevision));if(!released)assert.doesNotMatch(text,/sát phạt|cứu giải/);}
  for(const target of['/api/supporting-stars/dia_kiep_thu_hai','/'+SUPPORTING_Y_KIEP.path,'/'+SUPPORTING_Y_KIEP.sources['YK1-T1-KIEP'],'/.b3/ai-review/supporting/thien_y.json'])assert.equal((await fetch(base+target)).status,404);
 });

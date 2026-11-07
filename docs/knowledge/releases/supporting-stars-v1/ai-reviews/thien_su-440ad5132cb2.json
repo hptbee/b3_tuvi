@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_su",
+  "reviewedDigest": "440ad5132cb27d6fadacecbbe358e53d64becfadb7c4e00a1c17a418d44eff99",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:05Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "\"Vị trí cố định ở Tật Ách\" is not supported by any cited line (C2-Q-SHANG-SHI:3-5 gives no placement); cite a placement source or remove.",
+          "locator": "sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Definition 天使乃上天傳使之神 correctly rendered as \"thần truyền sứ trên trời\".",
+          "locator": "C2-Q-SHANG-SHI:3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Temporal pair context (太歲二限) is not turned into a general or natal condition, consistent with excluded scope.",
+          "locator": "C2-Q-SHANG-SHI:3-5"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source names 天使 individually in an adverse hạn reading (\"天使限臨人共忌…破家亡\", line 5) and, with 天傷, a \"必主官災，喪亡破敗\" reading when no auspicious stars and malefics are met. The public text says these adverse words must not be attributed to Thiên Sứ and that there is no basis for adverse conclusions, which hides source-stated adverse polarity (OD-INTERP-02). A faithful revision should state that the source attaches strongly adverse readings to Thiên Sứ in hạn (temporal) contexts, conditioned as stated, and that they are outside this general scope, without certain mortality prediction.",
+          "locator": "sections[2].paragraphs[0]; C2-Q-SHANG-SHI:4-5"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "\"không hiểu thành sứ giả của cái chết\" is an unsourced pre-emptive softening not in the cited text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"Bản nháp\" self-describes the record as a draft in public text.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "\"Chỉ được công khai sau registered editorial review hợp lệ…; hồ sơ này không phải quyết định duyệt\" and \"Bản nháp\" are false/stale at publication.",
+          "locator": "sections[4].paragraphs[3]; sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights and review/release status: \"Nguồn chưa xác thực lịch sử và quyền sử dụng vẫn UNRESOLVED.\" and \"Chỉ được công khai sau registered editorial review hợp lệ và kiểm tra release hiện hành; hồ sơ này không phải quyết định duyệt.\" Revision: delete every statement of rights, review/approval or release state from public text, and drop author-written source-authentication wording (the platform appends the single canonical disclosure). Keep only genuine, specific source limitations.",
+          "locator": "sections[4].paragraphs[2]; sections[4].paragraphs[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed every public paragraph and facts entry of thien_su (digest 440ad5132cb2) against the retained cited lines (C2-Q-SHANG-SHI:3-3, C2-Q-SHANG-SHI:3-5; lfSha256Matches true for all). Element, themes and conditions were checked line by line for fidelity, condition retention and polarity strength. Failing dimensions: source_fidelity, polarity_preservation, unsupported_assertions, provenance_and_rights_constraints. Decision rejected because public text states rights/review/release status, calls itself a draft, and suppresses the source-stated adverse hạn reading named for Thiên Sứ.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_su digest 440ad5132cb2 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kinh_duong",
+  "reviewedDigest": "7a7a1974a5da9db5ed39427652f825e82346ea91d299e03c0909d93c30b79cd2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:04:56Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The caveat 'chính câu phú cũng dặn có nhiều cát tinh thì không luận như vậy' attributes 吉多勿論 to the verse itself; in both witnesses it is the commentary note to 擎羊子午卯酉非夭折而刑傷. Say 'lời chú' instead of 'câu phú'.",
+          "locator": "sections[2].paragraphs[0]; IZ3:471-471, W1_E:132-132"
+        },
+        {
+          "severity": "LOW",
+          "text": "The 入廟 + auspicious-star note is given only in the Ming AI reading (加吉方論); the Qing transcription's variant 加吉萬論 recorded in the claims is not mentioned. Not misleading, but the variant could be noted.",
+          "locator": "sections[1].paragraphs[0]; IZ3:468-468, W1_E:127-127"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Bị Hỏa Tinh, Hóa Kỵ, Địa Kiếp, Địa Không xung' resolves the bare 忌 of 加火忌劫空冲破 to Hóa Kỵ, whereas the next-but-one clause correctly keeps the ambiguous 'một sao Kỵ' (in this 玉蟾/希夷 context 忌 can also denote Đà La, whose qi is 忌). Use the same neutral rendering.",
+          "locator": "sections[3].paragraphs[1]; WS1X:32-32"
+        },
+        {
+          "severity": "LOW",
+          "text": "羊陀守疾厄 and 羊陀鈴火守身命 are rendered as requiring co-presence ('cùng Đà La', 'Cả bốn sao ... cùng thủ'); the source wording does not settle whether all must be present or any one suffices. Consider neutral phrasing or note the ambiguity.",
+          "locator": "sections[3].paragraphs[0], sections[3].paragraphs[2]; IZ1F:17-17, IZ3:470-470"
+        },
+        {
+          "severity": "LOW",
+          "text": "辰戍人佳，丑未次之 is rendered as 'tuổi Thìn, Tuất'; the note may refer to Mệnh position rather than birth year. Minor.",
+          "locator": "sections[3].paragraphs[2]; IZ3:469-469"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The source states categorically 且不善終 (and he does not come to a good end) for Kình with Liêm Trinh, Hỏa, Cự Môn or a Kỵ star in a 陷 palace. The public text renders it as 'khó có kết cục tốt' (unlikely/hard to have a good end), which weakens a definite adverse longevity/fate reading, contrary to the rubric (strength kept) and OD-INTERP-02. A source-faithful revision should keep the definite polarity, e.g. 'không có kết cục tốt' / 'không được chết yên lành', within the existing 'sách cổ chép' attribution frame.",
+          "locator": "sections[3].paragraphs[1]; W2:453-453"
+        },
+        {
+          "severity": "LOW",
+          "text": "羊陀守疾厄，眼目昏肓 (昏盲: eyes dim and blind) is rendered 'mắt mờ, có thể mù', adding a hedge the source lacks. Prefer 'mắt mờ, mù lòa' with the existing attribution.",
+          "locator": "sections[3].paragraphs[0]; IZ1F:17-17"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and classical terms (Miếu, hãm, Tứ sát, tứ mộ, hình thương, yểu chiết, Lục thân) are kept; 'hỏng một mắt' correctly renders 目眇.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes paragraph says the element differs ('ghi hành khác') and the class label has 'hai tên khác nhau' without naming the alternatives (Hỏa Kim; 浮星 phù tinh vs 助星 trợ tinh). Naming them would let readers see the disagreement.",
+          "locator": "sections[4].paragraphs[0]; W2:88-88, W2:453-453, WS1X:32-32"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Qing/Ming brightness dispute is stated without its content; notably the Ming AI reading lists Dậu and Tí as 旺, while the public text applies the Qing 陷 reading to Mão/Dậu and Tí/Ngọ. A one-line statement of both tables would make the dependency clear.",
+          "locator": "sections[4].paragraphs[0]; IZ3:467-467, W1_E:126-126"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitation 'mệnh đề đó không được gắn điều kiện can năm sinh' can read as if the disaster clause is published without its stem condition; in fact the 六甲六庚 / 六甲六戊 clause is omitted. Say it is not included.",
+          "locator": "sections[5].paragraphs[1]; WS1X:32-32, W2:453-453"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Health, injury and early-death readings are framed as classical opinion, not diagnosis or prediction; no claim beyond the cited lines was found.",
+          "locator": "sections[2].paragraphs[0], sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Bảng độ sáng đời Minh cần được người đối chiếu với ảnh gốc' is a workflow to-do that overlaps the platform's canonical authentication disclosure and could go stale. Better phrased as a source limitation (e.g. the Ming table is available only in an AI transcription). No rights or review/approval status appears in the public text.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against the retained cited lines (W2 L88, L453-455; WS1X L32, L36, L48; IZ3 L252, L370, L467-473, L478, L539; W1_E L126-134, L144; W1_D L18, L23; IZ1F L17), plus the claims, excluded scopes, gaps and four disputes. Classification, element/dipper/transformation, the 入廟 authority reading with the auspicious-star condition, the adverse character, kin, disfigurement and 子午卯酉 calamity readings, the co-star conditions and the Kình–Hỏa dispute are all supported and attributed, and no rights or review status appears in the public text. The record is rejected on polarity_preservation: the definite 且不善終 (W2 L453) is weakened to 'khó có kết cục tốt'. A revision should restore the definite adverse wording and may also fix the lower-severity hedges (昏盲), the Hóa Kỵ identity, and name the disputed alternatives.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kinh_duong digest 7a7a1974a5da from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

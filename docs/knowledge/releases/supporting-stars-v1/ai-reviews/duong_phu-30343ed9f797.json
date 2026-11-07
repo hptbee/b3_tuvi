@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "duong_phu",
+  "reviewedDigest": "30343ed9f79775e53d76d962835fabb88c930caf2839235bfd8a94ceed55d9ad",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:04Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'mua sắm nhà đất' paraphrases the source's 'mua tậu nhà đất được dễ dàng'; 'tậu' (acquire property) is closer than 'mua sắm' (shopping). Otherwise Mộc (line 1), đường bệ/uy nghi, cầu công danh, nhà đất cao đẹp rộng rãi (lines 2-3) and bắt bớ/tù đày with Hổ đồng cung (line 4) are faithfully paraphrased.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse reading is kept strictly conditional on 'Gặp Hổ đồng cung' (line 4); the text says it is not applied when only Đường Phù is present. No condition invented.",
+          "locator": "sections[2-3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable (uy nghi, công danh, nhà đất) and conditional unfavourable (bắt giữ, tù đày) readings both retained at source strength.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text exposes engineering jargon: 'Giữ nguyên token Hổ', 'mọi điều kiện phối sao ở đây chỉ được mô tả, không được thực thi', 'không theo màu giao diện', and the opaque 'Giới hạn trong mục riêng của bản Tân Biên được lưu'. Rewrite in plain Vietnamese (e.g. 'Nguồn chỉ ghi Hổ đồng cung, không nói rõ tên đầy đủ của sao Hổ').",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0-2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source writes only 'Hổ' (not the full star name); the content keeps the token unresolved, which is appropriate, but could say so plainly to the reader.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; the arrest/imprisonment reading is framed as the book's conditional statement, not a conclusion about an individual.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal rights and authentication status (OD-REL-03/04): 'Giới hạn trong mục riêng của bản Tân Biên được lưu; chưa xác thực bản in cổ hoặc quyền sử dụng.' Rights status must never appear publicly and the authentication note duplicates the platform's canonical disclosure. Revision: delete the paragraph, or keep only a genuine source limitation such as 'chỉ dựa trên mục riêng ngắn trong Tân Biên'.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against Tân Biên C_DUONG:1-4 (§3.40). The favourable readings (đường bệ, uy nghi, lợi cầu công danh, dễ tậu nhà đất cao đẹp rộng rãi) and the conditional adverse reading with Hổ đồng cung (bắt bớ, tù đày) are faithful, correctly conditioned and polarity-preserving. Rejected because the limitations section publicly states rights/authentication status ('chưa xác thực bản in cổ hoặc quyền sử dụng'), which is prohibited internal status, and because several public sentences use engineering jargon ('token', 'thực thi', 'màu giao diện'). A revision should remove the status sentence and rewrite those paragraphs in plain Vietnamese without changing meaning.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle duong_phu digest 30343ed9f797 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

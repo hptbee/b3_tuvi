@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_xuong",
+  "reviewedDigest": "1ee75a389a7eff514f67f6017aec78a4987a8d54c50ff40b5cf7997bcd8d6d30",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:17:24Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against cited lines: Kim, 南北斗, 司科甲 文魁之首 (W2 L81, L388; W1_K L137), appearance (W2 L388; WS1X L4 相貌極俊麗), 會陽梁祿存財官昭卓 富貴聲揚, 陷地先難後易, 加擎羊火鈴巧藝, 陷地獨守加殺帶疾 亦能延壽, 旺有暗痣 陷有斑痕 (W2 L388), Vũ Khúc with its 四墓/卯酉/巳亥 and 三方 note (IZ3 L350, W1_D L155), 文武兼備 vs 文正兼備 (W1_D L157, IZ3 L353), 位至三臺 (IZ3 L352), flank with 吉多方論 (IZ3 L360), 丑未 with 卯酉 hour and 在命兼化吉 (IZ3 L361), 巳亥 不貴即當大富 (IZ3 L362), 陷宮兇殺 = 羊陀空劫 虛譽 (IZ3 L364), Liêm Trinh 巳亥 遭刑不善且虛誇 (IZ3 L367), 祿存 猶為奇特 (IZ3 L368), Phá Quân 虎兔 奔波 (IZ3 L369), 異痣 (IZ3 L370), 林泉冷淡 (IZ1F L12), and the tables (IZ3 L349, W1_D L154). No invented statement and no long verbatim copying.",
+          "locator": "sections[0]-sections[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gloss of 林泉冷淡 as 'sống ẩn dật, không được trọng dụng' is labelled as a common interpretation ('thường được hiểu'), which is acceptable; it is not stated in IZ1F L12 itself.",
+          "locator": "sections[2].paragraphs[0]; IZ1F:12-12"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept exactly: 在命兼化吉 for the 丑未 clause, 吉多方論 for the flank, the Vũ Khúc palace set and 三方 note, 陷地 + 獨守 + 加殺 for illness, Tỵ/Hợi for the Liêm Trinh clause, 虎兔 = Dần/Mão. The unclear meaning of 火生人 is flagged rather than resolved.",
+          "locator": "sections[1]; sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Adverse women's-chart readings are omitted without any statement that they exist. W2 L388, the main cited line for most themes, ends with 女命入廟平常，加吉曜富貴，陷地遇羊火巨機殺忌，則下賤淫娼使婢 (a woman's chart: ordinary when 入廟, rich and noble with auspicious stars; fallen with Kình/Hỏa/Cự/Cơ/sát/Kỵ: lowly, licentious, a servant). IZ3 L371 reads 女人昌曲聰明富貴只多淫, and the W2 L396-398 women's verse includes 若不為娼終壽夭. These are natal morality, status and longevity readings, the categories OD-INTERP-02 says must not be hidden. The public text keeps the gender-neutral clauses of W2 L388 and drops its women's clause, leaving a record that reads as almost wholly favourable for any reader. claims.excludedScopes records them as gender_verse, but Giới hạn says nothing about them. Revision: either render these lines at source strength with their exact conditions (入廟 / 加吉 / 陷地遇羊火巨機殺忌), as sibling records do, or add a Giới hạn sentence stating that the sources also contain separate readings for women's charts, including strongly unfavourable ones about conduct, status and longevity, which are not covered here.",
+          "locator": "W2:388-388; IZ3:371-371; W2:396-398; sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Men's-chart verse W2 L393-395 (incl. 須教夭折帶刑傷) and period readings (W2 L399-401 官非口舌破家財 未免刑傷; IZ3 L365 顏回夭折; IZ3 L366 慮投河; WS1X L8) are also excluded silently. Leaving temporal 限 readings out of a general star record is legitimate scoping under the current roadmap, but the same disclosure sentence should mention that men's-chart and period (hạn) readings, some adverse, exist and are not covered.",
+          "locator": "W2:393-395; W2:399-401; IZ3:365-366; WS1X:8-8"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "facts.themes marks_by_brightness labelVi renders 斑痕 as 'vết sẹo' (scar); the body text correctly says 'vết ban, vết đốm (斑痕)'. Align the label to 'vết ban'.",
+          "locator": "facts.themes[7].labelVi; W2:388-388"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Giới hạn lists what is not covered (安星 rule, Tứ Hóa role, the Q&A body) but omits the excluded women's-chart and period readings, so the gap acknowledgement is incomplete in a way that hides adverse content (see polarity finding). Add one sentence that states these readings exist and are not covered.",
+          "locator": "sections[5]; claims.excludedScopes (gender_verse, period_verse)"
+        },
+        {
+          "severity": "INFO",
+          "text": "The branch dispute (WS1X L4 verse vs IZ3 L349 / W1_D L154 tables vs W2 L389 得地 with stems) is presented neutrally, its effect on the 'đất hãm' readings is stated, and it is left unresolved.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The illness reading is attributed to the old books and qualified by 亦能延壽; Giới hạn says no conclusion about a person's learning or exam success can be drawn from one star. No certain prediction, no false or stale release/review statement. The 'Lục cát is Vietnamese practice' remark is a framing note consistent with the claims note.",
+          "locator": "sections[2].paragraphs[0]; sections[5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Point (b): the favourable section says the Ming reading 文武兼備 is 'hiện chỉ có ở dạng bản chép do AI đọc'. This names the witness kind for one specific variant reading, which is relevant because the Qing witness reads 文正兼備. It is a specific source limitation, not an authentication claim, a rights statement or a review or release status. It does not say the witness was or was not checked against its original image, and it does not duplicate or contradict the platform's canonical disclosure. PASS. Optional: drop the time-bound 'hiện'.",
+          "locator": "sections[1].paragraphs[0]; W1_D:157-157; IZ3:353-353"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights, review or approval status appears in the public text; 'phần hỏi đáp riêng… chưa được trình bày ở đây' is a content-scope statement, not a release-status claim.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the current digest 1ee75a389a7e against the retained citations (W2 L81, L85, L388-401, palace lines L568-836; WS1X L4, L8; IZ3 L130, L349-371, L498, L539; W1_D L154-179; W1_K L137-143; W1_H L27; IZ1F L12), plus claims, excludedScopes and the branch dispute. The readings that are rendered are faithful, conditions are kept exactly, the branch dispute is shown neutrally, and the AI-transcription remark is an acceptable specific source limitation, not an authentication or status claim. The record is rejected because the strongly adverse women's-chart readings (W2 L388 陷地遇羊火巨機殺忌則下賤淫娼使婢; IZ3 L371 只多淫; W2 L398 若不為娼終壽夭) are omitted, and Giới hạn does not disclose them. W2 L388 is the main cited line, and the record keeps its gender-neutral clauses while dropping the women's one, which hides morality and longevity readings contrary to OD-INTERP-02. A revision should render those lines at source strength with their conditions or add a Giới hạn sentence disclosing that women's-chart, men's-chart and period (hạn) readings, including unfavourable ones, exist and are not covered.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_xuong digest 1ee75a389a7e from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

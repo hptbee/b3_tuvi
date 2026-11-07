@@ -7,6 +7,7 @@ import path from 'node:path';
 import {ROOT,DIR,prepareSupportingPair,writeSupportingPairHandoff} from '../../scripts/release/prepare-supporting-pair-proposal.mjs';
 import {SUPPORTING_STAR_IDS,supportingPublicContentProblems,contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {defaultSupportingStarRelease} from '../src/knowledge/stars/supportingStarRelease.js';
+import {readSupportingInputs,deriveSupportingStarRelease} from '../scripts/buildStarRelease.mjs';
 const prepared=prepareSupportingPair(),authoredPath=DIR+'/candidate.authored.json';
 function copied(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'supporting-pair-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));for(const p of new Set([authoredPath,...Object.values(prepared.proposal.sources).map(s=>s.path)])){const to=path.join(root,p);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(ROOT,p),to);}return root;}
 function change(root,mutate){const p=path.join(root,authoredPath),d=JSON.parse(fs.readFileSync(p));mutate(d);fs.writeFileSync(p,JSON.stringify(d));}
@@ -34,14 +35,19 @@ test('adverse qualification, source differences and original sex/scope limitatio
 });
 test('proposal cannot expand canonical library, individual meanings or public runtime',()=>{
  assert.equal(SUPPORTING_STAR_IDS.length,12);for(const id of [...prepared.handoff.starIds,prepared.handoff.recordId,'khoi_viet']){assert.equal(SUPPORTING_STAR_IDS.includes(id),false);assert.equal(defaultSupportingStarRelease.entry(id),null);}
- for(const id of SUPPORTING_STAR_IDS){const entry=defaultSupportingStarRelease.entry(id);assert.equal(entry.publication.state,'withheld');assert.equal(Object.hasOwn(entry,'content'),false);}
+ // Publication of the canonical records comes only from the release evaluator over committed inputs; the pair proposal adds nothing.
+ const eligible=new Set(deriveSupportingStarRelease(readSupportingInputs()).evaluation.records.filter(r=>r.eligible).map(r=>r.starId));
+ for(const id of SUPPORTING_STAR_IDS){const entry=defaultSupportingStarRelease.entry(id);assert.equal(entry.publication.state,eligible.has(id)?'released':'withheld',id);assert.equal(Object.hasOwn(entry,'content'),eligible.has(id),id);}
+ assert.deepEqual(defaultSupportingStarRelease.releasedStarIds(),defaultSupportingStarRelease.releasedStarIds().filter(id=>eligible.has(id)));assert.equal(defaultSupportingStarRelease.releasedStarIds().length,eligible.size);
 });
 
 
+// Windows junctions exercise real reparse-point rejection without requiring file-symlink privilege.
+const linkForFixture=(target,link,directory=false,dangling=false)=>fs.symlinkSync(!dangling&&process.platform==='win32'&&!directory?path.dirname(target):target,link,process.platform==='win32'?'junction':directory?'dir':'file');
 test('handoff regeneration is repeatable and refuses symlink, dangling-link, hardlink and ancestor redirection',t=>{
  const root=copied(t),target=path.join(root,DIR,'handoff.generated.json');writeSupportingPairHandoff(root);const before=fs.readFileSync(target,'utf8');writeSupportingPairHandoff(root);assert.equal(fs.readFileSync(target,'utf8'),before);
- const external=path.join(root,'external.json');fs.writeFileSync(external,'untouched');fs.unlinkSync(target);fs.symlinkSync(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');
- fs.unlinkSync(target);const missing=path.join(root,'must-not-be-created.json');fs.symlinkSync(missing,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.existsSync(missing),false);
+ const external=path.join(root,'external.json');fs.writeFileSync(external,'untouched');fs.unlinkSync(target);linkForFixture(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');
+ fs.unlinkSync(target);const missing=path.join(root,'must-not-be-created.json');linkForFixture(missing,target,false,true);assert.ok(fs.lstatSync(target).isSymbolicLink());assert.equal(fs.existsSync(target),false);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.existsSync(missing),false);
  fs.unlinkSync(target);fs.linkSync(external,target);assert.throws(()=>writeSupportingPairHandoff(root));assert.equal(fs.readFileSync(external,'utf8'),'untouched');fs.unlinkSync(target);
- const dir=path.dirname(target),moved=dir+'-moved';fs.renameSync(dir,moved);fs.symlinkSync(moved,dir);assert.throws(()=>writeSupportingPairHandoff(root));
+ const dir=path.dirname(target),moved=dir+'-moved';fs.renameSync(dir,moved);linkForFixture(moved,dir,true);assert.throws(()=>writeSupportingPairHandoff(root));
 });

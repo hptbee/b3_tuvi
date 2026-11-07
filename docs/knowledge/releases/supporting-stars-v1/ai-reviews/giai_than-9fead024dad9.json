@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "giai_than",
+  "reviewedDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:41:24Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The only individual meaning claim is that Giải Thần in Điền Trạch or Tài Bạch means great wealth is not reached and assets tend to decline. It rests on a single retained anchor, 'tọa thủ' (T1_GIAI_C3:4). The palace names, the 'not great wealth' clause and the 'assets decline' clause are absent from the retained text. The citation is marked VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE and says 'anchors alone do not establish source fidelity'.",
+          "locator": "T1_GIAI_C3:4-4; sections[2].paragraphs[0], facts.themes[0]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "The group-context paragraphs list many qualities: đức độ, bao dung, ôn hòa, nhân hậu, làm việc thiện, trợ giúp lúc khốn khó/nguy nan, giải bệnh, trừ tai, tăng phúc thọ. Only the anchors 'đức độ' and 'phúc thọ' are retained. The other items, and the claim that the passage covers all three Giải stars together, cannot be checked. The placement excerpt (T1_GIAI_PLACEMENT:8-13) is identity-only (meaningAuthority false), so it supports no meaning.",
+          "locator": "T1_GIAI_C1:2-2, T1_GIAI_C2:3-3; sections[1].paragraphs[0-1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The palace condition (occupying Điền Trạch OR Tài Bạch) is the key condition for the only unfavourable reading, but it is not visible in the retained text. Only 'tọa thủ' is retained. The reviewer cannot confirm which palaces the source names, whether it uses 'or' or 'and', or whether there are further co-host, brightness or sex conditions. Saying no such conditions exist ('Không thêm sao đi cùng, độ sáng, giới tính hoặc tuổi') is unverifiable.",
+          "locator": "T1_GIAI_C3:4-4; sections[2].paragraphs[0], sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The wealth reading is shown as unfavourable and is not hidden, which matches OD-INTERP-02 in intent. But its strength ('mức giàu lớn không đạt được', 'tài sản thường suy giảm') cannot be checked against the bare 'tọa thủ' anchor. The added framing 'không phải kết luận nghèo khó trong mọi hoàn cảnh' may soften the reading without source support for that hedge.",
+          "locator": "sections[2].paragraphs[0], sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Several sentences are internal editorial process language rather than reader-facing prose: 'chưa tự chuyển chúng thành luận cát độc lập cho riêng Giải Thần, cũng không tuyên bố chúng bị loại trừ', 'Phần lời chung ... được giữ ở phạm vi chung', 'Lời chung về ba sao chưa được cá biệt hóa'. The intent (group attribution unresolved) is correct, but the wording should be plainer.",
+          "locator": "sections[0].paragraphs[0], sections[1].paragraphs[1], sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text says neutrally that the favourable passage is shared by Thiên Giải, Địa Giải and Giải Thần, and that individual attribution is unresolved: neither excluded nor promoted. The identity boundary against monthly or annual 'Giải' stars is acknowledged.",
+          "locator": "sections[1].paragraphs[1], sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The text calls this 'Giải Thần theo năm' (year-based), but the retained placement line only says Giải Thần is placed where Phượng Các is. That it is year-based rests on an AI-transcription Hán corroboration that the bundle does not retain.",
+          "locator": "sections[4].paragraphs[0]; T1_GIAI_PLACEMENT:13-13"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "With anchors only, the wealth-limitation claim and the list of shared qualities (including the health-adjacent 'giải bệnh') go beyond what the retained text supports. The medical disclaimer ('không phải kết luận y khoa') is appropriate and correctly placed.",
+          "locator": "sections[1].paragraphs[0-1], sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Chưa đối chiếu độc lập phần nghĩa, xác thực nguyên bản in hay tình trạng quyền' describes the record's own internal verification state. It becomes stale once the record is released.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights and authentication status: 'Chưa đối chiếu độc lập phần nghĩa, xác thực nguyên bản in hay tình trạng quyền.' Under OD-REL-03/04, rights status must never appear in public text, and source-authentication disclosure belongs only to the platform's fixed canonical sentence. Remove this clause.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked each of the 6 public paragraphs and the single theme against the five retained citations. The heading T1_GIAI_HEADER:1 'Giải Thần (Mộc)' supports the Mộc element and the Tân Biên attribution. The placement excerpt T1_GIAI_PLACEMENT:8-13 (identity-only, no meaning authority) shows the three-star Giải group and placement at the Phượng Các palace. The meaning clauses are backed only by bare anchors: 'đức độ' (C1), 'phúc thọ' (C2) and 'tọa thủ' (C3). Each is marked VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE and says the full PDF section is required for editorial review. So I cannot confirm the only individual reading or its strength: great wealth not reached and assets tend to decline when Giải Thần occupies Điền Trạch or Tài Bạch. Its palace condition, and the full list of shared group qualities, cannot be confirmed either. The limitations paragraph also states rights and authentication status in the public text ('xác thực nguyên bản in hay tình trạng quyền'), which violates OD-REL-03/04. Handling of group attribution and of the medical disclaimer is otherwise sound. Rejected. A revision needs: (1) the full retained Tân Biên §3.47 clause text, including the Điền Trạch/Tài Bạch sentence and the group passage; (2) removal of the rights/authentication/review-state clause; (3) source support for, or removal of, the 'not poverty in all circumstances' hedge and the 'theo năm' identity wording.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle giai_than digest 9fead024dad9 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "ta_phu",
+  "reviewedDigest": "76a1cfe27c350295e29f00ea07dc8eb768c9a74402d68f533cc48d42142237a5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Tả/Hữu + Khôi/Việt note (IZ3:505 \"三星在命論宮\", W1_E:176 \"在命諸宮\") is rendered as \"ba sao ở Mệnh\"; the note also mentions palaces generally. Minor narrowing, not a reversal.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Same-palace verse correctly limited to the Mệnh with listed palaces/months and \"三方勿論\" (IZ3:501, W1_E:170); W2:417 Vượng-palace mole and 陷地 scope ambiguities are stated rather than resolved.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings kept at source strength: ly tông/thứ xuất (IZ3:502), hình/đạo (IZ3:503), two marriages/two wives, 惡賤遭鉗髡 and 遭傷作盜賊 (IZQA_AST:9-11), women-only 壽不長/偏房 (W2:423), men-only 若不傷殘終是夭 (W2:420), period 財破人亡 (W2:426).",
+          "locator": "sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The literal rendering of 所以溫重賢曉 (\"cho nên ôn hòa, trầm trọng, hiền và sáng suốt\") is marked as literal and reads stiffly, but is accurate.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Palace-specific lines for Tả Phụ in individual palace sections (W2:569, 623, 655, 680, 704, 729, 757, 782, 807, 838) are not mentioned; only Phu Thê (W2:595) appears, as a dispute. Acceptable for a general record, but a one-line note could say palace-specific readings exist.",
+          "locator": "sections[5]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The joint song clause 文人遇禹門 (IZQA_AST:10) is not carried for Tả Phù although it is carried in the Hữu Bật record; favourable, minor omission.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval or witness-verification status in public text; no CJK characters; Ming witness described as AI transcription only.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the revised ta_phu text against W2:416-417, IZQA_AST:3 and 8-11, IZ3:498-505 and 539, W1_E:167-176, IZ1F:7, W1_D:24, W2:83/85, W1_K:141-143, the women/men/period verses W2:418-426 and the Phu Thê line W2:595. Element Thổ, the Nam Bắc đẩu vs Bắc đẩu table dispute, the flank-Mệnh month variants (四七十一 vs 九月十一月), and the two Qing/Ming month lists for the same-palace note are rendered accurately in words. The Hỏa/Kỵ middle-grade and three-malefic low-grade readings keep their scope ambiguities explicitly. Women-only, men-only and period verses are carried at source strength with neutral framing. No Han characters, no internal status statements. Only LOW observations; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle ta_phu digest 76a1cfe27c35 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

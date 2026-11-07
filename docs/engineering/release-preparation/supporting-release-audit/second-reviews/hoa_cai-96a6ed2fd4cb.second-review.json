@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_cai",
+  "reviewedDigest": "96a6ed2fd4cb6c03a8ced34309ab402e38af6461a57c95579dc218d82e12fb9c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:11:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"vẻ đẹp, phong thái uy nghi\" slightly drops the source nuance \"bên ngoài có vẻ uy nghi\" (outward appearance); meaning is not materially changed.",
+          "locator": "sections[1].paragraphs[0]; C_HOA:2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse reading is kept only under \"Gặp Mộc, Riêu hội hợp\"; the comma connective (both vs either) and the scope of hội hợp are explicitly left unresolved, and the token Mộc is not expanded into a specific star.",
+          "locator": "sections[3].paragraphs[0]; C_HOA:4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"có tính dâm đãng\" is kept verbatim in strength, with its condition; favourable 主富貴權勢 equivalents kept.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unresolved printed token «Tấn» in the Mệnh clause is disclosed and not silently corrected to «Tấu»; the Hổ/Long/Phượng formation lines are disclosed as not used.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked the public text against C_HOA lines 1-4 (heading with Kim, the favourable bullets and the Mộc/Riêu clause) and the recorded excluded scopes. Element Kim, the favourable appearance/wealth/authority/career meanings and the conditional dâm đãng reading are faithful; the Mộc, Riêu connective ambiguity is disclosed rather than resolved; the Tấn token and the Hổ/Long/Phượng formation lines are acknowledged and kept out; the single-edition element attribution and missing Hán name are disclosed. No rights, review or release status wording appears. Approved with LOW observations.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle hoa_cai digest 96a6ed2fd4cb from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

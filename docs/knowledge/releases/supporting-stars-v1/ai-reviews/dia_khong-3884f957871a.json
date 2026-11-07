@@ -1,0 +1,103 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_khong",
+  "reviewedDigest": "3884f957871adf4fa07180b9b07bf0fbe069e153a2e5306ffa38d173812f157f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:16:35Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against W2:506-509, IZ3:252, IZ3:364, IZ3:495, IZ3:532-535, IZ3:539, W1_H:18/23/27, IZ1F:20, W1_SA:123-124, WS1X:40: 空亡之神, 斷橋, 性惡作事虛空不行正道, 成敗多端不聚財, 退祖榮昌, 空多不吉, 有吉禍輕, 四殺加少者平常論多者下賤, 劫空夾命為敗局 with 夾忌亦兇孤貧刑傷 (Ming 尤凶孤貧刑尅), 劫空臨財福之鄉生來貧賤, 福德遇空劫奔走無力, 紫微卯酉劫空四殺多為脫俗之僧, 女命單守只可為偏房妓婢, and the 命坐地空 verse with its Ming variant are paraphrased accurately and without long copying. The roster glosses (羊鈴空劫, 羊陀空劫, 三夾) and 四殺 = 羊陀火鈴 are correctly reported."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The unfavourable section states the 夾忌 clause (cô độc, nghèo, hình thương) without the scope caveat; the caveat that it follows 歲限行到亦兇 and may refer to periods only appears in the conditions section. Adding a short 'có thể chỉ áp cho hạn' in the unfavourable sentence would keep the condition attached where the reading is first given.",
+          "locator": "sections[2].paragraphs[0]; IZ3:532-532"
+        },
+        {
+          "severity": "INFO",
+          "text": "Palace conditions (Mệnh, Tài Bạch/Phúc Đức), co-star gradation (cát tinh, few vs many Tứ sát), the Tử Vi Mão/Dậu monk condition and the female-only, palace-unspecified 單守 clause are kept as stated; period verses (W2:510-514, IZ3:533, W1_G:43-44) are correctly left out."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings are kept at source strength, including 下賤, 生來貧賤, 孤貧刑傷 and the female-chart 偏房妓婢 clause (OD-INTERP-02). The only favourable-sounding clause (Tứ sát in Thân/Mệnh bringing fortune) is correctly shown as a variant contradicting the same entry and not used as a favourable reading; 退祖榮昌 and 有吉禍輕 are given without amplification."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Kiếp, Không giáp Mệnh thì thành phá cách' renders 敗局; 'bại cục' or 'cách bại' would be closer to the source term, though 'phá cách' is understandable.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The disputes section cites the 天空-named WS1X:40 passage for the 半天折翅 image, while the limitations section says passages bearing the name Thiên Không are not included; and the 半天折翅 image itself is not stated elsewhere in the public text. A brief clarification that the passage is mentioned only to show the attribution conflict would remove the apparent inconsistency.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "All three recorded UNRESOLVED_CONFLICT disputes are shown neutrally with no ruling; the 天空/地空 identity gap and the resulting absence of an element are acknowledged."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitations sentence flagged under provenance implies by contrast that the Qing witnesses were checked against original images, which nothing in the bundle supports.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "'Thực hành Việt Nam xếp sao vào nhóm Lục sát' carries no citation but is explicitly labelled as Vietnamese practice and as absent from the copies; acceptable as general attribution. No certain prediction; the limitations section disclaims personal conclusions."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Author-written source-verification status: 'Các câu bản đời Minh được dẫn chỉ có trong một bản chép chưa được đối chiếu với ảnh gốc.' Image-collation status is source-authentication status, carried by policy only in the single platform-appended canonical disclosure; authors must not write their own. The sentence describes checking not done rather than what the witness is, duplicates the canonical disclosure in different words, becomes false if collation is performed, and implies other witnesses were checked. Keep the real limitation as a description of the witness (e.g. 'Các câu bản đời Minh được dẫn chỉ có trong một bản chép duy nhất, do AI đọc từ ảnh chụp sách.') and remove the 'chưa được đối chiếu với ảnh gốc' clause.",
+          "locator": "sections[5].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights status, review/approval status or release state appears in the public text; Qing/Ming attributions match the cited witness families."
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph of the current dia_khong public content (digest 3884f957871a) against all retained citations (W2, IZ3, IZ1F, W1_H, W1_SA, W1_G, WS1X) and the three recorded disputes. Readings, conditions and adverse polarity are faithful, including the 下賤/貧賤/孤貧刑傷 readings and the female 偏房妓婢 clause; the 地空 vs 空鄉 verse variants and the 半天折翅 attribution conflict are shown neutrally, and the 天空/地空 identity gap is acknowledged. LOW observations only on content (夾忌 scope caveat placement, 敗局 wording, a minor 天空-passage inconsistency). The record is rejected because the limitations section states the image-collation status of the Ming witness ('chưa được đối chiếu với ảnh gốc'), which is source-authentication status reserved for the platform's canonical disclosure; the revision should keep the single-witness limitation, describe the witness concretely and drop the status clause.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_khong digest 3884f957871a from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

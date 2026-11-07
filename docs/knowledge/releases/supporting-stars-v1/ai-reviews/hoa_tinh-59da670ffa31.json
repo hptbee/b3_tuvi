@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_tinh",
+  "reviewedDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:07:18Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "IZ3 L469 羊火同宮威權壓眾 辰戍人佳，丑未次之: the content keeps 'tuổi Thìn, Tuất tốt nhất' but omits 'Sửu, Mùi thứ nhì'.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[2]; IZ3:469-469"
+        },
+        {
+          "severity": "LOW",
+          "text": "'có nhiều cát tinh thì được phúc' is placed after the south-east sentence in the favourable paragraph; in W2 L480 吉多發福 closes the year-triad list. The conditions paragraph places it correctly.",
+          "locator": "sections[1].paragraphs[0]; W2:480-480"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tham Lang 廟旺同度, Kình đồng cung, giáp Mệnh with 夾忌, Thiên Di, year-triad (W2) versus palace-triad (IZ3/W1_E) axes and the south-east/north-west birth-direction conditions are each kept with their stated scope.",
+          "locator": "sections[3]; W2:479-480; IZ3:484-486; IZ1F:17-17"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "諸宮不美, bodily injury, 繈褓災厄 孤克下局, 敗局 and 下格 are preserved at source strength alongside the favourable Tham Lang, Hỏa-Linh and 旺宮 readings; the Kình+Hỏa authority/low-pattern conflict is shown rather than netted.",
+          "locator": "sections[1]; sections[2]; sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Branch spelling is inconsistent ('Tí' here while other records and conventions use 'Tý'); cosmetic.",
+          "locator": "sections[3].paragraphs[0]; sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The brightness-axis, star-class label and Kình+Hỏa disputes match the three recorded UNRESOLVED_CONFLICT entries and are stated without choosing a side; the missing transformation and unsourced placement direction are acknowledged.",
+          "locator": "sections[4].paragraphs[0]; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitation excludes IZ3 L490 女人廟旺猶可，陷地下賤，貧窮夭折 as female-only. The scope of 女人 over the 陷地 clause is arguable; the exclusion is disclosed openly, so it is not hidden, but an escalation could revisit whether the 陷地 clause is sex-specific.",
+          "locator": "sections[5].paragraphs[3]; IZ3:490-490"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, authentication or review-state language appears; the note that the software's placement direction is not in the cited Hán lines and that only an AI-transcribed Ming starting palace exists is a specific source limitation.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each sentence of the overview, favourable, unfavourable, conditions, disputes and limitations sections against W2 L90 and L479-480, W1_K L147, IZ3 L252, 469, 470, 473, 478, 484-486, 489-490, 539, IZ1F L17 and the W1_E/W1_D/W1_H parallels. Element Hỏa, Nam đẩu, no transformation, Tứ sát membership, 諸宮不美, the injury and appearance readings, Tham Lang 廟旺 frontier merit, the Kình đồng cung infancy calamity with adoption remedy, birth-direction and year-triad conditions, the IZ3 palace brightness table, Hỏa-Linh fame, giáp Mệnh 敗局 with 夾忌, Thiên Di, hunchback and Tứ sát cát/hung clauses are all supported with source polarity and conditions, and the three recorded disputes are presented neutrally. Adverse readings are framed as classical views, not predictions. Only LOW/INFO observations remain (omitted 丑未次之, placement of 吉多發福, Tí/Tý spelling, arguable scope of the female-only exclusion), so the record is approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle hoa_tinh digest 59da670ffa31 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

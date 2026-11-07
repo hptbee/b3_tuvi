@@ -1,0 +1,81 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "hoa_tinh",
+  "reviewedDigest": "59da670ffa31503bf457b610f59ff47d1241c15df01090d828356818e040b86b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:13:19Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview reads 'chỉ trong vài tổ hợp, như cùng độ với Tham Lang nhập Miếu hoặc ở đất Vượng, Hỏa Tinh mới thành cách giàu sang'. It can be parsed as saying that Hỏa Tinh in a Vượng palace alone forms a giàu sang pattern. The source gives 財官格 only for 貪狼廟旺同度 (W2 L479). For 火鈴旺宮 it says only 亦為福論 (IZ3 L489). The favourable section states both correctly. A revision could make the overview unambiguous.",
+          "locator": "sections[0].paragraphs[0]; W2:479-479; IZ3:489-489"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In 羊火同宮威權壓眾, the qualifier 丑未次之 (Sửu, Mùi next best) after 辰戍人佳 is omitted. The kept condition, 'Thìn, Tuất tốt nhất', is accurate.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[2]; IZ3:469-469"
+        },
+        {
+          "severity": "INFO",
+          "text": "The source conditions are all kept. They cover birth direction (東南 / 西北), the year branches 寅卯巳午, the four year-branch triads (W2 L480), the palace triads (IZ3 L484), Tham Lang 廟旺 同度, Kình 同垣, the Mệnh flank with 夾忌, Thiên Di and 守身命. The female-only content (W2 L479 女命 clause, IZ3 L490 女人 note) and the period and male verses are excluded by scope, and the IZ3 L490 exclusion is disclosed in the limitations.",
+          "locator": "sections[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at source strength: 諸宮不美, injuries to lips, teeth and limbs, 繈褓災厄, 孤克下局 with the adoption remedy, 下格, 敗局, 腰駝背曲 and 長途寂寞. The favourable exceptions are not amplified beyond the source.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The star-class dispute does not name the two labels (助星 vs 浮星). 'Hai bản khác' for the palace-keyed table groups IZ3, a juan 3 of the same Qing transcription, with the Ming W1_E. The text is accurate but could be more specific. The three disputes are shown neutrally, and no side is chosen.",
+          "locator": "sections[3].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Limitation 1 lists 'yểu chiết' among the readings that are classical belief, but no public paragraph states a yểu chiết reading. It appears only in the excluded female-only note (limitation 4). The wording could be aligned.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "I checked every paragraph of the six public sections clause by clause against the retained text: W2 L90, L479 and L480; IZ3 L252, L469, L470, L473, L478, L484-486, L489, L490 and L539; W1_E L149-151, L156 and L157; W1_K L147; W1_D L23; IZ1F L17. I also checked the facts block, the three disputes and the excluded scopes. The points checked were: classification in 四殺; the Hỏa element and Nam đẩu; 性剛強出眾; injuries to lips, teeth and limbs with unusual hair and appearance; 諸宮不美; the sole 財官格 with Tham Lang 廟旺 同度 and 立邊功; the 東南 / 西北 birth direction and the lighter misfortune for 寅卯巳午; the year-branch triads against the palace table (kept as parallel profiles); Kình 同垣 with 繈褓災厄, 孤克下局 and the 過房 / 重拜父母 remedy; 火鈴相遇, 火鈴夾命 with 夾忌; 火鈴旺宮福論; 羊火同宮 威權 against 下格 (dispute shown); 腰駝背曲; 逢吉發財凶則忌; 長途寂寞 in Thiên Di. All are faithful and keep their conditions and polarity. The female-only notes are excluded by sex scope, not by topic, and this is disclosed. There is no certain health or mortality prediction, and the public text contains no rights, review status or authentication claims. Only LOW observations remain: an ambiguous overview clause, an omitted 丑未次之 and dispute labels left unnamed. The record is approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle hoa_tinh digest 59da670ffa31 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

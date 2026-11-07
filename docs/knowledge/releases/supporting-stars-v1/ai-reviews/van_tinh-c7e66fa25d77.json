@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_tinh",
+  "reviewedDigest": "c7e66fa25d77ba3226c5e12530095ce09ae4c4a3e486ef5955f2f2fa40dd39b8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:09:32Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Hỏa and the four favourable themes (thông minh, chuộng bằng sắc, lợi học hành thi cử, cầu công danh) match VT1-T1-MEANING L1-L3 exactly; nothing added.",
+          "locator": "sections[0..1]; VT1-T1-MEANING:1-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source heading is 'Lưu Niên Văn Tinh' while placement (T1 §8.33) uses the birth-year stem; the record applies it as natal Văn Tinh and explicitly declines any viewed-year/annual inference. This identity bridge is disclosed, but the disclosure should be phrased for readers.",
+          "locator": "sections[4].paragraphs[0]; VT1-T1-PLACEMENT:11-15"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The retained entry is wholly favourable; the unfavourable section correctly says the passage states no adverse meaning, without amplifying the favourable reading.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'quy chiếu về Văn Tinh dùng binding natal đã có của F01 theo Can năm sinh' is internal engineering jargon (binding, natal, F01) in public text; 'Đoạn giữ không nêu nghĩa hung' and 'Chưa bổ sung điều kiện' are also internal-sounding. A revision should say in plain Vietnamese that the source entry is titled Lưu Niên Văn Tinh, is placed by the birth-year stem, and is read here only as a natal star.",
+          "locator": "sections[4].paragraphs[0]; sections[2].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "No school dispute exists in the bundle; the Lưu Niên naming gap is acknowledged. Han name not supplied by T1 is not surfaced publicly, which is acceptable.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'Bản này là biên soạn riêng tư; chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân.' and '... review editorial chưa hoàn tất.' self-describe private/unreleased review state and become false once the record is released.",
+          "locator": "sections[4].paragraphs[1]; sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights and review status: 'Chưa xác thực bản cổ hoặc ảnh; quyền sử dụng và review editorial chưa hoàn tất.' and the private/unreleased status in 'Bản này là biên soạn riêng tư; chưa cho phép thực thi diễn giải hoặc dự đoán cá nhân.' Under OD-REL-03/04 rights and review status must not appear publicly, and the authentication disclosure is appended by the platform. Both sentences must be removed.",
+          "locator": "sections[4].paragraphs[1]; sections[4].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked the five public sections against VT1-T1-MEANING L1-L3, the T1 §8.33 placement table L11-L15 and the F01 identity binding L354-L358. The favourable meaning and Hỏa element are exact and the annual-reading scope is correctly excluded. Rejected because the limitations state rights, private status and review status ('Bản này là biên soạn riêng tư...', 'quyền sử dụng và review editorial chưa hoàn tất'), which is forbidden in public text and false once released, and because the identity note uses engineering jargon (binding natal, F01).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_tinh digest c7e66fa25d77 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

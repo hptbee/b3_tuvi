@@ -14,16 +14,18 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8 = CONTRACTS[0], recordPath = adoptionPathFor(D8.id);
 const hash = s => createHash('sha256').update(s.replaceAll('\r\n', '\n')).digest('hex');
 const NOW = Date.parse('2026-11-02T00:00:00Z');
-function fixture(t, {mutate = r => r, beforeReview = false} = {}) {
+function fixture(t, {mutate = r => r, beforeReview = false, crlfContract = false} = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'b3-decision-fixture-')); t.after(() => rmSync(dir, {recursive: true, force: true}));
     const git = (...args) => execFileSync('git', args, {cwd: dir, encoding: 'utf8', stdio: 'pipe'}).trim();
     const put = (p, text) => {mkdirSync(dirname(join(dir, p)), {recursive: true});writeFileSync(join(dir, p), text);};
     const commit = () => {git('add', '.');git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'SYNTHETIC decision test only');return git('rev-parse', 'HEAD');};
     git('init', '-q', '-b', 'main');
+    if (crlfContract) git('config', 'core.autocrlf', 'input');
     cpSync(join(root, 'backend/src'), join(dir, 'backend/src'), {recursive: true});put('backend/package.json', '{"type":"module"}');
     // The synthetic history starts before any adoption: an empty pin list, whatever the repository pins today.
     put(ADOPTION_PINS_PATH, '[]' + String.fromCharCode(10));
     for (const p of [DECISION_SPEC.path, ...CONTRACTS.map(c => c.docPath)]) put(p, readFileSync(join(root, p), 'utf8'));
+    if (crlfContract) put(D8.docPath, readFileSync(join(dir, D8.docPath), 'utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n'));
     const correctDoc = readFileSync(join(dir, D8.docPath), 'utf8');
     if (beforeReview) put(D8.docPath, 'earlier unrelated contract');
     const reviewed = commit();
@@ -51,7 +53,7 @@ test('unsigned accepted decision: exact record/contract pins, reviewed bytes, an
     assert.deepEqual(b.recordHistoryProblems(recordPath, f.sha), []);
     assert.equal(b.oa1, undefined);
     assert.equal(b.readText(recordPath), f.text);
-    assert.equal(b.readTextAt(f.reviewed, D8.docPath), readFileSync(join(root, D8.docPath), 'utf8'));
+    assert.equal(b.readTextAt(f.reviewed, D8.docPath), readFileSync(join(root, D8.docPath), 'utf8').replaceAll('\r\n', '\n'));
     const r = await f.load();
     assert.equal(r.report.adopted, true);
     assert.deepEqual(r.report.decisions, ['MDC-D8/1#D8-REG']);
@@ -147,4 +149,11 @@ test('replaced or shallow history and invalid base inputs fail closed',t=>{
     assert.throws(()=>f.base(f.accepted,{evaluatedRevision:f.reviewed}),/NOT_EVALUATED_ANCESTOR/);
     f.git('update-ref',`refs/replace/${f.reviewed}`,f.accepted);assert.throws(()=>f.base(),/REPOSITORY_INTEGRITY/);
     f.git('update-ref','-d',`refs/replace/${f.reviewed}`);writeFileSync(join(f.dir,'.git/shallow'),f.reviewed+'\n');assert.throws(()=>f.base(),/REPOSITORY_INTEGRITY/);
+});
+
+test('CRLF synthetic working contract agrees with canonical Git LF history without changing pins', async t => {
+ const f=fixture(t,{crlfContract:true});
+ assert.ok(readFileSync(join(f.dir,D8.docPath),'utf8').includes('\r\n'));
+ assert.equal(f.base().readTextAt(f.reviewed,D8.docPath),readFileSync(join(f.dir,D8.docPath),'utf8').replaceAll('\r\n','\n'));
+ assert.equal((await f.load()).report.adopted,true);
 });

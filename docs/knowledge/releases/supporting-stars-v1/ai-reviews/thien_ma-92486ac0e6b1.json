@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_ma",
+  "reviewedDigest": "92486ac0e6b168dec2502b224feae0664e5293076aca4fa1121aaa66a9a7d7b3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:13:17Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked: 吉星 not among 正曜 (W2 L85, W1_K L142-143); element 火 (W2 L87/L516, W1_K L144); 最喜會祿存, 極忌截路空亡 (W2 L516); 身命臨之謂之驛馬, 喜祿存紫府昌曲守照為吉, the named sub-type list and 以上犯此數者俱主災病 (WS1X L12); 祿馬最喜交馳 and 忌見殺羊火截路空亡多主勞苦 (WS1X L2, IZ3 L517, W1_E L191); the Giáp/Thân-Tý-Thìn Dần example (W1_C L86); 馬遇空亡終身奔走 and its note (IZ3 L519, W1_E L193, W1_C L76); 天馬四生妻宮富貴還當封贈 (IZ3 L518, W1_E L192). Paraphrases are accurate and not copied at length.",
+          "locator": "sections[0-3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "W2 L516 states a sex-split outcome: 加權祿照臨，必主男為官，女封贈 (with Quyền/Lộc shining on it, a man becomes an official, a woman receives honours). The public text twice renders this as 'chủ hiển đạt, được phong tặng' for everyone, dropping the sex condition, so a woman's chart is told it 'hiển đạt' (rises to office) and a man's that it is 'được phong tặng'. A source-faithful revision should keep the split: nam thì làm quan, hiển đạt; nữ thì được phong tặng.",
+          "locator": "W2:516-516; sections[1].paragraphs[0]; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The unfavourable paragraph says 'Thiên Mã ở Phu Thê mà gặp sát tinh thì không tốt' without the condition under which W2 L516 states 加殺不美: Mệnh in Thìn, Tuất, Sửu or Mùi with Mã in the Phu Thê palace. The conditions section keeps it correctly, but the unfavourable section generalises it to every Phu Thê placement. Restore 'khi Mệnh ở Thìn, Tuất, Sửu, Mùi'.",
+          "locator": "W2:516-516; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "權祿 is rendered 'Hóa Quyền, Hóa Lộc'; 祿 here could equally be Lộc Tồn. The reading is plausible but is an interpretation the line does not fix.",
+          "locator": "W2:516-516"
+        },
+        {
+          "severity": "INFO",
+          "text": "The 四生 qualifier of IZ3 L518 is not repeated, which is harmless because Thiên Mã only sits in Dần/Thân/Tỵ/Hợi. The Giáp-stem plus Thân/Tý/Thìn-year condition of the 交馳 example and the Giáp/Mệnh-at-Thân condition of the 空亡 note are kept exactly.",
+          "locator": "IZ3:518-518; W1_C:76-76; W1_C:86-86"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The female-chart formation 天梁遇馬女命賤而且淫 (Mệnh at Dần/Thân/Tỵ/Hợi with Mã sitting and Thiên Lương aspecting from the tam phương) is excluded without public acknowledgement. Its tam phương interaction falls within the deferred cross-palace scope, so exclusion is defensible, but a Giới hạn line noting that sex-specific and formation readings are not covered would avoid the appearance of hiding an adverse reading.",
+          "locator": "W1_G:53-54"
+        },
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (bôn ba suốt đời, tai bệnh, vất vả, không tốt) keep their strength; the favourable 交馳 and Phu Thê readings are not amplified.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "正曜 is rendered 'nhóm sao chủ'; the established classical term is 'chính diệu' / 'chính tinh'. Sub-type names (chiết tiên mã, phù dư mã, phụ thi mã, chiến mã, thư hùng mã, tử mã, vong mã, chiết túc mã) are correctly transliterated.",
+          "locator": "W2:85-85; sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Gaps (no brightness/dipper, untranscribed placement rule, AI-only gloss of 空亡 as 截路空亡, unresolved scope of 以上犯此數者, uncommitted WS1 Hỏa–Mã line) are all acknowledged. The W1_C L86 gloss is called 'lời chú đời Minh' without the '(AI chép)' qualifier used for W1_C L76 in the next paragraph; attribution should be consistent.",
+          "locator": "W1_C:86-86; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tai bệnh is presented as the classical view; the limitations state no conclusion about travel, marriage or health can be drawn from one star. No certain prediction, no false release/review statement.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, authentication, review or release status appears in public text; the AI-transcription limitation of the Ming note is a genuine source limitation and is appropriately disclosed.",
+          "locator": "sections[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of all five sections and the facts against the retained lines W2 L85/L87/L516, W1_K L142-144, WS1X L2/L12, IZ3 L517/L518/L519, W1_E L191-193, W1_C L76/L86, and the excluded W2 L517-519, W1_C L30/L38-39/L53, W1_G L47-50/L53-54. Classification, element, sub-type names, 交馳 and 空亡 readings and the Phu Thê reading are faithfully paraphrased, and gaps are disclosed. Rejected on conditional_applicability: the source's sex-split outcome 男為官，女封贈 (W2 L516) is collapsed into one reading for everyone in two places, and the unfavourable section detaches 加殺不美 from its Mệnh-in-Thìn/Tuất/Sửu/Mùi condition. A revision should restore the male/female split and the Mệnh-branch condition. Low-severity items: 正曜 rendered 'sao chủ', inconsistent '(AI chép)' attribution for W1_C notes, Hóa Lộc versus Lộc Tồn ambiguity of 權祿, and undisclosed exclusion of the female-chart formation.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_ma digest 92486ac0e6b1 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dai_hao",
+  "reviewedDigest": "27031ad977409fa2b6afb3a1b468f01ee144e7876ae77c873eb1c15eea5bbe72",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:48:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Overview correctly reports that line 103 assigns Hỏa jointly to Đại and Tiểu Hao and then states Đại Hao thoái tổ; the Tiểu Hao money reading is correctly not attributed to Đại Hao. Facts element Hỏa and theme ancestral_decline (unfavourable) match.",
+          "locator": "Q-HAO:103-103"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han/CJK character in public text; no dangling sentence after removed quotations; the single source line is fully carried in Vietnamese.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions section correctly states the attribute line gives no palace, sex, brightness or co-star condition and keeps the Tân Biên placement rule (lines 1-12, ring order from Lộc Tồn) separate from meaning; no condition is invented.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"nét bất lợi hướng về sự suy giảm cơ nghiệp tổ tiên\" keeps the adverse polarity; \"thoái tổ\" is also commonly read as leaving/forsaking the ancestral estate or home, and the term itself is retained, so the gloss is acceptable rather than a softening.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school dispute exists in the cited material; the limitation that only one short attribute line is cited is stated truthfully, and absent readings are acknowledged rather than filled. No women-only, men-only or period verse exists in the retained lines.",
+          "locator": "sections[4]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn\" and \"Không suy nghĩa từ tên sao hoặc thứ tự vòng sao\" are editorial-scope statements rather than reader-facing meaning; acceptable but slightly process-flavoured.",
+          "locator": "sections[4].paragraphs"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the source line; no certain prediction; no stale review/release statement.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the Toàn Thư transcription (QING_QUANSHU pinned transcription) and Tân Biên (T1_TANBIEN) placement rule is correct; no rights, authentication, review or release status is stated in public text.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Second independent review of the current digest only. Checked every public paragraph and the facts block line by line against the retained source Q-HAO:103 (Đại Tiểu Hao thuộc Hỏa; Tiểu Hao hao tiền tài; Đại Hao thoái tổ) and the Tân Biên Lộc Tồn ring placement lines 1-12. The element and the single meaning are rendered exactly, nothing is added, the adverse/favourable polarity is kept at source strength, the absence of other readings is acknowledged without implying the star is one-sided, the placement rule is not turned into meaning, no Han character, rights, authentication, review or release status appears in public text, and no certain prediction is made. All seven dimensions PASS; only LOW/INFO observations recorded.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dai_hao digest 27031ad97740 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

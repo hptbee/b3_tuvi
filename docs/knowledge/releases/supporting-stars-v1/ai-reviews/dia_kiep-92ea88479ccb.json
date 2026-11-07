@@ -1,0 +1,75 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_kiep",
+  "reviewedDigest": "92ea88479ccb284e0c21f26bff7ce8ff62f2ad0508c2f29740c69b3aff00fdbb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:00:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Có ba chỗ cách liệt kê sao của nguồn được dịch thành điều kiện các sao cùng có mặt. '若遇羊火在其中' thành 'cùng Kình Dương và Hỏa Tinh'. '劫空四殺' thành 'Kiếp, Không và Tứ sát'. '殺忌' thành 'sát tinh và Hóa Kỵ'. Cả ba chỗ đều có thể đọc là bất kỳ sao nào trong nhóm.",
+          "locator": "W2:502-502; IZ3:252-252; W1_G:41-42; sections[2].paragraphs[0], sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Câu về thuyền trên sóng theo lời chú đời Minh có điều kiện '坐守' (Địa Kiếp ngồi giữ cung Mệnh). Văn bản viết 'gặp ở Mệnh', tạm đủ, nhưng chưa ghi rõ phải là tọa thủ.",
+          "locator": "W1_G:41-42; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Văn bản dịch '防內室' là 'đề phòng chuyện nội thất (phòng the)'. Trong tiếng Việt hiện đại, 'nội thất' thường được hiểu là đồ đạc trong nhà. Cụm chú '(phòng the)' cũng thu hẹp ý so với chữ 內室 (nhà trong, việc trong nhà). Nên viết lại, ví dụ 'đề phòng chuyện trong nhà, nội thất (phòng the)' hoặc 'đề phòng việc nhà trong'.",
+          "locator": "W2:502-502; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Mục facts đánh dấu theme boat_on_waves là disputed:true. Mục tranh chấp trong văn bản công khai lại nói rõ cả hai nguồn đều gán hình ảnh thuyền trên sóng cho Kiếp ở Mệnh, chỉ nửa câu về cánh gãy là còn tranh chấp. Cờ này nên được xem lại cho khớp.",
+          "locator": "publicContent.facts.themes[5]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Mục tranh chấp chỉ nói 'một nguồn chỉ nêu một sao' mà không nói sao đó là Thiên Không (天空). Nêu tên sao sẽ giúp người đọc hiểu vì sao điểm này gắn với câu hỏi danh tính Kiếp/Không.",
+          "locator": "WS1X:40-40; W1_G:39-40; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Tôi đối chiếu từng câu của sáu mục và mục facts với W2 L92, L499, L500 và L502, W1_K L148, IZ3 L252/364/495/532/534/535/566, W1_E L162, W1_D L23/170, W1_H L18/22/23/27, IZ1F L20, WS1X L40, W1_G L39-42 và các dòng hạn, cách cục bị loại. Mọi ý của mục chính W2 L499 đều được trình bày đúng nguồn: thần cướp đoạt sát hại, tính ác ngông cuồng, động tĩnh tăng ác, không đi đường ngay, có cát tinh thì họa nhẹ, tam phương tứ chính nhiều sát thì luận là thọ không dài. Hai câu thơ về Mệnh trong W2 L502, thế giáp Kiếp Không (cả trường hợp giáp Kỵ), Kiếp Không ở Tài Bạch và Phúc Đức, câu Phúc Đức trong 發微論 và câu Tử Vi Mão Dậu thành người tu hành cũng đều đúng với nguồn. Văn bản phân biệt đúng giữa Lục sát (thực hành Việt Nam) và Tứ sát của sách. Tranh chấp về cánh gãy giữa trời được nêu trung lập, lỗi in ở ví dụ thế giáp được ghi nhận. Câu nữ mệnh '偏房妓婢' được giữ nguyên ý mà không làm nhẹ đi. Văn bản công khai không có câu nào về quyền sử dụng hay trạng thái review. Chỉ có ghi nhận mức LOW, nên bản ghi được chấp thuận.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_kiep digest 92ea88479ccb from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

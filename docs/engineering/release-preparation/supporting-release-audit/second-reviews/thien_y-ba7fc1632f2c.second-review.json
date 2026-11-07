@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_y",
+  "reviewedDigest": "ba7fc1632f2c269de2b501be08700ae2eec1bf6a5fbe711f944385dcf87f7a23",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:34:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Element Thủy matches '3.49. Thiên Y (Thủy)' and the three themes match 'Sạch sẽ, cẩn thận, cứu giải bệnh tật.' (YK1-T1-Y:1-2). Prefixing 'chủ' to the bare list is a fair rendering, not an addition.",
+          "locator": "sections[0].paragraphs[0]; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The meaning line states no palace, co-star, sex or brightness condition and none is invented; the placement passage YK1-P-Y:17-22 (Thiên Y with Thiên Riêu) is not turned into an interpretive condition.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The retained witness supplies no Han form for Thiên Y (gap HAN_NOT_SUPPLIED_BY_RETAINED_T1); the public text correctly gives no Han, though it does not mention this. Acceptable since nothing is asserted about the Han identity.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "'cứu giải bệnh tật' is attributed to the book and paired with an explicit statement that this is general book knowledge, not a personal prediction, diagnosis or treatment basis; no certain medical claim is made.",
+          "locator": "sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Second independent review of the current thien_y text. Checked each paragraph against YK1-T1-Y:1-2 (Tân Biên 3.49: Thiên Y (Thủy); Sạch sẽ, cẩn thận, cứu giải bệnh tật) and YK1-P-Y:17-22 (Tân Biên 8.15 placement with Thiên Riêu). Element, the three favourable themes and the absence of an adverse reading are faithful; no condition is invented; the illness-relief theme carries a non-diagnostic disclaimer and no certain medical prediction; attribution is limited to the single cited section 3.49 rather than the whole book. No rights, review, approval or authentication status appears in the public text. Only LOW/INFO observations remain. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_y digest ba7fc1632f2c from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

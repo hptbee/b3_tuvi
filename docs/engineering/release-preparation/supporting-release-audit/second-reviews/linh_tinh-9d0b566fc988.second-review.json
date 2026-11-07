@@ -1,0 +1,79 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "linh_tinh",
+  "reviewedDigest": "9d0b566fc988556500fb9cacba5cc755f2e851d148c1abdc69a7fa6c57216bae",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:36:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'入廟遇貪狼武曲' is rendered 'gặp Tham Lang hoặc Vũ Khúc'; the line does not say whether one or both are meant. 'hoặc' is a defensible reading but slightly specifies the source.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "IZ3 L470 '羊陀鈴火守身命' is rendered 'Kình, Đà, Hỏa, Linh cùng ở Thân, Mệnh'; the line does not say all four are required. This narrows rather than widens the condition, but the ambiguity could be stated as in the Kình Dương record.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Conditions checked and kept: 寅午戌人 (year branch), 東南/西北生人 with 限行, 入廟 + Tham/Vũ, 更會紫府左右, 陷地, 火鈴夾命 with 吉多尚可/惟夾忌 (W1_E L151 尤凶), 旺宮, 遷移."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The excluded men's, women's and period verses (W2 L486-497, IZ3 L440/L474/L477) are disclosed as existing and not shown, which satisfies the rule, but unlike sibling records no indication of their content is given (e.g. W2 L494 須防目下入泉鄉, L488 必癲狂, IZ3 L440 死於外道). Indicating that they include very adverse readings would be better.",
+          "locator": "sections[5].paragraphs[3]; sections[5].paragraphs[4]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Women's prose readings (W2 L485 性剛背六親，傷夫克子; IZ3 L490 陷地下賤，貧窮夭折) are rendered at source strength in the limitations section."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The brightness dispute is stated (Qing table identical to Hỏa Tinh, marked as inference; separate Ming AI table) but the branches are not listed (IZ3 L488 廟寅午戌 地巳酉丑 陷申子辰 vs W1_E L155 廟寅卯午戌 地辰巳未申 陷子丑酉亥), so the reader cannot see which branches the 陷/廟 readings depend on.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked each paragraph against W2 L91/L485-497, W1_K L147, IZ3 L252/L470/L473/L485-490/L539, W1_E L151-157, W1_D L23, W1_H L27 and IZ1F L17. Element 火, 南斗 and the absence of any 化氣 are correct; 性毒形神破相, 膽大出眾, 寅午戌 authority, the south-east/north-west limit readings, 入廟 with Tham/Vũ, 紫府左右, 陷地 夭折/破相延壽/離祖重拜父母, 火鈴相遇, 火鈴夾命, 旺宮, 擎羊火鈴下格, the four-malefic lines and 遷移 are faithful. The brightness-table and 助星/浮星 disputes are shown neutrally. Women's prose readings are given at source strength; verses and per-palace lines are disclosed as not shown. No rights, review or authentication status appears in the public text. Only LOW observations remain, so the record is approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle linh_tinh digest 9d0b566fc988 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

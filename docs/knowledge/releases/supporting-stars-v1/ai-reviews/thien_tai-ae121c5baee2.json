@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tai",
+  "reviewedDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:40:55Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The retained source text for the five meaning clauses consists only of one- or two-word anchors ('mờ ám', 'sáng sủa', 'che lấp', 'sáng tỏ', 'Sửu, Mùi'); each citation is marked captureScope VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE and states 'anchors alone do not establish source fidelity'. None of the substantive statements (reduces the adverse effect of dim/bad stars; reduces the favourable effect of bright/good stars; obscures a bright Nhật or Nguyệt in the same palace; clarifies a dim Nhật or Nguyệt; Tài+Nhật+Nguyệt together at Sửu or Mùi enhance the luminaries) can be checked line by line against the bundle. The reviewer cannot confirm what is affected, the direction of each effect, or its strength.",
+          "locator": "T1_TAI_C1:2-2..T1_TAI_C5:6-6; sections[1].paragraphs[0-2], sections[2].paragraphs[0-1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "The co-host and brightness conditions in the public text ('tọa cùng'/'ở cùng cung' with Nhật or Nguyệt; 'đang sáng'/'đang mờ'; all three in one palace at Sửu or Mùi) are not in the retained lines. The only retained branch token is 'Sửu, Mùi', with no visible same-palace or co-host wording. The bundle cannot show whether the source says same palace, facing (chiếu) or meeting (hội), or whether it applies to either luminary alone.",
+          "locator": "T1_TAI_C3:4-4, T1_TAI_C4:5-5, T1_TAI_C5:6-6; sections[1].paragraphs[1-2], sections[2].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "The sentence 'Điều này không đòi hỏi cả Nhật và Nguyệt cùng hiện diện như trường hợp riêng tại Sửu, Mùi' is an editorial inference about how the condition applies. The retained anchor 'che lấp' does not support it, so it may widen the condition beyond the source.",
+          "locator": "sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Splitting the clauses into favourable (mitigates bad stars, clarifies dim luminaries, Sửu/Mùi triple) and unfavourable (reduces good stars, obscures bright luminaries) looks plausible. But the strength words ('làm nhẹ', 'làm suy giảm', 'che khuất', 'rõ hơn', 'tăng thêm vẻ sáng đẹp') cannot be checked against the bare anchors, so the reviewer cannot rule out softening or amplification.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph uses internal engineering language that does not suit a reader-facing reading: 'chưa được đổi thành bảng độ sáng hay điều kiện máy tính', 'chưa áp đặt thứ tự ưu tiên hoặc loại bỏ các câu còn lại', 'Giữ đủ năm trường hợp của mục nguồn'. Rephrase it for readers or move it to internal notes.",
+          "locator": "sections[3].paragraphs[0-1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text acknowledges that the reading comes from a single modern source and that no Hán attestation exists ('Không suy thêm nhóm sao, tên Hán...'). No disputes are recorded. The gaps list includes FULL_PDF_MANDATORY_FOR_GENUINE_EDITORIAL_REVIEW, which is the reason source fidelity cannot pass.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Because the bundle retains only anchors, every interpretive claim in the favourable and unfavourable sections is beyond what this review can confirm. The Sửu/Mùi enhancement claim ('tăng thêm vẻ sáng đẹp') and the sentence 'không đòi hỏi cả Nhật và Nguyệt cùng hiện diện' are both unsupported by the retained text.",
+          "locator": "sections[1].paragraphs[2], sections[2].paragraphs[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'Chưa đối chiếu nguồn độc lập hoặc xác thực bản in và tình trạng quyền' describes the record's own internal verification state. Once the record is released, it reads as a stale self-description of review state.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states rights and authentication status: 'Chưa đối chiếu nguồn độc lập hoặc xác thực bản in và tình trạng quyền.' Under OD-REL-03/04, rights status must not appear in public text. Source-authentication disclosure is reserved for the platform's fixed canonical sentence, so this sentence would duplicate and contradict that mechanism. Remove the clause and keep only genuine source-specific limitations.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked each of the 10 public paragraphs and the five themes against the six retained citations (T1_TAI_HEADER:1 '3.56. Thiên Tài (Thổ)' and the clause anchors C1-C5). Only the heading supports a substantive claim: the Thổ element and the Tân Biên §3.56 attribution. The five meaning clauses are backed only by bare one- or two-word anchors. Each citation is marked VERBATIM_MINIMAL_ANCHOR_NOT_COMPLETE_SOURCE_CLAUSE and says the full PDF section is required for editorial review. As a result, the direction and strength of each effect cannot be confirmed, nor the co-host, same-palace, brightness and Sửu/Mùi branch conditions. The sentence saying the bright-luminary case does not require both Nhật and Nguyệt is an unsupported inference. The limitations paragraph also puts rights and authentication status into the public text ('xác thực bản in và tình trạng quyền'), which violates OD-REL-03/04. Rejected. A revision needs: (1) the full retained Tân Biên §3.56 clause text in the bundle, so each sentence and condition can be checked line by line; (2) removal of the rights/authentication/review-state clause, leaving the platform's canonical disclosure; (3) removal of, or source support for, the 'không đòi hỏi cả Nhật và Nguyệt' inference; (4) optionally, reader-facing wording in the conditions section.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_tai digest ae121c5baee2 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_thuong",
+  "reviewedDigest": "b3e4c93dcad580e6c757eac208f8453f025b9a0f9f15261bfcc72c75b26f0abb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Definition \"thần hư hao trên trời\" matches C2-Q-SHANG-SHI:3; the adverse allusions Trọng Ni tuyệt lương / Đặng Thông vong match C2-Q-SHANG-ADVERSE:536-537 and C2-M-SHANG-ADVERSE:24-25; the Đại Hao/Phu tử ở Trần verse matches C2-Q-SHANG-SHI:5; the shared period clause matches L3-4.",
+          "locator": "C2-Q-SHANG-SHI:1-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Đặng Thông mất\" renders the allusion literally without explaining it (the rich man who died destitute); the polarity is clear but the sense of the allusion is thin.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Hóa Kỵ is used for the bare token \"kỵ\" in the list of period malefics; this is the conventional reading but is an interpretive expansion.",
+          "locator": "sections[5].paragraphs[0]; C2-Q-SHANG-SHI:4"
+        },
+        {
+          "severity": "INFO",
+          "text": "The adverse allusion is restricted to \"thêm ác diệu\" and the malefic set is not invented; the shared Thương–Sứ period clause is not attributed to Thiên Thương alone.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The period clause is carried at source strength (\"năm ấy tất chủ quan tai, tang vong, phá bại\") and its mitigating condition (nhiều cát tinh thì phúc, họa nhẹ) is kept.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The variant spelling in the attribute table (the homophone meaning dying young) is described in words without Han characters, and the Thủy element is correctly not assigned; the shared heading is noted and the adverse line is not transferred to Thiên Sứ; the Ming glyph variant for \"lương\" is described accurately.",
+          "locator": "sections[4].paragraphs[0]; C2-Q-SPELLING:93-93"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The unfavourable section presents the Đại Hao/Trọng Ni period line while the limitations section says the star reading excludes \"lời luận hạn đó\"; the latter refers to the L4 shared clause, so there is no contradiction, but the boundary could be clearer.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Ming witness is described as an AI reading from images without a verification claim; no rights, review or authentication status appears in public text; no Han characters present.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the revised Thiên Thương text against C2-Q-SHANG-SHI:1-5, C2-Q-SHANG-ADVERSE:536-537, C2-M-SHANG-ADVERSE:24-25 and C2-Q-SPELLING:93. The definition, the conditional adverse allusions, the Đại Hao/Trọng Ni period line, and the shared Thương–Sứ period clause (stated at full strength with its cát-tinh mitigation and the malefic list) are all carried faithfully in Vietnamese; the homophone spelling in the attribute table and the Ming glyph variant are described in words after Han removal, with no element inferred and nothing transferred to Thiên Sứ. No Han characters, no dangling quotation, no internal status wording and no certain prediction. Only LOW/INFO observations. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_thuong digest b3e4c93dcad5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

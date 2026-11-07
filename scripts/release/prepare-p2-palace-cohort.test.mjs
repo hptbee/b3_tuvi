@@ -81,9 +81,9 @@ test('calendar uncertainty, malformed chart and unsupported profile never create
 
 test('draft export is repeatable/private, refuses symlinks and differing content, and writes no canonical report',t=>{
  const dir=tempRoot(t),output=writeDraftBundles(dir,records);assert.equal(writeDraftBundles(dir,records),output);
- const files=fs.readdirSync(output);assert.equal(files.length,records.length);for(const f of files)assert.equal(fs.statSync(path.join(output,f)).mode&0o777,0o600);
+ const files=fs.readdirSync(output);assert.equal(files.length,records.length);for(const f of files){const stat=fs.statSync(path.join(output,f));assert.ok(stat.isFile());if(process.platform!=='win32')assert.equal(stat.mode&0o777,0o600);else assert.equal(stat.mode&0o222,0o222);}
  fs.writeFileSync(path.join(output,files[0]),'tamper');assert.throws(()=>writeDraftBundles(dir,records),/BUNDLE_DRIFT/);
- const other=tempRoot(t),outside=fs.mkdtempSync(path.join(os.tmpdir(),'p2-palace-outside-'));t.after(()=>fs.rmSync(outside,{recursive:true,force:true}));fs.mkdirSync(path.join(other,'.b3'));fs.symlinkSync(outside,path.join(other,'.b3','ai-review-preparation'),'dir');assert.throws(()=>writeDraftBundles(other,records),/unsafe/);
+ const other=tempRoot(t),outside=fs.mkdtempSync(path.join(os.tmpdir(),'p2-palace-outside-'));t.after(()=>fs.rmSync(outside,{recursive:true,force:true}));fs.mkdirSync(path.join(other,'.b3'));fs.symlinkSync(outside,path.join(other,'.b3','ai-review-preparation'),process.platform==='win32'?'junction':'dir');assert.throws(()=>writeDraftBundles(other,records),/unsafe/);
 });
 
 test('canonical permission and coverage remain separate from preparation and private matches',()=>{

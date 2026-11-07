@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_tho",
+  "reviewedDigest": "e71619070c76a3651e64038d7ef33ab1727710c924e4d7e66febdfccc29839c3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:10:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source entry states no palace, co-host or brightness condition, and none is added.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable \"gia tăng phúc thọ\" kept; traits treated as neutral description; no adverse reading invented and no claim of immunity from adversity.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"gia tăng phúc thọ\" is explicitly not presented as a longevity forecast for the reader, per policy.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên mục 3.41; no rights, review or authentication status in public text.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph against THIEN_THO:1-2 (Tân Biên §3.41). Element Thổ and the one-line reading (điềm đạm, hòa nhã, nhân hậu, từ thiện, gia tăng phúc thọ) are paraphrased faithfully without amplification; no condition, adverse reading, Hán name or group is invented; the longevity theme is framed as traditional, not a prediction. No process, rights or review-state wording appears. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_tho digest e71619070c76 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

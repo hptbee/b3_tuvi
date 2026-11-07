@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_kiep",
+  "reviewedDigest": "e0685b378f2b55b6923c4a340ee45be4f813dc69e59ec061d44aad73cf62c136",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:12:45Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The core entry clause 動靜增惡 (whether moving or still, it increases evil) is not rendered; the rest of W2 L499 (劫殺之神, 性惡作事疏狂, 不行正道, 為邪僻之事, 有吉禍輕, 三方四正加殺多者夭壽論) is faithfully paraphrased. 疏狂 rendered 'ngông cuồng liều lĩnh' is acceptable.",
+          "locator": "W2:499-499; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview's statement that Vietnamese practice places Địa Kiếp in Lục sát with Địa Không and Tứ sát has no cited line; it is correctly labelled as Vietnamese practice and not a witness term, so it is disclosed rather than invented.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "劫空臨財福之鄉 names the pair 劫空; the text renders it 'Địa Kiếp hoặc Địa Không', choosing an either-star reading the source does not state. Prefer 'Kiếp, Không' as in the source, consistent with the open Kiếp/Không identity question the content itself discloses.",
+          "locator": "IZ3:535-535; W1_H:23-23; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked and kept: Mệnh condition for 命中相遇多啾唧 and the boat image (命中遇劫 / 命宮遇地劫坐守); co-host Kình+Hỏa in Mệnh (若遇羊火在其中); Tử Vi at Mão/Dậu with 劫空 and 四殺; 夾命 and 夾忌; 三方四正加殺多; 有吉. No sex, brightness or stem condition is invented. The 生處劫空 image is placed under 'Về cung' although it is not a palace condition (cosmetic).",
+          "locator": "sections[3].paragraphs[1-2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The star's own core entry continues at W2 L500 with a female-chart reading (女命只可為偏房妓婢而已: for a woman's chart, only a concubine, courtesan or maid). It is excluded as gender_verse and the public text neither encodes it as a sex-conditioned reading nor acknowledges that a female-chart statement exists. This silently drops a strongly unfavourable status/morality reading from the core entry, contrary to OD-INTERP-02 and the policy that statements are not excluded by topic. A source-faithful revision should add it as an explicitly female-chart condition attributed to the source (as a classical view, not a prediction), or at minimum state in Giới hạn that the source's female-chart clause is not included.",
+          "locator": "W2:500-500"
+        },
+        {
+          "severity": "LOW",
+          "text": "防內室 is rendered 'phải đề phòng việc trong nhà'; 內室 usually denotes the inner chamber / wife, so the kin dimension is blurred. Consider 'đề phòng chuyện nội thất (phòng the)'.",
+          "locator": "W2:502-502; sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "孤貧刑傷 / 孤貧刑尅 is rendered 'cô độc, nghèo, bị hại'; 刑尅 (W1_H) implies harm/clash including to kin, slightly weakened. Consider 'hình thương, hình khắc'.",
+          "locator": "IZ3:532-532; W1_H:18-18; sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 半天折翅 attribution dispute (IZ3/W1_H pair vs WS1 天空 vs W1_G 空 glossed 天空) is shown neutrally without a verdict. However the facts flag disputed=true on theme boat_on_waves, whose image (命中遇劫恰如浪里行船) is unambiguously attributed to 劫 in both witnesses; the dispute concerns the other half of the couplet. The public dispute badge is mis-attached.",
+          "locator": "facts.themes[5]; WS1X:40-40; W1_G:41-42"
+        },
+        {
+          "severity": "LOW",
+          "text": "Excluded period verses (e.g. 劫星二限若相逢, 劫空二限最乖張, 劫空臨限楚王喪國) and formations are not mentioned in Giới hạn; temporal prose is deferred, but a one-line acknowledgement that hạn readings are not covered would make the scope transparent.",
+          "locator": "W2:503-504; W2:512-514; IZ3:533-533"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Illness and 夭壽 readings are explicitly framed as the old books' view and not a prediction about any person. 'không ghi ... hóa khí hay độ sáng' is a negative claim not itemised in the gaps list (which records only the dipper), but none of the cited lines contradicts it.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, authentication, review or release status appears in public text. Attributions (sách cổ, lời chú đời Minh) match the cited witnesses; genuine source limitations (probable shared misprint 空在亥, uncommitted Q&A) are kept. No long verbatim copying.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of all six sections and the facts against the retained lines W2 L92/L499/L500/L502, IZ3 L252/L364/L495/L532/L534/L535/L539/L566, W1_H L18/L22/L23/L27, W1_E L162, W1_D L23/L170, W1_K L148, WS1X L40, W1_G L39-42, IZ1F L20 and the excluded W2 L503-504/L512-514, IZ3 L533, W1_G L31-32/L45-46, W1_C L52/L55. Classification, element, the core W2 entry, the Mệnh verse, flank, Tài/Phúc, Phúc Đức, Tử Vi Mão/Dậu and the 半天折翅 dispute are faithfully represented with conditions kept and health/longevity framed as classical views. Rejected because the core entry's female-chart clause (W2 L500), a strongly unfavourable status/morality reading, is silently omitted and not disclosed, contrary to OD-INTERP-02; it should be encoded as a female-chart condition or acknowledged in Giới hạn. Low-severity items: either-star rendering of 劫空臨財福, softened 防內室 and 刑尅, a mis-attached disputed flag on boat_on_waves, and undisclosed exclusion of hạn verses.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_kiep digest e0685b378f2b from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "loc_ton",
+  "reviewedDigest": "ad71f061aa2d3d23e6c0cdc60da44524ffeee5f305357028201326bfd91ba30b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:42:20Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Ming note to 祿逢沖破 names 忌 (被忌來沖破); the public text renders this as 'Hóa Kỵ'. That is the usual reading, but the line does not say 化忌, so 'sao Kỵ' would be closer. The Ming wording 吉處藏凶 (W1_C L75) also differs from 吉也成兇 (IZ3 L513, W1_E L185), and this variant is not mentioned.",
+          "locator": "sections[3].paragraphs[2]; W1_C:75-75"
+        },
+        {
+          "severity": "LOW",
+          "text": "The period-verse summary leaves out the favourable line 更兼科祿又同宮，必主榮華享厚福 (W2 L446). The adverse line L447 is rendered at full strength, so nothing adverse is weakened.",
+          "locator": "sections[5].paragraphs[5]; W2:443-447"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "These conditions are kept as the source states them: 單守命身 (alone in Mệnh/Thân), 逢諸殺, 空劫火鈴沖照, 陷地減福, the palace list 命宮官祿田宅, 財宅, and the 方/亦 variant. The scope of 子午 in the IZ3 L510 / W1_E L182 phrase is flagged as ambiguous, and the 雙祿 same-palace question is left open.",
+          "locator": "sections[3].paragraphs[1-2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The bundle retains eleven palace-specific Lộc Tồn entries (W2 L571, 594, 627, 656, 682, 706, 731, 759, 783, 809, 840). The public text neither presents them nor says they exist. Several are adverse kin, health or family readings: 兄弟見殺克害招怨 (L571); 加羊陀火鈴空劫見截路空亡孤單 for the spouse (L594); 祿存主孤宜庶出一螟蛉之子…加火星諸殺孤刑 for children (L627); 見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生 (L682); 早年有破父財，且刑傷 (L840). Under OD-INTERP-02, silently dropping these is not allowed. The omission also makes the record one-sided: the conditions section presents Tài Bạch/Điền Trạch as 'của cải chồng chất' and Điền Trạch as 'được phúc', but leaves out the adverse qualifiers in the same palaces' entries: 羊陀火鈴空劫耗忌先無後有 (L656) and 加羊陀火鈴空劫田宅少 (L783). A revision should add a limitation paragraph, as the Đà La record does. It should say that per-palace entries exist and are not presented as general readings, and it should state their main adverse content at source strength, with the usual 'lời sách cổ, không phải lời tiên đoán' framing. The 必傷殘 health clause must not be turned into a certain prediction.",
+          "locator": "sections[3]; sections[5]; W2:571-571, W2:594-594, W2:627-627, W2:656-656, W2:682-682, W2:783-783, W2:840-840"
+        },
+        {
+          "severity": "LOW",
+          "text": "Two favourable women-only readings are omitted without mention: 女命清白秀麗，有男子之誌 (W2 L436) and 女人嫁夫，招贅旺財 (IZ3 L515 / W1_E L187). The text acknowledges the female verse but not these lines.",
+          "locator": "sections[5].paragraphs[4]; W2:436-436; IZ3:515-515"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview sentence 'không có tên nhóm Việt Nam nào, kể cả Lục cát, bao gồm sao này trong các bản được dẫn' reads as an internal note. A smoother public phrasing would help.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The limitations section lists what is not presented: the female verse, the male verse and the period verses. It says nothing about the retained palace-specific entries, which are a whole excluded scope (excludedScopes kind palace_specific, eleven lines). A reader is therefore not told that adverse per-palace readings exist. This gap must be acknowledged.",
+          "locator": "sections[5]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The brightness dispute (十二宮中皆入廟 note vs 陷地減福 / 入命陷宮) is shown neutrally and correctly identified as a verse note, not a table. The 天祿 alias withdrawal and the 重返/重逢 and 方/亦 variants are disclosed.",
+          "locator": "sections[4]; sections[5].paragraphs[2-3]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The mortality line 限倒其年入墓中 and the marriage line 夫妻分離永不諧 are quoted as classical text, each with an explicit 'không phải lời tiên đoán' disclaimer. No other claim goes beyond the cited lines.",
+          "locator": "sections[5].paragraphs[4-5]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public text contains no statement of rights, review or approval status, and none of source authentication or image verification. AI-only Ming witnesses are described as 'bản chép của AI', which is acceptable. Quotations are short single clauses with paraphrase alongside.",
+          "locator": "sections[*]"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every paragraph of the current digest against the retained lines: W2 L68, L85, L436-447; IZ3 L130, L476, L508-515; W1_E L180-187, L138-139; W1_C L75, L89-90; W1_K L122, L142-143; and the excluded-scope lines, including the eleven W2 palace-specific entries. The overview, favourable, unfavourable, conditions and disputes sections are faithful. They keep the source conditions, and the Tý/Ngọ, 方/亦 and 雙祿 ambiguities are handled honestly. The female, male and period verses are rendered at source strength with appropriate disclaimers, and the public text has no rights, review or authentication wording. The record is rejected for one reason: the palace-specific entries are silently omitted. They include adverse kin readings (siblings, spouse, a solitary or adopted child, parents' wealth and 刑傷) and a health reading (四肢必傷殘). Meanwhile the conditions section shows only the favourable side of the Tài Bạch and Điền Trạch readings. Under OD-INTERP-02 these must at least be acknowledged, with their main adverse content stated at source strength, as the Đà La record now does.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle loc_ton digest ad71f061aa2d from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "duong_phu",
+  "reviewedDigest": "b4c563be697bfccf0a1aa3f3aca556245b11cdf326930bad9e0d0df3892712a4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:10:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable paragraph follows the source wording closely for one short clause (\"giúp việc mua tậu nhà đất được dễ dàng, làm cho nhà đất thêm cao đẹp, rộng rãi\"). It is short and not a rights concern for a one-line entry, but it is near-verbatim.",
+          "locator": "sections[1].paragraphs[0] vs C_DUONG:2-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "\"Gặp Hổ đồng cung\" is kept as a same-palace condition and not applied to bare presence; the bare token \"Hổ\" is not resolved to a specific star. Identification as Bạch Hổ would be conventional but is correctly not asserted without source support.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable (đường bệ, uy nghi, công danh, nhà đất) and conditional adverse (bắt bớ, tù đày) readings are both kept at source strength.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tân Biên mục 3.40; no rights, review or authentication status in public text.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph against C_DUONG:1-4 (Tân Biên §3.40). Element Mộc, the favourable readings (đường bệ, uy nghi; lợi cầu công danh; mua tậu nhà đất dễ dàng, nhà đất cao đẹp rộng rãi) and the conditional adverse reading (gặp Hổ đồng cung: bắt bớ, tù đày) are faithful, with the same-palace condition kept exactly and the bare \"Hổ\" not resolved to an invented identity. No classification, brightness or interaction is added and the adverse reading is framed as the book's, not a personal conclusion. No process, rights or review-state wording appears. Approved; LOW note on one near-verbatim clause.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle duong_phu digest b4c563be697b from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

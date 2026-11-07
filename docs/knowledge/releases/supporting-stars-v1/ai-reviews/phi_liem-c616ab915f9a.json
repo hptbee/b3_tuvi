@@ -1,0 +1,76 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "phi_liem",
+  "reviewedDigest": "c616ab915f9a613d79b4b6b97e4bbc51455d18220b228aae591994a19a207238",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Thuộc Hỏa, chủ cô matches Q-phi_liem:106. The identity note (a homophone star whose Phi is written with a different character) is supported by M-ALIASES:14-22 and M-ZH:85 (ring member faylian), and is described in words without Han characters.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No condition in source; none invented. Placement used only for order.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The single adverse word cô is kept and glossed as cô độc, lẻ loi. The text declines to extend it to widowhood or kin loss; since the line itself gives no kin reading this is a bounded refusal to amplify rather than hiding a source kin reading, though cô can carry a kin-isolation sense in traditional usage.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"các phần khác của Tân Biên chưa được đối chiếu cho sao này\" is a genuine scope limitation (other Tân Biên passages not consulted), not a witness-versus-image verification claim; acceptable, though \"không được dùng\" (as in sibling records) would read less like process wording.",
+          "locator": "sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights/review/release/authentication-status wording; no CJK; software name mappings used only for identity exclusion, not for meaning."
+        }
+      ]
+    }
+  },
+  "summary": "Checked the overview, favourable, unfavourable, conditions and limitations paragraphs and the facts block against Q-phi_liem:106 (Phi Liêm thuộc Hỏa chủ cô), LR2-BAC:1-12 (Tân Biên ring order) and the iztro name mappings M-ALIASES:14-22 / M-ZH:79-90 used for the homophone-star exclusion. Element and the adverse cô theme are faithful at source strength, no favourable meaning is invented, no conditions or temporal meaning are added, no CJK and no status wording. LOW notes only. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle phi_liem digest c616ab915f9a from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

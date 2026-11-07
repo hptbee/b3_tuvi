@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_xuong",
+  "reviewedDigest": "3373bf190a4ef073fd17becb41ec1dd491e7ca3e54172cc09182ee7adf8910b3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:05:29Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview summary lists 'vất vả' among the outcomes of Văn Xương in a fallen place with malefics; in the sources the toil-and-wandering reading belongs specifically to Xương/Khúc with Phá Quân at Dần/Mão broken by 殺/羊, not to the fallen condition in general.",
+          "locator": "sections[0].paragraphs[0]; IZ3:369-369"
+        },
+        {
+          "severity": "LOW",
+          "text": "'tức ẩn dật không được trọng dụng' is an editorial gloss on 林泉冷淡; acceptable as interpretation but should read as such.",
+          "locator": "sections[2].paragraphs[0]; IZ1F:12-12"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "'Cùng Vũ Khúc thì học rộng, giỏi nhiều việc' drops the source-stated conditions in the note to 文昌武曲為人多學多能: 四墓，卯酉巳亥身命 (at the four tomb branches, Mão/Dậu or Tị/Hợi, in Thân/Mệnh) and 論三方(科權祿). The claims record these conditions, but the public text generalises the reading to any co-occurrence with Vũ Khúc. A revision should keep the Thân/Mệnh and branch conditions and the instruction to judge the three directions.",
+          "locator": "sections[1].paragraphs[0]; IZ3:350-350, W1_D:155-155"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Gặp Phá Quân ở Dần, Mão mà lại bị phá' omits who breaks it (殺羊沖破: sát tinh/Thất Sát and Kình Dương). Name the breakers.",
+          "locator": "sections[2].paragraphs[0]; IZ3:369-369, W1_D:178-178"
+        },
+        {
+          "severity": "LOW",
+          "text": "火生人不利 is rendered 'người mệnh Hỏa (nạp âm)'; the 納音 specification is an interpretation not in the verse. Acceptable if marked as such.",
+          "locator": "sections[3].paragraphs[0]; WS1X:4-4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (illness when fallen alone with malefics, empty fame, punishment and boasting with Liêm Trinh at Tị/Hợi, toil and wandering, retirement in a malefic place) are kept with source strength; the '亦能延壽' qualifier is faithfully retained, not added.",
+          "locator": "sections[2].paragraphs[0]; W2:388-388, IZ3:364-369"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "斑痕 is rendered 'vết, sẹo'; 斑 is closer to blotch/spot than scar. 'vết đốm, vết sẹo' or 'vết ban' would be closer.",
+          "locator": "sections[3].paragraphs[1]; W2:388-388"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The dispute says only that 'một bản khác kèm điều kiện Thiên can'; it does not say that this witness calls 寅午戌 得地 while the tables call them 陷, nor that the verse dislikes Dậu which the tables list as Miếu. Stating these would make the conflict visible, since several readings depend on 'đất hãm'.",
+          "locator": "sections[4].paragraphs[0]; W2:389-389, IZ3:349-349, WS1X:4-4"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Ming reading 文武兼備 is cited as 'bản đọc đời Minh' without noting that this witness is an AI transcription (the Kình Dương record does note this). Add the qualifier for consistency.",
+          "locator": "sections[1].paragraphs[0]; W1_D:157-157"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the cited lines; the health reading is framed as classical opinion and the limitations state that no conclusion about a person's learning can be drawn from one star.",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to sách cổ / câu phú / bảng độ sáng is consistent; Lục cát is correctly marked as Vietnamese practice and not a witness term. No rights, authentication, or review/approval status appears in the public text.",
+          "locator": "sections[0].paragraphs[0], sections[5].paragraphs[2]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public paragraph and the facts block against the retained cited lines (W2 L81, L85, L388-392; W1_K L137, L142-143; WS1X L4; IZ3 L130, L349-353, L360-370, L498, L539; W1_D L154-179; IZ1F L12; W1_H L27), plus the claims, excluded scopes, gaps and the branch dispute. Classification, element and dipper, the literary/examination, appearance and versatility themes, the Dương-Lương-Lộc wealth reading, the fallen-place and malefic readings, the flank and Sửu/Mùi, Tị/Hợi conditions, and the Lục cát caveat are supported with correct polarity, and no rights or review status appears in the public text. The record is rejected on conditional_applicability: the Văn Xương + Vũ Khúc versatility reading drops the source note's Thân/Mệnh and branch conditions (IZ3 L350, W1_D L155). A revision should restore those conditions and may also address the lower-severity items (naming the 殺羊 breakers, stating the 寅午戌 得地/陷 conflict).",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_xuong digest 3373bf190a4e from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

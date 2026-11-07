@@ -170,11 +170,23 @@ export function supportingPublicContentProblems(content) {
     return p;
 }
 
+/**
+ * Release-boundary check: everything the public runtime may serve carries NO Han/CJK character
+ * (docs/tuvi/STAR_KNOWLEDGE_V2.md "Never present ... Han source text"). The shape check above stays unchanged so registered
+ * pre-revision records still compose; a record whose public content still holds Han is simply not releasable.
+ */
+const HAN_CHARACTER = /[\u3400-\u9fff]/u;
+export function supportingReleaseContentProblems(content) {
+    const problems = supportingPublicContentProblems(content);
+    if (problems.length) return problems;
+    return HAN_CHARACTER.test(JSON.stringify(content)) ? ['public content must not carry Han source text'] : [];
+}
+
 /** Release-gate library profile (starReleaseGates.js createReleaseEvaluator). */
 export const SUPPORTING_STAR_PROFILE = Object.freeze({
     libraryId: SUPPORTING_LIBRARY_ID,
     packetSchema: SUPPORTING_LIBRARY_SCHEMA,
     starIds: CANONICAL_SUPPORTING_STAR_IDS,
     buildPublicContent: buildSupportingPublicContent,
-    publicContentProblems: supportingPublicContentProblems
+    publicContentProblems: supportingReleaseContentProblems
 });

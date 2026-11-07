@@ -1,0 +1,119 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "van_khuc",
+  "reviewedDigest": "bc69d9fa93e58425856e7fa46571b53ca8b536e1224e83d431021fd79b1a8263",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:12:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'không được trọng dụng' is an interpretive gloss added to 林泉冷淡 (desolate among forests and springs); the source only states reclusive desolation. Acceptable as a gloss but could be trimmed to 'cô quạnh nơi rừng suối'.",
+          "locator": "IZ1F:12-12; sections[3].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Cùng Liêm Trinh ở Tị, Hợi thì hình phạt, khoe khoang' omits 不善 (not good) from 遭刑不善且虛誇; polarity is still clearly adverse.",
+          "locator": "IZ3:367-367; sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'bậc tướng tài' renders 將相之材 as general only, dropping the minister half; the favourable sense is preserved.",
+          "locator": "IZ3:356-356; sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Two breaking conditions are rendered as a generic 'bị phá': 殺羊沖破 (Phá Quân at Dần/Mão broken by Sát/Kình) and 杀冲破 (Lương/Tướng at Hợi/Mão/Mùi broken by sát). Naming the breaking stars would match the source more exactly.",
+          "locator": "IZ3:369-369; WS1X:6-6; sections[3].paragraphs[2]; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Overview compresses 單居身命更逢惡殺 to 'khi đơn độc gặp sát tinh' (dropping Thân/Mệnh) and summarises the 武貞羊殺破狼 陷地 list as 'cùng các sát tinh' although Vũ Khúc, Liêm Trinh and Tham Lang are not sát tinh. The full conditions are stated correctly in the unfavourable section, so this is summary-level only.",
+          "locator": "W2:403-403; sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked: Văn Xương + cát tinh; Tham Lang + Hỏa Tinh 同垣三合; Đồng/Lương/Vũ 會旺宮 and the Kình/Đà/Hỏa/Linh breaking clause; Hợi/Mão/Mùi 旺地 + Lương/Tướng; Sửu/Mùi + Mão/Dậu birth hour only in Mệnh with hóa cát; giáp Mệnh only with many cát tinh; Tị/Hợi; Lộc Tồn; 陷宮 + Kình/Đà/Không/Kiếp; Liêm Trinh at Tị/Hợi; Phá Quân at Dần/Mão; Tả/Hữu + Kình/Đà. All kept. Female-only (W2:403 tail, W2:411-412, WS1X:6 tail, IZ3:371), male-only (W2:408-410), stem and period verses are excluded and none of their content is applied to all natives.",
+          "locator": "claims.excludedScopes"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "WS1X 丧命夭折 is rendered 'thì yểu' while the parallel W2 clause is rendered 'mất mạng, yểu chiết'; slightly lighter wording for the same source strength. The adverse longevity reading and the water-danger reading are both kept.",
+          "locator": "WS1X:6-6; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Adverse readings (vô danh xảo ngôn nịnh bợ, mất mạng yểu chiết, hiểm nạn sông nước, chỉ hợp đường tu hành, hư danh, hình phạt khoe khoang, vất vả phiêu bạt, cô quạnh) are present and not euphemised; the longevity disclaimer does not weaken them.",
+          "locator": "sections[2]; sections[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The limitation sentence 'Một lời chú gán cho Văn Khúc một vai trò trong hệ thống an sao theo vị trí Mệnh; vai trò này không được ghi như một thuộc tính' reads as internal data-modelling language rather than reader-facing prose; consider rephrasing (e.g. as the Mệnh chủ role for Mão/Dậu Mệnh not being covered).",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Brightness dispute checked against IZ3:355 (廟巳酉丑 地申子辰 陷寅午戌), W1_D:161 (廟子辰巳酉丑 旺亥卯未 陷午戌), W2:404-407 and WS1X:6: the text correctly states the Ming/W2/WS1 agreement on 亥卯未 旺 and 午戌 陷, labels the 'copied from Văn Xương' view as inference, notes the W2/WS1 shared-text dependence, and records no ruling. The Lục cát label is correctly flagged as unattested in the cited copies.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The record excludes stem-conditioned, sex-specific and period verses (e.g. 喜六甲生人居巳酉丑宮侯伯官貴, 女命 clauses) without saying so in the limitations; a one-line note that such scoped verses are not included would make the gap visible.",
+          "locator": "claims.excludedScopes; sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain mortality or medical prediction: yểu chiết and water danger are attributed to sách cổ with an explicit 'quan niệm truyền thống, không phải tiên đoán' disclaimer. No statement about review or release state.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights status, review/approval status or authentication claim appears in public text. References to 'bảng đời Minh do AI chép' and an uncommitted Q&A section are genuine source-scope limitations. Content is paraphrased; no lengthy copying.",
+          "locator": "sections[3].paragraphs[0]; sections[5].paragraphs[1]"
+        }
+      ]
+    }
+  },
+  "summary": "I compared every sentence of the six public sections and the facts block against the retained lines W2:82, W2:403, W2:404-407, W1_K:140, WS1X:6, W1_D:161-179, IZ3:355-370 and IZ1F:12, checking each source condition (Thân/Mệnh single occupancy, 陷地 with the listed co-stars, 旺宮, Hợi/Mão/Mùi 旺地, Sửu/Mùi with Mão/Dậu hour only in Mệnh with hóa cát, giáp Mệnh only with many cát tinh, Tị/Hợi, Dần/Mão, Lộc Tồn, Tả/Hữu with Kình/Đà) and the treatment of sex-specific, stem and period verses. All conditions are kept and none is invented. Female-only and male-only verses are not applied to all natives. Favourable and unfavourable readings, including the early-death and water-danger readings, keep their source polarity and appear with a non-predictive framing. The brightness disagreement is shown neutrally with its inference labelled. No rights or review status is stated. Remaining observations are LOW: a generic 'bị phá' where the source names the breakers, a slightly lighter rendering of WS1X 丧命夭折, a small added gloss to 林泉冷淡, overview-level compression, and an internal-sounding limitation sentence. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle van_khuc digest bc69d9fa93e5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

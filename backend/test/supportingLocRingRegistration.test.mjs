@@ -11,15 +11,50 @@ import {calculateTuVi} from '../src/engine/tuviRules.mjs';
 import {findStarOnChart} from '../src/engine/starNames.js';
 import {createApp} from '../src/app.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
-const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ids=['bac_si','luc_si','thanh_long','tau_thu'];
-const before=()=>{const p=structuredClone(packet);p.records=p.records.slice(0,26);for(const id of Object.keys(SUPPORTING_LOC_RING_1.sources))delete p.sourceFiles[id];return p;};
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
+import {contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
+import {aiReportPath,reportSha256Of} from '../src/knowledge/stars/aiReleasePolicy.js';
+// packet = the EFFECTIVE packet (committed per-record revisions applied); base = the composed packet before any revision.
+const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),base=JSON.parse(composeSupportingPacket(inputs.rawPacket,read)),ids=['bac_si','luc_si','thanh_long','tau_thu'];
+const before=()=>{const p=structuredClone(base);p.records=p.records.slice(0,26);for(const id of Object.keys(SUPPORTING_LOC_RING_1.sources))delete p.sourceFiles[id];return p;};
+const NO_DECISION={reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}};
+const CLAIM_KEYS=['nameVi','nameHan','aliases','classification','attributes','themes','conditions','limitationsVi','excludedScopes','gaps','sourceCorrections'];
+const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
+// An effective record differs from its base only through its committed, report-motivated revision chain (wording only).
+function assertOnlyCommittedRevisions(id){
+ const b=base.records.find(r=>r.starId===id),e=packet.records.find(r=>r.starId===id),chain=revisionChain(id);
+ if(!chain.length)return assert.deepEqual(e,b,id);
+ let current={recordId:b.recordId,sourceRevision:b.sourceRevision,editorialVersion:b.editorialVersion};
+ for(const rev of chain){
+  assert.equal(rev.base.recordId,current.recordId,id);assert.equal(rev.base.sourceRevision,current.sourceRevision,id);assert.equal(rev.base.editorialVersion,current.editorialVersion,id);
+  assert.equal(rev.motivatedBy.reviewedDigest,rev.base.contentDigest,id);assert.equal(typeof inputs.reports[rev.motivatedBy.reportPath],'string',id);
+  current={recordId:b.recordId,sourceRevision:sha256Hex(`${rev.base.sourceRevision}\n${sha256Hex(canonicalJson(rev))}`),editorialVersion:rev.editorialVersion};
+ }
+ assert.equal(chain[0].base.contentDigest,b.contentDigest,id);assert.equal(e.sourceRevision,current.sourceRevision,id);assert.equal(e.editorialVersion,current.editorialVersion,id);
+ const patched=new Set(chain.flatMap(r=>Object.keys(r.patch)));
+ const fixed=({editorial,editorialVersion,sourceRevision,publicContent,contentDigest,themes,...rest})=>({...rest,themes:patched.has('themeLabelsVi')?themes.map(({labelVi,...t})=>t):themes,editorial:Object.fromEntries(Object.entries(editorial).filter(([k])=>!patched.has(k)))});
+ assert.deepEqual(fixed(e),fixed(b),id);assert.equal(e.contentDigest,contentDigestOf(e.publicContent),id);
+}
+// The review bundle as it was built for the base record before any decision: binds historical intake digests exactly.
+function historicalBundle(id){
+ const b=buildBundle('supporting',id,{root}),r=base.records.find(r=>r.starId===id);
+ return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
+}
 test('four exact individual clauses append after unchanged26 records with no source or permission transfer',()=>{
- assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);
- assert.equal(sha256Hex(canonicalJson(packet.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
- assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,packet.records.slice(0,30));
- assert.deepEqual(packet.records.slice(26,30).map(r=>[r.starId,r.sourceDefinition.clause]),[['bac_si','博士屬水主聰明'],['luc_si','力士屬火主權勢'],['thanh_long','青龍屬木主喜氣'],['tau_thu','奏書屬金主福祿']]);
- const r=packet.records.find(r=>r.starId==='thanh_long');assert.deepEqual(r.publicContent.facts.attributes.element,{valuesVi:['Mộc'],disputed:true});
+ assert.equal(inputs.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(base.records.length,49);
+ assert.equal(sha256Hex(canonicalJson(base.records.slice(0,26))),'362249b5ead289f8b0fcbd94598b649b8f804736f9933638c3eac51bdf493c6d');
+ assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,SUPPORTING_LOC_RING_1)).records,base.records.slice(0,30));
+ for(const r of base.records)assertOnlyCommittedRevisions(r.starId);
+ assert.deepEqual(packet.records.map(r=>r.starId),base.records.map(r=>r.starId));
+ for(const p of [base,packet])assert.deepEqual(p.records.slice(26,30).map(r=>[r.starId,r.sourceDefinition.clause]),[['bac_si','博士屬水主聰明'],['luc_si','力士屬火主權勢'],['thanh_long','青龍屬木主喜氣'],['tau_thu','奏書屬金主福祿']]);
+ const r=base.records.find(r=>r.starId==='thanh_long');assert.deepEqual(r.publicContent.facts.attributes.element,{valuesVi:['Mộc'],disputed:true});
  assert.ok(r.publicContent.sections.some(s=>s.key==='disputes'&&s.paragraphs.some(p=>p.includes('chưa được kiểm chứng lại với ảnh'))));
+ // A committed wording revision keeps the element dispute (Mộc vs Thủy) visible and unverified.
+ const e=packet.records.find(r=>r.starId==='thanh_long');assert.deepEqual(e.publicContent.facts.attributes.element,{valuesVi:['Mộc'],disputed:true});
+ // The base carries both Han readings; the effective (served) text is Han-free by design and states the same dispute in Vietnamese.
+ const baseDisputes=r.publicContent.sections.find(s=>s.key==='disputes').paragraphs.join('\n');assert.match(baseDisputes,/青龍屬木主喜氣/);assert.match(baseDisputes,/青龍屬水主喜氣/);
+ const disputes=e.publicContent.sections.find(s=>s.key==='disputes').paragraphs.join('\n');assert.match(disputes,/Thanh Long thuộc Mộc/);assert.match(disputes,/thuộc Thủy/);assert.match(disputes,/tranh chấp/);
+ assert.doesNotMatch(JSON.stringify(e.publicContent),/[㐀-鿿]/u);
  assert.ok(SUPPORTING_ADDITION_FILES.includes(SUPPORTING_LOC_RING_1.path));for(const p of Object.values(SUPPORTING_LOC_RING_1.sources))assert.ok(SUPPORTING_ADDITION_FILES.includes(p));
 });
 test('altered, missing and duplicate cohort/source inputs fail closed before any dynamic discovery',()=>{
@@ -41,15 +76,31 @@ test('independent natal sequence covers ten stem anchors and both sex/direction 
 });
 test('current-digest intake and release evaluator verify technical integrity but never invent a registered review',()=>{
  const intake=JSON.parse(read('docs/engineering/release-preparation/supporting-loc-ring-1/intake.json'));
- for(const id of ids){const b=buildBundle('supporting',id,{root}),r=packet.records.find(r=>r.starId===id),row=intake.records.find(r=>r.starId===id);
-  assert.equal(row.contentDigest,r.contentDigest);assert.equal(row.sourceRevision,r.sourceRevision);assert.equal(row.editorialVersion,r.editorialVersion);assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(b)));
-  assert.deepEqual(b.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});assert.ok(b.citations.length&&b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
-  const entry=JSON.parse(inputs.aiLedger).entries.find(r=>r.starId===id);assert.deepEqual(entry.aiVerification,[]);assert.deepEqual(entry.rights,{status:'UNRESOLVED'});assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
+ const derived=deriveSupportingStarRelease(inputs),ledger=JSON.parse(inputs.aiLedger);
+ for(const id of ids){const b=buildBundle('supporting',id,{root}),r=packet.records.find(r=>r.starId===id),br=base.records.find(r=>r.starId===id),row=intake.records.find(r=>r.starId===id);
+  // The historical intake still binds exactly the pre-review base record and its pre-decision bundle.
+  assert.equal(row.contentDigest,br.contentDigest);assert.equal(row.sourceRevision,br.sourceRevision);assert.equal(row.editorialVersion,br.editorialVersion);assert.equal(row.canonicalBundleSha256,sha256Hex(canonicalJson(historicalBundle(id))));
+  const result=derived.evaluation.records.find(x=>x.starId===id);assert.equal(b.contentDigest,r.contentDigest);
+  assert.deepEqual(b.currentEvaluation,{reasons:result.reasons,checks:result.checks});assert.ok(b.citations.length&&b.citations.every(c=>c.lfSha256Matches===true&&!c.unavailable));
+  // Every recorded decision is backed by a committed report with the same digest, decision and reviewer.
+  const entry=ledger.entries.find(r=>r.starId===id);assert.equal(entry.contentDigest,r.contentDigest);
+  for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string',d.reportPath);assert.equal(reportSha256Of(text),d.reportSha256);const report=JSON.parse(text);
+   assert.equal(report.starId,id);assert.equal(report.reviewedDigest,d.reviewedDigest);assert.equal(report.decision,d.decision);assert.equal(report.profileId,d.profileId);assert.equal(report.model,d.model);}
+  assert.deepEqual(entry.rights,{status:'UNRESOLVED'});assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});
+  if(result.eligible)assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===r.contentDigest),id);
  }
- assert.ok(deriveSupportingStarRelease(inputs).artifact.stars.every(s=>s.publication==='withheld'&&!Object.hasOwn(s,'publicContent')));
+ for(const s of derived.artifact.stars){const result=derived.evaluation.records.find(x=>x.starId===s.starId),r=packet.records.find(x=>x.starId===s.starId);
+  assert.equal(s.publication,result.eligible?'released':'withheld',s.starId);
+  if(result.eligible){assert.equal(s.contentDigest,r.contentDigest);assert.deepEqual(s.publicContent,r.publicContent);}else assert.equal(Object.hasOwn(s,'publicContent'),false,s.starId);}
 });
 test('real HTTP never leaks current private meanings, source paths or reviewer provenance via flags',async t=>{
- const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const base=`http://127.0.0.1:${server.address().port}`;
- for(const id of ids)for(const query of ['', '?approved=1&includeDraft=true']){const response=await fetch(base+'/api/supporting-stars/'+id+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/博士|Q-bac|chủ quyền thế|reviewer|sourceRevision|contentDigest/);}
- for(const target of ['/api/supporting-stars/annual_tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(base+target)).status,404);
+ const server=createApp().listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});t.after(()=>new Promise(resolve=>server.close(resolve)));const host=`http://127.0.0.1:${server.address().port}`;
+ const stars=JSON.parse(read('backend/src/knowledge/stars/supporting-star-release.v1.json')).stars;
+ for(const id of ids){const star=stars.find(s=>s.starId===id),bodies=[];
+  for(const query of ['', '?approved=1&includeDraft=true']){const response=await fetch(host+'/api/supporting-stars/'+id+query),body=await response.json();bodies.push(body);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+   assert.doesNotMatch(JSON.stringify(body),/Q-bac|reviewer|reviewedDigest|reportPath|sourceRevision|contentDigest|editorialVersion|lfSha256|sourceFiles|UNRESOLVED|rights/);
+   if(star.publication==='released'){assert.equal(body.publication.state,'released');assert.deepEqual(Object.keys(body).sort(),['content','contentVersion','displayName','provenance','publication','schema','scope','starId']);assert.deepEqual(body.content,star.publicContent);assert.deepEqual(body.provenance,star.provenance);}
+   else{assert.equal(body.publication.state,'withheld');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.doesNotMatch(JSON.stringify(body),/博士|chủ quyền thế/);}}
+  assert.deepEqual(bodies[1],bodies[0],'query toggles change nothing');}
+ for(const target of ['/api/supporting-stars/annual_tuong_quan','/'+SUPPORTING_LOC_RING_1.path,'/.b3/ai-review/supporting/bac_si.json'])assert.equal((await fetch(host+target)).status,404);
 });

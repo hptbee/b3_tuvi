@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dia_kiep",
+  "reviewedDigest": "92ea88479ccb284e0c21f26bff7ce8ff62f2ad0508c2f29740c69b3aff00fdbb",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:10:55Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Checked against W2:92/499/500/502, W1_K:148, IZ3:252/364/495/532/534/535/539/566, W1_H:18/22/23/27, W1_D:23/170, W1_E:162, WS1X:40, W1_G:39-42 and IZ1F:20: 劫殺之神, 性惡作事疏狂, 動靜增惡, 不行正道為邪僻之事, 有吉禍輕, 三方四正加殺多者夭壽論, 從來生發疾/多啾唧, 浪裡行船 with the Ming 平常/不住財/加殺忌尤甚凶 note, 羊火辛苦持家防內室, 夾命敗局, 臨財福生來貧賤, 福德遇空劫奔走無力, 紫微卯酉 monk, are faithfully rendered.",
+          "locator": "sections[0..3]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Attribution of the Lục sát grouping to Vietnamese practice has no cited line in the bundle; it is clearly marked as practice and not as a source term, so acceptable.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The flank clause follows the Ming reading (夾忌尤凶, \"càng nặng\") without noting that IZ3:532 has 夾忌亦兇 (also bad), and without the caveat, given in the Địa Không record for the same line, that the Kỵ clause follows the 歲限 clause so its natal/limit scope is unclear. Order is preserved, so not blocking; aligning with the sibling record would be more neutral.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Mệnh, Tài Bạch/Phúc Đức, 三方四正, Tử Vi at Mão/Dậu, Kình+Hỏa co-stars, and the female-only 偏房妓婢 line (kept apart from general readings) retain their conditions.",
+          "locator": "sections[3]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings kept at strength: 劫殺, 性惡, 邪僻, 夭壽, 發疾, 不住財, 敗局, 孤貧刑傷/刑尅, 生來貧賤, 奔走無力, and the women-only 只可為偏房妓婢而已. The favourable side is correctly limited to 有吉禍輕 with an explicit statement that the star itself brings no fortune.",
+          "locator": "sections[1..3]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"đề phòng chuyện nội thất (phòng the)\" for 防內室: \"nội thất\" in modern Vietnamese reads as furnishings, and \"phòng the\" narrows 內室 (inner quarters / wife and household) to conjugal matters. A rendering such as \"phải đề phòng việc trong nhà (nội thất, chốn khuê phòng)\" would be closer.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The 半天折翅 dispute says \"một nguồn chỉ nêu một sao\" without naming Thiên Không, which the Địa Không record names; naming it would be clearer. Neutral, no ruling.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "\"Phần hỏi đáp về sao này trong một bản chép chưa được dùng ở đây\" is pipeline-status phrasing; truthful gap disclosure, could be reworded as a source-scope statement.",
+          "locator": "sections[5].paragraphs[3]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The shared misprint in the flank example (空在亥 cannot flank 命亥) is disclosed as a genuine source limitation.",
+          "locator": "sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "夭壽 and illness readings are attributed and marked as classical belief, not prediction; the women-only line is also marked as not a prediction.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]; sections[5].paragraphs[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review/approval or release-state wording; no authentication claim; the Ming note is attributed as \"lời chú đời Minh\".",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Second independent review of dia_kiep digest 92ea88479ccb from the bundle only. Read all six public sections and facts line by line against W2:92/499/500/502, W1_K:148, the roster glosses IZ3:252/364/495/539 and Ming counterparts, the flank/birth/palace lines IZ3:532/534/535/566 and W1_H:18/22/23, WS1X:40, W1_G:39-42 and IZ1F:20. The nature, element, 有吉禍輕, 三方四正 夭壽, Mệnh illness and 浪裡行船 readings, Kình+Hỏa co-star clause, flank pattern, Tài/Phúc and Phúc Đức readings, the Tử Vi Mão/Dậu monk clause and the women-only 偏房妓婢 line keep their conditions and adverse polarity; the favourable side is honestly limited. The 半天折翅 identity dispute and the shared flank misprint are disclosed. No rights, review or release status. LOW observations: the Kỵ-flank clause silently follows the Ming 尤凶 reading without the scope caveat used in the sibling record, the 防內室 rendering is imprecise, and one gap sentence uses process phrasing. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dia_kiep digest 92ea88479ccb from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

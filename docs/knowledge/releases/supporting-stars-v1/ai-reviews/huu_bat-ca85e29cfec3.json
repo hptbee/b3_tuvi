@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "ca85e29cfec30f79fdd54cc536bd400937ae4fe9b04c9efb6d9ce4d51e25723f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:13:47Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Lời chú ghi Tả, Hữu đơn thủ hay chiếu cung Mệnh … ly tông, là con dòng thứ; Tả, Hữu cùng Liêm Trinh và Kình Dương thì gặp hình phạt, trộm cướp' calls both clauses notes. 左右單守照命宮離宗庶出 and 左右貞羊遭刑盜 are main lines; only 身命無正曜是也 is a note. Say 'Sách chép … (lời chú: khi Thân, Mệnh không có chính tinh)'.",
+          "locator": "sections[2].paragraphs[0]; IZ3:502-503, W1_E:172-173"
+        },
+        {
+          "severity": "LOW",
+          "text": "The Tài/Quan clause follows Qing 左右財官兼夾拱. The Ming reading is 左右財宮兼夾拱 (Tài palace only), and the variant is not mentioned. 夾拱 may also refer to flanking or aspecting the Mệnh rather than the Tài/Quan palaces. The rendering 'ở, giáp hay chiếu Tài Bạch, Quan Lộc' is one reading of an ambiguous line.",
+          "locator": "sections[3].paragraphs[1]; IZ3:504-504, W1_E:175-175"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "'Tả, Hữu đồng cung thì quan cao' drops the explicit condition in the note to 左右同宮披羅衣紫. The note limits the reading to specific Mệnh placements and birth months (Qing: 辰戌宮安命，正月七月生者，丑宮安命。四月生者卯亥宮安命，六月十二月生者) and ends 三方勿論, so the reading applies to the Mệnh itself, not the trines. The Ming note lists different placements and months (丑安命十[?]月…未安命四月…卯亥安命). As written, the public text widens a favourable high-office reading to Tả and Hữu sharing any palace. A source-faithful revision should say the line is judged for the Mệnh at the placements and birth months the note lists, without counting the trines. It should state that the Qing and Ming notes list these placements and months differently, and it should not present 'đồng cung' at large as sufficient.",
+          "locator": "sections[3].paragraphs[2]; IZ3:501-501, W1_E:170-170"
+        },
+        {
+          "severity": "LOW",
+          "text": "In the conditions paragraph, 'Đơn thủ Mệnh mà Thân, Mệnh không có chính tinh' drops the 照 (aspecting) alternative that the unfavourable paragraph keeps. 'trừ khi tam hợp có Tử Vi, Thiên Tướng, Thiên Phủ' renders 若三方合紫微，天相，天府吉 with 'tam hợp' instead of 'tam phương' and 'trừ khi' instead of 'thì tốt'. Keep 'đơn thủ hay chiếu' and 'tam phương … thì tốt'.",
+          "locator": "sections[3].paragraphs[1]; IZ3:502-502, W1_E:172-172"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings are kept at source strength: 下局 vs 福薄亦不為兇 with marks and 傷殘帶疾, 離宗庶出, 遭刑盜, two marriages / two wives, 惡賤遭鉗髡, and 遭傷作盜賊 with 刑囚. The favourable readings are not amplified.",
+          "locator": "sections[1]-sections[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'đôn hậu, trầm trọng' for 厚重: in modern Vietnamese 'trầm trọng' mostly means 'severe/grave' (as of an illness). 'đôn hậu, chững chạc' or 'trọng hậu, điềm đạm' would avoid misreading.",
+          "locator": "sections[1].paragraphs[0]; W2:428-428"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The birth-month dispute renders Qing 四七十一月 as 'tháng tư, tháng bảy, tháng mười một'. The string could also be segmented differently, and for the stated example (Mệnh Sửu, Tả Tý, Hữu Dần) only the Ming 九月, 十一月 fit the usual placement. Presenting the Qing string as written, with the segmentation marked as uncertain, would be more precise.",
+          "locator": "sections[4].paragraphs[0]; IZ3:499-499, W1_E:168-168"
+        },
+        {
+          "severity": "INFO",
+          "text": "The four bundle disputes (水 vs 土, 下局 vs 福薄, 北斗 vs 南北斗, birth months) are all shown neutrally. The missing brightness table and the joint 輔弼 song are disclosed. The 刑囚 referent is left open rather than guessed.",
+          "locator": "sections[4]; sections[5]; sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Readings about illness, secondary-wife birth and marriage are framed as traditional views (sections[2] last sentence; sections[5].paragraphs[0]). No certain medical, mortality or fertility prediction is made.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Process and status wording remains, though none of it concerns rights or review/approval: 'bảng đời Minh do AI chép' and 'bản đời Minh do AI chép' describe the transcription pipeline, and 'Chưa có phán quyết' states an internal decision state. Prefer 'bảng đời Minh (bản chép chưa đối chiếu ảnh gốc)' or plain attribution, and 'Các nguồn không thống nhất ở những điểm này'.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No rights, review, approval, release or authentication claims appear. The distinction between the star-description block, the Q&A and the joint song is attributed correctly.",
+          "locator": "all sections"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every sentence of the six public sections and the facts block against the retained citation lines (W2 L83/L85/L428, W1_K L141-143, IZQA_AST L6/L8-11, IZ3 L498-506/L539, W1_E L167-179, IZ1F L7, W1_D L24, W1_H L27) and the claims' excluded scopes. The attributes and their disputes (水/土, 北斗/南北斗) are accurate. The character, literary, 紫府, four-tomb and clergy readings match W2 L428 and IZQA_AST L6. The malefic-severity dispute (下局 vs 福薄亦不為兇 with marks and 傷殘帶疾) is preserved. The adverse kin, marriage and punishment readings (離宗庶出, 遭刑盜, 二婚/兩妻, 惡賤遭鉗髡, 刑囚 遭傷作盜賊) are kept at source strength. Most note conditions are kept (命/遷移 with 三方次之; 夾命 不貴則大富; 魁鉞 三星在命; 天相 palace grading). The decision is rejected on one HIGH finding: 'Tả, Hữu đồng cung thì quan cao' drops the note to 左右同宮披羅衣紫, which limits the reading to listed Mệnh placements and birth months with 三方勿論 (and the Ming note lists them differently). That widens a favourable reading to any palace. Secondary LOW points are 'do AI chép' / 'Chưa có phán quyết' status wording, note-vs-main-line attribution, the 財官/財宮 variant, 'trầm trọng', and the segmentation of 四七十一.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle huu_bat digest ca85e29cfec3 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

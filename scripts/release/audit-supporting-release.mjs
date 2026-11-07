@@ -10,7 +10,7 @@ import {canonicalJson, sha256Hex} from '../../backend/src/knowledge/stars/starCo
 import {buildBundle, writeBundle} from './prepare-ai-review.mjs';
 
 export const MATRIX_PATH = 'docs/engineering/release-preparation/supporting-release-audit/matrix.generated.json';
-export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, fullSourceContextAvailable = true}) {
+export function classifyReadiness({result, citations, decisions, publication, rejectionValidated = false, supersededByRevision = false, fullSourceContextAvailable = true}) {
     if (!fullSourceContextAvailable) return 'SOURCE_BLOCKED';
     if (!result.checks.integrity || citations.some(c => c.unavailable || c.lfSha256Matches !== true)) return 'SOURCE_BLOCKED';
     if (!result.checks.regression) return 'REGRESSION_BLOCKED';
@@ -20,7 +20,9 @@ export function classifyReadiness({result, citations, decisions, publication, re
         return 'REVISION_REQUIRED';
     }
     // Unknown/stale/forged reviewer states must not be labelled ready for another review of the same digest.
-    if (result.reasons.length !== 1 || result.reasons[0] !== 'AI_NO_DECISION') throw Error(`Unclassified release gate: ${result.reasons.join(', ')}`);
+    // A decision recorded for an older digest that a committed per-record revision superseded leaves AI_DIGEST_MISMATCH: the new digest has simply not been reviewed yet.
+    const staleOnlyBecauseRevised = supersededByRevision === true && result.reasons.length === 1 && result.reasons[0] === 'AI_DIGEST_MISMATCH';
+    if (!staleOnlyBecauseRevised && (result.reasons.length !== 1 || result.reasons[0] !== 'AI_NO_DECISION')) throw Error(`Unclassified release gate: ${result.reasons.join(', ')}`);
     return 'REVIEW_READY';
 }
 
@@ -34,7 +36,13 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
     const committed = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/knowledge/stars/supporting-star-release.v1.json'), 'utf8'));
     if (canonicalJson(committed) !== canonicalJson(artifact)) throw Error('STALE_SUPPORTING_RELEASE');
     const records = packet.records.map(record => {
-        const bundle = buildBundle('supporting', record.starId, {root});
+        // A record that needs the complete original context is never reviewable; if its registered base content is also not
+        // releasable (for example it still carries Han glosses), no review bundle can be built, and it is simply source-blocked.
+        let bundle;
+        try { bundle = buildBundle('supporting', record.starId, {root}); } catch (error) {
+            if (record.sourceEvidence?.fullOriginalReviewRequired !== true || !/not intact/.test(error.message)) throw error;
+            bundle = {citations: [], reviewInputReadiness: 'BLOCKED_FULL_ORIGINAL_CONTEXT', blockedByRecordIntegrity: true};
+        }
         const entry = ledger.entries.find(e => e.starId === record.starId);
         for (const key of ['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion']) if (entry?.[key] !== record[key]) throw Error(`LEDGER_IDENTITY:${record.starId}:${key}`);
         if (getStarById(record.starId)?.displayName !== record.nameVi) throw Error(`CATALOG_IDENTITY:${record.starId}`);
@@ -45,7 +53,10 @@ export function auditSupportingRelease({root = REPO_ROOT, writeBundles = false} 
             libraryId: packet.libraryId, starId: record.starId, contentDigest: record.contentDigest,
             profiles: registries.profiles, reports: inputs.reports, now: Date.now(), requireApproval: false
         }) === null;
-        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, fullSourceContextAvailable: bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT'});
+        const revisionBases = new Set(Object.values(inputs.revisions ?? {}).flatMap(text => (JSON.parse(text).revisions ?? []).filter(r => r.starId === record.starId).map(r => r.base.contentDigest)));
+        const latestOlder = entry.aiVerification.at(-1);
+        const supersededByRevision = decisions.length === 0 && latestOlder !== undefined && latestOlder.reviewedDigest !== record.contentDigest && revisionBases.has(latestOlder.reviewedDigest);
+        const classification = classifyReadiness({result, citations: bundle.citations, decisions, publication, rejectionValidated, supersededByRevision, fullSourceContextAvailable: bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT'});
         if (writeBundles && bundle.reviewInputReadiness !== 'BLOCKED_FULL_ORIGINAL_CONTEXT') writeBundle(root, 'supporting', record.starId, bundle);
         return {
             starId: record.starId, recordId: record.recordId, sourceRevision: record.sourceRevision,

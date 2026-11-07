@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "linh_tinh",
+  "reviewedDigest": "c43449aaea7c53bd6b7c6060dec88e089baec710d38b6d6d142f0d3f051b5d04",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T16:12:56Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'không bảng nào ghi hóa khí' is an absence claim across all sources; the cited lines (W2:91, W2:485, W1_K:147) indeed give none, but the wording should be bounded to the cited copies (e.g. 'các bản chép được dẫn không ghi hóa khí').",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The flanking clause drops a source-stated qualifier. IZ3:486 and W1_E:151 say 火鈴夾命為敗局 ... 吉多尚可，惟夾忌尤凶 (a ruined pattern; with many auspicious stars it is still tolerable; only flanking Kỵ is especially bad). The public text keeps the Kỵ aggravation ('nặng nhất khi giáp sao Kỵ') but omits 吉多尚可, and the unfavourable section states 'Hỏa, Linh giáp Mệnh thì phá cách' unconditionally. A reader with many cát tinh would receive a harsher verdict than the source gives. Revision: add 'nếu nhiều cát tinh thì còn tạm được' (or equivalent) in both places, keeping the Kỵ aggravation. Compare the Văn Khúc record, which keeps the analogous 吉多方論 qualifier.",
+          "locator": "IZ3:486-486; W1_E:151-151; sections[2].paragraphs[0]; sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Checked and kept: 寅午戌 natives; south-east vs north-west birth with 限行; 入廟 + Tham Lang or Vũ Khúc, further 會紫府左右; 陷地 three-way reading; Hỏa/Linh meeting; 旺宮; Kình with Hỏa/Linh; four malefics 守身命; four malefics with cát vs hung; Hỏa/Linh at Thiên Di (遷移). The women-only notes (W2:485 tail 女命性剛背六親傷夫克子, IZ3:490 / W1_E:157 女人...貧窮夭折, W2:492-494) and the male-only verse W2:489-491 are excluded and not applied to all natives; the IZ3:490 exclusion is disclosed correctly.",
+          "locator": "claims.conditions; claims.excludedScopes; sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Same span as the conditional finding: omitting 吉多尚可 amplifies the unfavourable flanking reading beyond the source's strength (the source moderates it when many auspicious stars are present).",
+          "locator": "IZ3:486-486; W1_E:151-151; sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Other adverse readings (性毒, 形神破相, 夭折, 破相延壽, 離祖重拜父母, 限行成敗 富貴不耐久, 下格, 腰駝背曲, 長途寂寞, 凶則忌) are present with source strength and not euphemised.",
+          "locator": "sections[2]; sections[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'chưa được đưa vào hồ sơ' (limitations) reads as internal workflow wording; 'chưa được dùng ở đây' would be more reader-facing.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Brightness dispute checked: IZ3:488 (廟寅午戌 地巳酉丑 陷申子辰) vs W1_E:155 (廟寅卯午戌 地辰巳未申 陷子丑酉亥); the copied-from-Hỏa-Tinh view is labelled inference, no ruling is taken, and the AI-only uniqueness of the Ming table is disclosed. The 助星/浮星 label difference is shown neutrally.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Early-death and facial-injury readings are attributed to sách cổ with a non-predictive disclaimer; no medical or mortality certainty; no stale review/release statement.",
+          "locator": "sections[2].paragraphs[0]; sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights, review/approval or authentication status in public text; the AI-transcription note on the Ming table is a genuine source limitation. Paraphrase only.",
+          "locator": "sections[5]"
+        }
+      ]
+    }
+  },
+  "summary": "I compared every sentence of the six public sections and the facts block against W2:91, W2:485, W1_K:147, IZ3:252, IZ3:470, IZ3:473, IZ3:485-490, W1_E:151-157 and IZ1F:17, checking each source condition (寅午戌 natives, south-east/north-west birth with 限行, 入廟 with Tham/Vũ and further Tử/Phủ/Tả/Hữu, 陷地, 旺宮, flanking, Kình with Hỏa/Linh, four malefics in Thân/Mệnh, Thiên Di) and the handling of sex-specific and period verses. Most readings are faithful, the women-only and male-only verses are correctly excluded, the brightness and class-label disputes are shown neutrally, and no rights or review status appears. One MEDIUM defect: the Hỏa/Linh giáp Mệnh reading omits the source qualifier 吉多尚可 (tolerable with many auspicious stars) from IZ3:486 / W1_E:151, so the adverse verdict is stated more strongly and more broadly than the source. That fails conditional_applicability and polarity_preservation. Rejected; a revision that adds the qualifier in sections[2] and sections[3] while keeping the Kỵ aggravation should resolve it.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle linh_tinh digest c43449aaea7c from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

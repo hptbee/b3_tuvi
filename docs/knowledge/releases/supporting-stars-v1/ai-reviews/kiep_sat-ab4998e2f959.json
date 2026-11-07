@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "kiep_sat",
+  "reviewedDigest": "ab4998e2f959875659c92ceb27829924c19a7a21a14ed02ffd36d951e572264b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-06T17:01:02Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Unfavourable paragraph applies \"chủ\" to the whole list (\"chủ sát phạt, giết chóc, gây tai họa\"), whereas the source places \"Chủ\" only before \"sự đâm chém, mổ cắt, châm chích\"; the meaning and polarity are unchanged.",
+          "locator": "sections[2].paragraphs[0]; YK1-T1-KIEP:2"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The \"Địa Kiếp thứ hai\" comparison is restricted to tọa thủ Mệnh hoặc Tật Ách exactly as lines 3-4, and explicitly not converted into an alias/identity. claims.conditions is empty, consistent with the clause being prose-only and not executed.",
+          "locator": "sections[3].paragraphs[0]; YK1-T1-KIEP:3-4"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Severe adverse readings (sát phạt, giết chóc, tai họa, đâm chém, mổ cắt, châm chích) are kept without euphemism.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Readings framed as the book's, not a certain individual prediction; non-diagnostic disclaimer present for the \"mổ cắt\" theme.",
+          "locator": "sections[2]; sections[4]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Checked each paragraph against YK1-T1-KIEP lines 1-4 (Tân Biên mục 3.53); the placement table YK1-P-KIEP is not used in public prose. Element Hỏa matches line 1; the adverse themes match line 2 at full strength; the Mệnh/Tật Ách \"Địa Kiếp thứ hai\" comparison keeps its exact palace condition and is not turned into identity. The favourable section correctly reports none. No rights, authentication or review status in public text. Approved with one LOW wording note.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle kiep_sat digest ab4998e2f959 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
