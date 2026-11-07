@@ -1,0 +1,115 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Seventh append-only supporting-star wording revisions. Motivated only by genuine recorded rejections; structured claims, conditions, polarity, source evidence and status remain unchanged. New digests require a fresh eligible editorial review and complete source input.",
+  "revisions": [
+    {
+      "revisionId": "thien_tai.r7",
+      "starId": "thien_tai",
+      "base": {
+        "recordId": "supporting-stars-v1.thien_tai",
+        "contentDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
+        "sourceRevision": "95fc578f07d40c6039d9cffca4e44d6789e4d9db141721ff1f4aaff14f1080e3",
+        "editorialVersion": "supporting-thien-tai-proposal.1"
+      },
+      "editorialVersion": "supporting-thien-tai-proposal.1+thien_tai.r7",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_tai-ae121c5baee2.json",
+        "reviewedDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
+        "decision": "rejected"
+      },
+      "patch": {
+        "unfavourableVi": [
+          "Đối với các sao được mô tả sáng và tốt, nguồn lại luận Thiên Tài làm suy giảm mặt thuận lợi của chúng.",
+          "Khi ở cùng cung với Nhật hoặc Nguyệt đang sáng, Thiên Tài được luận là che khuất ánh sáng của sao đó."
+        ],
+        "conditionsVi": [
+          "Tân Biên phân biệt năm trường hợp: gặp sao mờ và xấu; gặp sao sáng và tốt; đồng cung với Nhật hoặc Nguyệt đang sáng; đồng cung với Nhật hoặc Nguyệt đang mờ; và Tài, Nhật, Nguyệt cùng ở một cung Sửu hoặc Mùi.",
+          "Cách xác định sáng, mờ theo từng nguồn chưa được phân xử ở đây. Câu riêng về bộ ba tại Sửu hoặc Mùi được giữ bên cạnh các câu còn lại; nguồn không nêu thứ tự ưu tiên giữa chúng."
+        ],
+        "limitationsVi": "Đây là tri thức truyền thống theo mục Thiên Tài của Tân Biên, không phải kết luận về lá số cá nhân. Phần này không mở rộng sang những sao, phối hợp hay vận hạn ngoài các trường hợp đã dẫn và không đánh giá tổng cát hung."
+      },
+      "citationsUsed": [
+        "T1_TAI_HEADER:1-1",
+        "T1_TAI_C1:2-2",
+        "T1_TAI_C2:3-3",
+        "T1_TAI_C3:4-4",
+        "T1_TAI_C4:5-5",
+        "T1_TAI_C5:6-6"
+      ],
+      "rationale": [
+        {
+          "finding": "The genuine committed rejection identifies public rights/authentication and review-state wording.",
+          "change": "Remove those public process/status claims; unresolved provenance and rights remain internal and unchanged."
+        },
+        {
+          "finding": "The rejection identifies an unnecessary either-luminary negative inference and engineering phrasing.",
+          "change": "Retain all five existing cases and both polarities; remove the additional negative inference and use reader-facing wording."
+        },
+        {
+          "finding": "The rejection identifies incomplete source inputs in the default bundle.",
+          "change": "No source claim, condition, evidence or source-completeness state is changed by this wording revision. Exact full sections were reproduced privately; canonical complete-source handoff compatibility and fresh eligible review remain required."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "codex-phutinh-held",
+        "model": "codex",
+        "method": "Original source-faithful Vietnamese wording from the retained canonical record, actual committed rejection and hash-matched complete private Tân Biên section. Wording only; no source authentication, rights clearance, editorial approval or publication is supplied."
+      }
+    },
+    {
+      "revisionId": "giai_than.r7",
+      "starId": "giai_than",
+      "base": {
+        "recordId": "supporting-stars-v1.giai_than",
+        "contentDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
+        "sourceRevision": "a605be8d84b4843c98bc0955ca8dad4e2f04fbe14853ff2656140843cecb0465",
+        "editorialVersion": "supporting-giai-than.editorial.1"
+      },
+      "editorialVersion": "supporting-giai-than.editorial.1+giai_than.r7",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/giai_than-9fead024dad9.json",
+        "reviewedDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Tân Biên ghi Giải Thần thuộc hành Mộc trong một mục chung với Thiên Giải và Địa Giải. Cùng mục ấy có một câu riêng về Giải Thần tại Điền Trạch hoặc Tài Bạch.",
+        "favourableVi": [
+          "Lời chung của mục Thiên Giải, Địa Giải và Giải Thần mô tả đức độ, khoan hòa, nhân hậu, từ thiện, cứu giúp khi khốn khó và nguy nan.",
+          "Lời chung ấy còn luận giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Chưa rõ từng lời chung có thể áp dụng riêng cho mỗi sao đến đâu; đây là quan niệm truyền thống, không phải chẩn đoán hoặc bảo đảm kết quả cá nhân."
+        ],
+        "unfavourableVi": "Câu riêng của Tân Biên nói rằng Giải Thần tọa thủ Điền Trạch hoặc Tài Bạch thì không thể giàu có lớn, của cải hay bị hao hụt. Đây là lời luận có điều kiện của sách, không phải khẳng định tài sản của người đang xem.",
+        "conditionsVi": "Câu riêng nêu Giải Thần tọa thủ một trong hai cung Điền Trạch hoặc Tài Bạch. Phần này giữ đúng điều kiện tọa thủ và hai cung được gọi tên, không mở rộng sang chiếu, giáp hay các cung khác.",
+        "limitationsVi": "Các lời cát ở trên thuộc mục chung về ba sao, chưa được phân định thành lời riêng cho từng sao. Câu hung gọi đích danh Giải Thần chỉ được dẫn trong phạm vi Điền Trạch hoặc Tài Bạch; không gộp thành đánh giá tổng cát hung. Giải Thần ở đây không được đồng nhất với mọi sao mang tên Giải theo tháng hoặc vận hạn."
+      },
+      "citationsUsed": [
+        "T1_GIAI_HEADER:1-1",
+        "T1_GIAI_PLACEMENT:8-13",
+        "T1_GIAI_C3:4-4",
+        "T1_GIAI_C1:2-2",
+        "T1_GIAI_C2:3-3"
+      ],
+      "rationale": [
+        {
+          "finding": "The genuine committed rejection identifies public rights/authentication and review-state wording.",
+          "change": "Remove those public process/status claims; unresolved provenance and rights remain internal and unchanged."
+        },
+        {
+          "finding": "The rejection identifies an unsupported poverty hedge and process-heavy wording around shared versus individual claims.",
+          "change": "Preserve the three-star shared favourable scope and the individually named Điền Trạch OR Tài Bạch adverse clause at full traditional strength."
+        },
+        {
+          "finding": "The rejection identifies incomplete source inputs in the default bundle.",
+          "change": "No source claim, condition, evidence or source-completeness state is changed by this wording revision. Exact full sections were reproduced privately; canonical complete-source handoff compatibility and fresh eligible review remain required."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "codex-phutinh-held",
+        "model": "codex",
+        "method": "Original source-faithful Vietnamese wording from the retained canonical record, actual committed rejection and hash-matched complete private Tân Biên section. Wording only; no source authentication, rights clearance, editorial approval or publication is supplied."
+      }
+    }
+  ]
+}
