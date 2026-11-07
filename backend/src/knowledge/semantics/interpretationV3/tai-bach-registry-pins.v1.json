@@ -12,7 +12,8 @@
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
     "docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json": "85a253d898488952a185ee9628a66fe12bb9633ec72d42ee385bf1c0d839c755",
     "docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json": "fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5",
-    "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf"
+    "docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json": "a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf",
+    "docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json": "a93eb4ea2fec458f308353c1e751148bea7e553a6428cd2ae16b3c0bda914c6b"
   },
   "families": [
     {
@@ -68,6 +69,26 @@
         "P2:cu_mon:tai_bach:2": "2cdd369806eeb21d5611e7c727d9aaa586d951b0ce076f9e1b86ec09edcefcd9",
         "P2:thien_dong:tai_bach:2": "a298a1c643d9985f807baf711b29abb4af00462ad80175e3a84225098bdb998c",
         "P2:cu_mon:tai_bach:3": "3ac3f4554ecb9a93751af7a877ca7d812f8e01368b5e787856feed6adae83bcc"
+      }
+    },
+    {
+      "id": "thiendi1",
+      "palace": "thien_di",
+      "packetRef": "docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json",
+      "stars": [
+        "thai_duong",
+        "thien_dong",
+        "tu_vi"
+      ],
+      "packet": "df8785ce87f0403c6bd6cc9f7ce7841397606989053cd19333559e4298ec923e",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:thien_di:1": "41b332ded0d9d25ad137192a0dbd4eea145881967d0afbdaa7a0cbd0ab640ebb",
+        "P2:tu_vi:thien_di:2": "04b72838dedbabae54d661677c72886a4d29351c4f189009a3955d16cab2224d",
+        "P2:thai_duong:thien_di:1": "cb39411e5b1110441769cf1246c5047e1c55c52276236ba75dda26abc32fd01c",
+        "P2:thien_dong:thien_di:1": "c9a9d4b05fd794c806bbbb435f4b772af035d8696a50d0a2b092ee4253edcb7d"
       }
     }
   ]
