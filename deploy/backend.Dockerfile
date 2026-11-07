@@ -106,6 +106,8 @@ COPY docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json /app/d
 
 COPY docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tai-bach-batch4-cohort/
 COPY docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json /app/docs/knowledge/research/v3-p2-tai-bach-units-4/
+COPY docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/thien-di-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json /app/docs/knowledge/research/v3-p2-thien-di-units/
 
 # Exact registered D-8a successors; no additional research directories.
 COPY docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/
