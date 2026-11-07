@@ -3,7 +3,8 @@
 Original implementation baseline: `7a96bc40476e66f70332186272d1f0774633adc6`
 (after #409/#410). Reconciled on 2026-11-07 with latest main
 `02e440f05888850e4925548662ee6678ea47beb6` after #411 and #413 merged, then
-`4a5b39e7c3bd26ed16f0cf6f1b5ab3e36f01285e` after #418/#421 merged.
+`4a5b39e7c3bd26ed16f0cf6f1b5ab3e36f01285e` after #418/#421 merged, then
+`a6c7862c5255593658cf968b4e9355d678efae1e` after #423/#420 merged.
 Their editorial decisions, canonical interpretations, ledgers and frozen research
 remain outside this diff. Docker validation is explicitly reactivated by this task.
 The rebase retained upstream test corrections; the documentation-inventory
@@ -85,7 +86,7 @@ availability and retains every withholding/privacy assertion. This update is
 an engineering regression, not a source/domain decision.
 
 The reviewed three-line snapshot guard deduplication from #417 is now integrated
-on this branch (same commit) for combined acceptance. No freeze memo remains.
+on this branch (same patch) for combined acceptance. No freeze memo remains.
 Final full backend/frontend validation is pending on the reconciled tree. The
 complete backend c8 run uses two workers and the existing isolated serial phase.
 All assertions, coverage floors and deadlines remain unchanged. Native Windows
@@ -182,3 +183,12 @@ sentinel log privacy. The first matching request took about 13.0 seconds while
 two backend coverage files were also running; this is not an isolated startup
 benchmark. The image contains 43/51 declared V3 releases and 0/39 supporting
 releases. No `.git`, `backend/private`, deployment or authorization bypass.
+
+
+Final reconciliation includes #420's three additional canonical supporting
+successors, all WITHHELD. The current backend registry has **327 distinct test
+files** (the original 326 plus its new completion regression). The next complete
+acceptance run starts from scratch on this accepted main; no interrupted-file
+results are replayed. Image/HTTP results above remain scoped to their explicitly
+identified earlier image. The new supporting registrations will receive a fresh
+image build and metadata/privacy check without modifying their source or policy.
