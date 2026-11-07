@@ -66,6 +66,11 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-vu-khuc-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json',
+  'docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md',
   'docs/engineering/release-preparation/tai-bach-batch1-cohort/candidates.authored.json',
   'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json',
@@ -140,7 +145,12 @@ test('declared production image data supports canonical checks and real released
  fs.mkdirSync(path.join(dir,'backend/src/knowledge/v3Release'),{recursive:true});fs.copyFileSync(path.join(root,V3_LIBRARY.paths.artifact),path.join(dir,V3_LIBRARY.paths.artifact));
  const imageInputs=readV3Inputs(V3_LIBRARY,dir);assert.equal(imageInputs.revisionProblem,null);assert.equal(imageInputs.packet,real.packet);
  const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});const declaredReleased=records.filter(r=>r.editorialDefinition.servedUnder&&V3_COMMITTED_RELEASED.includes(r.starId));
- assert.equal(declaredReleased.length,4);
+ // Pin identities, not a count copied from the runtime: the rejected That Sat :19 stays out.
+ assert.deepEqual(declaredReleased.map(r=>unitIdOf(r.starId)).sort(),[
+  'M3:menh:cu_mon:08d','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
+  'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
+  'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02'
+ ].sort());
  assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);
  assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
