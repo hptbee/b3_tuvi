@@ -157,3 +157,28 @@ The official Linux Node 22.23.2 archive was downloaded over HTTPS and verified
 against its published SHA-256 (`d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307`).
 No package or lockfile was changed. The final complete acceptance run uses Node
 22 with the original coverage configuration and thresholds.
+
+
+## Additional current-state regression
+
+The first Node 22 backend attempt was deliberately stopped after its remaining
+literal `35` assertion failed against the current 43-record release. Its last
+inventory contains 10 completed files (nine pass, one failure), two RUNNING and
+314 PENDING; no acceptance PASS or final exit is claimed. The waiting frontend
+phase was cancelled before it executed. The rights-wording regression now
+checks **exact canonical released identities** against the existing independent
+committed-release fixture, rather than replacing one count with another.
+All rights-text, provenance and approved-record tamper/withholding checks remain.
+The corrected file passes **4/4** on Node 22; independent static re-review found
+no HIGH/MEDIUM issue. A fresh complete run is required.
+
+At accepted main `4a5b39e7`, the rebuilt read-only backend image is
+`sha256:32d88ad772e6d34affc7ca25b300a73a69ea6cda24ebb7a06ad78fddd8286e64`.
+Actual image checks passed: 39 authorized declarations (four D-8a declarations
+remain unauthorized without Git capability), real Vũ Khúc/Thiên Di HTTP result,
+six supporting identities WITHHELD under query flags, closed response fields,
+four private paths returning 404, and the existing **95/95 smoke checks** with
+sentinel log privacy. The first matching request took about 13.0 seconds while
+two backend coverage files were also running; this is not an isolated startup
+benchmark. The image contains 43/51 declared V3 releases and 0/39 supporting
+releases. No `.git`, `backend/private`, deployment or authorization bypass.
