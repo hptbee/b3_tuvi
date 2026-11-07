@@ -575,3 +575,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 ## Supporting Cohort D
 
 `supportingCohortDPlacement.test.mjs` compares actual engine placements against independently source-transcribed natal-ring offsets for ten assigned stars across all year branches, both sexes and first/last month/hour controls. It separately locks catalog Quan Phù/Phủ and star/palace/origin boundaries. `supportingCohortDRegistration.test.mjs` uses the pre-D18-record engineering checksum, exact source captures and synthetic mutation controls; it is not an expert natal golden or editorial verdict. `SupportingCohortD.http.integration.test.jsx` verifies actual canonical HTTP→strict client→React withholding, without synthetic publication approvals.
+
+- `supportingCampaignPlacement.test.mjs`: source-comparative complete natal Thái Tuế ring with 48 controlled lunar inputs/576 positions; raw/LF pin and path mutation controls. The 79-row map retains finite historical/profile evidence, not global verification.
