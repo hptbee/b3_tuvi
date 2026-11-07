@@ -7,10 +7,10 @@ test('live canonical audit includes every record, exact handoff identity and act
     assert.equal(matrix.catalogSupporting, 79);
     assert.equal(matrix.canonical, matrix.records.length);
     assert.equal(new Set(matrix.records.map(r => r.starId)).size, matrix.canonical);
-    assert.deepEqual(matrix.classifications, {REGRESSION_BLOCKED: 1, REVIEW_READY: matrix.canonical - 4, SOURCE_BLOCKED: 3});
+    assert.deepEqual(matrix.classifications, {REGRESSION_BLOCKED: 1, REVIEW_READY: matrix.canonical - 7, SOURCE_BLOCKED: 6});
     assert.equal(matrix.released, 0);
     assert.equal(matrix.records.find(r => r.starId === 'thien_thuong').classification, 'REGRESSION_BLOCKED');
-    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 561);
+    assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 575);
     for (const r of matrix.records) {
         for (const key of ['contentDigest', 'sourceRevision']) assert.match(r[key], /^[a-f0-9]{64}$/);
         assert.match(r.handoff.canonicalJsonSha256, /^[a-f0-9]{64}$/);
