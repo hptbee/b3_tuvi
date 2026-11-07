@@ -1,16 +1,24 @@
 // SYNTHETIC motivating reports exist only in memory. No canonical review or revision is created.
+// The synthetic revision is applied to the canonical UNREVISED packet (the base the committed revisions also apply to),
+// so the prepared Thương correction keeps its exact pinned base even after committed revisions changed the record.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readSupportingInputs, deriveSupportingStarRelease, serialize, syncSupportingAiLedger} from '../scripts/buildStarRelease.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import {REPO_ROOT, readSupportingInputs, deriveSupportingStarRelease, serialize, syncSupportingAiLedger} from '../scripts/buildStarRelease.mjs';
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
 import {applyRecordRevisions, recordLocatorIds} from '../src/knowledge/stars/recordRevisions.js';
 import {buildSupportingPublicContent, contentDigestOf} from '../src/knowledge/stars/supportingStarContent.js';
 import {aiReportPath} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {fixtureReport} from './fixtures/aiReleaseFixtures.mjs';
-import {currentThuongCorrection} from '../../scripts/release/prepare-supporting-thuong-correction.mjs';
+import {prepareThuongCorrection} from '../../scripts/release/prepare-supporting-thuong-correction.mjs';
 
-const inputs = readSupportingInputs(), packet = JSON.parse(inputs.packet);
+const inputs = readSupportingInputs();
+const unrevisedText = composeSupportingPacket(inputs.rawPacket, p => { try { return fs.readFileSync(path.join(REPO_ROOT, p), 'utf8'); } catch { return null; } });
+const packet = JSON.parse(unrevisedText);
 const original = packet.records.find(r => r.starId === 'thien_thuong');
-function fixture(patch = currentThuongCorrection().proposedEditorial) {
+const correction = () => prepareThuongCorrection(original);
+function fixture(patch = correction().proposedEditorial) {
     const base = Object.fromEntries(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion'].map(k => [k, original[k]]));
     const report = fixtureReport(packet.libraryId, original.starId, original.contentDigest, {decision: 'rejected'});
     const reportPath = aiReportPath(packet.libraryId, original.starId, original.contentDigest);
@@ -22,7 +30,7 @@ function fixture(patch = currentThuongCorrection().proposedEditorial) {
     return {rev, reports: {[reportPath]: serialize(report)}};
 }
 function apply({rev, reports}) {
-    return applyRecordRevisions(inputs.packet, serialize({schema: 'b3.star-record-revisions/1', libraryId: packet.libraryId, revisions: [rev]}), {reports});
+    return applyRecordRevisions(unrevisedText, serialize({schema: 'b3.star-record-revisions/1', libraryId: packet.libraryId, revisions: [rev]}), {reports});
 }
 
 test('supporting revision supports actual sections and hyphenated source IDs, changes one digest and grants nothing', () => {
@@ -31,7 +39,7 @@ test('supporting revision supports actual sections and hyphenated source IDs, ch
     const out = apply(f);
     assert.equal(out.reason, undefined, out.detail);
     const next = JSON.parse(out.text), revised = next.records.find(r => r.starId === original.starId);
-    assert.equal(revised.contentDigest, currentThuongCorrection().proposedContentDigest);
+    assert.equal(revised.contentDigest, correction().proposedContentDigest);
     assert.notEqual(revised.sourceRevision, original.sourceRevision);
     assert.equal(revised.editorialVersion, f.rev.editorialVersion);
     assert.deepEqual(revised.publicContent, buildSupportingPublicContent(revised));
@@ -39,10 +47,16 @@ test('supporting revision supports actual sections and hyphenated source IDs, ch
     for (const r of packet.records) if (r.starId !== original.starId) assert.deepEqual(next.records.find(n => n.starId === r.starId), r);
     for (const key of ['themes', 'conditions', 'disputedReadings', 'attributes', 'gaps', 'status']) assert.deepEqual(revised[key], original[key]);
     const aiLedger = serialize(syncSupportingAiLedger(out.text, inputs.aiLedger));
+    // Grants nothing: no committed decision reviews the synthetic digest, so the record's committed history (an
+    // approval or rejection of another digest) cannot release it.
+    const entry = JSON.parse(aiLedger).entries.find(e => e.starId === original.starId);
+    assert.equal(entry.contentDigest, revised.contentDigest);
+    assert.ok(entry.aiVerification.every(d => d.reviewedDigest !== revised.contentDigest), 'no committed review of the synthetic digest');
+    const latest = entry.aiVerification.at(-1);
     const evaluated = deriveSupportingStarRelease({...inputs, packet: out.text, aiLedger}).evaluation.records.find(r => r.starId === original.starId);
     assert.equal(evaluated.checks.regression, true);
     assert.equal(evaluated.eligible, false);
-    assert.deepEqual(evaluated.reasons, ['AI_NO_DECISION']);
+    assert.deepEqual(evaluated.reasons, [latest?.decision === 'approved' ? 'AI_DIGEST_MISMATCH' : 'AI_NO_DECISION']);
 });
 
 test('supporting string and array paragraphs are preserved; main-only and structural patches are rejected', () => {

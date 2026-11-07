@@ -228,19 +228,25 @@
       "patch": {
         "conditionsVi": "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Hỉ Thần theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải.",
         "limitationsVi": [
-          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính (喜神屬火主喜氣); chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao.",
           "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên chưa được đối chiếu cho sao này."
-        ]
+        ],
+        "overviewVi": "Bản chép Toàn Thư ghi Hỉ Thần thuộc Hỏa, chủ hỷ khí. Tân Biên viết tên sao là Hỷ Thần, một sao trong vòng sao an từ Lộc Tồn (vòng Bác Sĩ); sao này khác với Thiên Hỷ."
       },
       "citationsUsed": [
         "Q-hi_than:107-107",
-        "LR2-BAC:1-12"
+        "LR2-BAC:1-12",
+        "M-TIANXI:36-36"
       ],
       "rationale": [
         {
           "finding": "Absolute claim about the whole book: \"Tân Biên chỉ ghi cách an Hỉ Thần theo thứ tự trong vòng sao an từ Lộc Tồn\"",
           "change": "Narrowed to the cited passage: \"Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Hỉ Thần...\" (LR-BAC:1 heading \"8.4. Lộc Tồn tinh hệ\", lines 9-12 placement order). Added a limitation that other Tân Biên material was not examined for this star (disputes_and_gaps LOW)."
+        },
+        {
+          "finding": "Removed Han glosses of Hỉ Thần, hỷ khí, Thiên Hỷ and the Han table sentence in limitations.",
+          "change": "Overview already states Hỏa and \"chủ hỷ khí\" in Vietnamese; distinction from Thiên Hỷ kept by name; limitation still says the reading rests on one short table sentence."
         }
       ],
       "author": {
@@ -350,21 +356,22 @@
       },
       "patch": {
         "overviewVi": "Kình Dương là sát tinh, thuộc nhóm Tứ sát cùng Đà La, Hỏa Tinh, Linh Tinh. Theo sách cổ, sao hành Kim, thuộc Bắc đẩu, hóa khí thành Hình; chữ Hình ở đây được hiểu là gắn với hình phạt và tổn thương. Phần tổng luận chung xem Kình Dương là một tai ương trong số mệnh, là hung thần của mọi cung, và cùng Đà La được kể trong các thế giáp xấu. Sách cổ mô tả tính chất thô bạo, cô độc, dễ hình thương; song khi nhập Miếu thì sách chép sao chủ quyền quý; một lời chú đặt thêm điều kiện có cát tinh đi cùng (xem phần cát). Nhóm Lục sát, tức Tứ sát thêm Địa Không và Địa Kiếp, là cách gọi của thực hành Việt Nam, không phải thuật ngữ của các bản chép được dẫn.",
-        "favourableVi": "Sách cổ chép rằng khi Kình Dương nhập Miếu thì cương quyết, quả đoán, có mưu lược táo bạo, đem lại quyền hành và chức vị, giàu sang, danh tiếng vang xa. Lời chú kèm câu “Kình Dương nhập Miếu phú quý thanh dương” đặt điều kiện có cát tinh: theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, thì chỉ khi có cát tinh đi cùng mới luận như vậy (加吉方論); bản đời Thanh chép lời chú này khác một chữ (加吉萬論). Sách cũng ghi người có sao này lập công danh bằng sức mạnh và có thể lấn quyền người quân tử, một nhận định mang hai mặt chứ không hẳn là cát. Ngoài ra, Kình Dương được xem là lợi cho người sinh ở phương tây bắc (một bản chép ghi phương bắc) và người tuổi tứ mộ.",
-        "unfavourableVi": "Theo sách cổ, Kình Dương là tai ương trong số mệnh và hung thần ở mọi cung. Sách mô tả người có sao này hành xử thô bạo, cứng cỏi, hiếu đấu, đa mưu và gian xảo; tính cô độc, coi người thân như người dưng, lấy oán báo ân. Về thân thể, sách ghi thân hình thô, diện mạo có tì vết; ở Mão, Dậu thì chủ tàn tật, bệnh tật, hỏng một mắt. Ở Mão, Dậu thì gây họa, hình khắc rất nặng (刑克極甚); ở Tí, Ngọ, Mão, Dậu thì nếu không yểu chiết cũng gặp hình thương, trong đó Ngọ nặng nhất, rồi đến Mão, sau là Tí và Dậu. Đây là quan niệm của sách cổ, không phải lời tiên đoán; lời chú kèm câu ấy cũng dặn có nhiều cát tinh thì không luận như vậy.",
+        "favourableVi": "Sách cổ chép rằng khi Kình Dương nhập Miếu thì cương quyết, quả đoán, có mưu lược táo bạo, đem lại quyền hành và chức vị, giàu sang, danh tiếng vang xa. Lời chú kèm câu “Kình Dương nhập Miếu phú quý thanh dương” đặt điều kiện có cát tinh: theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, thì chỉ khi có cát tinh đi cùng mới luận như vậy; bản đời Thanh chép lời chú này khác một chữ: chỗ bản Minh viết “phương” (mới) thì bản Thanh viết “vạn”. Sách cũng ghi người có sao này lập công danh bằng sức mạnh và có thể lấn quyền người quân tử, một nhận định mang hai mặt chứ không hẳn là cát. Ngoài ra, Kình Dương được xem là lợi cho người sinh ở phương tây bắc (một bản chép ghi phương bắc) và người tuổi tứ mộ.",
+        "unfavourableVi": "Theo sách cổ, Kình Dương là tai ương trong số mệnh và hung thần ở mọi cung. Sách mô tả người có sao này hành xử thô bạo, cứng cỏi, hiếu đấu, đa mưu và gian xảo; tính cô độc, coi người thân như người dưng, lấy oán báo ân. Về thân thể, sách ghi thân hình thô, diện mạo có tì vết; ở Mão, Dậu thì chủ tàn tật, bệnh tật, hỏng một mắt. Ở Mão, Dậu thì gây họa, hình khắc rất nặng; ở Tí, Ngọ, Mão, Dậu thì nếu không yểu chiết cũng gặp hình thương, trong đó Ngọ nặng nhất, rồi đến Mão, sau là Tí và Dậu. Đây là quan niệm của sách cổ, không phải lời tiên đoán; lời chú kèm câu ấy cũng dặn có nhiều cát tinh thì không luận như vậy.",
         "conditionsVi": [
           "Các điều kiện sau là những nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về năm sinh và cung: sách cổ cho là lợi cho người sinh phương tây bắc (một bản chép ghi phương bắc) và người tuổi Thìn, Tuất, Sửu, Mùi. Mệnh ở bốn cung tứ mộ, nơi sao nhập Miếu, thì hợp; người các tuổi ấy thành cách giàu có, có chức vị. Sao kỵ các cung Huynh Đệ, Điền Trạch, Phụ Mẫu. Sách chép Kình Dương, Đà La thủ cung Tật Ách thì mắt mờ, mù lòa; câu chép không nói rõ phải có cả hai sao hay chỉ một sao cũng đủ.",
-          "Về sao đi cùng: gặp Thái Dương hoặc Thái Âm thì sách chép chủ hình khắc phối ngẫu. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín trên thân. Cùng Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ ở cung hãm thì sách chép chủ bệnh kín hoặc thương tích ở mặt, tay chân, lại không có kết cục tốt (不善終), một đời nhiều hình phạt; nếu không thì thành người tu hành. Bị Hỏa Tinh, một sao Kỵ, Địa Kiếp, Địa Không xung phá thì tàn tật, bỏ quê, hình khắc lục thân; chữ Kỵ trong câu này có thể chỉ Hóa Kỵ hoặc Đà La (sao hóa khí là Kỵ), sách không nói rõ. Một lời chú đời Minh, chỉ có bản đọc của AI, cho rằng cách Tử Vi cư Ngọ (tuổi Giáp, Đinh, Kỷ đến công khanh) mà gặp Kình Dương thì chỉ còn bình thường.",
-          "Về Tứ sát hội họp: Kình cùng Hỏa Tinh đồng cung, một dòng chép là quyền uy áp chúng, lời chú bản đời Thanh ghi người Thìn, Tuất tốt nhất (辰戍人佳), Sửu, Mùi thứ đến, tức chỉ người sinh năm ấy; bản đời Minh không có chữ “người” (人), nên không rõ là tuổi sinh hay vị trí cung; dòng khác lại cho Kình gặp Hỏa là hạ cách. Kình, Đà, Hỏa, Linh thủ Thân, Mệnh thì lưng gù, còng; câu chép không nói rõ cần đủ bốn sao hay chỉ một trong số đó. Tứ sát gặp cát tinh thì chủ giàu; gặp hung tinh thì là điều kỵ, thành xấu."
+          "Về sao đi cùng: gặp Thái Dương hoặc Thái Âm thì sách chép chủ hình khắc phối ngẫu. Gặp Văn Xương, Văn Khúc hoặc Tả Phù, Hữu Bật thì có nốt ruồi, dấu kín trên thân. Cùng Liêm Trinh, Hỏa Tinh, Cự Môn hoặc một sao Kỵ ở cung hãm thì sách chép chủ bệnh kín hoặc thương tích ở mặt, tay chân, lại không có kết cục tốt, một đời nhiều hình phạt; nếu không thì thành người tu hành. Bị Hỏa Tinh, một sao Kỵ, Địa Kiếp, Địa Không xung phá thì tàn tật, bỏ quê, hình khắc lục thân; chữ Kỵ trong câu này có thể chỉ Hóa Kỵ hoặc Đà La (sao hóa khí là Kỵ), sách không nói rõ. Một lời chú đời Minh, chỉ có bản đọc của AI, cho rằng cách Tử Vi cư Ngọ (tuổi Giáp, Đinh, Kỷ đến công khanh) mà gặp Kình Dương thì chỉ còn bình thường.",
+          "Về Tứ sát hội họp: Kình cùng Hỏa Tinh đồng cung, một dòng chép là quyền uy áp chúng, lời chú bản đời Thanh ghi người Thìn, Tuất tốt nhất, Sửu, Mùi thứ đến, tức chỉ người sinh năm ấy; bản đời Minh không có chữ “nhân” (người), nên không rõ là tuổi sinh hay vị trí cung; dòng khác lại cho Kình gặp Hỏa là hạ cách. Kình, Đà, Hỏa, Linh thủ Thân, Mệnh thì lưng gù, còng; câu chép không nói rõ cần đủ bốn sao hay chỉ một trong số đó. Tứ sát gặp cát tinh thì chủ giàu; gặp hung tinh thì là điều kỵ, thành xấu."
         ],
         "limitationsVi": [
           "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; các nhận định về thương tật, bệnh tật hay yểu chiết là quan niệm của sách cổ, không phải chẩn đoán hay tiên đoán.",
           "Có một mệnh đề về tai họa gắn với can năm sinh mà các bản chép ghi can khác nhau (Lục Giáp, Lục Canh so với Lục Giáp, Lục Mậu); vì dị bản này chưa giải quyết, mệnh đề ấy không được đưa vào phần trên.",
           "Bảng độ sáng đời Minh chỉ có ở dạng bản chép do AI đọc.",
           "Tên Lục sát không xuất hiện trong các bản chép được dẫn; một số câu dùng tên tắt có thể chỉ hai sao khác nhau nên không được đưa vào.",
-          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Kình Dương nhập Miếu thì quyền quý, ở đất hãm thì hại chồng, khắc con, cô độc, hình khắc, phá tướng, dâm đãng (陷地傷夫克子，孤刑破相淫蕩). Bản khác ghi nữ nhập Miếu thêm cát tinh là thượng cách, bị sát tinh, hao tinh xung phá thì phần nhiều chủ hình khắc, là hạ cách. Bài ca về Kình Dương trong mệnh nữ ghi gặp Hỏa Tinh, Thiên Cơ, Cự Môn, sao Kỵ thì tầm thường, tam phương lại có hung sát hội về thì nếu không yểu cũng phải lênh đênh sóng gió (不夭終須浪滾濤). Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Kình Dương nhập Miếu thì quyền quý, ở đất hãm thì hại chồng, khắc con, cô độc, hình khắc, phá tướng, dâm đãng. Bản khác ghi nữ nhập Miếu thêm cát tinh là thượng cách, bị sát tinh, hao tinh xung phá thì phần nhiều chủ hình khắc, là hạ cách. Bài ca về Kình Dương trong mệnh nữ ghi gặp Hỏa Tinh, Thiên Cơ, Cự Môn, sao Kỵ thì tầm thường, tam phương lại có hung sát hội về thì nếu không yểu cũng phải lênh đênh sóng gió. Đây là lời sách cổ, không phải lời tiên đoán.",
           "Sách cũng có bài ca riêng cho lá số nam và nhiều câu luận về đại hạn, tiểu hạn, lưu niên, gồm cả câu tốt (phúc thọ dài, giàu có, tài quan hiển đạt) lẫn câu rất xấu (yểu tuyệt, bệnh nặng, khắc con, hình vợ, mất ruộng vườn, tai thương); các câu dành riêng cho lá số nam và các câu về hạn này không được trình bày ở đây."
-        ]
+        ],
+        "disputesVi": "Các nguồn ghi khác nhau ở bốn điểm. Thứ nhất, về hành: bảng sao ghi hành Kim, còn phần mô tả riêng và đoạn tổng luận ghi Hỏa Kim. Thứ hai, nhãn loại sao: phần lớn các đoạn gọi là phù tinh, một đoạn gọi là trợ tinh; đây chỉ là nhãn, không ảnh hưởng việc xếp vào sát tinh. Thứ ba, về Kình gặp Hỏa: một câu cho là quyền uy áp chúng, câu khác cho là hạ cách. Thứ tư, về độ sáng: bảng đời Thanh ghi Miếu ở Thìn, Tuất, Sửu, Mùi, hãm ở Tí, Ngọ, Mão, Dậu; bảng đời Minh, hiện chỉ có bản chép của AI, ghi Miếu ở Thìn, Tuất, Sửu, Mùi, Vượng ở Tí, Thân, Dậu, Hợi, hãm ở Mão, Tị, Ngọ. Như vậy theo bảng đời Minh thì Tí và Dậu không phải đất hãm, trong khi các đoạn về cung hãm ở trên theo cách ghi đời Thanh. Các điểm này chưa được phân xử."
       },
       "citationsUsed": [
         "W2:453-453",
@@ -379,7 +386,13 @@
         "IZ3:468-468",
         "W1_E:127-127",
         "IZ3:469-469",
-        "W1_E:128-128"
+        "W1_E:128-128",
+        "W1_C:48-48",
+        "WS1X:48-48",
+        "IZ3:252-252",
+        "IZ3:467-467",
+        "IZ3:472-472",
+        "IZ3:476-476"
       ],
       "rationale": [
         {
@@ -413,58 +426,18 @@
         {
           "finding": "Optional: drop time-bound 'hiện'",
           "change": "Dropped 'hiện' in favourable and limitations."
-        }
-      ],
-      "author": {
-        "kind": "ai-agent",
-        "agent": "claude-code",
-        "model": "claude-opus-5-5",
-        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
-      }
-    },
-    {
-      "revisionId": "linh_tinh.r2",
-      "starId": "linh_tinh",
-      "base": {
-        "recordId": "supporting-stars-v1.linh_tinh",
-        "contentDigest": "2a2a5349ec815438c06fca5110de8d353cca5d092180ae04911c3e8ec61befdd",
-        "sourceRevision": "702699a99cc5c40765109e9e9ab83c8ea0fada7321f95299a1a34db430ec6627",
-        "editorialVersion": "supporting-stars-v1.editorial.2+linh_tinh.r1"
-      },
-      "editorialVersion": "supporting-stars-v1.editorial.2+linh_tinh.r1+linh_tinh.r2",
-      "motivatedBy": {
-        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/linh_tinh-2a2a5349ec81.json",
-        "reviewedDigest": "2a2a5349ec815438c06fca5110de8d353cca5d092180ae04911c3e8ec61befdd",
-        "decision": "approved"
-      },
-      "patch": {
-        "limitationsVi": [
-          "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về yểu chiết hay thương tích là quan niệm của sách cổ, không phải tiên đoán.",
-          "Phần hỏi đáp riêng về Linh Tinh trong một bản chép chưa được dùng ở đây.",
-          "Bảng độ sáng đời Minh là bản duy nhất của loại này và chỉ có bản chép của AI.",
-          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: lời chú rằng khi Kình gặp Hỏa, Linh thì nữ mệnh ở Miếu, Vượng còn tạm được, ở đất hãm thì hạ tiện, nghèo khó, yểu chiết; và câu trong mục chính rằng nữ mệnh tính cương, trái lục thân, hại chồng khắc con, gặp cát tinh mới được đủ đầy. Các bài phú riêng cho nam mệnh, nữ mệnh và cho hạn cũng không được trình bày ở đây.",
-          "Sách cổ còn chép thêm mấy câu riêng về hạn và lưu niên có Linh Tinh đi cùng sao khác (Cự Môn, Hỏa Tinh gặp ác hạn; Kình Dương, Linh Tinh thủ Mệnh gặp lưu niên Bạch Hổ; Kình, Đà ở lưu niên gặp Linh Tinh), cùng các câu luận Linh Tinh ở từng cung, trong đó có lời về anh em và về hình khắc người thân. Các câu ấy có trong sách nhưng không được trình bày ở đây."
-        ]
-      },
-      "citationsUsed": [
-        "IZ3:440-440",
-        "IZ3:474-474",
-        "IZ3:477-477",
-        "W2:574-574",
-        "W2:597-597",
-        "W2:630-630",
-        "W2:660-660",
-        "W2:710-710",
-        "W2:735-735",
-        "W2:763-763",
-        "W2:787-787",
-        "W2:814-814",
-        "W2:844-844"
-      ],
-      "rationale": [
+        },
         {
-          "finding": "AUDIT: limitations do not name the standalone 限/流年 verses IZ3:440, IZ3:474, IZ3:477 nor the per-palace lines W2:574-844 (e.g. W2:597 陷地刑克, W2:844 刑克孤單).",
-          "change": "Kept all four existing limitation paragraphs unchanged and appended one paragraph stating that these hạn/lưu niên verses (巨火鈴星逢惡限; 羊鈴坐命流年白虎; 羊陀流年鈴) and the per-palace lines (incl. W2:574 兄弟, W2:597/W2:844 刑克) exist in the source and are not presented; no outcome of any verse is rendered, no certainty wording."
+          "finding": "favourableVi: Ming/Qing one-character variant shown only in Han",
+          "change": "Described in Vietnamese: at that point the Ming copy reads phương (mới) and the Qing copy reads vạn; the condition (only with cát tinh) and attribution kept"
+        },
+        {
+          "finding": "conditionsVi: Han gloss for người Thìn, Tuất tốt nhất and the missing character in the Ming copy; gloss for không có kết cục tốt",
+          "change": "Kept the Vietnamese reading; the missing character described as chữ nhân (người); gloss removed, reading already present"
+        },
+        {
+          "finding": "unfavourable/disputes/limitations: glosses for hình khắc rất nặng, phù tinh, trợ tinh, and the female-chart adverse lines",
+          "change": "Deleted glosses; Vietnamese renderings unchanged in strength"
         }
       ],
       "author": {
@@ -561,11 +534,11 @@
         "decision": "rejected"
       },
       "patch": {
-        "overviewVi": "Bản chép Toàn Thư ghi Phi Liêm (飛廉) thuộc Hỏa, chủ cô (孤). Đây là Phi Liêm trong vòng sao an từ Lộc Tồn; một sao khác cũng phiên âm là Phi Liêm nhưng viết chữ 蜚廉 thì không thuộc nội dung này.",
-        "unfavourableVi": "Nguồn ghi “chủ cô” (主孤): theo thuật ngữ truyền thống, chữ cô (孤) chỉ sự cô độc, lẻ loi. Câu nguồn quá ngắn, không giải thích thêm chữ này, nên ở đây không mở rộng thành góa bụa, mất người thân hay một sự kiện cụ thể.",
+        "overviewVi": "Bản chép Toàn Thư ghi Phi Liêm thuộc Hỏa, chủ cô. Đây là Phi Liêm trong vòng sao an từ Lộc Tồn; một sao khác cũng phiên âm là Phi Liêm nhưng chữ Phi trong tên được viết bằng một chữ Hán khác thì không thuộc nội dung này.",
+        "unfavourableVi": "Nguồn ghi “chủ cô”: theo thuật ngữ truyền thống, chữ cô chỉ sự cô độc, lẻ loi. Câu nguồn quá ngắn, không giải thích thêm chữ này, nên ở đây không mở rộng thành góa bụa, mất người thân hay một sự kiện cụ thể.",
         "conditionsVi": "Câu nguồn không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Đoạn Tân Biên đã dẫn (mục 8.4, Lộc Tồn tinh hệ) chỉ nêu cách an Phi Liêm theo thứ tự trong vòng sao an từ Lộc Tồn; vị trí an sao không được dùng để tạo thêm điều kiện diễn giải.",
         "limitationsVi": [
-          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính (飛廉屬火主孤); chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
+          "Chỉ dựa trên một câu ngắn trong bảng thuộc tính; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy hành hoặc nghĩa từ tên sao hay thứ tự trong vòng sao.",
           "Ở đây chỉ dùng đoạn an sao mục 8.4 của Tân Biên; các phần khác của Tân Biên chưa được đối chiếu cho sao này."
         ]
@@ -588,6 +561,10 @@
         {
           "finding": "gloss \"cô độc\" should not be read as the only sense of 孤; also old sentence put \"chắc chắn\" in the same sentence as \"mất người thân\" (detector risk)",
           "change": "Unfavourable kept at source strength (主孤, Q-phi_liem:106), states the source does not explain the word further, and removes \"chắc chắn\"; still declines to amplify into widowhood/kin loss."
+        },
+        {
+          "finding": "Removed Han glosses (name, \"cô\", table sentence) and the Han spelling of the homophone star.",
+          "change": "Homophone distinction now stated in Vietnamese: the other star writes the first syllable Phi with a different Han character. \"Chủ cô\" and its unfavourable scope kept unchanged."
         }
       ],
       "author": {
@@ -703,45 +680,6 @@
         {
           "finding": "disputes paragraph states that the AI-read copy has not been checked against the original image (source-authentication status written in public text)",
           "change": "Removed that clause; the paragraph still says the second copy was read by AI in one pass and claimed to follow a Ming edition, and that the element stays disputed."
-        }
-      ],
-      "author": {
-        "kind": "ai-agent",
-        "agent": "claude-code",
-        "model": "claude-opus-5-5",
-        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
-      }
-    },
-    {
-      "revisionId": "thien_hinh.r2",
-      "starId": "thien_hinh",
-      "base": {
-        "recordId": "supporting-stars-v1.thien_hinh",
-        "contentDigest": "74bee738afdcdcd2165c37db2d6244821df5d3fd6cb79191108f1474c271c730",
-        "sourceRevision": "906ad0d7679da1b297598915b1d7eecb203b5facb526f47a2ab456638e01035a",
-        "editorialVersion": "supporting-five-canonical.1+thien_hinh.r1"
-      },
-      "editorialVersion": "supporting-five-canonical.1+thien_hinh.r1+thien_hinh.r2",
-      "motivatedBy": {
-        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/thien_hinh-74bee738afdc.json",
-        "reviewedDigest": "74bee738afdcdcd2165c37db2d6244821df5d3fd6cb79191108f1474c271c730",
-        "decision": "approved"
-      },
-      "patch": {
-        "limitationsVi": [
-          "Nội dung chỉ dựa vào một đoạn hỏi–đáp và bài ca về Thiên Hình trong Toàn Thư bản đời Thanh; đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
-          "Chưa giải được nghĩa cụm 三不子兮 ở đầu câu cuối bài ca; không suy ra quy tắc nào, kể cả về con cái, từ cụm này.",
-          "Ghi chép về sách Tân Biên có nói Thiên Hình hành Hỏa, nhưng đoạn gốc chưa được chép lại nên ở đây không ghi hành cho sao.",
-          "Ghi chép về sách Tân Biên còn cho biết mục Thiên Hình ở đó có thêm những câu về việc binh, về bệnh tật và những lời bất lợi khác; đoạn gốc các câu này chưa được chép lại nên chúng không được trình bày ở đây."
-        ]
-      },
-      "citationsUsed": [
-        "T1-OBS:1-7"
-      ],
-      "rationale": [
-        {
-          "finding": "AUDIT: T1-OBS:3 records that Tân Biên §3.31 has additional military, medical and adverse clauses not retained; public text does not disclose they exist uncovered.",
-          "change": "Kept the three existing limitation paragraphs and appended one stating only what T1-OBS:3 says ('Additional military, medical and adverse clauses observed; original subsection not retained'), with no content invented or rendered."
         }
       ],
       "author": {
@@ -965,17 +903,23 @@
         "decision": "rejected"
       },
       "patch": {
-        "favourableVi": "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa. Văn Xương cùng Vũ Khúc thì học rộng, giỏi nhiều việc; lời chú kèm câu này giới hạn ở Thân, Mệnh tại bốn cung tứ mộ (Thìn, Tuất, Sửu, Mùi), Mão, Dậu hoặc Tị, Hợi, và dặn phải xét tam phương (bản đời Thanh ghi rõ Khoa, Quyền, Lộc). Văn Xương, Vũ Khúc ở Thân, Mệnh thì theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, là văn võ kiêm toàn (文武兼備); bản đời Thanh chép chữ khác (文正兼備). Cùng Tả Phù thì chức vị lên tới hàng tam đài.",
+        "favourableVi": "Sách cổ chép Văn Xương chủ khoa cử và là sao đứng đầu các văn tinh. Người có sao này được mô tả mày mắt thanh tú, tướng mạo rất đẹp, khéo léo, học rộng, có nhiều tài. Gặp Thái Dương, Thiên Lương và Lộc Tồn thì giàu sang, chức vị nổi bật, danh tiếng lan xa. Văn Xương cùng Vũ Khúc thì học rộng, giỏi nhiều việc; lời chú kèm câu này giới hạn ở Thân, Mệnh tại bốn cung tứ mộ (Thìn, Tuất, Sửu, Mùi), Mão, Dậu hoặc Tị, Hợi, và dặn phải xét tam phương (bản đời Thanh ghi rõ Khoa, Quyền, Lộc). Văn Xương, Vũ Khúc ở Thân, Mệnh thì theo bản đọc đời Minh, chỉ có ở dạng bản chép do AI đọc, là văn võ kiêm toàn; bản đời Thanh ở chỗ chữ “võ” lại chép chữ “chính”. Cùng Tả Phù thì chức vị lên tới hàng tam đài.",
         "limitationsVi": [
           "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; không thể kết luận về học vấn hay khoa danh của ai chỉ từ một sao.",
           "Không có quy tắc an Văn Xương trong các dòng được dẫn; vai trò của sao trong Tứ Hóa không được trình bày ở đây.",
           "Tên Lục cát là thực hành Việt Nam; phần hỏi đáp riêng về sao trong một bản chép chưa được trình bày ở đây.",
-          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Văn Xương nhập Miếu thì bình thường, thêm cát tinh thì giàu sang, ở đất hãm gặp Kình Dương, Hỏa Tinh, Cự Môn, Thiên Cơ, sát tinh, sao Kỵ thì hạ tiện, dâm, làm kỹ nữ, tôi tớ (下賤淫娼使婢). Bản khác ghi phụ nữ có Xương, Khúc thì thông minh, giàu sang nhưng nhiều dâm (只多淫). Bài ca về Văn Xương trong mệnh nữ có câu tốt: Văn Xương ở Thân, Mệnh thì thanh tú, phúc dài, có Tử Vi, Thiên Phủ xung chiếu hay tam hợp chiếu thì giàu sang; lại có câu xấu: Văn Xương gặp Liêm Trinh ở đất hãm cùng Kình Dương, Hỏa Tinh, sao Kỵ thì nếu không làm kỹ nữ thì rốt cuộc yểu thọ, làm vợ lẽ cũng bị chủ coi nhẹ (若不為娼終壽夭，偏房猶得主人輕). Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Sách cổ còn có những câu riêng cho lá số nữ, chỉ áp dụng cho lá số nữ, chưa được đưa vào các phần trên. Một bản chép ghi nữ mệnh có Văn Xương nhập Miếu thì bình thường, thêm cát tinh thì giàu sang, ở đất hãm gặp Kình Dương, Hỏa Tinh, Cự Môn, Thiên Cơ, sát tinh, sao Kỵ thì hạ tiện, dâm, làm kỹ nữ, tôi tớ. Bản khác ghi phụ nữ có Xương, Khúc thì thông minh, giàu sang nhưng nhiều dâm. Bài ca về Văn Xương trong mệnh nữ có câu tốt: Văn Xương ở Thân, Mệnh thì thanh tú, phúc dài, có Tử Vi, Thiên Phủ xung chiếu hay tam hợp chiếu thì giàu sang; lại có câu xấu: Văn Xương gặp Liêm Trinh ở đất hãm cùng Kình Dương, Hỏa Tinh, sao Kỵ thì nếu không làm kỹ nữ thì rốt cuộc yểu thọ, làm vợ lẽ cũng bị chủ coi nhẹ. Đây là lời sách cổ, không phải lời tiên đoán.",
           "Sách cũng có bài ca riêng cho lá số nam và nhiều câu luận về đại hạn, tiểu hạn, lưu niên, gồm cả câu tốt (chí lớn, của nhiều, đỗ đạt khoa danh) lẫn câu rất xấu (yểu chiết, hình thương, quan phi, khẩu thiệt, phá gia tài, lo nạn sông nước); các câu dành riêng cho lá số nam và các câu về hạn này không được trình bày ở đây."
         ],
         "themeLabelsVi": {
           "marks_by_brightness": "Vượng có nốt ruồi kín, hãm có vết ban"
-        }
+        },
+        "unfavourableVi": "Theo sách cổ, Văn Xương ở đất hãm, đơn độc lại gặp sát tinh thì mang bệnh tật, tuy vẫn có thể kéo dài tuổi thọ. Xương, Khúc ở cung hãm bị hung sát phá, gồm Kình, Đà, Không, Kiếp, thì chỉ có hư danh. Xương, Khúc cùng Liêm Trinh ở Tị, Hợi thì chủ gặp hình phạt, không tốt, lại hay khoe khoang. Xương, Khúc cùng Phá Quân ở Dần, Mão mà bị sát tinh và Kình Dương xung phá thì vất vả, bôn ba. Xương, Khúc ở nơi hung địa thì “lâm tuyền lãnh đạm”, tức lạnh lẽo chốn rừng suối; câu này thường được hiểu là sống ẩn dật, không được trọng dụng.",
+        "conditionsVi": [
+          "Các điều kiện sau là nhận định theo bối cảnh của sách cổ; luận đoán thực tế phụ thuộc toàn bộ lá số. Về vị trí: một câu phú cho Thìn, Tị là Vượng địa của Văn Xương, Ngọ là có lợi, Mão, Dậu là không ưa, và sao không lợi cho người sinh thuộc Hỏa; câu phú không nói rõ Hỏa ở đây là gì, cách hiểu thường gặp là mệnh nạp âm Hỏa. Bảng độ sáng đời Thanh và đời Minh như nhau, ghi Miếu ở Tị, Dậu, Sửu, đắc địa ở Thân, Tí, Thìn, hãm ở Dần, Ngọ, Tuất. Xương, Khúc ở Tị, Hợi thì không quý cũng rất giàu. Xương, Khúc ở Sửu, Mùi với người sinh giờ Mão, Dậu thì được gần thiên nhan, nhưng chỉ khi ở Mệnh và có hóa cát. Văn Xương ở đất hãm thì trước khó sau dễ.",
+          "Về sao đi cùng: gặp Kình Dương, Hỏa Tinh, Linh Tinh thì thành người sống bằng nghề, kỹ năng; Xương, Khúc và Tả, Hữu gặp Kình, Đà thì có nốt ruồi lạ. Văn Xương ở Vượng địa thì có nốt ruồi kín, hãm thì có vết ban, vết đốm. Xương, Khúc gặp Lộc Tồn thì đặc biệt tốt.",
+          "Về thế giáp: Xương, Khúc giáp Mệnh là cách rất quý, không quý cũng giàu, ví dụ Mệnh ở Sửu, Xương ở Dần, Khúc ở Tí; nhưng chỉ luận như vậy khi có nhiều cát tinh."
+        ]
       },
       "citationsUsed": [
         "W2:388-388",
@@ -986,7 +930,9 @@
         "IZ3:365-365",
         "IZ3:366-366",
         "WS1X:8-8",
-        "W1_D:157-157"
+        "W1_D:157-157",
+        "W1_D:154-154",
+        "IZ3:349-349"
       ],
       "rationale": [
         {
@@ -1008,6 +954,14 @@
         {
           "finding": "Optional: drop time-bound 'hiện'",
           "change": "Dropped 'hiện' in the 文武兼備 sentence (W1_D:157)."
+        },
+        {
+          "finding": "Removed the two Han variant glosses that carried a variant reading.",
+          "change": "Variant now described in Vietnamese: Ming AI-read copy \"văn võ kiêm toàn\", Qing copy has \"chính\" in place of \"võ\". Attribution unchanged."
+        },
+        {
+          "finding": "Removed Han glosses of \"lâm tuyền lãnh đạm\", \"vết ban\" and the three Han quotations of the female-chart lines.",
+          "change": "Each Vietnamese rendering already states the reading at full strength (hạ tiện, dâm, kỹ nữ, tôi tớ; nhiều dâm; yểu thọ, vợ lẽ bị coi nhẹ); nothing softened."
         }
       ],
       "author": {

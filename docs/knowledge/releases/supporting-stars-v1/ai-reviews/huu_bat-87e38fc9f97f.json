@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "huu_bat",
+  "reviewedDigest": "87e38fc9f97f881e1d629a6f2d1fae1813f9228bfef5ec813b3f5b0fd8925610",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Overview and dispute summarise W2:428 as \"chỉ nói phúc mỏng\"; this follows the source word 僅 and the full clause (斑痕暗痣或傷殘帶疾) is rendered in the unfavourable section, so it is not lost.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "入廟 condition kept for the character description; Thiên Tướng palace grading (IZ3:506) and women-only stem/palace list (IZ3:286) kept exactly, including the 末/未 token described in words.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "下局 (IZQA_AST:6) and the milder W2:428 reading are both shown; scars, moles, crippling and illness kept; men-only 主常庸 and 帶疾 (W2:431) and period 掃盡家資…家破主伶仃 (W2:434) kept at strength.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "W2:431 \"須知帶疾免災兇\" is quoted literally as \"nên biết: mang tật, khỏi tai hung\", which keeps the ambiguity of the source; acceptable.",
+          "locator": "sections[5].paragraphs[3]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Palace-specific Hữu Bật lines (W2:570, 624, 655, 681, 705, 730, 758, 808, 839) are not mentioned; Phu Thê (W2:595) appears as a dispute. Acceptable for a general record.",
+          "locator": "sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights/review/witness-verification statements; no CJK characters.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Checked each paragraph of the revised huu_bat text against W2:428, IZQA_AST:6 and 8-11, IZ3:498-506, 539 and 286, W1_E:167-179, IZ1F:7, W1_D:24, W2:83/85, W1_K:141-143, men and period verses W2:429-434 and W2:595. The Thủy (Qing block, Q&A song) vs Thổ (Ming joint table) element dispute, the Bắc đẩu table dispute, the 下局 vs phúc mỏng severity dispute, the month variants and the Phu Thê dispute are presented neutrally. Adverse readings (ly tông, hình đạo, two marriages, 鉗髡, illness marks, women-only 少福 palaces, men-only 帶疾, period ruin) are carried at source strength; the Han removal left no dangling sentence. No internal status text. Only LOW observations; approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle huu_bat digest 87e38fc9f97f from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

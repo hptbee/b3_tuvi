@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dai_hao",
+  "reviewedDigest": "27031ad977409fa2b6afb3a1b468f01ee144e7876ae77c873eb1c15eea5bbe72",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:46:45Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Overview correctly reports that the line assigns Hỏa jointly to Đại and Tiểu Hao and then gives \"thoái tổ\" separately for Đại Hao; the Tiểu Hao money clause is not misattributed to Đại Hao.",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Gloss \"suy giảm cơ nghiệp tổ tiên\" is a defensible reading of thoái tổ (losing/receding from ancestral patrimony); some traditions also read it as leaving the ancestral home. The source term is retained, so the narrower gloss is acceptable.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source line states no palace, sex, brightness, co-star or period condition; the text invents none and explicitly declines to derive meaning from the Tân Biên placement rule or ring order.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"nét bất lợi hướng về\" is mildly hedged phrasing, but the reading is clearly labelled unfavourable and the source term is kept; refusal to amplify into poverty or total loss is correct, not softening.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"nêu Đại Hao thuộc Hỏa, cùng Tiểu Hao\" is slightly compressed; it is understandable as \"together with Tiểu Hao\".",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school dispute exists in the cited material; the limitations section acknowledges that only one short source line is cited and that combinations, specific palaces and periods are not covered. The cited lines contain no women-only, men-only or period verse that could have been omitted.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond the cited line, no certain prediction about a person, and no stale or false self-description of release/review state.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Public text contains no CJK character, no rights status, no review/approval/release status and no source-authentication claim or witness-verification statement; attribution to the Toàn Thư transcription and to Tân Biên (placement only) matches the cited witness families.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the current digest 27031ad97740 of dai_hao paragraph by paragraph against the retained cited text: Q-HAO:103 reads that Đại and Tiểu Hao both belong to Hỏa, Tiểu Hao (governs) money/property, Đại Hao thoái tổ; the Tân Biên Lộc Tồn ring lines are used only to state that placement is recorded separately. Checked element, theme and polarity against the line, the absence of invented conditions, the handling of the missing favourable or unfavourable side, Vietnamese rendering of the classical term, absence of CJK characters, absence of rights/review/authentication status and of witness-verification wording, and absence of certain predictions. Every dimension passes; only LOW/INFO observations are recorded.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle dai_hao digest 27031ad97740 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

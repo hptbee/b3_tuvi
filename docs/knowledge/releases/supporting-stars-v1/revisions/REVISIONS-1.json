@@ -23,7 +23,8 @@
         "limitationsVi": [
           "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
-        ]
+        ],
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư ghi Bác Sĩ thuộc Thủy, chủ sự thông minh."
       },
       "citationsUsed": [
         "Q-bac_si:100-100",
@@ -46,6 +47,10 @@
         {
           "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
           "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        },
+        {
+          "finding": "Removed parenthetical Han glosses of the star name and of \"thông minh\".",
+          "change": "Vietnamese sentence already states Thủy and \"chủ sự thông minh\"; reading unchanged."
         }
       ],
       "author": {
@@ -72,13 +77,14 @@
       },
       "patch": {
         "favourableVi": "Câu nguồn này không nêu nghĩa thuận riêng; chưa có căn cứ bổ sung.",
-        "overviewVi": "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh” (病符主病). Câu này không ghi hành của sao.",
+        "overviewVi": "Bản chép Toàn Thư ghi riêng “Bệnh Phù chủ bệnh”. Câu này không ghi hành của sao.",
         "limitationsVi": [
           "Câu nguồn chỉ ghi “chủ bệnh”; không bổ sung loại bệnh, bộ phận cơ thể, mức độ, thời điểm hoặc điều trị.",
           "Câu nguồn không ghi hành của sao, nên không nêu hành cho Bệnh Phù.",
           "Chưa mở rộng sang cung, tổ hợp, vận hạn."
         ],
-        "conditionsVi": "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được ghi riêng; không dùng vị trí để tạo thêm kết luận sức khỏe."
+        "conditionsVi": "Câu bảng không ghi cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an Bệnh Phù trong vòng Lộc Tồn theo Tân Biên được ghi riêng; không dùng vị trí để tạo thêm kết luận sức khỏe.",
+        "unfavourableVi": "Nguồn ghi “chủ bệnh”, giữ ý nghĩa bất lợi về bệnh tật theo quy thuộc truyền thống. Đây là lời quy thuộc Tử Vi truyền thống; không có căn cứ chẩn đoán sức khỏe cá nhân từ câu này."
       },
       "citationsUsed": [
         "LR3-Q-BENH:109-109",
@@ -96,6 +102,10 @@
         {
           "finding": "'Câu bảng được giữ' / 'Chỉ giữ ý nghĩa' use internal 'retained' wording",
           "change": "Changed to 'Câu này' / 'Câu nguồn' in overviewVi, favourableVi and the first limitation; meaning (主病, unfavourable) unchanged."
+        },
+        {
+          "finding": "Removed Han quotation of \"Bệnh Phù chủ bệnh\" and the gloss of \"chủ bệnh\".",
+          "change": "The quoted Vietnamese \"Bệnh Phù chủ bệnh\" / \"chủ bệnh\" already carries the full reading; unfavourable illness attribution kept at the same strength with its traditional frame."
         }
       ],
       "author": {
@@ -229,7 +239,8 @@
         "limitationsVi": [
           "Nguồn được trích chỉ có một câu thuộc tính ngắn; chưa triển khai hạn hoặc tổ hợp với sao khác.",
           "Nghĩa “thoái tổ” giữ nguyên thuật ngữ nguồn; chưa mở rộng thành nghèo đói, mất sạch tài sản hoặc định lượng."
-        ]
+        ],
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư nêu Đại Hao thuộc Hỏa, cùng Tiểu Hao, rồi ghi riêng “Đại Hao thoái tổ”."
       },
       "citationsUsed": [
         "Q-HAO:103-103",
@@ -243,6 +254,10 @@
         {
           "finding": "'Chỉ giữ phạm vi câu thuộc tính được trích' and 'Câu bảng được giữ' use internal authoring wording",
           "change": "Rephrased as a plain source limit (Q-HAO:103 is a single short line 大小耗屬火小耗錢財大耗退祖) and 'Câu bảng này'; polarity of 退祖 unchanged."
+        },
+        {
+          "finding": "Removed Han quotation of \"Đại Hao thoái tổ\".",
+          "change": "Vietnamese quotation \"Đại Hao thoái tổ\" kept verbatim; unfavourable reading unchanged."
         }
       ],
       "author": {
@@ -942,7 +957,8 @@
           "Đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân; nhận định về yểu chiết hay thương tích là quan niệm của sách cổ, không phải tiên đoán.",
           "Phần hỏi đáp riêng về Linh Tinh trong một bản chép chưa được dùng ở đây.",
           "Bảng độ sáng đời Minh là bản duy nhất của loại này và chỉ có bản chép của AI.",
-          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: lời chú rằng khi Kình gặp Hỏa, Linh thì nữ mệnh ở Miếu, Vượng còn tạm được, ở đất hãm thì hạ tiện, nghèo khó, yểu chiết; và câu trong mục chính rằng nữ mệnh tính cương, trái lục thân, hại chồng khắc con, gặp cát tinh mới được đủ đầy. Các bài phú riêng cho nam mệnh, nữ mệnh và cho hạn cũng không được trình bày ở đây."
+          "Các câu chỉ nói về nữ mệnh không được tính vào các nhận định chung ở trên: lời chú rằng khi Kình gặp Hỏa, Linh thì nữ mệnh ở Miếu, Vượng còn tạm được, ở đất hãm thì hạ tiện, nghèo khó, yểu chiết; và câu trong mục chính rằng nữ mệnh tính cương, trái lục thân, hại chồng khắc con, gặp cát tinh mới được đủ đầy. Các bài phú riêng cho nam mệnh, nữ mệnh và cho hạn cũng không được trình bày ở đây.",
+          "Sách cổ còn chép thêm mấy câu riêng về hạn và lưu niên có Linh Tinh đi cùng sao khác (Cự Môn, Hỏa Tinh gặp ác hạn; Kình Dương, Linh Tinh thủ Mệnh gặp lưu niên Bạch Hổ; Kình, Đà ở lưu niên gặp Linh Tinh), cùng các câu luận Linh Tinh ở từng cung, trong đó có lời về anh em và về hình khắc người thân. Các câu ấy có trong sách nhưng không được trình bày ở đây."
         ]
       },
       "citationsUsed": [
@@ -956,7 +972,20 @@
         "W2:486-488",
         "W2:489-491",
         "W2:492-494",
-        "W2:495-497"
+        "W2:495-497",
+        "IZ3:440-440",
+        "IZ3:474-474",
+        "IZ3:477-477",
+        "W2:574-574",
+        "W2:597-597",
+        "W2:630-630",
+        "W2:660-660",
+        "W2:710-710",
+        "W2:735-735",
+        "W2:763-763",
+        "W2:787-787",
+        "W2:814-814",
+        "W2:844-844"
       ],
       "rationale": [
         {
@@ -974,6 +1003,10 @@
         {
           "finding": "Additional defect (OD-INTERP-02): the women-only tail of the core entry W2:485 (女命性剛背六親，傷夫克子，遇吉始能豐足) was omitted without disclosure; the IZ3:490 disclosure also dropped its 廟旺猶可 / 下賤 parts",
           "change": "Limitation paragraph rewritten to state both female-chart clauses at source strength as not applied to the general reading, and to disclose that the male/female/hạn verses (W2:486-497) are not presented."
+        },
+        {
+          "finding": "AUDIT: limitations do not name the standalone 限/流年 verses IZ3:440, IZ3:474, IZ3:477 nor the per-palace lines W2:574-844 (e.g. W2:597 陷地刑克, W2:844 刑克孤單).",
+          "change": "Kept all four existing limitation paragraphs unchanged and appended one paragraph stating that these hạn/lưu niên verses (巨火鈴星逢惡限; 羊鈴坐命流年白虎; 羊陀流年鈴) and the per-palace lines (incl. W2:574 兄弟, W2:597/W2:844 刑克) exist in the source and are not presented; no outcome of any verse is rendered, no certainty wording."
         }
       ],
       "author": {
@@ -1098,7 +1131,8 @@
         "limitationsVi": [
           "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
-        ]
+        ],
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư ghi Lực Sĩ thuộc Hỏa, chủ quyền thế."
       },
       "citationsUsed": [
         "Q-luc_si:101-101",
@@ -1120,6 +1154,10 @@
         {
           "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
           "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        },
+        {
+          "finding": "Removed Han glosses of the star name and of \"quyền thế\".",
+          "change": "Hỏa and \"chủ quyền thế\" stay in Vietnamese; reading unchanged."
         }
       ],
       "author": {
@@ -1201,7 +1239,8 @@
           "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng sang tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy nghĩa từ tên sao hay thứ tự vòng sao."
         ],
-        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo điều kiện diễn giải."
+        "conditionsVi": "Câu bảng không nêu cung, giới tính, độ sáng hoặc sao đi cùng. Quy tắc an sao Tân Biên được ghi riêng, không dùng vị trí để tạo điều kiện diễn giải.",
+        "overviewVi": "Bản chép Toàn Thư ghi Phục Binh thuộc Hỏa, chủ khẩu thiệt."
       },
       "citationsUsed": [
         "Q-phuc_binh:108-108",
@@ -1219,6 +1258,10 @@
         {
           "finding": "'Không lược bỏ nghĩa bất lợi' is an editorial self-statement; 'Chỉ biên soạn câu bảng riêng được giữ' / 'Câu bảng được giữ' are authoring wording",
           "change": "Rephrased as statements about the source (only 主口舌, no wider events); adverse polarity kept at source strength."
+        },
+        {
+          "finding": "Removed Han glosses of the star name and of \"khẩu thiệt\".",
+          "change": "Hỏa and \"chủ khẩu thiệt\" stay in Vietnamese; unfavourable polarity unchanged."
         }
       ],
       "author": {
@@ -1420,7 +1463,8 @@
         "limitationsVi": [
           "Nguồn được trích chỉ có một câu bảng ngắn cho sao này; chưa mở rộng thành tổ hợp, cung cụ thể hoặc vận hạn.",
           "Không suy nghĩa từ tên sao hoặc thứ tự vòng sao."
-        ]
+        ],
+        "overviewVi": "Bảng thuộc tính trong bản chép Toàn Thư ghi Tấu Thư thuộc Kim, chủ phúc lộc."
       },
       "citationsUsed": [
         "Q-tau_thu:105-105",
@@ -1442,6 +1486,10 @@
         {
           "finding": "'Câu bảng được giữ' uses internal 'retained' wording",
           "change": "Changed to 'Câu bảng này' in unfavourableVi; meaning and polarity unchanged."
+        },
+        {
+          "finding": "Removed Han glosses of the star name and of \"phúc lộc\".",
+          "change": "Kim and \"chủ phúc lộc\" stay in Vietnamese; reading unchanged."
         }
       ],
       "author": {
@@ -1518,13 +1566,13 @@
         "decision": "rejected"
       },
       "patch": {
-        "overviewVi": "Bản hỏi–đáp cổ (lời Hy Di tiên sinh, 希夷先生) dùng tên Thiên Diêu (天姚). Quy tắc an Thiên Riêu trong sách Tân Biên (khởi cung Sửu là tháng Giêng, đếm thuận đến tháng sinh) trùng với khẩu quyết an Thiên Diêu (天姚丑宮起正月) bằng chữ Hán. Thiên Y được an cùng cung với Thiên Riêu nhưng là một sao riêng, không mang nghĩa của Thiên Diêu.",
-        "favourableVi": "Theo lời cổ, Thiên Diêu nhập miếu, vượng thì chủ phú quý, nhiều người hầu (多奴); ở cung Hợi thì có học thức. Bài ca nói Thiên Diêu ở Tuất, Mão, Dậu và vào 雙魚 (chưa rõ chỉ cung nào) thì phúc dày, ham rượu và sắc mà không tai không họa suốt đời (無災無禍度春秋); lời này chỉ gắn với các vị trí bài ca nêu, không phải nghĩa chung rằng tửu sắc luôn vô hại. Bài ca cũng nói nếu sao ở đất sinh vượng thì địa vị lên bậc cao nhất (位登極品) mà vẫn phong tao.",
-        "unfavourableVi": "Lời cổ nói Thiên Diêu thủ thân, mệnh thì tâm tính âm độc, đa nghi, hay sợ, 善顏色 (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ (多婢) và chủ dâm. Gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; thêm Hồng Loan càng dâm; thêm Hình và Nhận (刑刃) thì chủ yểu. Bài ca nói Thiên Diêu cùng bại tinh thì được gọi là 人間掃氣囂, cả đời vất vả, không yên chỗ, sống nơi đất khách; người gặp Thiên Diêu thì luyến sắc tham hoa (戀色貪花), tính 帚兇 (chưa giải nghĩa chắc chắn). Đây là lời luận của sách cổ, giữ nguyên mức độ của nguồn, không phải lời đoán chắc chắn về một người cụ thể.",
-        "conditionsVi": "Mỗi lời luận trên gắn với điều kiện nguồn nêu: thủ thân hoặc mệnh; miếu, vượng; cung Hợi; gặp ác tinh; cùng bại tinh; thêm Hồng Loan; thêm Hình, Nhận; và các vị trí trong bài ca. Lời cổ nói khi có Tử Vi hoặc cát tinh thêm vào thì cương nhu tương tế (剛柔相濟) nhưng vẫn chủ phong tao; câu này không xóa các lời bất lợi khác. Câu nói khi vào hạn (臨限) thì không qua mai mối mà thành hôn thuộc phần luận hạn, không trình bày ở đây.",
-        "disputesVi": "Hai cụm 六合重逢 và 雙魚 chưa giải được; không suy ra quan hệ sao, số lượng hay cung nào từ hai cụm này. Câu 六合重逢 đi kèm lời 少年夭折 (thiếu niên yểu chiết); vì chưa rõ điều kiện nên lời này chỉ được ghi lại như trong sách, không dùng để đoán cho ai. Các chữ 善顏色 và 性帚兇 cũng chưa được giải nghĩa chắc chắn.",
+        "overviewVi": "Bản hỏi–đáp cổ (lời Hy Di tiên sinh) dùng tên Thiên Diêu. Quy tắc an Thiên Riêu trong sách Tân Biên (khởi cung Sửu là tháng Giêng, đếm thuận đến tháng sinh) trùng với khẩu quyết an Thiên Diêu trong bản chữ Hán, vốn ghi Thiên Diêu khởi tháng Giêng tại cung Sửu, đếm thuận đến tháng sinh thì dừng. Thiên Y được an cùng cung với Thiên Riêu nhưng là một sao riêng, không mang nghĩa của Thiên Diêu.",
+        "favourableVi": "Theo lời cổ, Thiên Diêu nhập miếu, vượng thì chủ phú quý, nhiều người hầu; ở cung Hợi thì có học thức. Bài ca nói Thiên Diêu ở Tuất, Mão, Dậu và vào “song ngư” (chưa rõ chỉ cung nào) thì phúc dày, ham rượu và sắc mà không tai không họa suốt đời; lời này chỉ gắn với các vị trí bài ca nêu, không phải nghĩa chung rằng tửu sắc luôn vô hại. Bài ca cũng nói nếu sao ở đất sinh vượng thì địa vị lên bậc cao nhất mà vẫn phong tao.",
+        "unfavourableVi": "Lời cổ nói Thiên Diêu thủ thân, mệnh thì tâm tính âm độc, đa nghi, hay sợ, “thiện nhan sắc” (nghĩa chưa giải rõ), phong lưu, nhiều tỳ nữ và chủ dâm. Gặp ác tinh thì phá gia bại sản, vì sắc mà phạm hình; thêm Hồng Loan càng dâm; thêm Hình và Nhận thì chủ yểu. Bài ca nói Thiên Diêu cùng bại tinh thì mang danh xưng đọc là “nhân gian tảo khí hiêu”, cả đời vất vả, không yên chỗ, sống nơi đất khách; người gặp Thiên Diêu thì luyến sắc tham hoa, tính “trửu hung” (chưa giải nghĩa chắc chắn). Đây là lời luận của sách cổ, giữ nguyên mức độ của nguồn, không phải lời đoán chắc chắn về một người cụ thể.",
+        "conditionsVi": "Mỗi lời luận trên gắn với điều kiện nguồn nêu: thủ thân hoặc mệnh; miếu, vượng; cung Hợi; gặp ác tinh; cùng bại tinh; thêm Hồng Loan; thêm Hình, Nhận; và các vị trí trong bài ca. Lời cổ nói khi có Tử Vi hoặc cát tinh thêm vào thì cương nhu tương tế nhưng vẫn chủ phong tao; câu này không xóa các lời bất lợi khác. Câu nói khi vào hạn thì không qua mai mối mà thành hôn thuộc phần luận hạn, không trình bày ở đây.",
+        "disputesVi": "Hai cụm “lục hợp trùng phùng” và “song ngư” chưa giải được; không suy ra quan hệ sao, số lượng hay cung nào từ hai cụm này. Theo sách ghi, câu “lục hợp trùng phùng” đi kèm lời “thiếu niên yểu chiết”; vì chưa rõ điều kiện nên lời này chỉ được ghi lại như trong sách, không dùng để đoán cho ai. Các cụm “thiện nhan sắc” và “tính trửu hung” cũng chưa được giải nghĩa chắc chắn.",
         "limitationsVi": [
-          "Thiên Riêu (tên trong Tân Biên) và Thiên Diêu (天姚) được đối chiếu qua quy tắc an sao theo tháng sinh và tên gọi hiện đại; đây là đối chiếu tên gọi giữa các bản được dùng, chưa phải kết luận chung cho mọi trường phái.",
+          "Thiên Riêu (tên trong Tân Biên) và Thiên Diêu được đối chiếu qua quy tắc an sao theo tháng sinh và tên gọi hiện đại; đây là đối chiếu tên gọi giữa các bản được dùng, chưa phải kết luận chung cho mọi trường phái.",
           "Ngoài quy tắc an sao, chưa có đoạn luận nghĩa đầy đủ của Tân Biên về Thiên Riêu để đối chiếu; phần nghĩa ở đây dựa vào bản hỏi–đáp và bài ca chữ Hán.",
           "Các đoạn nguồn không nêu ngũ hành của Thiên Diêu; không lấy nghĩa của Thiên Y sang Thiên Diêu.",
           "Đây là biểu tượng truyền thống, giữ nguyên thuật ngữ và điều kiện của nguồn; không dùng để chẩn đoán hay phán xét đạo đức."
@@ -1565,6 +1613,18 @@
         {
           "finding": "Review/release and rights/authentication sentences ('Chưa có registered editorial review...', 'Xác thực nguồn và quyền sử dụng vẫn UNRESOLVED')",
           "change": "Deleted both."
+        },
+        {
+          "finding": "overviewVi: Han glosses of Hy Di tiên sinh and Thiên Diêu, and the placement mnemonic quoted only in Han",
+          "change": "Removed glosses; translated the mnemonic from MONTH-HINH-YAO:2540 so the correspondence with Tân Biên stays explicit"
+        },
+        {
+          "finding": "favourable/unfavourable/conditions: Han glosses already rendered in Vietnamese (nhiều người hầu, không tai không họa, địa vị lên bậc cao nhất, nhiều tỳ nữ, Hình và Nhận, luyến sắc tham hoa, cương nhu tương tế, vào hạn)",
+          "change": "Deleted glosses; Vietnamese renderings unchanged in strength and condition"
+        },
+        {
+          "finding": "Han phrases with no settled translation (song ngư, thiện nhan sắc, nhân gian tảo khí hiêu, trửu hung, lục hợp trùng phùng, thiếu niên yểu chiết)",
+          "change": "Rendered by Sino-Vietnamese reading in quotation marks, keeping the existing unresolved notes; no meaning guessed; the early-death clause keeps a Theo sách ghi frame"
         }
       ],
       "author": {
@@ -1597,8 +1657,9 @@
         "disputesVi": "Bài ca bản đời Thanh nêu Thiên Hình sáng ở Dần, Dậu, Tuất, Mão. Một ghi chép sơ lược về sách Tân Biên (Việt Nam) cho thấy danh sách đất tốt ở đó khác bản Thanh ở Thân và Tuất, nhưng đoạn gốc của Tân Biên chưa được chép lại để đối chiếu. Không chọn bên nào.",
         "limitationsVi": [
           "Nội dung chỉ dựa vào một đoạn hỏi–đáp và bài ca về Thiên Hình trong Toàn Thư bản đời Thanh; đây là tri thức truyền thống tổng quát, không phải luận giải cá nhân.",
-          "Chưa giải được nghĩa cụm 三不子兮 ở đầu câu cuối bài ca; không suy ra quy tắc nào, kể cả về con cái, từ cụm này.",
-          "Ghi chép về sách Tân Biên có nói Thiên Hình hành Hỏa, nhưng đoạn gốc chưa được chép lại nên ở đây không ghi hành cho sao."
+          "Chưa giải được nghĩa cụm bốn chữ ở đầu câu cuối bài ca, đọc theo âm Hán Việt là “tam bất tử hề”; không suy ra quy tắc nào, kể cả về con cái, từ cụm này.",
+          "Ghi chép về sách Tân Biên có nói Thiên Hình hành Hỏa, nhưng đoạn gốc chưa được chép lại nên ở đây không ghi hành cho sao.",
+          "Ghi chép về sách Tân Biên còn cho biết mục Thiên Hình ở đó có thêm những câu về việc binh, về bệnh tật và những lời bất lợi khác; đoạn gốc các câu này chưa được chép lại nên chúng không được trình bày ở đây."
         ],
         "themeLabelsVi": {
           "temple_literary": "Nhập miếu gặp Xương Khúc, cát tinh: hiến kế, quyền võ"
@@ -1632,6 +1693,14 @@
         {
           "finding": "Other: 二限逢之主出家，官事牢獄失財 adverse hạn clause was only alluded to with jargon; 為僧為道是孤身 omitted; 終是難逃有疾人 loosely rendered",
           "change": "conditionsVi now states the hạn clause at source strength and marks it as outside the general scope (line 3); unfavourableVi adds 'làm tăng làm đạo là thân cô độc' and 'rốt cuộc khó tránh là người có tật bệnh' (line 7), attributed and not as diagnosis."
+        },
+        {
+          "finding": "AUDIT: T1-OBS:3 records that Tân Biên §3.31 has additional military, medical and adverse clauses not retained; public text does not disclose they exist uncovered.",
+          "change": "Kept the three existing limitation paragraphs and appended one stating only what T1-OBS:3 says ('Additional military, medical and adverse clauses observed; original subsection not retained'), with no content invented or rendered."
+        },
+        {
+          "finding": "Removed the Han four-character phrase from the limitation.",
+          "change": "Phrase now identified by its Sino-Vietnamese reading \"tam bất tử hề\"; still marked unresolved and no rule is derived from it."
         }
       ],
       "author": {

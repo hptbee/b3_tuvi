@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import { getStarById } from '../../engine/starCatalog.js';
 import {
     STAR_RELEASE_SCHEMA, SUPPORTING_CONTENT_VERSION, SUPPORTING_LIBRARY_ID, CANONICAL_SUPPORTING_STAR_IDS,
-    canonicalJson, contentDigestOf, supportingPublicContentProblems
+    canonicalJson, contentDigestOf, supportingReleaseContentProblems
 } from './supportingStarContent.js';
 import { RELEASE_ARTIFACT_KEYS, RELEASE_POLICY, isPublicProvenance } from './starContent.js';
 
@@ -34,7 +34,7 @@ function verifiedContent(item) {
     if (!exactKeys(item, ['starId', 'publication', 'contentDigest', 'publicContent', 'provenance']) || item.publication !== 'released') return null;
     if (!isPublicProvenance(item.provenance)) return null;
     try {
-        if (supportingPublicContentProblems(item.publicContent).length) return null;
+        if (supportingReleaseContentProblems(item.publicContent).length) return null;
         if (contentDigestOf(item.publicContent) !== item.contentDigest) return null;
         // A structured copy, so later mutation of the parsed artifact cannot change what is served.
         return { ...JSON.parse(canonicalJson(item.publicContent)), provenance: JSON.parse(canonicalJson(item.provenance)) };

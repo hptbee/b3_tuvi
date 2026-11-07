@@ -1,25 +1,52 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {auditSupportingRelease, classifyReadiness} from '../../scripts/release/audit-supporting-release.mjs';
+import {deriveSupportingStarRelease, readSupportingInputs} from '../scripts/buildStarRelease.mjs';
 
 test('live canonical audit includes every record, exact handoff identity and actual independent gate outcomes', () => {
     const matrix = auditSupportingRelease();
+    // Independent expectation from the committed inputs (effective packet, ledger, reports) through the real evaluator;
+    // never a literal release count.
+    const inputs = readSupportingInputs();
+    const {evaluation, artifact} = deriveSupportingStarRelease(inputs);
+    assert.deepEqual(evaluation.fileReasons, []);
+    const packet = JSON.parse(inputs.packet), ledger = JSON.parse(inputs.aiLedger);
     assert.equal(matrix.catalogSupporting, 79);
     assert.equal(matrix.canonical, matrix.records.length);
     assert.equal(new Set(matrix.records.map(r => r.starId)).size, matrix.canonical);
-    assert.deepEqual(matrix.classifications, {REGRESSION_BLOCKED: 1, REVIEW_READY: matrix.canonical - 1});
-    assert.equal(matrix.released, 0);
-    assert.equal(matrix.records.find(r => r.starId === 'thien_thuong').classification, 'REGRESSION_BLOCKED');
+    assert.deepEqual(matrix.records.map(r => r.starId), packet.records.map(r => r.starId));
+    assert.equal(matrix.released, evaluation.eligibleStarIds.length);
+    assert.deepEqual(matrix.records.filter(r => r.release === 'released').map(r => r.starId), evaluation.eligibleStarIds);
     assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), 548);
     for (const r of matrix.records) {
-        for (const key of ['contentDigest', 'sourceRevision']) assert.match(r[key], /^[a-f0-9]{64}$/);
+        const record = packet.records.find(p => p.starId === r.starId);
+        const entry = ledger.entries.find(e => e.starId === r.starId);
+        const result = evaluation.records.find(e => e.starId === r.starId);
+        const current = entry.aiVerification.filter(d => d.reviewedDigest === record.contentDigest);
+        for (const key of ['contentDigest', 'sourceRevision']) { assert.match(r[key], /^[a-f0-9]{64}$/); assert.equal(r[key], record[key], `${r.starId}: ${key}`); }
+        assert.equal(r.editorialVersion, record.editorialVersion, r.starId);
         assert.match(r.handoff.canonicalJsonSha256, /^[a-f0-9]{64}$/);
         assert.ok(r.source.spans.every(c => c.checked));
-        assert.equal(r.review, 'REVIEW_NOT_PERFORMED');
-        assert.equal(r.release, 'withheld');
+        assert.equal(r.source.integrity, true, r.starId);
+        assert.equal(r.regression, 'PASS', r.starId);
+        assert.deepEqual(r.blockers, result.reasons, r.starId);
+        assert.deepEqual(r.currentDecisions, current, r.starId);
+        assert.equal(r.review, current.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED', r.starId);
+        assert.equal(r.release, artifact.stars.find(s => s.starId === r.starId).publication, r.starId);
+        // Released iff the evaluator finds the record eligible; otherwise a validated rejection of the current digest
+        // requires a revision, and anything else (no decision on the current digest) is ready for review.
+        const expected = result.eligible ? 'RELEASED' : current.at(-1)?.decision === 'rejected' ? 'REVISION_REQUIRED' : 'REVIEW_READY';
+        assert.equal(r.classification, expected, r.starId);
+        assert.equal(r.release, result.eligible ? 'released' : 'withheld', r.starId);
+        assert.deepEqual(r.source.authentication, 'UNRESOLVED', r.starId);
+        assert.deepEqual(r.source.rights, 'UNRESOLVED', r.starId);
     }
-    assert.deepEqual(matrix.batches.flat().sort(), matrix.records.filter(r => r.classification === 'REVIEW_READY').map(r => r.starId).sort());
-    assert.ok(matrix.batches.every(b => b.length >= 3 && b.length <= 5));
+    const counts = {};
+    for (const r of matrix.records) counts[r.classification] = (counts[r.classification] ?? 0) + 1;
+    assert.deepEqual(matrix.classifications, Object.fromEntries(Object.keys(counts).sort().map(k => [k, counts[k]])));
+    const ready = matrix.records.filter(r => r.classification === 'REVIEW_READY').map(r => r.starId);
+    assert.deepEqual(matrix.batches, Array.from({length: Math.ceil(ready.length / 5)}, (_, i) => ready.slice(i * 5, i * 5 + 5)));
+    assert.ok(matrix.batches.every(b => b.length >= 1 && b.length <= 5));
     // Tracked handoff metadata must never duplicate private content/source prose or pretend to be a review.
     assert.doesNotMatch(JSON.stringify(matrix), /"publicContent"|"paragraphs"|"reportTemplate"|"provenanceEvidence"/);
 });

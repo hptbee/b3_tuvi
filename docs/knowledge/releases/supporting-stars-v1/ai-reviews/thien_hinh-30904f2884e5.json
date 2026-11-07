@@ -1,0 +1,98 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_hinh",
+  "reviewedDigest": "30904f2884e5e779b264f886a68eaafc487a79fd0c55176d8b5f270aa62fbb57",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:32Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The favourable paragraph prefaces the poem clause on Xương/Khúc with \"Sách ghi\", merging the prose (line 3, nhập miếu thì cát) and the poem (line 5); content is faithful, attribution slightly blended.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Line 7 \"Thiên Khốc nhị tinh giai đồng đáo\" is rendered as \"Thiên Khốc cùng đến\", dropping \"hai sao\"; a defensible reading (Hình with Khốc), and the tật bệnh consequence is kept at strength.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The conditions paragraph says \"lời cát gắn với nhập miếu và có Xương, Khúc, cát tinh\", while line 3 gives nhập miếu thì cát without Xương/Khúc; the favourable paragraph keeps the two separate, so no condition is lost, but the summary sentence slightly conflates them.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All adverse readings of Q-HINH:3 and :7 are carried at source strength: tất chủ cô hình, không yểu thì bần, cha mẹ anh em không toàn, tăng đạo cô thân, Khốc đến khó tránh tật bệnh. The period verse (nhị hạn: xuất gia, quan sự, lao ngục, thất tài) is stated in full and marked out of scope, and the unretained Tân Biên adverse clauses are acknowledged. Favourable readings (miếu cát, hiến kế, thành đại nghiệp nắm binh) are kept.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "\"giữ Mệnh, Thân thì rất bất lợi\" is a fair summary of the tất chủ cô hình / bất yểu tắc bần wording rather than an amplification.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The Thân/Tuất grade-list difference is attributed to \"một ghi chép sơ lược\" about Tân Biên; the underlying T1-OBS is an AI observation note, and saying so explicitly would be more transparent. \"đoạn gốc ... chưa được chép lại để đối chiếu\" states that the original passage text is not held (a genuine source limitation), not a witness-versus-image verification status.",
+          "locator": "sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The unresolved phrase \"tam bất tử hề\" is acknowledged and not converted into a children rule; its existence is disclosed rather than silently dropped.",
+          "locator": "sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Tật bệnh and yểu wording is framed as classical text, explicitly not a diagnosis or certain prediction; no element is asserted from the unretained Tân Biên note.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No rights/review/release/authentication-status wording; no CJK (Han removed, readings carried in Vietnamese); Hy Di tiên sinh attribution matches line 2."
+        }
+      ]
+    }
+  },
+  "summary": "Checked every sentence against Q-HINH:1-7 (Hy Di prose and poem) and T1-OBS:1-7. Line 3 adverse readings (tăng đạo condition, cô hình, yểu/bần, kin not complete), the nhị hạn period clause (rendered at strength and marked out of scope) and miếu cát are all present; poem lines 5-7 (not necessarily hung, Thiên Hỷ thần epithet distinguished from the star Thiên Hỷ, Xương Khúc hiến kế, Dần/Dậu/Tuất/Mão bright with văn tinh thành đại nghiệp nắm binh, tăng đạo cô thân, Khốc đến tật bệnh) are carried in Vietnamese with no Han residue; the unresolved \"tam bất tử hề\" is disclosed; the Tân Biên Thân/Tuất difference and the unpresented adverse clauses are acknowledged neutrally. No status/rights wording and no certain medical prediction. Only LOW attribution/conflation notes. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_hinh digest 30904f2884e5 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

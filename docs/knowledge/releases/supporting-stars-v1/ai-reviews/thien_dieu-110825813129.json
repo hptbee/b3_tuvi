@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_dieu",
+  "reviewedDigest": "110825813129b582a910961b69a86968ff53ce5f1bd836989a0a1103e469da27",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-07T03:47:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Each reading maps to Q-YAO:1-10: thủ thân mệnh → âm độc, đa nghi khủng, thiện nhan sắc, phong lưu đa tỳ, chủ dâm (L3); miếu vượng → phú quý đa nô, cư Hợi → học thức, hội ác tinh → phá gia bại sản, nhân sắc phạm hình (L4); lục hợp trùng phùng → thiếu niên yểu chiết, lâm hạn → không mai mối mà thành hôn (L5); Tử Vi/cát tinh → cương nhu tương tế, chủ phong tao; gia Hồng Loan dũ dâm; gia Hình Nhận chủ yểu (L6); and the three song stanzas (L8-10). Placement correspondence matches T1-MONTH:17-22 and MONTH-HINH-YAO:2538-2540.",
+          "locator": "Q-YAO:1-10"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The song clause about wine and sex without disaster is explicitly restricted to the song positions (Tuất, Mão, Dậu, \"song ngư\"); the bại tinh, ác tinh, Hồng Loan, Hình/Nhận and Tử Vi conditions are kept and the Tử Vi clause is stated not to cancel adverse readings.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse readings including \"chủ yểu\" with Hình/Nhận, \"thiếu niên yểu chiết\" and \"phá gia bại sản, vì sắc mà phạm hình\" are kept at source strength; the period marriage clause is stated, not silently dropped.",
+          "locator": "sections[2], sections[4]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Several Hán-Việt readings (\"thiếu niên yểu chiết\", \"nhân gian tảo khí hiêu\") are left as transliterations; acceptable as classical terms, with the unclear ones flagged.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unresolved terms (lục hợp trùng phùng, song ngư, thiện nhan sắc, trửu hung), the limited Riêu/Diêu correspondence, the absence of a Tân Biên meaning passage and of an element are all acknowledged; Thiên Y kept distinct.",
+          "locator": "sections[4], sections[5]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview calls the modern iztro documentation of the placement rhyme \"bản chữ Hán\"; this is accurate as a description but does not signal that it is modern documentation rather than a classical witness. No claim of classical authority is made.",
+          "locator": "sections[0].paragraphs[0]; MONTH-HINH-YAO:2538-2540"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the Hy Di question-answer passage and song is correct; no rights, review or authentication status appears in public text; no Han characters present.",
+          "locator": "sections[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every paragraph of the revised Thiên Diêu text against Q-YAO:1-10, T1-MONTH:17-22, MONTH-HINH-YAO:2538-2540 and the modern name lists. All favourable readings (miếu vượng phú quý đa nô, cư Hợi học thức, the song positions with their restriction, sinh vượng vị đăng cực phẩm nhưng phong tao) and all adverse readings (âm độc, đa nghi, chủ dâm, phá gia bại sản, nhân sắc phạm hình, Hồng Loan dũ dâm, Hình Nhận chủ yểu, bại tinh lao khổ tha hương, luyến sắc tham hoa, lục hợp trùng phùng thiếu niên yểu chiết) are present at source strength and with their conditions; the period marriage clause is acknowledged; unresolved terms are flagged rather than guessed; the Riêu/Diêu correspondence is limited to the placement rule and Thiên Y is kept distinct. No Han characters, no internal status wording, no certain prediction. Only LOW/INFO observations. Approved.",
+  "provenanceEvidence": "Claude Code subagent (Agent tool, model=opus) spawned by lead session d06ca57b; reviewed bundle thien_dieu digest 110825813129 from the bundle file only. The harness exposes no API request id to the subagent; none is claimed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

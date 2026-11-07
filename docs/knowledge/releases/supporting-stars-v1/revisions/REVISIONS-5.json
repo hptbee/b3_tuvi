@@ -1,0 +1,134 @@
+{
+  "schema": "b3.star-record-revisions/1",
+  "libraryId": "supporting-stars-v1",
+  "policy": "Fifth per-record editorial revisions of canonical supporting-star records (docs/tuvi/RELEASE_GOVERNANCE_V2.md, Per-record editorial revisions). Wording only, chained to REVISIONS-1.json to REVISIONS-4.json; claims, polarity, gaps and status are never patched; only locators already cited may be used. Append-only: frozen once on main. A revision is content, never a review decision: each revised record has a new contentDigest and stays withheld until reviewed again at that digest.",
+  "revisions": [
+    {
+      "revisionId": "loc_ton.r5",
+      "starId": "loc_ton",
+      "base": {
+        "recordId": "supporting-stars-v1.loc_ton",
+        "contentDigest": "6488af31776facc7c5ff49add39234524a61d18367f9854183e670e67c19a24c",
+        "sourceRevision": "7171d654cbce62a62b0a2edb9a0bcb8cc1d21fe7f06190f8679dcd632e8f888b",
+        "editorialVersion": "supporting-stars-v1.editorial.2+loc_ton.r1+loc_ton.r2+loc_ton.r3+loc_ton.r4"
+      },
+      "editorialVersion": "supporting-stars-v1.editorial.2+loc_ton.r1+loc_ton.r2+loc_ton.r3+loc_ton.r4+loc_ton.r5",
+      "motivatedBy": {
+        "reportPath": "docs/knowledge/releases/supporting-stars-v1/ai-reviews/loc_ton-6488af31776f.json",
+        "reviewedDigest": "6488af31776facc7c5ff49add39234524a61d18367f9854183e670e67c19a24c",
+        "decision": "rejected"
+      },
+      "patch": {
+        "overviewVi": "Lộc Tồn là một cát tinh trong hệ thống Tử Vi. Sách cổ ghi sao này hành Thổ, thuộc Bắc đẩu, và xếp vào hàng sao mang phúc, giải tai ở các cung. Bảng sao trong các bản chép có mục Lộc Tồn nằm trong đoạn kết bằng câu “từ Tử Vi đến Phụ Bật, mười tám sao đều là chính diệu của Nam Bắc đẩu”; câu này không kể tên từng sao, nhưng theo thứ tự bảng thì Lộc Tồn thuộc nhóm ấy, rộng hơn khái niệm mười bốn chính tinh của Việt Nam; các bản được dẫn cũng không dùng tên nhóm nào của Việt Nam, như Lục cát, để gọi sao này. Theo sách cổ, Lộc Tồn chủ quý hiển, thọ và y lộc dồi dào; nhưng khi đơn thủ Mệnh, Thân, khi bị sát tinh xung phá hay ở đất hãm thì phúc giảm hoặc chuyển xấu. Các bản dẫn không ghi hóa khí hay quy tắc an sao cho Lộc Tồn, và không có bảng độ sáng theo từng cung; về độ sáng chỉ có những câu ghi trái nhau, nêu ở phần khác biệt nguồn.",
+        "limitationsVi": [
+          "Đây là tri thức truyền thống tổng quát về một sao, không phải luận giải cá nhân; không thể kết luận về một lá số chỉ từ việc có Lộc Tồn.",
+          "Các dòng chữ Hán được dẫn không có bảng an Lộc Tồn theo Thiên can, nên không thể xác định vị trí sao chỉ từ các dòng này.",
+          "Một số lời chú đời Minh chỉ có bản đọc do AI chép lại. Các bản chép khác chữ ở câu song Lộc: bản đời Thanh ghi song Lộc “trùng phản” nghĩa là trở lại, bản đời Minh ghi song Lộc “trùng phùng” nghĩa là gặp lại, nhưng cả hai đều kết luận giàu sang trọn đời. Lời chú về Mệnh cũng khác một chữ (“mới” so với “cũng”) như đã nêu ở phần điều kiện. Riêng câu Lộc bị xung phá thì bản đời Thanh và bản đời Minh ở cùng một chỗ đều ghi Lộc gặp xung phá thì tốt cũng thành xấu; hai bản chỉ khác cách viết của hai chữ, nghĩa như nhau. Một đoạn khác trong sách đời Minh, có lời chú nêu sao Kỵ xung phá, lại chép câu này là Lộc gặp xung phá thì trong chỗ tốt ẩn điều xấu.",
+          "Tên Thiên Lộc không được ghi là tên gọi khác của Lộc Tồn: chứng cứ duy nhất là lời chú đời Minh do AI chép, và chính các lời chú ấy cũng dùng tên này cho cả Hóa Lộc.",
+          "Sách cổ còn có bài ca riêng cho lá số nữ, chỉ áp dụng cho lá số nữ. Bài ca ghi nữ mệnh gặp Lộc Tồn, có Tử Vi, Thiên Phủ thêm vào thì trăm việc yên, gặp thêm Thiên Đồng, Liêm Trinh hợp lại thì định là bậc phu nhân; nhưng Lộc Tồn vào Mệnh ở cung hãm, gặp Không, Kiếp, Hỏa, Linh thì bài ca cho là tất thành tai họa, nếu không có cát tinh hội về thì “vợ chồng chia lìa, mãi không hòa hợp”. Phần mô tả sao còn ghi nữ mệnh thì trong sạch, thanh tú, có chí khí như nam nhi; lời chú trong phần phú ghi người nữ lấy chồng, kén rể thì vượng tài. Đây là lời sách cổ, không phải lời tiên đoán.",
+          "Ngoài các phần trên, sách cổ còn có bài ca riêng cho lá số nam và các bài ca về hạn. Bài ca cho lá số nam ghi người gặp Lộc Tồn tính cương cường, trăm việc thành, quan viên hội Văn Xương, Văn Khúc thì thăng chức, y lộc làm rạng môn đình; nhưng Lộc Tồn thủ Mệnh chớ gặp xung, Đà La, Hỏa Tinh cùng đến thì phúc không trọn, gặp Thiên Cơ, Không, Kiếp, Kỵ hội lại thì vào cửa không làm tăng, làm đạo sĩ mà được thanh nhàn. Các bài ca về hạn ghi Lộc Tồn chủ hạn là rất tốt: mưu việc đều cát tường, quan lại chuyển chức, thường dân đủ tiền lương, thọ kéo dài, có Khoa, Quyền, Tả, Hữu thì hạn ấy giàu, Lộc Tồn cùng Lộc chủ thì giàu đủ, có cưới gả, thêm con nối dõi, lại có Khoa, Lộc cùng cung thì chủ vinh hoa, hưởng phúc dày; nhưng khi hạn gặp Lộc Tồn giao trì, sợ nhất là Không, Kiếp cùng đến, lại thêm Thái Tuế, ác tinh xung, thì bài ca ghi “hạn đổ, năm ấy vào mộ”. Lời chú đời Minh về Lộc bị xung phá cũng ghi hạn đi đến vị trí Lộc mà hung tinh tụ lại thì cũng là hung. Các câu này chỉ dùng cho lá số nam hoặc khi xét hạn, và là lời sách cổ, không phải lời tiên đoán về tuổi thọ hay hôn nhân của ai.",
+          "Sách đời Thanh còn có các mục luận Lộc Tồn theo từng cung, không được trình bày ở các phần trên; trong đó có cả câu tốt lẫn câu hung nặng, và phần lớn đều kèm điều xấu khi gặp sát tinh. Huynh Đệ: tương sinh thì có anh em, gặp sát tinh thì khắc hại, chuốc oán. Phu Thê: tương sinh thì không khắc, vợ nên ít tuổi, xứng đôi, và nên lấy muộn; thêm Kình, Đà, Hỏa, Linh, Không, Kiếp, gặp Triệt Lộ Không Vong thì cô đơn. Tử Nữ: Lộc Tồn chủ cô, nên có con dòng thứ hoặc một con nuôi; thêm cát tinh thì có một người, thêm Hỏa Tinh và các sát tinh thì cô độc, hình khắc. Tài Bạch: giàu đủ, kho lẫm chất vàng chồng ngọc, thêm cát tinh thì không nhọc mà của tự đến; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp, Hao, Kỵ thì trước không sau có. Tật Ách: theo sách ghi, tuổi nhỏ nhiều tai ách, thêm cát tinh thì ít tai; gặp Kình, Đà, Hỏa, Linh thì tứ chi tất bị thương tàn; thêm Không, Kiếp thì có bệnh kín, bản chép ghi “mai ám tật diên sinh”, trong đó chữ đầu, đọc là “mai”, không rõ nghĩa trong câu. Thiên Di: ra ngoài thì y lộc vừa ý; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì với người phần nhiều không được như ý. Nô Bộc: nhiều người dưới, thêm cát tinh thì họ giúp chủ dựng nhà; gặp Kình, Đà, Hỏa, Linh, Hao, Kỵ thì thiếu sức. Quan Lộc: hội cát tinh thì văn võ đều tốt, tài quan song mỹ, con cháu có tước phẩm, ở các cung đều đẹp. Điền Trạch: ruộng vườn nhiều, tự tạo, hội cát tinh thì kế thừa tổ nghiệp vẻ vang; thêm Kình, Đà, Hỏa, Linh, Không, Kiếp thì ít ruộng nhà. Phúc Đức: suốt đời phúc dày, sống yên tĩnh, thêm cát tinh thì có hỷ có phúc; gặp Kình, Đà, Hỏa, Linh, Không, Kiếp thì thân tâm không yên. Phụ Mẫu: không khắc; thêm Không, Kiếp, Kình, Đà, Hỏa, Linh thì tuổi nhỏ có phá tán của cha, lại có hình thương, giữa chừng không tự lập được gia kế. Các câu về Tài Bạch, Điền Trạch ở phần điều kiện lấy từ đoạn khác; các mục theo cung này cho thấy chính những cung ấy cũng có điều xấu khi gặp sát tinh. Đây là lời sách cổ, không phải lời tiên đoán về anh em, hôn nhân, con cái, sức khỏe hay cha mẹ của ai."
+        ],
+        "themeLabelsVi": {
+          "miser_when_alone": "Đơn thủ Mệnh, Thân thành kẻ keo kiệt"
+        },
+        "favourableVi": "Sách cổ chép Lộc Tồn chủ quý hiển và thọ, đem lại y lộc đầy đủ, vững vàng; đóng ở Mệnh thì chủ giàu và có địa vị, người làm văn thì có tiếng tăm. Về tính cách, sách mô tả người có sao này là người chín chắn, điềm đạm, nhân hậu, ngay thẳng, biết tùy cơ ứng biến, học rộng và đa năng. Sách cũng xem Lộc Tồn là sao ban phúc, giải trừ tai họa ở các cung, và ghi sao chủ dựng nên cơ nghiệp giàu sang.",
+        "conditionsVi": [
+          "Các điều kiện dưới đây là những nhận định theo bối cảnh mà sách cổ nêu; luận đoán thực tế còn tùy toàn bộ lá số.",
+          "Về cung: sách cổ cho Lộc Tồn ở Mệnh, Quan Lộc, Điền Trạch là được phúc; ở Tài Bạch hoặc Điền Trạch thì của cải chồng chất; lời chú tiếp theo về Mệnh có hai cách chép: bản đời Minh ghi ở Mệnh cũng đáng mừng, bản đời Thanh ghi ở Mệnh mới đáng mừng; hai bản chỉ khác nhau một chữ, bản Minh dùng chữ “diệc” nghĩa là “cũng”, bản Thanh dùng chữ “phương” nghĩa là “mới”; cả hai đều ghi có Hóa Lộc, cùng Hóa Khoa, Hóa Quyền thì càng tốt. Một câu phú ghi rằng Lộc Tồn ở vị trí Tý, Ngọ, Thiên Di, Thân, Mệnh gặp sao này thì có lợi lộc; câu này có thể đọc là Lộc Tồn ở Tý, Ngọ tại Thiên Di hoặc gặp ở Thân, Mệnh, cũng có thể đọc là điều kiện Tý, Ngọ áp cho cả câu, và các dòng được dẫn không phân định. Theo một lời chú đời Minh, chỉ có bản chép của AI, Mệnh ở đất Bại, Tuyệt mà có Lộc Tồn hoặc Hóa Lộc phù trợ thì chuyển thành tốt; ngay trước cụm Lộc Tồn, Hóa Lộc trong lời chú này có một chữ không đọc rõ.",
+          "Về sao đi cùng: đồng cung với Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Đồng, Thiên Lương, Thái Dương, Thái Âm hoặc Vũ Khúc thì sách cho là đẹp. Gặp Hóa Lộc thành song Lộc, sách cổ cho là giàu sang trọn đời; các dòng được dẫn không nói rõ có cần đồng cung hay không. Khi Lộc bị xung phá thì điều tốt chuyển thành xấu; lời chú đời Minh nêu đích danh sao Kỵ xung phá khi Lộc ở Thân, Mệnh, Quan Lộc hoặc tam hợp. Trong lời chú về cách Kình Dương, Đà La giáp Hóa Kỵ là bại cục, sách còn ghi: nếu đơn thủ Lộc Tồn mà không có cát tinh nào đồng cung thì cũng có tai ương."
+        ]
+      },
+      "citationsUsed": [
+        "IZ3:513-513",
+        "W1_E:185-185",
+        "W1_C:75-75",
+        "IZ3:512-512",
+        "W1_E:184-184",
+        "IZ3:509-509",
+        "W1_E:181-181",
+        "W2:68-68",
+        "W2:85-85",
+        "W1_K:142-143",
+        "W2:436-436",
+        "W2:437-439",
+        "W2:442-442",
+        "W2:594-594",
+        "W2:759-759",
+        "IZ3:515-515",
+        "W1_E:187-187",
+        "W2:440-442",
+        "W2:443-447",
+        "W2:571-571",
+        "W2:627-627",
+        "W2:656-656",
+        "W2:682-682",
+        "W2:706-706",
+        "W2:731-731",
+        "W2:783-783",
+        "W2:809-809",
+        "W2:840-840"
+      ],
+      "rationale": [
+        {
+          "finding": "limitations: 'bản đời Thanh ghi 吉也成兇 ..., bản đời Minh ghi 吉處藏凶' misattributes; Ming copy of same verse (W1_E L185) reads 吉也成凶, 吉處藏凶 is only in a separate Ming passage (W1_C L75)",
+          "change": "Rewrote: Qing (IZ3 L513 祿逢沖破吉也成兇) and Ming (W1_E L185 祿逢冲破吉也成凶) of the same verse both read 'tốt cũng thành xấu'; a different Ming passage with the Kỵ note (W1_C L75) reads 吉處藏凶."
+        },
+        {
+          "finding": "'重返 so với 重逢 mà nghĩa không đổi' is an editorial judgement",
+          "change": "Attributed 雙祿重返 to the Qing copy (IZ3 L512) and 雙祿重逢 to the Ming copy (W1_E L184) and replaced 'nghĩa không đổi' with the fact that both conclude 終身富貴."
+        },
+        {
+          "finding": "Eighteen 正曜 membership is inferred from table order, not verbatim (W2 L85)",
+          "change": "Overview now quotes the summary line (W2 L85 / W1_K L142-143), says it does not name each star, and that Lộc Tồn (W2 L68) belongs to the group by table order."
+        },
+        {
+          "finding": "Phu Thê drops 並頭; Quan Lộc omits 諸宮為美",
+          "change": "Added 'xứng đôi (並頭)' (W2 L594) and 'ở các cung đều đẹp (諸宮為美)' (W2 L759)."
+        },
+        {
+          "finding": "Women's verse 必為災 rendered 'thì thành tai họa', 必 flattened",
+          "change": "Now 'bài ca cho là tất thành tai họa' within the verse attribution (W2 L442)."
+        },
+        {
+          "finding": "空門僧道得清閑 wording ambiguous",
+          "change": "Now 'vào cửa không (空門) làm tăng, làm đạo sĩ mà được thanh nhàn' with the line quoted (W2 L439)."
+        },
+        {
+          "finding": "Theme label 'Đơn thủ Mệnh thành kẻ keo kiệt' omits Thân (單守命身)",
+          "change": "Label now 'Đơn thủ Mệnh, Thân thành kẻ keo kiệt' (W2 L436)."
+        },
+        {
+          "finding": "Re-check of other variant attributions",
+          "change": "Verified unchanged: 方 (IZ3 L509, Qing) vs 亦 (W1_E L181, Ming); 十二宮中皆入廟 in both IZ3 L508 and W1_E L180; Kỵ-breaker and 限步到於祿位 note are W1_C L75 (Ming); 敗絕地 rescue with unreadable token is W1_C L89-90 (Ming only)."
+        },
+        {
+          "finding": "Han glosses after already-translated Vietnamese (eighteen-star sentence,起家富貴, 為妙, 忌, 終身富貴, female and male verses, hạn verses, all palace-entry glosses) removed.",
+          "change": "The Vietnamese translation already in each sentence carries the full reading and polarity; parentheses deleted cleanly, no wording softened."
+        },
+        {
+          "finding": "Mệnh variant 在命亦可喜 / 在命方可喜 and 方 vs 亦 were shown only in Han.",
+          "change": "Stated in Vietnamese: Minh copy 'cũng đáng mừng' (chữ 'diệc' = cũng), Thanh copy 'mới đáng mừng' (chữ 'phương' = mới); the one-character difference is preserved."
+        },
+        {
+          "finding": "Tý/Ngọ verse was given only in Han with a paraphrase.",
+          "change": "Rewritten as 'Một câu phú ghi rằng ...' with a literal Vietnamese rendering that keeps the ambiguity; both readings retained."
+        },
+        {
+          "finding": "Song Lộc variants 雙祿重返 / 雙祿重逢 and the xung-phá variants (沖/冲, 兇/凶 forms; 吉處藏凶) were shown only in Han.",
+          "change": "Variants named by Hán-Việt reading with meaning ('trùng phản' trở lại vs 'trùng phùng' gặp lại); the first xung-phá pair stated as differing only in the written form of two characters with the same meaning; the third variant translated ('trong chỗ tốt ẩn điều xấu')."
+        },
+        {
+          "finding": "Tật Ách line 玫暗疾延生 with unclear 玫.",
+          "change": "Given as Hán-Việt 'mai ám tật diên sinh', noting the first character 'mai' is unclear in context; illness sentence keeps 'theo sách ghi' frame and 'tất'."
+        }
+      ],
+      "author": {
+        "kind": "ai-agent",
+        "agent": "claude-code",
+        "model": "claude-opus-5-5",
+        "method": "source-grounded second wording revision by a separate author session from the record, its retained cited source lines and the committed review report (or targeted audit finding) that motivated it; claims, themes, polarity and status unchanged; the new digest needs its own fresh independent review"
+      }
+    }
+  ]
+}
