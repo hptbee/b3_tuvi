@@ -19,7 +19,7 @@ conflict was resolved by regeneration against this accepted main.
 | p2TravelCohortPreparation | POSIX 0600 bits and `/dev/null` file-link assumptions are not Windows contracts. | Keep exact 0600 checks on POSIX; assert Windows regular/writable-file semantics without claiming ACL privacy. Use an absolute Windows junction for real reparse-point rejection. |
 | supportingPairProposal | File-symlink privileges are unavailable on ordinary Windows accounts. | Windows junction controls retain redirection and genuine dangling-link rejection; hardlink checks remain. The dangling target is explicitly proven absent before writer rejection. |
 | starRuntimePackaging | Eight actual V3 inputs absent from COPY at the original baseline; two additional #413 batch-2 and two #418 batch-4 inputs absent after reconciliation; existing engineering/planning/research context paths excluded; incomplete static allowlist/context checks. | Exact dependency COPY/context additions, bounded cohort JSON exception and negative sibling controls. Every allowed V3 COPY input is checked, without general supporting private packets. |
-| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases at the original baseline. The latest 43/51 artifact requires renewed image validation after #418. |
+| v3PublicGateway | Synthetic image reconstruction omitted current inputs/pins and assumed Git-less serving equals artifact release count. | Exact current packet reconstruction, existing missing-input withholding, real positive fixture execution. Four declared D-8a releases stay unauthorized without accepted Git ancestry: 31 executable authorizations versus 35 artifact releases at the original baseline. The 43/51 artifact then required renewed image validation after #418; completed checks are recorded below. |
 | unifiedEvidence; unifiedEvidenceV2; unifiedEvidenceV2Regression | Nine existing remaining-Mệnh relation successors were absent from the old census/checkpoint. They were incorrectly attributed to Quan Lộc. | Independent graph traversal and hash-pinned nine-edge source; append a versioned checkpoint, preserve all historical fixtures. |
 
 The nine-edge [census evidence](census.json) and
@@ -188,11 +188,11 @@ releases. No `.git`, `backend/private`, deployment or authorization bypass.
 Final reconciliation includes #420's three additional canonical supporting
 successors, all WITHHELD. That reconciliation had **327 registered test files** (the original 326 plus
 its new completion regression). The exhaustive audit below repairs two further
-existing files omitted from that registry. The next complete
-acceptance run starts from scratch on this accepted main; no interrupted-file
+existing files omitted from that registry. The complete
+acceptance run started from scratch on this accepted main; no interrupted-file
 results are replayed. Image/HTTP results above remain scoped to their explicitly
-identified earlier image. The new supporting registrations will receive a fresh
-image build and metadata/privacy check without modifying their source or policy.
+identified earlier image. The new supporting registrations received the fresh
+image build and metadata/privacy checks recorded below without modifying their source or policy.
 
 
 ## Exhaustive inventory repair and execution scope
