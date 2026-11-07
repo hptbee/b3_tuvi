@@ -72,3 +72,33 @@ Git objects. Earlier released major-star/V3 content is preserved. New supporting
 IDs only produce the existing metadata-only WITHHELD response through the real
 HTTP → strict client → React path. Neither a draft flag nor a source URL exposes
 private text.
+
+## Local verification
+
+Implementation checkpoint: `245039891564bd066f0962dd3e5453a0993609c7`
+(same implementation bytes as the successful pre-commit test tree).
+
+| Executed check | Actual result |
+| --- | --- |
+| Optimized backend `runPool`, four workers, 31 supporting/release/revision files | Exit0; 190 tests pass; `RESULT null`. Full backend suite not run. |
+| `supportingIndividualSuccessors` + `supportingDCompletion`, including real HTTP | Exit0; 12/12, independently rerun. |
+| Strict supporting client + new HTTP→React cohort | Exit0; 149/149. No browser E2E. |
+| Star/V3/contextual builders `--check`; ledger; freeze; research validation; matrix `--check` | Exit0. Ledger/research require the full base `bff78e83cb9da90c0b76bb86b53d9f57a76ad691`; initial short-SHA invocations were rejected and then corrected. |
+| Production/private isolation | Exit0; 7/7. |
+| Frontend lint; documentation links; diff/whitespace | Exit0. |
+
+The original pool correctly failed two historical Tướng Quân absence/404
+assertions. They now distinguish the still-SOURCE_LIMITED older Qing proposal
+from this explicitly registered T1 successor; unknown/annual identities remain
+404 and all registered responses remain metadata-only. The complete affected
+pool was rerun successfully, without weakening source or publication checks.
+
+Source/domain review found no HIGH/MEDIUM fidelity findings. Its LOW dangling
+old-theme references were fixed by preserving their original scope separately,
+not attaching that Qing uncertainty to new T1 themes. Engineering/security
+review independently confirmed unchanged42 records and no unresolved H/M/L.
+These reviews are not eligible registered editorial reviews.
+
+The parent PR documents a full-frontend fixture startup failure and a passing
+isolated rerun of all63 unexecuted cases. No fresh full-frontend/full-backend
+PASS is claimed here. Docker, deployment and hosted CI remain DEFERRED.
