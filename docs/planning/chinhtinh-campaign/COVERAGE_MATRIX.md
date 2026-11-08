@@ -9,16 +9,16 @@ Inputs: `v3-release.v1.json` (74 candidates), `ai-release-ledger.json`, `v3-p2-c
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 62 / 74 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 36 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 12 | in 8 cells (5 with nothing released) |
-| Runtime-authorized units | 62 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
-| Runtime-authorized cells | 36 | derived as above |
+| Artifact RELEASED units | 61 / 74 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 35 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 13 | in 9 cells (6 with nothing released) |
+| Runtime-authorized units | 61 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
+| Runtime-authorized cells | 35 | derived as above |
 | Menh stars with a released reading | 11 / 14 | artifact |
 | Menh stars runtime-authorized | 11 / 14 | derived as above |
 | Cells with a recorded school/source dispute | 27 | ledger snapshot |
 
-> MISMATCH: derived runtime figures (62 units / 36 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
+> MISMATCH: derived runtime figures (61 units / 35 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
 
 `runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.
 
@@ -39,7 +39,7 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | tai_bach | R | R | . | . | R | . | . | . | R | . | R | . | SL | . |
 | tu_tuc | . | . | . | . | . | . | . | . | . | . | c | . | . | . |
 | phu_the | c | . | . | . | . | . | . | . | . | . | . | . | . | R |
-| huynh_de | R | R | . | . | . | . | . | . | . | . | . | . | . | . |
+| huynh_de | W | R | . | . | . | . | . | . | . | . | . | . | . | . |
 
 ## Cells (168)
 
@@ -199,7 +199,7 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | phu_the | thien_luong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | pha_quan | `P2:pha_quan:phu_the:2` | RELEASED | yes | LOCATED (disputed) | 3 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2) | school/source dispute recorded in ledger | Review 2 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2); unadopted owner decisions keep them UNRESOLVED |
-| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | RELEASED | yes | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Released; further units only on new source or decision |
+| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | WITHHELD | n/a (nothing released) | LOCATED (disputed) | 0 | P2:tu_vi:huynh_de:1: withheld, last AI decision rejected@d8ae062a (stale digest); school/source dispute recorded in ledger | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | huynh_de | thien_phu | `P2:thien_phu:huynh_de:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | thai_duong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
