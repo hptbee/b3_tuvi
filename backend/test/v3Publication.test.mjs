@@ -36,11 +36,13 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
  // Thiên Phủ × Tài Bạch :1 carries a recorded rejection (no re-review); every other withheld record has no decision.
  const REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE';
+ // Thiên Phủ × Tật Ách :1 carries a recorded rejection (MEDIUM: 瘋疾 rendering); withheld until a REVISIONS-n successor.
+ const TA_REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6MQ';
  // M3:menh:thien_dong:04a is approved but held by the public rights-wording gate (its sourceDisclosureVi states a rights status).
  const RIGHTS_HELD='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ';
  // The six OD-PP-1 commissioned post-publication rejections withhold their approved digests with AI_REJECTED.
  const PP1_REJECTED=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'].map(tokenOf);
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':r.starId===REJECTED?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
  // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
