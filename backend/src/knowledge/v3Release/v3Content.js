@@ -101,8 +101,10 @@ export const DIEN_TRACH_BATCH3_UNIT_IDS=Object.freeze(['P2:thien_tuong:dien_trac
 export const QUAN_LOC_BATCH3_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:2','P2:pha_quan:quan_loc:4']);
 // Huynh Đệ batch 1 (huynh-de-batch1-cohort): the Tử Vi and Thiên Phủ solo openings with the CO-1 supporting-star arms (J2:568-572).
 export const HUYNH_DE_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:huynh_de:1','P2:thien_phu:huynh_de:1']);
-export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS]);
+// Tật Ách batch 1 (tat-ach-batch1-cohort): five solo openings (J2:665, 671, 675, 676, 677) with the CO-1 supporting-star arms (J2:678-685), palace family (wave 5).
+export const TAT_ACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tat_ach:1','P2:thien_phu:tat_ach:1','P2:thien_tuong:tat_ach:1','P2:that_sat:tat_ach:1','P2:pha_quan:tat_ach:1']);
+export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -156,7 +158,9 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_phu:phu_mau:1':['thien_phu','phu_mau',['tu_vi'],'favourable'],'P2:thien_tuong:phu_mau:1':['thien_tuong','phu_mau',['tu_vi'],'favourable'],
  'P2:thien_tuong:dien_trach:1':['thien_tuong','dien_trach',['tu_vi'],'favourable'],
  'P2:tu_vi:quan_loc:2':['tu_vi','quan_loc',['pha_quan'],'mixed'],'P2:pha_quan:quan_loc:4':['pha_quan','quan_loc',['tu_vi'],'favourable'],
- 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral']});
+ 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],
+ 'P2:tu_vi:tat_ach:1':['tu_vi','tat_ach',[],'favourable'],'P2:thien_phu:tat_ach:1':['thien_phu','tat_ach',[],'favourable'],
+ 'P2:thien_tuong:tat_ach:1':['thien_tuong','tat_ach',[],'mixed'],'P2:that_sat:tat_ach:1':['that_sat','tat_ach',[],'unfavourable'],'P2:pha_quan:tat_ach:1':['pha_quan','tat_ach',[],'unfavourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
