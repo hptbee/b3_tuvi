@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {parseStrictJson} from '../../backend/src/knowledge/stars/starReleaseGates.js';
 import {sha256Hex,canonicalJson,RELEASE_POLICY} from '../../backend/src/knowledge/stars/starContent.js';
-import {V3_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
+import {V3_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS} from '../../backend/src/knowledge/v3Release/v3Content.js';
 import {derivePreparedPalaceCohort} from '../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {loadP2ExecutionCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Corpus.js';
 import {createP2IntegrationFromCorpus} from '../../backend/src/knowledge/semantics/interpretationV3/p2Integration.js';
@@ -41,6 +41,8 @@ const COHORTS=Object.freeze({
  'phu-the-batch1-cohort':{ids:PHU_THE_BATCH1_UNIT_IDS,lines:[578,583,589,590,592,593,594,595,596,597]},
  'phuc-duc-batch2-cohort':{ids:PHUC_DUC_BATCH2_UNIT_IDS,lines:[790,791,797,801,802,805,806,807,808,809,811,812,813,814]},
  'dien-trach-batch1-cohort':{ids:DIEN_TRACH_BATCH1_UNIT_IDS,lines:[772,777,780,781,782,783,784,785,786,787]},
+ 'tu-tuc-batch1-cohort':{ids:TU_TUC_BATCH1_UNIT_IDS,lines:[601,607,609,612,613,616,617,620,621,622,623,624,625,626,627,628]},
+ 'phu-mau-batch1-cohort':{ids:PHU_MAU_BATCH1_UNIT_IDS,lines:[818,819,826,827,831,836,837,838,839,840,841,842,843,844]},
 });
 const config=id=>{if(!Object.hasOwn(COHORTS,id))throw Error('P2_COHORT_UNKNOWN_COHORT');return {...COHORTS[id],dir:'docs/engineering/release-preparation/'+id};};
 const rawRead=(root,p)=>{

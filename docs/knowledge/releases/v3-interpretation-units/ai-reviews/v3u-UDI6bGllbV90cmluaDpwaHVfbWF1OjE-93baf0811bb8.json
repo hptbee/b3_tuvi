@@ -1,0 +1,61 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE",
+  "reviewedDigest": "93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:46:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders 天府同免刑 (J2:826) faithfully as 'miễn hình', avoiding harm to the parents. The quoted tails 加羊陀火鈴空劫，父母不周全 (J2:826), 主傷 (J2:827), 廉貞同早刑 / 加文昌相生無刑 (J2:838), the opening 廉貞難為父母，祖重拜, and the J2:818 significator rule all match the cited lines. Quotations are short."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition is exactly what the source states: Liêm Trinh with Thiên Phủ in the same Phụ Mẫu palace. The text correctly says the source sets no age, sex, brightness or Tứ Hóa condition. The six-malefic exclusion is encoded in the host palace. The Tả Phù conflict is UNRESOLVED. The opposite-palace case goes through convention B3-ADJ-v1-016, and the exclusionVi text discloses it as not shown."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The favourable exception is kept at its source strength. The adverse opening of the entry, the adverse malefic tails and the J2:818 kin-harm notice are disclosed without euphemism. The caution says that the adverse readings are not erased."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "'tổ trùng bái' is glossed as 'có thể phải bái cha mẹ khác'. This is a reasonable interpretive gloss of 祖重拜, but it is slightly freer than the literal wording. It is acceptable."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Several gaps are disclosed neutrally and not netted: the grade-keyed Thiên Phủ clause (J2:827, no accepted brightness table), the Tả Phù early-harm versus Văn Xương no-harm conflict, the opposite-palace convention dependency, and the uncomputed J2:818 significator rule."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The text makes no claim beyond the sources. It frames itself as traditional reading, gives no certain prediction about the parents, and says that the J2:818 notice is not a certain prediction."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The record is attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Phụ Mẫu section, Liêm Trinh entry. Source authentication and rights stay UNRESOLVED and are not claimed. The record paraphrases with only brief quotations."}
+      ]
+    }
+  },
+  "summary": "The record is faithful to J2:826 and the related Phụ Mẫu lines. Its conditions and exclusions match the source and conventions, adverse readings and unresolved disputes are fully disclosed, and it makes no certain prediction. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
