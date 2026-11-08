@@ -69,6 +69,8 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "fe9437c8ac7410f0e21b1828f6137c0e62fda99b12030f2ec869e8efa3e23a30","82033a3df50f759c23ed964ddf5121876c18a214356b2ae7e66a1a03e44c2470",
  // Thiên Di batch 2 (thien-di-batch2-cohort), in THIEN_DI_BATCH2_UNIT_IDS order.
  "8803694276fcd5ba8fddb3e7f76441615c6c6685b46d97a85f60cc32e3db0355","bbb24ce0018392e5ebbce014b27e020fa2fe8daf678182bdc6662cae4cfe4145","55ad79d53514caed6352a6f66e83abee81b8d21f30f89d4d500b90e84d326554","bb9c93f3655ace03b223912f8da63f923118342a80d23f329a7f28e4dab183ea",
+ // Quan Lộc batch 3 (quan-loc-batch3-cohort, palace family), in QUAN_LOC_BATCH3_UNIT_IDS order.
+ "7ee3589b54c8be4344ba8fd39bc972af32b3ede0d39087cb7c79c0900816ab5f","4564f10ace755d1860e6068c06248fffad30dae354486c792046341c51449a0d",
  // Phụ Mẫu batch 2 (phu-mau-batch2-cohort, palace family, OD-H5-SCOPE-01 notice), in PHU_MAU_BATCH2_UNIT_IDS order.
  "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1","6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a","4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,

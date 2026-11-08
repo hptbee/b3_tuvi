@@ -101,6 +101,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE': '111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ': 'fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565',
     'v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ': 'afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da',
+    // Quan Lộc batch 3 (palace family): Tử Vi :2, Phá Quân :4.
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg': '69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1',
+    'v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA': '1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743',
     // Phụ Mẫu batch 2 solo openings (OD-H5-SCOPE-01 section notice).
     'v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE': 'a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8',
     'v3u-UDI6dGhhdF9zYXQ6cGh1X21hdTox': 'e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2',
