@@ -1,0 +1,261 @@
+{
+  "schema": "b3.supporting-thien-khong-private-proposals/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_RUNTIME",
+  "baseline": "d169dc94",
+  "records": [
+    {
+      "proposalId": "SUP-CONTEXT:thien_khong:menh:T1-3.22-3",
+      "starId": "thien_khong",
+      "palaceId": "menh",
+      "cohostStarIds": [
+        "dao_hoa"
+      ],
+      "sourceClause": "- Cung Mệnh có Không, Đào tọa thủ đồng cung: xảo trá, đa mưu, túc trí.",
+      "sourceEvidence": {
+        "source": "T1-KHONG",
+        "startLine": 3,
+        "endLine": 3,
+        "spanLfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-KHONG",
+          "startLine": 1,
+          "endLine": 4,
+          "spanLfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+        },
+        {
+          "source": "T1-DAO-HONG-CONTEXT",
+          "startLine": 1,
+          "endLine": 15,
+          "spanLfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "all",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "dao_hoa"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "spanLfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "spanLfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 3,
+              "endLine": 3,
+              "spanLfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SCOPED_SHORTHAND_MAPPING_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated in this exact clause; neighbouring shared3.36 claims are context for shorthand only and not imported as conditions or exclusions.",
+      "valenceProposal": {
+        "value": "MIXED",
+        "status": "EDITORIAL_REVIEW_REQUIRED",
+        "rationale": "Xảo trá remains adverse; đa mưu/túc trí remain explicit capacities, without inventing benefit."
+      },
+      "editorial": {
+        "titleVi": "Không–Đào tại Mệnh",
+        "interpretationVi": "Theo mục Thiên Không của Tân Biên, khi Thiên Không và Đào Hoa cùng tọa thủ cung Mệnh, nguồn mô tả tính xảo trá đồng thời với sự đa mưu, túc trí. Câu ghép giữ cả nét xảo trá và năng lực mưu trí; không suy ra một kết cục thành công hay phẩm hạnh toàn diện.",
+        "sourceDisclosureVi": "Diễn giải riêng theo mục 3.22 của bản Tử Vi đẩu số tân biên đang lưu; bản làm việc chưa được xác thực với bản in gốc.",
+        "limitationsVi": "Chỉ câu đồng cung tại Mệnh; không suy rộng sang Thân, tam phương, xung chiếu, các cung khác hoặc thời vận. Tên viết tắt chỉ được đề xuất hiểu trong phạm vi câu nguồn; không tạo biệt danh toàn cục."
+      },
+      "editorialDigest": "0e7ec0831803036d499c3ae002d93df173be780010d60857ffdcb6a25ce6f75f",
+      "sourceSpecificMappings": [
+        {
+          "token": "Không",
+          "starId": "thien_khong",
+          "basis": "Own§3.22 heading, source-scoped natal-year identity already retained; never global Không alias or ĐịaKhông substitution."
+        },
+        {
+          "token": "Đào",
+          "starId": "dao_hoa",
+          "basis": "Same-edition§3.36 full paired heading explicitly expands ĐàoHoa/HồngLoan and reuses Đào/Hồng; scoped source reading only."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SCOPED_OPERAND_BINDING_ENGINEERING_REGISTRATION"
+      ],
+      "excludedScopes": [
+        "General individual ĐàoHoa/HồngLoan meaning",
+        "Global aliases",
+        "Hour-based ĐịaKhông",
+        "Empty-palace borrowing",
+        "Any palace other than natalMệnh",
+        "TứHóa/brightness/sex/cohostgrade not stated here",
+        "Other§3.36 shared claims",
+        "Temporal prediction"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "proposalId": "SUP-CONTEXT:thien_khong:menh:T1-3.22-4",
+      "starId": "thien_khong",
+      "palaceId": "menh",
+      "cohostStarIds": [
+        "hong_loan"
+      ],
+      "sourceClause": "- Cung Mệnh, Không, Hồng, tọa chủ đồng cung: thích ẩn dật, tu hành.",
+      "sourceEvidence": {
+        "source": "T1-KHONG",
+        "startLine": 4,
+        "endLine": 4,
+        "spanLfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-KHONG",
+          "startLine": 1,
+          "endLine": 4,
+          "spanLfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c"
+        },
+        {
+          "source": "T1-DAO-HONG-CONTEXT",
+          "startLine": 1,
+          "endLine": 15,
+          "spanLfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "all",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thien_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hong_loan"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 4,
+              "endLine": 4,
+              "spanLfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 4,
+              "endLine": 4,
+              "spanLfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-KHONG",
+              "startLine": 4,
+              "endLine": 4,
+              "spanLfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SCOPED_SHORTHAND_MAPPING_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated in this exact clause; neighbouring shared3.36 claims are context for shorthand only and not imported as conditions or exclusions.",
+      "valenceProposal": {
+        "value": "NEUTRAL",
+        "status": "EDITORIAL_REVIEW_REQUIRED",
+        "rationale": "Retreat/religious inclination is not graded as an overall auspicious or adverse life outcome."
+      },
+      "editorial": {
+        "titleVi": "Không–Hồng tại Mệnh",
+        "interpretationVi": "Theo mục Thiên Không của Tân Biên, khi Thiên Không và Hồng Loan cùng tọa thủ cung Mệnh, nguồn luận khuynh hướng thích ẩn dật, tu hành. Đây là sở thích được câu nguồn nêu, không phải khẳng định người đó chắc chắn xuất gia hay đạt một địa vị tôn giáo.",
+        "sourceDisclosureVi": "Diễn giải riêng theo mục 3.22 của bản Tử Vi đẩu số tân biên đang lưu; bản làm việc chưa được xác thực với bản in gốc.",
+        "limitationsVi": "Chỉ câu đồng cung tại Mệnh; không suy rộng sang Thân, tam phương, xung chiếu, các cung khác hoặc thời vận. Tên viết tắt chỉ được đề xuất hiểu trong phạm vi câu nguồn; không tạo biệt danh toàn cục."
+      },
+      "editorialDigest": "fd42cd9c13072cae141f2f73aca88d51fee14176e7fc8a648ec1477454a901d2",
+      "sourceSpecificMappings": [
+        {
+          "token": "Không",
+          "starId": "thien_khong",
+          "basis": "Own§3.22 heading, source-scoped natal-year identity already retained; never global Không alias or ĐịaKhông substitution."
+        },
+        {
+          "token": "Hồng",
+          "starId": "hong_loan",
+          "basis": "Same-edition§3.36 full paired heading explicitly expands ĐàoHoa/HồngLoan and reuses Đào/Hồng; scoped source reading only."
+        }
+      ],
+      "dependencies": [
+        "GENUINE_ELIGIBLE_EDITORIAL_REVIEW",
+        "SCOPED_OPERAND_BINDING_ENGINEERING_REGISTRATION",
+        "T1_HONG_LOAN_PLACEMENT_SOURCE_AMBIGUITY_OR_EXPLICIT_PROFILE_LIMIT"
+      ],
+      "excludedScopes": [
+        "General individual ĐàoHoa/HồngLoan meaning",
+        "Global aliases",
+        "Hour-based ĐịaKhông",
+        "Empty-palace borrowing",
+        "Any palace other than natalMệnh",
+        "TứHóa/brightness/sex/cohostgrade not stated here",
+        "Other§3.36 shared claims",
+        "Temporal prediction"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}

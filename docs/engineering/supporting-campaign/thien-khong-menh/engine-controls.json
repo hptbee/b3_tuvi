@@ -1,0 +1,273 @@
+{
+  "schema": "b3.supporting-thien-khong-engine-controls/1",
+  "profile": {
+    "engineVersion": "b3-normalized-natal-v1",
+    "schoolId": "vn-tam-hop-default",
+    "calendarConvention": "b3-vietnamese-utc7/v1",
+    "brightnessProfile": null,
+    "tuHoaTable": "RUNTIME_ENGINE",
+    "chuMenhBy": "yearChi"
+  },
+  "limitations": [
+    "ENGINE_CAST_NOT_INDEPENDENT_NATAL_ORACLE",
+    "LITERAL_NAMED_HOST_COHOST_GEOMETRY_NOT_APPLICABILITY",
+    "UNKNOWN_IS_REAL_NATAL_CALENDAR_CLOSURE",
+    "T1_HONG_LOAN_PLACEMENT_AMBIGUITY_UNRESOLVED",
+    "NO_RUNTIME_REGISTRATION_OR_EDITORIAL_APPROVAL"
+  ],
+  "enginePins": {
+    "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+    "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+    "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json": "ea72c43fcc971adb481af207012ab966d725d342f406b2ffc3873add84961a16",
+    "backend/src/knowledge/semantics/interpretationV3/natalCast.js": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c"
+  },
+  "observations": [
+    {
+      "id": "dao-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1986,
+        "month": 3,
+        "day": 10,
+        "hour": 0,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "birthYearBranch": 3,
+        "menhBranch": 4,
+        "menhStarIds": [
+          "thien_co",
+          "cu_mon",
+          "thieu_duong",
+          "dao_hoa",
+          "hoa_quyen",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_khong"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 4,
+          "dia_khong": 12,
+          "dao_hoa": 4,
+          "hong_loan": 2
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": true,
+        "hong_loan": false
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "TRUE",
+        "hong_loan": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "hong-positive-profile-only",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1985,
+        "month": 3,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "birthYearBranch": 2,
+        "menhBranch": 3,
+        "menhStarIds": [
+          "tham_lang",
+          "luc_si",
+          "thieu_duong",
+          "hong_loan",
+          "thien_y",
+          "an_quang",
+          "da_la",
+          "hoa_tinh",
+          "co_than",
+          "thien_dieu",
+          "thien_khong",
+          "kiep_sat"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 3,
+          "dia_khong": 11,
+          "dao_hoa": 7,
+          "hong_loan": 3
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": false,
+        "hong_loan": true
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "FALSE",
+        "hong_loan": "TRUE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "host-without-either-cohost",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1987,
+        "month": 3,
+        "day": 10,
+        "hour": 22,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "birthYearBranch": 4,
+        "menhBranch": 5,
+        "menhStarIds": [
+          "tham_lang",
+          "thanh_long",
+          "thieu_duong",
+          "thien_khong",
+          "thien_la",
+          "luu_ha"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 5,
+          "dia_khong": 1,
+          "dao_hoa": 1,
+          "hong_loan": 1
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": false,
+        "hong_loan": false
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "FALSE",
+        "hong_loan": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "dao-pair-outside-menh",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1986,
+        "month": 3,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "birthYearBranch": 3,
+        "menhBranch": 3,
+        "menhStarIds": [
+          "tham_lang",
+          "thien_y",
+          "dai_hao",
+          "thai_tue",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_dieu",
+          "dau_quan"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 4,
+          "dia_khong": 11,
+          "dao_hoa": 4,
+          "hong_loan": 2
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": false,
+        "hong_loan": false
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "FALSE",
+        "hong_loan": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "dao-female-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1986,
+        "month": 3,
+        "day": 10,
+        "hour": 0,
+        "gender": -1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "birthYearBranch": 3,
+        "menhBranch": 4,
+        "menhStarIds": [
+          "thien_co",
+          "cu_mon",
+          "thanh_long",
+          "thieu_duong",
+          "dao_hoa",
+          "hoa_quyen",
+          "linh_tinh",
+          "thien_khong"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 4,
+          "dia_khong": 12,
+          "dao_hoa": 4,
+          "hong_loan": 2
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": true,
+        "hong_loan": false
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "TRUE",
+        "hong_loan": "FALSE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "uncertain-nominal-hong-positive",
+      "class": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 20,
+        "hour": 22,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "BOUNDARY_UNCERTAIN",
+        "birthYearBranch": 8,
+        "menhBranch": 9,
+        "menhStarIds": [
+          "pha_quan",
+          "thieu_duong",
+          "hong_loan",
+          "phuc_binh",
+          "co_than",
+          "thien_khong",
+          "kiep_sat"
+        ],
+        "namedStarBranches": {
+          "thien_khong": 9,
+          "dia_khong": 1,
+          "dao_hoa": 1,
+          "hong_loan": 9
+        }
+      },
+      "expectedStructuralMatch": {
+        "dao_hoa": false,
+        "hong_loan": true
+      },
+      "expectedSourceConjunction": {
+        "dao_hoa": "NOT_EVALUABLE",
+        "hong_loan": "NOT_EVALUABLE"
+      },
+      "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+    }
+  ]
+}

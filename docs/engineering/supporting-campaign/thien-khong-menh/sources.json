@@ -1,0 +1,77 @@
+{
+  "schema": "b3.supporting-thien-khong-source-evidence/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSAL_NOT_PUBLICATION",
+  "workingPdf": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pages": 277,
+    "edition": "tan-bien-retypeset-277-cover-1956",
+    "attribution": "Vân Đằng Thái Thứ Lang",
+    "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+    "extractor": "pypdf6.10.0 PdfReader.pages[n-1].extract_text(); physicalLF spans, no image authentication"
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "imageVerification": "NOT_PERFORMED",
+  "sources": {
+    "T1-KHONG": {
+      "path": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+      "fileLfSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206",
+      "physicalLines": 5,
+      "terminalLF": true,
+      "retainedLegacyCapture": {
+        "originalPdfPage1Based": 40,
+        "originalPhysicalLines": [
+          14,
+          17
+        ],
+        "retainedNormalization": "Legacy capture strips trailing spaces from each original PDF line and adds one terminalLF; retained bytes are not rewritten.",
+        "completeSpanLfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c",
+        "originalPdfPhysicalSpanLfSha256": "b8e2c869bcc5fbcb8f6841a16281efff8e372bf1a43e7cb6afda9b22478da608"
+      },
+      "recordedRepositoryBytesSha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206"
+    },
+    "T1-DAO-HONG-CONTEXT": {
+      "path": "docs/engineering/supporting-campaign/thien-khong-menh/evidence/t1-section-3.36.txt",
+      "fileLfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199",
+      "physicalLines": 15,
+      "terminalLF": false,
+      "originalPdfPage1Based": 44,
+      "originalPhysicalLines": [
+        5,
+        19
+      ],
+      "capture": "Complete §3.36 through last line before §3.37, raw pypdf6.10.0 physical trailing spaces preserved, no terminalLF.",
+      "recordedRepositoryBytesSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199"
+    },
+    "T1-KHONG-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-thien-khong.txt",
+      "fileLfSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b",
+      "physicalLines": 4,
+      "terminalLF": true,
+      "recordedRepositoryBytesSha256": "3cee2a0d697fb16179e326496ec489efd4a0a6f544fe99fa12a80a80086e242b"
+    },
+    "T1-DAO-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-dao.txt",
+      "fileLfSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f",
+      "physicalLines": 9,
+      "terminalLF": true,
+      "recordedRepositoryBytesSha256": "9d86cb04199be6416a031a414cc3304d08aa223e394c1f145bac1d7769628b0f"
+    },
+    "T1-HONG-PLACEMENT": {
+      "path": "docs/knowledge/research/v3-f01-supporting-placement-audit/evidence/k-t1-hong.txt",
+      "fileLfSha256": "83030c5416c3bd4ff9e4cc642bdb46bdd927897f608a4d9e69c0d6e12c185592",
+      "physicalLines": 6,
+      "terminalLF": true,
+      "recordedRepositoryBytesSha256": "83030c5416c3bd4ff9e4cc642bdb46bdd927897f608a4d9e69c0d6e12c185592"
+    }
+  },
+  "placementProfileEvidence": {
+    "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+    "pointer": "/rows/39",
+    "preservedStatus": "T1_TANBIEN:SOURCE_AMBIGUOUS; MODERN_IZTRO_REPORT:MATCH",
+    "authority": "HISTORICAL_FINITE_SOURCE_COMPARISONS_NOT_NEW_OWNER_DECISION",
+    "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa"
+  },
+  "hashConvention": "Recorded repository-byte hashes describe retained capture bytes; source validation normalizes CRLF toLF in memory and checks fileLfSha256. Physical trailing spaces remain significant. Exact externalPDF replay separately checks originalPDF bytes and spans. Historical files are never rewritten."
+}
