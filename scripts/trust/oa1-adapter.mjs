@@ -42,11 +42,15 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
     };
     const accepted = commit(trustedRef), evaluated = commit(evaluatedRevision);
     if (commit(revision) !== revision) fail('REVISION');
-    const ancestor = (a, b) => SHA_RE.test(a) && SHA_RE.test(b) && git(['merge-base', '--is-ancestor', a, b]).status === 0;
+    // Every Git read below is keyed by full object SHAs (or by the fixed, already-verified `revision`), whose content Git
+    // addresses immutably, so one answer per key within this base is exact: memoising removes repeated `git` spawns for the
+    // same object (each adoption record re-walks the shared pin history) without skipping or relaxing any check.
+    const memo = (fn) => { const cache = new Map(); return (...args) => { const key = JSON.stringify(args); if (!cache.has(key)) cache.set(key, fn(...args)); return cache.get(key); }; };
+    const ancestor = memo((a, b) => SHA_RE.test(a) && SHA_RE.test(b) && git(['merge-base', '--is-ancestor', a, b]).status === 0);
     if (!ancestor(revision, accepted)) fail('NOT_ACCEPTED');
     if (!ancestor(revision, evaluated)) fail('NOT_EVALUATED_ANCESTOR');
 
-    const blobAt = (at, rel) => {
+    const blobAt = memo((at, rel) => {
         try {
             if (!SHA_RE.test(at) || !safeRel(rel)) return null;
             const tree = git(['ls-tree', '-z', '--full-tree', at, '--', rel]);
@@ -59,18 +63,18 @@ export function makeTrustedBase({ repoRoot, revision, trustedRef = 'refs/remotes
             if (blob.status !== 0 || !blob.out.equals(Buffer.from(blob.out.toString('utf8'), 'utf8'))) return null;
             return blob.out.toString('utf8');
         } catch { return null; }
-    };
+    });
     const readText = rel => blobAt(revision, rel);
     const isAncestor = sha => typeof sha === 'string' && ancestor(sha, revision);
     const readTextAt = (sha, rel) => isAncestor(sha) ? blobAt(sha, rel) : null;
-    const touching = rel => {
+    const touching = memo(rel => {
         const result = git(['log', '--full-history', '--format=%H', revision, '--', `:(literal)${rel}`]);
         return result.status === 0 ? result.out.split('\n').filter(Boolean) : null;
-    };
-    const parents = sha => {
+    });
+    const parents = memo(sha => {
         const result = git(['rev-list', '--parents', '-n', '1', sha]);
-        return result.status === 0 ? result.out.trim().split(' ').slice(1) : null;
-    };
+        return result.status === 0 ? Object.freeze(result.out.trim().split(' ').slice(1)) : null;
+    });
     const historyCache = new Map();
     const recordHistoryProblems = (recordPath, recordSha256) => {
         if (!paths.has(recordPath) || !/^[a-f0-9]{64}$/.test(recordSha256)) return ['INVALID_RECORD_IDENTITY'];
