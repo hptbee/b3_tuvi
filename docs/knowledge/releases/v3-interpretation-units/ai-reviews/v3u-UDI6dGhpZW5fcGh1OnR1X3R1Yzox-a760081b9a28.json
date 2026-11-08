@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+  "reviewedDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:46:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:613 天府…武曲同二人 faithfully as 'đồng cung Vũ Khúc thì nhị nhân, tức có hai con'; the separate opening clause 天府五人 is correctly kept apart. Exclusion quotes 加羊陀火鈴空劫止三人 (J2:613) and 絕祀 (J2:609) accurately; Tả Phù 見破殺 (J2:623) and Lộc Tồn 主孤…諸殺 (J2:627) are paraphrased correctly. Only short phrases are quoted."},
+        {"severity": "LOW", "text": "Internal lineage text (exclusionArms rule, notComputable) labels the Tả Phù line as J2:621 and Lộc Tồn as J2:625, whereas the cited spans place them at J2:623 and J2:627. Not public; the line hashes listed cover 621-628 so the evidence is intact, but the internal labels should be corrected."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is exactly Thiên Phủ + Vũ Khúc same palace in Tử Tức (Tý/Ngọ note is correct for this pair); no brightness, sex, stem or Tứ Hóa conditions are invented, and the text states that the source gives none. Six-malefic exclusion follows the source tail; Tả Phù / Lộc Tồn arms are left UNRESOLVED rather than guessed, per Rule C."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Neutral count reading is kept neutral; adverse readings (止三人, 絕祀, 主孤, the J2:601 hình khắc notice) are disclosed rather than omitted or softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is accurate and natural; classical terms (nhị nhân, tuyệt tự, chủ cô, chư sát, hình khắc, xung hình) are kept with glosses."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The opposite-palace convention dependency, the undefined 破殺 / 諸殺 / 殺 / 忌 sets, and the absence of a Thiên Phủ clause in the Vũ Khúc entry are all acknowledged neutrally."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The number of children is framed as the book's traditional wording, with a caution that it is not a guarantee or certain prediction, satisfying Rule G. No scientific or medical claim."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Tức, Thiên Phủ entry is correct. Source authentication and rights remain UNRESOLVED and are not claimed; only short phrases are quoted."}
+      ]
+    }
+  },
+  "summary": "Faithful, correctly conditioned rendering of J2:613 武曲同二人 for Thiên Phủ + Vũ Khúc in Tử Tức, with source-supported malefic exclusions, unresolved supporting-star arms, disclosed adverse companion notice and proper non-certainty caution. One LOW internal line-label inconsistency (J2:621/625 vs 623/627) noted; no blocking findings.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
