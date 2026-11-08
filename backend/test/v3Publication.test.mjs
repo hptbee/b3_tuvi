@@ -117,6 +117,8 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // Nô Bộc batch 1: its pinned cohort file and every cited source.
  const nb1Cohort='docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json';put(nb1Cohort,read(nb1Cohort));
  for(const ref of JSON.parse(read(nb1Cohort)).sources)put(ref.path,read(ref.path));
+const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
+ for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
  const pd1Cohort='docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json';put(pd1Cohort,read(pd1Cohort));
  for(const ref of JSON.parse(read(pd1Cohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.

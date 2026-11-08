@@ -53,7 +53,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Nô Bộc batch 1 (no-boc-batch1-cohort), in NO_BOC_BATCH1_UNIT_IDS order.
  "7a8d73cf2453d3fc10792bad62fe9ab469163154827cc78832a5a73b2bd69023","b6d5b3ecbdd22663aeb46889232c6ba1856daea5484183847b3b54235cb5b076","cd4627653fe73a6e3ad8b3ceb72752eacefdb2fb12afb0f3db418b46512cf8f5","fef93c94b36faa1da949baea964468adc1d520c832957731bdb6492c65b7d684",
  // Phúc Đức batch 1 (phuc-duc-batch1-cohort, palace family), in PHUC_DUC_BATCH1_UNIT_IDS order.
- "93cdd92862cba2a4dabfeb758f3961a5e4c95f484227c5e9a2c838a6206e946e","a297d9272a841b1c42437fdc1ce2346dcf0f7d2d392ce9e227eb42d0a8e26d6f","6e73e81c695fabcfe53e3647083cf4c76f9682fcf7d34382039e29199f37ca94","f2d1e2bf5077d98919035e8a0261a92ff8ffcdd34763586edbd1551a2a3ed21a"]);
+ "93cdd92862cba2a4dabfeb758f3961a5e4c95f484227c5e9a2c838a6206e946e","a297d9272a841b1c42437fdc1ce2346dcf0f7d2d392ce9e227eb42d0a8e26d6f","6e73e81c695fabcfe53e3647083cf4c76f9682fcf7d34382039e29199f37ca94","f2d1e2bf5077d98919035e8a0261a92ff8ffcdd34763586edbd1551a2a3ed21a",
+ // Huynh Đệ batch 1 (huynh-de-batch1-cohort, palace family), in HUYNH_DE_BATCH1_UNIT_IDS order.
+ "fe9437c8ac7410f0e21b1828f6137c0e62fda99b12030f2ec869e8efa3e23a30","82033a3df50f759c23ed964ddf5121876c18a214356b2ae7e66a1a03e44c2470"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

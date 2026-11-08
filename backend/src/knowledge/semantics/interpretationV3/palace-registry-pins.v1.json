@@ -10,7 +10,8 @@
     "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
     "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
-    "docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json": "7b0b8f4c0a3080c2680fb84c54dbbb8953bd900af6c84f63393f85c70c272308"
+    "docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json": "7b0b8f4c0a3080c2680fb84c54dbbb8953bd900af6c84f63393f85c70c272308",
+    "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785"
   },
   "families": [
     {
@@ -31,6 +32,23 @@
         "P2:thien_dong:phuc_duc:1": "0104a53c0678c97be8ea9c5c345d3799169b7d6e4afe1cada6f659fe955a3d4b",
         "P2:thien_dong:phuc_duc:2": "ff7260ca5278fcb66bf4d7e7aa0de0c82118efed5ce7fe9ec16c4fe47e366b66",
         "P2:thai_am:phuc_duc:1": "5ba665a3c3aaf3b34b9706fc37e42ff96d857bc6e9b7c87b150f20d4bbfeeec7"
+      }
+    },
+    {
+      "id": "huynhde1",
+      "palace": "huynh_de",
+      "packetRef": "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json",
+      "stars": [
+        "thien_phu",
+        "tu_vi"
+      ],
+      "packet": "cd3d4cd3208cd64b44539b61e3716e7781c823fc09eb47d5dc8bf8bbdcb56b2d",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:huynh_de:1": "8ccbedba3842c9737139fb4b785b59886fb42e2ea2c0ceb5280fbc9e11a51e7b",
+        "P2:thien_phu:huynh_de:1": "4818a3a98264de5f3297d6ed0252f0b70c3244e4b9604d0b36360d5170cea7f8"
       }
     }
   ]
