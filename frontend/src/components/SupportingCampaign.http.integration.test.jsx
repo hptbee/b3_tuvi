@@ -17,6 +17,9 @@ const artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowled
 const rows=new Map(artifact.stars.map(row=>[row.starId,row]));
 const birth={day:10,month:3,year:1993,hour:12,gender:1,name:'PRIVATE_CAMPAIGN_NAME'};
 const uncertainBirth={...birth,day:20,month:7,year:1967};
+// ENGINE_CAST positive_dien from v3-p2-supporting-giai-than/engine-controls.json.
+// Constructed input and observed placement, not independent source/placement verification.
+const giaiBirth={...birth,day:1,month:1,hour:4};
 const missingContext='Chưa có diễn giải theo sách cổ cho sao này tại cung này.';
 const uncertainContext='Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.';
 let host,url,chart,uncertainChart;
@@ -62,14 +65,18 @@ it('preserves the complete committed supporting publication index through canoni
 });
 
 it.each([
- ['loc_ton','released'],['thien_quan','withheld'],['luu_ha','withheld'],['tam_thai','unregistered']
+ ['loc_ton','released'],['thien_quan','withheld'],['luu_ha','withheld'],['tam_thai','unregistered'],
+ ['giai_than','withheld']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
- const {star,palace}=selected(chart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
+ const activeBirth=starId==='giai_than'?giaiBirth:birth;
+ const activeChart=starId==='giai_than'?await cast(activeBirth):chart;
+ const {star,palace}=selected(activeChart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
+ if(starId==='giai_than'){expect(activeChart.calendar.certainty).toBe('COMPUTED');expect(selection.palaceId).toBe('dien_trach');}
  expect(selection.palaceId).not.toBeNull();
  if(state!=='unregistered')expect(rows.get(starId).publication).toBe(state);else expect(rows.has(starId)).toBe(false);
  const client=createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
- const view=render(<StarQuickView star={star} palace={palace} committedChart={chart} committedBirth={birth} client={client}/>);
+ const view=render(<StarQuickView star={star} palace={palace} committedChart={activeChart} committedBirth={activeBirth} client={client}/>);
  await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3'&&e.request.selection.starId===starId)).toBe(true));
  await waitFor(()=>expect(screen.getByText(missingContext)).toBeVisible());
  const context=screen.getByRole('region',{name:`${star.name} tại cung ${palaceTitle(palace)}`});
@@ -83,6 +90,7 @@ it.each([
   const absent=await fetchHttp(`${url}/api/supporting-stars/${starId}`);expect(absent.status).toBe(404);
   expect(await absent.json()).toEqual({error:'Không tìm thấy sao.',code:'STAR_NOT_FOUND'});
  }else{
+  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
   await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
   if(state==='withheld')expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   else{
@@ -91,6 +99,8 @@ it.each([
   }
   const general=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`);
   expect(general.request).toBeNull();expect(general.response.publication.state).toBe(state);
+  if(state==='withheld')expect(Object.keys(general.response).sort()).toEqual(['schema','starId','displayName','scope','publication'].sort());
+  expect(JSON.stringify(general.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|sourcePath|locator|predicate|privateAst|reviewReport|\p{Script=Han}/u);
  }
  expect(view.container.textContent).not.toMatch(/contentDigest|sourceRevision|reviewerId|sourcePath|locator|\p{Script=Han}/u);
  expect(exchanges.map(e=>{const parsed=new NodeURL(e.url);return parsed.pathname+parsed.search;}).join('\n')).not.toMatch(/PRIVATE_CAMPAIGN_NAME|1993|1967/);
