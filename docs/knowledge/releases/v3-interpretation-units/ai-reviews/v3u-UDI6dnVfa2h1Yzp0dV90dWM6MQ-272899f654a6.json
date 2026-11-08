@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+  "reviewedDigest": "272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:46:13Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders 貪狼晚招二子 (J2-609) as 'muộn mới có hai con', faithful to the clause. The other Vũ Khúc clauses (主一子, 破軍同主刑) are disclosed as separate readings, not merged. Quotations are short."},
+        {"severity": "LOW", "text": "The internal exclusionArms rule and notComputable note cite J2:621 for Tả Phụ 見破殺 and J2:625 for Lộc Tồn 諸殺. In the hashed sourceRefs those texts are at J2-623 (左輔) and J2-627 (祿存). J2-621 is the 七殺 line and J2-625 is the 文昌 line. The cited span range 621-628 still covers both texts, and the public text does not depend on these line numbers. Correct the internal locators."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition is Vũ Khúc plus Tham Lang in the same palace, in Tử Tức (ALL_OF co-host), and the source supports exactly that. The note that the pair occurs only in Sửu or Mùi is correct. The text states that the source names no age, sex, brightness or Tứ Hóa condition, and none is invented."},
+        {"severity": "INFO", "text": "The six-malefic 絕祀 tail is applied at entry level under EX-1, and the opposite-palace variant is left unresolved under B3-ADJ-v1-016. Tả Phụ and Lộc Tồn are encoded as unresolved, because 破殺 and 諸殺 are undefined sets. The alternatives are kept, and the UNRESOLVED handling follows Rule C."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The adverse 絕祀 exclusion is stated plainly as 'tuyệt tự, không có con nối dõi', without euphemism. The Tham Lang entry's 早有刑克 and the J2-601 刑克 warning are disclosed. The NEUTRAL valence for 'late, two children' is reasonable."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "左輔 is written 'Tả Phù' twice in exclusionVi. The standard Vietnamese name is 'Tả Phụ'. This is a minor misspelling of a star name; fix it in the next revision."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The divergent Tham Lang reading for the same pair (武曲同三人，先難後易, J2-616) is shown neutrally and separately, never netted. The undefined 殺/忌 in J2-601 and the undefined 破殺/諸殺 are acknowledged as unresolved."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The child count is framed as the book's traditional expression, not a fact. cautionVi rules out certainty and guarantees. No medical or fertility prediction is made about the reader."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, Vũ Khúc entry in the Tử Tức section, is correct. Source authentication and rights stay UNRESOLVED and are not claimed. Only short quotation is used."}
+      ]
+    }
+  },
+  "summary": "Faithful and correctly conditioned rendering of 貪狼晚招二子 for Vũ Khúc with Tham Lang in Tử Tức. Adverse exclusions, the divergent Tham Lang reading and the undefined sets are disclosed without softening. Two LOW issues: internal line locators for the Tả Phụ and Lộc Tồn arms are off by two, and 'Tả Phù' should be 'Tả Phụ'. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
