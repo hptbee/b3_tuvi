@@ -19,7 +19,22 @@ test('append only Luu Ha, preserving every previous artifact row and ledger deci
  const prior=historical('backend/src/knowledge/stars/supporting-star-release.v1.json'),actual=deriveSupportingStarRelease(inputs).artifact;
  assert.deepEqual(actual.stars.slice(0,51),prior.stars);assert.deepEqual(actual.stars[51],{starId:'luu_ha',publication:'withheld'});
  const ledger=JSON.parse(inputs.aiLedger),old=historical('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json');
- assert.deepEqual(ledger.entries.slice(0,51),old.entries);assert.equal(ledger.entries.length,52);
+
+ // The separately reviewed REVISIONS-7 wording successor intentionally updates
+ // two held identities; historical decisions, source/rights and released peers remain immutable.
+ for(const priorEntry of old.entries){
+  const current=ledger.entries.find(e=>e.starId===priorEntry.starId);assert.ok(current);
+  if(['thien_tai','giai_than'].includes(priorEntry.starId)){
+   const r7=JSON.parse(read('docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-7.json'));
+   const revision=r7.revisions.find(r=>r.starId===priorEntry.starId);
+   assert.ok(revision,priorEntry.starId);assert.equal(current.contentDigest,packet.records.find(r=>r.starId===priorEntry.starId).contentDigest);
+   assert.equal(current.editorialVersion,revision.editorialVersion);assert.equal(priorEntry.contentDigest,revision.base.contentDigest);
+   assert.deepEqual(current.aiVerification,priorEntry.aiVerification);assert.deepEqual(current.rights,priorEntry.rights);
+   assert.deepEqual(current.sourceAuthentication,priorEntry.sourceAuthentication);
+   assert.equal(current.recordId,priorEntry.recordId);assert.equal(current.sourceRevision,packet.records.find(r=>r.starId===priorEntry.starId).sourceRevision);
+  }else assert.deepEqual(current,priorEntry);
+ }
+ assert.equal(ledger.entries.length,52);
  const last=ledger.entries.at(-1);assert.equal(last.starId,'luu_ha');assert.deepEqual(last.aiVerification,[]);assert.deepEqual(last.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(last.rights,{status:'UNRESOLVED'});
  assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(packet,null,2)+'\n');
 });

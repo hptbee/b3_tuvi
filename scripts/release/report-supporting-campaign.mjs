@@ -19,6 +19,7 @@ const COMPLETION = 'docs/engineering/release-preparation/supporting-individual-s
 const HISTORICAL = 'docs/engineering/release-preparation/supporting-backlog/matrix.generated.json';
 const CONTEXT = 'docs/engineering/supporting-campaign/contextual-sources';
 const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.generated.json';
+const HEADINGS = 'docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
 // Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
 export const EVALUATION_AS_OF = '2026-11-07T16:21:19.000Z';
@@ -113,14 +114,16 @@ export function readCampaignInputs(root = ROOT) {
   assert.deepEqual(placementCoverage,JSON.parse(JSON.stringify(buildPlacementCoverage(root))),'Placement evidence index is stale'); // Compare the serialized JSON boundary, which omits undefined fields.
   pin('docs/engineering/supporting-campaign/placement/build.mjs');
   pin('docs/engineering/supporting-campaign/placement/input-pins.json');
-  return {catalog, palaceIds: palaces.map(p => p.palaceId), canonicalIds: [...CANONICAL_SUPPORTING_STAR_IDS],
+  const headingIndex=read(HEADINGS);
+  pin('docs/engineering/supporting-campaign/palace-source-index/build.py');
+  return {headingIndex, catalog, palaceIds: palaces.map(p => p.palaceId), canonicalIds: [...CANONICAL_SUPPORTING_STAR_IDS],
     artifact, records: packet.records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, placementCoverage,
     pins: {effectiveSupportingPacketSha256: sha256(texts.packet), effectiveV3PacketSha256: sha256(v3Inputs.packet),
       files: [...manifest].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([file, hash]) => ({file, sha256: hash}))}};
 }
 
 export function buildSupportingCampaign(input) {
-  const {catalog, palaceIds, canonicalIds, artifact, records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, placementCoverage, pins} = input;
+  const {headingIndex, catalog, palaceIds, canonicalIds, artifact, records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, placementCoverage, pins} = input;
   assert.equal(catalog.length, 79, 'Supporting catalog identity count changed');
   const stars = unique(catalog, 'starId', 'catalog identity');
   assert.equal(palaceIds.length, 12); assert.equal(new Set(palaceIds).size, 12);
@@ -167,12 +170,34 @@ export function buildSupportingCampaign(input) {
   assert.deepEqual([...v3Records.keys()].sort(), [...v3Items.keys()].sort(), 'V3 identity mismatch');
   // PublicContent carries the authoritative subject; tokens and prose are never parsed for star/palace identity.
   const supportingUnits = v3Packet.records.filter(record => stars.has(record.publicContent?.starId));
+  // Discovery and precise clauses are independent dimensions in the existing948 cells.
+  // A group heading never becomes an individual claim or an executable predicate.
+  assert.equal(headingIndex.schema,'b3.supporting-palace-heading-census/1');
+  assert.equal(headingIndex.authority,'SOURCE_DISCOVERY_ONLY_NOT_INTERPRETATION_IDENTITY_APPROVAL_OR_PUBLICATION');
+  assert.equal(headingIndex.scope.sourceConditionsExecutable,false);
+  assert.equal(headingIndex.scope.bodyMentionsSearched,false);
+  assert.equal(headingIndex.source.sourceAuthentication,'UNRESOLVED');assert.equal(headingIndex.source.rights,'UNRESOLVED');
+  const headings=unique(headingIndex.headings,'id','palace heading'),headingCells=new Map();
+  for(const [star,palace,individual,group] of headingIndex.locatedCells){
+    assert.ok(stars.has(star)&&palaceIds.includes(palace),'Heading identity outside catalog');
+    const key=`${star}:${palace}`;assert.ok(!headingCells.has(key),'Duplicate heading cell');
+    assert.ok(individual.length+group.length>0,'Empty located heading cell');
+    for(const [refs,kind] of [[individual,'INDIVIDUAL'],[group,'GROUP']])for(const id of refs){
+      const h=headings.get(id);
+      assert.ok(h&&h.palaceId===palace&&h.exactSupportingIds.includes(star)&&h.kind===kind,'Cross-identity heading scope');
+      assert.equal(id,`T1:${h.pdfPage1Based}:${h.line}:${h.section}`,'Heading coordinate identity');
+      assert.match(h.lfHeadingSha256,/^[a-f0-9]{64}$/u,'Heading source hash');
+    }
+    headingCells.set(key,{file:HEADINGS,status:individual.length?'INDIVIDUAL_HEADING_LOCATED':'GROUP_ONLY',individualHeadingIds:individual,groupHeadingIds:group});
+  }
   const cells = catalog.flatMap(({starId}) => palaceIds.map(palaceId => {
     const located = contextualClaims.filter(claim => claim.starIds.includes(starId) && claim.palaceIds.includes(palaceId));
     const units = supportingUnits.filter(record => record.publicContent.palace === palaceId && record.publicContent.starId === starId);
     return {starId, palaceId, sourceStatus: located.length ? 'LOCATED' : 'UNASSESSED',
-      sourceClaimIds: located.map(claim => claim.id), canonicalUnitIds: units.map(record => record.starId),
-      releasedUnitIds: units.filter(record => v3Items.get(record.starId).publication === 'released').map(record => record.starId),
+      sourceClaimIds: located.map(claim => claim.id),
+      headingDiscovery:headingCells.get(`${starId}:${palaceId}`)??{file:HEADINGS,status:'NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION',individualHeadingIds:[],groupHeadingIds:[]},
+      canonicalUnitIds: units.map(record => record.definition.unitId),
+      releasedUnitIds: units.filter(record => v3Items.get(record.starId).publication === 'released').map(record => record.definition.unitId),
       executionStatus: units.length ? 'REGISTERED_UNVERIFIED' : 'UNREGISTERED'};
   }));
   const released = rows.filter(row => row.general.publication === 'RELEASED').length;
@@ -182,10 +207,12 @@ export function buildSupportingCampaign(input) {
       placement: 'All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate'},
     totals: {identities: catalog.length, canonical: canonical.size, generalReleased: released, generalWithheld: canonical.size - released, unregistered: catalog.length - canonical.size,
       generalRuntimeProjectedReleased: runtime.releasedStarIds().length, contextualPotentialCells: cells.length, contextualSourceLocatedCells: cells.filter(cell => cell.sourceClaimIds.length).length,
+      contextualHeadingDiscovery:{individualCells:cells.filter(c=>c.headingDiscovery.status==='INDIVIDUAL_HEADING_LOCATED').length,groupOnlyCells:cells.filter(c=>c.headingDiscovery.status==='GROUP_ONLY').length,boundedHeadingAbsences:cells.filter(c=>c.headingDiscovery.status==='NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION').length},
       contextualAuthoredPrivateProposals: contextualClaims.filter(claim=>claim.scope==='PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED').length,
       contextualCanonicalUnits: supportingUnits.length, contextualReleasedUnits: cells.reduce((n,cell)=>n+cell.releasedUnitIds.length,0),
       contextualRuntimeAuthorized: 'NOT_EVALUATED', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
     limitations: ['A source-located general-library clause is not an implemented predicate or released contextual reading.',
+      'Heading discovery is bounded to exact accepted names in one edition: group-only sections and heading absence imply neither individual meaning nor global absence.',
       'Physical branch tokens, Thân overlay, source-subject ambiguity, cohost and school dependencies remain distinct from functional-palace applicability.',
       'Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).',
       'No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.',

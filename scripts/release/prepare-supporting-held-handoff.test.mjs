@@ -9,7 +9,7 @@ test('held handoff binds exact current canonical ledger identities without publi
  const result=heldHandoff(audit),ledger=read('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json');
  const artifact=read('backend/src/knowledge/stars/supporting-star-release.v1.json');
  assert.deepEqual(result.records.map(r=>r.starId),HELD_IDS);
- assert.deepEqual(artifact.stars.filter(r=>r.publication==='withheld').map(r=>r.starId).sort(),[...HELD_IDS].sort());
+ assert.deepEqual(artifact.stars.filter(r=>HELD_IDS.includes(r.starId)&&r.publication==='withheld').map(r=>r.starId).sort(),[...HELD_IDS].sort());
  for(const row of result.records){
   const entry=ledger.entries.find(r=>r.starId===row.starId);
   for(const key of ['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],entry[key],row.starId+':'+key);
