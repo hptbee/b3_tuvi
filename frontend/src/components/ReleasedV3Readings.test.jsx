@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import ReleasedV3Readings, { UNDETERMINED_NOTE } from './ReleasedV3Readings';
 import StarQuickView from './StarQuickView';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
+import { normalizeV3PublicInterpretations } from '../tuvi/v3PublicInterpretations';
 import { normalizeChartReadings } from '../tuvi/chartReadings';
 import { PALACE_LABELS } from './structuredAnalysisContract';
 import { item } from '../test/v3PublicFixtures';
@@ -78,6 +79,36 @@ describe('ReleasedV3Readings (contract /2)', () => {
     const panel = screen.getByRole('region', { name: new RegExp(`${starName} tại cung Mệnh.*diễn giải đã phát hành`) });
     expect(within(panel).getByText(real.publicContent.paragraphs[0])).toBeVisible();
     expect(within(panel).queryByText(/Sao nêu trong điều kiện/)).not.toBeInTheDocument();
+  });
+
+  // SYNTHETIC future supporting-star release contract only. This is not a real
+  // Giải Thần release, editorial approval, or source-authorized interpretation.
+  it.each([
+    ['giai_than', 'dien_trach', true],
+    ['giai_than', 'tai_bach', false],
+    ['thien_quan', 'dien_trach', false]
+  ])('keeps synthetic supporting /2 content scoped to selection %s / %s', (starId, palaceId, matches) => {
+    const selection = { starId: 'giai_than', palaceId: 'dien_trach' };
+    const body = { schema: 'b3.v3-public-interpretations/2', availability: 'released', selection,
+      interpretations: [{ ...item(), starId: 'giai_than', palace: 'dien_trach', cohostStarIds: [],
+        paragraphs: ['SYN_GIAI_THAN_FUTURE_CONTRACT_ONLY'] }], undetermined: false };
+    const normalized = normalizeV3PublicInterpretations(body, selection);
+    expect(normalized.status).toBe('available');
+    if (!matches) expect(normalizeV3PublicInterpretations(body, { starId, palaceId }).status).toBe('invalid_response');
+    const resource = normalizeChartReadings({ ...chartBody(false), palaces: Object.keys(PALACE_LABELS).map(id => ({
+      palaceId: id, readings: id === 'dien_trach' ? [body] : []
+    })) });
+    expect(resource.status).toBe('available');
+    render(<StarQuickView
+      star={{ key: `synthetic:${starId}`, starId, name: starId === 'giai_than' ? 'Giải Thần' : 'Thiên Quan', list: 'supporting' }}
+      palace={{ id: 4, cungName: PALACE_LABELS[palaceId], functionLabel: PALACE_LABELS[palaceId], branchName: 'Dần' }}
+      client={client()} releasedChartResource={resource} />);
+    if (matches) expect(screen.getByText('SYN_GIAI_THAN_FUTURE_CONTRACT_ONLY')).toBeVisible();
+    else {
+      expect(screen.queryByText('SYN_GIAI_THAN_FUTURE_CONTRACT_ONLY')).not.toBeInTheDocument();
+      expect(screen.getByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible();
+    }
+    expect(screen.getByRole('button', { name: /Kiến thức chung về sao/ })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('renders nothing, not even the note, without a released item', () => {
