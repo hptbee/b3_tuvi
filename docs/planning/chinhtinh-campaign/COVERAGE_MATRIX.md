@@ -199,7 +199,7 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | phu_the | thien_luong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phu_the | pha_quan | `P2:pha_quan:phu_the:2` | RELEASED | yes | LOCATED (disputed) | 3 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2) | school/source dispute recorded in ledger | Review 2 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2); unadopted owner decisions keep them UNRESOLVED |
-| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | WITHHELD | n/a (nothing released) | LOCATED (disputed) | 0 | P2:tu_vi:huynh_de:1: withheld, last AI decision rejected@d8ae062a (stale digest); school/source dispute recorded in ledger | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | WITHHELD | n/a (nothing released) | LOCATED (disputed) | 0 | P2:tu_vi:huynh_de:1: withheld, last AI decision none; school/source dispute recorded in ledger | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | huynh_de | thien_phu | `P2:thien_phu:huynh_de:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | thai_duong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
