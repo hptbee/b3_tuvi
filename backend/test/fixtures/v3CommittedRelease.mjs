@@ -118,7 +118,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     // Phụ Mẫu batch 2 solo openings (OD-H5-SCOPE-01 section notice).
     'v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE': 'a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8',
     'v3u-UDI6dGhhdF9zYXQ6cGh1X21hdTox': 'e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2',
-    'v3u-UDI6cGhhX3F1YW46cGh1X21hdTox': 'cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f'
+    'v3u-UDI6cGhhX3F1YW46cGh1X21hdTox': 'cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f',
+    // Điền Trạch batch 4 (solo openings): Thiên Cơ :1, Thiên Phủ :1 (Tử Vi :1 and Thiên Lương :1 withheld).
+    'v3u-UDI6dGhpZW5fY286ZGllbl90cmFjaDox': 'f30b62de1bf329a2cab94f76ac27e7e877443bb97e7d6917a851d91329234d34',
+    'v3u-UDI6dGhpZW5fcGh1OmRpZW5fdHJhY2g6MQ': 'b0fcd0e5591ff142b8a1985df08a14ee995c51a5ddc72d208f56af22a479494c'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.

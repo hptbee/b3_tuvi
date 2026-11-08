@@ -78,7 +78,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Phu Thê batch 2 (phu-the-batch2-cohort, palace family), in PHU_THE_BATCH2_UNIT_IDS order.
  "3daa3be3bb25d9b4967459d333612558390a0b9cb482a131bb2e2de48aff3ef7","ad459435443c6996730e95cce3c0e570f94f12a1830ac0881a7d67d01f2889d9","250df4eadf5f42658dee79dfe3a5fbc697dd4beb615fc28610ca526109fb40db",
  // Phụ Mẫu batch 2 (phu-mau-batch2-cohort, palace family, OD-H5-SCOPE-01 notice), in PHU_MAU_BATCH2_UNIT_IDS order.
- "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1","6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a","4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb"]);
+ "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1","6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a","4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb",
+ // Điền Trạch batch 4 (dien-trach-batch4-cohort, palace family), in DIEN_TRACH_BATCH4_UNIT_IDS order.
+ "7cdc3a05958590688738e8de66ce3ea857f1fe60fc35a5258a5d9ec193460b49","f2211d64329ff3ecf3c6cd5d411e282ef1d06d63bb6a04523b4d9338a464f222","522eb2c80260cbf799b6c703ea20a8ccf5207ac8414b252f8fc93433bc6350f4","4ee044c1b01c93ca2becb1265af065625825880ac58cc70eacf0c2258e1c8a5f"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
