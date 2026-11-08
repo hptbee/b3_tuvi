@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:27:09Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders J2:790 clause 破軍同勞心費力不安 as 'lao tâm, tốn sức, không được yên'. That is faithful. The opening clause 紫微福厚享福安樂 is correctly kept separate, as sourceExplanationVi states."},
+        {"severity": "INFO", "text": "The exclusion quotes match the sources. J2:790 tail 加羊陀鈴空劫福薄 has no 火, and J2:805 tail 加羊陀火鈴空劫操心，不得寧靜 has six malefics. The statement that the J2:790 tail sits mid-entry, followed by 天機同享福終身, matches the line."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition requires Tử Vi and Phá Quân together in the Phúc Đức palace. This matches the clause. The Sửu/Mùi note matches the branch ids the engine observed [2,8]. No age, sex, brightness or Tứ Hóa condition is invented, and sourceExplanationVi says this explicitly."},
+        {"severity": "INFO", "text": "The six-malefic exclusion is wider than the J2:790 tail, which omits Hỏa Tinh, because it is the union with the co-host J2:805 tail (EX-1/CO-1, B3-ADJ-v1-016). This conservative choice is disclosed and does not change the reading."},
+        {"severity": "LOW", "text": "exclusionVi says the reading is not shown when the malefics are only in the opposite palace. The primary exclusion tests same-palace presence only; the opposite-palace case exists only through the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative, as an UNRESOLVED formation. The sentence is accurate only if the engine suppresses a reading whose convention alternatives disagree (an UNRESOLVED result). Regression should confirm this behaviour."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading is unfavourable with valence UNFAVOURABLE. 勞心費力不安 is rendered at its full strength and is not softened. The caution does not weaken it."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Vietnamese is natural and accurate. The Hán-Việt terms (lao tâm phí lực bất an, phúc bạc, thao tâm, bất đắc ninh tĩnh) are kept and glossed correctly."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "relationNoticeVi discloses the contrary J2:805 reading 紫微同安樂 neutrally, without netting it. The brightness leaves (R-GRADE, D-1) stay UNRESOLVED and are subsumed by the six-malefic exclusion."},
+        {"severity": "LOW", "text": "relationNoticeVi quotes the contrary source clause in Hán-Việt ('Tử Vi đồng an lạc'). This is source text, not the peer unit's editorial content, so it does not appear to breach the serving rule 'without quoting an unreleased peer'. The parent may wish to confirm that reading of the rule."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no medical, mortality or certain personal prediction. cautionVi frames the statement as a classical reading, not a factual forecast."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phúc Đức, Tử Vi entry is correct. Only short clauses are quoted, in Hán-Việt transliteration, with no Chinese characters. Source authentication and rights stay UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. Unit P2:tu_vi:phuc_duc:1 faithfully renders J2:790 破軍同勞心費力不安 as an unfavourable reading. It keeps the Tử Vi and Phá Quân same-palace condition and a conservative, disclosed six-malefic exclusion. It discloses the contrary Phá Quân entry reading without netting the two, and makes no certain prediction. Two LOW notes: confirm that the opposite-palace suppression claimed in exclusionVi works through UNRESOLVED evaluation of the alternatives, and confirm that quoting the contrary source clause in the relation notice is acceptable.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

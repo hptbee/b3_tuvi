@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE",
+  "reviewedDigest": "70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:27:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Clause 天機同心忙不安 is present verbatim in J2-801 (巨門勞力不安，太陽同有憂有喜，天機同心忙不安，...). Paraphrase 'tâm mang bất an ... trong lòng bận rộn, không được yên' is faithful. The exclusion quotes of J2-801 (生平多憂) and J2-791 (奔走不得寧靜) and the relation quote of J2-791 (巨門同勞力欠安) match the cited lines. Quotations are short; no lengthy copying."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition encodes exactly Cự Môn in Phúc Đức with Thiên Cơ same palace (ALL_OF co-host); Mão/Dậu note matches engine-observed branches 4 and 10. sourceExplanationVi correctly states no age, sex, brightness or Tứ Hóa condition in the source. The opening clause 勞力不安 is correctly kept as a separate unit."},
+        {"severity": "INFO", "text": "Six-malefic exclusion follows the EX-1/CO-1 end-tail conventions (J2:801, J2:791); supporting-star arms (J2:806-814) are subsumed and their brightness leaves left UNRESOLVED (R-GRADE, SCH.BRIGHTNESS) rather than guessed. Opposite-palace malefics are treated conservatively (not shown) and disclosed, consistent with B3-ADJ-v1-016 alternative evaluating to unresolved."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Unfavourable polarity is preserved at source strength; no softening or amplification. The exclusion does not hide a milder reading behind a worse one: with malefics the source tail (生平多憂 / 奔走不得寧靜) is more adverse and is quoted in exclusionVi, so the user is not misled toward a favourable picture."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is accurate and natural; star names and terms (Phúc Đức, sát tinh, đồng cung) kept. 'tâm mang bất an' is a close Sino-Vietnamese rendering of 心忙不安 with a correct gloss."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "relationNoticeVi discloses the parallel Thiên Cơ entry clause (same polarity) and states the two are not merged or netted. The opposite-palace convention gap is disclosed neutrally ('còn tùy quy ước')."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi frames the reading as classical and not a certain prediction; no medical or scientific claim. Scope statement limits the reading to phúc phần/an vui and forbids chart-wide generalisation."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, juan 2, Cự Môn entry in Phúc Đức section is correct per sourceDescriptor and locator J2:801. sourceAuthentication and rights remain UNRESOLVED and are not claimed; the server adds the unverified-source disclosure."}
+      ]
+    }
+  },
+  "summary": "Independent review finds the Cự Môn + Thiên Cơ Phúc Đức unit (天機同心忙不安, J2:801) faithful to the cited source, with exact co-host condition, preserved unfavourable polarity, conservative and disclosed malefic exclusions, visible relation to the parallel Thiên Cơ clause, and correct attribution. No HIGH, MEDIUM or LOW findings. Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
