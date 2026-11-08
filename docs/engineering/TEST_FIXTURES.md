@@ -580,3 +580,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `supportingCampaignPlacement.test.mjs`: source-comparative complete natal Thái Tuế ring with 48 controlled lunar inputs/576 positions; raw/LF pin and path mutation controls. The 79-row map retains finite historical/profile evidence, not global verification.
 
 - supportingContextP2.test.mjs: source-bound Giai Than compiler and calendar controls; literal source-host expectations on real casts, synthetic missing data, source/link mutations and eleven valid baseline encodings plus three preserved migration refusals. No editorial or independent placement approval.
+
+- supportingContextV3Registration.test.mjs: ENGINE_CAST positive/negative/uncertain source-host controls, canonical WITHHELD public HTTP/privacy and explicitly in-memory synthetic future-release tests; never authentic editorial approval.
