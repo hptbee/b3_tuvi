@@ -24,6 +24,33 @@ export const RECORDED_V3_CORRECTIONS=Object.freeze({
   unrecordedReviewReportSha256:'30a2be6345eca107791fa3785419f3b2c1e78552fa1e47b1ca8ab85a98e2d007',
   statement:'The unrecorded Sprint AB approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
   recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-02':Object.freeze({
+  starId:'v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox',
+  baseDigest:'5aa671119646d2f398b2354b5508a1f67b333976329eb87d5ede80d6f07d0360',
+  basis:'Bundle serving rule and editorial policy section 7: a relation disclosure must not quote an unreleased peer clause. The base digest was approved, but the approval was not recorded because of this defect (docs/engineering/release-preparation/dien-trach-batch4-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['relationNoticeVi quotes the unreleased pair clauses of the Tu Vi entry (with Pha Quan; with Thien Tuong)']),
+  unrecordedReviewReportSha256:'eb8c7ac94f9fee127ee6ccba27a8aa4c589faa0d538ee2ec32a0a0b9e0baca90',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-03':Object.freeze({
+  starId:'v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDox',
+  baseDigest:'36fbf4f1ec5bd1a9b4724d404a4220854442d0cb0a528bd5d7513e75a332caf0',
+  basis:'Bundle serving rule and editorial policy section 7: a relation disclosure must not quote an unreleased peer clause. The base digest was approved, but the approval was not recorded because of this defect (docs/engineering/release-preparation/dien-trach-batch4-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['relationNoticeVi quotes the unreleased Thien Co entry clause J2:767 for the same pair']),
+  unrecordedReviewReportSha256:'6c09c9f495697297b155ec69d11da63cb71538dd73b208ae894c221b3697c0f3',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-04':Object.freeze({
+  starId:'v3u-UDI6dHVfdmk6aHV5bmhfZGU6MQ',
+  baseDigest:'e975b5e9f96d8a56612149ece115ccc7faca972f9bc3cedde23c0043729c994b',
+  basis:'Open CROSS_TEXT dispute DSP-05 (docs/knowledge/research/contextual-stars-v1/PILOT.md) says the J2 image must not be presented as the only reading. The base digest was approved, but that approval was not recorded (docs/engineering/release-preparation/huynh-de-batch1-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['the reading does not disclose that it is not the only reading of this cell (DSP-05)']),
+  unrecordedReviewReportSha256:'116441a7dfe97fc215d9ad3668aa2b186680cfe48e2d21514ab4ce0ecd92e1f9',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
  })
 });
 const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_KIND&&typeof m.correctionId==='string'&&Object.hasOwn(RECORDED_V3_CORRECTIONS,m.correctionId);
