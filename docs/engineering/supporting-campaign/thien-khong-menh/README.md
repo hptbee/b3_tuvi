@@ -122,3 +122,14 @@ The new original PDF excerpt intentionally retains15 trailing-space diagnostics;
 implementation and authored-data diff checks exclude that exact source capture.
 No HTTP, React, Docker, hosted CI, broad suite or eligible editorial approval is
 claimed by these source-packet checks. Independent review is still required.
+
+
+Independent source/domain and code/security reviews reproduced the exact PDF
+spans and4/4 Node22 tests without HIGH/MEDIUM findings. The source-scoped
+Không–Đào reading has sufficient named-host/cohost evidence for a future bounded
+SOURCE_STATED encoding; this does not approve editorial content or publication.
+Không–Hồng remains source/profile-blocked. Full general §3.36 statements are not
+borrowed as individual interpretations. No source authentication or rights
+clearance was established. Descriptor physicalLines counts LF-split segments,
+including a final empty segment for legacy captures ending with LF; actual PDF
+physical coordinates are recorded separately and must not be inferred from it.
