@@ -8,7 +8,8 @@ import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
 let host,url;
-beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;});
+// Cold start of the real backend loads the committed V3 release (~11 s on feature/chinhtinh); same deadline as B19D19Preparation.
+beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;},35000);
 afterAll(async()=>{await host?.close();});
 it.each([['thien_quan','Thiên Quan'],['phuong_cac','Phượng Các'],['long_tri','Long Trì'],['thien_phuc','Thiên Phúc']])('keeps canonical %s withheld through real HTTP and React',async(starId,name)=>{
  const responses=[];
