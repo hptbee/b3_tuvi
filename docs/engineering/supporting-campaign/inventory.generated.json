@@ -4,8 +4,8 @@
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
-    "contextual": "Structured canonical condition anchors only; not a survey of the complete classical corpus",
-    "placement": "Pointers retained from the prior audit; consult successor placement report and adopted profile decisions before using historical classifications"
+    "contextual": "Structured canonical conditions and two validated private Khoc/Hu Tat Ach proposals; not a survey of the complete classical corpus",
+    "placement": "All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate"
   },
   "totals": {
     "identities": 79,
@@ -15,7 +15,8 @@
     "unregistered": 27,
     "generalRuntimeProjectedReleased": 37,
     "contextualPotentialCells": 948,
-    "contextualSourceLocatedCells": 9,
+    "contextualSourceLocatedCells": 11,
+    "contextualAuthoredPrivateProposals": 2,
     "contextualCanonicalUnits": 0,
     "contextualReleasedUnits": 0,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
@@ -31,7 +32,7 @@
   "cellStatusDefinitions": {
     "source": {
       "LOCATED": "LOCATED_STRUCTURED_SOURCE_CLAUSE",
-      "UNASSESSED": "NOT_ASSESSED_BEYOND_STRUCTURED_CANONICAL_CONDITIONS"
+      "UNASSESSED": "NOT_ASSESSED_BEYOND_BOUNDED_CANONICAL_AND_PRIVATE_SOURCE_PACKETS"
     },
     "execution": {
       "UNREGISTERED": {
@@ -106,7 +107,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/0",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -141,7 +147,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/1",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -176,7 +187,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/2",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -211,7 +227,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/3",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -246,7 +267,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/4",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -281,7 +307,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/5",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -330,7 +361,12 @@
               "K-T1-THIEN-KHONG"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/6",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -390,7 +426,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/7",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -447,7 +488,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/8",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -496,7 +542,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/9",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -543,7 +594,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/10",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -587,7 +643,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/11",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -636,7 +697,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/12",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -685,7 +751,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/13",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -729,7 +800,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/14",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -776,7 +852,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/15",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -820,7 +901,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/16",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -864,7 +950,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/17",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -908,7 +999,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/18",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -955,7 +1051,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/19",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -999,7 +1100,12 @@
               "K-T1-TUE"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/20",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1034,7 +1140,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/21",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1094,7 +1205,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/22",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1154,7 +1270,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/23",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1214,7 +1335,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/24",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1276,7 +1402,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/25",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1336,7 +1467,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/26",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1396,7 +1532,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/27",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1456,7 +1597,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/28",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1516,7 +1662,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/29",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1576,7 +1727,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/30",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1634,7 +1790,12 @@
               "K-M-BAC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/31",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1666,7 +1827,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/32",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1698,7 +1864,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/33",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1733,7 +1904,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/34",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1768,7 +1944,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/35",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1818,7 +1999,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/36",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1853,7 +2039,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/37",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1902,7 +2093,12 @@
               "K-T1-DAO"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/38",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -1958,7 +2154,12 @@
               "K-M-HONG"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/39",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2017,7 +2218,12 @@
               "K-M-HONG"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/40",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2094,7 +2300,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/41",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2139,7 +2350,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/42",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2184,7 +2400,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/43",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2228,7 +2449,12 @@
               "K-T1-KHOC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/44",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2272,7 +2498,12 @@
               "K-T1-KHOC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/45",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2307,7 +2538,12 @@
       "placement": {
         "scope": "EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION",
         "classifications": [],
-        "evidence": []
+        "evidence": [],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/46",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2354,7 +2590,12 @@
               "K-T1-HOA-CAI"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/47",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2396,7 +2637,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-QUAN-CO"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/48",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2438,7 +2684,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-QUAN-CO"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/49",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2487,7 +2738,12 @@
               "K-T1-LONG"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/50",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2536,7 +2792,12 @@
               "K-T1-LONG"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/51",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2583,7 +2844,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-AN-GIAI"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/52",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2625,7 +2891,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/53",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2667,7 +2938,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/54",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2716,7 +2992,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-M-QUY"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/55",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2766,7 +3047,12 @@
             "classification": "MISMATCH",
             "sourceRefs": "N-M-QUY"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/56",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2817,7 +3103,12 @@
               "K-T1-CUC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/57",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2866,7 +3157,12 @@
               "K-T1-CUC"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/58",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2913,7 +3209,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-QUAN-CO"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/59",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -2960,7 +3261,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-QUAN-CO"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/60",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3002,7 +3308,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-PALACE"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/61",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3044,7 +3355,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-PALACE"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/62",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3091,7 +3407,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-STEM"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/63",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3136,7 +3457,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-KIEP-PHA"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/64",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3183,7 +3509,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-KIEP-PHA"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/65",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3228,7 +3559,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-PALACE"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/66",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3273,7 +3609,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-PALACE"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/67",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3320,7 +3661,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-DAU"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/68",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3362,7 +3708,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-AN-GIAI"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/69",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3404,7 +3755,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-AN-GIAI"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/70",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3448,7 +3804,12 @@
               "K-T1-THAI-TAI"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/71",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3492,7 +3853,12 @@
               "K-T1-THAI-TAI"
             ]
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/72",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3537,7 +3903,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-AN-GIAI"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/73",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3582,7 +3953,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-AN-GIAI"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/74",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3624,7 +4000,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/75",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3666,7 +4047,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-P12"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/76",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3711,7 +4097,12 @@
             "classification": "MATCH",
             "sourceRefs": "N-T1-STEM"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/77",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     },
     {
@@ -3764,7 +4155,12 @@
             "classification": "SCHOOL_VARIANT",
             "sourceRefs": "N-M-TRU"
           }
-        ]
+        ],
+        "successor": {
+          "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "pointer": "/rows/78",
+          "scope": "FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION"
+        }
       }
     }
   ],
@@ -4015,6 +4411,94 @@
           "endLine": 5,
           "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1",
           "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:thien_khoc:tat_ach:T1-11.2.24",
+      "starIds": [
+        "thien_khoc"
+      ],
+      "palaceIds": [
+        "tat_ach"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_CONTEXT_UNRESOLVED",
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt",
+          "source": "t1-khoc-hu.txt",
+          "startLine": 1,
+          "endLine": 2,
+          "lfSha256": "c907843c71e88eae210de250b3b286ad8912244252473350b8d44d25bb7c5f99",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-context.txt",
+          "source": "t1-tat-context.txt",
+          "startLine": 1,
+          "endLine": 20,
+          "lfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-adverse-heading.txt",
+          "source": "t1-tat-adverse-heading.txt",
+          "startLine": 1,
+          "endLine": 1,
+          "lfSha256": "27a3de770fc296dcb56e494fc42e5c451653929c1d8ee9c5acd0ba015fe60381",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:thien_hu:tat_ach:T1-11.2.25",
+      "starIds": [
+        "thien_hu"
+      ],
+      "palaceIds": [
+        "tat_ach"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/candidates.authored.json",
+        "pointer": "/records/1"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_CONTEXT_UNRESOLVED",
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt",
+          "source": "t1-khoc-hu.txt",
+          "startLine": 3,
+          "endLine": 4,
+          "lfSha256": "20955fbe35efe6e33eb2ac926c9b7a38bcbecf15e35c17fe1fb22525f5d34177",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-context.txt",
+          "source": "t1-tat-context.txt",
+          "startLine": 1,
+          "endLine": 20,
+          "lfSha256": "2f7bff28e19df583d4fcda714e698e60896efe6fabd7cb83f6bd5011005fcbc4",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-adverse-heading.txt",
+          "source": "t1-tat-adverse-heading.txt",
+          "startLine": 1,
+          "endLine": 1,
+          "lfSha256": "27a3de770fc296dcb56e494fc42e5c451653929c1d8ee9c5acd0ba015fe60381",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
           "editionId": "tan-bien-retypeset-277-cover-1956"
         }
       ]
@@ -8848,8 +9332,10 @@
     {
       "starId": "thien_khoc",
       "palaceId": "tat_ach",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "SUP-CONTEXT:thien_khoc:tat_ach:T1-11.2.24"
+      ],
       "canonicalUnitIds": [],
       "releasedUnitIds": [],
       "executionStatus": "UNREGISTERED"
@@ -8956,8 +9442,10 @@
     {
       "starId": "thien_hu",
       "palaceId": "tat_ach",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "SUP-CONTEXT:thien_hu:tat_ach:T1-11.2.25"
+      ],
       "canonicalUnitIds": [],
       "releasedUnitIds": [],
       "executionStatus": "UNREGISTERED"
@@ -12746,6 +13234,50 @@
       {
         "file": "docs/engineering/release-preparation/supporting-y-kiep-1/evidence/thien-y.txt",
         "sha256": "7ec33089b0f7872adfc8d330750e7fc08d8abb3b1895aafe87eab77435217a4b"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/candidates.authored.json",
+        "sha256": "d913c24c25b3cc16327c9a5c2091ccff82d9d1797fa6828cfa13afd42c7c471b"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/engine-controls.json",
+        "sha256": "e1ca153c99f1f38dfc6ec3f9284f1022a3be0d565bc8e0069bec26f74f8fef45"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt",
+        "sha256": "a441baa7443f2888d9048accc2e46ec42ed12c587b8fded50e2f621839f8d5f0"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-adverse-heading.txt",
+        "sha256": "2ce9d4816b79145f6825a0a97f6e8e545a013d0110f9b4dbb215f3851eadad42"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-tat-context.txt",
+        "sha256": "7ae72a8f766676123562d6e814e4aa6a8a193ad61959ffee1411efdecf89e3b2"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/sources.json",
+        "sha256": "51ef10880b0d8cf5a153cf4b483b8303be1d7011f39b912a5062de7bc319ded6"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/unregistered-audit.json",
+        "sha256": "120445b79f91a976626749395900cde0fb10653b40557c48261e257ade6c5b82"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/contextual-sources/validate.mjs",
+        "sha256": "7a6c11e556b496d6ddc39742e082fafb94620435cff7648998585b53a1a25624"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/placement/build.mjs",
+        "sha256": "2410a41fe934380dc2f117856ea2930e81994c3c9e4568fed13851a098323ec5"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+        "sha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/placement/input-pins.json",
+        "sha256": "6867c442dad8855ae03f5ae329bab54b4db5455d39470fc696287f2f24e8dcb2"
       },
       {
         "file": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",

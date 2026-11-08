@@ -10,11 +10,15 @@ import {CANONICAL_SUPPORTING_STAR_IDS, contentDigestOf} from '../../backend/src/
 import {createSupportingStarReleaseRuntime} from '../../backend/src/knowledge/stars/supportingStarRelease.js';
 import {readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
 import {readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
+import {validateContextualSources} from '../../docs/engineering/supporting-campaign/contextual-sources/validate.mjs';
+import {buildPlacementCoverage} from '../../docs/engineering/supporting-campaign/placement/build.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DEST = 'docs/engineering/supporting-campaign/inventory.generated.json';
 const COMPLETION = 'docs/engineering/release-preparation/supporting-individual-successors/catalog-completion.json';
 const HISTORICAL = 'docs/engineering/release-preparation/supporting-backlog/matrix.generated.json';
+const CONTEXT = 'docs/engineering/supporting-campaign/contextual-sources';
+const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
 // Timestamp of the verified integration baseline; explicit and deterministic, not a floating approval clock.
 export const EVALUATION_AS_OF = '2026-11-07T16:21:19.000Z';
@@ -88,14 +92,35 @@ export function readCampaignInputs(root = ROOT) {
       kind: condition.kind, scope: condition.scope ?? null, operandBinding: condition.operandBinding ?? condition.binding ?? condition.schoolBinding ?? 'NOT_EXECUTABLE',
       evidence: condition.evidence.map(span)});
   }));
+  // Two reviewed private source proposals stay outside canonical/runtime registration.
+  // Validate their existing packet before using exact identities; no prose/name inference.
+  validateContextualSources(file => pin(file).toString('utf8').replaceAll('\r\n', '\n'), {verifyEngine:false});
+  pin(CONTEXT + '/validate.mjs');
+  const privatePacket = read(CONTEXT + '/candidates.authored.json');
+  const privateSources = read(CONTEXT + '/sources.json');
+  for (const [i,record] of privatePacket.records.entries()) {
+    const evidence = [record.sourceEvidence, ...record.sourceContextEvidence].map(e => {
+      const source = privateSources.sources[e.source];
+      return verifySourceSpan(pin(source.path).toString('utf8'),
+        {...source, family:privateSources.source.family, editionId:privateSources.source.editionId},
+        {...e, lfSha256:e.spanLfSha256});
+    });
+    contextualClaims.push({id:record.proposalId,starIds:[record.starId],palaceIds:[record.palaceId],
+      privateProposalPointer:{file:CONTEXT+'/candidates.authored.json',pointer:`/records/${i}`},
+      scope:'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED',operandBinding:'SOURCE_CONTEXT_UNRESOLVED',evidence});
+  }
+  const placementCoverage = read(PLACEMENT);
+  assert.deepEqual(placementCoverage,JSON.parse(JSON.stringify(buildPlacementCoverage(root))),'Placement evidence index is stale'); // Compare the serialized JSON boundary, which omits undefined fields.
+  pin('docs/engineering/supporting-campaign/placement/build.mjs');
+  pin('docs/engineering/supporting-campaign/placement/input-pins.json');
   return {catalog, palaceIds: palaces.map(p => p.palaceId), canonicalIds: [...CANONICAL_SUPPORTING_STAR_IDS],
-    artifact, records: packet.records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact,
+    artifact, records: packet.records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, placementCoverage,
     pins: {effectiveSupportingPacketSha256: sha256(texts.packet), effectiveV3PacketSha256: sha256(v3Inputs.packet),
       files: [...manifest].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([file, hash]) => ({file, sha256: hash}))}};
 }
 
 export function buildSupportingCampaign(input) {
-  const {catalog, palaceIds, canonicalIds, artifact, records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, pins} = input;
+  const {catalog, palaceIds, canonicalIds, artifact, records, evaluation, completion, historical, contextualClaims, v3Packet, v3Artifact, placementCoverage, pins} = input;
   assert.equal(catalog.length, 79, 'Supporting catalog identity count changed');
   const stars = unique(catalog, 'starId', 'catalog identity');
   assert.equal(palaceIds.length, 12); assert.equal(new Set(palaceIds).size, 12);
@@ -128,7 +153,8 @@ export function buildSupportingCampaign(input) {
       priorTriage: {file: COMPLETION, pointer: `/rows/${completion.rows.indexOf(previous)}`, source: previous.source, authored: previous.l1Authored,
         recordedBlocker: previous.blocker, authority: 'HISTORICAL_LEAD_NOT_CURRENT_DOMAIN_DECISION'},
       placement: {scope: 'EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION',
-        classifications: previous.placement?.classifications ?? [], evidence: previous.placement?.evidence ?? history.get(starId)?.placementEvidence ?? []}};
+        classifications: previous.placement?.classifications ?? [], evidence: previous.placement?.evidence ?? history.get(starId)?.placementEvidence ?? [],
+        successor:{file:PLACEMENT,pointer:`/rows/${placementCoverage.rows.findIndex(row=>row.starId===starId)}`,scope:'FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION'}}};
   });
   const claims = unique(contextualClaims, 'id', 'contextual claim');
   for (const claim of claims.values()) {
@@ -152,10 +178,11 @@ export function buildSupportingCampaign(input) {
   const released = rows.filter(row => row.general.publication === 'RELEASED').length;
   return {schema: 'b3.supporting-campaign-inventory/1', evaluationAsOf: EVALUATION_AS_OF,
     authority: 'ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION',
-    scope: {general: 'Actual canonical packet, governed artifact and runtime projection', contextual: 'Structured canonical condition anchors only; not a survey of the complete classical corpus',
-      placement: 'Pointers retained from the prior audit; consult successor placement report and adopted profile decisions before using historical classifications'},
+    scope: {general: 'Actual canonical packet, governed artifact and runtime projection', contextual: 'Structured canonical conditions and two validated private Khoc/Hu Tat Ach proposals; not a survey of the complete classical corpus',
+      placement: 'All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate'},
     totals: {identities: catalog.length, canonical: canonical.size, generalReleased: released, generalWithheld: canonical.size - released, unregistered: catalog.length - canonical.size,
       generalRuntimeProjectedReleased: runtime.releasedStarIds().length, contextualPotentialCells: cells.length, contextualSourceLocatedCells: cells.filter(cell => cell.sourceClaimIds.length).length,
+      contextualAuthoredPrivateProposals: contextualClaims.filter(claim=>claim.scope==='PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED').length,
       contextualCanonicalUnits: supportingUnits.length, contextualReleasedUnits: cells.reduce((n,cell)=>n+cell.releasedUnitIds.length,0),
       contextualRuntimeAuthorized: 'NOT_EVALUATED', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
     limitations: ['A source-located general-library clause is not an implemented predicate or released contextual reading.',
@@ -163,7 +190,7 @@ export function buildSupportingCampaign(input) {
       'Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).',
       'No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.',
       'Inventory execution performs no HTTP/React chart acceptance and no independent new placement verification.'],
-    cellStatusDefinitions: {source: {LOCATED: 'LOCATED_STRUCTURED_SOURCE_CLAUSE', UNASSESSED: 'NOT_ASSESSED_BEYOND_STRUCTURED_CANONICAL_CONDITIONS'},
+    cellStatusDefinitions: {source: {LOCATED: 'LOCATED_STRUCTURED_SOURCE_CLAUSE', UNASSESSED: 'NOT_ASSESSED_BEYOND_BOUNDED_CANONICAL_AND_PRIVATE_SOURCE_PACKETS'},
       execution: {UNREGISTERED: {predicate: 'NO_REGISTERED_SUPPORTING_UNIT', runtimeAuthorization: 'NO_REGISTERED_SUPPORTING_UNIT', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'},
         REGISTERED_UNVERIFIED: {predicate: 'REQUIRES_EXECUTOR_VERIFICATION', runtimeAuthorization: 'NOT_EVALUATED_BY_INVENTORY', realChartHttpReact: 'NOT_EXECUTED_BY_INVENTORY'}}},
     rows, contextualClaims, cells, pins};

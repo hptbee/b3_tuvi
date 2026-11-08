@@ -44,3 +44,20 @@ test('real HTTP serves metadata only and rejects private evidence routes regardl
  for(const query of ['','?includeDraft=true&approved=1']){const response=await fetch(base+'/api/supporting-stars/luu_ha'+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.equal(body.starId,'luu_ha');assert.equal(body.publication.state,'withheld');}
  for(const p of [d.path,...Object.values(d.sources),'.b3/ai-review/supporting/luu_ha.json'])assert.equal((await fetch(base+'/'+p)).status,404);
 });
+
+test('real reachable Luu/Pha and Kiep cohosts, nonhosts, both sexes and uncertainty remain structural engine controls only',async()=>{
+ const {castLocalChart}=await import('../src/knowledge/semantics/interpretationV3/natalCast.js');
+ const data=JSON.parse(read('docs/engineering/supporting-campaign/luu-ha-structural-controls.json'));
+ assert.equal(data.records.length,6);assert.equal(data.placementProfile,'t1-tan-bien-8-31');
+ for(const row of data.records){
+  assert.equal(row.class,'ENGINE_CAST');assert.equal(row.actualInterpretationEvaluation,'NOT_IMPLEMENTED');
+  const c=castLocalChart(row.input),p=c.normalizedChart.palaces.find(p=>p.stars.some(s=>s.starId==='luu_ha')),ids=p.stars.map(s=>s.starId);
+  assert.equal(c.calendar.certainty,row.calendarCertainty,row.id);assert.equal(c.tuviInfo.luuHaTable,data.placementProfile,row.id);
+  assert.deepEqual([p.functionId,p.branchId,ids.includes('kiep_sat'),ids.includes('pha_toai')],[row.luuHaFunctionId,row.luuHaBranchId,row.hasKiepSat,row.hasPhaToai],row.id);
+ }
+ const positive=data.records.find(r=>r.id==='menh_pha'),negative=data.records.find(r=>r.id==='menh');
+ assert.equal(positive.luuHaFunctionId,'menh');assert.equal(positive.hasPhaToai,true);assert.equal(negative.luuHaFunctionId,'menh');assert.equal(negative.hasPhaToai,false);
+ assert.equal(data.records.find(r=>r.id==='same_kiep').hasKiepSat,true);assert.equal(data.records.find(r=>r.id==='non_menh').hasKiepSat,false);
+ assert.deepEqual(['menh','menh_female'].map(id=>data.records.find(r=>r.id===id).input.gender),[1,-1]);
+ assert.equal(data.records.find(r=>r.id==='uncertain').calendarCertainty,'BOUNDARY_UNCERTAIN');
+});

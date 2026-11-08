@@ -33,7 +33,15 @@ test('structured source clauses locate a bounded source scope without executable
     assert.deepEqual(cell(star,palace).releasedUnitIds, []);
     assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].runtimeAuthorization, 'NO_REGISTERED_SUPPORTING_UNIT');
   }
-  assert.equal(result.totals.contextualSourceLocatedCells, 9);
+  assert.equal(result.totals.contextualSourceLocatedCells, 11);
+  assert.equal(result.totals.contextualAuthoredPrivateProposals,2);
+  for(const star of ['thien_khoc','thien_hu']){
+    assert.equal(cell(star,'tat_ach').sourceStatus,'LOCATED');
+    assert.equal(cell(star,'tat_ach').executionStatus,'UNREGISTERED');
+    assert.deepEqual(cell(star,'tat_ach').releasedUnitIds,[]);
+    const claim=result.contextualClaims.find(c=>c.scope==='PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED'&&c.starIds.includes(star));
+    assert.equal(claim.operandBinding,'SOURCE_CONTEXT_UNRESOLVED');assert.equal(claim.evidence.length,3);
+  }
   assert.ok(result.cells.every(row => row.palaceId !== 'than'));
   assert.ok(result.cells.filter(row => row.starId === 'thien_phuc' || row.starId === 'dao_hoa').every(row => row.sourceClaimIds.length === 0), 'Physical branches are not functional palaces');
   const pair = result.contextualClaims.find(claim => claim.id.startsWith('pha_toai:'));
@@ -50,6 +58,8 @@ test('unknown corpus scope and historical triage never become absence or current
   assert.equal(luu.priorTriage.authority, 'HISTORICAL_LEAD_NOT_CURRENT_DOMAIN_DECISION');
   assert.equal(luu.placement.scope, 'EXISTING_PROFILE_SPECIFIC_REPOSITORY_REFERENCES_NOT_NEW_GLOBAL_VERIFICATION');
   assert.ok(result.rows.every(row => row.general.realChartHttpReact === 'NOT_EXECUTED_BY_INVENTORY'));
+  assert.ok(result.rows.every(row=>row.placement.successor.pointer!=='/rows/-1'));
+  assert.equal(result.rows.find(r=>r.starId==='thien_quy').placement.successor.scope,'FINITE_SOURCE_PROFILE_EVIDENCE_NOT_GLOBAL_VERIFICATION');
 });
 
 test('duplicate and cross-library identity substitutions are rejected', () => {
