@@ -1,0 +1,250 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "supporting-giai-context-1",
+  "about": "Two individual Giai Than function-palace clauses from complete Tan Bien section3.47; source-bound registration only, no eligible editorial review or publication.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex-supporting-context",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-giai-than/units.json",
+    "sha256": "2b00ba12c4bdc16eab7f97e959e1999f1b4fd88af7525d4f20095c49a25117d4"
+  },
+  "sources": [
+    {
+      "id": "T1-GIAI-CLAUSE",
+      "path": "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt",
+      "startLine": 4,
+      "endLine": 5,
+      "sha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819",
+      "fullFileSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "- Cung Điền Trạch hay cung Tài Bạch có Giải Thần tọa thủ, tất không thể \ngiàu có lớn được. Của cải hay bị hao hụt.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-GIAI-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "fullFileSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.47. Thiên Giải (Hỏa) - Địa Giải ( Thổ) - Giải Thần (Mộc) \n- Có đức độ, khoan hòa, nhân hậu, từ thiện, Cứu khổn, phò nguy. \n- Giải trừ bệnh tật tai họa. Gia tăng phúc thọ. \n- Cung Điền Trạch hay cung Tài Bạch có Giải Thần tọa thủ, tất không thể \ngiàu có lớn được. Của cải hay bị hao hụt.",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-GIAI-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-giai-than/units.json",
+      "sha256": "2b00ba12c4bdc16eab7f97e959e1999f1b4fd88af7525d4f20095c49a25117d4",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:giai_than:dien_trach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "giai_than",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-giai-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Với Giải Thần tọa thủ tại cung Điền Trạch, Tân Biên luận rằng không thể giàu có lớn, của cải hay bị hao hụt."
+        ],
+        "conditionVi": "Xét Giải Thần tọa thủ tại cung Điền Trạch, theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ đúng lời luận về Giải Thần tại cung được nêu; không chuyển thành lời luận chung cho sao này ở mọi cung.",
+        "detailVi": "Đoạn trước trong cùng mục nói chung về Thiên Giải, Địa Giải và Giải Thần; câu về giới hạn giàu có và hao hụt của cải nêu riêng Giải Thần tại Điền Trạch hoặc Tài Bạch.",
+        "relationNoticeVi": "Giữ riêng câu nói về Giải Thần; không chuyển lời luận chung của nhóm ba sao thành một lời luận riêng khác.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.47, trang 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo mục 3.47 của Tử Vi đẩu số tân biên, giữ điều kiện Giải Thần tọa Điền Trạch hoặc Tài Bạch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "094dab7dc15619bdf56fa3bac1a91cbf18b43152c9534c5c19e16f80f0cc5522",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "508c0449c2bf2c4ec0255623cd1180cd1ef564608abe00d02ed8d54ede86e63d",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "294c9cd1f671486381949c846f37282a4f25c00f71213c6bf792cab14a53bc24",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2000230303a55b9a2892085ea7f3267150ff22c4462a09af2195b83c8222be77",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "af28b9aed2cde32423531d3c8aceb3248e5c5c9fb1e3db782f97c461e8b46181",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "617897dc5a3de2d2157594ab3b04ced1876713b3787e57159989205e6104b020",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "1b639b73fa1bbe535f3e92d028cd2260966f6abf6edef85aa8a8c5c0f347d744",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "P2:giai_than:tai_bach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "giai_than",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-giai-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Với Giải Thần tọa thủ tại cung Tài Bạch, Tân Biên luận rằng không thể giàu có lớn, của cải hay bị hao hụt."
+        ],
+        "conditionVi": "Xét Giải Thần tọa thủ tại cung Tài Bạch, theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ đúng lời luận về Giải Thần tại cung được nêu; không chuyển thành lời luận chung cho sao này ở mọi cung.",
+        "detailVi": "Đoạn trước trong cùng mục nói chung về Thiên Giải, Địa Giải và Giải Thần; câu về giới hạn giàu có và hao hụt của cải nêu riêng Giải Thần tại Điền Trạch hoặc Tài Bạch.",
+        "relationNoticeVi": "Giữ riêng câu nói về Giải Thần; không chuyển lời luận chung của nhóm ba sao thành một lời luận riêng khác.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.47, trang 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo mục 3.47 của Tử Vi đẩu số tân biên, giữ điều kiện Giải Thần tọa Điền Trạch hoặc Tài Bạch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "62fc4483bb33b7c40f1554c01a35cddb466dd17fc5cfd4166670969748a35393",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7d41a9c500200add90c53b62c4a592a4af8ecea5f7cc9d9f934b86fd346181fc",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "294c9cd1f671486381949c846f37282a4f25c00f71213c6bf792cab14a53bc24",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2000230303a55b9a2892085ea7f3267150ff22c4462a09af2195b83c8222be77",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "af28b9aed2cde32423531d3c8aceb3248e5c5c9fb1e3db782f97c461e8b46181",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "617897dc5a3de2d2157594ab3b04ced1876713b3787e57159989205e6104b020",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "1b639b73fa1bbe535f3e92d028cd2260966f6abf6edef85aa8a8c5c0f347d744",
+          "sourceIds": [
+            "T1-GIAI-CLAUSE",
+            "T1-GIAI-CONTEXT",
+            "T1-GIAI-UNITS"
+          ]
+        }
+      ]
+    }
+  ]
+}

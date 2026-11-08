@@ -44,7 +44,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "e1ef02dd1fe4cbde04ef37a05d4735765f8d81fb6a3e8a0140087da22705a592","fbfec9f62d06c481d8d28419419944caa167113f5d7cf731a09b51f2f2c08995",
  "a36f7aa581b6eac6ddab96ac4d997ca4055059b57553cc331a28524959a70b5c","e7d2033771df84854369cd06ecf5f8d5781de97813df7d47c76456a2377cf0ec",
  // Tài Bạch batch 4 (tai-bach-batch4-cohort), in TAI_BACH_BATCH4_UNIT_IDS order.
- "036fa85f45b6ab681bb890d23f60835c7f8d9636c900bf259b4f0093cb2e0344","a415eeb37d68dcb1ebe05a1ad06a38c4d0fe0c5cd04eb3fb9d10f3540cdcc2c5","0f7eda15a9d3eef468d69c3c8bdbbbcc62d80355660915b31843877baafdd45c","145873cff17dfeed974a4a3b6bc2ca007afa75bd1ca5bad226825705903bc662"]);
+ "036fa85f45b6ab681bb890d23f60835c7f8d9636c900bf259b4f0093cb2e0344","a415eeb37d68dcb1ebe05a1ad06a38c4d0fe0c5cd04eb3fb9d10f3540cdcc2c5","0f7eda15a9d3eef468d69c3c8bdbbbcc62d80355660915b31843877baafdd45c","145873cff17dfeed974a4a3b6bc2ca007afa75bd1ca5bad226825705903bc662",
+ // Supporting Giải Thần contextual units: exact source definitions, WITHHELD pending independent editorial review.
+ "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf","9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
