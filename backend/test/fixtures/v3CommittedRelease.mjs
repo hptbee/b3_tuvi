@@ -101,6 +101,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE': '111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ': 'fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565',
     'v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ': 'afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da',
+    // Quan Lộc batch 3 (palace family): Tử Vi :2, Phá Quân :4.
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg': '69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1',
+    'v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA': '1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743',
     // Nô Bộc batch 2: Thất Sát :1 (solo opening).
     'v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE': 'bfe98744736bd32014f92c94cf0ff1188029a916affa398b6e82ccf52865d104'
 });

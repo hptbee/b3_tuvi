@@ -97,10 +97,12 @@ export const TU_TUC_BATCH1_UNIT_IDS=Object.freeze(['P2:vu_khuc:tu_tuc:1','P2:lie
 export const PHU_MAU_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:phu_mau:1','P2:liem_trinh:phu_mau:1','P2:thien_phu:phu_mau:1','P2:thien_tuong:phu_mau:1']);
 // Điền Trạch batch 3 (dien-trach-batch3-cohort): the Thiên Tướng + Tử Vi pair clause (J2:777) with the CO-1 supporting-star arms (J2:780-787).
 export const DIEN_TRACH_BATCH3_UNIT_IDS=Object.freeze(['P2:thien_tuong:dien_trach:1']);
+// Quan Lộc batch 3 (quan-loc-batch3-cohort, palace family): the reciprocal Tử Vi + Phá Quân pair clauses (J2:738 / J2:754) with both mid-entry tails and the CO-1 arms (J2:756-763).
+export const QUAN_LOC_BATCH3_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:2','P2:pha_quan:quan_loc:4']);
 // Huynh Đệ batch 1 (huynh-de-batch1-cohort): the Tử Vi and Thiên Phủ solo openings with the CO-1 supporting-star arms (J2:568-572).
 export const HUYNH_DE_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:huynh_de:1','P2:thien_phu:huynh_de:1']);
-export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS]);
+export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -153,6 +155,7 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:tu_vi:phu_mau:1':['tu_vi','phu_mau',['thien_tuong'],'favourable'],'P2:liem_trinh:phu_mau:1':['liem_trinh','phu_mau',['thien_phu'],'favourable'],
  'P2:thien_phu:phu_mau:1':['thien_phu','phu_mau',['tu_vi'],'favourable'],'P2:thien_tuong:phu_mau:1':['thien_tuong','phu_mau',['tu_vi'],'favourable'],
  'P2:thien_tuong:dien_trach:1':['thien_tuong','dien_trach',['tu_vi'],'favourable'],
+ 'P2:tu_vi:quan_loc:2':['tu_vi','quan_loc',['pha_quan'],'mixed'],'P2:pha_quan:quan_loc:4':['pha_quan','quan_loc',['tu_vi'],'favourable'],
  'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);

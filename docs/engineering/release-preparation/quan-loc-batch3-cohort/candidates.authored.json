@@ -1,0 +1,559 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "quan-loc-batch3-cohort",
+ "about": "Private draft editorial preparation for two READY Quan Lộc Tử Vi + Phá Quân pair units (J2:738, J2:754); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json",
+  "sha256": "cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558"
+ },
+ "sources": [
+  {
+   "id": "J2-738",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 738,
+   "endLine": 738,
+   "sha256": "aa2a1aea9715e635a14860697fb14f68bcec1ff4db330680bce564f309a231f2",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-754",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 754,
+   "endLine": 754,
+   "sha256": "f2a17eb08f47e0a5709a9a80af7c15a6d2a967aca1532307db691a8816ecb3c0",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常，紫微同宮名振揚，廉貞同文人不耐久，胥吏最美。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-756",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 756,
+   "endLine": 756,
+   "sha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-757",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 757,
+   "endLine": 757,
+   "sha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-758",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 758,
+   "endLine": 758,
+   "sha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-760",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 760,
+   "endLine": 760,
+   "sha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-761",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 761,
+   "endLine": 761,
+   "sha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅獨守平常，加吉星亦虛名而已。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-762",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 762,
+   "endLine": 762,
+   "sha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-763",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 763,
+   "endLine": 763,
+   "sha256": "13e47ababfbd095c1c719fd8a44937d4694ca3b1eb2028d6c567b01186471af8",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json",
+   "sha256": "cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:tu_vi:quan_loc:2",
+   "editorialVersion": "quan-loc-batch3-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Quan Lộc: đồng cung Phá Quân thì “náo trung an thân”, tức tìm được chỗ đứng trong đường công danh giữa cảnh xáo động, bề bộn."
+    ],
+    "conditionVi": "Tử Vi và Phá Quân phải cùng ở cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về công danh, sự nghiệp (quan lộc); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Tử Vi và mục Phá Quân, sao đồng cung, đều ghi “gia Dương Đà Hỏa Linh bình thường”: trong cung Quan Lộc gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chỉ bình thường; khi đó lời luận này không áp dụng. Lời luận cũng không áp dụng theo các câu của các sao phụ trong cùng phần Quan Lộc: Văn Khúc, Tả Phù hoặc Hữu Bật ở cung Quan Lộc cùng với Địa Không hoặc Địa Kiếp (hoặc một trong bốn sao trên) thì các mục này ghi là bình thường, tiến lui về thanh danh hoặc bị truất giáng. Lời luận không được hiển thị khi Hữu Bật ở cung Quan Lộc (câu “hãm cung thành bại hữu biếm trích” của mục này gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận để xác định). Các câu bất lợi của Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong phần sao phụ đều nằm trong trường hợp loại trừ ở trên. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, vừa có ý thuận (có chỗ đứng) vừa có ý không yên (giữa cảnh xáo động); không phải lời bảo đảm hay lời đoán chắc chắn về nghề nghiệp, chức vị thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Phá Quân đồng náo trung an thân” trong mục Tử Vi nói Tử Vi gặp Phá Quân ở cung Quan Lộc thì giữa chốn náo động vẫn yên được thân. Câu mở đầu mục Tử Vi, “miếu vượng ngộ Tả Hữu Xương Khúc Khôi Việt, hiên thắng vị chí phong hầu bá”, gắn với độ sáng và nói về Tử Vi nói chung; câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh bình thường” của mục Tử Vi và của mục Phá Quân đứng giữa mục, trước các câu về sao đồng cung; ở đây các câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Mục Phá Quân trong phần Quan Lộc luận cùng cặp sao này theo cách khác: “Tử Vi đồng cung danh chấn dương”, tức danh tiếng vang xa. Hai câu thuộc hai mục khác nhau và nói khác nhau (có chỗ đứng giữa cảnh xáo động so với danh tiếng vang xa); chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Quan Lộc.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "quan_loc",
+    "cohostStarIds": [
+     "pha_quan"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "446aa4a347742c3646011b92af644921d1ca2dc26ec9f815aac5f1181cc0864f",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "15f01d6e645458de930dab7bb8131de6b7629312dcf2e7eb218dd3b6c3a25d21",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "269d7ace59bfebb5a2c917562f803e2a19ffc6fa0061bdebcc56b1c2f8ef752e",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "69226c72ddb27f15ea723509f39d6d4e6824128d150d57e883e07b0448aab901",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "01dfeca41ea479e752a00567bb5bdf53710a4c4f8fa662e51b5dd491de3944d6",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "a7cc9f20857f13d67c6d53b5073c7a975c60666539c017a83fee12ada2cafc47",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "926c45d3e07c13d33bb890a22979f8ae59b4af09940f245307990c8ae40dc681",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "1fab1277a32006a03024caa2fe3a2b1d084ab895dafa00a59d479eb1ad933f8a",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:pha_quan:quan_loc:4",
+   "editorialVersion": "quan-loc-batch3-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Phá Quân ở cung Quan Lộc: đồng cung Tử Vi thì “danh chấn dương”, tức danh tiếng trong đường công danh vang xa."
+    ],
+    "conditionVi": "Tử Vi và Phá Quân phải cùng ở cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về công danh, sự nghiệp (quan lộc); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Phá Quân và mục Tử Vi, sao đồng cung, đều ghi “gia Dương Đà Hỏa Linh bình thường”: trong cung Quan Lộc gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chỉ bình thường; khi đó lời luận này không áp dụng. Lời luận cũng không áp dụng theo các câu của các sao phụ trong cùng phần Quan Lộc: Văn Khúc, Tả Phù hoặc Hữu Bật ở cung Quan Lộc cùng với Địa Không hoặc Địa Kiếp (hoặc một trong bốn sao trên) thì các mục này ghi là bình thường, tiến lui về thanh danh hoặc bị truất giáng. Lời luận không được hiển thị khi Hữu Bật ở cung Quan Lộc (câu “hãm cung thành bại hữu biếm trích” của mục này gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận để xác định). Các câu bất lợi của Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong phần sao phụ đều nằm trong trường hợp loại trừ ở trên. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về danh tiếng, chức vị thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi đồng cung danh chấn dương” trong mục Phá Quân nói Phá Quân cùng cung với Tử Vi ở cung Quan Lộc thì nổi danh. Câu mở đầu mục Phá Quân, “miếu vượng võ chức hiên thắng”, gắn với độ sáng và nói về Phá Quân nói chung; câu “Vũ Khúc đồng gia Quyền Lộc” nói về cặp sao khác. Các câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh bình thường” của mục Phá Quân và của mục Tử Vi đứng giữa mục, trước các câu về sao đồng cung; ở đây các câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Mục Tử Vi trong phần Quan Lộc luận cùng cặp sao này theo cách khác: “Phá Quân đồng náo trung an thân”, tức tìm được chỗ đứng giữa cảnh xáo động. Hai câu thuộc hai mục khác nhau và nói khác nhau (danh tiếng vang xa so với có chỗ đứng giữa cảnh xáo động); chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Quan Lộc.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "pha_quan",
+    "functionPalaceId": "quan_loc",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "ae04b13f60437240c6180ad0d34e853081e4447e96da176b7e282bc756e2fe69",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "15f01d6e645458de930dab7bb8131de6b7629312dcf2e7eb218dd3b6c3a25d21",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "e7f46736de929e3270277f6117c932a571b44232507506bf21345729e8fc2b38",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "10d35de482aec45e77ef30fba2a9f8011e24f4fc3d98ae18976871c551fe76ed",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "0b558cc4a64e8057d89b7fca280c15e3b7ae28e10201db4feaeaa3bbdad06c13",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "f5831db67afaa9586b90acaf70274ad3f755a5803b9d2599caf540635577e30e",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "ba239b370ee37d52ad6d216913459c6600b3f17fd222995188fb250e9b5dda99",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "1fab1277a32006a03024caa2fe3a2b1d084ab895dafa00a59d479eb1ad933f8a",
+     "sourceIds": [
+      "J2-738",
+      "J2-754",
+      "J2-756",
+      "J2-757",
+      "J2-758",
+      "J2-760",
+      "J2-761",
+      "J2-762",
+      "J2-763",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}
