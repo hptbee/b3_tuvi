@@ -163,6 +163,7 @@ export const unitTests = [
     'test/supportingSourceClosure2.test.mjs',
     'test/supportingLuuHaRegistration.test.mjs',
     'test/supportingContextP2.test.mjs',
+    'test/supportingContextV3Registration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
