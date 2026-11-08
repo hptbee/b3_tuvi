@@ -1,4 +1,4 @@
-# Current fourteen held supporting records
+# Current handoffs for the baseline fourteen held records
 
 Baseline: merged main `c52fb6cd` (2026-11-07). The initial metadata phase preserves historical handoffs, source captures,
 reports and ledgers. Its later rejection-motivated `REVISIONS-7.json` changes
@@ -126,3 +126,23 @@ substitute. Transfer the exact ignored current bundle to an independent eligible
 session; record only its authentic digest-bound report and real provenance
 through `record-ai-review.mjs`. Source authentication and rights stay UNRESOLVED.
 All fourteen records remain WITHHELD; all37 existing releases are preserved.
+
+## Serialized integration receipt
+
+The integration owner has now performed the identity-only sync and regenerated
+the artifact and this metadata after the two wording revisions. The preceding
+temporary-copy paragraph records the earlier authoring check, not the current
+integration state. All52 public artifact entries remain unchanged (37 RELEASED,
+15 WITHHELD). The two target identity triples changed; the50 other ledger
+entries and every decision, source-authentication and rights status are unchanged.
+Existing review-tool regressions now pass10/10 after the two pre-sync failures.
+
+All six completed-context bundles were actually generated at current canonical
+digests and checked against the reproduction metadata; the four historical
+bundle hashes remain exact. Seven additional current plain bundles (the six
+ready baseline records plus newly registered Luu Ha) were prepared:13 local
+review-ready inputs total, zero reviews or new releases. Luu Ha has its separate
+canonical handoff; the14-row metadata here remains a scoped baseline cohort.
+Source authentication and rights remain unresolved. Native Windows behavior,
+concurrent ancestor races, full suites and source-image authentication are not
+established by these checks.

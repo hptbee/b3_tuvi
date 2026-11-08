@@ -29,5 +29,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const output=JSON.stringify(generateHeldHandoff(),null,2)+'\n',target=path.join(REPO_ROOT,HANDOFF_PATH);
     if(args[0]==='--check') {if(fs.readFileSync(target,'utf8').replaceAll('\r\n','\n')!==output)throw Error('STALE_SUPPORTING_HELD_HANDOFF');}
     else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,output);}
-    console.log('Held metadata binds all14 current canonical records; no review or publication performed.');
+    console.log('Held metadata binds the14 baseline-held records at their current digests; not the full canonical census. No review or publication performed.');
 }
