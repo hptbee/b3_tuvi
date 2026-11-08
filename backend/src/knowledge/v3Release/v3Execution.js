@@ -98,12 +98,13 @@ function palaceRegistry(root,corpus){
  * Quan Lộc (non-Menh) batch-1 family. The loader compiles and prepares every unit of the pinned packet and registers them beside the
  * complete Ref001/legacy corpus, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). Only the
  * non-blocked candidate units are executable; the four blocked units, and any unit whose required SHOWN_TOGETHER relation is absent,
- * are never executed. Built lazily once per executor so Ref001 and Menh paths pay nothing and cannot be affected.
+ * are never executed. Built once with the executor, sharing the Tài Bạch execution corpus (a lazy build inside the first chart request
+ * re-loaded the whole corpus and stalled that request for several seconds); a failed build only disables Quan Lộc units (fail closed).
  */
-function quanLocRegistry(root){
+function quanLocRegistry(root,corpus){
  // The r2 successor encodings (CO-1 supporting-star exclusion of P2:that_sat:quan_loc:2) replace their batch-1 units in place, so the
  // executed definition is the one the release record carries (deriveQuanLocBatch1Records substitutes the same successor).
- const loaded=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:true}),cells=new Map();
+ const loaded=loadP2QuanLoc(root,{relationSuccessors:true,unitSuccessors:true,corpus}),cells=new Map();
  for(const id of QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
@@ -122,9 +123,9 @@ function quanLocRegistry(root){
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
  // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
- let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
  let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
  let palaces;try{palaces=palaceRegistry(root,taiBach?.corpus);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
+ let quanLoc;try{quanLoc=quanLocRegistry(root,taiBach?.corpus);}catch{quanLoc=null;console.error('V3 Quan Lộc registry unavailable');}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
@@ -150,7 +151,6 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(unitId)){
-   if(quanLoc===undefined){try{quanLoc=quanLocRegistry(root);}catch{quanLoc=null;}}
    if(!quanLoc)return null;
    const out=evaluateP2CrossWaveCells(quanLoc.registries,prepared.handle,[quanLoc.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
