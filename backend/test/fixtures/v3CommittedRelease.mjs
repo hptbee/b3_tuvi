@@ -94,6 +94,13 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox': '2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c',
     // Điền Trạch batch 3 (palace family): Thiên Tướng :1.
     'v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox': '31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5',
+    // Huynh Đệ batch 1 (palace family): Thiên Phủ :1 (solo opening). Tử Vi :1 is withheld (latest AI decision: rejected revision).
+    'v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjE': 'deccd03e55e81ed67ff3e1f018535451630d3180fcacfdc94bd3f06929fec150',
+    // Thiên Di batch 2 (solo openings): Thiên Cơ :1, Cự Môn :1, Thiên Tướng :1, Thiên Lương :1.
+    'v3u-UDI6dGhpZW5fY286dGhpZW5fZGk6MQ': '4110461c304f2eab7f336ef1a5010f1748b7ffc0549f4ea36209c9f4bc069693',
+    'v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE': '111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ': 'fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ': 'afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da',
     // Quan Lộc batch 3 (palace family): Tử Vi :2, Phá Quân :4.
     'v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg': '69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1',
     'v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA': '1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743'

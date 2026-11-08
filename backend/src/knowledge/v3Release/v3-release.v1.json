@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "f56f13506c92fcc247a2673c363e50abfad2ef1547a571d1e3343117129bd241",
-    "aiLedgerSha256": "da176e50307e3d95ba944dddff86dcea36a8453621110a74e14c6c9b327ba5a1",
+    "packetSha256": "5f11023bf82e6e3da89a5f562b02df0f6be4c5a5647894a5cded4cc72c8fe29e",
+    "aiLedgerSha256": "29f3a1d37aef93480c811c7faed57d4442d5768d15a02f0d69d025f91bc0f00d",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "9dce8777665eb45aeb995e125a8e48c01abbb7a31eda038018cff3c224083b4c"
+    "reportsSha256": "c86d261bf575244ffdb7ce14aeadd45235ce79cb9beef8700198e59f72f82e03"
   },
   "candidates": [
     {
@@ -2155,6 +2155,135 @@
         "relationNoticeVi": "Mục Tử Vi trong phần Điền Trạch luận cùng cặp sao này theo cách khác: “Thiên Tướng đồng hữu kiến thành gia nghiệp, đắc Tả Hữu Xương Khúc”, tức có sẵn cơ nghiệp, kèm việc được Tả Phù, Hữu Bật, Văn Xương, Văn Khúc. Hai câu thuộc hai mục khác nhau, cùng là lời luận cát lợi nhưng nói khác nhau (tự tạo lập so với có sẵn cơ nghiệp); chúng được nêu song song, không gộp hay cộng trừ với nhau. Vế “đắc Tả Hữu Xương Khúc” chưa được xác định là điều kiện hay lời nói thêm, nên không được dùng làm điều kiện ở đây.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Điền Trạch.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dHVfdmk6aHV5bmhfZGU6MQ",
+      "publication": "withheld"
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjE",
+      "publication": "released",
+      "contentDigest": "deccd03e55e81ed67ff3e1f018535451630d3180fcacfdc94bd3f06929fec150",
+      "publicContent": {
+        "starId": "thien_phu",
+        "palace": "huynh_de",
+        "cohostStarIds": [],
+        "polarity": "neutral",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Phủ ở cung Huynh Đệ: “hữu ngũ nhân”, tức có năm anh chị em."
+        ],
+        "conditionVi": "Thiên Phủ ở cung Huynh Đệ và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Phủ đồng cung Tử Vi hoặc Liêm Trinh, mục Thiên Phủ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Phủ đồng cung Vũ Khúc, mục Thiên Phủ không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “kiến Dương Đà Hỏa Linh Không Kiếp chỉ nhị nhân”: trong cung Huynh Đệ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chỉ có hai người; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Khi các sát tinh này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của chính những sao này trong phần Huynh Đệ có lời luận riêng về anh chị em (số người, hòa hay khắc), chưa có quy ước được chấp nhận để phân định với lời luận này, nên lời luận không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Phủ hữu ngũ nhân” là câu mở đầu mục Thiên Phủ trong cung Huynh Đệ và chỉ nêu con số năm người theo sách cổ; sách không nói rõ con số ấy được tính như thế nào. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Phủ đứng một mình ở cung Huynh Đệ. Khi Thiên Phủ đồng cung chính tinh khác, mục Thiên Phủ có các câu riêng cho từng cặp (với Tử Vi, Liêm Trinh). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Phủ trong phần cung Huynh Đệ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fY286dGhpZW5fZGk6MQ",
+      "publication": "released",
+      "contentDigest": "4110461c304f2eab7f336ef1a5010f1748b7ffc0549f4ea36209c9f4bc069693",
+      "publicContent": {
+        "starId": "thien_co",
+        "palace": "thien_di",
+        "cohostStarIds": [],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Cơ ở cung Thiên Di: “xuất ngoại ngộ quý, cư gia hữu thị phi”, tức ra ngoài thì gặp người quý, còn ở nhà thì có chuyện thị phi, điều tiếng."
+        ],
+        "conditionVi": "Thiên Cơ ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Sửu, Tỵ, Ngọ, Mùi hoặc Hợi). Khi Thiên Cơ đồng cung Cự Môn, Thiên Lương hoặc Thái Âm, mục Thiên Cơ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh tại ngoại đa thị phi, thân bất an tĩnh”: trong cung Thiên Di gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì ra ngoài nhiều thị phi, thân không yên; khi đó lời luận này không áp dụng. Câu cuối mục này không nhắc Địa Không, Địa Kiếp, nên riêng hai sao này không loại trừ lời luận. Tuy vậy, khi cung Thiên Di có Địa Không hoặc Địa Kiếp cùng Văn Xương hoặc Hữu Bật, mục Văn Xương và mục Hữu Bật trong cùng phần ghi vế bất lợi “gia Dương Đà Hỏa Linh Không Kiếp” (ra ngoài kém yên ổn, cùng người tranh cạnh), chưa được đối chiếu với lời luận này, nên lời luận không được hiển thị. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây. Khi bốn sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt thuận khi ra ngoài lẫn mặt bất lợi khi ở nhà; hai vế được trình bày ngang nhau. Đây không phải lời khuyên nên hay không nên đi, cũng không phải lời đoán chắc chắn về các chuyến đi hay chuyện gia đình thực tế, và không xóa bỏ các lời luận khác trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Cơ xuất ngoại ngộ quý, cư gia hữu thị phi” là câu mở đầu mục Thiên Cơ trong cung Thiên Di, gồm hai vế: “xuất ngoại ngộ quý” là ra ngoài gặp người quý; “cư gia hữu thị phi” là ở nhà có thị phi. Cả hai vế được giữ nguyên, không vế nào bị lược bỏ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Cơ đứng một mình ở Thiên Di. Khi Thiên Cơ đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Cơ.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE",
+      "publication": "released",
+      "contentDigest": "111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a",
+      "publicContent": {
+        "starId": "cu_mon",
+        "palace": "thien_di",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Toàn Thư luận Cự Môn ở cung Thiên Di: “xuất ngoại lao tâm bất an, dữ nhân bất túc, đa thị phi”, tức ra ngoài thì nhọc lòng, không yên, cùng người khác có điều không vừa ý và nhiều thị phi."
+        ],
+        "conditionVi": "Cự Môn ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Thìn, Tỵ, Ngọ, Tuất hoặc Hợi). Khi Cự Môn đồng cung Thái Dương, Thiên Cơ hoặc Thiên Đồng, mục Cự Môn không có câu riêng cho cặp sao ấy, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp dũ thậm”: gặp các sát tinh này thì điều bất lợi trên càng nặng hơn. Mức nặng hơn ấy chưa được mã hóa ở đây, nên khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, lời luận không được hiển thị (không thay bằng mức nhẹ hơn). Ngoài ra, trong cùng phần Thiên Di, mục Kình Dương và mục Đà La luận khác nhau theo sao ở cung miếu hay hãm (quy ước về độ sáng của sao chưa được chấp thuận). Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây.",
+        "cautionVi": "Đây là lời luận bất lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời đoán chắc chắn về các chuyến đi hay các mối quan hệ thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Cự Môn xuất ngoại lao tâm bất an, dữ nhân bất túc, đa thị phi” là câu mở đầu mục Cự Môn trong cung Thiên Di: “lao tâm bất an” là nhọc lòng, không yên; “dữ nhân bất túc” là cùng người khác có điều không trọn; “đa thị phi” là nhiều điều tiếng. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Cự Môn đứng một mình ở Thiên Di. Khi Cự Môn đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Cự Môn.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ",
+      "publication": "released",
+      "contentDigest": "fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565",
+      "publicContent": {
+        "starId": "thien_tuong",
+        "palace": "thien_di",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Tướng ở cung Thiên Di: “xuất ngoại quý nhân đề tê”, tức ra ngoài được quý nhân nâng đỡ, dìu dắt."
+        ],
+        "conditionVi": "Thiên Tướng ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Tướng đồng cung Tử Vi, Vũ Khúc hoặc Liêm Trinh, mục Thiên Tướng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Cuối mục Thiên Tướng, sau vế “Liêm Trinh đồng”, sách ghi “gia Dương Đà Hỏa Linh chiêu thị phi, tiểu nhân bất túc”; ở đây câu này được hiểu theo nghĩa rộng, áp cho cả mục: trong cung Thiên Di gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì lời luận này không áp dụng. Câu cuối mục này không nhắc Địa Không, Địa Kiếp, nên riêng hai sao này không loại trừ lời luận. Tuy vậy, khi cung Thiên Di có Địa Không hoặc Địa Kiếp cùng Văn Xương hoặc Hữu Bật, mục Văn Xương và mục Hữu Bật trong cùng phần ghi vế bất lợi “gia Dương Đà Hỏa Linh Không Kiếp” (ra ngoài kém yên ổn, cùng người tranh cạnh), chưa được đối chiếu với lời luận này, nên lời luận không được hiển thị. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây. Khi bốn sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời bảo đảm hay lời đoán chắc chắn về các chuyến đi thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Tướng xuất ngoại quý nhân đề tê” là câu mở đầu mục Thiên Tướng trong cung Thiên Di: “quý nhân” là người quý, “đề tê” là nâng đỡ, dìu dắt. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Tướng đứng một mình ở Thiên Di. Khi Thiên Tướng đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Tướng.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ",
+      "publication": "released",
+      "contentDigest": "afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da",
+      "publicContent": {
+        "starId": "thien_luong",
+        "palace": "thien_di",
+        "cohostStarIds": [],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Thiên Lương ở cung Thiên Di: “xuất ngoại cận quý, quý nhân thành tựu”, tức ra ngoài được gần người quý, nhờ quý nhân mà việc được thành tựu."
+        ],
+        "conditionVi": "Thiên Lương ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Sửu, Tỵ, Ngọ, Mùi hoặc Hợi). Khi Thiên Lương đồng cung Thiên Đồng hoặc Thiên Cơ, mục Thiên Lương có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, mục Thiên Lương không có câu riêng cho cặp sao ấy, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Thiên Lương không có câu nào về sát tinh. Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, lời luận không được hiển thị: trong cùng phần Thiên Di, mục Kình Dương và mục Đà La luận khác nhau theo sao ở cung miếu hay hãm (quy ước về độ sáng của sao chưa được chấp thuận), còn các mục sát tinh và phụ tinh khác có vế riêng chưa được đối chiếu với lời luận này. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời bảo đảm hay lời đoán chắc chắn về các chuyến đi thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Thiên Lương xuất ngoại cận quý, quý nhân thành tựu” là câu mở đầu mục Thiên Lương trong cung Thiên Di: “cận quý” là gần người quý, “quý nhân thành tựu” là được quý nhân giúp cho thành việc. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Lương đứng một mình ở Thiên Di. Khi Thiên Lương đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Lương.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
