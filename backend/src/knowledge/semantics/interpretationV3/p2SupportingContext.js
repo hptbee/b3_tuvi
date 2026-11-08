@@ -56,7 +56,7 @@ export function loadP2SupportingContext(root){
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
   if(known.has(raw.unitId))fail('SUPPORTING_CONTEXT_DUPLICATE_ID');known.add(raw.unitId);
   const input={...context,raw},compiled=compileP2Placement(input);
-  if(!compiled.valid||compiled.wave!==5)fail(`SUPPORTING_CONTEXT_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
+  if(!compiled.valid||compiled.sourceFamily!=='SUPPORTING_T1')fail(`SUPPORTING_CONTEXT_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
   const prepared=prepareV3P2Unit(compiled.unit,input,relations);
   if(!prepared.valid)fail(`SUPPORTING_CONTEXT_PREPARATION_FAILED:${raw.unitId}:${prepared.errors.map(e=>e.code).join(',')}`);
   handles.push(prepared.handle);
