@@ -55,7 +55,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Phúc Đức batch 1 (phuc-duc-batch1-cohort, palace family), in PHUC_DUC_BATCH1_UNIT_IDS order.
  "93cdd92862cba2a4dabfeb758f3961a5e4c95f484227c5e9a2c838a6206e946e","a297d9272a841b1c42437fdc1ce2346dcf0f7d2d392ce9e227eb42d0a8e26d6f","6e73e81c695fabcfe53e3647083cf4c76f9682fcf7d34382039e29199f37ca94","f2d1e2bf5077d98919035e8a0261a92ff8ffcdd34763586edbd1551a2a3ed21a",
  // Điền Trạch batch 1 (dien-trach-batch1-cohort, palace family), in DIEN_TRACH_BATCH1_UNIT_IDS order.
- "f6f3338e7c77ac93c8ab62e8077d8583aff6fd1f0c7f73c31b2403374c315454","9239f9233f21b888af48c0185c9c0330a069ba6aabad704921db72f400d557f8"]);
+ "f6f3338e7c77ac93c8ab62e8077d8583aff6fd1f0c7f73c31b2403374c315454","9239f9233f21b888af48c0185c9c0330a069ba6aabad704921db72f400d557f8",
+ // Điền Trạch batch 3 (dien-trach-batch3-cohort, palace family), in DIEN_TRACH_BATCH3_UNIT_IDS order.
+ "e02fcb712678037415e7cbdca4473aa8a85cdc8059be7ddfbe62cca4590ef2cd"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

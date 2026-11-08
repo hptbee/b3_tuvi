@@ -1,0 +1,326 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:thien_tuong:dien_trach:1#positive",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 1,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "thien_quy",
+          "hoa_cai",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "phuc_binh",
+          "dieu_khach",
+          "qua_tu",
+          "thien_hinh",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "Host and co-host share Điền Trạch at a stated branch, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#excluded_malefic",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "thien_quy",
+          "hoa_cai",
+          "benh_phu",
+          "hoa_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "dieu_khach",
+          "qua_tu",
+          "thien_hinh",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds and one of the six malefics of the co-host clause is in Điền Trạch: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 25,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "pha_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_cai",
+          "benh_phu",
+          "dia_khong",
+          "thien_la"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The pair holds; a malefic sits only in the opposite palace. HOST_PLUS_OPPOSITE (B3-ADJ-v1-016) is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#excluded_da_linh",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "excluded_da_linh",
+      "input": {
+        "year": 1960,
+        "month": 7,
+        "day": 16,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "hoa_cai",
+          "benh_phu",
+          "linh_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds with Đà La or Linh Tinh in Điền Trạch: J2:785 陀羅退祖辛勤度日 / J2:787 鈴星退祖 (CO-1 arm): EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#wrong_host",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Điền Trạch: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#wrong_cohost",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "van_xuong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phong_cao",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is in Điền Trạch with another main star, not the named co-host: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:dien_trach:1#solo_host",
+      "unitId": "P2:thien_tuong:dien_trach:1",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "phong_cao",
+          "bat_toa",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is alone among main stars in Điền Trạch: the pair unit does not apply."
+    },
+    {
+      "id": "dien_trach#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_tho",
+          "thien_phuc",
+          "co_than",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "van_xuong",
+          "thien_viet",
+          "thai_phu",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": null,
+      "why": "No main star in the dien_trach palace (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}
