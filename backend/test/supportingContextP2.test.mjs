@@ -107,10 +107,15 @@ test('representative existing J2 encodings remain byte-equivalent to the actual 
  const filename=path.join(directory,'previous.mjs');fs.writeFileSync(filename,source);
  const previous=await import(pathToFileURL(filename).href),{packet,...context}=loadP2EncodingInputs(root);
  const ids=['tu_vi','thien_co','thai_duong','vu_khuc','thien_dong','liem_trinh','thien_phu','thai_am','tham_lang','cu_mon','thien_tuong','thien_luong','that_sat','pha_quan'];
+ let valid=0;const refused=[];
  for(const id of ids){
   const raw=packet.units.find(u=>u.starId===id);assert.ok(raw,id);
-  assert.equal(JSON.stringify(compileP2Placement({...context,raw})),JSON.stringify(previous.compileP2Placement({...context,raw})),id);
+  const old=previous.compileP2Placement({...context,raw}),current=compileP2Placement({...context,raw});
+  assert.equal(JSON.stringify(current),JSON.stringify(old),id);
+  if(old.valid)valid++;else{refused.push(id);assert.equal(old.errors[0].code,'P2_REGISTRY_MISMATCH',id);}
  }
+ assert.equal(valid,11,'the compatibility control must exercise actual successful old encodings');
+ assert.deepEqual(refused,['tu_vi','thien_dong','thien_phu'],'preserve the three known CSI migration refusals');
 });
 
 test('source loader rejects redirected, hardlinked, nonregular and oversized source files',t=>{
