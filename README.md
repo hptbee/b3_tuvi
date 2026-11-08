@@ -1,5 +1,7 @@
 # Chiêm nghiệm — Tử Vi & Thần Số Học (`b3_tuvi`)
 
+> **Supporting-star campaign checkpoint (2026-11-08, IN_PROGRESS):** development is isolated on `feature/phutinh`; the inspected main baseline `c52fb6cd` still has 51 canonical supporting records, 37 released. Integration checkpoint `36ec85a5` has **52 canonical / 37 RELEASED / 15 WITHHELD / 27 unregistered** after the source-scoped Lưu Hà addition. No new public release or deployment is claimed. See the [campaign tracker](docs/engineering/supporting-campaign/README.md) for source limits, pending eligible editorial review and final acceptance. The older dated main overview below is preserved as a historical checkpoint.
+
 Ứng dụng web giúp người dùng khám phá lá số Tử Vi và tìm hiểu các góc nhìn về bản thân. Giao diện theo hướng **landing page**, với menu ngang, phần giới thiệu, hai khu vực Tử Vi/Thần Số Học, form lập lá số và FAQ.
 
 **Tử Vi đã có công cụ tính.** **Thần Số Học** có báo cáo nhiều chương trên `/than-so-hoc`: bảy chỉ số cốt lõi, lưới ngày sinh/tên/ghép, chu kỳ 9 năm/12 tháng, đỉnh/thử thách, **154 bài diễn giải** (catalog `1.2.0`), xuất/nhập JSON (tính lại trên server), in A4, và **năm nhóm chỉ số nâng cao chỉ công thức** (Hidden Passion, Karmic Lessons, Balance, Rational Thought, Bridge — PR #31): hiển thị số và trace, **lời luận withheld**. Quy ước `pythagorean-vn-v1` `1.2.0`; chưa `FORMULA_SOURCE_VERIFIED` hay phát hành production. Xem [trạng thái triển khai](docs/numerology/IMPLEMENTATION_STATUS.md) và [Roadmap Thần Số Học](docs/planning/ROADMAP_NUMEROLOGY_A_TO_Z.md).

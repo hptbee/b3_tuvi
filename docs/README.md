@@ -1,5 +1,7 @@
 # Documentation index (`b3_tuvi`)
 
+> **Supporting-star campaign navigation — 2026-11-08:** [campaign tracker](engineering/supporting-campaign/README.md), [bounded inventory](engineering/supporting-campaign/INVENTORY.md), [placement evidence index](engineering/supporting-campaign/placement/README.md), [private Khốc/Hư source successors](engineering/supporting-campaign/contextual-sources/README.md), and [WITHHELD Lưu Hà registration](engineering/release-preparation/supporting-luu-ha-1/README.md). Main baseline `c52fb6cd` has 51 canonical / 37 RELEASED; supporting integration checkpoint `36ec85a5` has 52 / 37, 15 WITHHELD and 27 unregistered. These are distinct branch scopes, not production measures. Final merged-head acceptance and the one supporting-to-main PR remain pending; no new editorial approval or public release is recorded by this documentation.
+
 Single navigation entry for human-readable documentation. Runtime knowledge JSON, decision records, passages, and reviews stay under [`knowledge/`](knowledge/) with stable paths (see [path-sensitive files](engineering/meta/PATH_SENSITIVE_FILES.md)).
 
 ## Start here
