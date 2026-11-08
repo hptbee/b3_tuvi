@@ -1,0 +1,37 @@
+{
+  "schema": "b3.palace-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "specsRef": "docs/knowledge/research/contextual-stars-v2/SPECS.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/contextual-stars-v2/SPECS.json": "6184a40ef71997fdb294ec1ee1e820f8f5677dec136f1de29edaa7842444ac0a",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+    "docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json": "7b0b8f4c0a3080c2680fb84c54dbbb8953bd900af6c84f63393f85c70c272308"
+  },
+  "families": [
+    {
+      "id": "phucduc1",
+      "palace": "phuc_duc",
+      "packetRef": "docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json",
+      "stars": [
+        "thai_am",
+        "thien_co",
+        "thien_dong"
+      ],
+      "packet": "336764141f96d29ae418a57a1605381cc2c5be043cf4dedf5ec0e944d489a342",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_co:phuc_duc:1": "e7ad9387059a1c4c7710f7bbba59418ed8abd30e4f4d30a8c72026b7613f00a6",
+        "P2:thien_dong:phuc_duc:1": "0104a53c0678c97be8ea9c5c345d3799169b7d6e4afe1cada6f659fe955a3d4b",
+        "P2:thien_dong:phuc_duc:2": "ff7260ca5278fcb66bf4d7e7aa0de0c82118efed5ce7fe9ec16c4fe47e366b66",
+        "P2:thai_am:phuc_duc:1": "5ba665a3c3aaf3b34b9706fc37e42ff96d857bc6e9b7c87b150f20d4bbfeeec7"
+      }
+    }
+  ]
+}

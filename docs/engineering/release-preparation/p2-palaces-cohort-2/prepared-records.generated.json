@@ -5,14 +5,14 @@
   "publication": "WITHHELD",
   "releaseDecisionsWritten": 0,
   "baselineCoverage": {
-    "releasedCells": 12,
+    "releasedCells": 34,
     "totalCells": 168,
-    "registeredRecords": 30,
-    "releasedRecords": 23,
+    "registeredRecords": 72,
+    "releasedRecords": 60,
     "byState": null,
     "ledgerSnapshot": {
       "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
-      "matchesCurrentRelease": true
+      "matchesCurrentRelease": false
     }
   },
   "sourcePacketSha256": "8fdd5ee15684c4bf6843f7f2f203a994aa5fd34a6aa5e8519604bc2fdebf99bb",

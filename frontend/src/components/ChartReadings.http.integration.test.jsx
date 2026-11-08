@@ -212,12 +212,17 @@ const palaceCases=[
  // undetermined: the solo opening P2:thien_phu:no_boc:1 is DOES_NOT_APPLY here only under SCOPE-1 (its SOLO_GATE_REMOVE alternative applies).
  ['Thiên Phủ + Tử Vi at Nô Bộc',birth(22,2,1960,10,1),['P2:thien_phu:no_boc:2'],true,'released','thien_phu','no_boc'],
  ['Thiên Tướng + Tử Vi at Nô Bộc',birth(16,1,1960,4,1),['P2:thien_tuong:no_boc:1'],false,'released','thien_tuong','no_boc'],
+ // Phúc Đức batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units).
+ ['Thiên Cơ + Thiên Lương at Phúc Đức',birth(16,4,1960,16,-1),['P2:thien_co:phuc_duc:1'],false,'released','thien_co','phuc_duc'],
+ ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
+ ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
+ ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(68);expect(committedReleasedCount).toBe(56);
+ expect(artifact.candidates).toHaveLength(72);expect(committedReleasedCount).toBe(60);
  // Withheld: the six OD-PP-1 commissioned rejections, Thiên Đồng 04a (rights wording), the Quan Lộc batch.
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:thien_dong:04a','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 });
