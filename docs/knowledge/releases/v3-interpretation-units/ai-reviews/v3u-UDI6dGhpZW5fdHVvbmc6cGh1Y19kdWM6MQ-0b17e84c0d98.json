@@ -1,0 +1,34 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:25:22Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Paragraph renders J2-802 clause 紫微同快樂 as đồng cung Tử Vi thì khoái lạc (vui vẻ); faithful. Quoted exclusion tails match J2-802 (加羊陀火鈴空劫不得心靜) and J2-790 (加羊陀鈴空劫福薄). Opening clause 安逸享福有壽 correctly kept separate. Only short quotations used."}
+    ]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Condition encodes Thiên Tướng present plus same_palace with Tử Vi in Phúc Đức, matching the source; Thìn/Tuất note is correct for this pair. Exclusion items[0] (any of the six sát in Phúc Đức) is a superset of the supporting-star adverse branches, so effective exclusion is conservative and matches exclusionVi. No age, sex, brightness or Tứ Hóa condition invented on the condition side."},
+      {"severity": "LOW", "text": "Tử Vi tail (J2-790) omits Hỏa Tinh while the Thiên Tướng tail (J2-802) includes it; the record applies the broader six-star set, which is disclosed and conservative (suppresses rather than over-applies the favourable reading)."}
+    ]},
+    "polarity_preservation": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Favourable reading not amplified; adverse sát tails are stated plainly (lòng không được tĩnh, phúc mỏng) and cautionVi states other unfavourable readings are not erased."}
+    ]},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": []},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Opposite-palace convention dispute (CO-1/EX-1 alternatives) is disclosed and resolved by non-display; relation to the separate Tử Vi-section clause (天府天相同終身獲吉) is disclosed without merging or netting."}
+    ]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": []},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phúc Đức, Thiên Tướng entry; consistent with locator J2 line 802. Source authentication and rights remain UNRESOLVED and are not claimed."}
+    ]}
+  },
+  "summary": "Approved. The single favourable clause 紫微同快樂 (J2-802) is faithfully paraphrased, its co-host condition is encoded exactly, adverse sát-star tails from both the Thiên Tướng and Tử Vi entries are disclosed and conservatively excluded, relation and convention disputes are disclosed, and no unsupported or certain claims are made.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

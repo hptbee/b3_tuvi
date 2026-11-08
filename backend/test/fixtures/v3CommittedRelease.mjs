@@ -73,7 +73,12 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6bGllbV90cmluaDpwaHVfdGhlOjE': '8a68aca129aa45798a57ec5f0d6392849d7beaa35bf64cdc015a7cf6cffee0a3',
     'v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTox': '8ead6b48d59d780a014c5d6a4be78287ca9f9818678f3c3299f1be1d50a12100',
     'v3u-UDI6dGhpZW5fY286cGh1X3RoZTox': 'c5b0fe3b2a71c464bf66e1b877c8b6c940b5d15b4a5c65cbae775e0ffd86d88b',
-    'v3u-UDI6dGhpZW5fbHVvbmc6cGh1X3RoZTox': '74de262e354e3ae4a288b39039d6953888575fd91a46a807c0a14bae0e6e4a9b'
+    'v3u-UDI6dGhpZW5fbHVvbmc6cGh1X3RoZTox': '74de262e354e3ae4a288b39039d6953888575fd91a46a807c0a14bae0e6e4a9b',
+    // Phúc Đức batch 2 (palace family): Tử Vi :1, Cự Môn :1, Thiên Tướng :1, Phá Quân :1.
+    'v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ': '847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4',
+    'v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE': '70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6MQ': '0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd',
+    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
