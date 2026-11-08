@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Latest supporting integration checkpoint — 2026-11-08 Asia/Saigon, IN_PROGRESS.** On `feature/phutinh` at `e76bddfb25c9bfc462bc167019f1c366164b0497`, general knowledge is **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered** across79 identities. Supporting contextual records are **2 canonical /0 RELEASED**, both Giải Thần and WITHHELD. This supersedes earlier supporting-branch checkpoints below, not historical main facts. Main remains `c52fb6cddd13001a6154a490a71c4c6a2421f6ce`; final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) exists and remains DRAFT. Full backend acceptance is running on isolated `e76bddfb`; frontend full acceptance and reconciliation with major [#438](https://github.com/hptbee/b3_tuvi/pull/438) remain pending. No new editorial approval, release or deployment is claimed.
+
 This product repository is attached to B3. Do not copy B3 skills into this repo. Load the smallest relevant slice.
 
 ## Locate B3

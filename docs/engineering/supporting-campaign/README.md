@@ -1,5 +1,85 @@
 # Supporting-star completion campaign tracker
 
+## Latest verified integration — 2026-11-08 Asia/Saigon
+
+This section supersedes the earlier dated checkpoint below for the supporting
+branch only. Latest inspected main is c52fb6cddd13001a6154a490a71c4c6a2421f6ce.
+Supporting runtime/source integration is e76bddfb25c9bfc462bc167019f1c366164b0497.
+The one final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) is OPEN/DRAFT;
+major [#438](https://github.com/hptbee/b3_tuvi/pull/438) is still open. Do not
+merge the final supporting PR before actual acceptance and safe reconciliation.
+No final-main, hosted-CI, native-Windows, Docker or deployment PASS is claimed.
+
+Fourteen internal PRs are merged into feature/phutinh: #443–#448, #450, #452,
+#466–#471. In particular, #450 completes six bounded source-reproduction inputs
+and authentic rejection-motivated Thiên Tài/Giải Thần wording revisions; #452
+adds the private source-bound compiler; #466–#468 add the sparse source index,
+HTTP/React controls and historical checkpoint; #469 isolates SUPPORTING_T1 from
+the major-star wave5 namespace; #470 registers two Giải Thần contextual units
+WITHHELD; #471 reconciles the original948-cell census and regression runner.
+
+| Dimension | Verified branch state | Limit |
+|---|---|---|
+| General identities |79 catalog,52canonical,27unregistered | Lưu Hà is the single new canonical general record |
+| General publication |37 RELEASED,15 WITHHELD | Existing releases unchanged; no new approval |
+| Placement evidence |79 indexed:68finite source comparisons,11written-rule references | Not79globallyverified natal formulas; school/brightness ambiguities retained |
+| New placement controls |48controlledlunarinputs/576TháiTuế ring positions;6realLưuHàgeometry casts | Separate source-comparative versus ENGINE_CAST evidence |
+| Precise contextual sources |11 supporting cells, including2privateKhốc/Hư proposals | Complete chapter11 reconciliation remains unresolved |
+| Heading discovery |54individual,27group-only,867boundedheadingabsences among948lookups | One edition/exact-name scan; group is not individual meaning, absence is not global |
+| Canonical supporting contextual |2GiảiThần units:ĐiềnTrạch /TàiBạch, bothWITHHELD |0RELEASED,0publiclyauthorizedsupportingcontextual units |
+| Major-star preservation |45/59 artifactRELEASED,23/168cells;44authorizedatunchangedbase | GlobalV3 now45/61; supporting cells never inflate168majorcells |
+| Editorial preparation |13general+2contextual exact-current privatebundles prepared | REVIEW_NOT_PERFORMED; no configuredeligibleClaude/Fableexecution |
+| Public delivery |ActualHTTP/client/React withheldanduncertain paths tested | Synthetic future-release controls are not real approvals |
+
+The six full-source preparation inputs do not authenticate an edition or clear
+rights. Thiếu Âm and Tướng Quân exact original context remain blocked; Tướng
+Quân also remains malformed and lacks an authentic motivating correction report.
+The other27 general-unregistered identities retain individual source/identity
+and group-attribution blockers in existing source audits. The heading scan does
+not resolve those general-meaning blockers. A bounded Thiên Không/Mệnh follow-up
+is checking Không/Đào and Không/Hồng identities and actual chart geometry; it is
+not an executable, registered or released interpretation.
+
+### Executed verification and current acceptance
+
+- Source-family namespace compatibility:8/8testsPASS, independently8/8PASS.
+  Both supporting compiled units remain exact matches to pre-change units;
+  eleven valid old J2 encodings and three known migration refusals are retained.
+- Registration integration: initial51/54testsPASS,3metadataFAIL. Corrected47/47
+  testsPASS. M2replay preserved all4casts and observations; only executor code
+  fingerprint changed. Two existing Quan Lộc generated summaries changed only
+  global registeredRecords59→61. All59oldartifact/ledger rows unchanged.
+- Campaign/source/held/geometry: initial29/31PASS then31/32PASS exposed stale
+  baseline assumptions; corrected32/32PASS. Postregistration census and fixture
+  classification10/10PASS. Independent focused coordination review13/13PASS;
+  postregistration metadata re-review found no issues.
+- UI author45focusedtestsPASS, strengthenedHTTP7/7PASS; independent20unit
+  testsPASS. No full integrated frontend claim follows from these results.
+- Trusted-base ledgervalidatorPASS atc52fb6cd; V3builder--checkPASS; researchfreeze
+  reports0wouldAdd/0changedExisting/0pinBlobMismatch/0unauthorizedoverrides.
+- Source index:7Python testsPASS, metadataPASS, exact hash-pinnedPDFreplayPASS.
+  Independent source review reproduced GiảiThần PDFcapture,3source references
+  and16editorialfield hashes. No sourceauthentication or editorial approval.
+- Independent code/security and domain reviews found no outstanding HIGH/MEDIUM
+  findings in accepted internal changes. LOW heading-coordinate binding and
+  successor compiler-family documentation findings were corrected/re-reviewed.
+- Full backend acceptance is IN_PROGRESS at immutable e76bddfb in an isolated QA
+  worktree, Node22.23.4 Linuxx64, canonical runner TEST_JOBS2 with full execution
+  evidence and continue-on-failure collection. Full frontend acceptance follows
+  after backend HTTP work. Pending runs are not PASS.
+
+Future updated deployment must include the three new V3 source inputs listed
+in the [Giải Thần registration receipt](../release-preparation/supporting-giai-context-1/README.md).
+Missing input keeps the whole library closed. This is a deferred deployment
+prerequisite; do not modify Docker files or weaken tests in this campaign.
+
+Continue: finish actual acceptance, review the bounded new source lead, append
+its precise disposition, reconcile latest main and major-star changes, refresh
+source/release/coverage checks and this checkpoint. Keep all new content WITHHELD
+until genuine eligible editorial review; do not make owner/source decisions.
+
+---
+
 **Checkpoint: 2026-11-08 — IN_PROGRESS.** This is the versioned tracker for the supporting campaign, separate from the concurrent major-star campaign. It does not grant source authentication, rights clearance, domain adoption, editorial approval or publication.
 
 The inspected main baseline is `c52fb6cddd13001a6154a490a71c4c6a2421f6ce`. This document was prepared from supporting integration `36ec85a52188f65e50a54610366d9eda305c4794`. Later integration owners must regenerate affected measurements and record their actual tested SHA; these are checkpoint facts, not permanent counters.
