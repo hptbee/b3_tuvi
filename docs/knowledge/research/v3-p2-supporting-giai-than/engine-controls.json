@@ -1,0 +1,137 @@
+{
+  "schema": "b3.supporting-p2-engine-controls/1",
+  "fixtureClass": "ENGINE_CAST",
+  "limitations": "Constructed nonpersonal inputs cast by the actual B3 engine. Geometry observations are not independent placement proof, expert approval, source authentication or editorial release. Unknown-calendar is a real accepted date; a complete COMPUTED natal cast with this simple host predicate has no naturally unknown operand.",
+  "enginePins": {
+    "backend/src/engine/tuviRules.mjs": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+    "backend/src/engine/starCatalog.js": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317",
+    "backend/src/engine/schoolProfile.js": "992e1498471c504602df59d0eda3ef3df5e8b0d17a7cfb195512128068531734",
+    "backend/src/knowledge/semantics/interpretationV3/natalCast.js": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c"
+  },
+  "cases": [
+    {
+      "id": "positive_dien",
+      "kind": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "branchId": 3,
+        "palaceId": "dien_trach",
+        "stars": [
+          "phuong_cac",
+          "thien_ma",
+          "giai_than",
+          "van_tinh",
+          "tieu_hao",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": {
+        "P2:giai_than:dien_trach:1": "APPLIES",
+        "P2:giai_than:tai_bach:1": "DOES_NOT_APPLY"
+      },
+      "expectationBasis": "T1§3.47 explicitly requires individual Giải Thần at either named function palace; the observed engine placement satisfies only its own matching anchor, with no added cohost or grade requirement."
+    },
+    {
+      "id": "positive_tai",
+      "kind": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "branchId": 3,
+        "palaceId": "tai_bach",
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuong_cac",
+          "thien_ma",
+          "giai_than",
+          "van_tinh",
+          "thien_tai",
+          "tieu_hao",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": {
+        "P2:giai_than:dien_trach:1": "DOES_NOT_APPLY",
+        "P2:giai_than:tai_bach:1": "APPLIES"
+      },
+      "expectationBasis": "T1§3.47 explicitly requires individual Giải Thần at either named function palace; the observed engine placement satisfies only its own matching anchor, with no added cohost or grade requirement."
+    },
+    {
+      "id": "negative_other_palace",
+      "kind": "ENGINE_CAST",
+      "input": {
+        "year": 1993,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "COMPUTED",
+        "branchId": 3,
+        "palaceId": "menh",
+        "stars": [
+          "phuong_cac",
+          "thien_ma",
+          "giai_than",
+          "van_tinh",
+          "tieu_hao",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": {
+        "P2:giai_than:dien_trach:1": "DOES_NOT_APPLY",
+        "P2:giai_than:tai_bach:1": "DOES_NOT_APPLY"
+      },
+      "expectationBasis": "T1§3.47 explicitly requires individual Giải Thần at either named function palace; the observed engine placement satisfies only its own matching anchor, with no added cohost or grade requirement."
+    },
+    {
+      "id": "unknown_calendar",
+      "kind": "ENGINE_CAST",
+      "input": {
+        "year": 1967,
+        "month": 7,
+        "day": 20,
+        "hour": 12,
+        "gender": 1
+      },
+      "observed": {
+        "calendarCertainty": "BOUNDARY_UNCERTAIN",
+        "branchId": 4,
+        "palaceId": "phuc_duc",
+        "stars": [
+          "thien_dong",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "hoa_quyen",
+          "tieu_hao",
+          "bach_ho",
+          "hoa_tinh"
+        ]
+      },
+      "expected": {
+        "P2:giai_than:dien_trach:1": "NOT_EVALUABLE",
+        "P2:giai_than:tai_bach:1": "NOT_EVALUABLE"
+      },
+      "expectationBasis": "Existing cross-wave calendar certainty guard; an uncertain cast cannot establish applicable source interpretation."
+    }
+  ]
+}

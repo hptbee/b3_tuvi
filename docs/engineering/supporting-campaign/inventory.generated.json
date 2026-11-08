@@ -2811,13 +2811,13 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.giai_than",
-        "sourceRevision": "a605be8d84b4843c98bc0955ca8dad4e2f04fbe14853ff2656140843cecb0465",
-        "contentDigest": "9fead024dad95a1ba79bcd288982960c08abc9a22a11cc1499c693744e0ca69d",
-        "editorialVersion": "supporting-giai-than.editorial.1",
+        "sourceRevision": "24f022d47a935b74a50824e74a716867e48002acc2e4dbf7140143930ac29e71",
+        "contentDigest": "3ccf2906e169f2e1d1b89a6482c3acf08698fc16a7f5bdf475a336507f6119d2",
+        "editorialVersion": "supporting-giai-than.editorial.1+giai_than.r7",
         "publication": "WITHHELD",
         "runtimeProjection": "WITHHELD",
         "releaseReasons": [
-          "AI_REJECTED"
+          "AI_NO_DECISION"
         ],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
@@ -3066,13 +3066,13 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thien_tai",
-        "sourceRevision": "95fc578f07d40c6039d9cffca4e44d6789e4d9db141721ff1f4aaff14f1080e3",
-        "contentDigest": "ae121c5baee2205b091b5994f594dc65fec112b2ae7ab2f4819fb18b608d72a8",
-        "editorialVersion": "supporting-thien-tai-proposal.1",
+        "sourceRevision": "fbef5d65c43a5877126a9bb0994fcd45f26405f943917b7609c4ef9ed7b1aa35",
+        "contentDigest": "60812176966f56b1101b5a804fc31129dd12ebd3bc8df0024367c99bea06ac67",
+        "editorialVersion": "supporting-thien-tai-proposal.1+thien_tai.r7",
         "publication": "WITHHELD",
         "runtimeProjection": "WITHHELD",
         "releaseReasons": [
-          "AI_REJECTED"
+          "AI_NO_DECISION"
         ],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
@@ -13064,7 +13064,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "3bd346422b36f1e0a30f88a2f8384db8d7ef0f7f9f4548fb9af8a36884fe052e",
+    "effectiveSupportingPacketSha256": "3a3c7472629a6b6190eb63d8f2b2ffa32d0f5e889cd9093097525bfd3181da6f",
     "effectiveV3PacketSha256": "d4550146546fe316cadff55e62b7a2de4fa3d40edeb7ec99bff8c2fd408fd838",
     "files": [
       {
@@ -13077,7 +13077,7 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "b9fbf55c099e2b2d92fe39aa26077aee3c10eb5d6bf86aac6433f2bb26c7757f"
+        "sha256": "c943ef240fa0f5010e1e8267cb7d55c4dc6bb77b6629462ae9fa7e11451f80f9"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",

@@ -165,6 +165,7 @@ export const unitTests = [
     'test/supportingCampaignInventory.test.mjs',
     'test/supportingContextualSources.test.mjs',
     'test/supportingHeldReview.test.mjs',
+    'test/supportingContextP2.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
