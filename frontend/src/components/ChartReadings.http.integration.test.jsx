@@ -217,6 +217,11 @@ const palaceCases=[
  ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
  ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
  ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
+ // Phu Thê batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units).
+ ['Liêm Trinh + Thất Sát at Phu Thê',birth(10,3,1961,22,1),['P2:liem_trinh:phu_the:1'],false,'released','liem_trinh','phu_the'],
+ ['Thất Sát + Liêm Trinh at Phu Thê',birth(10,3,1961,22,1),['P2:that_sat:phu_the:1'],false,'released','that_sat','phu_the'],
+ ['Thiên Cơ + Thiên Lương at Phu Thê',birth(1,3,1960,18,1),['P2:thien_co:phu_the:1'],false,'released','thien_co','phu_the'],
+ ['Thiên Lương + Thiên Cơ at Phu Thê',birth(1,3,1960,18,1),['P2:thien_luong:phu_the:1'],false,'released','thien_luong','phu_the'],
  // Phúc Đức batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units-2).
  ['Tử Vi + Phá Quân at Phúc Đức',birth(16,4,1961,10,1),['P2:tu_vi:phuc_duc:1'],false,'released','tu_vi','phuc_duc'],
  ['Cự Môn + Thiên Cơ at Phúc Đức',birth(1,3,1961,2,1),['P2:cu_mon:phuc_duc:1'],false,'released','cu_mon','phuc_duc'],
