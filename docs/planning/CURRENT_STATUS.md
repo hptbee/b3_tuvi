@@ -1,6 +1,34 @@
 # Tử Vi current status
 
-> **LIVE STATUS — 2026-11-07 / main `0c5622097bf9d9f6f49f0a33618eb7c6b8c2b9fe` (all PRs merged, 0 open).** The committed V3, general star and supporting-star JSONs are the source of release counts; the runtime's accepted-base pin independently governs conditional serving.
+> **LIVE STATUS — 2026-11-08 / `feature/chinhtinh` `643020a5` (after #488; + remaining-cells packet #486; chính tinh campaign, final PR #438 to `main` open, not merged).** Counts are computed from `backend/src/knowledge/v3Release/v3-release.v1.json` on that head; the generated [coverage matrix](chinhtinh-campaign/COVERAGE_MATRIX.md) holds the per-cell detail.
+> - **V3 artifact:** 116 registered candidates: **104 RELEASED, 12 WITHHELD**. **77/168** distinct chính tinh × functional-palace cells released; **11/14** Mệnh stars (Thái Dương, Thiên Đồng, Thất Sát not released at Mệnh).
+> - **Runtime (derived, not executed against a deployment):** `V3_DOMAIN_AUTHORITY_BASE` = `57eee207` (D-8a + D-8 S1/S2 active). A released unit counts as runtime-authorized when every `servedUnder` decision it declares is active at that pin (`scripts/planning/build-chinhtinh-coverage.mjs`). Result: **104 units / 77 cells / 11 Mệnh stars**. Serving still needs a Git-capable trusted runtime and an evaluable real chart; Git-less images fail closed.
+> - **Per palace (released cells / released units / withheld units):** Mệnh 11/27/7, Phúc Đức 9/11/0, Thiên Di 9/10/0, Phu Thê 8/8/0, Phụ Mẫu 7/7/0, Nô Bộc 5/6/0, Quan Lộc 5/5/5, Tài Bạch 5/11/0, Tử Tức 5/5/0, Điền Trạch 6/7/0, Tật Ách 5/5/0, Huynh Đệ 2/2/0.
+> - **Unreleased cells (91):** class counts SOURCE_READY_NEEDS_IMPLEMENTATION 63, BLOCKED_OTHER_DOMAIN 12, BLOCKED_D1 9, BLOCKED_H5 2, SOURCE_LIMITED 1, NO_SOURCE 4. Blocker types in the [remaining-cells packet](../knowledge/research/chinhtinh-remaining-cells/README.md) (cells per type; a cell can carry several): D-1 69, UNDEFINED_SET 24, D-3 14, HAO_KHONGVONG_IDENTITY 13, KIEN_ZONE 6, RECIPROCAL_CONTRADICTION 4, NO_ENTRY 4, H5_J2_604 4, MID_ENTRY_TAIL 1, other 10.
+> - **Decisions:** D-8a (#391) and D-8 S1/S2 (#430) active. **OD-H5-SCOPE-01** (T-D / P-D) given by the owner in chat 2026-11-08 and recorded by an AI agent; **not pinned** in the runtime authority base. **D-1 brightness package #454: AWAITING OWNER** (not adopted). D-3, D-5 S3, 空亡/耗 identity, CO-1, EX-1 and source variants are not adopted.
+> - **Known defects (owner authorization or REVISIONS successors needed):** listed in `remaining-cells.json` `knownDefects` (five released units with gaps; Tử Tức lineage labels need a successor). #488 released Điền Trạch Tử Vi/Thiên Lương, Huynh Đệ Tử Vi and Tật Ách Thiên Phủ via REVISIONS-14 with corrections V3-CORR-02/03/04, which still need CODEOWNERS acceptance.
+> - **Known failing tests:** 9 attestation tests fail only when the machine's global git config signs commits with the owner's key (they pass with `GIT_CONFIG_GLOBAL` set to an empty file); 3 supporting-star count tests also fail on `main` since `e8286d07`. No hosted CI, Docker or deployment PASS is claimed here.
+> - Blocks below are historical.
+
+### Chính tinh grid at `feature/chinhtinh` 643020a5 (R released, R+W released with withheld sibling, W withheld only, c registered only, SL source limited, . none)
+
+| Palace \ Star | tu_vi | thien_phu | thai_duong | vu_khuc | thien_dong | liem_trinh | thai_am | tham_lang | cu_mon | thien_tuong | thien_co | thien_luong | that_sat | pha_quan |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| menh | R | R | c | R | W | R | R | R | R | R | R | R | W | R+W |
+| phu_mau | R | R | . | R | . | R | c | . | . | R | . | . | R | R |
+| phuc_duc | R | . | . | . | R | R | R | R | R | R | R | . | . | R |
+| dien_trach | R | R | . | . | . | R | . | . | c | R | R | R | . | . |
+| quan_loc | R+W | . | W | . | . | R+W | W | . | . | R | . | . | R+W | R |
+| no_boc | R | R | . | . | c | . | . | . | . | R | . | R | R | . |
+| thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | . |
+| tat_ach | R | R | c | . | . | . | . | . | . | R | . | . | R | R |
+| tai_bach | R | R | . | . | R | . | . | . | R | . | R | . | SL | . |
+| tu_tuc | . | R | . | R | . | R | . | . | R | . | c | R | . | . |
+| phu_the | R | . | . | . | . | R | . | . | R | R | R | R | R | R |
+| huynh_de | R | R | . | . | . | . | . | . | . | . | . | . | . | . |
+
+
+> **HISTORICAL (superseded by 2026-11-08 feature/chinhtinh) STATUS — 2026-11-07 / main `0c5622097bf9d9f6f49f0a33618eb7c6b8c2b9fe` (all PRs merged, 0 open).** The committed V3, general star and supporting-star JSONs are the source of release counts; the runtime's accepted-base pin independently governs conditional serving.
 > - **V3 artifact:** 45/59 RELEASED, 14 WITHHELD; **23/168** distinct major-star×functional-palace cells, **11/14** Mệnh stars, 27 Mệnh units and 18 non-Mệnh units. #431 added Thiên Cơ × Mệnh 03a, truly reviewed and RELEASED in JSON.
 > - **Runtime authority (branch `chinhtinh/domain-prerequisites`, pending merge to `feature/chinhtinh`):** `V3_DOMAIN_AUTHORITY_BASE` advances from `b2fe16ff` (D-8a only) to `57eee2073cd44fc8c19cfb8aad15f92f2804af3f` (merge of #430, which also contains #431), so D-8a and D-8 S1/S2 (D8-REG) are both active and Thiên Cơ 03a is served: **44 → 45 authorized V3 readings, 22 → 23 cells, 10 → 11/14 Mệnh stars** on a Git-capable trusted runtime. Git-less images intentionally fail closed.
 > - **General knowledge:** 1/14 major stars RELEASED. Supporting: **37/51 RELEASED, 14 WITHHELD, 51/79 registered (28 unregistered)**. #432 added `thien_khong` and `dao_hoa` as WITHHELD source intake, without approved public prose.
