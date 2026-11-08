@@ -1,0 +1,164 @@
+{
+ "schema": "b3.v3-editorial-revisions/1",
+ "libraryId": "v3-interpretation-units",
+ "policy": "b3-release-policy/3",
+ "revisions": [
+  {
+   "starId": "v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE",
+   "baseDigest": "2cc4f7719d5287f5453bcdb7359ba67f82d468f34919fe21e968de82d765f813",
+   "revision": 1,
+   "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE-2cc4f7719d52.json",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thất Sát ở cung Nô Bộc: “khi chủ, hữu cương cường chi bộc, đa đạo gia tài”, tức có kẻ dưới cứng cỏi, ngang bướng, lấn lướt người chủ, và hay lấy trộm của cải trong nhà."
+    ],
+    "conditionVi": "Thất Sát ở cung Nô Bộc và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Dần, Thìn, Ngọ, Thân hoặc Tuất). Khi Thất Sát đồng cung Vũ Khúc hoặc Liêm Trinh, mục Thất Sát có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thất Sát đồng cung Tử Vi, mục Thất Sát không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thất Sát, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp toàn, nan chiêu”: gặp đủ (“toàn”) Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì khó có được người giúp việc. Đó là một lời luận bất lợi khác của cùng mục, không được gộp vào lời luận này. Theo quy ước của dự án (chưa phải lời sách), chỉ cần cung Nô Bộc có một trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp là lời luận này không được hiển thị, vì chưa xác định được vế cuối ấy chi phối câu mở đầu đến đâu; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời đoán chắc chắn về những người thực tế quanh mình, và không quy kết ai là người xấu. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Thất Sát khi chủ hữu cương cường chi bộc, đa đạo gia tài” là câu mở đầu mục Thất Sát trong cung Nô Bộc: “khi chủ” là lấn lướt, coi thường chủ; “cương cường chi bộc” là kẻ dưới cứng cỏi, ngang bướng; “đa đạo gia tài” là hay lấy trộm của cải trong nhà. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở Nô Bộc. Khi Thất Sát đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thất Sát.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "0f3df460b7958fdb25b1108b2802ef972676f7f49fbc4d830747689fcfcff261",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "071d2bf7344b8b22b5afcce863b788e348152053d4a3ca70667aaa8457be6ce8",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "0e988a13e0ca3007e4deaf48bc9c6407161317ab1cac7e39fe4dd9e811982cb0",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ebcf79327936a7425280a537ed910fb333222a6cbf062a1762801f75b6c7b0cf",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "511b069b79fe05fab89b8416fac40332ead16eb027f68c5a96bc54ac82be8d97",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "e65742a9808354321ca2825577968b0e142e8701264b23b1eeef4f287833ea7c",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "d18ed34020fb87264ab50c079f2694316de9cb00dc1f038ff0b042dff6f0dd71",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "Text-only revision after the recorded rejection of the base digest; condition, exclusion tree, polarity and served scope unchanged. exclusionVi now states the source tail 全 as meeting all six malefics (gặp đủ) and labels the any-one suppression as a project convention (EX-1), not the book's words; the paragraph renders 多盜 as \"hay lấy trộm\", consistent with detailVi."
+  }
+ ]
+}
