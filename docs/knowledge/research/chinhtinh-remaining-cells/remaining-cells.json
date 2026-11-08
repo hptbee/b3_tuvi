@@ -1,7 +1,7 @@
 {
  "schema": "b3.chinhtinh-remaining-cells/1",
  "scope": "RESEARCH_ONLY",
- "recomputedAgainst": "feature/chinhtinh 5570842f backend/src/knowledge/v3Release/v3-release.v1.json",
+ "recomputedAgainst": "feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json",
  "cells": [
   {
    "cell": "dien_trach:cu_mon",
@@ -122,17 +122,10 @@
   },
   {
    "cell": "dien_trach:thien_luong",
-   "outcome": "BLOCKED",
+   "outcome": "RELEASED",
    "unitId": "P2:thien_luong:dien_trach:1",
-   "pr": null,
-   "blockers": [
-    {
-     "type": "OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER",
-     "j2Line": 767,
-     "verbatim": "天梁同有置晚年富",
-     "detail": "Unit approved, but its relationNoticeVi quotes an unreleased peer clause, which the serving rules forbid; it stays WITHHELD until a REVISIONS-n successor gets a fresh review."
-    }
-   ]
+   "pr": "#488",
+   "blockers": []
   },
   {
    "cell": "dien_trach:thien_phu",
@@ -143,17 +136,10 @@
   },
   {
    "cell": "dien_trach:tu_vi",
-   "outcome": "BLOCKED",
+   "outcome": "RELEASED",
    "unitId": "P2:tu_vi:dien_trach:1",
-   "pr": null,
-   "blockers": [
-    {
-     "type": "OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER",
-     "j2Line": 766,
-     "verbatim": "破軍同退祖",
-     "detail": "Unit approved, but its relationNoticeVi quotes an unreleased peer clause, which the serving rules forbid; it stays WITHHELD until a REVISIONS-n successor gets a fresh review."
-    }
-   ]
+   "pr": "#488",
+   "blockers": []
   },
   {
    "cell": "dien_trach:vu_khuc",
@@ -367,35 +353,10 @@
   },
   {
    "cell": "huynh_de:tu_vi",
-   "outcome": "BLOCKED",
+   "outcome": "RELEASED",
    "unitId": "P2:tu_vi:huynh_de:1",
-   "pr": null,
-   "blockers": [
-    {
-     "type": "OTHER:REVIEW_LINEAGE",
-     "j2Line": 554,
-     "verbatim": "紫微有倚靠年長之兄",
-     "detail": "Solo unit registered and WITHHELD in #456: round 1 approved e975b5e9, round 2 revision rejected d8ae062a; neither is in the ledger, and an unchanged rejected digest must not be re-run, so a REVISIONS successor is needed."
-    },
-    {
-     "type": "UNDEFINED_SET",
-     "j2Line": 564,
-     "verbatim": "天相和平有二三人，見殺全無",
-     "detail": "Pair 天相同三四人 (J2:554) matches J2:564, but the co-host tail has bare 殺, so the unit fails closed."
-    },
-    {
-     "type": "RECIPROCAL_CONTRADICTION",
-     "j2Line": 567,
-     "verbatim": "紫微同二人",
-     "detail": "J2:554 破軍同亦有三人 against J2:567 紫微同二人; Phá Quân also has the 入廟/陷地 grade clauses."
-    },
-    {
-     "type": "RECIPROCAL_CONTRADICTION",
-     "j2Line": 560,
-     "verbatim": "紫微同加左右昌曲有六七人",
-     "detail": "J2:554 天府同三人 against the Thiên Phủ co-host count."
-    }
-   ]
+   "pr": "#488",
+   "blockers": []
   },
   {
    "cell": "huynh_de:vu_khuc",
@@ -1501,17 +1462,10 @@
   },
   {
    "cell": "tat_ach:thien_phu",
-   "outcome": "BLOCKED",
+   "outcome": "RELEASED",
    "unitId": "P2:thien_phu:tat_ach:1",
-   "pr": null,
-   "blockers": [
-    {
-     "type": "OTHER:AI_REJECTED",
-     "j2Line": 671,
-     "verbatim": "加羊陀火鈴空劫有瘋疾",
-     "detail": "Editorial review rejected (MEDIUM: 瘋疾 rendered 'bệnh phong' reads as leprosy); WITHHELD until a REVISIONS-n successor with a fresh review."
-    }
-   ]
+   "pr": "#488",
+   "blockers": []
   },
   {
    "cell": "tat_ach:thien_tuong",
@@ -1853,22 +1807,11 @@
   ],
   "withheldApprovedUnitsNeedingRevisionsSuccessors": [
    {
-    "scope": "Điền Trạch Tử Vi / Thiên Lương",
-    "defect": "Notices quote unreleased clauses."
-   },
-   {
-    "scope": "Tật Ách Thiên Phủ",
-    "defect": "Reviewer rejected the 瘋疾 wording."
-   },
-   {
-    "scope": "Huynh Đệ Tử Vi",
-    "defect": "DSP-05 conflict."
-   },
-   {
     "scope": "Tử Tức",
     "defect": "Lineage labels cite J2:621/625; correct lines are J2:623/627."
    }
   ],
-  "note": "Listed for owner/lead action; no unit is demoted or changed by this packet."
+  "note": "Listed for owner/lead action; no unit is demoted or changed by this packet.",
+  "resolvedBy488": "Điền Trạch Tử Vi/Thiên Lương, Huynh Đệ Tử Vi and Tật Ách Thiên Phủ released via REVISIONS-14 and corrections V3-CORR-02/03/04 (CODEOWNERS acceptance of the corrections still required)."
  }
 }

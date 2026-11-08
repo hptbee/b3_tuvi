@@ -18,9 +18,9 @@ test('preparation: two registered solo openings, executable as palace-family uni
  assert.deepEqual(preparePalaceCohort(ROOT,'huynh-de-batch1-cohort').records.map(r=>r.definition.unitId),[...HUYNH_DE_BATCH1_UNIT_IDS]);
  for(const id of HUYNH_DE_BATCH1_UNIT_IDS){assert.ok(V3_UNIT_IDS.includes(id));assert.ok(PALACE_FAMILY_UNIT_IDS.includes(id));}
 });
-test('publication: Thiên Phủ :1 released; Tử Vi :1 withheld without a recorded decision',()=>{
+test('publication: Thiên Phủ :1 released; Tử Vi :1 released as its REVISIONS-14 (V3-CORR-04) successor',()=>{
  assert.equal(pub('P2:thien_phu:huynh_de:1'),'released');
- assert.equal(pub('P2:tu_vi:huynh_de:1'),'withheld');
+ assert.equal(pub('P2:tu_vi:huynh_de:1'),'released');
 });
 test('the canonical executor reproduces every engine-cast witness outcome',()=>{
  const execute=createPublishedP2Executor(ROOT);
