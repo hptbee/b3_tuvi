@@ -1,0 +1,23 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA",
+  "reviewedDigest": "1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T10:05:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Paragraph renders J2-754 clause 紫微同宮名振揚 faithfully ('danh chấn dương', name spreads far); only a short phrase is quoted. Exclusion text matches J2-738/754/756/757/758 wording (平常, 進退聲名, 黜降, 陷宮成敗有貶謫)."}]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Condition is exactly Phá Quân + Tử Vi same palace in Quan Lộc (Sửu/Mùi stated correctly); no age/sex/brightness/Tứ Hóa invented, as sourceExplanationVi states. Treating the mid-entry 加羊陀火鈴平常 tails as exclusions is a disclosed project convention (CO-1) with alternatives recorded; brightness-dependent arms are left to unresolved brightness per R-GRADE/SCH.BRIGHTNESS."}, {"severity": "INFO", "text": "Opposite-palace malefics are not in the primary exclusion tree; the 'not shown' wording relies on the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative evaluating UNRESOLVED. Consistent with the disclosed convention handling."}]},
+    "polarity_preservation": {"verdict": "PASS", "findings": []},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": []},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "The divergent Tử Vi-entry reading 破軍同鬧中安身 is shown in parallel without netting; convention-dependent opposite-palace handling and missing brightness table are acknowledged."}]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": []},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Attributed to Toàn Thư, iztro transcription quyển 2, Phá Quân entry in Quan Lộc; authentication and rights remain UNRESOLVED and are not claimed."}]}
+  },
+  "summary": "Faithful, correctly conditioned favourable reading of 紫微同宮名振揚 for Phá Quân in Quan Lộc; exclusions, convention choices, the divergent Tử Vi-entry reading and caution are disclosed. No HIGH/MEDIUM findings.",
+  "provenanceEvidence": "Independent review in a separate subagent session; inputs limited to bundle.json and policy.md in D:/tb/rem-rev/v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA, request from parent orchestration session.",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}
