@@ -88,3 +88,27 @@ preservation test uses committed peer identities and a unique new-token count,
 not a permanently hardcoded global record total; its focused final rerun passed
 1/1. Documentation links passed across1469files and implementation diff checks
 are clean. No full-suite, hosted CI, native-Windows or deployment PASS is claimed.
+
+
+## Serialized integration receipt — 2026-11-08 Asia/Saigon
+
+The existing identity sync and release builder ran locally: one empty-review
+entry and one WITHHELD artifact row were appended; all61previous rows and all
+reviewer/report authority hashes remain identical. GlobalV3 is45/62RELEASED,
+with45/59major records unchanged and0/3supporting contextual releases. General
+supporting knowledge remains37/52RELEASED. The accepted domain base is unchanged.
+
+The canonical bundle command now succeeds at the exact current digest. Independent
+source review verified all6refs, complete4-line§3.22 and15-line§3.36 contexts,
+and SHA-2566ea1a594dd3d56e251bd1a15eb73fab12b13105c5ba73c7a355c301ef7d63137.
+Its sole gate reason is AI_NO_DECISION; REVIEW_NOT_PERFORMED remains accurate.
+No eligible registered reviewer execution is configured, no review is recorded,
+and MIXED polarity still requires genuine editorial judgment.
+
+The unfrozen M2 evidence generator replayed all4observations identically; only
+the changed executor's code fingerprint differs. Two existing Quan Lộc summaries
+were regenerated, changing only global registeredRecords61→62. Historical source
+bytes, decisions and released digests were preserved. Independent code/security
+and source/domain integration reviews found no outstanding confirmed findings.
+Post-sync tests and final broader acceptance are recorded separately; pending
+or interrupted runs are never treated as passes.

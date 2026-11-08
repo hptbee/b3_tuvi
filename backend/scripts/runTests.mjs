@@ -168,6 +168,7 @@ export const unitTests = [
     'test/supportingContextP2.test.mjs',
     'test/supportingThienKhongDaoP2.test.mjs',
     'test/supportingContextV3Registration.test.mjs',
+    'test/supportingKhongDaoV3Registration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
