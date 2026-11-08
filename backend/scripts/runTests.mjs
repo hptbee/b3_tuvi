@@ -11,6 +11,7 @@ export const unitTests = [
     'test/runTestsScheduling.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/taiBachRegistration.test.mjs',
+    'test/v3SectionScopeNotices.test.mjs',
     'test/quanLocCohortPreparation.test.mjs',
     'test/quanLocBatch2CohortPreparation.test.mjs',
     'test/quanLocPublishedExecutor.test.mjs',
