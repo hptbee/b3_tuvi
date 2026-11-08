@@ -78,7 +78,10 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ': '847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4',
     'v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE': '70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce',
     'v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6MQ': '0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd',
-    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7'
+    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7',
+    // Điền Trạch batch 1 (palace family): Liêm Trinh :1, :2.
+    'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE': 'e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68',
+    'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI': 'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
