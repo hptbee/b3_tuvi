@@ -82,9 +82,11 @@ export const THIEN_DI_BATCH2_UNIT_IDS=Object.freeze(['P2:thien_co:thien_di:1','P
 export const TAI_BACH_UNIT_IDS=Object.freeze([...TAI_BACH_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS]);
 // Phúc Đức batch 1 (phuc-duc-batch1-cohort): four pair clauses with the CO-1 supporting-star arms (J2:806-814), palace family (wave 5).
 export const PHUC_DUC_BATCH1_UNIT_IDS=Object.freeze(['P2:thien_co:phuc_duc:1','P2:thien_dong:phuc_duc:1','P2:thien_dong:phuc_duc:2','P2:thai_am:phuc_duc:1']);
+// Phu Thê batch 1 (phu-the-batch1-cohort): four pair clauses, one per newly covered star, with the CO-1 supporting-star arms (J2:592-597).
+export const PHU_THE_BATCH1_UNIT_IDS=Object.freeze(['P2:liem_trinh:phu_the:1','P2:that_sat:phu_the:1','P2:thien_co:phu_the:1','P2:thien_luong:phu_the:1']);
 // Every registered palace-family unit (evaluated by the palace-family registry, wave 5).
-export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS]);
+export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -125,7 +127,9 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_co:thien_di:1':['thien_co','thien_di',[],'mixed'],'P2:cu_mon:thien_di:1':['cu_mon','thien_di',[],'unfavourable'],
  'P2:thien_tuong:thien_di:1':['thien_tuong','thien_di',[],'favourable'],'P2:thien_luong:thien_di:1':['thien_luong','thien_di',[],'favourable'],
  'P2:thien_co:phuc_duc:1':['thien_co','phuc_duc',['thien_luong'],'favourable'],'P2:thien_dong:phuc_duc:1':['thien_dong','phuc_duc',['thien_luong'],'favourable'],
- 'P2:thien_dong:phuc_duc:2':['thien_dong','phuc_duc',['thai_am'],'favourable'],'P2:thai_am:phuc_duc:1':['thai_am','phuc_duc',['thien_dong'],'favourable']});
+ 'P2:thien_dong:phuc_duc:2':['thien_dong','phuc_duc',['thai_am'],'favourable'],'P2:thai_am:phuc_duc:1':['thai_am','phuc_duc',['thien_dong'],'favourable'],
+ 'P2:liem_trinh:phu_the:1':['liem_trinh','phu_the',['that_sat'],'unfavourable'],'P2:that_sat:phu_the:1':['that_sat','phu_the',['liem_trinh'],'unfavourable'],
+ 'P2:thien_co:phu_the:1':['thien_co','phu_the',['thien_luong'],'neutral'],'P2:thien_luong:phu_the:1':['thien_luong','phu_the',['thien_co'],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
