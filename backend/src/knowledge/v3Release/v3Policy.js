@@ -2,6 +2,7 @@
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {sectionNoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -71,6 +72,8 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
     ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
+   // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
+   if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }
