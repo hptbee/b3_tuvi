@@ -16,7 +16,8 @@
     "docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json": "39d68f4b3772e39efdec1072694015e660b03a8136c73672e3603e9607d3c7c1",
     "docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
     "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b",
-    "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030"
+    "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030",
+    "docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json": "6b0134eca3d8cf96ee0f334c5108313d1751994fed1cc62beae54373f5b923b8"
   },
   "families": [
     {
@@ -154,6 +155,27 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thien_tuong:dien_trach:1": "8eef8a60cd1072cf4cf8fc89010141de196c9c3bda26948f349fb30c64dea09c"
+      }
+    },
+    {
+      "id": "dientrach4",
+      "palace": "dien_trach",
+      "packetRef": "docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json",
+      "stars": [
+        "thien_co",
+        "thien_luong",
+        "thien_phu",
+        "tu_vi"
+      ],
+      "packet": "ab722f1d190d87138d30ed678fe70ea8dc128caceed95a9f46d658f8efedbc1c",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:dien_trach:1": "0504fe51e8e29a65ebefd7ef0a3c014a61fd797385d3ccc3c80aed40e1a4b1bd",
+        "P2:thien_co:dien_trach:1": "806345564083d6c70d775a83a8b38a314527b42c8761c4a35fbc030a22b4073f",
+        "P2:thien_phu:dien_trach:1": "7b7225a8b7a3909596d45d0bb404dbfa4ea2521fd72486bcbc78df70740f9d47",
+        "P2:thien_luong:dien_trach:1": "4a3345c7a8b7dc94b1343e8b7209a598e1f3cb537a3549416fc16d1e49586480"
       }
     }
   ]
