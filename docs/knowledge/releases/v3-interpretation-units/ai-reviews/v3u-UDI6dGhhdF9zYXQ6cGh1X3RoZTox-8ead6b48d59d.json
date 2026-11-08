@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTox",
+  "reviewedDigest": "8ead6b48d59d780a014c5d6a4be78287ca9f9818678f3c3299f1be1d50a12100",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T03:09:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Main paragraph renders J2-590 clause 廉貞主生離 as 'chủ sinh ly' (separation while living); sibling clauses 早克 and 加羊陀火鈴空劫克三妻 (J2-590) and J2-583 are disclosed accurately and not merged."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition is only Thất Sát with Liêm Trinh co-located in Phu Thê, matching the source; no sex, brightness or Tứ Hóa invented. Exclusions for Văn Xương (不宜陷地), Văn Khúc (相生/忌星), Lộc Tồn (相生/截路空亡), Kình Dương/Đà La (J2-596 入廟/陷地), Hỏa/Linh (J2-597) and Tả Phù/Hữu Bật (諧老, J2-595) are source-grounded and described accurately."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity kept at source strength; no softening; opposing 諧老 reading disclosed rather than netted."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unresolved brightness and undefined-set operands are acknowledged; related Liêm Trinh-section clause shown separately without netting."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi states it is a traditional reading, not a certain prediction about the reader's marriage."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư quyển 2 via the iztro transcription; no authentication or rights claim; only a short clause quoted."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully paraphrases J2-590 '廉貞主生離' for Thất Sát with Liêm Trinh in Phu Thê, keeps unfavourable polarity, encodes only source-supported conditions, discloses sibling and opposing clauses without netting, and makes no certain prediction.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

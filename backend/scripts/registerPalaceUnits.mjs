@@ -13,7 +13,7 @@ const json=p=>JSON.parse(read(p));
 const R='docs/knowledge/research/';
 export const PALACE_REFS={
     p1Ref:`${R}v3-domain-rulings-p1/conventions.json`,p2Ref:`${R}v3-p2-ref001-star-specs/p2-conventions.json`,specsRef:`${R}contextual-stars-v2/SPECS.json`,
-    families:[{id:'phucduc1',palace:'phuc_duc',packetRef:`${R}v3-p2-phuc-duc-units/phuc-duc-units.json`},{id:'dientrach1',palace:'dien_trach',packetRef:`${R}v3-p2-dien-trach-units/dien-trach-units.json`}],
+    families:[{id:'phucduc1',palace:'phuc_duc',packetRef:`${R}v3-p2-phuc-duc-units/phuc-duc-units.json`},{id:'phuthe1',palace:'phu_the',packetRef:`${R}v3-p2-phu-the-units/phu-the-units.json`},{id:'phucduc2',palace:'phuc_duc',packetRef:`${R}v3-p2-phuc-duc-units-2/phuc-duc-units-2.json`},{id:'dientrach1',palace:'dien_trach',packetRef:`${R}v3-p2-dien-trach-units/dien-trach-units.json`}],
 };
 const source=json(PALACE_REFS.specsRef).sources.J2;
 const families=PALACE_REFS.families.map(f=>{
