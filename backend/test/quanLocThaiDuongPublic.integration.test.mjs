@@ -16,14 +16,17 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const UNIT='P2:thai_duong:quan_loc:1',SELECTION=Object.freeze({starId:'thai_duong',palaceId:'quan_loc'});
 const packet=JSON.parse(fs.readFileSync(root+'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json','utf8'));
 const witness=role=>packet.units.find(u=>u.unitId===UNIT).witnesses.find(w=>w.role===role).cast;
-const record=JSON.parse(readV3Inputs().packet).records.find(r=>r.starId===tokenOf(UNIT));
+const records=JSON.parse(readV3Inputs().packet).records;
+const record=records.find(r=>r.starId===tokenOf(UNIT));
 // Private data and internal identifiers must not appear; neither may text of any withheld unit.
 const forbidden=/PRIVATE_BIRTH_SENTINEL|conditionTree|"op"|reviewedDigest|sourceRevision|reviewer|profileId|aiVerification|P2:|v3u-|docs\/|"year"|"month"|"day"|"hour"|"gender"|"chart"/u;
-const withheldTexts=()=>{
- const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8')),all=JSON.parse(readV3Inputs().packet).records;
+// These canonical inputs do not change in this file. Derive the privacy oracle once, before opening sockets;
+// rebuilding the entire packet between POSTs stalls the shared client/server event loop.
+const withheldTexts=(()=>{
+ const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const withheld=new Set(art.candidates.filter(c=>c.publication!=='released').map(c=>c.candidateId));
- return all.filter(r=>withheld.has(r.starId)).flatMap(r=>[...r.publicContent.paragraphs,r.publicContent.conditionVi]).filter(s=>typeof s==='string'&&s.length>30);
-};
+ return records.filter(r=>withheld.has(r.starId)).flatMap(r=>[...r.publicContent.paragraphs,r.publicContent.conditionVi]).filter(s=>typeof s==='string'&&s.length>30);
+})();
 async function host(t){
  const server=createApp({v3Release:defaultV3Release,publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
  await new Promise(resolve=>server.once('listening',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -31,7 +34,7 @@ async function host(t){
   const res=await fetch(`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:{...input,name:'PRIVATE_BIRTH_SENTINEL'},selection})});
   assert.equal(res.headers.get('cache-control'),'no-store');
   const text=await res.text();assert.doesNotMatch(text,forbidden);
-  for(const s of withheldTexts())assert.ok(!text.includes(s),'no text of a withheld unit');
+  for(const s of withheldTexts)assert.ok(!text.includes(s),'no text of a withheld unit');
   return {res,dto:JSON.parse(text)};
  };
 }

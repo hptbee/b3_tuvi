@@ -154,6 +154,11 @@ COPY docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored
 COPY docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/
 COPY docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/
 
+# Source inputs for the registered D-8 declaration; these grant no runtime authority.
+COPY docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/
+COPY docs/planning/adoption/M3-D8.adoption.json /app/docs/planning/adoption/
+COPY docs/planning/M3_DECISION_CONTRACT_D8.md /app/docs/planning/
+
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.
 # Startup (connectDB) creates an empty SQLite schema at SQLITE_PATH and exits if it cannot. No mounted
 # route reads or writes it, so a tmpfs /tmp is enough; no persistent volume is needed.

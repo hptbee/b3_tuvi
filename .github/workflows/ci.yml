@@ -77,9 +77,9 @@ jobs:
       - run: node scripts/check-doc-links.mjs
 
   # Knowledge Research integrity. Runs on every push and pull request (no path filter), so a change to research
-  # data, source metadata, approved claims or the validators themselves cannot skip it. It needs no npm install
-  # and no browser. Historical checkpoint validators are not run against the current tree (they are
-  # checkpoint-bound); their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
+  # data, source metadata, approved claims or the validators themselves cannot skip it. Canonical V3 checks use
+  # the locked backend compiler/schema dependencies; no browser is needed. Historical checkpoint validators run only
+  # at their checkpoints; their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
   research:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
@@ -91,6 +91,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+        working-directory: backend
       - name: Research CI regression tests
         run: node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs
       - name: Research EOL-correction and attestation governance tripwire tests
@@ -235,11 +237,15 @@ jobs:
             test -f /app/docs/knowledge/sources.json
             test -d /app/docs/knowledge/research/fortune/modern-decadal
             if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
-            # Only the three exact runtime domain-decision inputs are admitted; other planning material stays out.
+            # Only the exact runtime adoption/contract inputs are admitted; other planning material stays out.
             test -f /app/docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md
             test -f /app/docs/planning/adoption/M3-D8A.adoption.json
             test -f /app/docs/planning/M3_DECISION_CONTRACT_D8A.md
-            test "$(find /app/docs/planning -type f | wc -l)" -eq 3
+            test -f /app/docs/planning/adoption/M3-D8.adoption.json
+            test -f /app/docs/planning/M3_DECISION_CONTRACT_D8.md
+            planning_expected=$(printf "%s\n" /app/docs/planning/adoption/DR-B19D19-LAYER.final-disposition.md /app/docs/planning/adoption/M3-D8A.adoption.json /app/docs/planning/M3_DECISION_CONTRACT_D8A.md /app/docs/planning/adoption/M3-D8.adoption.json /app/docs/planning/M3_DECISION_CONTRACT_D8.md | sort)
+            planning_actual=$(find /app/docs/planning -type f -o -type l | sort)
+            test "$planning_actual" = "$planning_expected"
             test -f /app/backend/src/knowledge/stars/star-release.v2.json
             test -f /app/backend/scripts/buildStarRelease.mjs
             test -f /app/backend/scripts/buildV3Release.mjs
