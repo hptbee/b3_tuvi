@@ -93,7 +93,12 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
     'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox': '2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c',
     // Điền Trạch batch 3 (palace family): Thiên Tướng :1.
-    'v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox': '31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5'
+    'v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox': '31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5',
+    // Tật Ách batch 1 (palace family): Tử Vi, Thiên Tướng, Thất Sát, Phá Quân :1 (Thiên Phủ :1 AI_REJECTED).
+    'v3u-UDI6dHVfdmk6dGF0X2FjaDox': '1ebf5602c10670962a6a2c88b32952188bdc6fcd420f4f28104a540629a5e519',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox': '94da3b2f08882c0dfe6dba8764f790534c8490a37cd72bcbed41e73f22fe59f7',
+    'v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox': '0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e',
+    'v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox': 'f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
