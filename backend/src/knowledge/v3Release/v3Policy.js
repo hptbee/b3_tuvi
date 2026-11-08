@@ -70,7 +70,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Thiên Di batch 2 (thien-di-batch2-cohort), in THIEN_DI_BATCH2_UNIT_IDS order.
  "8803694276fcd5ba8fddb3e7f76441615c6c6685b46d97a85f60cc32e3db0355","bbb24ce0018392e5ebbce014b27e020fa2fe8daf678182bdc6662cae4cfe4145","55ad79d53514caed6352a6f66e83abee81b8d21f30f89d4d500b90e84d326554","bb9c93f3655ace03b223912f8da63f923118342a80d23f329a7f28e4dab183ea",
  // Quan Lộc batch 3 (quan-loc-batch3-cohort, palace family), in QUAN_LOC_BATCH3_UNIT_IDS order.
- "7ee3589b54c8be4344ba8fd39bc972af32b3ede0d39087cb7c79c0900816ab5f","4564f10ace755d1860e6068c06248fffad30dae354486c792046341c51449a0d"]);
+ "7ee3589b54c8be4344ba8fd39bc972af32b3ede0d39087cb7c79c0900816ab5f","4564f10ace755d1860e6068c06248fffad30dae354486c792046341c51449a0d",
+ // Nô Bộc batch 2 (no-boc-batch2-cohort), in NO_BOC_BATCH2_UNIT_IDS order.
+ "acf356564bfc60857c46583fb5bafe99511ee7b2183566f49ad031102585eb53"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

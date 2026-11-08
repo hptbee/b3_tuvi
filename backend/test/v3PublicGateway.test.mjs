@@ -86,6 +86,8 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json',
         'docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json',
+  'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',
 
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
