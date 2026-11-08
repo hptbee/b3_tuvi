@@ -85,7 +85,7 @@ not write. Add `--write` only for explicit deterministic regeneration. No PDF
 means source reproduction is NOT_RUN; metadata success must not be reported as
 source replay. Do not rewrite pins to accept changed source bytes.
 
-Six focused tests cover all lookups, exact identity/alias rejection, group and
+Seven focused tests cover all lookups, exact identity/alias rejection, group and
 joint scope, preservation of precise evidence, adversarial metadata mutations,
 physical-space hashing and the wrong-PDF preparse guard. They are engineering
 controls, not independent source/domain approval. Finalization additionally
@@ -108,3 +108,7 @@ Generated source data and hashes were unchanged.
 
 These flags require source/domain and editorial decisions through existing
 workflows. They add no new implementation or publication authority.
+
+Independent engineering/source-extraction review found no HIGH/MEDIUM issues. A LOW
+metadata issue allowed consistently renamed heading IDs; IDs are now bound to
+page/line/section and a mutation test covers it. Source data and hashes are unchanged.

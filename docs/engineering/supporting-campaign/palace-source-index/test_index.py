@@ -58,7 +58,7 @@ class CensusTests(unittest.TestCase):
    (lambda r:r['scope'].update(bodyMentionsSearched=True),'FALSE_SOURCE_SCOPE'),
    (lambda r:r['headings'][0]['sectionSpans'][0].update(endLine=999999),'SOURCE_SPAN'),
    (lambda r:r['chapterContexts'][0]['spans'][0].update(pdfPage1Based=225),'SOURCE_SPAN'),
-   (lambda r:r['headings'][0].update(line=999999),'CHAPTER_CONTEXT'),
+   (lambda r:r['headings'][0].update(line=999999),'HEADING_ID'),
    (lambda r:r['pagePins'].pop(),'CHAPTER_PAGE_COVERAGE'),
    (lambda r:r['catalogIdentities'][0].__setitem__(0,'tu_vi'),'CENSUS_IDENTITIES'),
    (lambda r:r['locatedCells'].append(copy.deepcopy(r['locatedCells'][0])),'DUPLICATE_SOURCE_CELL'),
@@ -71,6 +71,15 @@ class CensusTests(unittest.TestCase):
    with self.subTest(reason=reason):
     report=copy.deepcopy(self.report);mutate(report)
     with self.assertRaisesRegex(ValueError,reason):m.validate(report,self.data)
+
+ def test_consistently_renamed_heading_cannot_forge_its_coordinates(self):
+  report=copy.deepcopy(self.report);old=report['headings'][0]['id'];new='T1:999:999:bogus'
+  def rename(value):
+   if isinstance(value,str):return new if value==old else value
+   if isinstance(value,list):return [rename(item)for item in value]
+   if isinstance(value,dict):return {key:rename(item)for key,item in value.items()}
+   return value
+  with self.assertRaisesRegex(ValueError,'HEADING_ID'):m.validate(rename(report),self.data)
 
  def test_group_heading_cannot_be_promoted_to_individual(self):
   report=copy.deepcopy(self.report);heading=next(h for h in report['headings']if h['kind']=='GROUP')

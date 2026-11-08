@@ -208,6 +208,7 @@ def validate(report,expected_identity_data=None):
  for h in report['headings']:
   definition=chapters[h['palaceId']]
   page=h['pdfPage1Based']
+  if h['id']!=f"T1:{page}:{h['line']}:{h['section']}":raise ValueError('HEADING_ID')
   if h['chapterScope']!=definition[4] or page not in page_counts or not definition[2]<=page<=definition[3] or not 1<=h['line']<=page_counts[page]:raise ValueError('CHAPTER_CONTEXT')
   if not h['sectionSpans'] or (h['sectionSpans'][0]['pdfPage1Based'],h['sectionSpans'][0]['startLine'])!=(page,h['line']):raise ValueError('SOURCE_SPAN')
   if expected_identity_data is not None:
