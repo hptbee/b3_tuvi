@@ -585,3 +585,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - supportingContextP2.test.mjs: source-bound Giai Than compiler and calendar controls; literal source-host expectations on real casts, synthetic missing data, source/link mutations and eleven valid baseline encodings plus three preserved migration refusals. No editorial or independent placement approval.
 
 - supportingContextV3Registration.test.mjs: ENGINE_CAST positive/negative/uncertain source-host controls, canonical WITHHELD public HTTP/privacy and explicitly in-memory synthetic future-release tests; never authentic editorial approval.
+
+- supportingThienKhongDaoP2.test.mjs: source-bound same-Mệnh Không/Đào conjunction, six actual ENGINE_CAST controls, synthetic invalid/missing operands and exact frozen Giải Thần/legacy compiler preservation. No global aliases, Hồng activation or editorial approval.

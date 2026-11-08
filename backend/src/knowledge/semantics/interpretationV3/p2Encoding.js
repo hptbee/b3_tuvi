@@ -36,7 +36,10 @@ export function quanLocRelationDigest(){return quanLocPins.relationSuccessors.re
 // This adds no source meaning, owner convention or public release to the existing J2 families.
 const supportingContextPins = JSON.parse(readFileSync(new URL('./supporting-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingContextPins);
-export function supportingContextFamily(unitId){return supportingContextPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+// A separately pinned successor preserves the frozen Giai Than descriptor and loader contract.
+const supportingKhongPins = JSON.parse(readFileSync(new URL('./supporting-thien-khong-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingKhongPins);
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
