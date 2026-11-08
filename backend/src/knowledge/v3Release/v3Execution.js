@@ -121,11 +121,11 @@ function supportingContextRegistry(root,loader=loadP2SupportingContext,unitIds=S
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
- // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
+ // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
  let supportingKhongDao; // fixed source successor, cached failure closed independently
  let supportingContext; // undefined: not built; null: failed, never retried.
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
- let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
+ let taiBach; // undefined: not built; null: failed, never retried.
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
   const prepared=prepareChart(chart);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
@@ -139,6 +139,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(TAI_BACH_UNIT_IDS.includes(unitId)){
+   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}}
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
