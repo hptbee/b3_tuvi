@@ -11,6 +11,8 @@
     "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
     "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
     "docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json": "7b0b8f4c0a3080c2680fb84c54dbbb8953bd900af6c84f63393f85c70c272308",
+    "docs/knowledge/research/v3-p2-phu-the-units/phu-the-units.json": "d1e2c359047b905f68a197626e48d5ac7974ac3ae076157561b0ff24005793e4",
+    "docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json": "616f21413c076ff643af9f2e9e1835fac3aa1458089b532fe59277a54fa27665",
     "docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
     "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b"
   },
@@ -33,6 +35,48 @@
         "P2:thien_dong:phuc_duc:1": "0104a53c0678c97be8ea9c5c345d3799169b7d6e4afe1cada6f659fe955a3d4b",
         "P2:thien_dong:phuc_duc:2": "ff7260ca5278fcb66bf4d7e7aa0de0c82118efed5ce7fe9ec16c4fe47e366b66",
         "P2:thai_am:phuc_duc:1": "5ba665a3c3aaf3b34b9706fc37e42ff96d857bc6e9b7c87b150f20d4bbfeeec7"
+      }
+    },
+    {
+      "id": "phuthe1",
+      "palace": "phu_the",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-the-units/phu-the-units.json",
+      "stars": [
+        "liem_trinh",
+        "that_sat",
+        "thien_co",
+        "thien_luong"
+      ],
+      "packet": "66b8dde969528f5aafe28285f89efe1cc6904504356abe7c84a6480da4446401",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:liem_trinh:phu_the:1": "b46ad9430b5a719b8d9cac638afaf9df05c10f764ae1fe9b8010d72be2a92475",
+        "P2:that_sat:phu_the:1": "5332eab8cf32a2fb397a6072855e2d5f1b40b95bf731e9492ce6fe97494232a7",
+        "P2:thien_co:phu_the:1": "a076d857d7b69eae9b2b3e153a5e3e4945c2da12bfe2dfb3664c798538ec8c35",
+        "P2:thien_luong:phu_the:1": "92e84ebb4689f057c051f5c0eb698fbbc550c7aa5b1b1a402b592c6de13d28b7"
+      }
+    },
+    {
+      "id": "phucduc2",
+      "palace": "phuc_duc",
+      "packetRef": "docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json",
+      "stars": [
+        "cu_mon",
+        "pha_quan",
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "packet": "586b91f3853addd063d90e6e69b8b48310934e0105e3a629459052afdcd3a9fe",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:phuc_duc:1": "909351db130e00f82e388250efdd72b1ffef30f2bb7bd98d026dd60629b3099c",
+        "P2:cu_mon:phuc_duc:1": "8eca1806f187314ae43be0802da591122164b527dfe264257ead5a97c381fe94",
+        "P2:thien_tuong:phuc_duc:1": "adceae23a50f3afe1de6a64cdbbfc68ae55b90c1ff31cff9eb3bde78e62a358b",
+        "P2:pha_quan:phuc_duc:1": "8885c8a5fbcaf78a6c4965e88c8ae5f1c13cf70decd8fbc465771e90db60d40d"
       }
     },
     {

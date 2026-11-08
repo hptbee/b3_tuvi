@@ -1,0 +1,1101 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:tu_vi:phuc_duc:1#positive",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 16,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tu_vi",
+          "pha_quan",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_tuong",
+          "thanh_long",
+          "phong_cao",
+          "tam_thai",
+          "bat_toa",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "Host and co-host share Phúc Đức at a stated branch, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_tuong",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds and one of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#opposite_only_malefic",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 1,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "duong_phu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_tuong",
+          "long_duc",
+          "thien_viet",
+          "thien_tho",
+          "da_la",
+          "quan_phu_1ee7",
+          "dia_khong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The pair holds; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#excluded_hoa_linh",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "excluded_hoa_linh",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "tu_vi",
+          "pha_quan",
+          "luc_si",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "da_la",
+          "linh_tinh"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "thieu_duong",
+          "van_xuong",
+          "van_khuc",
+          "thien_khoi",
+          "thien_y",
+          "an_quang",
+          "thien_quy",
+          "duong_phu",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds with Hỏa Tinh or Linh Tinh in Phúc Đức: J2:813 火星欠安勞力辛勤 / J2:814 鈴星勞苦 (CO-1 arm): EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#wrong_host",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#wrong_cohost",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "hoa_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is in Phúc Đức with another main star, not the named co-host: the unit does not apply."
+    },
+    {
+      "id": "P2:tu_vi:phuc_duc:1#solo_host",
+      "unitId": "P2:tu_vi:phuc_duc:1",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "hoa_quyen",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is alone among main stars in Phúc Đức: the pair unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#positive",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "phong_cao",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "van_xuong",
+          "phuong_cac",
+          "giai_than",
+          "thien_quan",
+          "bach_ho",
+          "thien_hinh",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "Host and co-host share Phúc Đức at a stated branch, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "phong_cao",
+          "thien_tho",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "luc_si",
+          "phuc_duc",
+          "van_xuong",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "kinh_duong",
+          "linh_tinh",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds and one of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#opposite_only_malefic",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 19,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "bat_toa",
+          "tieu_hao",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The pair holds; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#excluded_hoa_linh",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "excluded_hoa_linh",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "phong_cao",
+          "thien_tho",
+          "hoa_tinh"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "luc_si",
+          "phuc_duc",
+          "van_xuong",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "kinh_duong",
+          "linh_tinh",
+          "thien_hinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds with Hỏa Tinh or Linh Tinh in Phúc Đức: J2:813 火星欠安勞力辛勤 / J2:814 鈴星勞苦 (CO-1 arm): EXCLUDED."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#wrong_host",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#wrong_cohost",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "hoa_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is in Phúc Đức with another main star, not the named co-host: the unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:phuc_duc:1#solo_host",
+      "unitId": "P2:cu_mon:phuc_duc:1",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is alone among main stars in Phúc Đức: the pair unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#positive",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 10,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "hoa_cai",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "phuong_cac",
+          "thien_giai",
+          "giai_than",
+          "phuc_binh",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "Host and co-host share Phúc Đức at a stated branch, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 10,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "hoa_cai",
+          "benh_phu",
+          "hoa_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "phuong_cac",
+          "thien_giai",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds and one of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "dia_kiep",
+          "hoa_tinh",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The pair holds; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#excluded_hoa_linh",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "excluded_hoa_linh",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 10,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "hoa_cai",
+          "benh_phu",
+          "hoa_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "phuong_cac",
+          "thien_giai",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds with Hỏa Tinh or Linh Tinh in Phúc Đức: J2:813 火星欠安勞力辛勤 / J2:814 鈴星勞苦 (CO-1 arm): EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#wrong_host",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#wrong_cohost",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "phi_liem",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is in Phúc Đức with another main star, not the named co-host: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:phuc_duc:1#solo_host",
+      "unitId": "P2:thien_tuong:phuc_duc:1",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "bat_toa",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is alone among main stars in Phúc Đức: the pair unit does not apply."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#positive",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 16,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "liem_trinh",
+          "pha_quan",
+          "phong_cao",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_tuong",
+          "loc_ton",
+          "bac_si",
+          "van_xuong",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "bat_toa",
+          "thien_quan",
+          "bach_ho",
+          "thien_hinh",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "Host and co-host share Phúc Đức at a stated branch, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "liem_trinh",
+          "pha_quan",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "phong_cao",
+          "bat_toa",
+          "thien_tho",
+          "thien_duc",
+          "kinh_duong",
+          "hoa_tinh",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "thieu_am",
+          "van_xuong",
+          "hong_loan",
+          "an_quang",
+          "linh_tinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds and one of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#opposite_only_malefic",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "liem_trinh",
+          "pha_quan",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The pair holds; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#excluded_hoa_linh",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "excluded_hoa_linh",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "liem_trinh",
+          "pha_quan",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "phong_cao",
+          "bat_toa",
+          "thien_tho",
+          "thien_duc",
+          "kinh_duong",
+          "hoa_tinh",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_tuong",
+          "hi_than",
+          "thieu_am",
+          "van_xuong",
+          "hong_loan",
+          "an_quang",
+          "linh_tinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The pair holds with Hỏa Tinh or Linh Tinh in Phúc Đức: J2:813 火星欠安勞力辛勤 / J2:814 鈴星勞苦 (CO-1 arm): EXCLUDED."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#wrong_host",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#wrong_cohost",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_tuong",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is in Phúc Đức with another main star, not the named co-host: the unit does not apply."
+    },
+    {
+      "id": "P2:pha_quan:phuc_duc:1#solo_host",
+      "unitId": "P2:pha_quan:phuc_duc:1",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host is alone among main stars in Phúc Đức: the pair unit does not apply."
+    },
+    {
+      "id": "phuc_duc#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_loc",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ]
+      },
+      "expected": null,
+      "why": "No main star in the phuc_duc palace (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}
