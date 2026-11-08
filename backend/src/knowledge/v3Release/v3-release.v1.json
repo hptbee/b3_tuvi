@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "ea256b2d601df9d656be51a9fffeb684e693bd9bf0f183ecac1d02dc9bb68618",
-    "aiLedgerSha256": "96b61c075cf24166ae03d9c3726bdfa7dbb1a478b239340f51acf9634b184d31",
+    "packetSha256": "5f11023bf82e6e3da89a5f562b02df0f6be4c5a5647894a5cded4cc72c8fe29e",
+    "aiLedgerSha256": "29f3a1d37aef93480c811c7faed57d4442d5768d15a02f0d69d025f91bc0f00d",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "ee30570dd68e37ef2e0b1705a28718bfce329c499f7cd295a16700548b0342e4"
+    "reportsSha256": "c86d261bf575244ffdb7ce14aeadd45235ce79cb9beef8700198e59f72f82e03"
   },
   "candidates": [
     {
@@ -2284,6 +2284,60 @@
         "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Lương đứng một mình ở Thiên Di. Khi Thiên Lương đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Lương.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg",
+      "publication": "released",
+      "contentDigest": "69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1",
+      "publicContent": {
+        "starId": "tu_vi",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "pha_quan"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Toàn Thư luận Tử Vi ở cung Quan Lộc: đồng cung Phá Quân thì “náo trung an thân”, tức tìm được chỗ đứng trong đường công danh giữa cảnh xáo động, bề bộn."
+        ],
+        "conditionVi": "Tử Vi và Phá Quân phải cùng ở cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về công danh, sự nghiệp (quan lộc); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Tử Vi và mục Phá Quân, sao đồng cung, đều ghi “gia Dương Đà Hỏa Linh bình thường”: trong cung Quan Lộc gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chỉ bình thường; khi đó lời luận này không áp dụng. Lời luận cũng không áp dụng theo các câu của các sao phụ trong cùng phần Quan Lộc: Văn Khúc, Tả Phù hoặc Hữu Bật ở cung Quan Lộc cùng với Địa Không hoặc Địa Kiếp (hoặc một trong bốn sao trên) thì các mục này ghi là bình thường, tiến lui về thanh danh hoặc bị truất giáng. Lời luận không được hiển thị khi Hữu Bật ở cung Quan Lộc (câu “hãm cung thành bại hữu biếm trích” của mục này gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận để xác định). Các câu bất lợi của Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong phần sao phụ đều nằm trong trường hợp loại trừ ở trên. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận của sách cổ, vừa có ý thuận (có chỗ đứng) vừa có ý không yên (giữa cảnh xáo động); không phải lời bảo đảm hay lời đoán chắc chắn về nghề nghiệp, chức vị thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Phá Quân đồng náo trung an thân” trong mục Tử Vi nói Tử Vi gặp Phá Quân ở cung Quan Lộc thì giữa chốn náo động vẫn yên được thân. Câu mở đầu mục Tử Vi, “miếu vượng ngộ Tả Hữu Xương Khúc Khôi Việt, hiên thắng vị chí phong hầu bá”, gắn với độ sáng và nói về Tử Vi nói chung; câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh bình thường” của mục Tử Vi và của mục Phá Quân đứng giữa mục, trước các câu về sao đồng cung; ở đây các câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Mục Phá Quân trong phần Quan Lộc luận cùng cặp sao này theo cách khác: “Tử Vi đồng cung danh chấn dương”, tức danh tiếng vang xa. Hai câu thuộc hai mục khác nhau và nói khác nhau (có chỗ đứng giữa cảnh xáo động so với danh tiếng vang xa); chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
+    },
+    {
+      "candidateId": "v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA",
+      "publication": "released",
+      "contentDigest": "1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743",
+      "publicContent": {
+        "starId": "pha_quan",
+        "palace": "quan_loc",
+        "cohostStarIds": [
+          "tu_vi"
+        ],
+        "polarity": "favourable",
+        "paragraphs": [
+          "Toàn Thư luận Phá Quân ở cung Quan Lộc: đồng cung Tử Vi thì “danh chấn dương”, tức danh tiếng trong đường công danh vang xa."
+        ],
+        "conditionVi": "Tử Vi và Phá Quân phải cùng ở cung Quan Lộc (hai sao này chỉ đồng cung ở Sửu hoặc Mùi). Lời luận nói về công danh, sự nghiệp (quan lộc); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+        "exclusionVi": "Mục Phá Quân và mục Tử Vi, sao đồng cung, đều ghi “gia Dương Đà Hỏa Linh bình thường”: trong cung Quan Lộc gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chỉ bình thường; khi đó lời luận này không áp dụng. Lời luận cũng không áp dụng theo các câu của các sao phụ trong cùng phần Quan Lộc: Văn Khúc, Tả Phù hoặc Hữu Bật ở cung Quan Lộc cùng với Địa Không hoặc Địa Kiếp (hoặc một trong bốn sao trên) thì các mục này ghi là bình thường, tiến lui về thanh danh hoặc bị truất giáng. Lời luận không được hiển thị khi Hữu Bật ở cung Quan Lộc (câu “hãm cung thành bại hữu biếm trích” của mục này gắn với độ sáng của sao, mà độ sáng chưa có bảng được chấp nhận để xác định). Các câu bất lợi của Kình Dương, Đà La, Hỏa Tinh và Linh Tinh trong phần sao phụ đều nằm trong trường hợp loại trừ ở trên. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+        "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về danh tiếng, chức vị thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+        "sourceExplanationVi": "Câu “Tử Vi đồng cung danh chấn dương” trong mục Phá Quân nói Phá Quân cùng cung với Tử Vi ở cung Quan Lộc thì nổi danh. Câu mở đầu mục Phá Quân, “miếu vượng võ chức hiên thắng”, gắn với độ sáng và nói về Phá Quân nói chung; câu “Vũ Khúc đồng gia Quyền Lộc” nói về cặp sao khác. Các câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh bình thường” của mục Phá Quân và của mục Tử Vi đứng giữa mục, trước các câu về sao đồng cung; ở đây các câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+        "relationNoticeVi": "Mục Tử Vi trong phần Quan Lộc luận cùng cặp sao này theo cách khác: “Phá Quân đồng náo trung an thân”, tức tìm được chỗ đứng giữa cảnh xáo động. Hai câu thuộc hai mục khác nhau và nói khác nhau (danh tiếng vang xa so với có chỗ đứng giữa cảnh xáo động); chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+        "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Phá Quân trong phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), dựa trên bản chép iztro."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
