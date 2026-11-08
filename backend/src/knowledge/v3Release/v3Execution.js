@@ -13,8 +13,9 @@ import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
+import {loadP2SupportingContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
@@ -101,6 +102,16 @@ function quanLocRegistry(root){
  for(const [a,b] of QUAN_LOC_REQUIRED_RELATION_PAIRS)if(!hasShownTogether(loaded.relations.relations,a,b))throw Error('V3_QUAN_LOC_RELATION_MISSING');
  return {registries:[loaded.registry],cells};
 }
+// Same source-pinned /3 preparation and cross-wave guard as the existing families; never a second interpreter.
+function supportingContextRegistry(root){
+ const loaded=loadP2SupportingContext(root),cells=new Map();
+ for(const id of SUPPORTING_CONTEXT_UNIT_IDS){
+  const rows=loaded.inventory.filter(row=>row.unitId===id);
+  if(rows.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
+  cells.set(id,Object.freeze({palaceId:rows[0].palaceId,starId:rows[0].starId}));
+ }
+ return {registries:[loaded.registry],cells};
+}
 /**
  * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
  * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
@@ -111,6 +122,7 @@ function quanLocRegistry(root){
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
  // Built with the executor (a lazy first build would stall the first Tài Bạch request); a failed build is null: fail closed.
+ let supportingContext; // undefined: not built; null: failed, never retried.
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
  let taiBach;try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
@@ -128,6 +140,13 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(TAI_BACH_UNIT_IDS.includes(unitId)){
    if(!taiBach)return null;
    const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_CONTEXT_UNIT_IDS.includes(unitId)){
+   if(supportingContext===undefined){try{supportingContext=supportingContextRegistry(root);}catch{supportingContext=null;}}
+   if(!supportingContext)return null;
+   const out=evaluateP2CrossWaveCells(supportingContext.registries,prepared.handle,[supportingContext.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

@@ -583,3 +583,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `supportingContextualSources.test.mjs`: private Khốc/Hư source captures, unknown context and five actual engine-cast structural/calendar controls; no executable interpretation or medical evidence.
 - `supportingHeldReview.test.mjs`: exact-current handoff metadata, genuine rejection-motivated wording and bounded private source-cache/privacy regressions; synthetic cache/link attacks are explicit.
 - supportingContextP2.test.mjs: source-bound Giai Than compiler and calendar controls; literal source-host expectations on real casts, synthetic missing data, source/link mutations and eleven valid baseline encodings plus three preserved migration refusals. No editorial or independent placement approval.
+
+- supportingContextV3Registration.test.mjs: ENGINE_CAST positive/negative/uncertain source-host controls, canonical WITHHELD public HTTP/privacy and explicitly in-memory synthetic future-release tests; never authentic editorial approval.

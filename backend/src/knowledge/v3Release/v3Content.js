@@ -70,10 +70,14 @@ export const TAI_BACH_BATCH2_UNIT_IDS=Object.freeze(['P2:tu_vi:tai_bach:2','P2:t
 // Tài Bạch batch 4 (tai-bach-batch4-cohort), registered WITHHELD until each record's own registered review.
 export const TAI_BACH_BATCH4_UNIT_IDS=Object.freeze(['P2:thien_co:tai_bach:2','P2:cu_mon:tai_bach:2','P2:thien_dong:tai_bach:2','P2:cu_mon:tai_bach:3']);
 export const TAI_BACH_UNIT_IDS=Object.freeze([...TAI_BACH_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS]);
+// Supporting-star contextual units are separate from the 168 major-star cell matrix. Registration is not release.
+export const SUPPORTING_CONTEXT_UNIT_IDS=Object.freeze(['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...SUPPORTING_CONTEXT_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
+ 'P2:giai_than:dien_trach:1':['giai_than','dien_trach',[],'unfavourable'],
+ 'P2:giai_than:tai_bach:1':['giai_than','tai_bach',[],'unfavourable'],
  'P2:that_sat:thien_di:5':['that_sat','thien_di',['tu_vi'],'favourable'],
  'M3:menh:thien_dong:04a':['thien_dong','menh',[],'unfavourable'],
  'M3:menh:tham_lang:05a':['tham_lang','menh',[],'neutral'],'M3:menh:thien_luong:02':['thien_luong','menh',[],'favourable'],
