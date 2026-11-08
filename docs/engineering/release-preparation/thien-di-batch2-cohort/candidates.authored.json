@@ -1,0 +1,941 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "thien-di-batch2-cohort",
+ "about": "Private draft editorial preparation for four READY Thiên Di batch-2 units (J2:689, 697, 698, 699 solo openings); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json",
+  "sha256": "ce89cf8a246b53739a76a4dffb32dd8a38a4f26755797e6004c35db9789fcfbf"
+ },
+ "sources": [
+  {
+   "id": "J2-689",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 689,
+   "endLine": 689,
+   "sha256": "69f607824019d11bc9e96c4f793758e73215540f5fa2e8aab2ba5bfa52e41904",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-697",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 697,
+   "endLine": 697,
+   "sha256": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-698",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 698,
+   "endLine": 698,
+   "sha256": "534759eeb4ef2254f2feabf20ca4acfe2fb7939cf9b1fc0f0d32fedd5f5eabe4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-699",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 699,
+   "endLine": 699,
+   "sha256": "dd94a7c808ecefcfe95c66fd8f6c3ec2e6b61a6bb23f604a56a4b9e64be8b217",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-702",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 702,
+   "endLine": 702,
+   "sha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-705",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 705,
+   "endLine": 705,
+   "sha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-706",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 706,
+   "endLine": 706,
+   "sha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-707",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 707,
+   "endLine": 707,
+   "sha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-708",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 708,
+   "endLine": 708,
+   "sha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json",
+   "sha256": "ce89cf8a246b53739a76a4dffb32dd8a38a4f26755797e6004c35db9789fcfbf",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_co:thien_di:1",
+   "editorialVersion": "thien-di-batch2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Cơ ở cung Thiên Di: “xuất ngoại ngộ quý, cư gia hữu thị phi”, tức ra ngoài thì gặp người quý, còn ở nhà thì có chuyện thị phi, điều tiếng."
+    ],
+    "conditionVi": "Thiên Cơ ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Sửu, Tỵ, Ngọ, Mùi hoặc Hợi). Khi Thiên Cơ đồng cung Cự Môn, Thiên Lương hoặc Thái Âm, mục Thiên Cơ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Cơ, sách ghi “gia Dương Đà Hỏa Linh tại ngoại đa thị phi, thân bất an tĩnh”: trong cung Thiên Di gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì ra ngoài nhiều thị phi, thân không yên; khi đó lời luận này không áp dụng. Câu cuối mục này không nhắc Địa Không, Địa Kiếp, nên riêng hai sao này không loại trừ lời luận. Tuy vậy, khi cung Thiên Di có Địa Không hoặc Địa Kiếp cùng Văn Xương hoặc Hữu Bật, mục Văn Xương và mục Hữu Bật trong cùng phần ghi vế bất lợi “gia Dương Đà Hỏa Linh Không Kiếp” (ra ngoài kém yên ổn, cùng người tranh cạnh), chưa được đối chiếu với lời luận này, nên lời luận không được hiển thị. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây. Khi bốn sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, gồm cả mặt thuận khi ra ngoài lẫn mặt bất lợi khi ở nhà; hai vế được trình bày ngang nhau. Đây không phải lời khuyên nên hay không nên đi, cũng không phải lời đoán chắc chắn về các chuyến đi hay chuyện gia đình thực tế, và không xóa bỏ các lời luận khác trong lá số.",
+    "detailVi": "Câu “Thiên Cơ xuất ngoại ngộ quý, cư gia hữu thị phi” là câu mở đầu mục Thiên Cơ trong cung Thiên Di, gồm hai vế: “xuất ngoại ngộ quý” là ra ngoài gặp người quý; “cư gia hữu thị phi” là ở nhà có thị phi. Cả hai vế được giữ nguyên, không vế nào bị lược bỏ. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Cơ đứng một mình ở Thiên Di. Khi Thiên Cơ đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Cơ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_co",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "735c809e6c28949234ad83ce705c6cd885f70907673e66e065db19e4c1decc86",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "8febd3734fc2a65dab1f605f5e27ae078ba3a879361fe656471996f02b103e78",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "5213dae01fcf1453a9a25bf3012ecda17c5e66cae602ec6830e9ff318d8bc515",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "c43e7f3bd21ef9e4013287208aad7c463408441cfb2d9df426d8de2881fa6d63",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "0084f0806d30a699aab69ffcea86d2d5a27a72a11f39babe8a0c2b7bcd431bce",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "d8ff58029cc225458d9ba53f0185d0bd935eb32e7be5f024b26250d57ee16f6b",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "ac5a898fa5cba26d886152f35dc8051e3612c892f6f4e106e70c4dc0d3b25045",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:cu_mon:thien_di:1",
+   "editorialVersion": "thien-di-batch2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Cự Môn ở cung Thiên Di: “xuất ngoại lao tâm bất an, dữ nhân bất túc, đa thị phi”, tức ra ngoài thì nhọc lòng, không yên, cùng người khác có điều không vừa ý và nhiều thị phi."
+    ],
+    "conditionVi": "Cự Môn ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Thìn, Tỵ, Ngọ, Tuất hoặc Hợi). Khi Cự Môn đồng cung Thái Dương, Thiên Cơ hoặc Thiên Đồng, mục Cự Môn không có câu riêng cho cặp sao ấy, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Cự Môn, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp dũ thậm”: gặp các sát tinh này thì điều bất lợi trên càng nặng hơn. Mức nặng hơn ấy chưa được mã hóa ở đây, nên khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, lời luận không được hiển thị (không thay bằng mức nhẹ hơn). Ngoài ra, trong cùng phần Thiên Di, mục Kình Dương và mục Đà La luận khác nhau theo sao ở cung miếu hay hãm (quy ước về độ sáng của sao chưa được chấp thuận). Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời đoán chắc chắn về các chuyến đi hay các mối quan hệ thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Cự Môn xuất ngoại lao tâm bất an, dữ nhân bất túc, đa thị phi” là câu mở đầu mục Cự Môn trong cung Thiên Di: “lao tâm bất an” là nhọc lòng, không yên; “dữ nhân bất túc” là cùng người khác có điều không trọn; “đa thị phi” là nhiều điều tiếng. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Cự Môn đứng một mình ở Thiên Di. Khi Cự Môn đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Cự Môn.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "cu_mon",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "de8906f59425ee6a05a796666970545f8f94cfb6c4b7ca3e0667a4e9a12199b2",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "0b3c6dc1bd76fc91f0e08b13f2dc93c3ad41b454354cc22366eb91df38e7dbe2",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "e08a0fc41200b844133ec24c40d5d8f09fa4e273374b8fa2a81664b8c7f7dc05",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "5f9553883bc9fc1b06aaca29835bf08dcc0a8e68f4da2a27120508f4de11c20e",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "74456ab240708c425ce0d7347660317157029d805f9dc48da1029cb00d74794d",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "d5d39f59160ea2bd9570e39d838e3fa2e7204638dd8183d705d78a492624421e",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "14fc08289c5157743ebdd7704db87a88d0fe6c00a4bb098503e265e5f5cafcc8",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_tuong:thien_di:1",
+   "editorialVersion": "thien-di-batch2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Thiên Di: “xuất ngoại quý nhân đề tê”, tức ra ngoài được quý nhân nâng đỡ, dìu dắt."
+    ],
+    "conditionVi": "Thiên Tướng ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Tướng đồng cung Tử Vi, Vũ Khúc hoặc Liêm Trinh, mục Thiên Tướng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Tướng, sau vế “Liêm Trinh đồng”, sách ghi “gia Dương Đà Hỏa Linh chiêu thị phi, tiểu nhân bất túc”; ở đây câu này được hiểu theo nghĩa rộng, áp cho cả mục: trong cung Thiên Di gặp Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì lời luận này không áp dụng. Câu cuối mục này không nhắc Địa Không, Địa Kiếp, nên riêng hai sao này không loại trừ lời luận. Tuy vậy, khi cung Thiên Di có Địa Không hoặc Địa Kiếp cùng Văn Xương hoặc Hữu Bật, mục Văn Xương và mục Hữu Bật trong cùng phần ghi vế bất lợi “gia Dương Đà Hỏa Linh Không Kiếp” (ra ngoài kém yên ổn, cùng người tranh cạnh), chưa được đối chiếu với lời luận này, nên lời luận không được hiển thị. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây. Khi bốn sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời bảo đảm hay lời đoán chắc chắn về các chuyến đi thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Tướng xuất ngoại quý nhân đề tê” là câu mở đầu mục Thiên Tướng trong cung Thiên Di: “quý nhân” là người quý, “đề tê” là nâng đỡ, dìu dắt. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Tướng đứng một mình ở Thiên Di. Khi Thiên Tướng đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Tướng.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "6e7bd6c13d18d1ed57e9be89d569a9ca74673e8a68bed348127cbda3dd92ffd2",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "667a6712147acd4da63b2739d599edc2292fdad3bf29a3023137531680fa17fe",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "a14975d858e6d4c9a57f1f49868622f60a6bf3290f4f8157d21cd6e8bb379a58",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "43aff7cababe01f13c8161ba18a19444f41498aeffcbda59fea8da3a3014a8e4",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "88fd3173fc522f0d0808408e4c388b16db0d10d510cb934342f304063c9ba27a",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "224b1f17c5d3e51876ab5e627684b223e0dd55454c03f04f03c644e5258fddb3",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "7cbbd9044441e4f5e4e860936c94b3623c12128972e058c6f12d91ceacdbf496",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_luong:thien_di:1",
+   "editorialVersion": "thien-di-batch2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Lương ở cung Thiên Di: “xuất ngoại cận quý, quý nhân thành tựu”, tức ra ngoài được gần người quý, nhờ quý nhân mà việc được thành tựu."
+    ],
+    "conditionVi": "Thiên Lương ở cung Thiên Di và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Sửu, Tỵ, Ngọ, Mùi hoặc Hợi). Khi Thiên Lương đồng cung Thiên Đồng hoặc Thiên Cơ, mục Thiên Lương có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Lương đồng cung Thái Dương, mục Thiên Lương không có câu riêng cho cặp sao ấy, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về việc ra ngoài, đi xa; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Thiên Lương không có câu nào về sát tinh. Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, lời luận không được hiển thị: trong cùng phần Thiên Di, mục Kình Dương và mục Đà La luận khác nhau theo sao ở cung miếu hay hãm (quy ước về độ sáng của sao chưa được chấp thuận), còn các mục sát tinh và phụ tinh khác có vế riêng chưa được đối chiếu với lời luận này. Lời luận cũng không được hiển thị khi Lộc Tồn ở cung Thiên Di: mục Lộc Tồn trong cùng phần Thiên Di ghi “hội Dương Đà Hỏa Linh Không Kiếp dữ nhân đa bất túc ý” (gặp các sát tinh thì cùng người khác nhiều điều không vừa ý), mà phạm vi của chữ “hội” (các sát tinh ở những cung tam phương tứ chính) chưa được xác định ở đây.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ về việc ra ngoài, đi xa; không phải lời khuyên nên hay không nên đi, cũng không phải lời bảo đảm hay lời đoán chắc chắn về các chuyến đi thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Lương xuất ngoại cận quý, quý nhân thành tựu” là câu mở đầu mục Thiên Lương trong cung Thiên Di: “cận quý” là gần người quý, “quý nhân thành tựu” là được quý nhân giúp cho thành việc. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Lương đứng một mình ở Thiên Di. Khi Thiên Lương đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Thiên Di (Thiên Di cung), mục Thiên Lương.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_luong",
+    "functionPalaceId": "thien_di",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "51c258225cd60819922c3b01068b71354250cb44b5c367dc127da03ee09e5d11",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "bfadb24bc04a2c9351c5483a90754591962cc0b366fb0b694a7e593cff0493f4",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "9f5a5be857955ddb6abb61c68f60bf9c5f0019105a9f779605dfdca587c1c07b",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "43aff7cababe01f13c8161ba18a19444f41498aeffcbda59fea8da3a3014a8e4",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "c80ac34241bac5f123c7082085d1fcbbf58a824863bd365fc704da9aa250784b",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "9a9d28dda26a20c802717be9c4d2547cb00f241619368554ed537496acdff84d",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "9cce17aeaecb1ea532c48f44a8aeaeaa3260b1cc71a14393bca9cde6d7afb78f",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-689",
+      "J2-697",
+      "J2-698",
+      "J2-699",
+      "J2-702",
+      "J2-705",
+      "J2-706",
+      "J2-707",
+      "J2-708",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

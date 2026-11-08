@@ -1,0 +1,1162 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:thien_co:thien_di:1#positive",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "dia_kiep",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Thiên Di at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#excluded_malefic",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "tau_thu",
+          "hoa_khoa",
+          "tang_mon"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Thiên Di: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#opposite_only_malefic",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#supporting_arm",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_co",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "cu_mon",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "dia_kiep",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Lộc Tồn in Thiên Di and no malefic there: the CO-1 arm (J2:706 會, zone not encoded) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#wrong_host",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Thiên Di: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#khong_kiep_only",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "khong_kiep_only",
+      "input": {
+        "year": 1960,
+        "month": 6,
+        "day": 25,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_co",
+          "tuong_quan",
+          "dia_giai",
+          "thai_tue",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "cu_mon",
+          "thien_y",
+          "thien_tai",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_dieu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host pattern holds with Địa Không or Địa Kiếp in Thiên Di, none of the four malefics of the own tail and no CO-1 supporting star: the four-malefic tail does not name 空劫, so the unit APPLIES."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#khong_kiep_support",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "khong_kiep_support",
+      "input": {
+        "year": 1962,
+        "month": 5,
+        "day": 16,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_co",
+          "quoc_an",
+          "ta_phu",
+          "huu_bat",
+          "thien_hy",
+          "tam_thai",
+          "bat_toa",
+          "nguyet_duc",
+          "hoa_khoa",
+          "benh_phu",
+          "tu_phu",
+          "dia_khong"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_luong",
+          "thanh_long",
+          "hong_loan",
+          "hoa_loc",
+          "truc_phu",
+          "qua_tu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Địa Không or Địa Kiếp and Văn Xương or Hữu Bật in Thiên Di: the CO-1 arm J2:702/705 加…空劫 is not subsumed and not reconciled, so the unit is UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_co:thien_di:1#wrong_cohost",
+      "unitId": "P2:thien_co:thien_di:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Thiên Di with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#positive",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "cu_mon",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_dong",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Thiên Di at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#opposite_only_malefic",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "cu_mon",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_co",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "dia_kiep",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host pattern holds; a malefic sits only in the opposite palace. The unit has no own malefic exclusion to extend, so it APPLIES."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#supporting_arm",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "dia_kiep",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Lộc Tồn in Thiên Di and no malefic there: the CO-1 arm (J2:706 會, zone not encoded) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#wrong_host",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Thiên Di: the unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#malefic_open",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with one of the six malefics in Thiên Di: the entry has no exclusion-type tail and the CO-1 malefic lines are live (J2:707/708 grade-keyed, D-1), so the unit is UNRESOLVED and withheld."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#open_cohost_thai_duong",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "open_cohost_thai_duong",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_quy",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Thiên Di with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#open_cohost_thien_co",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "open_cohost_thien_co",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 4,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_co",
+          "cu_mon",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "tam_thai",
+          "thien_quan",
+          "hoa_khoa",
+          "bach_ho",
+          "thien_hinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Thiên Di with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:cu_mon:thien_di:1#open_cohost_thien_dong",
+      "unitId": "P2:cu_mon:thien_di:1",
+      "role": "open_cohost_thien_dong",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 19,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "thanh_long",
+          "phong_cao",
+          "hoa_loc",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "thien_hinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Thiên Di with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#positive",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 19,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_tuong",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "ta_phu",
+          "thien_tai",
+          "nguyet_duc",
+          "hoa_quyen",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Thiên Di at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#excluded_malefic",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "hoa_loc",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Thiên Di: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong",
+          "tau_thu",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#supporting_arm",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 16,
+        "hour": 22,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "tam_thai",
+          "thien_quan",
+          "bach_ho",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "van_khuc",
+          "an_quang",
+          "hoa_khoa",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Lộc Tồn in Thiên Di and no malefic there: the CO-1 arm (J2:706 會, zone not encoded) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#wrong_host",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Thiên Di: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#khong_kiep_only",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "khong_kiep_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dia_kiep",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host pattern holds with Địa Không or Địa Kiếp in Thiên Di, none of the four malefics of the own tail and no CO-1 supporting star: the four-malefic tail does not name 空劫, so the unit APPLIES."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#khong_kiep_support",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "khong_kiep_support",
+      "input": {
+        "year": 1961,
+        "month": 5,
+        "day": 25,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "thanh_long",
+          "ta_phu",
+          "huu_bat",
+          "tue_pha",
+          "dia_khong",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Địa Không or Địa Kiếp and Văn Xương or Hữu Bật in Thiên Di: the CO-1 arm J2:702/705 加…空劫 is not subsumed and not reconciled, so the unit is UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:thien_di:1#wrong_cohost",
+      "unitId": "P2:thien_tuong:thien_di:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "dia_kiep",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Thiên Di with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#positive",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 13,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_luong",
+          "tuong_quan",
+          "thien_tho",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thai_duong",
+          "bat_toa",
+          "thien_tai",
+          "thien_phuc",
+          "hoa_loc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Thiên Di at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#opposite_only_malefic",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 19,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_luong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "thai_phu",
+          "duong_phu",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "thien_co",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "thien_tai",
+          "da_la",
+          "quan_phu_1ee7",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host pattern holds; a malefic sits only in the opposite palace. The unit has no own malefic exclusion to extend, so it APPLIES."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#supporting_arm",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1962,
+        "month": 8,
+        "day": 25,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "phuc_duc",
+          "tam_thai",
+          "thien_duc",
+          "hoa_loc",
+          "dau_quan",
+          "luu_ha",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_dong",
+          "thieu_am",
+          "thien_viet",
+          "phong_cao",
+          "phi_liem",
+          "co_than"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Lộc Tồn in Thiên Di and no malefic there: the CO-1 arm (J2:706 會, zone not encoded) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#wrong_host",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "dia_kiep",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Thiên Di: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#malefic_open",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with one of the six malefics in Thiên Di: the entry has no exclusion-type tail and the CO-1 malefic lines are live (J2:707/708 grade-keyed, D-1), so the unit is UNRESOLVED and withheld."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#wrong_cohost",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_quy",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Thiên Di with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:thien_luong:thien_di:1#open_cohost_thai_duong",
+      "unitId": "P2:thien_luong:thien_di:1",
+      "role": "open_cohost_thai_duong",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 16,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_duong",
+          "thien_luong",
+          "hoa_quyen",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "thien_quy",
+          "bat_toa",
+          "thien_quan",
+          "hoa_khoa",
+          "bach_ho",
+          "thien_hinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Thiên Di with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "thien_di#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_co",
+          "thien_luong",
+          "thien_hy",
+          "hoa_khoa",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": null,
+      "why": "Thiên Di holds no main star (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

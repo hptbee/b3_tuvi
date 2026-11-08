@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T05:21:54Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Paragraph renders J2:698 opening clause 天相出外貴人提撕 as 'ra ngoài được quý nhân nâng đỡ, dìu dắt'; faithful, short quote only, nothing invented.", "severity": "INFO"},
+        {"text": "Quoted tail (gia Dương Đà Hỏa Linh chiêu thị phi, tiểu nhân bất túc), J2:702/705/706 paraphrases match the cited lines.", "severity": "INFO"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Solo condition (host_stars exact) matches the entry structure: Thiên Tướng is the only main star at Sửu, Mão, Tỵ, Mùi, Dậu, Hợi (engine branches 2,4,6,8,10,12); pair clauses for Tử Vi, Vũ Khúc, Liêm Trinh are correctly left to their own units.", "severity": "INFO"},
+        {"text": "Opposite-palace withholding stated in exclusionVi is not in the primary exclusion tree; it arises only from the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative. This is consistent only if the runtime withholds on alternative divergence; the reviewer assumes that convention behaviour.", "severity": "LOW"},
+        {"text": "Node metadata lists withinConventions 'EX-2' at $.items[1].items[0].items[1], but EX-2 is not among the declared conventions; bookkeeping inconsistency, no effect on evaluation.", "severity": "LOW"},
+        {"text": "Entry-level reading of the 廉貞同 tail (EX-1) is the wider, more conservative reading and is disclosed with its PAIR_LEVEL alternative recorded.", "severity": "INFO"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Favourable reading kept at source strength; adverse limbs (thị phi, tiểu nhân, kém yên ổn, tranh cạnh, không vừa ý) are disclosed rather than hidden, and the caution states that adverse readings are not erased.", "severity": "INFO"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Sino-Vietnamese readings (quý nhân, đề tê, gia, hội, bất túc) and star names are correct; the exclusion paragraph is long and dense but accurate.", "severity": "LOW"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Open points (tail scope, 會 zone for Lộc Tồn, unreconciled Văn Xương/Hữu Bật arms, opposite-palace convention) are stated neutrally and resolved by withholding, not by guessing.", "severity": "INFO"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "No certain prediction or advice; caution explicitly disclaims guarantees about real travel.", "severity": "INFO"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Thiên Di, Thiên Tướng entry; unverified-source disclosure present; sourceAuthentication and rights remain UNRESOLVED and are not claimed.", "severity": "INFO"}
+      ]
+    }
+  },
+  "summary": "Approved. The favourable J2:698 opening clause is rendered faithfully, solo-scoped correctly, with conservative and disclosed exclusions for the four malefics, Lộc Tồn and the Không/Kiếp with Xương/Bật arms. Minor issues: opposite-palace withholding relies on alternative-divergence semantics rather than the primary tree, and a stray EX-2 reference in node metadata.",
+  "provenanceEvidence": "Fresh Claude Code subagent (general-purpose, claude-opus-5-5) spawned by the authoring session; read only bundle.json and policy.md in its scratchpad directory",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

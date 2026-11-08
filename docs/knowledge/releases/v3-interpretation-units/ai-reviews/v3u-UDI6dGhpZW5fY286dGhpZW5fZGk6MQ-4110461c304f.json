@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fY286dGhpZW5fZGk6MQ",
+  "reviewedDigest": "4110461c304f2eab7f336ef1a5010f1748b7ffc0549f4ea36209c9f4bc069693",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T05:21:52Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Paragraph renders J2-689 opening clause 天機出外遇貴居家有是非 faithfully as 'ra ngoài thì gặp người quý, còn ở nhà thì có chuyện thị phi'; both limbs kept. Quoted tails (J2-689, J2-702, J2-705, J2-706) match the cited originals in Hán-Việt and are short.", "severity": "INFO"},
+        {"text": "The added gloss 'điều tiếng' for 是非 is a reasonable explanatory doublet, not an amplification.", "severity": "INFO"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Solo scope (host_stars exact) matches the entry structure: J2-689 gives separate pair clauses for 巨門, 天梁, 太陰; the listed solo branches Tý, Sửu, Tỵ, Ngọ, Mùi, Hợi are correct for Thiên Cơ. The scope is a project convention (SCOPE-1) and is disclosed in conditionVi and relationNoticeVi.", "severity": "INFO"},
+        {"text": "Entry-level attachment of the four-malefic tail (EX-1) and the withholding arms for Lộc Tồn (會 zone unresolved) and Văn Xương/Hữu Bật with Không/Kiếp are encoded as stated in exclusionVi; no invented conditions such as age, sex, brightness or Tứ Hóa.", "severity": "INFO"},
+        {"text": "exclusionVi states the reading is withheld when the four malefics sit only in the opposite palace; the primary exclusion encodes only Thiên Di presence and the opposite-palace case appears only in the B3-ADJ-v1-016 alternative. This relies on the engine withholding when convention alternatives diverge, which cannot be verified from this bundle.", "severity": "LOW"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Mixed polarity kept: favourable 遇貴 and unfavourable 居家有是非 presented with equal weight; the adverse malefic tail (在外多是非身不安靜) is quoted and translated in exclusionVi rather than hidden.", "severity": "INFO"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Vietnamese is accurate and natural; classical terms (thị phi, chính tinh, sát tinh, tam phương tứ chính, đồng cung) retained. exclusionVi is long and dense but correct.", "severity": "LOW"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Unresolved readings (scope of 會 for Lộc Tồn, unreconciled Văn Xương/Hữu Bật arms, opposite-palace convention) are disclosed neutrally and lead to withholding rather than a guess.", "severity": "INFO"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "cautionVi disclaims travel advice and certain prediction; no scientific or deterministic personal claim.", "severity": "INFO"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Thiên Di, mục Thiên Cơ is correct; source disclosure states the transcription is unverified against the original; sourceAuthentication and rights remain UNRESOLVED and are not claimed.", "severity": "INFO"}
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders the J2-689 opening clause with both favourable and adverse limbs, keeps the solo scope and malefic exclusions as disclosed project conventions, withholds on unresolved arms, and makes no certain prediction or rights claim. One LOW note: the opposite-palace withholding stated in exclusionVi depends on alternative-divergence handling not verifiable from the bundle; one LOW note on exclusionVi density.",
+  "provenanceEvidence": "Fresh Claude Code subagent (general-purpose, claude-opus-5-5) spawned by the authoring session; read only bundle.json and policy.md in its scratchpad directory",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
