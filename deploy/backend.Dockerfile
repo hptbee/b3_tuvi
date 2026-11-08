@@ -138,6 +138,8 @@ COPY docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.auth
 COPY docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json /app/docs/knowledge/research/v3-p2-quan-loc-units-3/
 COPY docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tat-ach-batch1-cohort/
 COPY docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json /app/docs/knowledge/research/v3-p2-tat-ach-units/
+COPY docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json /app/docs/knowledge/research/v3-p2-phu-the-units-2/
 COPY docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-batch2-cohort/
 COPY docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json /app/docs/knowledge/research/v3-p2-no-boc-units-2/
 

@@ -109,6 +109,8 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json',
         'docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json',
+        'docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json',
   'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
   'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',
 

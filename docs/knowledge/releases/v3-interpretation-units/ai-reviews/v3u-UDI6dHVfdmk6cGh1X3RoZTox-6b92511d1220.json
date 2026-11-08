@@ -1,0 +1,39 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6cGh1X3RoZTox",
+  "reviewedDigest": "6b92511d12200fe8502d651d2a4fc3976433402ccb8d9c61488b708c3d23e317",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T09:06:41Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "The paragraph renders the J2:577 opening clause 紫微晚聘諧老性剛 whole (晚聘 late betrothal, 諧老 growing old together, 性剛 firm temperament). Only the eight-character clause is quoted, and the pair clauses are not merged in."},
+      {"severity": "LOW", "text": "The source does not say whose temperament 性剛 describes. Assigning it to the spouse ('người phối ngẫu') follows the unit gloss and the Phu Thê reading context, but it is an interpretive choice. 'nên kết hôn muộn' also reads 晚聘 as advice where the source states a tendency. Neither changes the meaning materially."}
+    ]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "conditionVi matches the condition tree: host_stars exact [tu_vi] in phu_the (the solo case, Tý/Ngọ, which matches engineObservedBranchIds 1 and 7), with the Thất Sát pair left UNRESOLVED and the pair clauses for Thiên Phủ, Thiên Tướng, Phá Quân and Tham Lang kept separate. No sex, brightness or Tứ Hóa condition is invented."},
+      {"severity": "INFO", "text": "exclusionVi matches the exclusion tree. It covers the EX-1 four malefics in Phu Thê (Không/Kiếp correctly left out) and the opposite-palace case as the B3-ADJ-v1-016 alternative, giving UNRESOLVED (not shown). It also covers the CO-1 supporting-star arms of J2:592-597: brightness H for Xương and the four malefics, undefined sets for Khúc and Lộc Tồn, and Tả/Hữu with Không/Kiếp. Each arm's stated reason matches its source line."}
+    ]},
+    "polarity_preservation": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "The favourable valence matches the source. The adverse 刑克 limbs are kept as stated exclusions, and the caution says unfavourable readings elsewhere are not erased. Nothing is softened or amplified."}
+    ]},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "The Vietnamese is accurate and natural, and it keeps the classical terms vãn sính, giai lão, tính cương, hình khắc, miếu địa and hãm địa."}
+    ]},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "The open points are disclosed neutrally. These are whether 羊陀火鈴亦刑 reaches the opening, the convention for opposite-palace malefics, the unapproved brightness table, the undefined 忌星/相生/截路空亡 sets and the missing Thất Sát variant. Each one evaluates as not shown rather than as a guess."}
+    ]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "The reading is framed as what the classical book says ('theo lời sách'). The caution says it is not a guarantee or a certain prediction about the spouse or the marriage. There is no scientific or diagnostic claim."}
+    ]},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phu Thê section, matches the J2 source descriptor. Quotation is limited to short clauses. sourceAuthentication and rights remain UNRESOLVED and are not claimed."}
+    ]}
+  },
+  "summary": "Approved. The record renders the J2:577 opening clause 紫微晚聘諧老性剛 faithfully, with favourable polarity. Its solo-scope condition and its exclusions (EX-1 malefics, the opposite-palace convention, the CO-1 supporting-star arms of J2:592-597, Thất Sát UNRESOLVED) match the definition trees and the cited lines. Disputes and missing operands are disclosed, and there is no certain prediction. One LOW interpretive note: 性剛 is attributed to the spouse and 晚聘 is phrased as 'nên'. There are no HIGH or MEDIUM findings.",
+  "provenanceEvidence": "Fresh Claude Code subagent session (claude-opus-5-5, profile claude-opus-editorial), separate from the authoring of the content. It read only bundle.json and policy.md in the pt2/tu_vi scratchpad review directory, read no repository files, and did not rewrite the content.",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

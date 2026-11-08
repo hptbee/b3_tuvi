@@ -110,7 +110,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6dGF0X2FjaDox': '1ebf5602c10670962a6a2c88b32952188bdc6fcd420f4f28104a540629a5e519',
     'v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox': '94da3b2f08882c0dfe6dba8764f790534c8490a37cd72bcbed41e73f22fe59f7',
     'v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox': '0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e',
-    'v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox': 'f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe'
+    'v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox': 'f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe',
+    // Phu Thê batch 2 (palace family): Tử Vi :1, Cự Môn :1, Thiên Tướng :1 (solo openings).
+    'v3u-UDI6dHVfdmk6cGh1X3RoZTox': '6b92511d12200fe8502d651d2a4fc3976433402ccb8d9c61488b708c3d23e317',
+    'v3u-UDI6Y3VfbW9uOnBodV90aGU6MQ': '31989b2d486bc9f4e685bfa042f375baebf55ffa50f85726e889968fe4447a66',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X3RoZTox': '189c6babd091c2af661cc415290be1a47752463c96e1c5cbcefe7c03c638366a'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.

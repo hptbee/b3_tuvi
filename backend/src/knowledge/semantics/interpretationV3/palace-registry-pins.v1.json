@@ -19,7 +19,8 @@
     "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030",
     "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785",
     "docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json": "cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558",
-    "docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json": "4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd"
+    "docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json": "4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd",
+    "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af"
   },
   "families": [
     {
@@ -214,6 +215,25 @@
         "P2:thien_tuong:tat_ach:1": "c31815479a6481f06d0ba16537d40f1276db19ee7643b0e0937b51044a736074",
         "P2:that_sat:tat_ach:1": "cb24c09260bc3f6250772c575ede9e6b64bcc3410ca63f296a488577d4bc0a74",
         "P2:pha_quan:tat_ach:1": "b2dcf80fb1286a6505ec69fa8a4c3d53a2466065d94529963fd43c26410cb3d3"
+      }
+    },
+    {
+      "id": "phuthe2",
+      "palace": "phu_the",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json",
+      "stars": [
+        "cu_mon",
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "packet": "bdd7e0cb49c1b472dd63999a5f8a88a0462cead7a818c09173a88f219f91cf69",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:phu_the:1": "613f6eb280ad02e187d769bc46d328fcd8d821ae0fb3e10dfb81f68287d52709",
+        "P2:cu_mon:phu_the:1": "77c3f790d5a6da8b0f7189f53b6b16dc6c64ef7142637c951ca29c1dbd91414e",
+        "P2:thien_tuong:phu_the:1": "5fd05bf0ccfd722f663a9b3913fce71f951b88e5c8403c63da7447297bebeaeb"
       }
     }
   ]
