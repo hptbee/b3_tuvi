@@ -166,6 +166,7 @@ export const unitTests = [
     'test/supportingContextualSources.test.mjs',
     'test/supportingHeldReview.test.mjs',
     'test/supportingContextP2.test.mjs',
+    'test/supportingThienKhongDaoP2.test.mjs',
     'test/supportingContextV3Registration.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',

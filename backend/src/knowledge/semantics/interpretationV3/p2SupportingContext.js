@@ -10,6 +10,8 @@ import {createP2IntegrationFromCorpus} from './p2Integration.js';
 const pins=JSON.parse(readFileSync(new URL('./supporting-context-registry-pins.v1.json',import.meta.url),'utf8'));
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 freeze(pins);
+const khongPins=JSON.parse(readFileSync(new URL('./supporting-thien-khong-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(khongPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 
@@ -35,23 +37,28 @@ function pinnedText(root,file){
  }finally{if(fd!==undefined)closeSync(fd);}
 }
 
-export function loadSupportingContextSources(root){
+function loadSources(root,descriptor){
  const data={};
- for(const [file,digest] of Object.entries(pins.files)){
+ for(const [file,digest] of Object.entries(descriptor.files)){
   const text=pinnedText(root,file);
   if(sha(text)!==digest)fail('SUPPORTING_CONTEXT_FILE_HASH_MISMATCH');data[file]=text;
  }
  const json=file=>{if(!Object.hasOwn(data,file))fail('SUPPORTING_CONTEXT_UNPINNED_INPUT');return JSON.parse(data[file]);};
- const p1Conventions=json(pins.p1Ref),p2Conventions=json(pins.p2Ref);
- return freeze({contexts:pins.families.map(f=>{
+ const p1Conventions=json(descriptor.p1Ref),p2Conventions=json(descriptor.p2Ref);
+ return freeze({contexts:descriptor.families.map(f=>{
   const packet=json(f.packetRef),source=packet.source;
   if(!Object.hasOwn(data,source.path))fail('SUPPORTING_CONTEXT_UNPINNED_INPUT');
   return {packet,context:{source,sourceText:data[source.path],p1Conventions,p2Conventions}};
  })});
 }
 
-export function loadP2SupportingContext(root){
- const sources=loadSupportingContextSources(root),corpus=loadP2ExecutionCorpus(root);
+// Fixed exported entrypoints; callers cannot inject a registry or widen frozen families.
+export const loadSupportingContextSources=root=>loadSources(root,pins);
+export const loadSupportingThienKhongDaoSources=root=>loadSources(root,khongPins);
+export const loadP2SupportingContext=root=>loadPrepared(root,pins);
+export const loadP2SupportingThienKhongDaoContext=root=>loadPrepared(root,khongPins);
+function loadPrepared(root,descriptor){
+ const sources=loadSources(root,descriptor),corpus=loadP2ExecutionCorpus(root);
  const relations=corpus.legacy.inputs.documents.relations,known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
  for(const {packet,context} of sources.contexts)for(const raw of packet.units){
   if(known.has(raw.unitId))fail('SUPPORTING_CONTEXT_DUPLICATE_ID');known.add(raw.unitId);
