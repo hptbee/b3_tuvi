@@ -1,0 +1,34 @@
+{
+  "schema": "b3.supporting-p2-registration/1",
+  "p1Ref": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+  "p2Ref": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+  "relationsRef": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+  "files": {
+    "docs/knowledge/research/v3-p2-supporting-giai-than/units.json": "2b00ba12c4bdc16eab7f97e959e1999f1b4fd88af7525d4f20095c49a25117d4",
+    "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+    "docs/knowledge/research/v3-domain-rulings-p1/conventions.json": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+    "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+    "docs/knowledge/research/v3-domain-rulings-p1/relations.json": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362"
+  },
+  "families": [
+    {
+      "id": "supporting-giai-than-t1",
+      "packetRef": "docs/knowledge/research/v3-p2-supporting-giai-than/units.json",
+      "stars": [
+        "giai_than"
+      ],
+      "palaces": [
+        "dien_trach",
+        "tai_bach"
+      ],
+      "packet": "b0e963396f0f354631e99acdae2a2292ad0663bc4e958d20d3b3c8be0d8d2720",
+      "source": "576fc5cb0c3ac7f9d6bfaa2ade1bab3500213535c47d5013420077b08524a5ce",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:giai_than:dien_trach:1": "0fd518f645c88a056a92503d5fe3a222dd843c085dac3949d53a699debf4d09b",
+        "P2:giai_than:tai_bach:1": "7cbd4b1f74adc82c934a10a6c2e37820240cd8d4057593070f82da9420f4288d"
+      }
+    }
+  ]
+}

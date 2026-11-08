@@ -578,3 +578,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - `supportingLuuHaRegistration.test.mjs`: complete Tân Biên source-span/condition/registration/privacy regressions; existing Lưu Hà profile suite provides independent natal placement witnesses. No editorial approval or new engine formula.
 - `supportingCampaignPlacement.test.mjs`: source-comparative complete natal Thái Tuế ring with 48 controlled lunar inputs/576 positions; raw/LF pin and path mutation controls. The 79-row map retains finite historical/profile evidence, not global verification.
+
+- supportingContextP2.test.mjs: source-bound Giai Than compiler and calendar controls; literal source-host expectations on real casts, synthetic missing data, source/link mutations and eleven valid baseline encodings plus three preserved migration refusals. No editorial or independent placement approval.
