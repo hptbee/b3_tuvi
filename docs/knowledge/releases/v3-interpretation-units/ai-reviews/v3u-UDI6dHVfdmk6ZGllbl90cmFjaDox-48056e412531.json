@@ -1,0 +1,26 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox",
+  "reviewedDigest": "48056e4125315f526d24eec377149d06536d8cd02b6206057038798aa18fa90e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T13:54:44Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": { "verdict": "PASS", "findings": [] },
+    "conditional_applicability": { "verdict": "PASS", "findings": [] },
+    "polarity_preservation": { "verdict": "PASS", "findings": [] },
+    "vietnamese_accuracy": { "verdict": "PASS", "findings": [] },
+    "disputes_and_gaps": { "verdict": "PASS", "findings": [] },
+    "unsupported_assertions": { "verdict": "PASS", "findings": [] },
+    "provenance_and_rights_constraints": { "verdict": "PASS", "findings": [] }
+  },
+  "summary": "The paragraph renders J2:766 opening 紫微茂盛自置旺相 faithfully (flourishing, self-acquired, prosperous property) as a favourable Điền Trạch reading, with only a short clause quoted. The condition keeps the solo scope (Tử Vi alone, Tý/Ngọ), defers to the entry's own Phá Quân and Thiên Tướng pair clauses, and leaves Thiên Phủ, Tham Lang and Thất Sát co-host cases unresolved and withheld. The exclusion carries the adjacent tail 加羊陀火鈴空劫，有置有去 and the supporting-star arms of J2:780-787, and the open opposite-palace convention is disclosed as withheld. The caution prevents a certain property prediction and keeps adverse readings. Attribution names Toàn Thư juan 2 via the iztro transcription. Authentication and rights are not claimed.",
+  "provenanceEvidence": "Independent review subagent session (agent id abd67a48ed1ef10b1), separate from authoring, that read only bundle.json and policy.md in scratchpad/rev/v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox at the parent's request; no other files were read.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

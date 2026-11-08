@@ -10,9 +10,9 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 
 | Code | Class | Cells | Definition |
 |---|---|--:|---|
-| REL | RELEASED | 73 | The artifact has at least one released unit in the cell (canonical). |
+| REL | RELEASED | 77 | The artifact has at least one released unit in the cell (canonical). |
 | RTR | READY_TO_RELEASE | 0 | A withheld unit has an AI approval on its current digest and no recorded blocker; only artifact regeneration remains. |
-| SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 67 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
+| SRI | SOURCE_READY_NEEDS_IMPLEMENTATION | 63 | A clause is computable under adopted decisions (no blocker) but no unit is authored yet. |
 | NER | NEEDS_EDITORIAL_REVIEW | 0 | A unit exists (artifact withheld, or a registered unit with only adopted blockers) and needs a fresh AI editorial review or revision. |
 | BD1 | BLOCKED_D1 | 9 | Best clause is blocked only by D-1/D-6 (brightness), not adopted. |
 | BD3 | BLOCKED_D3 | 0 | Best clause is blocked only by D-3 (Tu Hoa), not adopted. |
@@ -23,7 +23,7 @@ Method: a cell takes the BEST class of any non-released clause in it (best-first
 | NR | NOT_RESEARCHED | 0 | No research input covers the cell. |
 | | **Total** | **168** | |
 
-Validation against the artifact: RELEASED class cells 73 = artifact released cells 73; class counts sum to 168; all 116 candidate ids decoded. Research-input drift (information only, the artifact wins): 178 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
+Validation against the artifact: RELEASED class cells 77 = artifact released cells 77; class counts sum to 168; all 116 candidate ids decoded. Research-input drift (information only, the artifact wins): 187 input SHIPPABLE_CANDIDATE clauses sit in cells the artifact now shows released; 0 input ALREADY_RELEASED clauses are not in a released artifact cell.
 
 ### Class grid (14 stars x 12 palaces)
 
@@ -34,17 +34,17 @@ Codes: REL RELEASED; RTR READY_TO_RELEASE; SRI SOURCE_READY_NEEDS_IMPLEMENTATION
 | menh | REL | REL | BD1 | REL | BD1 | REL | REL | REL | REL | REL | REL | REL | BOD | REL |
 | phu_mau | REL | REL | SRI | REL | SRI | REL | BH5 | SRI | SRI | REL | SRI | SRI | REL | REL |
 | phuc_duc | REL | BOD | SRI | SRI | REL | REL | REL | REL | REL | REL | REL | NS | SRI | REL |
-| dien_trach | SRI | REL | SRI | SRI | SRI | REL | BOD | SRI | SRI | REL | REL | SRI | NS | BOD |
+| dien_trach | REL | REL | SRI | SRI | SRI | REL | BOD | SRI | SRI | REL | REL | REL | NS | BOD |
 | quan_loc | REL | SRI | SRI | SRI | SRI | REL | SRI | SRI | SRI | REL | SRI | SRI | REL | REL |
 | no_boc | REL | REL | SRI | SRI | SRI | SRI | SRI | SRI | SRI | REL | SRI | REL | REL | SRI |
 | thien_di | REL | SRI | REL | REL | REL | BOD | SRI | SRI | REL | REL | REL | REL | REL | SRI |
-| tat_ach | REL | SRI | SRI | SRI | SRI | SRI | SRI | NS | SRI | REL | SRI | NS | REL | REL |
+| tat_ach | REL | REL | SRI | SRI | SRI | SRI | SRI | NS | SRI | REL | SRI | NS | REL | REL |
 | tai_bach | REL | REL | BD1 | BOD | REL | BOD | BD1 | BD1 | REL | BOD | REL | BD1 | SL | BD1 |
 | tu_tuc | BH5 | REL | BD1 | REL | SRI | REL | SRI | SRI | REL | SRI | SRI | REL | SRI | BOD |
 | phu_the | REL | SRI | BOD | BOD | SRI | REL | BOD | SRI | REL | REL | REL | REL | REL | REL |
-| huynh_de | SRI | REL | SRI | SRI | BD1 | SRI | SRI | SRI | SRI | SRI | SRI | SRI | SRI | SRI |
+| huynh_de | REL | REL | SRI | SRI | BD1 | SRI | SRI | SRI | SRI | SRI | SRI | SRI | SRI | SRI |
 
-### Next new cells (67 cells could be newly covered without a new owner decision)
+### Next new cells (63 cells could be newly covered without a new owner decision)
 
 Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORIAL_REVIEW), then the research shortlist order of the best computable clause (batch, rank; the shortlist favours Phuc Duc, Thien Di, Dien Trach, No Boc first), then the number of computable clauses. This is a work-ordering aid, not a release decision. Gain is 1 only if a unit passes the full gate (fresh editorial review, regression validation) and the cell would then be newly covered. Top 40:
 
@@ -57,39 +57,39 @@ Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORI
 | 5 | thien_di:thien_phu | SRI | 2 | L694 天府出外遇貴人扶 | palace agent chinhtinh/thien-di |
 | 6 | thien_di:thai_am | SRI | 1 | L695 太陽同極美 (with thai_duong) | palace agent chinhtinh/thien-di |
 | 7 | thien_di:pha_quan | SRI | 1 | L701 加文昌文曲武曲相會優伶之人 | palace agent chinhtinh/thien-di |
-| 8 | dien_trach:tu_vi | SRI | 3 | L766 破軍同退祖 (with pha_quan) | palace agent chinhtinh/dien-trach |
-| 9 | dien_trach:vu_khuc | SRI | 7 | L769 破軍大耗同破蕩家產，有也不耐久 (with pha_quan) | palace agent chinhtinh/dien-trach |
-| 10 | dien_trach:thien_dong | SRI | 1 | L771 巨門同田少 (with cu_mon) | palace agent chinhtinh/dien-trach |
-| 11 | dien_trach:tham_lang | SRI | 4 | L775 廉貞同無分 (with liem_trinh) | palace agent chinhtinh/dien-trach |
-| 12 | dien_trach:thien_luong | SRI | 1 | L778 天機同不見羊陀火鈴空劫，終有田宅 (with thien_co) | palace agent chinhtinh/dien-trach |
-| 13 | dien_trach:cu_mon | SRI | 2 | L776 太陽同先無後有 (with thai_duong) | palace agent chinhtinh/dien-trach |
-| 14 | dien_trach:thai_duong | SRI | 2 | L768 巨門同在寅宮旺盛 (with cu_mon) | palace agent chinhtinh/dien-trach |
-| 15 | no_boc:thien_dong | SRI | 5 | L717 巨門先難後易 (with cu_mon) | palace agent chinhtinh/no-boc |
-| 16 | no_boc:thien_co | SRI | 2 | L714 太陰同欠力 (with thai_am) | palace agent chinhtinh/no-boc |
-| 17 | no_boc:thai_duong | SRI | 3 | L715 巨門同有多招怨 (with cu_mon) | palace agent chinhtinh/no-boc |
-| 18 | no_boc:vu_khuc | SRI | 5 | L716 七殺同，背主 (with that_sat) | palace agent chinhtinh/no-boc |
-| 19 | no_boc:liem_trinh | SRI | 3 | L718 貪狼同欠力 (with tham_lang) | palace agent chinhtinh/no-boc |
-| 20 | no_boc:thai_am | SRI | 3 | L720 天機同欠力 (with thien_co) | palace agent chinhtinh/no-boc |
-| 21 | no_boc:tham_lang | SRI | 3 | L721 廉貞同亦少 (with liem_trinh) | palace agent chinhtinh/no-boc |
-| 22 | no_boc:pha_quan | SRI | 4 | L726 武曲同違背 (with vu_khuc) | palace agent chinhtinh/no-boc |
-| 23 | no_boc:cu_mon | SRI | 2 | L722 太陽同助主衛家 (with thai_duong) | palace agent chinhtinh/no-boc |
-| 24 | quan_loc:thien_co | SRI | 4 | L739 太陰同名振邊夷 (with thai_am) | palace agent chinhtinh/quan-loc |
-| 25 | quan_loc:vu_khuc | SRI | 1 | L741 貪狼同為貪汙之官 (with tham_lang) | palace agent chinhtinh/quan-loc |
-| 26 | quan_loc:thai_am | SRI | 2 | L746 天機同鬧中進身吏員立腳 (with thien_co) | palace agent chinhtinh/quan-loc |
-| 27 | quan_loc:cu_mon | SRI | 4 | L748 太陽同有進退 (with thai_duong) | palace agent chinhtinh/quan-loc |
-| 28 | quan_loc:thien_luong | SRI | 3 | L752 天同同權貴不小 (with thien_dong) | palace agent chinhtinh/quan-loc |
-| 29 | quan_loc:thien_dong | SRI | 2 | L743 巨門同先小後大 (with cu_mon) | palace agent chinhtinh/quan-loc |
-| 30 | quan_loc:thien_phu | SRI | 1 | L745 紫微同文武聲名 (with tu_vi) | palace agent chinhtinh/quan-loc |
-| 31 | quan_loc:tham_lang | SRI | 2 | L747 紫微同文武之職權貴非小 (with tu_vi) | palace agent chinhtinh/quan-loc |
-| 32 | quan_loc:thai_duong | SRI | 1 | L740 不見羊陀火鈴吉 | palace agent chinhtinh/quan-loc |
-| 33 | phu_the:thien_dong | SRI | 3 | L582 巨門同加四殺亦克 (with cu_mon) | palace agent chinhtinh/phu-the |
-| 34 | phu_the:tham_lang | SRI | 3 | L586 廉貞同主克 (with liem_trinh) | palace agent chinhtinh/phu-the |
-| 35 | phu_the:thien_phu | SRI | 1 | L584 見羊陀火鈴空劫遲娶免刑，晚娶得諧老 | palace agent chinhtinh/phu-the |
-| 36 | huynh_de:vu_khuc | SRI | 2 | L557 破軍七殺同有一人，不和睦 (with pha_quan+that_sat) | palace agent chinhtinh/huynh-de |
-| 37 | huynh_de:liem_trinh | SRI | 4 | L559 貪狼同招怨 (with tham_lang) | palace agent chinhtinh/huynh-de |
-| 38 | huynh_de:tham_lang | SRI | 3 | L562 廉貞同不和 (with liem_trinh) | palace agent chinhtinh/huynh-de |
-| 39 | huynh_de:cu_mon | SRI | 3 | L563 天機同有二人，更乖違不一心 (with thien_co) | palace agent chinhtinh/huynh-de |
-| 40 | huynh_de:tu_vi | SRI | 3 | L554 紫微有倚靠年長之兄 | palace agent chinhtinh/huynh-de |
+| 8 | dien_trach:vu_khuc | SRI | 7 | L769 破軍大耗同破蕩家產，有也不耐久 (with pha_quan) | palace agent chinhtinh/dien-trach |
+| 9 | dien_trach:thien_dong | SRI | 1 | L771 巨門同田少 (with cu_mon) | palace agent chinhtinh/dien-trach |
+| 10 | dien_trach:tham_lang | SRI | 4 | L775 廉貞同無分 (with liem_trinh) | palace agent chinhtinh/dien-trach |
+| 11 | dien_trach:cu_mon | SRI | 2 | L776 太陽同先無後有 (with thai_duong) | palace agent chinhtinh/dien-trach |
+| 12 | dien_trach:thai_duong | SRI | 2 | L768 巨門同在寅宮旺盛 (with cu_mon) | palace agent chinhtinh/dien-trach |
+| 13 | no_boc:thien_dong | SRI | 5 | L717 巨門先難後易 (with cu_mon) | palace agent chinhtinh/no-boc |
+| 14 | no_boc:thien_co | SRI | 2 | L714 太陰同欠力 (with thai_am) | palace agent chinhtinh/no-boc |
+| 15 | no_boc:thai_duong | SRI | 3 | L715 巨門同有多招怨 (with cu_mon) | palace agent chinhtinh/no-boc |
+| 16 | no_boc:vu_khuc | SRI | 5 | L716 七殺同，背主 (with that_sat) | palace agent chinhtinh/no-boc |
+| 17 | no_boc:liem_trinh | SRI | 3 | L718 貪狼同欠力 (with tham_lang) | palace agent chinhtinh/no-boc |
+| 18 | no_boc:thai_am | SRI | 3 | L720 天機同欠力 (with thien_co) | palace agent chinhtinh/no-boc |
+| 19 | no_boc:tham_lang | SRI | 3 | L721 廉貞同亦少 (with liem_trinh) | palace agent chinhtinh/no-boc |
+| 20 | no_boc:pha_quan | SRI | 4 | L726 武曲同違背 (with vu_khuc) | palace agent chinhtinh/no-boc |
+| 21 | no_boc:cu_mon | SRI | 2 | L722 太陽同助主衛家 (with thai_duong) | palace agent chinhtinh/no-boc |
+| 22 | quan_loc:thien_co | SRI | 4 | L739 太陰同名振邊夷 (with thai_am) | palace agent chinhtinh/quan-loc |
+| 23 | quan_loc:vu_khuc | SRI | 1 | L741 貪狼同為貪汙之官 (with tham_lang) | palace agent chinhtinh/quan-loc |
+| 24 | quan_loc:thai_am | SRI | 2 | L746 天機同鬧中進身吏員立腳 (with thien_co) | palace agent chinhtinh/quan-loc |
+| 25 | quan_loc:cu_mon | SRI | 4 | L748 太陽同有進退 (with thai_duong) | palace agent chinhtinh/quan-loc |
+| 26 | quan_loc:thien_luong | SRI | 3 | L752 天同同權貴不小 (with thien_dong) | palace agent chinhtinh/quan-loc |
+| 27 | quan_loc:thien_dong | SRI | 2 | L743 巨門同先小後大 (with cu_mon) | palace agent chinhtinh/quan-loc |
+| 28 | quan_loc:thien_phu | SRI | 1 | L745 紫微同文武聲名 (with tu_vi) | palace agent chinhtinh/quan-loc |
+| 29 | quan_loc:tham_lang | SRI | 2 | L747 紫微同文武之職權貴非小 (with tu_vi) | palace agent chinhtinh/quan-loc |
+| 30 | quan_loc:thai_duong | SRI | 1 | L740 不見羊陀火鈴吉 | palace agent chinhtinh/quan-loc |
+| 31 | phu_the:thien_dong | SRI | 3 | L582 巨門同加四殺亦克 (with cu_mon) | palace agent chinhtinh/phu-the |
+| 32 | phu_the:tham_lang | SRI | 3 | L586 廉貞同主克 (with liem_trinh) | palace agent chinhtinh/phu-the |
+| 33 | phu_the:thien_phu | SRI | 1 | L584 見羊陀火鈴空劫遲娶免刑，晚娶得諧老 | palace agent chinhtinh/phu-the |
+| 34 | huynh_de:vu_khuc | SRI | 2 | L557 破軍七殺同有一人，不和睦 (with pha_quan+that_sat) | palace agent chinhtinh/huynh-de |
+| 35 | huynh_de:liem_trinh | SRI | 4 | L559 貪狼同招怨 (with tham_lang) | palace agent chinhtinh/huynh-de |
+| 36 | huynh_de:tham_lang | SRI | 3 | L562 廉貞同不和 (with liem_trinh) | palace agent chinhtinh/huynh-de |
+| 37 | huynh_de:cu_mon | SRI | 3 | L563 天機同有二人，更乖違不一心 (with thien_co) | palace agent chinhtinh/huynh-de |
+| 38 | huynh_de:thien_co | SRI | 4 | L555 與巨門同二人 (with cu_mon) | palace agent chinhtinh/huynh-de |
+| 39 | huynh_de:thai_duong | SRI | 2 | L556 太陰同五人 (with thai_am) | palace agent chinhtinh/huynh-de |
+| 40 | huynh_de:thai_am | SRI | 3 | L561 太陽同亦五六人 (with thai_duong) | palace agent chinhtinh/huynh-de |
 
 ### D-1 and H5 impact (nothing here is counted as released or decided)
 
@@ -97,26 +97,26 @@ Order: class (READY_TO_RELEASE, SOURCE_READY_NEEDS_IMPLEMENTATION, NEEDS_EDITORI
 
 | Ruling | Blocked units (by kind) | Uncovered cells affected | Sufficient units | New source-ready cells | Sufficient cells already source-ready | New cells |
 |---|---|--:|--:|--:|--:|---|
-| D-1/D-6 (brightness) | 159 (111 clauses, 12 configs, 36 Menh/other units) | 70 | 86 | 9 | 43 | menh:thai_duong, menh:thien_dong, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, huynh_de:thien_dong |
+| D-1/D-6 (brightness) | 158 (110 clauses, 12 configs, 36 Menh/other units) | 69 | 85 | 9 | 42 | menh:thai_duong, menh:thien_dong, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:thai_duong, huynh_de:thien_dong |
 | H5 (SECTION_SCOPE) | 53 (53 clauses, 0 configs, 0 Menh/other units) | 16 | 17 | 3 | 5 | phu_mau:thai_am, tu_tuc:tu_vi, tu_tuc:thai_duong |
 | D-3 (Tu Hoa), for context | 66 (38 clauses, 11 configs, 17 Menh/other units) | 20 | 4 | 1 | 3 | menh:thai_duong |
-| D-1 + H5 together | 196 (148 clauses, 12 configs, 36 Menh/other units) | 72 | 116 | 11 | 46 | menh:thai_duong, menh:thien_dong, phu_mau:thai_am, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:tu_vi, tu_tuc:thai_duong, huynh_de:thien_dong |
+| D-1 + H5 together | 195 (147 clauses, 12 configs, 36 Menh/other units) | 71 | 115 | 11 | 45 | menh:thai_duong, menh:thien_dong, phu_mau:thai_am, tai_bach:thai_duong, tai_bach:thai_am, tai_bach:tham_lang, tai_bach:thien_luong, tai_bach:pha_quan, tu_tuc:tu_vi, tu_tuc:thai_duong, huynh_de:thien_dong |
 
 ## Metrics (separate; none is a completion percentage)
 
 | Metric | Value | Source and caveat |
 |---|---|---|
 | Cells with located source | 167 / 168 | v3-p2-cell-coverage-ledger-v15; research stage only, not approval or release. SOURCE_LIMITED: `tai_bach:that_sat` |
-| Artifact RELEASED units | 100 / 116 candidates | `v3-release.v1.json` |
-| Artifact RELEASED cells | 73 / 168 | distinct star x palace with at least one released unit |
-| Artifact WITHHELD units | 16 | in 12 cells (8 with nothing released) |
-| Runtime-authorized units | 100 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
-| Runtime-authorized cells | 73 | derived as above |
+| Artifact RELEASED units | 104 / 116 candidates | `v3-release.v1.json` |
+| Artifact RELEASED cells | 77 / 168 | distinct star x palace with at least one released unit |
+| Artifact WITHHELD units | 12 | in 8 cells (4 with nothing released) |
+| Runtime-authorized units | 104 | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |
+| Runtime-authorized cells | 77 | derived as above |
 | Menh stars with a released reading | 11 / 14 | artifact |
 | Menh stars runtime-authorized | 11 / 14 | derived as above |
 | Cells with a recorded school/source dispute | 27 | ledger snapshot |
 
-> MISMATCH: derived runtime figures (100 units / 73 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
+> MISMATCH: derived runtime figures (104 units / 77 cells / 11 Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.
 
 `runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.
 
@@ -129,15 +129,15 @@ R released and runtime-served (derived); r released, not runtime-served; R+W rel
 | menh | R | R | c | R | W | R | R | R | R | R | R | R | W | R+W |
 | phu_mau | R | R | . | R | . | R | c | . | . | R | . | . | R | R |
 | phuc_duc | R | . | . | . | R | R | R | R | R | R | R | . | . | R |
-| dien_trach | W | R | . | . | . | R | . | . | c | R | R | W | . | . |
+| dien_trach | R | R | . | . | . | R | . | . | c | R | R | R | . | . |
 | quan_loc | R+W | . | W | . | . | R+W | W | . | . | R | . | . | R+W | R |
 | no_boc | R | R | . | . | c | . | . | . | . | R | . | R | R | . |
 | thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | . |
-| tat_ach | R | W | c | . | . | . | . | . | . | R | . | . | R | R |
+| tat_ach | R | R | c | . | . | . | . | . | . | R | . | . | R | R |
 | tai_bach | R | R | . | . | R | . | . | . | R | . | R | . | SL | . |
 | tu_tuc | . | R | . | R | . | R | . | . | R | . | c | R | . | . |
 | phu_the | R | . | . | . | . | R | . | . | R | R | R | R | R | R |
-| huynh_de | W | R | . | . | . | . | . | . | . | . | . | . | . | . |
+| huynh_de | R | R | . | . | . | . | . | . | . | . | . | . | . | . |
 
 ## Cell classes (168)
 
@@ -187,7 +187,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | phuc_duc | thien_luong | NS | no J2 entry for this star in this palace (research input missingHostEntries); ledger snapshot says LOCATED (ledger scope differs) | Claude domain owner (source search only) | Source search only; show the neutral unavailable message until a source is located | 0 | 0 | - |
 | phuc_duc | that_sat | SRI | L803 武曲同欠安 (with vu_khuc); blockers over 3: D-1 x3, EX-1_ATTACHMENT x1, SOLO-DEF x1 | palace agent chinhtinh/phuc-duc | Author the top shortlisted unit (3 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | phuc_duc | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| dien_trach | tu_vi | SRI | L766 破軍同退祖 (with pha_quan); blockers over 1: EX-1_ATTACHMENT x1 | palace agent chinhtinh/dien-trach | Author the top shortlisted unit (3 computable clause(s)); then fresh editorial review; 1 withheld unit(s) also await review | 1 | 0 | - |
+| dien_trach | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | dien_trach | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | dien_trach | thai_duong | SRI | L768 巨門同在寅宮旺盛 (with cu_mon); blockers over 3: D-1 x2, CO-1/FAIL_CLOSED x1, UNDEFINED_OPERAND x1 | palace agent chinhtinh/dien-trach | Author the top shortlisted unit (2 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | dien_trach | vu_khuc | SRI | L769 破軍大耗同破蕩家產，有也不耐久 (with pha_quan); blockers over 2: D-1 x2, SOLO-DEF x1 | palace agent chinhtinh/dien-trach | Author the top shortlisted unit (7 computable clause(s)); then fresh editorial review | 1 | 0 | - |
@@ -198,7 +198,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | dien_trach | cu_mon | SRI | L776 太陽同先無後有 (with thai_duong); blockers over 2: D-1 x2 | palace agent chinhtinh/dien-trach | Author the top shortlisted unit (2 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | dien_trach | thien_tuong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | dien_trach | thien_co | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| dien_trach | thien_luong | SRI | L778 天機同不見羊陀火鈴空劫，終有田宅 (with thien_co); blockers over 2: CO-1/FAIL_CLOSED x1, D-1 x1 | palace agent chinhtinh/dien-trach | Author the top shortlisted unit (1 computable clause(s)); then fresh editorial review; 1 withheld unit(s) also await review | 1 | 0 | - |
+| dien_trach | thien_luong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | dien_trach | that_sat | NS | no J2 entry for this star in this palace (research input missingHostEntries); ledger snapshot says LOCATED (ledger scope differs) | Claude domain owner (source search only) | Source search only; show the neutral unavailable message until a source is located | 0 | 0 | - |
 | dien_trach | pha_quan | BOD | L779 破軍在子午宮守祖業榮昌，但見有進退 [D-3/FAIL_CLOSED]; blockers over 5: D-3/FAIL_CLOSED x3, EX-1_ATTACHMENT x1, FAIL_CLOSED_TRIGGER x1 | project owner: D-3/FAIL_CLOSED, EX-1_ATTACHMENT, FAIL_CLOSED_TRIGGER | Evidence packet only; see blocker codes | 0 | 1 | - |
 | quan_loc | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
@@ -244,7 +244,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | thien_di | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | thien_di | pha_quan | SRI | L701 加文昌文曲武曲相會優伶之人; blockers over 3: D-1 x2, EX-1_ATTACHMENT x1 | palace agent chinhtinh/thien-di | Author the top shortlisted unit (1 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | tat_ach | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| tat_ach | thien_phu | SRI | L671 天府災少臨災有救; blockers over 2: EX-1_ATTACHMENT x1, UNDEFINED_OPERAND x1 | palace agent chinhtinh/tat-ach | Author the top shortlisted unit (2 computable clause(s)); then fresh editorial review; 1 withheld unit(s) also await review | 1 | 0 | - |
+| tat_ach | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | tat_ach | thai_duong | SRI | L667 太陽頭風; blockers over 2: D-1 x1, D-3 x1 | palace agent chinhtinh/tat-ach | Author the top shortlisted unit (1 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | tat_ach | vu_khuc | SRI | L668 天相同招暗疾 (with thien_tuong); blockers over 3: D-1 x2, EX-1_ATTACHMENT x1 | palace agent chinhtinh/tat-ach | Author the top shortlisted unit (3 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | tat_ach | thien_dong | SRI | L669 巨門同心氣疾 (with cu_mon); blockers over 1: D-1 x1 | palace agent chinhtinh/tat-ach | Author the top shortlisted unit (3 computable clause(s)); then fresh editorial review | 1 | 0 | - |
@@ -299,7 +299,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | phu_the | thien_luong | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | phu_the | that_sat | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | phu_the | pha_quan | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
-| huynh_de | tu_vi | SRI | L554 紫微有倚靠年長之兄; blockers over 2: CO-1/FAIL_CLOSED x2 | palace agent chinhtinh/huynh-de | Author the top shortlisted unit (3 computable clause(s)); then fresh editorial review; 1 withheld unit(s) also await review | 1 | 0 | - |
+| huynh_de | tu_vi | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thien_phu | REL | - | - | Released; further units only on new source or decision | 0 | 0 | - |
 | huynh_de | thai_duong | SRI | L556 太陰同五人 (with thai_am); blockers over 3: D-1 x2, UNDEFINED_OPERAND x1 | palace agent chinhtinh/huynh-de | Author the top shortlisted unit (2 computable clause(s)); then fresh editorial review | 1 | 0 | - |
 | huynh_de | vu_khuc | SRI | L557 破軍七殺同有一人，不和睦 (with pha_quan+that_sat); blockers over 4: FAIL_CLOSED_TAIL x3, D-1 x2, CO-1/FAIL_CLOSED x1, EX-1_ATTACHMENT x1 | palace agent chinhtinh/huynh-de | Author the top shortlisted unit (2 computable clause(s)); then fresh editorial review | 1 | 0 | - |
@@ -360,7 +360,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | phuc_duc | thien_luong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phuc_duc | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | phuc_duc | pha_quan | `P2:pha_quan:phuc_duc:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
-| dien_trach | tu_vi | `P2:tu_vi:dien_trach:1` | WITHHELD | n/a (nothing released) | LOCATED (disputed) | 0 | P2:tu_vi:dien_trach:1: withheld, last AI decision none; school/source dispute recorded in ledger | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| dien_trach | tu_vi | `P2:tu_vi:dien_trach:1` | RELEASED | yes | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Released; further units only on new source or decision |
 | dien_trach | thien_phu | `P2:thien_phu:dien_trach:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | dien_trach | thai_duong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | dien_trach | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
@@ -371,7 +371,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | dien_trach | cu_mon | - | NONE | n/a (nothing released) | LOCATED | 4 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:2 EXECUTABLE:2) | - | Registered, not released (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:2 EXECUTABLE:2); needs predicate/decision/research per disposition, then editorial review |
 | dien_trach | thien_tuong | `P2:thien_tuong:dien_trach:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | dien_trach | thien_co | `P2:thien_co:dien_trach:1` | RELEASED | yes | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Released; further units only on new source or decision |
-| dien_trach | thien_luong | `P2:thien_luong:dien_trach:1` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:thien_luong:dien_trach:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| dien_trach | thien_luong | `P2:thien_luong:dien_trach:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | dien_trach | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | dien_trach | pha_quan | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | quan_loc | tu_vi | `P2:tu_vi:quan_loc:2`<br>`P2:tu_vi:quan_loc:1` | RELEASED+WITHHELD | yes | LOCATED | 0 | P2:tu_vi:quan_loc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
@@ -417,7 +417,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | thien_di | that_sat | `P2:that_sat:thien_di:5` | RELEASED | yes | LOCATED (disputed) | 5 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:4) | school/source dispute recorded in ledger | Review 4 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:4); unadopted owner decisions keep them UNRESOLVED |
 | thien_di | pha_quan | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tat_ach | tu_vi | `P2:tu_vi:tat_ach:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
-| tat_ach | thien_phu | `P2:thien_phu:tat_ach:1` | WITHHELD | n/a (nothing released) | LOCATED | 0 | P2:thien_phu:tat_ach:1: withheld, last AI decision rejected@761d4cbf | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| tat_ach | thien_phu | `P2:thien_phu:tat_ach:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tat_ach | thai_duong | - | NONE | n/a (nothing released) | LOCATED (disputed) | 3 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:3) | school/source dispute recorded in ledger | Registered, not released (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:3); needs predicate/decision/research per disposition, then editorial review |
 | tat_ach | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tat_ach | thien_dong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
@@ -472,7 +472,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | phu_the | thien_luong | `P2:thien_luong:phu_the:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | phu_the | that_sat | `P2:that_sat:phu_the:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | phu_the | pha_quan | `P2:pha_quan:phu_the:2` | RELEASED | yes | LOCATED (disputed) | 3 (RELEASED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2) | school/source dispute recorded in ledger | Review 2 registered unreleased unit(s) (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:2); unadopted owner decisions keep them UNRESOLVED |
-| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | WITHHELD | n/a (nothing released) | LOCATED (disputed) | 0 | P2:tu_vi:huynh_de:1: withheld, last AI decision none; school/source dispute recorded in ledger | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | tu_vi | `P2:tu_vi:huynh_de:1` | RELEASED | yes | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Released; further units only on new source or decision |
 | huynh_de | thien_phu | `P2:thien_phu:huynh_de:1` | RELEASED | yes | LOCATED | 0 | - | Released; further units only on new source or decision |
 | huynh_de | thai_duong | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | vu_khuc | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
@@ -487,31 +487,28 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | pha_quan | - | NONE | n/a (nothing released) | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 
-## Remaining-cell evidence (95 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
+## Remaining-cell evidence (91 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
 
-Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). 14 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
+Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). 18 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
 
 | Blocker type | Cells |
 |---|--:|
 | D-1 | 69 |
-| UNDEFINED_SET | 25 |
+| UNDEFINED_SET | 24 |
 | D-3 | 14 |
 | HAO_KHONGVONG_IDENTITY | 13 |
 | KIEN_ZONE | 6 |
-| RECIPROCAL_CONTRADICTION | 5 |
 | H5_J2_604 | 4 |
 | NO_ENTRY | 4 |
-| OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER | 2 |
+| RECIPROCAL_CONTRADICTION | 4 |
 | OTHER:SOLO-DEF | 2 |
 | MID_ENTRY_TAIL | 1 |
-| OTHER:AI_REJECTED | 1 |
 | OTHER:BRANCH_CONTRADICTION | 1 |
 | OTHER:CLAUSE_BOUNDARY | 1 |
 | OTHER:EXISTING_REF001 | 1 |
 | OTHER:FABRICATED_PAIR | 1 |
 | OTHER:FAMILY_NOT_ON_BASE | 1 |
 | OTHER:R-PP1_RELATION | 1 |
-| OTHER:REVIEW_LINEAGE | 1 |
 | OTHER:SOURCE_LIMITED | 1 |
 
 | Cell | Outcome | Blockers (type, J2 line, verbatim) |
@@ -523,8 +520,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | dien_trach:tham_lang | BLOCKED | D-1 J2:775 貪狼陷宮退祖一世田少，廟旺有祖業 |
 | dien_trach:that_sat | BLOCKED | NO_ENTRY  |
 | dien_trach:thien_dong | BLOCKED | D-3 J2:771 加羊陀火鈴空忌全無 |
-| dien_trach:thien_luong | BLOCKED | OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER J2:767 天梁同有置晚年富 |
-| dien_trach:tu_vi | BLOCKED | OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER J2:766 破軍同退祖 |
 | dien_trach:vu_khuc | BLOCKED | D-1 J2:769 武曲單居旺地，得祖父大業，陷地退後方成; HAO_KHONGVONG_IDENTITY J2:769 破軍大耗同破蕩家產 |
 | huynh_de:cu_mon | BLOCKED | D-1 J2:563 巨門廟旺二人，陷地，各胞有，宜分居 |
 | huynh_de:liem_trinh | BLOCKED | D-1 J2:559 廉貞入廟二人; UNDEFINED_SET J2:564 見殺全無; D-1 J2:562 貪狼廟旺二人，陷地宜各胞，廉貞同不和 |
@@ -537,7 +532,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | huynh_de:thien_dong | BLOCKED | D-1 J2:558 天同入廟四五人…陷地，只二人; D-3 J2:558 見羊陀火鈴空劫忌，少宜分居不和 |
 | huynh_de:thien_luong | BLOCKED | D-1 J2:565 天梁廟旺二人和順…陷宮全無 |
 | huynh_de:thien_tuong | BLOCKED | UNDEFINED_SET J2:564 天相和平有二三人，見殺全無 |
-| huynh_de:tu_vi | BLOCKED | OTHER:REVIEW_LINEAGE J2:554 紫微有倚靠年長之兄; UNDEFINED_SET J2:564 天相和平有二三人，見殺全無; RECIPROCAL_CONTRADICTION J2:567 紫微同二人; RECIPROCAL_CONTRADICTION J2:560 紫微同加左右昌曲有六七人 |
 | huynh_de:vu_khuc | BLOCKED | D-1 J2:557 武曲廟旺有二人，不合，陷宮加殺只一人; UNDEFINED_SET J2:564 見殺全無 |
 | menh:thai_duong | BLOCKED | D-1 J2:164 廟旺終身富貴，陷地雖化權祿也兇; D-3 J2:164 化忌目疾 |
 | menh:that_sat | BLOCKED | HAO_KHONGVONG_IDENTITY J2:349 七殺火金，南鬥將星，遇帝為權，其余諸宮皆殺; OTHER:R-PP1_RELATION J2:349 廟旺有謀略，遇紫微掌生殺; D-1 J2:349 廟旺有謀略 |
@@ -595,7 +589,6 @@ Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research,
 | tat_ach:thien_co | BLOCKED | D-1 J2:666 天機繈褓多災，陷地頭面破相 |
 | tat_ach:thien_dong | BLOCKED | D-1 J2:669 天同入廟災少; UNDEFINED_SET J2:669 天梁同加四殺心氣疾; D-3 J2:674 加忌有耳目之憂 |
 | tat_ach:thien_luong | BLOCKED | NO_ENTRY  |
-| tat_ach:thien_phu | BLOCKED | OTHER:AI_REJECTED J2:671 加羊陀火鈴空劫有瘋疾 |
 | tat_ach:vu_khuc | BLOCKED | D-1 J2:668 貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡; UNDEFINED_SET J2:668 陷地加四殺 |
 | thien_di:liem_trinh | BLOCKED | UNDEFINED_SET J2:693 加羊陀並三方有兇殺死於外道 |
 | thien_di:pha_quan | BLOCKED | D-1 J2:701 破軍出外勞心不寧，入廟在外崢嶸 |
