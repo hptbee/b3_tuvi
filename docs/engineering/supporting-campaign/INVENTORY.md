@@ -21,3 +21,34 @@ These nine source scopes are **not** nine predicates, approvals or public contex
 Each cell's `sourceStatus` and `executionStatus` resolve through `cellStatusDefinitions`, which keeps source, predicate, runtime authorization and HTTP/React execution distinct without repeating the same statements 948 times. Remaining cells say `UNASSESSED` beyond the structured-condition scan; they do not claim that the classical corpus has no source. Real-chart API/React acceptance is not run by this read-only report and is never inferred from a released general meaning.
 
 The `pins` section hashes the exact bytes of inspected files and the derived effective packets. Contextual source spans are separately checked under their existing LF, one-based-inclusive span convention. Whole-source raw-byte pins do not replace the source families' existing hash conventions or authenticate an edition. Source excerpts, private editorial reports and review transcripts are not copied into this inventory. The normal research, freeze, ledger and release validators remain required.
+
+
+## Successor integration, 2026-11-08 Asia/Saigon
+
+The current generated report preserves its historical baseline above and now
+checks 52 canonical general records: 37 RELEASED,15 WITHHELD and27 unregistered
+identities. It validates all79 finite placement-evidence rows, adds two private
+Khốc/Hư × Tật Ách source proposals (11 precise source-located cells total), and
+keeps their unresolved complete-chapter context outside executable registration.
+Lưu Hà has six real ENGINE_CAST structural controls; these are replay evidence,
+not independently derived placements or approved interpretations.
+
+Each of the existing948 cells additionally links the sparse palace-heading
+index:54 individual-heading cells,27 group-only cells and867 bounded heading
+absences in one exact Tân Biên edition. This dimension never overwrites precise
+clause evidence. In particular, Giải Thần / Điền Trạch has an individual clause
+in chapter3 even though this chapters4–15 heading scan does not locate it.
+Group-only headings never supply individual meanings; absence is not global.
+The source index separately validates metadata and supports exact-PDF replay;
+this inventory verifies structured identities/references, not PDF extraction.
+
+Canonical contextual unit IDs use the actual definition.unitId, not opaque
+release tokens. Canonical registration, publication, runtime authorization and
+HTTP/React execution remain separate. No source discovery or general meaning
+is promoted to a released contextual interpretation by this report.
+
+After PR #470, the current packet contains two canonical Giải Thần contextual
+units, both WITHHELD. The regenerated inventory records their exact P2 unit IDs,
+while retaining NOT_EVALUATED runtime authorization and no HTTP execution claim
+from inventory generation itself. Separate focused HTTP/engine tests are cited
+in the registration handoff; no real approval or contextual release exists.

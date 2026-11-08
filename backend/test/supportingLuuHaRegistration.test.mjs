@@ -19,7 +19,22 @@ test('append only Luu Ha, preserving every previous artifact row and ledger deci
  const prior=historical('backend/src/knowledge/stars/supporting-star-release.v1.json'),actual=deriveSupportingStarRelease(inputs).artifact;
  assert.deepEqual(actual.stars.slice(0,51),prior.stars);assert.deepEqual(actual.stars[51],{starId:'luu_ha',publication:'withheld'});
  const ledger=JSON.parse(inputs.aiLedger),old=historical('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json');
- assert.deepEqual(ledger.entries.slice(0,51),old.entries);assert.equal(ledger.entries.length,52);
+
+ // The separately reviewed REVISIONS-7 wording successor intentionally updates
+ // two held identities; historical decisions, source/rights and released peers remain immutable.
+ for(const priorEntry of old.entries){
+  const current=ledger.entries.find(e=>e.starId===priorEntry.starId);assert.ok(current);
+  if(['thien_tai','giai_than'].includes(priorEntry.starId)){
+   const r7=JSON.parse(read('docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-7.json'));
+   const revision=r7.revisions.find(r=>r.starId===priorEntry.starId);
+   assert.ok(revision,priorEntry.starId);assert.equal(current.contentDigest,packet.records.find(r=>r.starId===priorEntry.starId).contentDigest);
+   assert.equal(current.editorialVersion,revision.editorialVersion);assert.equal(priorEntry.contentDigest,revision.base.contentDigest);
+   assert.deepEqual(current.aiVerification,priorEntry.aiVerification);assert.deepEqual(current.rights,priorEntry.rights);
+   assert.deepEqual(current.sourceAuthentication,priorEntry.sourceAuthentication);
+   assert.equal(current.recordId,priorEntry.recordId);assert.equal(current.sourceRevision,packet.records.find(r=>r.starId===priorEntry.starId).sourceRevision);
+  }else assert.deepEqual(current,priorEntry);
+ }
+ assert.equal(ledger.entries.length,52);
  const last=ledger.entries.at(-1);assert.equal(last.starId,'luu_ha');assert.deepEqual(last.aiVerification,[]);assert.deepEqual(last.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(last.rights,{status:'UNRESOLVED'});
  assert.equal(appendPreparedSupportingCohort(before(),read,d),JSON.stringify(packet,null,2)+'\n');
 });
@@ -43,4 +58,21 @@ test('real HTTP serves metadata only and rejects private evidence routes regardl
  const server=createApp().listen(0,'127.0.0.1');await new Promise((ok,no)=>{server.once('listening',ok);server.once('error',no);});t.after(()=>new Promise(ok=>server.close(ok)));const base=`http://127.0.0.1:${server.address().port}`;
  for(const query of ['','?includeDraft=true&approved=1']){const response=await fetch(base+'/api/supporting-stars/luu_ha'+query),body=await response.json();assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.deepEqual(Object.keys(body).sort(),['displayName','publication','schema','scope','starId']);assert.equal(body.starId,'luu_ha');assert.equal(body.publication.state,'withheld');}
  for(const p of [d.path,...Object.values(d.sources),'.b3/ai-review/supporting/luu_ha.json'])assert.equal((await fetch(base+'/'+p)).status,404);
+});
+
+test('real reachable Luu/Pha and Kiep cohosts, nonhosts, both sexes and uncertainty remain structural engine controls only',async()=>{
+ const {castLocalChart}=await import('../src/knowledge/semantics/interpretationV3/natalCast.js');
+ const data=JSON.parse(read('docs/engineering/supporting-campaign/luu-ha-structural-controls.json'));
+ assert.equal(data.records.length,6);assert.equal(data.placementProfile,'t1-tan-bien-8-31');
+ for(const row of data.records){
+  assert.equal(row.class,'ENGINE_CAST');assert.equal(row.actualInterpretationEvaluation,'NOT_IMPLEMENTED');
+  const c=castLocalChart(row.input),p=c.normalizedChart.palaces.find(p=>p.stars.some(s=>s.starId==='luu_ha')),ids=p.stars.map(s=>s.starId);
+  assert.equal(c.calendar.certainty,row.calendarCertainty,row.id);assert.equal(c.tuviInfo.luuHaTable,data.placementProfile,row.id);
+  assert.deepEqual([p.functionId,p.branchId,ids.includes('kiep_sat'),ids.includes('pha_toai')],[row.luuHaFunctionId,row.luuHaBranchId,row.hasKiepSat,row.hasPhaToai],row.id);
+ }
+ const positive=data.records.find(r=>r.id==='menh_pha'),negative=data.records.find(r=>r.id==='menh');
+ assert.equal(positive.luuHaFunctionId,'menh');assert.equal(positive.hasPhaToai,true);assert.equal(negative.luuHaFunctionId,'menh');assert.equal(negative.hasPhaToai,false);
+ assert.equal(data.records.find(r=>r.id==='same_kiep').hasKiepSat,true);assert.equal(data.records.find(r=>r.id==='non_menh').hasKiepSat,false);
+ assert.deepEqual(['menh','menh_female'].map(id=>data.records.find(r=>r.id===id).input.gender),[1,-1]);
+ assert.equal(data.records.find(r=>r.id==='uncertain').calendarCertainty,'BOUNDARY_UNCERTAIN');
 });
