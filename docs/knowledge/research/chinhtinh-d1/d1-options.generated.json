@@ -1,0 +1,4835 @@
+{
+ "schema": "b3.chinhtinh-d1-options/1",
+ "status": "RESEARCH_ONLY_AWAITING_OWNER",
+ "matrix": "palace-matrix.json",
+ "matrixBase": "origin/feature/chinhtinh 1fe65288 (worktree D:/tb/ro3, read-only)",
+ "unitsWithD1": 125,
+ "d1OnlyUnits": 83,
+ "summary": {
+  "W2_FOLD": {
+   "fullyDeterminate": 56,
+   "partially": 47,
+   "none": 22,
+   "fullyDeterminateAndD1Only": 40,
+   "seatsDeterminate": 1023,
+   "seats": 1378
+  },
+  "W2_RAW": {
+   "fullyDeterminate": 0,
+   "partially": 0,
+   "none": 125,
+   "fullyDeterminateAndD1Only": 0,
+   "seatsDeterminate": 0,
+   "seats": 1378
+  },
+  "T1": {
+   "fullyDeterminate": 120,
+   "partially": 0,
+   "none": 5,
+   "fullyDeterminateAndD1Only": 83,
+   "seatsDeterminate": 1354,
+   "seats": 1378
+  },
+  "WQC": {
+   "fullyDeterminate": 80,
+   "partially": 0,
+   "none": 45,
+   "fullyDeterminateAndD1Only": 57,
+   "seatsDeterminate": 884,
+   "seats": 1378
+  },
+  "AGREE": {
+   "fullyDeterminate": 7,
+   "partially": 65,
+   "none": 53,
+   "fullyDeterminateAndD1Only": 5,
+   "seatsDeterminate": 499,
+   "seats": 1378
+  }
+ },
+ "contradictionCounts": {
+  "HARD": 18,
+  "SOFT": 40
+ },
+ "contradictions": [
+  {
+   "star": "tu_vi",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": null,
+   "W2status": "UNRESOLVED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tu_vi",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": null,
+   "W2status": "UNRESOLVED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tu_vi",
+   "branch": 12,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 2,
+   "kind": "HARD",
+   "T1": "Đ",
+   "W2": "陷地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "落陷",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 3,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "得地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "得地",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 5,
+   "kind": "SOFT",
+   "T1": "M",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 6,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 8,
+   "kind": "HARD",
+   "T1": "Đ",
+   "W2": "陷地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "落陷",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 11,
+   "kind": "SOFT",
+   "T1": "M",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_co",
+   "branch": 12,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thai_duong",
+   "branch": 2,
+   "kind": "HARD",
+   "T1": "Đ",
+   "W2": "陷",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "不得地",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "thai_duong",
+   "branch": 9,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "得地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "得地",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "thai_duong",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "vu_khuc",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "vu_khuc",
+   "branch": 6,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "vu_khuc",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "vu_khuc",
+   "branch": 12,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_dong",
+   "branch": 3,
+   "kind": "SOFT",
+   "T1": "M",
+   "W2": "利",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_dong",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_dong",
+   "branch": 5,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_dong",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_dong",
+   "branch": 11,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 1,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 2,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 3,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "廟",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 5,
+   "kind": "SOFT",
+   "T1": "M",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 7,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 8,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "liem_trinh",
+   "branch": 11,
+   "kind": "SOFT",
+   "T1": "M",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_phu",
+   "branch": 2,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": "入廟",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "廟",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_phu",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": "入廟",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "得地",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_phu",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "B",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thai_am",
+   "branch": 3,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "入廟",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "thai_am",
+   "branch": 8,
+   "kind": "HARD",
+   "T1": "Đ",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "不得地",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "thai_am",
+   "branch": 9,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "INFERRED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 1,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 3,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 4,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 7,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 9,
+   "kind": "SOFT",
+   "T1": "Đ",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "tham_lang",
+   "branch": 10,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "利益",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "利益",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "cu_mon",
+   "branch": 5,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "落陷",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "cu_mon",
+   "branch": 6,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "旺宮",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "cu_mon",
+   "branch": 11,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "落陷",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_luong",
+   "branch": 9,
+   "kind": "HARD",
+   "T1": "V",
+   "W2": "陷地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "落陷",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "thien_luong",
+   "branch": 10,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "得地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "得地",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 4,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 5,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "入廟",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "廟",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 6,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 10,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "旺地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "旺",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 11,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "入廟",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "廟",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "that_sat",
+   "branch": 12,
+   "kind": "SOFT",
+   "T1": "V",
+   "W2": "和平",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "pha_quan",
+   "branch": 3,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "得地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": null,
+   "WQC": "得地",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "pha_quan",
+   "branch": 6,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": null,
+   "W2status": "UNRESOLVED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "pha_quan",
+   "branch": 9,
+   "kind": "HARD",
+   "T1": "H",
+   "W2": "得地",
+   "W2status": "DOCUMENTED",
+   "W2overlay": [
+    "閑"
+   ],
+   "WQC": "得地",
+   "WQCstatus": "DOCUMENTED"
+  },
+  {
+   "star": "pha_quan",
+   "branch": 12,
+   "kind": "SOFT",
+   "T1": "H",
+   "W2": null,
+   "W2status": "UNRESOLVED",
+   "W2overlay": null,
+   "WQC": "平和",
+   "WQCstatus": "DOCUMENTED"
+  }
+ ],
+ "rows": [
+  {
+   "palace": "huynh_de",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 555,
+   "gradeText": "天機廟旺有二人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 4
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 555,
+   "gradeText": "陷地，相背不一心",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 556,
+   "gradeText": "太陽廟旺三人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 556,
+   "gradeText": "陷地，不和欠力",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 557,
+   "gradeText": "武曲廟旺有二人，不合",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 557,
+   "gradeText": "陷宮加殺只一人",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TRIGGER",
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 558,
+   "gradeText": "天同入廟四五人",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "D-3/FAIL_CLOSED"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 558,
+   "gradeText": "陷地，只二人",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 559,
+   "gradeText": "廉貞入廟二人",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 561,
+   "gradeText": "太陰入廟兄弟五人",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 562,
+   "gradeText": "貪狼廟旺二人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 562,
+   "gradeText": "陷地宜各胞",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 7,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 3
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 563,
+   "gradeText": "巨門廟旺二人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 563,
+   "gradeText": "陷地，各胞有，宜分居",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 565,
+   "gradeText": "天梁廟旺二人和順，或多不同胞且不和",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 565,
+   "gradeText": "陷宮全無",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 567,
+   "gradeText": "破軍入廟三人",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "huynh_de",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 567,
+   "gradeText": "陷地加殺孤單",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TRIGGER",
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "phu_the",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 579,
+   "gradeText": "太陽廟旺遲娶吉，早娶克，因妻得貴",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_the",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 585,
+   "gradeText": "太陰入廟男女皆貴美夫婦",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "D-3/FAIL_CLOSED"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_the",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 586,
+   "gradeText": "入廟宜遲娶",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "phu_the",
+   "host": "thien_tuong",
+   "cohost": "liem_trinh",
+   "j2Line": 588,
+   "gradeText": "廉貞同入廟免刑",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    7
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "tu_vi",
+   "cohost": null,
+   "j2Line": 605,
+   "gradeText": "紫微廟旺男三女二",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 1
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 607,
+   "gradeText": "天機廟旺二人，或庶生多",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 4
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 608,
+   "gradeText": "太陽入廟男三女二晚子貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 608,
+   "gradeText": "太陽入廟男三女二晚子貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 608,
+   "gradeText": "再加羊陀火鈴空劫止留一子送終",
+   "words": [],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 0,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 610,
+   "gradeText": "天同廟旺五子有貴",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 610,
+   "gradeText": "天同廟旺五子有貴",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 610,
+   "gradeText": "天同廟旺五子有貴",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 614,
+   "gradeText": "太陰女三男二先女後男",
+   "words": [],
+   "seats": [
+    4,
+    10,
+    5,
+    11,
+    6,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 0,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 614,
+   "gradeText": "廟旺有貴子",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 614,
+   "gradeText": "廟旺有貴子",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": "thai_duong",
+   "j2Line": 615,
+   "gradeText": "太陽同五人",
+   "words": [],
+   "seats": [
+    2,
+    8
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 0,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": "thien_co",
+   "j2Line": 615,
+   "gradeText": "天機同二人",
+   "words": [],
+   "seats": [
+    3,
+    9
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 0,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": "thien_dong",
+   "j2Line": 615,
+   "gradeText": "天同同五人",
+   "words": [],
+   "seats": [
+    1,
+    7
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 0,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 615,
+   "gradeText": "廟地無克，陷宮有克",
+   "words": [
+    "陷",
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 616,
+   "gradeText": "貪狼廟旺二人，早有刑克",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 617,
+   "gradeText": "巨門入廟二入，先難後易",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 620,
+   "gradeText": "天梁廟旺二人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tu_tuc",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 622,
+   "gradeText": "破軍入廟三人，剛強之子",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL",
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 666,
+   "gradeText": "陷地頭面破相",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 666,
+   "gradeText": "加羊火陷宮有目疾，四肢無力",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 667,
+   "gradeText": "陷宮亦主目疾欠光明",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "vu_khuc",
+   "cohost": "tham_lang",
+   "j2Line": 668,
+   "gradeText": "貪狼同廟旺無疾",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    2,
+    8
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 2
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 668,
+   "gradeText": "陷地加四殺，眼手足疾痔疾瘋瘡",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 669,
+   "gradeText": "天同入廟災少",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 670,
+   "gradeText": "入廟加吉和平",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    3,
+    9
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 670,
+   "gradeText": "入廟加吉和平",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "UNDEFINED_OPERAND"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "liem_trinh",
+   "cohost": "tham_lang",
+   "j2Line": 670,
+   "gradeText": "遇貪狼同，陷地眼疾災多",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    6,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 2
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 672,
+   "gradeText": "太陰廟旺無災",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 672,
+   "gradeText": "太陰廟旺無災",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "tat_ach",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 673,
+   "gradeText": "陷宮主加癥同火鈴多災",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 695,
+   "gradeText": "太陰入廟出外遇貴發財",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 695,
+   "gradeText": "太陰入廟出外遇貴發財",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 695,
+   "gradeText": "太陰入廟出外遇貴發財",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "UNDEFINED_OPERAND"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "thai_am",
+   "cohost": "thien_dong",
+   "j2Line": 695,
+   "gradeText": "天同同在廟旺地出外白手生財成家",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    7
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 701,
+   "gradeText": "入廟在外崢嶸",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    7,
+    3,
+    9,
+    5,
+    11
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 6,
+    "W2_RAW": 0,
+    "T1": 6,
+    "WQC": 6,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "thien_di",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 701,
+   "gradeText": "入廟在外崢嶸",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "tu_vi",
+   "cohost": null,
+   "j2Line": 713,
+   "gradeText": "旺主生財",
+   "words": [
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 3
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 714,
+   "gradeText": "天機入廟得力",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 714,
+   "gradeText": "陷空怨主",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TRIGGER",
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 715,
+   "gradeText": "太陽入廟旺主發",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 715,
+   "gradeText": "太陽入廟旺主發",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 716,
+   "gradeText": "武曲旺宮不少，一呼百諾",
+   "words": [
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 718,
+   "gradeText": "入廟一呼百諾",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 718,
+   "gradeText": "入廟一呼百諾",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 720,
+   "gradeText": "太陰廟地得力成行",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 720,
+   "gradeText": "太陰廟地得力成行",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 721,
+   "gradeText": "陷地全無",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 7,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 3
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 722,
+   "gradeText": "巨門入廟早年不得力，招是非，不能久居",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 726,
+   "gradeText": "破軍入廟得力",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "no_boc",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 726,
+   "gradeText": "破軍入廟得力",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "tu_vi",
+   "cohost": null,
+   "j2Line": 738,
+   "gradeText": "紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 1
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 739,
+   "gradeText": "天機入廟權貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 739,
+   "gradeText": "天機入廟權貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 740,
+   "gradeText": "太陽入廟文武為良",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 741,
+   "gradeText": "武曲入廟與昌曲左右同宮，武職崢嶸，常人發福",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "D-3/FAIL_CLOSED"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 12
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 742,
+   "gradeText": "陷宮及陀鈴劫忌功名無分",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TRIGGER",
+    "D-3"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 743,
+   "gradeText": "天同入廟文武皆宜",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 743,
+   "gradeText": "天同入廟文武皆宜",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "liem_trinh",
+   "cohost": null,
+   "j2Line": 744,
+   "gradeText": "廉貞入廟武職權貴不耐久",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_phu",
+   "cohost": null,
+   "j2Line": 745,
+   "gradeText": "天府入廟文武皆吉",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 4
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 746,
+   "gradeText": "太陰入廟多貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 746,
+   "gradeText": "太陰入廟多貴",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 747,
+   "gradeText": "貪狼入廟遇火鈴武職掌大權",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 747,
+   "gradeText": "貪狼入廟遇火鈴武職掌大權",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 748,
+   "gradeText": "巨門入廟武職權貴，文人不耐久",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 748,
+   "gradeText": "入廟久長",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 749,
+   "gradeText": "入廟久長",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_tuong",
+   "cohost": null,
+   "j2Line": 750,
+   "gradeText": "天相入廟文武皆宜食祿千鐘",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 9
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_tuong",
+   "cohost": null,
+   "j2Line": 750,
+   "gradeText": "天相入廟文武皆宜食祿千鐘",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 9
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 752,
+   "gradeText": "天梁廟午會左右魁鉞，文武之材",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 4
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "that_sat",
+   "cohost": null,
+   "j2Line": 753,
+   "gradeText": "七殺廟旺武職崢嶸權貴非小，不宜文人",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 2
+   }
+  },
+  {
+   "palace": "quan_loc",
+   "host": "pha_quan",
+   "cohost": null,
+   "j2Line": 754,
+   "gradeText": "破軍廟旺武職軒勝",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 10,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 768,
+   "gradeText": "太陽入廟得祖業，初旺未平",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 768,
+   "gradeText": "陷地逢羊陀火鈴空劫全無",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 769,
+   "gradeText": "武曲單居旺地，得祖父大業",
+   "words": [
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SOLO-DEF"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 10
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 769,
+   "gradeText": "陷地退後方成",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thien_dong",
+   "cohost": "thai_am",
+   "j2Line": 771,
+   "gradeText": "太陰同入廟大富",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    7
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "D-3/FAIL_CLOSED",
+    "CO-1/FAIL_CLOSED"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 2
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 774,
+   "gradeText": "太陰入廟田多",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "D-3/FAIL_CLOSED"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 774,
+   "gradeText": "陷地加忌及羊陀火鈴空劫田全無",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TRIGGER",
+    "EX-1_ATTACHMENT",
+    "D-3"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 775,
+   "gradeText": "貪狼陷宮退祖一世田少",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 7,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 3
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 775,
+   "gradeText": "廟旺有祖業，也去中未自有置",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 776,
+   "gradeText": "巨門廟旺橫發置買",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 776,
+   "gradeText": "巨門廟旺橫發置買",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thien_tuong",
+   "cohost": null,
+   "j2Line": 777,
+   "gradeText": "天相廟旺有分",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "dien_trach",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 778,
+   "gradeText": "天梁入廟旺有祖業",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 794,
+   "gradeText": "入廟安然享福",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    5,
+    11
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 2
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "vu_khuc",
+   "cohost": null,
+   "j2Line": 794,
+   "gradeText": "入廟安然享福",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 12
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 799,
+   "gradeText": "太陰入廟享福快樂",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "that_sat",
+   "cohost": null,
+   "j2Line": 803,
+   "gradeText": "七殺入廟享福",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "that_sat",
+   "cohost": null,
+   "j2Line": 803,
+   "gradeText": "陷地加羊陀火鈴勞心費力",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phuc_duc",
+   "host": "that_sat",
+   "cohost": null,
+   "j2Line": 804,
+   "gradeText": "七殺入廟享福",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SOLO-DEF"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 6
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 820,
+   "gradeText": "天機廟旺無刑",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "FAIL_CLOSED_TAIL",
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 4
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_co",
+   "cohost": null,
+   "j2Line": 820,
+   "gradeText": "陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 11,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 7
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 822,
+   "gradeText": "太陽入廟無克",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thai_duong",
+   "cohost": null,
+   "j2Line": 822,
+   "gradeText": "太陽入廟無克",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_dong",
+   "cohost": null,
+   "j2Line": 825,
+   "gradeText": "天同獨守廟旺無刑",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SOLO-DEF",
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 12,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_phu",
+   "cohost": "liem_trinh+vu_khuc",
+   "j2Line": 827,
+   "gradeText": "廉貞武曲同，在廟旺無刑",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    5,
+    11
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 2,
+    "W2_RAW": 0,
+    "T1": 2,
+    "WQC": 2,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thai_am",
+   "cohost": null,
+   "j2Line": 828,
+   "gradeText": "太陰入廟無克",
+   "words": [
+    "廟"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 9,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "tham_lang",
+   "cohost": null,
+   "j2Line": 829,
+   "gradeText": "貪狼狼陷地早棄祖，重拜過房，入贅",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 7,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 3
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "cu_mon",
+   "cohost": null,
+   "j2Line": 830,
+   "gradeText": "巨門陷地傷克棄祖過房",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": true,
+   "otherBlockers": [],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_tuong",
+   "cohost": null,
+   "j2Line": 831,
+   "gradeText": "天相廟旺無刑",
+   "words": [
+    "廟",
+    "旺"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "SECTION_SCOPE"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 0,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 0,
+    "AGREE": 0
+   }
+  },
+  {
+   "palace": "phu_mau",
+   "host": "thien_luong",
+   "cohost": null,
+   "j2Line": 832,
+   "gradeText": "天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑",
+   "words": [
+    "陷"
+   ],
+   "seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "d1Only": false,
+   "otherBlockers": [
+    "EX-1_ATTACHMENT"
+   ],
+   "determinateSeats": {
+    "W2_FOLD": 8,
+    "W2_RAW": 0,
+    "T1": 12,
+    "WQC": 12,
+    "AGREE": 8
+   }
+  }
+ ]
+}
