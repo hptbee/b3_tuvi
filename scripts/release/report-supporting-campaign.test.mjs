@@ -34,7 +34,7 @@ test('structured source clauses locate a bounded source scope without executable
     assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].runtimeAuthorization,cell(star,palace).canonicalUnitIds.length?'NOT_EVALUATED_BY_INVENTORY':'NO_REGISTERED_SUPPORTING_UNIT');
   }
   assert.equal(result.totals.contextualSourceLocatedCells, 11);
-  assert.equal(result.totals.contextualAuthoredPrivateProposals,2);
+  assert.equal(result.totals.contextualAuthoredPrivateProposals,4);
   for(const star of ['thien_khoc','thien_hu']){
     assert.equal(cell(star,'tat_ach').sourceStatus,'LOCATED');
     assert.equal(cell(star,'tat_ach').executionStatus,'UNREGISTERED');
@@ -111,4 +111,25 @@ test('bounded heading discoveries preserve groups, precise clauses and unassesse
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.locatedCells[0][0]='tu_vi')),/Heading identity/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.headings.find(h=>h.kind==='GROUP').kind='INDIVIDUAL')),/heading scope/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.scope.sourceConditionsExecutable=true)));
+});
+
+
+test('private Thien Khong cohost proposals enrich one existing cell without promoting cohosts or profile readiness',()=>{
+ const r=buildSupportingCampaign(input),claims=r.contextualClaims.filter(c=>c.id.startsWith('SUP-CONTEXT:thien_khong:'));
+ assert.equal(claims.length,2);assert.equal(r.totals.contextualSourceLocatedCells,11);assert.equal(r.totals.contextualAuthoredPrivateProposals,4);
+ for(const c of claims){assert.deepEqual(c.starIds,['thien_khong']);assert.deepEqual(c.palaceIds,['menh']);assert.equal(c.scope,'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED');assert.equal(c.evidence.length,3);}
+ assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
+ assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
+ assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
+ assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,2);
+});
+
+
+test('private typed-source compilation remains separate from canonical registration and public release',()=>{
+ const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,3);
+ const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
+ assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,[]);assert.deepEqual(tk.releasedUnitIds,[]);
+ assert.equal(r.totals.contextualCanonicalUnits,2);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
+ assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });
