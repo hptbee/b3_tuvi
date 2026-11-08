@@ -157,3 +157,22 @@ test('CRLF synthetic working contract agrees with canonical Git LF history witho
  assert.equal(f.base().readTextAt(f.reviewed,D8.docPath),readFileSync(join(f.dir,D8.docPath),'utf8').replaceAll('\r\n','\n'));
  assert.equal((await f.load()).report.adopted,true);
 });
+
+test('memoised Git readers answer repeat calls identically and stay fail-closed for tampered and unrelated inputs', async t => {
+    const f=fixture(t),b=f.base();
+    for(let i=0;i<3;i++){
+        assert.deepEqual(b.recordHistoryProblems(recordPath,f.sha),[]);
+        assert.deepEqual(b.recordHistoryProblems(recordPath,'0'.repeat(64)),['RECORD_HISTORY_CHANGED','RECORD_HISTORY_DUPLICATE']);
+        assert.equal(b.readText(recordPath),f.text);
+        assert.equal(b.readTextAt('f'.repeat(40),D8.docPath),null);
+        assert.equal(b.readText('../outside'),null);
+    }
+    // A caller cannot poison the shared answer by mutating a returned list.
+    const problems=b.recordHistoryProblems(recordPath,'0'.repeat(64));problems.length=0;
+    assert.deepEqual(b.recordHistoryProblems(recordPath,'0'.repeat(64)),['RECORD_HISTORY_CHANGED','RECORD_HISTORY_DUPLICATE']);
+    // A working-tree edit after a read is still never observed (readers are bound to immutable Git objects).
+    f.put(recordPath,'working tamper');assert.equal(b.readText(recordPath),f.text);
+    // A new trusted base (a later accepted commit) is a separate reader: a changed record history is refused there.
+    f.put(recordPath,f.text.replace('S2','S2 ')); const later=f.commit();f.git('update-ref','refs/remotes/origin/main',later);
+    assert.ok(codes(await f.load(f.base(later))).includes('ADOPTION_HISTORY_INVALID'));
+});
