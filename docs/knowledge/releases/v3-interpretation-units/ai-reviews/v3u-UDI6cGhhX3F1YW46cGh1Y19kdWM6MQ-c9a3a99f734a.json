@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ",
+  "reviewedDigest": "c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:26:43Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders J2:805 clause 廉貞同辛勤 as 'tân cần', meaning vất vả, nhọc nhằn. That matches the source. The quoted exclusion tails match J2:805 (加羊陀火鈴空劫操心，不得寧靜) and J2:797 (再加羊陀火鈴勞苦終身，末年如意). The Liêm Trinh-entry pair clause quoted in relationNoticeVi matches J2:797 (破軍同不守靜，勞心費力). Only short Hán-Việt fragments are quoted."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The condition is Phá Quân and Liêm Trinh in the same palace, Phúc Đức (same_palace ALL_OF). The note restricting this to Mão/Dậu is a structural fact, consistent with engineObservedBranchIds 4 and 10. detailVi states that no age, sex, brightness or Tứ Hóa condition is given. The record also says the reading is not extended to the whole chart."},
+        {"severity": "LOW", "text": "exclusionVi says the reading is not shown when the malefics sit only in the opposite palace, because that is convention-dependent. The primary exclusion tree has no opposite arm; this behaviour comes from the B3-ADJ-v1-016 HOST_PLUS_OPPOSITE alternative, which evaluates to UNRESOLVED. The disclosure is accurate only if the engine suppresses a unit when its alternatives disagree. The bundle implies this but does not state it."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading is UNFAVOURABLE and is kept at source strength, neither softened nor amplified. The adverse malefic tails are translated at full strength (lao khổ chung thân) together with their mitigating end (mạt niên như ý). cautionVi keeps the reading as adverse classical meaning and does not soften it."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Vietnamese is natural and accurate. Classical terms are kept: tân cần, thao tâm, bất đắc ninh tĩnh, lao khổ chung thân, mạt niên như ý. The star names are correct (Dương = Kình Dương, Không Kiếp = Địa Không/Địa Kiếp)."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The parallel Liêm Trinh-entry reading of the same pair is disclosed separately and is not netted. The opening clause 破軍勞心費力 is explicitly kept as a separate reading. The opposite-palace convention dependence is disclosed. The open brightness leaves (R-GRADE) are subsumed by the six-malefic exclusion and are never decisive."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no medical, mortality or certain personal prediction. cautionVi frames the statement as a classical reading, not a certain forecast."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution goes to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phá Quân entry, Phúc Đức section, which is correct. Quotation is limited to short phrases. Source authentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders J2:805 廉貞同辛勤 (Phá Quân with Liêm Trinh in Phúc Đức: hard toil) with unfavourable polarity intact, exact co-host and palace conditions, and source-backed malefic exclusions from J2:805 and J2:797. The parallel Liêm Trinh-entry reading is disclosed without netting. One LOW note: the opposite-palace suppression claim depends on engine handling of the UNRESOLVED alternative.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

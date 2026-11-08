@@ -217,12 +217,22 @@ const palaceCases=[
  ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
  ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
  ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
+ // Phu Thê batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units).
+ ['Liêm Trinh + Thất Sát at Phu Thê',birth(10,3,1961,22,1),['P2:liem_trinh:phu_the:1'],false,'released','liem_trinh','phu_the'],
+ ['Thất Sát + Liêm Trinh at Phu Thê',birth(10,3,1961,22,1),['P2:that_sat:phu_the:1'],false,'released','that_sat','phu_the'],
+ ['Thiên Cơ + Thiên Lương at Phu Thê',birth(1,3,1960,18,1),['P2:thien_co:phu_the:1'],false,'released','thien_co','phu_the'],
+ ['Thiên Lương + Thiên Cơ at Phu Thê',birth(1,3,1960,18,1),['P2:thien_luong:phu_the:1'],false,'released','thien_luong','phu_the'],
+ // Phúc Đức batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units-2).
+ ['Tử Vi + Phá Quân at Phúc Đức',birth(16,4,1961,10,1),['P2:tu_vi:phuc_duc:1'],false,'released','tu_vi','phuc_duc'],
+ ['Cự Môn + Thiên Cơ at Phúc Đức',birth(1,3,1961,2,1),['P2:cu_mon:phuc_duc:1'],false,'released','cu_mon','phuc_duc'],
+ ['Thiên Tướng + Tử Vi at Phúc Đức',birth(10,4,1960,4,-1),['P2:thien_tuong:phuc_duc:1'],false,'released','thien_tuong','phuc_duc'],
+ ['Phá Quân + Liêm Trinh at Phúc Đức',birth(16,2,1961,2,1),['P2:pha_quan:phuc_duc:1'],false,'released','pha_quan','phuc_duc'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(72);expect(committedReleasedCount).toBe(60);
+ expect(artifact.candidates).toHaveLength(80);expect(committedReleasedCount).toBe(68);
  // Withheld: the six OD-PP-1 commissioned rejections, Thiên Đồng 04a (rights wording), the Quan Lộc batch.
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:thien_dong:04a','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 });
