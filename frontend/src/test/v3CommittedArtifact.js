@@ -9,3 +9,6 @@ export const committedTotalCount = committedArtifact.candidates.length;
 // Released in the artifact but not served by the runtime (declared under a decision the pinned authority base does not carry). Empty since the
 // base moved to the #430 merge, which carries D-8 (D8-REG): Thien Co 03a is now served and has a rendering witness.
 export const committedUnservedIds = Object.freeze([]);
+
+export const committedAuthorizedReleased = committedReleased.filter(c => !committedUnservedIds.includes(c.candidateId));
+export const committedAuthorizedReleasedCount = committedAuthorizedReleased.length;

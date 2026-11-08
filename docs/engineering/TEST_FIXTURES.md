@@ -97,6 +97,14 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
+- `supportingDCompletion.test.mjs`: registered natal-ring identity, source/digest and WITHHELD controls; source-backed engineering regression, not editorial approval.
+- `v3PostPublicationRejection.test.mjs`: immutable post-publication rejection and digest-bound withholding controls using isolated fixtures; no real decisions written.
+- `supportingSourceContext.test.mjs`: source-context and lexical scope fidelity for canonical supporting records; no source authentication.
+- `supportingIndividualSuccessors.test.mjs`: individual successor source/identity and canonical-registration regressions; no independent natal oracle.
+- `supportingSourceClosure1.test.mjs`: scoped individual meaning and registration/source-pin regressions; source/editorial/release gates stay separate.
+- `supportingSourceClosure2.test.mjs`: Thiên Không/Đào Hoa identity, scoped source and withholding regressions; no merged identities or invented shared meaning.
+
+
 - `supportingQuocAnRegistration.test.mjs`: actual bounded canonical addition, source pins, preserved historical records, failed mutation controls and real withheld HTTP/private-bundle boundary. No new natal oracle, source authentication, registered review or publication approval.
 
 - `supportingRegisteredReviewIntake.test.mjs`: exact registered supporting-meaning review-input identities, all source-span hashes, preserved adverse/disputed scope and unactivated-proposal separation; real HTTP confirms generated private bundles do not publish meanings or become publicly fetchable. No synthetic approval, source authentication, placement golden or meaning verification is granted.

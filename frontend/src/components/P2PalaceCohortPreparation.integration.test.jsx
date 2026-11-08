@@ -8,6 +8,7 @@ import {readFileSync} from 'node:fs';
 import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import TuViChart from './TuViChart';
+import {committedAuthorizedReleased,committedReleased} from '../test/v3CommittedArtifact.js';
 import {API_BASE} from '../apiBase.js';
 const drafts=JSON.parse(readFileSync(fileURLToPath(new NodeURL('../../../docs/engineering/release-preparation/p2-palaces-cohort-1/candidates.authored.json',import.meta.url)),'utf8'));
 let child,host;
@@ -20,7 +21,8 @@ function bridge(base){return (url,options={})=>new Promise((resolve,reject)=>{ex
 const positives=['thai_am-positive','cu_mon-positive'];
 function clickStar(view,star){const element=view.container.querySelector(`[data-star-key*=":${star}:"]`);expect(element).toBeTruthy();return userEvent.click(element);}
 it('canonical HTTP renders only approved content; preregistration drafts remain unavailable',async()=>{
- expect(host.canonicalReleasedCount).toBe(host.canonicalReleased.length);const calls=[],responses=[];
+ expect(host.canonicalReleasedCount).toBe(committedAuthorizedReleased.length);
+ expect(host.canonicalReleased).toEqual(committedReleased);const calls=[],responses=[];
  vi.stubGlobal('fetch',async(url,options)=>{calls.push(JSON.parse(options.body));const response=await bridge(host.canonicalUrl)(url,options);responses.push(await response.clone().json());return response;});
  for(const [index,id] of positives.entries()){const f=host.cases.find(f=>f.id===id),view=render(<TuViChart {...host.charts[id]} userInfo={f.input}/>);await clickStar(view,f.starId);
   await waitFor(()=>expect(responses).toHaveLength(index+1));const allowed=host.canonicalReleased.filter(r=>r.publicContent.starId===f.starId&&r.publicContent.palace===f.facts.palaceId);

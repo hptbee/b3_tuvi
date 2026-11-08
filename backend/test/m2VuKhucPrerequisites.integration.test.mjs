@@ -5,7 +5,7 @@ import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/
 import {tokenOf, unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
 import {M2_ROOT, M2_SELECTION, m2VuKhucCases} from './fixtures/m2VuKhucFixtures.mjs';
 import {m2SyntheticRelease} from './fixtures/m2VuKhucRuntime.mjs';
-import {V3_COMMITTED_RELEASED, V3_COMMITTED_RELEASED_DIGEST, V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
+import {V3_COMMITTED_RUNTIME_RELEASED_COUNT, V3_COMMITTED_RELEASED_DIGEST, V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {readV3Text, V3_PATHS} from '../scripts/buildV3Release.mjs';
 
 async function host(t, runtime) {
@@ -64,7 +64,7 @@ test('M2 candidate: real charts exercise both OR arms, host-present negative and
 
 test('M2 DoD: the canonical committed release serves Vũ Khúc / Thiên Di only on matching certain charts', async t => {
     // Real default runtime: committed artifact, AI ledger, report and revision; no synthetic authorization.
-    assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RELEASED.length);
+    assert.equal(defaultV3Release.releasedCount(), V3_COMMITTED_RUNTIME_RELEASED_COUNT);
     const artifact = JSON.parse(readV3Text(M2_ROOT, V3_PATHS.artifact));
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest]),
         Object.entries(V3_COMMITTED_RELEASED_DIGESTS));

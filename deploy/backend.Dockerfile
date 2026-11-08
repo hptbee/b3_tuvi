@@ -154,6 +154,7 @@ COPY docs/knowledge/research/v3-m3-menh-cu-mon-d8a-editorial/candidates.authored
 COPY docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-tuong-d8a-editorial/
 COPY docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/
 
+
 # Code and data stay root-owned and read-only to the process; the app runs as the image's "node" user.
 # Startup (connectDB) creates an empty SQLite schema at SQLITE_PATH and exits if it cannot. No mounted
 # route reads or writes it, so a tmpfs /tmp is enough; no persistent volume is needed.

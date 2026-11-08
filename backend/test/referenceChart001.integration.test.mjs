@@ -1,3 +1,4 @@
+import { CANONICAL_SUPPORTING_STAR_IDS } from '../src/knowledge/stars/supportingStarContent.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ test('mounted HTTP Reference 001 replays the calculation BASELINE and observes r
         assert.notEqual(normalizeStarKnowledge(r, r.starId).status, 'invalid_response');
         if (r.publication.state === 'withheld') assert.equal(Object.hasOwn(r, 'content'), false);
     }
-    assert.equal(result.supporting.stars.length, 39);// 12 general records plus the 27 source-bound 2026-11 registrations, all withheld
+    assert.deepEqual(result.supporting.stars.map(r => r.starId), CANONICAL_SUPPORTING_STAR_IDS);
     for (const r of result.supporting.stars) {
         assert.ok(['released', 'withheld'].includes(r.publication.state));
         if (r.publication.state === 'withheld') assert.equal(Object.hasOwn(r, 'content'), false);
