@@ -20,7 +20,8 @@
     "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785",
     "docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json": "cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558",
     "docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json": "4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd",
-    "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af"
+    "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af",
+    "docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json": "203bcc94cdedaadf77fd9563296e45e035dfcba2f0d54eaa60843c68251ff88e"
   },
   "families": [
     {
@@ -234,6 +235,25 @@
         "P2:tu_vi:phu_the:1": "613f6eb280ad02e187d769bc46d328fcd8d821ae0fb3e10dfb81f68287d52709",
         "P2:cu_mon:phu_the:1": "77c3f790d5a6da8b0f7189f53b6b16dc6c64ef7142637c951ca29c1dbd91414e",
         "P2:thien_tuong:phu_the:1": "5fd05bf0ccfd722f663a9b3913fce71f951b88e5c8403c63da7447297bebeaeb"
+      }
+    },
+    {
+      "id": "phumau2",
+      "palace": "phu_mau",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json",
+      "stars": [
+        "pha_quan",
+        "that_sat",
+        "vu_khuc"
+      ],
+      "packet": "086ebb0cfe2d292a996017595478e5461a8e92cd1f97bcc7f8492b7131fc27b8",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:vu_khuc:phu_mau:1": "bfe21d508a7da078d8e65693632737c014e2f3c159cb0e3f51e4c1da396e45bf",
+        "P2:that_sat:phu_mau:1": "681d39896be97f5b553187df9890581e23deb501c6aed6f30f54f68344c81dc1",
+        "P2:pha_quan:phu_mau:1": "a59bdcaa8c538c9f1226dd71da26cb4e3a55b1f0686a9d442c99a3f115ef5e8c"
       }
     }
   ]

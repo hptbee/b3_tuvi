@@ -76,7 +76,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Tật Ách batch 1 (tat-ach-batch1-cohort, palace family), in TAT_ACH_BATCH1_UNIT_IDS order.
  "316863dce598f363fea1dc226c12df5d3efd13a2bb6b49454db7ee3856f56c16","1c12367d94aea79709bfdfb44150e1d54ad0e97c6283b22946ebf1c67076d1b2","80c7f072744bf0c32fdbc725677b651ba784ec02ebe876edfd2d539576e025d2","6d4025c27d867b77dde73748b218134d8c96a697ca59bbf1485fbb2c19ffbacc","f483e221c0533757125b567e08df6843bca648e3915cc5b00b99b33ad983c1df",
  // Phu Thê batch 2 (phu-the-batch2-cohort, palace family), in PHU_THE_BATCH2_UNIT_IDS order.
- "3daa3be3bb25d9b4967459d333612558390a0b9cb482a131bb2e2de48aff3ef7","ad459435443c6996730e95cce3c0e570f94f12a1830ac0881a7d67d01f2889d9","250df4eadf5f42658dee79dfe3a5fbc697dd4beb615fc28610ca526109fb40db"]);
+ "3daa3be3bb25d9b4967459d333612558390a0b9cb482a131bb2e2de48aff3ef7","ad459435443c6996730e95cce3c0e570f94f12a1830ac0881a7d67d01f2889d9","250df4eadf5f42658dee79dfe3a5fbc697dd4beb615fc28610ca526109fb40db",
+ // Phụ Mẫu batch 2 (phu-mau-batch2-cohort, palace family, OD-H5-SCOPE-01 notice), in PHU_MAU_BATCH2_UNIT_IDS order.
+ "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1","6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a","4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
