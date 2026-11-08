@@ -1,0 +1,37 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Integration owner must perform existing V3 identity sync and release-builder checks; no review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "records": [
+    {
+      "unitId": "P2:thien_khong:menh:1",
+      "starId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+      "sourceRevision": "7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746",
+      "editorialVersion": "d8f4a7a94c3d74feabaf0e2744bd794d00880e0708650aa31f91b0b60ff8300c",
+      "contentDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+      "anchors": {
+        "hostStarId": "thien_khong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "dao_hoa"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-khong-dao-context-1/candidates.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json",
+    "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
+    "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.36.txt",
+    "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
+    "docs/engineering/supporting-campaign/thien-khong-menh/sources.json"
+  ]
+}
