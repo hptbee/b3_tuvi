@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {auditSupportingRelease, classifyReadiness} from '../../scripts/release/audit-supporting-release.mjs';
 import {deriveSupportingStarRelease, readSupportingInputs} from '../scripts/buildStarRelease.mjs';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
+import {recordLocatorIds} from '../src/knowledge/stars/recordRevisions.js';
 import {supportingReleaseContentProblems} from '../src/knowledge/stars/supportingStarContent.js';
 
 test('live canonical audit includes every record, exact handoff identity and actual independent gate outcomes', () => {
@@ -26,10 +27,18 @@ test('live canonical audit includes every record, exact handoff identity and act
     for (const id of hanBearing) assert.ok(fullContextIds.has(id), `${id}: Han-bearing record must be source-blocked`);
     for (const id of evaluation.eligibleStarIds) assert.ok(!hanBearing.has(id), `${id}: released record must not carry Han`);
     // Citation total derived independently from each record's actual review bundle (Han-bearing records have none).
+    // Source-scoped context requirements survive editorial revisions even when
+    // the effective record has no fullOriginalReviewRequired flag of its own.
+    const fullContextSources=new Set(Object.entries(packet.sourceFiles).filter(([,source])=>
+        ['FULL_ORIGINAL_PDF_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW','FULL_ORIGINAL_SECTION_REQUIRED_FOR_EDITORIAL_REVIEW']
+            .includes(source.originalContext?.requirement?.split(';')[0])).map(([id])=>id));
+    const requiresSourceContext=record=>[...recordLocatorIds(record)].some(id=>fullContextSources.has(id.slice(0,id.lastIndexOf(':'))));
+    const bundles=new Map();
     let citationTotal = 0;
     for (const p of packet.records) {
         if (hanBearing.has(p.starId)) { assert.throws(() => buildBundle('supporting', p.starId, {}), /RECORD_MALFORMED/, p.starId); continue; }
-        citationTotal += buildBundle('supporting', p.starId, {}).citations.length;
+        const bundle=buildBundle('supporting', p.starId, {});bundles.set(p.starId,bundle);
+        citationTotal += bundle.citations.length;
     }
     assert.equal(matrix.records.reduce((n, r) => n + r.source.citationCount, 0), citationTotal);
     for (const r of matrix.records) {
@@ -55,7 +64,13 @@ test('live canonical audit includes every record, exact handoff identity and act
             assert.equal(r.regression, 'PASS', r.starId);
         }
         // A record that requires full original source context cannot be handed to review (SOURCE_BLOCKED).
-        const fullContextBlocked = record.sourceEvidence?.fullOriginalReviewRequired === true;
+        const fullContextBlocked = record.sourceEvidence?.fullOriginalReviewRequired === true || requiresSourceContext(record);
+        if(!hanBearing.has(r.starId))assert.equal(bundles.get(r.starId).reviewInputReadiness,
+            fullContextBlocked?'BLOCKED_FULL_ORIGINAL_CONTEXT':undefined,r.starId+':source-context readiness');
+        for(const id of ['thien_tai','giai_than'])if(r.starId===id){
+            assert.notEqual(record.sourceEvidence?.fullOriginalReviewRequired,true,id+':source-only regression');
+            assert.equal(requiresSourceContext(record),true,id+':retained source requirement');
+        }
         assert.deepEqual(r.blockers, [...result.reasons, ...(fullContextBlocked ? ['BLOCKED_FULL_ORIGINAL_CONTEXT'] : [])], r.starId);
         assert.deepEqual(r.currentDecisions, current, r.starId);
         assert.equal(r.review, current.length ? 'RECORDED_CURRENT_DIGEST' : 'REVIEW_NOT_PERFORMED', r.starId);
@@ -87,6 +102,7 @@ test('live canonical audit includes every record, exact handoff identity and act
 test('readiness classification refuses source gaps, stale approvals and forged reviewer states', () => {
     const ready = {result: {checks: {integrity: true, regression: true}, eligible: false, reasons: ['AI_NO_DECISION']}, citations: [{lfSha256Matches: true}], decisions: [], publication: 'withheld'};
     assert.equal(classifyReadiness(ready), 'REVIEW_READY');
+    assert.equal(classifyReadiness({...ready,fullSourceContextAvailable:false}), 'SOURCE_BLOCKED');
     assert.equal(classifyReadiness({...ready, citations: [{unavailable: 'missing'}]}), 'SOURCE_BLOCKED');
     assert.equal(classifyReadiness({...ready, result: {...ready.result, checks: {integrity: true, regression: false}}}), 'REGRESSION_BLOCKED');
     assert.throws(() => classifyReadiness({...ready, decisions: [{decision: 'rejected'}]}), /rejection not independently validated/);
