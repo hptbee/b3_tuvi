@@ -78,7 +78,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ': '847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4',
     'v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE': '70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce',
     'v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6MQ': '0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd',
-    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7'
+    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7',
+    // Nô Bộc batch 2: Thất Sát :1 (solo opening).
+    'v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE': 'bfe98744736bd32014f92c94cf0ff1188029a916affa398b6e82ccf52865d104'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
