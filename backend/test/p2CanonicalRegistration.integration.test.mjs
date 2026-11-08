@@ -40,7 +40,7 @@ test('exactly one prepared record registers; all four prepared digests and exist
     assert.equal(prepared[3].sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
     assert.deepEqual(prepared.slice(0, 3).map(r => V3_UNIT_IDS.includes(r.definition.unitId)), [false, false, false]);
     const {artifact, evaluation} = deriveV3Release(inputs);
-    assert.equal(artifact.candidates.length, 95); // plus the three Phu The batch-2 units; plus the Dien Trach batch-3 unit; plus the five Tu Tuc and four Phu Mau batch-1 units; plus the two Dien Trach batch-1 units; plus the four Phuc Duc batch-2 units; plus the four Phu The batch-1 units; plus Thien Co 03a (D8-REG), Thien Phu / Tai Bach 2, the four Thien Di and the four No Boc batch-1 units
+    assert.equal(artifact.candidates.length, 109); // plus the five Tat Ach batch-1 units; plus the No Boc batch-2 unit; plus the two Quan Loc batch-3 pair units; // plus the four Thien Di batch-2 solo openings; plus the two Huynh De batch-1 units; plus the Dien Trach batch-3 unit; plus the five Tu Tuc and four Phu Mau batch-1 units; plus the two Dien Trach batch-1 units; plus the four Phuc Duc batch-2 units; plus the four Phu The batch-1 units; plus Thien Co 03a (D8-REG), Thien Phu / Tai Bach 2, the four Thien Di and the four No Boc batch-1 units
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
     assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, []);
     assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),

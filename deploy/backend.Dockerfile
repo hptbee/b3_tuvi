@@ -94,7 +94,10 @@ COPY docs/knowledge/research/v3-m3-menh-thai-am-d8a-editorial/candidates.authore
 # Exact adopted-domain and current Tài Bạch runtime inputs.
 COPY docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/
 COPY docs/planning/adoption/M3-D8A.adoption.json /app/docs/planning/adoption/
+COPY docs/planning/adoption/M3-D8.adoption.json /app/docs/planning/adoption/
+COPY docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/
 COPY docs/planning/M3_DECISION_CONTRACT_D8A.md /app/docs/planning/
+COPY docs/planning/M3_DECISION_CONTRACT_D8.md /app/docs/planning/
 COPY docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/
 COPY docs/knowledge/research/v3-m3-menh-wave2a-units/SOURCE_EVIDENCE.md /app/docs/knowledge/research/v3-m3-menh-wave2a-units/
 COPY docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/
@@ -112,6 +115,33 @@ COPY docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.auth
 COPY docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json /app/docs/knowledge/research/v3-p2-thien-di-units/
 COPY docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-batch1-cohort/
 COPY docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json /app/docs/knowledge/research/v3-p2-no-boc-units/
+COPY docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/thien-di-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json /app/docs/knowledge/research/v3-p2-thien-di-units-2/
+# Palace-family cohorts (wave 5): candidates and units packets only.
+COPY docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phuc-duc-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json /app/docs/knowledge/research/v3-p2-phuc-duc-units/
+COPY docs/engineering/release-preparation/phu-the-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-phu-the-units/phu-the-units.json /app/docs/knowledge/research/v3-p2-phu-the-units/
+COPY docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phuc-duc-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json /app/docs/knowledge/research/v3-p2-phuc-duc-units-2/
+COPY docs/engineering/release-preparation/dien-trach-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json /app/docs/knowledge/research/v3-p2-dien-trach-units/
+COPY docs/engineering/release-preparation/tu-tuc-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tu-tuc-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json /app/docs/knowledge/research/v3-p2-tu-tuc-units/
+COPY docs/engineering/release-preparation/phu-mau-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-mau-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json /app/docs/knowledge/research/v3-p2-phu-mau-units/
+COPY docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/dien-trach-batch3-cohort/
+COPY docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json /app/docs/knowledge/research/v3-p2-dien-trach-units-3/
+COPY docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json /app/docs/knowledge/research/v3-p2-huynh-de-units/
+COPY docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-batch3-cohort/
+COPY docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json /app/docs/knowledge/research/v3-p2-quan-loc-units-3/
+COPY docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tat-ach-batch1-cohort/
+COPY docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json /app/docs/knowledge/research/v3-p2-tat-ach-units/
+COPY docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/phu-the-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json /app/docs/knowledge/research/v3-p2-phu-the-units-2/
+COPY docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/no-boc-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json /app/docs/knowledge/research/v3-p2-no-boc-units-2/
 
 # Exact registered D-8a successors; no additional research directories.
 COPY docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/candidates.authored.json /app/docs/knowledge/research/v3-m3-menh-pha-quan-d8a-editorial/
