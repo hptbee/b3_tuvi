@@ -372,6 +372,25 @@ out.push('| Palace | Star | Artifact units | Artifact status | Runtime-served | 
 for (const r of rows) {
   out.push(`| ${r.palace} | ${r.star} | ${ids([...r.rel, ...r.wh])} | ${r.art} | ${r.runtime} | ${r.source}${r.disputed === 'DISPUTED' ? ' (disputed)' : ''} | ${r.registered ? esc(`${r.registered} (${r.ledgerState}; ${r.dispTxt})`) : '0'} | ${r.notes.length ? esc(r.notes.join('; ')) : '-'} | ${esc(r.next)} |`);
 }
+// Remaining-cell evidence: the committed research packet docs/knowledge/research/chinhtinh-remaining-cells (per-cell J2 re-read).
+// Only cells the artifact does not show released are listed; a packet row for a now-released cell is counted as superseded.
+const RC = 'docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json';
+let rc = null;
+try { rc = js(RC); } catch { rc = null; }
+if (rc) {
+  const relCells = new Set(rows.filter((r) => r.art === 'RELEASED' || r.art === 'RELEASED+WITHHELD').map((r) => `${r.palace}:${r.star}`));
+  const open = rc.cells.filter((c) => !relCells.has(c.cell));
+  const sup = rc.cells.length - open.length;
+  const missing = rows.map((r) => `${r.palace}:${r.star}`).filter((k) => !relCells.has(k) && !rc.cells.some((c) => c.cell === k));
+  const byType = {};
+  for (const c of open) for (const t of new Set((c.blockers || []).map((b) => b.type))) byType[t] = (byType[t] || 0) + 1;
+  out.push('', `## Remaining-cell evidence (${open.length} cells not released; from \`${RC}\`)`, '');
+  out.push(`Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). ${sup} packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: ${missing.join(', ') || 'none'}.`, '');
+  out.push('| Blocker type | Cells |', '|---|--:|');
+  for (const [k, v] of Object.entries(byType).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) out.push(`| ${esc(k)} | ${v} |`);
+  out.push('', '| Cell | Outcome | Blockers (type, J2 line, verbatim) |', '|---|---|---|');
+  for (const c of open) out.push(`| ${c.cell} | ${c.outcome}${c.pr ? ` (${c.pr})` : ''} | ${esc((c.blockers || []).map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${b.verbatim || ''}`).join('; ') || '-')} |`);
+}
 out.push('', '## Caveats', '');
 out.push('- UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.');
 out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.`);
