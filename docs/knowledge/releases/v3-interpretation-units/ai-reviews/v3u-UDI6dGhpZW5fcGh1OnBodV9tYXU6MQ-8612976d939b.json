@@ -1,0 +1,23 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ",
+  "reviewedDigest": "8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:45:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Paragraph renders J2:827 clause 紫微同亦無刑 faithfully as 'đồng cung Tử Vi thì diệc vô hình'; only short phrases quoted. The opening 父母雙全 is correctly kept separate; the J2:819 agreeing reading 天府同亦無刑 is accurately cited."}]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Condition is exactly Thiên Phủ + Tử Vi same palace in Phụ Mẫu (Dần/Thân); detailVi states the source gives no age, sex, brightness or Tứ Hóa condition. Exclusion applies the source tail 加羊陀火鈴空劫主傷 under disclosed conventions EX-1 / B3-ADJ-v1-016; the opposite-palace variant is withheld rather than guessed."}]},
+    "polarity_preservation": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Favourable 'cũng không có hình khắc' kept at source strength; the adverse 主傷 / 亦克 tails and supporting-star adverse lines are disclosed, not omitted; the Thái Dương/Thái Âm khắc notice is stated at full strength."}]},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": [{"severity": "LOW", "text": "'Tả Phù' is a common Vietnamese rendering of 左輔 (also written Tả Phụ); acceptable."}]},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Opposite-palace convention ambiguity and the not-computable brightness/day-night companion notice (J2:818) are acknowledged neutrally as undetermined."}]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "cautionVi states it is a classical reading, not a guarantee or certain prediction about parents; no medical or mortality certainty."}]},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Attribution to Toàn Thư iztro transcription quyển 2, Thiên Phủ entry in Phụ Mẫu is correct; source authentication and rights remain UNRESOLVED and are not claimed."}]}
+  },
+  "summary": "Faithful, correctly conditioned favourable co-host reading (Thiên Phủ with Tử Vi in Phụ Mẫu) from J2:827, with adverse malefic exclusion, the J2:818 companion notice, and caution all preserved; no blocking issues.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

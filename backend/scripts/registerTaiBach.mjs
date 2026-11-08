@@ -16,6 +16,7 @@ export const TAI_BACH_REFS={
         // Non-Tài Bạch palace families reuse this registration and name their palace explicitly (default tai_bach).
         {id:'thiendi1',palace:'thien_di',packetRef:`${R}v3-p2-thien-di-units/thien-di-units.json`},
         {id:'noboc1',palace:'no_boc',packetRef:`${R}v3-p2-no-boc-units/no-boc-units.json`},
+        {id:'thiendi2',palace:'thien_di',packetRef:`${R}v3-p2-thien-di-units-2/thien-di-units-2.json`},
         {id:'noboc2',palace:'no_boc',packetRef:`${R}v3-p2-no-boc-units-2/no-boc-units-2.json`}],
 };
 const source=json(TAI_BACH_REFS.specsRef).sources.J2;

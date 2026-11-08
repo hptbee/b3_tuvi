@@ -1,0 +1,77 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 59,
+    "totalCells": 168,
+    "registeredRecords": 99,
+    "releasedRecords": 86,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:vu_khuc:tu_tuc:1",
+      "token": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
+      "contentDigest": "272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d",
+      "sourceRevision": "7f657657b32fce2724c1930ad34e49de9ca27b9d4ea5f01c5c3f8ffe655dc0ce",
+      "editorialVersion": "9b00f885e278a115c0a01f41cfd91cbd550f118e92b561e6c1a1460312eff382",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:liem_trinh:tu_tuc:1",
+      "token": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+      "contentDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+      "sourceRevision": "fa662826594ac289a6f4127b293ec5a83ab0dd0f69c57914bbf7748a846ef044",
+      "editorialVersion": "dd8eb266be7c0b5e375f3c8e9e269ed24392f2355a0fdbaf8c882d39070faaca",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thien_phu:tu_tuc:1",
+      "token": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
+      "contentDigest": "a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a",
+      "sourceRevision": "1b88c7be58c182bfcc74ac933307873dcfdc5f4761e6b516c243ab65532b50ed",
+      "editorialVersion": "afb28522a9614f07c883a379de4ae38aa0b9e5dd262c7be22558d54a7afbc4fa",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:cu_mon:tu_tuc:1",
+      "token": "v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+      "recordId": "v3-interpretation-units.v3u-UDI6Y3VfbW9uOnR1X3R1Yzox",
+      "contentDigest": "bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289",
+      "sourceRevision": "9f39c99f40f56e4348846a058530f5e1f5c3a9bdcb17e1f5dbf7e6bf557d10de",
+      "editorialVersion": "01016ad977e804710f57f177f4103023a06062d61319e6c2fe1d7b343a1bf4ac",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    },
+    {
+      "unitId": "P2:thien_luong:tu_tuc:1",
+      "token": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
+      "contentDigest": "1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9",
+      "sourceRevision": "59781037de2f1962fa0a32465f53a7b299a36cafcc57377d6e6fea904aa155e6",
+      "editorialVersion": "7a20649fb78a98d10f2a60f4d4d469e30150e17eedd416fd10c2a1d87b9a45fe",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

@@ -1,0 +1,499 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "huynh-de-batch1-cohort",
+ "about": "Private draft editorial preparation for two READY Huynh Đệ solo openings (J2:554, 560); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json",
+  "sha256": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785"
+ },
+ "sources": [
+  {
+   "id": "J2-554",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 554,
+   "endLine": 554,
+   "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三人，或各胞生，加羊陀火鈴空劫克害有則欠和。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-560",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 560,
+   "endLine": 560,
+   "sha256": "2872c857201a46a7e6552ba365141167b1af3f7653650417922eabc98d4db8d5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天府有五人，紫微同加左右昌曲有六七人，廉貞同三人，見羊陀火鈴空劫只二人。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-568",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 568,
+   "endLine": 568,
+   "sha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-569",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 569,
+   "endLine": 569,
+   "sha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-570",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 570,
+   "endLine": 570,
+   "sha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-571",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 571,
+   "endLine": 571,
+   "sha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存相生有兄弟見殺克害招怨。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-572",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 572,
+   "endLine": 572,
+   "sha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json",
+   "sha256": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:tu_vi:huynh_de:1",
+   "editorialVersion": "huynh-de-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Huynh Đệ: “hữu ỷ kháo niên trưởng chi huynh”, tức có anh lớn tuổi để nương tựa."
+    ],
+    "conditionVi": "Tử Vi ở cung Huynh Đệ và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý hoặc Ngọ). Khi Tử Vi đồng cung Thiên Phủ, Thiên Tướng hoặc Phá Quân, mục Tử Vi có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tử Vi đồng cung Tham Lang hoặc Thất Sát, mục Tử Vi không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Tử Vi, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp khắc hại, hữu tắc khiếm hòa”: trong cung Huynh Đệ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì anh chị em có khắc hại, nếu có thì cũng thiếu hòa thuận; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Khi các sát tinh này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của chính những sao này trong phần Huynh Đệ có lời luận riêng về anh chị em (số người, hòa hay khắc), chưa có quy ước được chấp nhận để phân định với lời luận này, nên lời luận không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi hữu ỷ kháo niên trưởng chi huynh” là câu mở đầu mục Tử Vi trong cung Huynh Đệ: “ỷ kháo” là nương tựa, “niên trưởng chi huynh” là người anh lớn tuổi. Câu không nói số anh chị em. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Tử Vi đứng một mình ở cung Huynh Đệ. Khi Tử Vi đồng cung chính tinh khác, mục Tử Vi có các câu riêng cho từng cặp (với Thiên Phủ, Thiên Tướng, Phá Quân). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "tu_vi",
+    "functionPalaceId": "huynh_de",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "09ebe2ee08d4889825e9769d3bad03cfd1e174452fc3b91b5e7af855a2a18478",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "2e0669bc56baa1967544dcb1fe059860eb5b4f1c6e344b78f002e5b3d51d043a",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "2e66e4f87181e3e42539871a5be73a85bb49d57895c3f92b7207132f82b7bc0a",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "930d787782cc1912e7163e11a9a3a4522a9587411215a90cf8de6941873a0fc7",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "4f47dfcd14644eda6f06f31da1e7d37ff2288b2aa56f0d7afdecef56bf791008",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "49fa366356abf3fbe94b0c311e786a159374fcd798eb30bd43d74d61b009b783",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "8a046524d22c24c2d12419cd3c5edace9b172357f091c7ee3c386faabc2ccfcd",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "88cde041d965b81503c718a949e46d6321b2302180222fbfd072d928d3b9127c",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_phu:huynh_de:1",
+   "editorialVersion": "huynh-de-batch1-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Phủ ở cung Huynh Đệ: “hữu ngũ nhân”, tức có năm anh chị em."
+    ],
+    "conditionVi": "Thiên Phủ ở cung Huynh Đệ và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Phủ đồng cung Tử Vi hoặc Liêm Trinh, mục Thiên Phủ có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thiên Phủ đồng cung Vũ Khúc, mục Thiên Phủ không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “kiến Dương Đà Hỏa Linh Không Kiếp chỉ nhị nhân”: trong cung Huynh Đệ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì chỉ có hai người; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Khi các sát tinh này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của chính những sao này trong phần Huynh Đệ có lời luận riêng về anh chị em (số người, hòa hay khắc), chưa có quy ước được chấp nhận để phân định với lời luận này, nên lời luận không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Phủ hữu ngũ nhân” là câu mở đầu mục Thiên Phủ trong cung Huynh Đệ và chỉ nêu con số năm người theo sách cổ; sách không nói rõ con số ấy được tính như thế nào. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Phủ đứng một mình ở cung Huynh Đệ. Khi Thiên Phủ đồng cung chính tinh khác, mục Thiên Phủ có các câu riêng cho từng cặp (với Tử Vi, Liêm Trinh). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Phủ trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_phu",
+    "functionPalaceId": "huynh_de",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "2c9fdb65ba8453f738c51c103b45319413c2f999eff4a7856a2dc142fbff492a",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "2fffb311b6d56c95ec378f8c1830f0bf4863d82b2a0f2de23543d0c7208d7825",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "30d25eec408034a845767650f7facc1e606b4b2d7a85c40c1d8688d6d19dd890",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "930d787782cc1912e7163e11a9a3a4522a9587411215a90cf8de6941873a0fc7",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "d0ef6c8ecd83d88d1db8b051b83ea52e04cd8cf4a144b02985415b4cb9bdc767",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "26db93a94a653bf50c69b64829665822093a4a6467985700ad46f65d643dd2e7",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "d728cd6138837b28bdf3d83f1b67a7260049070c169a9ab84bc8eade2f4cee63",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "88cde041d965b81503c718a949e46d6321b2302180222fbfd072d928d3b9127c",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

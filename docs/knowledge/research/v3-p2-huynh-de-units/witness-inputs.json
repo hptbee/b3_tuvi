@@ -1,0 +1,589 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:tu_vi:huynh_de:1#positive",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 4,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "van_khuc",
+          "thai_tue",
+          "thien_thuong"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is the only main star in Huynh Đệ, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES under SCOPE-1 (D-8a S1, solo seat)."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#excluded_malefic",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 13,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "an_quang",
+          "bat_toa",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thai_tue",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and one of the six malefics of the end tail is in Huynh Đệ: the adverse tail governs, EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#opposite_only_malefic",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 4,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "tuong_quan",
+          "thai_tue",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#unresolved_support",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 10,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "ta_phu",
+          "bat_toa",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thien_quy",
+          "thai_tue",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Huynh Đệ: that line states its own sibling reading (J2:568-571; CO-1 not adopted): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#listed_cohost",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Huynh Đệ with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#open_cohost",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "open_cohost",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "tam_thai",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Huynh Đệ with a main star its entry does not read: SCOPE-1 (D-8a) leaves that seat UNRESOLVED."
+    },
+    {
+      "id": "P2:tu_vi:huynh_de:1#wrong_host",
+      "unitId": "P2:tu_vi:huynh_de:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Huynh Đệ: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#positive",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 25,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_phu",
+          "an_quang",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is the only main star in Huynh Đệ, with none of the six malefics there or opposite and none of the supporting stars of the CO-1 arms: APPLIES under SCOPE-1 (D-8a S1, solo seat)."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#excluded_malefic",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_phu",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "tam_thai",
+          "duong_phu",
+          "thien_tai",
+          "thai_tue",
+          "linh_tinh"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "luc_si",
+          "van_khuc",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu",
+          "thien_thuong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and one of the six malefics of the end tail is in Huynh Đệ: the adverse tail governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#opposite_only_malefic",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_phu",
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "that_sat",
+          "liem_trinh",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; a malefic of the end tail sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#unresolved_support",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 7,
+        "day": 22,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_phu",
+          "van_khuc",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "huu_bat",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Huynh Đệ: that line states its own sibling reading (J2:568-571; CO-1 not adopted): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#listed_cohost",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Huynh Đệ with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#open_cohost",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "open_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "thien_tai",
+          "thien_tho",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "bat_toa",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Huynh Đệ with a main star its entry does not read: SCOPE-1 (D-8a) leaves that seat UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_phu:huynh_de:1#wrong_host",
+      "unitId": "P2:thien_phu:huynh_de:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Huynh Đệ: the unit does not apply."
+    },
+    {
+      "id": "huynh_de#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ]
+      },
+      "expected": null,
+      "why": "No main star in the huynh_de palace (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

@@ -43,9 +43,11 @@ export function loadQuanLocR2Packets(root){
  * options.unitSuccessors (default false): replace each superseded batch-1 unit, in place and under the same id, by its pinned r2
  * successor encoding (quanLocSuccessors.js). The default keeps the batch-1 encodings exactly as the frozen batch-1 witness
  * verification observed them; the published executor and the r2 verification request the successors.
+ * options.corpus: an already-loaded execution corpus of the same root (read-only, frozen); loaded here when absent.
  */
-export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=false}={}){
-    const base=loadQuanLocSources(root),corpus=loadP2ExecutionCorpus(root);
+export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=false,corpus:shared}={}){
+    // `corpus`: an already-loaded execution corpus of the same root may be shared (read-only, frozen), as loadP2Palaces does.
+    const base=loadQuanLocSources(root),corpus=shared??loadP2ExecutionCorpus(root);
     const sources=unitSuccessors?freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root),pins)}):base;
     const known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
     // Frozen P1 relations plus the reviewed additive Quan Lộc successor (pinned file and effective digest). Ref001/legacy handles keep the frozen registry.

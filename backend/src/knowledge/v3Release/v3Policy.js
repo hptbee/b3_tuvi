@@ -2,6 +2,7 @@
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {sectionNoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -58,6 +59,16 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "a8f6f0001785884ac7d978923485a2c7636477c22bec88bf85feff3517a75199","4c3753011264cb8fb24d9f10b508f78a0044e682c68d55ad4685bd1c535f6561","f5c284cd35620a133c00d4f69308271266ad283fb75653b4a77f3c096c168c57","e091221e4d88cc710a79e932e1b5ac53391466b541b1a4b1d342156c34a4ed90",
  // Phúc Đức batch 2 (phuc-duc-batch2-cohort, palace family), in PHUC_DUC_BATCH2_UNIT_IDS order.
  "d8c39e216a6bd3b9f2edc939501b857af1ffb555100a6f572804f3e511e60e56","1507e26ee751cfcf3c873fda0dafdd24159e10f7249eb82c95707e7291c25b90","c987ab208b13f03ea416af70acb9b8740800b6cd813984323146228c38702365","b1bfb878fd260278d19854bd3b78b807640eb65478e97dd999a3a502f0708d78",
+ // Điền Trạch batch 1 (dien-trach-batch1-cohort, palace family), in DIEN_TRACH_BATCH1_UNIT_IDS order.
+ "f6f3338e7c77ac93c8ab62e8077d8583aff6fd1f0c7f73c31b2403374c315454","9239f9233f21b888af48c0185c9c0330a069ba6aabad704921db72f400d557f8",
+ // Tử Tức batch 1 then Phụ Mẫu batch 1 (palace family, OD-H5-SCOPE-01 notice), in TU_TUC_BATCH1_UNIT_IDS / PHU_MAU_BATCH1_UNIT_IDS order.
+ "7f657657b32fce2724c1930ad34e49de9ca27b9d4ea5f01c5c3f8ffe655dc0ce","fa662826594ac289a6f4127b293ec5a83ab0dd0f69c57914bbf7748a846ef044","1b88c7be58c182bfcc74ac933307873dcfdc5f4761e6b516c243ab65532b50ed","9f39c99f40f56e4348846a058530f5e1f5c3a9bdcb17e1f5dbf7e6bf557d10de","59781037de2f1962fa0a32465f53a7b299a36cafcc57377d6e6fea904aa155e6","2a2b6e69f3ef782d55274f4172e3c1dfb606c3c85b31a6f939d60444e0f6084e","ef4b50b4e08d00ee333463bd705fd90b8afe67f6117b81250322199b271795be","edd8a134d4c8aab5446e36e5cacdfa890dd941c2865ec40d405054c7d7de51c7","7c494f16a617a3a9370feb71909d167dfebcc45bfb30f2533694de060c111ddd",
+ // Điền Trạch batch 3 (dien-trach-batch3-cohort, palace family), in DIEN_TRACH_BATCH3_UNIT_IDS order.
+ "e02fcb712678037415e7cbdca4473aa8a85cdc8059be7ddfbe62cca4590ef2cd",
+ // Huynh Đệ batch 1 (huynh-de-batch1-cohort, palace family), in HUYNH_DE_BATCH1_UNIT_IDS order.
+ "fe9437c8ac7410f0e21b1828f6137c0e62fda99b12030f2ec869e8efa3e23a30","82033a3df50f759c23ed964ddf5121876c18a214356b2ae7e66a1a03e44c2470",
+ // Thiên Di batch 2 (thien-di-batch2-cohort), in THIEN_DI_BATCH2_UNIT_IDS order.
+ "8803694276fcd5ba8fddb3e7f76441615c6c6685b46d97a85f60cc32e3db0355","bbb24ce0018392e5ebbce014b27e020fa2fe8daf678182bdc6662cae4cfe4145","55ad79d53514caed6352a6f66e83abee81b8d21f30f89d4d500b90e84d326554","bb9c93f3655ace03b223912f8da63f923118342a80d23f329a7f28e4dab183ea",
  // Nô Bộc batch 2 (no-boc-batch2-cohort), in NO_BOC_BATCH2_UNIT_IDS order.
  "acf356564bfc60857c46583fb5bafe99511ee7b2183566f49ad031102585eb53"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
@@ -77,6 +88,8 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
     ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
+   // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
+   if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }

@@ -117,12 +117,23 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // Nô Bộc batch 1: its pinned cohort file and every cited source.
  const nb1Cohort='docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json';put(nb1Cohort,read(nb1Cohort));
  for(const ref of JSON.parse(read(nb1Cohort)).sources)put(ref.path,read(ref.path));
+ // Thiên Di batch 2: its pinned cohort file and every cited source.
+ const td2Cohort='docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json';put(td2Cohort,read(td2Cohort));
+ for(const ref of JSON.parse(read(td2Cohort)).sources)put(ref.path,read(ref.path));
+ // Phu Thê batch 1: its pinned cohort file and every cited source.
  const pt1Cohort='docs/engineering/release-preparation/phu-the-batch1-cohort/candidates.authored.json';put(pt1Cohort,read(pt1Cohort));
  for(const ref of JSON.parse(read(pt1Cohort)).sources)put(ref.path,read(ref.path));
+ const dt1Cohort='docs/engineering/release-preparation/dien-trach-batch1-cohort/candidates.authored.json';put(dt1Cohort,read(dt1Cohort));
+ for(const ref of JSON.parse(read(dt1Cohort)).sources)put(ref.path,read(ref.path));
+ const dt3Cohort='docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.authored.json';put(dt3Cohort,read(dt3Cohort));
+ for(const ref of JSON.parse(read(dt3Cohort)).sources)put(ref.path,read(ref.path));
+const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
+ for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
  const pd1Cohort='docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json';put(pd1Cohort,read(pd1Cohort));
  for(const ref of JSON.parse(read(pd1Cohort)).sources)put(ref.path,read(ref.path));
  const pd2Cohort='docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json';put(pd2Cohort,read(pd2Cohort));
  for(const ref of JSON.parse(read(pd2Cohort)).sources)put(ref.path,read(ref.path));
+ for(const c of ['tu-tuc','phu-mau']){const f=`docs/engineering/release-preparation/${c}-batch1-cohort/candidates.authored.json`;put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
  // Nô Bộc batch 2: its pinned cohort file and every cited source.
  const nb2Cohort='docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json';put(nb2Cohort,read(nb2Cohort));
  for(const ref of JSON.parse(read(nb2Cohort)).sources)put(ref.path,read(ref.path));

@@ -94,6 +94,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',
         'docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json',
+        'docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json',
         'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',
 
@@ -206,6 +208,8 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
             `docs/knowledge/research/v3-p2-thien-di-units/${n}`,
             `docs/engineering/release-preparation/no-boc-batch1-cohort/${n}`,
             `docs/knowledge/research/v3-p2-no-boc-units/${n}`,
+            `docs/engineering/release-preparation/thien-di-batch2-cohort/${n}`,
+            `docs/knowledge/research/v3-p2-thien-di-units-2/${n}`,
             `docs/engineering/release-preparation/no-boc-batch2-cohort/${n}`,
             `docs/knowledge/research/v3-p2-no-boc-units-2/${n}`
         ]),
