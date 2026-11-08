@@ -28,7 +28,7 @@ test('two separately anchored supporting units compile through existing /3 capab
  assert.deepEqual(loaded.inventory.map(row=>row.unitId),['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
  assert.equal(hash(sourceContext.context.sourceText),'05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda');
  for(const raw of sourceContext.packet.units){
-  const input={...sourceContext.context,raw},compiled=compileP2Placement(input);assert.equal(compiled.valid,true);assert.equal(compiled.wave,5);
+  const input={...sourceContext.context,raw},compiled=compileP2Placement(input);assert.equal(compiled.valid,true);assert.equal(compiled.sourceFamily,'SUPPORTING_T1');assert.equal(Object.hasOwn(compiled,'wave'),false);
   const unit=compiled.unit;assert.equal(unit.scope,'STAR_PLACEMENT');assert.equal(unit.statement.valence,'UNFAVOURABLE');
   assert.deepEqual(unit.anchors,{stars:[{starId:'giai_than',role:'host'}],palace:{functionPalaceId:raw.palace}});
   assert.equal(unit.status.editorialRelease.state,'WITHHELD');assert.equal(unit.status.sourceFidelity,'NOT_REVIEWED');
@@ -116,6 +116,28 @@ test('representative existing J2 encodings remain byte-equivalent to the actual 
  }
  assert.equal(valid,11,'the compatibility control must exercise actual successful old encodings');
  assert.deepEqual(refused,['tu_vi','thien_dong','thien_phu'],'preserve the three known CSI migration refusals');
+});
+
+test('supporting source marker preserves both exact pre-namespace encoded units',async t=>{
+ const relative='backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
+ const url=pathToFileURL(path.join(root,relative)),require=createRequire(url);
+ let source=execFileSync('git',['show',`1172691632cc840f03f6abcee9c77c48318aa414:${relative}`],{cwd:root,encoding:'utf8'});
+ source=source.replace(/from (['"])([^'"]+)\1/g,(match,quote,specifier)=>{
+  if(specifier.startsWith('.'))return `from ${JSON.stringify(new URL(specifier,url).href)}`;
+  if(specifier==='ajv')return `from ${JSON.stringify(pathToFileURL(require.resolve('ajv')).href)}`;
+  return match;
+ }).replaceAll('import.meta.url',JSON.stringify(url.href));
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'b3-pre-namespace-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
+ const filename=path.join(directory,'previous.mjs');fs.writeFileSync(filename,source);
+ const previous=await import(pathToFileURL(filename).href);
+ for(const raw of sourceContext.packet.units){
+  const input={...sourceContext.context,raw},old=previous.compileP2Placement(input),current=compileP2Placement(input);
+  assert.equal(old.valid,true);assert.equal(current.valid,true);
+  assert.deepEqual(current.unit,old.unit,raw.unitId);assert.deepEqual(current.dependencies,old.dependencies,raw.unitId);
+  assert.deepEqual(current.sourceArchive,old.sourceArchive,raw.unitId);
+  assert.equal(old.wave,5);assert.equal(Object.hasOwn(current,'wave'),false);
+  assert.equal(current.sourceFamily,'SUPPORTING_T1');
+ }
 });
 
 test('source loader rejects redirected, hardlinked, nonregular and oversized source files',t=>{
