@@ -22,7 +22,7 @@
       "boundedHeadingAbsences": 867
     },
     "contextualAuthoredPrivateProposals": 2,
-    "contextualCanonicalUnits": 0,
+    "contextualCanonicalUnits": 2,
     "contextualReleasedUnits": 0,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -14078,9 +14078,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:giai_than:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "giai_than",
@@ -14157,9 +14159,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:giai_than:tai_bach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "giai_than",
@@ -18927,7 +18931,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "3a3c7472629a6b6190eb63d8f2b2ffa32d0f5e889cd9093097525bfd3181da6f",
-    "effectiveV3PacketSha256": "d4550146546fe316cadff55e62b7a2de4fa3d40edeb7ec99bff8c2fd408fd838",
+    "effectiveV3PacketSha256": "2968a6123d192de025e7805f99bedf52f003e1549f4bd8161c3413ffc25a28b5",
     "files": [
       {
         "file": "backend/src/engine/palaceCatalog.js",
@@ -18955,7 +18959,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "f16497cc9e884a03c2b6752a12b92dffde1b2389de0c979f8e69fdd72676d348"
+        "sha256": "2332eaa0bdeb79075eaf226d238050921a5f5689ecd58132d00b367629b8330a"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

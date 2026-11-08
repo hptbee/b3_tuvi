@@ -46,3 +46,9 @@ Canonical contextual unit IDs use the actual definition.unitId, not opaque
 release tokens. Canonical registration, publication, runtime authorization and
 HTTP/React execution remain separate. No source discovery or general meaning
 is promoted to a released contextual interpretation by this report.
+
+After PR #470, the current packet contains two canonical Giải Thần contextual
+units, both WITHHELD. The regenerated inventory records their exact P2 unit IDs,
+while retaining NOT_EVALUATED runtime authorization and no HTTP execution claim
+from inventory generation itself. Separate focused HTTP/engine tests are cited
+in the registration handoff; no real approval or contextual release exists.
