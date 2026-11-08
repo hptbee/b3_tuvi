@@ -1,0 +1,250 @@
+{
+  "classification": "Real fixed-grid chart witnesses for H5 scope options; engineering evidence only; no release, no source approval, no adopted decision",
+  "gridSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+  "limitations": [
+    "Placement by production engine; brightness labels are engine output, D-1 NOT adopted, shown only for context.",
+    "Day/night uses clock hour 06-17 as day; the source does not define the boundary.",
+    "Bare 殺 in L601 has no adopted definition; 忌 maps to Hóa Kỵ only if D-3 is adopted.",
+    "Option outcomes are what each option WOULD yield; none is adopted."
+  ],
+  "counts": {
+    "tu_tuc_six_present": 479,
+    "tu_tuc_hoa_ky": 98,
+    "tu_tuc_neither": 621,
+    "phu_mau_sun_or_moon_in_palace": 162,
+    "total": 1152
+  },
+  "fixtures": [
+    {
+      "id": "h5-tu_tuc-thien_phu-solo-six-present",
+      "label": "tu_tuc-thien_phu-solo-six-present",
+      "input": {
+        "day": 15,
+        "month": 7,
+        "year": 1985,
+        "hour": 0,
+        "gender": -1
+      },
+      "palace": "tu_tuc",
+      "majors": "thien_phu",
+      "stars": [
+        "hoa_tinh"
+      ],
+      "evaluation": {
+        "six": [
+          "hoa_tinh"
+        ],
+        "hoaKyInPalace": false,
+        "T_A": "UNRESOLVED",
+        "T_B": "CONDITION_FIRES",
+        "T_C": "NOT_APPLIED (entry tails govern)",
+        "T_D": "UNIT_SHOWN_WITH_L601_NOTICE"
+      }
+    },
+    {
+      "id": "h5-tu_tuc-thien_phu-solo-six-absent-ky-absent",
+      "label": "tu_tuc-thien_phu-solo-six-absent-ky-absent",
+      "input": {
+        "day": 15,
+        "month": 3,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      },
+      "palace": "tu_tuc",
+      "majors": "thien_phu",
+      "stars": [],
+      "evaluation": {
+        "six": [],
+        "hoaKyInPalace": false,
+        "T_A": "UNRESOLVED",
+        "T_B": "UNRESOLVED (忌 D-3 / bare 殺 undefined: absence not provable)",
+        "T_C": "NOT_APPLIED (entry tails govern)",
+        "T_D": "UNIT_SHOWN; L601 notice UNRESOLVED (bare 殺 undefined)"
+      }
+    },
+    {
+      "id": "h5-tu_tuc-any-host-six-absent-ky-present",
+      "label": "tu_tuc-any-host-six-absent-ky-present",
+      "input": {
+        "day": 15,
+        "month": 6,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      },
+      "palace": "tu_tuc",
+      "majors": "thai_duong",
+      "stars": [
+        "thai_duong",
+        "hoa_ky"
+      ],
+      "evaluation": {
+        "six": [],
+        "hoaKyInPalace": true,
+        "T_A": "UNRESOLVED",
+        "T_B": "UNRESOLVED (忌 D-3 / bare 殺 undefined: absence not provable)",
+        "T_C": "NOT_APPLIED (entry tails govern)",
+        "T_D": "UNIT_SHOWN; L601 notice UNRESOLVED (D-3)"
+      }
+    },
+    {
+      "id": "h5-tu_tuc-liem_trinh+thien_phu-six-absent-ky-absent",
+      "label": "tu_tuc-liem_trinh+thien_phu-six-absent-ky-absent",
+      "input": {
+        "day": 15,
+        "month": 10,
+        "year": 1985,
+        "hour": 18,
+        "gender": -1
+      },
+      "palace": "tu_tuc",
+      "majors": "liem_trinh+thien_phu",
+      "stars": [],
+      "evaluation": {
+        "six": [],
+        "hoaKyInPalace": false,
+        "T_A": "UNRESOLVED",
+        "T_B": "UNRESOLVED (忌 D-3 / bare 殺 undefined: absence not provable)",
+        "T_C": "NOT_APPLIED (entry tails govern)",
+        "T_D": "UNIT_SHOWN; L601 notice UNRESOLVED (bare 殺 undefined)"
+      }
+    },
+    {
+      "id": "h5-tu_tuc-liem_trinh+thien_phu-six-present",
+      "label": "tu_tuc-liem_trinh+thien_phu-six-present",
+      "input": {
+        "day": 15,
+        "month": 4,
+        "year": 1991,
+        "hour": 6,
+        "gender": -1
+      },
+      "palace": "tu_tuc",
+      "majors": "liem_trinh+thien_phu",
+      "stars": [
+        "kinh_duong"
+      ],
+      "evaluation": {
+        "six": [
+          "kinh_duong"
+        ],
+        "hoaKyInPalace": false,
+        "T_A": "UNRESOLVED",
+        "T_B": "CONDITION_FIRES",
+        "T_C": "NOT_APPLIED (entry tails govern)",
+        "T_D": "UNIT_SHOWN_WITH_L601_NOTICE"
+      }
+    },
+    {
+      "id": "h5-phu_mau-thien_phu-solo-sun-moon-outside-day",
+      "label": "phu_mau-thien_phu-solo-sun-moon-outside-day",
+      "input": {
+        "day": 15,
+        "month": 2,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      },
+      "palace": "phu_mau",
+      "majors": "thien_phu",
+      "stars": [],
+      "evaluation": {
+        "sunPalace": "tai_bach",
+        "moonPalace": "phuc_duc",
+        "engineBrightnessNotAdopted": {
+          "thai_duong": "V",
+          "thai_am": "M"
+        },
+        "dayBirthApprox": true,
+        "P_A": "UNRESOLVED (D-1: grade of Sun/Moon anywhere in chart)",
+        "P_B": "NOT_APPLICABLE",
+        "P_C": "NOT_APPLIED",
+        "P_D": "UNIT_SHOWN; L818 notice UNRESOLVED (D-1, chart-wide locus)"
+      }
+    },
+    {
+      "id": "h5-phu_mau-thien_phu-solo-sun-moon-outside-night",
+      "label": "phu_mau-thien_phu-solo-sun-moon-outside-night",
+      "input": {
+        "day": 15,
+        "month": 3,
+        "year": 1985,
+        "hour": 18,
+        "gender": -1
+      },
+      "palace": "phu_mau",
+      "majors": "thien_phu",
+      "stars": [],
+      "evaluation": {
+        "sunPalace": "menh",
+        "moonPalace": "phuc_duc",
+        "engineBrightnessNotAdopted": {
+          "thai_duong": "M",
+          "thai_am": "V"
+        },
+        "dayBirthApprox": false,
+        "P_A": "UNRESOLVED (D-1: grade of Sun/Moon anywhere in chart)",
+        "P_B": "NOT_APPLICABLE",
+        "P_C": "NOT_APPLIED",
+        "P_D": "UNIT_SHOWN; L818 notice UNRESOLVED (D-1, chart-wide locus)"
+      }
+    },
+    {
+      "id": "h5-phu_mau-tu_vi-solo-sun-moon-outside",
+      "label": "phu_mau-tu_vi-solo-sun-moon-outside",
+      "input": {
+        "day": 15,
+        "month": 5,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "palace": "phu_mau",
+      "majors": "tu_vi",
+      "stars": [],
+      "evaluation": {
+        "sunPalace": "phu_the",
+        "moonPalace": "thien_di",
+        "engineBrightnessNotAdopted": {
+          "thai_duong": "V",
+          "thai_am": "M"
+        },
+        "dayBirthApprox": false,
+        "P_A": "UNRESOLVED (D-1: grade of Sun/Moon anywhere in chart)",
+        "P_B": "NOT_APPLICABLE",
+        "P_C": "NOT_APPLIED",
+        "P_D": "UNIT_SHOWN; L818 notice UNRESOLVED (D-1, chart-wide locus)"
+      }
+    },
+    {
+      "id": "h5-phu_mau-thai_am+thien_dong-moon-in-palace",
+      "label": "phu_mau-thai_am+thien_dong-moon-in-palace",
+      "input": {
+        "day": 15,
+        "month": 11,
+        "year": 1986,
+        "hour": 0,
+        "gender": -1
+      },
+      "palace": "phu_mau",
+      "majors": "thai_am+thien_dong",
+      "stars": [
+        "thai_am"
+      ],
+      "evaluation": {
+        "sunPalace": "dien_trach",
+        "moonPalace": "phu_mau",
+        "engineBrightnessNotAdopted": {
+          "thai_duong": "V",
+          "thai_am": "V"
+        },
+        "dayBirthApprox": false,
+        "P_A": "UNRESOLVED (D-1: grade of Sun/Moon anywhere in chart)",
+        "P_B": "UNRESOLVED (D-1: Sun/Moon in Phụ Mẫu)",
+        "P_C": "NOT_APPLIED",
+        "P_D": "UNIT_SHOWN; L818 notice UNRESOLVED (D-1)"
+      }
+    }
+  ]
+}
