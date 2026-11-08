@@ -16,7 +16,8 @@
     "docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json": "39d68f4b3772e39efdec1072694015e660b03a8136c73672e3603e9607d3c7c1",
     "docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
     "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b",
-    "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030"
+    "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030",
+    "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af"
   },
   "families": [
     {
@@ -154,6 +155,25 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:thien_tuong:dien_trach:1": "8eef8a60cd1072cf4cf8fc89010141de196c9c3bda26948f349fb30c64dea09c"
+      }
+    },
+    {
+      "id": "phuthe2",
+      "palace": "phu_the",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json",
+      "stars": [
+        "cu_mon",
+        "thien_tuong",
+        "tu_vi"
+      ],
+      "packet": "bdd7e0cb49c1b472dd63999a5f8a88a0462cead7a818c09173a88f219f91cf69",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:tu_vi:phu_the:1": "613f6eb280ad02e187d769bc46d328fcd8d821ae0fb3e10dfb81f68287d52709",
+        "P2:cu_mon:phu_the:1": "77c3f790d5a6da8b0f7189f53b6b16dc6c64ef7142637c951ca29c1dbd91414e",
+        "P2:thien_tuong:phu_the:1": "5fd05bf0ccfd722f663a9b3913fce71f951b88e5c8403c63da7447297bebeaeb"
       }
     }
   ]
