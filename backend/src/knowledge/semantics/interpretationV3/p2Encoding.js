@@ -32,6 +32,11 @@ freeze(quanLocPins);
 export function quanLocFamily(unitId){return quanLocPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 // Final Quan Lộc relation registry digest: the frozen P1 relations plus the reviewed additive successor (quan-loc-relation-successors.v1.json).
 export function quanLocRelationDigest(){return quanLocPins.relationSuccessors.relations;}
+// Supporting-star T1 source family: separately pinned star/function-palace anchors and exact multiline source spans.
+// This adds no source meaning, owner convention or public release to the existing J2 families.
+const supportingContextPins = JSON.parse(readFileSync(new URL('./supporting-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingContextPins);
+export function supportingContextFamily(unitId){return supportingContextPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
@@ -61,19 +66,28 @@ function checkedContext(input) {
     // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
     // so the batch-1 bytes still resolve to the batch-1 registration.
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
-    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, registration=family??family3??family4??{...pins,packetRef};
+    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null;
+    const family5=raw&&!family&&!family3&&!family4?supportingContextFamily(raw.unitId):null, registration=family??family3??family4??family5??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
     if (text === null || hash(text) !== source.fileLfSha256) fail('SOURCE_INTEGRITY_FAILURE');
-    const line = text.split('\n')[raw.locator.line - 1];
-    if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
+    if(family5){
+        const {line,endLine,lfSpanSha256}=raw.locator,lines=text.split('\n');
+        if(!Number.isInteger(line)||!Number.isInteger(endLine)||line<1||endLine<line||endLine>lines.length||endLine-line>=16)fail('SOURCE_INTEGRITY_FAILURE');
+        const span=lines.slice(line-1,endLine).join('\n');
+        if(source.path!==raw.locator.path||raw.locator.source!=='T1'||source.sourceId!=='thai-thu-lang-tan-bien'||hash(span)!==lfSpanSha256||span!==raw.clause)fail('SOURCE_INTEGRITY_FAILURE');
+        if(!family5.stars.includes(raw.starId)||!family5.palaces.includes(raw.palace)||raw.supporting!==true)fail('SUPPORTING_CONTEXT_INVALID_ANCHOR');
+    }else{
+        const line = text.split('\n')[raw.locator.line - 1];
+        if (!line || source.path !== raw.locator.path || raw.locator.source !== 'J2' || hash(line) !== raw.locator.lfLineSha256 || !line.includes(raw.clause)) fail('SOURCE_INTEGRITY_FAILURE');
+    }
     if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
     if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
     if(family3 && (raw.palace!=='quan_loc' || !family3.stars.includes(raw.starId)))fail('QUAN_LOC_INVALID_ANCHOR');
     if(family4 && (raw.palace!=='tai_bach' || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach).
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:0,quanLocR2:!!familyR2};
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,quanLocR2:!!familyR2};
 }
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
@@ -84,7 +98,7 @@ function compile(c) {
     if(c.wave1 && wave1Blocked(r))fail(r.encodeStatus);
     if (!r.starId || r.encodeStatus === 'BLOCKED_RESEARCH') fail(!r.starId ? 'SECTION_ANCHOR_NOT_DEFINED' : 'RB607_RESEARCH_BLOCKED');
     if (!getStarById(r.starId)) fail('INVALID_STAR_IDENTITY');
-    const locator = { file: source.path, startLine: r.locator.line, endLine: r.locator.line, hash: r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
+    const locator = { file: source.path, startLine: r.locator.line, endLine: c.wave===5?r.locator.endLine:r.locator.line, hash: c.wave===5?r.locator.lfSpanSha256:r.locator.lfLineSha256, hashMethod: 'LF_SPAN_SHA256' };
     const known = new Set([...c.p1Conventions.conventions, ...c.p2Conventions.conventions].map(v => v.id));
     const visited = new Set();
     function annotate(node, side, path = '$', depth = 1, state = { count: 0 }) {
@@ -138,7 +152,7 @@ function compile(c) {
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
         statement: { clause: r.clause, gloss: c.wave1?(r.glossVi??r.gloss):r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
-            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
@@ -158,7 +172,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

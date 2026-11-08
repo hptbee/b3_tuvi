@@ -1,0 +1,109 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt",
+    "fileLfSha256": "05316a7e2b303d7daf281a89578efb7156074255d3433284d6b722a3207a1bda",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 45,
+    "section": "3.47",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:giai_than:dien_trach:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "giai_than",
+      "palace": "dien_trach",
+      "supporting": true,
+      "kind": "INDIVIDUAL_STAR_PLACEMENT",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt",
+        "line": 4,
+        "endLine": 5,
+        "lfSpanSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819"
+      },
+      "clause": "- Cung Điền Trạch hay cung Tài Bạch có Giải Thần tọa thủ, tất không thể \ngiàu có lớn được. Của cải hay bị hao hụt.",
+      "gloss": "The Tân Biên working edition says Giải Thần occupying Điền Trạch or Tài Bạch prevents great wealth and wealth is liable to depletion.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "dien_trach",
+        "starId": "giai_than"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "T1 section3.47 names Giải Thần individually in this adverse sentence. The preceding favourable text shares the Thiên Giải/Địa Giải/Giải Thần heading and is not imported as an individual contextual counterclaim or exclusion. No grade, cohost, gender, period or remedy condition is stated. Two separate function-palace anchors preserve the explicit Điền Trạch OR Tài Bạch disjunction without creating combined or cross-palace geometry.",
+      "encodeStatus": "READY",
+      "blockers": []
+    },
+    {
+      "unitId": "P2:giai_than:tai_bach:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "giai_than",
+      "palace": "tai_bach",
+      "supporting": true,
+      "kind": "INDIVIDUAL_STAR_PLACEMENT",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-giai-than/evidence/t1-section-3.47.txt",
+        "line": 4,
+        "endLine": 5,
+        "lfSpanSha256": "8626cfa77a6352bde7820ae74a1d1d54f1a8f2ce79d58806f1a570c10f302819"
+      },
+      "clause": "- Cung Điền Trạch hay cung Tài Bạch có Giải Thần tọa thủ, tất không thể \ngiàu có lớn được. Của cải hay bị hao hụt.",
+      "gloss": "The Tân Biên working edition says Giải Thần occupying Điền Trạch or Tài Bạch prevents great wealth and wealth is liable to depletion.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "WEALTH"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "star_present",
+        "target": "tai_bach",
+        "starId": "giai_than"
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "T1 section3.47 names Giải Thần individually in this adverse sentence. The preceding favourable text shares the Thiên Giải/Địa Giải/Giải Thần heading and is not imported as an individual contextual counterclaim or exclusion. No grade, cohost, gender, period or remedy condition is stated. Two separate function-palace anchors preserve the explicit Điền Trạch OR Tài Bạch disjunction without creating combined or cross-palace geometry.",
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ]
+}
