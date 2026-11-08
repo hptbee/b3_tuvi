@@ -487,6 +487,131 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | that_sat | - | NONE | n/a (nothing released) | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | pha_quan | - | NONE | n/a (nothing released) | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 
+## Remaining-cell evidence (95 cells not released; from `docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json`)
+
+Per-cell re-read of the J2 host, co-host and supporting-star lines (AI research, not a decision). 14 packet row(s) superseded because the artifact now shows the cell released. Unreleased cells with no packet row: none.
+
+| Blocker type | Cells |
+|---|--:|
+| D-1 | 69 |
+| UNDEFINED_SET | 25 |
+| D-3 | 14 |
+| HAO_KHONGVONG_IDENTITY | 13 |
+| KIEN_ZONE | 6 |
+| RECIPROCAL_CONTRADICTION | 5 |
+| H5_J2_604 | 4 |
+| NO_ENTRY | 4 |
+| OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER | 2 |
+| OTHER:SOLO-DEF | 2 |
+| MID_ENTRY_TAIL | 1 |
+| OTHER:AI_REJECTED | 1 |
+| OTHER:BRANCH_CONTRADICTION | 1 |
+| OTHER:CLAUSE_BOUNDARY | 1 |
+| OTHER:EXISTING_REF001 | 1 |
+| OTHER:FABRICATED_PAIR | 1 |
+| OTHER:FAMILY_NOT_ON_BASE | 1 |
+| OTHER:R-PP1_RELATION | 1 |
+| OTHER:REVIEW_LINEAGE | 1 |
+| OTHER:SOURCE_LIMITED | 1 |
+
+| Cell | Outcome | Blockers (type, J2 line, verbatim) |
+|---|---|---|
+| dien_trach:cu_mon | BLOCKED | D-1 J2:776 巨門廟旺橫發置買，陷地無分 |
+| dien_trach:pha_quan | BLOCKED | HAO_KHONGVONG_IDENTITY J2:779 耗忌全無 |
+| dien_trach:thai_am | BLOCKED | D-1 J2:774 太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無 |
+| dien_trach:thai_duong | BLOCKED | D-1 J2:768 太陽入廟得祖業; D-1 J2:776 陷地無分; UNDEFINED_SET J2:768 太陰同加吉星田多 |
+| dien_trach:tham_lang | BLOCKED | D-1 J2:775 貪狼陷宮退祖一世田少，廟旺有祖業 |
+| dien_trach:that_sat | BLOCKED | NO_ENTRY  |
+| dien_trach:thien_dong | BLOCKED | D-3 J2:771 加羊陀火鈴空忌全無 |
+| dien_trach:thien_luong | BLOCKED | OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER J2:767 天梁同有置晚年富 |
+| dien_trach:tu_vi | BLOCKED | OTHER:RELATION_NOTICE_QUOTES_UNRELEASED_PEER J2:766 破軍同退祖 |
+| dien_trach:vu_khuc | BLOCKED | D-1 J2:769 武曲單居旺地，得祖父大業，陷地退後方成; HAO_KHONGVONG_IDENTITY J2:769 破軍大耗同破蕩家產 |
+| huynh_de:cu_mon | BLOCKED | D-1 J2:563 巨門廟旺二人，陷地，各胞有，宜分居 |
+| huynh_de:liem_trinh | BLOCKED | D-1 J2:559 廉貞入廟二人; UNDEFINED_SET J2:564 見殺全無; D-1 J2:562 貪狼廟旺二人，陷地宜各胞，廉貞同不和 |
+| huynh_de:pha_quan | BLOCKED | D-1 J2:567 破軍入廟三人，陷地加殺孤單; RECIPROCAL_CONTRADICTION J2:557 破軍七殺同有一人 |
+| huynh_de:thai_am | BLOCKED | D-1 J2:561 太陰入廟兄弟五人; D-3 J2:561 科權同四五人 |
+| huynh_de:thai_duong | BLOCKED | D-1 J2:556 太陽廟旺三人…陷地，不和欠力; UNDEFINED_SET J2:556 與巨門同無殺加有三人 |
+| huynh_de:tham_lang | BLOCKED | D-1 J2:562 貪狼廟旺二人，陷地宜各胞 |
+| huynh_de:that_sat | BLOCKED | OTHER:FAMILY_NOT_ON_BASE J2:566 七殺主孤克，在子午寅申宮方有三人，也不和宜各人，加昌曲左右更好 |
+| huynh_de:thien_co | BLOCKED | D-1 J2:555 天機廟旺有二人，與巨門同二人，陷地，相背不一心 |
+| huynh_de:thien_dong | BLOCKED | D-1 J2:558 天同入廟四五人…陷地，只二人; D-3 J2:558 見羊陀火鈴空劫忌，少宜分居不和 |
+| huynh_de:thien_luong | BLOCKED | D-1 J2:565 天梁廟旺二人和順…陷宮全無 |
+| huynh_de:thien_tuong | BLOCKED | UNDEFINED_SET J2:564 天相和平有二三人，見殺全無 |
+| huynh_de:tu_vi | BLOCKED | OTHER:REVIEW_LINEAGE J2:554 紫微有倚靠年長之兄; UNDEFINED_SET J2:564 天相和平有二三人，見殺全無; RECIPROCAL_CONTRADICTION J2:567 紫微同二人; RECIPROCAL_CONTRADICTION J2:560 紫微同加左右昌曲有六七人 |
+| huynh_de:vu_khuc | BLOCKED | D-1 J2:557 武曲廟旺有二人，不合，陷宮加殺只一人; UNDEFINED_SET J2:564 見殺全無 |
+| menh:thai_duong | BLOCKED | D-1 J2:164 廟旺終身富貴，陷地雖化權祿也兇; D-3 J2:164 化忌目疾 |
+| menh:that_sat | BLOCKED | HAO_KHONGVONG_IDENTITY J2:349 七殺火金，南鬥將星，遇帝為權，其余諸宮皆殺; OTHER:R-PP1_RELATION J2:349 廟旺有謀略，遇紫微掌生殺; D-1 J2:349 廟旺有謀略 |
+| menh:thien_dong | BLOCKED | D-1 J2:201 天同入廟肥滿清明…午宮陷 |
+| no_boc:cu_mon | BLOCKED | D-1 J2:722 巨門入廟早年不得力，招是非，不能久居 |
+| no_boc:liem_trinh | BLOCKED | D-1 J2:718 廉貞陷地奴背主，晚年方招得，入廟一呼百諾; OTHER:FABRICATED_PAIR J2:718 天同同多奴多婢 |
+| no_boc:pha_quan | BLOCKED | D-1 J2:726 破軍入廟得力，陷宮招怨背主 |
+| no_boc:thai_am | BLOCKED | D-1 J2:720 太陰廟地得力成行…陷地全無 |
+| no_boc:thai_duong | BLOCKED | D-1 J2:715 太陽入廟旺主發，陷宮無分，有也怨主 |
+| no_boc:tham_lang | BLOCKED | D-1 J2:721 貪狼初難招敗主之奴，陷地全無 |
+| no_boc:thien_co | BLOCKED | D-1 J2:714 天機入廟得力，陷空怨主 |
+| no_boc:thien_dong | BLOCKED | D-1 J2:717 天同得力旺相; KIEN_ZONE J2:717 若見空劫怨主會走; D-1 J2:720 太陰廟地得力成行…陷地全無 |
+| no_boc:vu_khuc | BLOCKED | D-1 J2:716 武曲旺宮不少，一呼百諾; RECIPROCAL_CONTRADICTION J2:723 武曲同怨主 |
+| phu_mau:cu_mon | BLOCKED | D-1 J2:830 巨門陷地傷克棄祖過房 |
+| phu_mau:thai_am | BLOCKED | D-1 J2:828 太陰入廟無克; UNDEFINED_SET J2:828 太陽同無四殺父母雙全; UNDEFINED_SET J2:821 俱要無殺 |
+| phu_mau:thai_duong | BLOCKED | D-1 J2:822 太陽入廟無克，陷地克父; RECIPROCAL_CONTRADICTION J2:833 太陽同克遲; UNDEFINED_SET J2:823 巨門同加四殺空劫早克 |
+| phu_mau:tham_lang | BLOCKED | D-1 J2:829 貪狼狼陷地早棄祖; UNDEFINED_SET J2:829 紫微同無殺加雙全 |
+| phu_mau:thien_co | BLOCKED | D-1 J2:820 天機廟旺無刑，陷地逢羊陀火鈴空劫; UNDEFINED_SET J2:821 俱要無殺，加有殺，加也不免刑傷 |
+| phu_mau:thien_dong | BLOCKED | D-1 J2:825 天同獨守廟旺無刑; UNDEFINED_SET J2:825 加四殺重拜父母 |
+| phu_mau:thien_luong | BLOCKED | D-1 J2:832 天梁陷地; UNDEFINED_SET J2:833 加四殺空劫亦克早 |
+| phu_the:thai_am | BLOCKED | D-1 J2:585 太陰入廟男女皆貴美夫婦; D-3 J2:585 加羊陀火鈴空劫耗忌，不克主生離 |
+| phu_the:thai_duong | BLOCKED | D-1 J2:579 太陽廟旺遲娶吉，早娶克; HAO_KHONGVONG_IDENTITY J2:580 遇耗非禮成婚 |
+| phu_the:tham_lang | BLOCKED | D-1 J2:586 入廟宜遲娶 |
+| phu_the:thien_dong | BLOCKED | UNDEFINED_SET J2:582 加四殺欠和生離 |
+| phu_the:thien_phu | BLOCKED | UNDEFINED_SET J2:584 天府相生寵愛夫主貴; KIEN_ZONE J2:584 見羊陀火鈴空劫遲娶免刑 |
+| phu_the:vu_khuc | BLOCKED | UNDEFINED_SET J2:581 加吉星因妻得財，兇娶因妻去產 |
+| phuc_duc:thai_duong | BLOCKED | D-3 J2:793 加羊陀火鈴空劫忌耗，終身不美之論; HAO_KHONGVONG_IDENTITY J2:793 加羊陀火鈴空劫忌耗，終身不美之論; UNDEFINED_SET J2:793 女人會吉星，招賢明之夫，享福 |
+| phuc_duc:that_sat | BLOCKED | D-1 J2:803 七殺入廟享福，陷地加羊陀火鈴勞心費力; OTHER:SOLO-DEF J2:804 女人單居福德，則必為娼婢 |
+| phuc_duc:thien_luong | BLOCKED | NO_ENTRY  |
+| phuc_duc:thien_phu | BLOCKED | HAO_KHONGVONG_IDENTITY J2:798 加羊陀火鈴空劫耗忌勞苦過日; D-3 J2:798 加羊陀火鈴空劫耗忌勞苦過日 |
+| phuc_duc:vu_khuc | BLOCKED | D-1 J2:794 武曲勞心費力，入廟安然享福; KIEN_ZONE J2:795 見火鈴星安逸，加羊陀操心得力 |
+| quan_loc:cu_mon | BLOCKED | D-1 J2:749 陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職 |
+| quan_loc:thai_am | BLOCKED | D-1 J2:746 陷地氣高橫破難顯達 |
+| quan_loc:thai_duong | BLOCKED | D-1 J2:746 太陰入廟多貴，陷地氣高橫破難顯達; D-3 J2:740 左右昌曲魁鉞同更君科祿權，定居一品之貴; D-1 J2:740 太陽入廟文武為良 |
+| quan_loc:tham_lang | BLOCKED | D-1 J2:747 陷宮貪汙之官，加羊陀空劫平常 |
+| quan_loc:thien_co | BLOCKED | D-1 J2:739 陷宮退官失職，吏員立腳 |
+| quan_loc:thien_dong | BLOCKED | D-1 J2:743 陷宮胥更論; MID_ENTRY_TAIL J2:743 太陽昌曲科權祿吉美天姿，同權貴太陰同 |
+| quan_loc:thien_luong | BLOCKED | D-1 J2:752 天梁廟午會左右魁鉞 |
+| quan_loc:thien_phu | BLOCKED | HAO_KHONGVONG_IDENTITY J2:745 天府入廟文武皆吉，無羊陀火鈴空耗全美; KIEN_ZONE J2:745 見空劫平常; D-1 J2:742 陷宮及陀鈴劫忌功名無分 |
+| quan_loc:vu_khuc | BLOCKED | D-1 J2:742 與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分; D-3 J2:742 陀鈴劫忌 |
+| tai_bach:liem_trinh | BLOCKED | D-1 J2:641 陷宮先難後易; HAO_KHONGVONG_IDENTITY J2:642 如耗劫天空常在官府中破財 |
+| tai_bach:pha_quan | BLOCKED | D-1 J2:651 辰戌旺宮亦財盛，陷宮破不祖聚; HAO_KHONGVONG_IDENTITY J2:652 加空劫極貧 |
+| tai_bach:thai_am | BLOCKED | D-1 J2:644 太陰入廟富足倉箱，陷宮成敗不聚 |
+| tai_bach:thai_duong | BLOCKED | D-1 J2:637 太陽入廟豐足，陷宮勞碌不遂 |
+| tai_bach:tham_lang | BLOCKED | D-1 J2:645 貪狼廟旺橫發，陷地貧窮 |
+| tai_bach:that_sat | BLOCKED | OTHER:SOURCE_LIMITED J2:642 七殺同鬧中取…如耗劫天空常在官府中破財 |
+| tai_bach:thien_luong | BLOCKED | D-1 J2:649 天梁富足入廟上等富貴，陷宮辛勤求財度日 |
+| tai_bach:thien_tuong | BLOCKED | D-3 J2:648 加羊陀火鈴空劫耗忌，成敗無積聚; HAO_KHONGVONG_IDENTITY J2:648 空劫耗忌 |
+| tai_bach:vu_khuc | BLOCKED | HAO_KHONGVONG_IDENTITY J2:639 (Vũ Khúc entry tail, config 14 L638-1/-2/-3/-6, L639-3); D-3 J2:638 武曲豐足化吉有巨萬家資 |
+| tat_ach:cu_mon | BLOCKED | D-3 J2:674 加忌有耳目之憂 |
+| tat_ach:liem_trinh | BLOCKED | D-1 J2:670 入廟加吉和平，遇貪狼同，陷地眼疾災多; RECIPROCAL_CONTRADICTION J2:676 廉貞同主目疾; HAO_KHONGVONG_IDENTITY J2:671 廉貞同加劫殺空亡，半途傷殘 |
+| tat_ach:thai_am | BLOCKED | D-1 J2:672 太陰廟旺無災，陷地災多 |
+| tat_ach:thai_duong | BLOCKED | D-1 J2:667 陷宮亦主目疾欠光明; D-3 J2:667 太陰同加化忌 |
+| tat_ach:tham_lang | BLOCKED | NO_ENTRY  |
+| tat_ach:thien_co | BLOCKED | D-1 J2:666 天機繈褓多災，陷地頭面破相 |
+| tat_ach:thien_dong | BLOCKED | D-1 J2:669 天同入廟災少; UNDEFINED_SET J2:669 天梁同加四殺心氣疾; D-3 J2:674 加忌有耳目之憂 |
+| tat_ach:thien_luong | BLOCKED | NO_ENTRY  |
+| tat_ach:thien_phu | BLOCKED | OTHER:AI_REJECTED J2:671 加羊陀火鈴空劫有瘋疾 |
+| tat_ach:vu_khuc | BLOCKED | D-1 J2:668 貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡; UNDEFINED_SET J2:668 陷地加四殺 |
+| thien_di:liem_trinh | BLOCKED | UNDEFINED_SET J2:693 加羊陀並三方有兇殺死於外道 |
+| thien_di:pha_quan | BLOCKED | D-1 J2:701 破軍出外勞心不寧，入廟在外崢嶸 |
+| thien_di:thai_am | BLOCKED | D-1 J2:695 太陰入廟出外遇貴發財，陷宮招是非 |
+| thien_di:tham_lang | BLOCKED | OTHER:SOLO-DEF J2:696 貪狼獨守在外勞碌; UNDEFINED_SET J2:696 廉貞同加四殺，在外艱難; HAO_KHONGVONG_IDENTITY J2:696 加羊陀火鈴空劫耗殺流年遭兵劫掠 |
+| thien_di:thien_phu | BLOCKED | OTHER:CLAUSE_BOUNDARY J2:694 天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商 |
+| tu_tuc:pha_quan | BLOCKED | D-1 J2:622 破軍入廟三人; UNDEFINED_SET J2:622 見羊陀相生有製，無製見空劫火陀少子 |
+| tu_tuc:thai_am | BLOCKED | H5_J2_604 J2:604 日生最怕太陰臨; D-1 J2:614 廟旺有貴子，陷地減半 |
+| tu_tuc:thai_duong | BLOCKED | H5_J2_604 J2:604 日生最怕太陰臨，夜生最怕太陽照; D-1 J2:608 太陽入廟男三女二晚子貴 |
+| tu_tuc:tham_lang | BLOCKED | D-1 J2:616 貪狼廟旺二人，早有刑克 |
+| tu_tuc:that_sat | BLOCKED | H5_J2_604 J2:604 專看刑殺守本宮無製化相生，必然絕祀; KIEN_ZONE J2:621 見羊陀火鈴空劫全無; UNDEFINED_SET J2:621 紫微同再吉星有三人 |
+| tu_tuc:thien_co | BLOCKED | D-1 J2:607 天機廟旺二人; H5_J2_604 J2:604 夜生最怕太陽照; OTHER:BRANCH_CONTRADICTION J2:607 天梁同在寅宮; OTHER:EXISTING_REF001 J2:607 巨門一人 |
+| tu_tuc:thien_dong | BLOCKED | D-1 J2:610 天同廟旺五子有貴; UNDEFINED_SET J2:611 在寅宮加吉星有三子 |
+| tu_tuc:thien_tuong | BLOCKED | KIEN_ZONE J2:619 見羊陀火鈴空劫必克; UNDEFINED_SET J2:618 有殺先招祀子居長 |
+| tu_tuc:tu_vi | BLOCKED | D-1 J2:605 紫微廟旺男三女二; UNDEFINED_SET J2:622 見羊陀相生有製，無製見空劫火陀少子; UNDEFINED_SET J2:606 天府同加吉星四五人 |
+
 ## Caveats
 
 - UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.
