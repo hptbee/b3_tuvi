@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46cGh1X21hdTox",
+  "reviewedDigest": "cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T10:05:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:835 opening clause 破軍克早離祖，更名寄養免刑 accurately (early harm to parents, leaving ancestral home; renaming/fostering avoids harm). Quoted supporting-star clauses (J2:836, 839, 840, 841, 843, 845) and J2:818 section notice match the cited originals. Quotation is short; no lengthy copying."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo scope is correct: Phá Quân is the sole main star at Tý, Dần, Thìn, Ngọ, Thân, Tuất; pairs with Tử Vi (Sửu/Mùi), Vũ Khúc (Tỵ/Hợi), Liêm Trinh (Mão/Dậu) are governed by their own clauses. No age, sex, brightness or Tứ Hóa condition invented, and this absence is stated."},
+        {"severity": "INFO", "text": "Exclusions on Văn Xương, Hữu Bật, Lộc Tồn, Khôi, Việt, Kình Dương, Hỏa Tinh are conservative withholding because 吉星 is an undefined set; disclosed and not netted, consistent with Rule C (UNRESOLVED, not guessed)."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Unfavourable kin reading kept at source strength; mitigating clause 更名寄養免刑 kept alongside, not used to soften. Caution does not euphemise."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Hán-Việt readings (khắc tảo ly tổ, cánh danh ký dưỡng miễn hình, tý ấm, ác sát, phản bối) are correct; prose is natural and correctly toned."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Discloses the Tử Vi entry's 破軍同早克 versus the Phá Quân entry's 紫微同無刑 without picking a side; acknowledges undefined 吉星/惡殺 sets and unimplemented brightness/day-night rule for the J2:818 notice."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Framed as classical reading; explicit statement that it is not a certain prediction about parents. No scientific or medical/mortality claim."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phụ Mẫu section, Phá Quân entry is correct. Source authentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. Faithful rendering of J2:835 Phá Quân solo Phụ Mẫu clause with correct solo-branch scope, preserved adverse polarity and mitigating clause, conservative disclosed exclusions for undefined 吉星 sets, neutral disclosure of the Tử Vi/Phá Quân pair disagreement, and no certain prediction.",
+  "provenanceEvidence": "Independent review in a separate Claude Code subagent session (claude-opus-5-5), reading only bundle.json and policy.md at D:\\tb\\rem-rev\\v3u-UDI6cGhhX3F1YW46cGh1X21hdTox, on request from the parent session, 2026-11-08T10:05:23Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

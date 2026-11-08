@@ -3531,7 +3531,27 @@
       "contentDigest": "a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8",
       "sourceRevision": "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1",
       "editorialVersion": "ba835425ebf7c23f8295fb514e35df60f9cca71e4e69cfd08966e2cb9b33845b",
-      "aiVerification": [],
+      "aiVerification": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-08T10:06:00Z",
+          "reviewedDigest": "a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE-a09b204fff4d.json",
+          "reportSha256": "de204b4de55cbdb84c142161620e455980a76be7301eeb3da82af1107644290d",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
       "sourceAuthentication": {
         "status": "UNRESOLVED"
       },
@@ -3545,7 +3565,27 @@
       "contentDigest": "e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2",
       "sourceRevision": "6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a",
       "editorialVersion": "95995cf7a570aee01ba74979b47ae3f9800a5ebbe69b4c8881c2764660d93151",
-      "aiVerification": [],
+      "aiVerification": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-08T10:05:59Z",
+          "reviewedDigest": "e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhdF9zYXQ6cGh1X21hdTox-e084f7eeaa82.json",
+          "reportSha256": "67d328c6a3ae32c7210f45d5fca165fd2ed183e33be4dae19586a6078d23fe70",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
       "sourceAuthentication": {
         "status": "UNRESOLVED"
       },
@@ -3559,7 +3599,27 @@
       "contentDigest": "cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f",
       "sourceRevision": "4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb",
       "editorialVersion": "e4496085ff105479c1b4cec5d6f5f6282da35fcaebe57063988b4617a7690b5c",
-      "aiVerification": [],
+      "aiVerification": [
+        {
+          "decision": "approved",
+          "profileId": "claude-opus-editorial",
+          "model": "claude-opus-5-5",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-08T10:05:23Z",
+          "reviewedDigest": "cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6cGhhX3F1YW46cGh1X21hdTox-cc72efa68e5a.json",
+          "reportSha256": "b1c9a74436865cbbfe2821021e12641b9d5b4d5455941756ad0c17c0c644a986",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        }
+      ],
       "sourceAuthentication": {
         "status": "UNRESOLVED"
       },
