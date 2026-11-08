@@ -41,7 +41,7 @@ test('preconditions: every input hash, every pointer and the per-cell candidate 
 });
 
 test('54 MIGRATE_AS_IS confirmed MIGRATED_UNRESOLVED, 1 fix candidate pending D-8, 25 BLOCKED confirmed', () => {
-    assert.equal(report.candidates.length, 81);
+    assert.equal(report.candidates.length, 80);
     assert.deepEqual(report.summary.byVerifiedDisposition, { BLOCKED_CONFIRMED: 25, MIGRATED_UNRESOLVED_CONFIRMED: 54, MIGRATE_WITH_CONDITION_FIX_PENDING_D8: 1 });
     const records = inventory.cells.flatMap(c => c.candidates);
     for (const row of report.candidates) {
