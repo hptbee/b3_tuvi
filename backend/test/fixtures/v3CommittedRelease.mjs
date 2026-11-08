@@ -91,7 +91,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce',
     'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e',
     'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
-    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox': '2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c'
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox': '2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c',
+    // Điền Trạch batch 3 (palace family): Thiên Tướng :1.
+    'v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox': '31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5'
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.

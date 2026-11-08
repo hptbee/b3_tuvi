@@ -15,7 +15,8 @@
     "docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json": "616f21413c076ff643af9f2e9e1835fac3aa1458089b532fe59277a54fa27665",
     "docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json": "39d68f4b3772e39efdec1072694015e660b03a8136c73672e3603e9607d3c7c1",
     "docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json": "f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f",
-    "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b"
+    "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b",
+    "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030"
   },
   "families": [
     {
@@ -138,6 +139,21 @@
         "P2:liem_trinh:phu_mau:1": "6520d30ae03c42a37b62626581c8ae8178789d17d9bd4bdf1474db7243766148",
         "P2:thien_phu:phu_mau:1": "5a15c946cb02f7ad317f336cb5ee3763ba88ad792cf9ccc03ee16f36cfdae397",
         "P2:thien_tuong:phu_mau:1": "7278893d99909048e0c0a63796efb103be78bf1fd6c02d01ff95024ffcc72e19"
+      }
+    },
+    {
+      "id": "dientrach3",
+      "palace": "dien_trach",
+      "packetRef": "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json",
+      "stars": [
+        "thien_tuong"
+      ],
+      "packet": "e0c245b6f1b76b059399b1d06e8714718d2909c22d25286bc6d21be78d43e363",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_tuong:dien_trach:1": "8eef8a60cd1072cf4cf8fc89010141de196c9c3bda26948f349fb30c64dea09c"
       }
     }
   ]
