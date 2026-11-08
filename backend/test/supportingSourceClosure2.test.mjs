@@ -8,6 +8,8 @@ import {canonicalJson,sha256Hex} from '../src/knowledge/stars/starContent.js';
 import {SUPPORTING_SOURCE_CLOSURE_2 as d} from '../src/knowledge/stars/supportingRegistrations.js';
 import {appendPreparedSupportingCohort} from '../src/knowledge/stars/supportingPreparedCohort.js';
 import {buildBundle} from '../../scripts/release/prepare-ai-review.mjs';
+import {composeSupportingPacket} from '../src/knowledge/stars/supportingAdditions.js';
+import {effectiveLibraryText,applyRecordRevisions} from '../src/knowledge/stars/recordRevisions.js';
 import {createApp} from '../src/app.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const dir='docs/engineering/release-preparation/supporting-source-closure-2/';
@@ -15,9 +17,34 @@ const t=readSupportingInputs(root),p=JSON.parse(t.packet),baseline=JSON.parse(re
 const before=()=>{const b=structuredClone(p);b.records=b.records.slice(0,49);for(const k of Object.keys(d.sources))delete b.sourceFiles[k];return b;};
 test('two source-scoped successors preserve all49 earlier full records, source definitions, decisions and releases',()=>{
  assert.equal(t.revisionProblem,null);assert.deepEqual(p.records.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
- assert.equal(sha256Hex(canonicalJson(p.records.slice(0,49))),baseline.recordsSha256);
+ // Keep the historical checksum intact. Remove only the separately registered R7
+ // successor in memory, prove the old49-record baseline, then replay that exact
+ // rejection-motivated successor to account for the current wording identities.
+ const r7Path='docs/knowledge/releases/supporting-stars-v1/revisions/REVISIONS-7.json';
+ const r7=JSON.parse(t.revisions[r7Path]);assert.deepEqual(r7.revisions.map(r=>r.starId),['thien_tai','giai_than']);
+ const earlier=Object.entries(t.revisions).filter(([path])=>path!==r7Path).sort(([a],[b])=>a.localeCompare(b)).map(([,text])=>text);
+ const priorText=effectiveLibraryText(composeSupportingPacket(t.rawPacket,read),earlier,{reports:t.reports});
+ const prior=JSON.parse(priorText);
+ assert.equal(sha256Hex(canonicalJson(prior.records.slice(0,49))),baseline.recordsSha256);
+ const replay=applyRecordRevisions(priorText,t.revisions[r7Path],{reports:t.reports});
+ assert.equal(replay.reason,undefined,replay.detail);assert.deepEqual(JSON.parse(replay.text),p);
+ const oldLedger=structuredClone(JSON.parse(t.aiLedger).entries.slice(0,49));
+ for(const revision of r7.revisions){
+  const old=prior.records.find(r=>r.starId===revision.starId),current=p.records.find(r=>r.starId===revision.starId);
+  const report=JSON.parse(t.reports[revision.motivatedBy.reportPath]);
+  assert.equal(report.starId,old.starId);assert.equal(report.reviewedDigest,old.contentDigest);assert.equal(report.decision,'rejected');
+  for(const key of Object.keys(old).filter(k=>!['editorial','editorialVersion','sourceRevision','publicContent','contentDigest'].includes(k)))assert.deepEqual(current[key],old[key],old.starId+':'+key);
+  const entry=oldLedger.find(e=>e.starId===old.starId);
+  assert.ok(entry.aiVerification.some(d=>d.reportPath===revision.motivatedBy.reportPath&&d.reviewedDigest===old.contentDigest&&d.decision==='rejected'));
+  assert.ok(entry.aiVerification.every(d=>d.reviewedDigest!==current.contentDigest),'no invented review of revised digest');
+  for(const key of ['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(entry[key],current[key],old.starId+':'+key);
+  // Restore only the three identity fields R7 changes. Every historical decision,
+  // source/rights status and unrelated ledger entry remains under the old pin.
+  for(const key of ['contentDigest','sourceRevision','editorialVersion'])entry[key]=revision.base[key];
+ }
+
  assert.equal(sha256Hex(canonicalJson(Object.fromEntries(baseline.sourceKeys.map(k=>[k,p.sourceFiles[k]])))),baseline.sourceFilesSha256);
- assert.equal(sha256Hex(canonicalJson(JSON.parse(t.aiLedger).entries.slice(0,49))),baseline.ledgerEntriesSha256);
+ assert.equal(sha256Hex(canonicalJson(oldLedger)),baseline.ledgerEntriesSha256);
  const a=deriveSupportingStarRelease(t).artifact;assert.equal(sha256Hex(canonicalJson(a.stars.slice(0,49))),baseline.artifactEntriesSha256);assert.equal(a.stars.filter(r=>r.publication==='released').length,baseline.released);assert.ok(a.stars.slice(49).every(r=>r.publication==='withheld'&&!Object.hasOwn(r,'publicContent')));
  assert.deepEqual(JSON.parse(appendPreparedSupportingCohort(before(),read,d)),{...p,records:p.records.slice(0,51)});
 });
