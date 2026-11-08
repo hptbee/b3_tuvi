@@ -10,7 +10,7 @@
 | `P2:that_sat:tat_ach:1` | `v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox` | J2:676 七殺幼年多災，長主痔疾 | unfavourable | **RELEASED** | `0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e` |
 | `P2:pha_quan:tat_ach:1` | `v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox` | J2:677 破軍幼年瘡癩濃血羸黃 | unfavourable | **RELEASED** | `f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe` |
 
-The artifact gains five candidates (92 to 97) and four RELEASED records (80 to 84). Every earlier RELEASED digest is unchanged. Encoding and the cells not taken: `docs/knowledge/research/v3-p2-tat-ach-units/README.md`.
+The artifact gains five candidates (98 to 103) and four RELEASED records (85 to 89). Every earlier RELEASED digest is unchanged. Encoding and the cells not taken: `docs/knowledge/research/v3-p2-tat-ach-units/README.md`.
 
 ## Review history
 
