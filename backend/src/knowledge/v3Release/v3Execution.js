@@ -14,7 +14,7 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
 import {loadP2SupportingContext,loadP2SupportingThienKhongDaoContext} from '../semantics/interpretationV3/p2SupportingContext.js';
-import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
+import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
 import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
@@ -71,12 +71,12 @@ function waveRegistry(root){
  return {registries:families.map(f=>f.registry),cells};
 }
 /**
- * Tài Bạch (non-Menh) batch-1 family. The loader compiles and prepares every unit of the pinned packet and registers them beside the
- * complete Ref001/legacy corpus, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
+ * Tài Bạch (non-Menh) pinned families. The loader compiles and prepares all ten units after verifying their complete reviewed peer
+ * closure, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
  * each unit is read from its own source unit. Built lazily once per executor so the Ref001 and Menh paths pay nothing.
  */
 function taiBachRegistry(root){
- const loaded=loadP2TaiBach(root),cells=new Map();
+ const loaded=loadPublishedP2TaiBach(root),cells=new Map();
  for(const id of TAI_BACH_UNIT_IDS){
   const row=loaded.inventory.filter(i=>i.unitId===id);
   if(row.length!==1)throw Error('V3_MISSING_SOURCE_UNIT');
