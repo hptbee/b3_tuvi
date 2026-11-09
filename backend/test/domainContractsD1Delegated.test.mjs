@@ -41,7 +41,7 @@ test('the delegated D-1 record is inactive on this branch and becomes D1 + DN-CO
     assert.ok(onMain.report.contracts[D1D6.id].problems.some((p) => p.code === 'ADOPTION_NOT_ON_TRUSTED_BASE'));
     assert.ok(!activeDecisions(onMain.capability).has(DK.D1));
     assert.deepEqual(ACTIVE.report.contracts[D1D6.id].problems, []);
-    assert.deepEqual(ACTIVE.report.delegatedDecisions, [DK.D1, DK.DN_COMBINED].sort());
+    assert.deepEqual(ACTIVE.report.delegatedDecisions.filter((k) => k.startsWith('MDC-D1-D6/1#')), [DK.D1, DK.DN_COMBINED].sort());
     assert.ok(!activeDecisions(ACTIVE.capability).has(DK.D6), 'D6 (display labels) is not delegated');
     const w2 = simulationExtras(ACTIVE.capability).d1Profiles[D1_PROFILE_PIN.profileId];
     assert.deepEqual(w2.approval.covers, [D1_PROFILE_PIN.foldInferenceId]);

@@ -36,10 +36,13 @@ test('canonical release serves the revised digest only after a recorded rejectio
  // 30 on main before the Tai Bach batch, 36 on main with it; 43 with the seven withheld Quan Loc batch-1 records; 50 with the seven D-8a Menh cohort-2 records; 58 with the Tai Bach batch-2 and batch-4 records on main. The released set follows the committed fixture.
  assert.equal(artifact.candidates.length,117); // +1 Huynh De batch-2 (That Sat :1 released); +5 Tat Ach batch-1 (four released, Thien Phu :1 rejected); plus the No Boc batch-2 unit; plus the two Quan Loc batch-3 pair units; // plus the four Thien Di batch-2 solo openings; +5 Tu Tuc, +4 Phu Mau batch-1 (OD-H5-SCOPE-01); plus the two Dien Trach batch-1 units; plus the four Phuc Duc batch-2 units; plus the four Phu The batch-1 units; plus Thien Co 03a (D8-REG), Thien Phu / Tai Bach 2, the four Thien Di and the four No Boc batch-1 units
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
- assert.equal(target.publication,'withheld'); // main released it; the V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withholds it until its public wording is fixed
- assert.deepEqual(evaluation.records.find(r=>r.starId===target.candidateId).reasons,['V3_PUBLIC_RIGHTS_WORDING']);
+ // The V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withheld the approved ffd4ac61 digest; post-release correction V3-QA-02
+ // (REVISIONS-15) fixed its public wording, and the corrected 77393c5e digest is served only after its own fresh approval.
+ assert.equal(target.publication,'released');
+ const record=evaluation.records.find(r=>r.starId===target.candidateId);
+ assert.deepEqual(record.reasons,[]);assert.equal(record.contentDigest.slice(0,12),'77393c5e4373');
  const ledger=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===target.candidateId);
  assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.profileId,d.reviewedDigest.slice(0,12)]),
-  [['rejected','claude-opus-editorial','231e8db46fc2'],['approved','claude-opus-editorial','ffd4ac612b20']]);
+  [['rejected','claude-opus-editorial','231e8db46fc2'],['approved','claude-opus-editorial','ffd4ac612b20'],['approved','claude-opus-editorial','77393c5e4373']]);
  assert.deepEqual(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId),[...V3_COMMITTED_RELEASED]);
 });

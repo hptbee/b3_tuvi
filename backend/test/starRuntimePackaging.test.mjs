@@ -289,8 +289,17 @@ test('the image permits only exact V3 governance inputs; no legacy packets/ledge
         'docs/knowledge/releases/v3-interpretation-units/ai-reviews/*',
         '!docs/knowledge/releases/v3-interpretation-units/ai-reviews/*.json',
         'docs/knowledge/releases/v3-interpretation-units/revisions/*',
-        '!docs/knowledge/releases/v3-interpretation-units/revisions/*.json'
+        '!docs/knowledge/releases/v3-interpretation-units/revisions/*.json',
+        '!docs/knowledge/releases/v3-interpretation-units/qa-findings',
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/*',
+        '!docs/knowledge/releases/v3-interpretation-units/qa-findings/*.json'
     ]) assert(ignore.split('\n').includes(line), `missing build-context boundary: ${line}`);
+    // Post-release QA finding reports that buildV3Release reads (RECORDED_V3_QA_FINDINGS) ship as exact JSON records only.
+    for (const target of [
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
+        'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json'
+    ]) assert(included(target), `missing from build context: ${target}`);
+    assert(!included('docs/knowledge/releases/v3-interpretation-units/qa-findings/README.md'), 'unexpected build-context input: qa-findings README');
 });
 
 test('the runtime artifact contains paragraph text only for the released record (tu_vi); no other runtime file carries any', () => {
