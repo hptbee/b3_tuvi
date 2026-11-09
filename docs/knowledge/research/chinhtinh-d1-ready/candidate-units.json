@@ -1,0 +1,32 @@
+{
+ "schema": "b3.chinhtinh-d1-ready-candidates/1",
+ "status": "RESEARCH_ONLY_NOT_REGISTERED_NOT_REVIEWED_NOT_ADOPTED",
+ "about": "Candidate unit(s) for D-1-only cells that pass the D1-B simulation (simulation.generated.json). Not registered in any V3 cohort, not in v3-release.v1.json, never sent to editorial review. The grade leaf is the brightness op that the D-1 contract hook (DK.D1, createD1Hook) answers; with the committed binding (adopted:false) it is UNRESOLVED (BINDING_NOT_ADOPTED). See README.md for why registration is deferred.",
+ "source": { "id": "J2", "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt", "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7" },
+ "candidates": [
+  {
+   "unitId": "D1READY:cu_mon:no_boc:1",
+   "cell": "no_boc:cu_mon",
+   "anchors": { "hostStarId": "cu_mon", "functionPalaceId": "no_boc", "cohostStarIds": [], "cohostMode": "SOLO_ONLY" },
+   "sourceLocator": { "line": 722, "verbatim": "巨門入廟早年不得力，招是非，不能久居" },
+   "polarity": "ADVERSE",
+   "condition": {
+    "op": "all",
+    "items": [
+     { "op": "host_stars", "target": "no_boc", "stars": ["cu_mon"], "exact": true },
+     { "op": "brightness", "target": "no_boc", "star": "cu_mon", "grades": ["M"] }
+    ]
+   },
+   "gradeContract": { "decision": "DK.D1", "contract": "MDC-D1-D6/1", "option": "D1-B", "evaluatedGrade": "J2 own table W2 (w2-iztro-juan2), fold INF-W2-FOLD-01; displayed T1 grade is attribution only (BR-ATTRIBUTION/1)" },
+   "scopeNotes": [
+    "Solo only: the same entry has pair clauses (太陽同助主衛家; 天同天一心, 天同同末年招得) that govern when Cự Môn shares Nô Bộc with Thái Dương or Thiên Đồng; they are not concatenated into this reading.",
+    "Not 入廟 => DOES_NOT_APPLY under D1-B; the entry states no reading for other grades, so nothing is substituted."
+   ],
+   "editorialDraftVi": {
+    "paragraph": "Toàn Thư (quyển 2, phần Nô Bộc) luận Cự Môn ở cung Nô Bộc khi nhập miếu: “nhập miếu tảo niên bất đắc lực, chiêu thị phi, bất năng cửu cư”, tức thuở nhỏ không được người dưới giúp sức, chuốc thị phi, người giúp việc không ở lâu.",
+    "conditionVi": "Cự Môn ở cung Nô Bộc, là chính tinh duy nhất trong cung, và nhập miếu theo bảng miếu hãm của chính quyển 2 (chỉ khi chủ lá số chấp nhận quy ước D-1).",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ, không phải lời đoán chắc chắn. Độ sáng hiển thị trên lá số theo Tân Biên chỉ để tham khảo; lời luận dựa trên bảng của chính nguồn."
+   }
+  }
+ ]
+}
