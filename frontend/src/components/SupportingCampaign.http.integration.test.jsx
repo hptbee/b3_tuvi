@@ -118,3 +118,29 @@ it('shows a valid uncertain-calendar result as uncertainty rather than a failed 
  expect(screen.queryByText('Chưa tải được diễn giải theo sách cổ cho lá số này.')).not.toBeInTheDocument();
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');view.unmount();
 });
+
+// Literal ENGINE_CAST inputs from reviewed source packets; matching geometry grants no editorial permission.
+it.each([
+ ['Không–Đào','thien_khong',{year:1986,month:3,day:10,hour:0,gender:1},'dao_hoa'],
+ ['Tuế–Cái','thai_tue',{year:1985,month:3,day:10,hour:4,gender:1},'hoa_cai'],
+ ['female Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:16,gender:-1},null],
+ ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1},null],
+ ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},null],
+ ['Lưu–Phá primitive','pha_toai',{year:2004,month:3,day:10,hour:12,gender:1},'luu_ha']
+])('%s actual Mệnh chart cannot display unreviewed contextual prose',async(label,starId,input,cohost)=>{
+ vi.stubGlobal('fetch',fetchHttp);
+ const actual=await cast(input),{star,palace}=selected(actual,starId);
+ expect(actual.calendar.certainty).toBe('COMPUTED');expect(functionPalaceId(palace)).toBe('menh');
+ if(cohost)expect(palace.stars.some(s=>s.starId===cohost)).toBe(true);
+ const view=render(<StarQuickView star={star} palace={palace} committedChart={actual} committedBirth={input}/>);
+ await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3')).toBe(true));
+ expect(await screen.findByText(missingContext)).toBeVisible();
+ const exchange=exchanges.find(e=>e.path==='/api/released-interpretations/v3');
+ expect(exchange.request.selection).toEqual({starId,palaceId:'menh'});
+ expect(exchange.request.input).not.toHaveProperty('name');
+ expect(exchange.response.interpretations).toEqual([]);expect(exchange.response.availability).toBe('no_applicable');
+ expect(JSON.stringify(exchange.response)).not.toMatch(/contentDigest|sourceRevision|reviewerId|reportPath|native_sex|P2:|docs\//u);
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+ expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);
+ view.unmount();
+});
