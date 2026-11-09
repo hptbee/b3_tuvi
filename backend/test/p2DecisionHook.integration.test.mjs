@@ -203,3 +203,19 @@ test('simulated merge to main: JI without KIAN never activates; JI with KIAN act
     both.git('update-ref', 'refs/remotes/origin/main', both.branchHead);
     assert.deepEqual((await both.load(both.branchHead)).report.decisions, [DK.P2_JI, DK.P2_KIAN].sort());
 });
+
+test('cross-contract: a P2 record naming the M3 spec, S5..S9 on an M3 contract, or an M3-spec record for P2 is refused', async () => {
+    const { delegatedRecordProblems } = await import('../src/knowledge/semantics/domainContracts/delegatedDecision.js');
+    const ctx = (text) => ({ readText: (p) => FILES[p] ?? null, docText: readRepo(P2.docPath), specText: readRepo(P2_DECISION_SPEC.path), now: NOW, trusted: [sha(text)] });
+    const ok = JSON.stringify(p2Record('d'.repeat(40), ['S2'], [DK.P2_SISHA]));
+    assert.deepEqual(delegatedRecordProblems(P2, ok, ctx(ok)).decisions, ['P2-SISHA']);
+    const m3Spec = JSON.stringify({ ...p2Record('d'.repeat(40), ['S2'], [DK.P2_SISHA]), decisionRef: { spec: DECISION_SPEC.path, specSha256: DECISION_SPEC.sha256, decisionId: P2.decisionId, reviewedContract: P2.docPath } });
+    assert.deepEqual(delegatedRecordProblems(P2, m3Spec, ctx(m3Spec)).problems.map((p) => p.code), ['DELEGATED_MALFORMED']);
+    const D8 = CONTRACTS.find((c) => c.id === 'MDC-D8/1');
+    const s5 = JSON.stringify({ ...p2Record('d'.repeat(40), ['S5'], ['MDC-D8/1#X']), id: 'M3-D8.ai-delegated',
+        decisionRef: { spec: DECISION_SPEC.path, specSha256: DECISION_SPEC.sha256, decisionId: D8.decisionId, reviewedContract: D8.docPath } });
+    assert.deepEqual(delegatedRecordProblems(D8, s5, { ...ctx(s5), docText: readRepo(D8.docPath), specText: readRepo(DECISION_SPEC.path) }).problems.map((p) => p.code), ['DELEGATED_MALFORMED']);
+    // the P2 spec text never satisfies an M3 contract
+    const d8ok = JSON.stringify({ ...JSON.parse(s5), statementsSelected: ['S3'], scope: { decisionKeys: [DK.D8_L_AGREE], leftUnresolved: [] } });
+    assert.ok(delegatedRecordProblems(D8, d8ok, { ...ctx(d8ok), docText: readRepo(D8.docPath), specText: readRepo(P2_DECISION_SPEC.path) }).problems.some((p) => p.code === 'DECISION_SPEC_CHANGED'));
+});

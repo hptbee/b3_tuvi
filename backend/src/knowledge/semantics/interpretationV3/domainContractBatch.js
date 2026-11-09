@@ -373,7 +373,7 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
     return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
         const info = inspectPreparedP2Unit(handle);
         const view = info ? m3.units.get(info.unit.unitId) : null;
-        if (!view && info?.pendingDecisions?.length) return p2Intrinsic(handle, info, ctx); // palace-family unit waiting on decision keys
+        if (info?.pendingDecisions?.length) return p2Intrinsic(handle, info, ctx); // palace-family unit waiting on decision keys (checked first)
         if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 / READY palace units: untouched
         return m3Intrinsic(handle, view, info, ctx);
     }, capability);

@@ -691,6 +691,10 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   const sentenceMap=candidate.sentenceMap;
   return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap,...(servedUnder?{servedUnder}:{})});
  });
+ // Exactly one DECISION-RECORD source per contract a pending unit waits on: no extra, none missing.
+ const usedContracts=new Set(records.flatMap(r=>(r.editorialDefinition?.servedUnder?.decisions??[]).map(k=>DECISION_INFO[k].contractId)));
+ const cited=c.sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>r.id).sort();
+ if(!equal(cited,CONTRACTS.filter(x=>usedContracts.has(x.id)).map(x=>`DECISION-RECORD:${x.adoptionName}`).sort()))fail('SOURCE_SCOPE');
  return {records,sourcePacketSha256:c.unitsRef.sha256,relationsSha256:relationRef.sha256};
 }
 
