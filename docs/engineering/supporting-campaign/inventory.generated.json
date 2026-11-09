@@ -4,7 +4,7 @@
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
-    "contextual": "Structured canonical conditions plus original private source proposals for Khoc/Hu Tat Ach, Thien Khong cohosts and Tue/Cai/female Tuong Quan Menh; not a survey of the complete classical corpus",
+    "contextual": "Structured canonical conditions plus original private source proposals for Khoc/Hu Tat Ach, Thien Khong cohosts and Tue/Cai/female Tuong Quan Menh and table-bound Luu Ha/Pha Toai Menh; not a survey of the complete classical corpus",
     "placement": "All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate"
   },
   "totals": {
@@ -21,8 +21,8 @@
       "groupOnlyCells": 27,
       "boundedHeadingAbsences": 867
     },
-    "contextualAuthoredPrivateProposals": 6,
-    "contextualCompiledSourceUnits": 5,
+    "contextualAuthoredPrivateProposals": 9,
+    "contextualCompiledSourceUnits": 8,
     "contextualCanonicalUnits": 5,
     "contextualReleasedUnits": 0,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
@@ -35,6 +35,7 @@
     "Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).",
     "No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.",
     "Private-proposal scope/binding labels describe source-packet origins; current canonical registration is recorded separately in each cell canonicalUnitIds.",
+    "A required calculation-table identity records a source-unit prerequisite, not evaluated applicability; no named Luu/Pha formation or D-2 option is activated.",
     "Private compiled unit IDs mean exact source/compiler validation only; they do not imply chart applicability, canonical publication or runtime authorization.",
     "Inventory execution performs no HTTP/React chart acceptance and no independent new placement verification."
   ],
@@ -4684,6 +4685,152 @@
           "startLine": 1,
           "endLine": 9,
           "lfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:luu_ha:menh:T1-3.54-male",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 4,
+          "endLine": 5,
+          "lfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:luu_ha:menh:T1-3.54-female",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "pointer": "/records/1"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 4,
+          "endLine": 5,
+          "lfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:pha_toai:menh:T1-3.55-pair",
+      "starIds": [
+        "pha_toai"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [
+        "luu_ha"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "pointer": "/records/2"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 4,
+          "endLine": 5,
+          "lfSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
           "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
           "editionId": "tan-bien-retypeset-277-cover-1956"
         }
@@ -16977,9 +17124,14 @@
       "sourceClaimIds": [
         "pha_toai:conditions:0",
         "luu_ha:conditions:1",
-        "luu_ha:conditions:2"
+        "luu_ha:conditions:2",
+        "SUP-CONTEXT:luu_ha:menh:T1-3.54-male",
+        "SUP-CONTEXT:luu_ha:menh:T1-3.54-female"
       ],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:luu_ha:menh:1",
+        "P2:luu_ha:menh:2"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
@@ -17373,9 +17525,12 @@
       "palaceId": "menh",
       "sourceStatus": "LOCATED",
       "sourceClaimIds": [
-        "pha_toai:conditions:0"
+        "pha_toai:conditions:0",
+        "SUP-CONTEXT:pha_toai:menh:T1-3.55-pair"
       ],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:pha_toai:menh:1"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
@@ -20111,15 +20266,19 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "6250c7c274d145497fe8b3c8c826b1e9baa54f7f66179902b82604095645d292"
+        "sha256": "45a7ce05673da1152ca6ebb90f10d69c2f0aab888890c8335352c0da27cfba3b"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "af0d0771649f48ce8a0b86706f879d41af1369a8b41838fe2e95f4008ce9c61a"
+        "sha256": "41f73c96085707f52ea5638f2218f2c11b46f3957aab063476b5ca130b9b3c31"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
         "sha256": "b4279bf84e47fd0362d2688f83db2e11fd84bde1e3ab3ee9b3e5d6a476115c93"
+      },
+      {
+        "file": "backend/src/knowledge/semantics/interpretationV3/supporting-luu-ha-pha-toai-context-registry-pins.v1.json",
+        "sha256": "3f7fe6eb9134627bbf3ef014e37759dd6f83b431f1a09b8ef8e6281ff526ba95"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-thien-khong-context-registry-pins.v1.json",
@@ -20342,6 +20501,30 @@
         "sha256": "6867c442dad8855ae03f5ae329bab54b4db5455d39470fc696287f2f24e8dcb2"
       },
       {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "sha256": "3c1c13f6642ec3281c1f6b470f4fa0bad8473921ef3ab07c22240b613299ce8a"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json",
+        "sha256": "17d185b6f26fdfdf36365a9ecbdaeb7c3f7c01486afe9607a5741256d6066736"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+        "sha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+        "sha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json",
+        "sha256": "8cabdd271dbfafcdaad7a12dbf35cd517636c63f6117689854582bf01f43d641"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/validate.mjs",
+        "sha256": "17e4942c5cad4febf0f803952f316307d9e5be4030d61b50b8ff3d393eb20122"
+      },
+      {
         "file": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
         "sha256": "5951c18b2b41ef70be34da23c8d8c46b02a0a1d3ac4548677db9e9e0438503f1"
       },
@@ -20554,6 +20737,22 @@
         "sha256": "2b00ba12c4bdc16eab7f97e959e1999f1b4fd88af7525d4f20095c49a25117d4"
       },
       {
+        "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.54.txt",
+        "sha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt",
+        "sha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/luu-ha-units.json",
+        "sha256": "f8a7631c88483ea4473529e22c5c9317b53dc4ff42c8f566d845054a8e139a0a"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/pha-toai-units.json",
+        "sha256": "864023e946e9cfa29225930e45b18de298be948318b38b9062c0cbbb0de3df30"
+      },
+      {
         "file": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/evidence/t1-section-3.22.txt",
         "sha256": "cde6fc18e72f542632f207fcf2cfeaa541c03b95410ed22422ba0bd7222d7206"
       },
@@ -20584,6 +20783,10 @@
       {
         "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
         "sha256": "8fbf429cd45780c1bc54126b6db4f8830aa94172493f75caf07f701974c49466"
+      },
+      {
+        "file": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+        "sha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df"
       }
     ]
   }
