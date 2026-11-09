@@ -11,7 +11,7 @@ const prose='SYNTHETIC_SUPPORTING_SELECTION';
 const interpretation={...item(),starId:'tuong_quan',palace:'menh',cohostStarIds:[],paragraphs:[prose]};
 const body=(interpretations=[interpretation])=>({schema:'b3.v3-public-interpretations/2',availability:interpretations.length?'released':'no_applicable',selection:{starId:'tuong_quan',palaceId:'menh'},interpretations,undetermined:false});
 const response=value=>new Response(JSON.stringify(value),{status:200});
-const props={star,palace,committedChart:{revision:1},committedBirth:birth,releasedChartResource:batch};
+const props={star,palace,committedChart:{revision:1,calendar:{certainty:'COMPUTED'}},committedBirth:birth,releasedChartResource:batch};
 afterEach(()=>vi.unstubAllGlobals());
 it('loads a missing supporting selection with committed inputs while general knowledge stays collapsed',async()=>{
  const fetcher=vi.fn(async()=>response(body()));vi.stubGlobal('fetch',fetcher);render(<StarQuickView {...props}/>);
@@ -39,7 +39,39 @@ it.each(['loading','unavailable','uncertain','existing','major-category','major-
  const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
  const resource=mode==='loading'?{status:'loading'}:mode==='unavailable'?{status:'unavailable'}:mode==='uncertain'?{...batch,availability:'not_evaluable'}:mode==='existing'?{...batch,palaces:[{palaceId:'menh',readings:[body()]}]}:batch;
  const selected=mode==='major-category'?{...star,category:'chinh_tinh'}:mode==='major-list'?{...star,list:'major'}:star;
- render(<StarQuickView {...props} star={selected} releasedChartResource={resource}/>);await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
+ const committedChart=mode==='uncertain'?{...props.committedChart,calendar:{certainty:'BOUNDARY_UNCERTAIN'}}:props.committedChart;
+ render(<StarQuickView {...props} star={selected} committedChart={committedChart} releasedChartResource={resource}/>);await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
  if(mode==='existing')expect(screen.getByText(prose)).toBeVisible();else expect(screen.queryByText(prose)).not.toBeInTheDocument();
  if(mode==='uncertain')expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+});
+
+it.each(['COMPUTED',undefined])('evaluates a supporting selection independently of unresolved main readings with calendar %s',async certainty=>{
+ const fetcher=vi.fn(async()=>response(body()));vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props} committedChart={{revision:1,...(certainty?{calendar:{certainty}}:{})}}
+  releasedChartResource={{...batch,availability:'not_evaluable'}}/>);
+ expect(await screen.findByText(prose)).toBeVisible();expect(fetcher).toHaveBeenCalledTimes(1);
+ expect(screen.queryByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).not.toBeInTheDocument();
+});
+it('reuses an existing supporting verdict despite unresolved main readings',async()=>{
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props} releasedChartResource={{...batch,availability:'not_evaluable',palaces:[{palaceId:'menh',readings:[body()]}]}}/>);
+ expect(screen.getByText(prose)).toBeVisible();await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
+});
+it('keeps a genuinely uncertain natal date closed even when the main batch has released readings',async()=>{
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props} committedChart={{calendar:{certainty:'BOUNDARY_UNCERTAIN'}}}/>);
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
+});
+it('keeps a main selection on its unresolved batch verdict',async()=>{
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props} star={{...star,list:'major'}} releasedChartResource={{...batch,availability:'not_evaluable'}}/>);
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
+});
+it('reuses an unresolved supporting batch verdict without another request',async()=>{
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props} releasedChartResource={{...batch,palaces:[{palaceId:'menh',readings:[{...body([]),availability:'not_evaluable'}]}]}}/>);
+ expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
+ await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
 });

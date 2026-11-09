@@ -48,14 +48,17 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const setGeneralOpen = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
   const selected={starId:contextualStarId(star),palaceId:functionPalaceId(palace)};
   const released=releasedChartResource?.palaces?.find(p=>p.palaceId===selected.palaceId)?.readings.find(r=>r.selection.starId===selected.starId);
-  // The chart batch contains main stars only. Reuse an existing selection entry,
-  // otherwise let the individual resource evaluate a supporting star on this chart.
+  // Main-star applicability does not determine a supporting star's applicability.
+  // Reuse its own batch entry, or evaluate it individually unless the natal date is uncertain.
+  const supportingSelection = star?.category !== 'chinh_tinh' && star?.list !== 'major';
+  const natalUncertain = committedChart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN';
   const supportingFallback = releasedChartResource?.status === 'available'
-    && releasedChartResource.availability !== 'not_evaluable' && !released
-    && star?.category !== 'chinh_tinh' && star?.list !== 'major';
+    && !released && supportingSelection && !natalUncertain;
   const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);
   const batchStatus=releasedChartResource?.status==='loading'?'loading':releasedChartResource?.status!=='available'?'error'
-    :releasedChartResource.availability==='not_evaluable'||released?.availability==='not_evaluable'?'uncertain':'ready';
+    :released?.availability==='not_evaluable'
+      ||(releasedChartResource.availability==='not_evaluable'&&(!supportingSelection||!released))
+      ||(supportingSelection&&!released&&natalUncertain)?'uncertain':'ready';
   const v3=releasedChartResource&&!supportingFallback?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}:single;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
