@@ -23,7 +23,7 @@
     },
     "contextualAuthoredPrivateProposals": 6,
     "contextualCompiledSourceUnits": 5,
-    "contextualCanonicalUnits": 3,
+    "contextualCanonicalUnits": 5,
     "contextualReleasedUnits": 0,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -6459,9 +6459,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:thai_tue:menh:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "thai_tue",
@@ -9598,9 +9600,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:tuong_quan:menh:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "tuong_quan",
@@ -20075,7 +20079,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "3a3c7472629a6b6190eb63d8f2b2ffa32d0f5e889cd9093097525bfd3181da6f",
-    "effectiveV3PacketSha256": "785d0c1b25c11f08b1a64b730011537b9ab575aeca2798cf167f353b77a17396",
+    "effectiveV3PacketSha256": "f4e66e95fd1b0e89e6b1122a72838faaa2e292e01577d879f8b1d16a3fbf9d05",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20107,7 +20111,7 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "654ad5170cdc80254569987ece0aa0fb0ec35dcc453e7ea6d72aad71cb8a825c"
+        "sha256": "6250c7c274d145497fe8b3c8c826b1e9baa54f7f66179902b82604095645d292"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
@@ -20143,7 +20147,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "009391e60e746fd5d8b077946a85608a114cbce01c325552d4c9c5fcdd33be44"
+        "sha256": "ca470895c2629d774eed189b95ecf39afa473c3c09131387a0e932094c32a598"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

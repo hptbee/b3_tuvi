@@ -16,6 +16,8 @@ import {castLocalChart,LOCAL_PROFILE} from '../src/knowledge/semantics/interpret
 import {hourBranchIndex} from '../src/engine/hourBranch.js';
 import {buildV3Bundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
+import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const folder='docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
@@ -77,4 +79,30 @@ test('actual canonical WITHHELD HTTP never calls applicability or exposes prose,
  }
  assert.equal(executions,0);
  for(const p of pins.flatMap(p=>[p.cohort,p.units,...JSON.parse(read(p.cohort)).sources.map(s=>s.path),'.b3/ai-review/v3/'+tokenOf(p.unitIds[0])+'.json']))assert.equal((await fetch(url+'/'+p)).status,404);
+});
+
+test('SYNTHETIC in-memory future approvals reuse actual published execution and public privacy gates',async t=>{
+ const fake=aiFixtureTexts(V3_LIBRARY,raw.packet,{approve:ids.map(tokenOf)}),derived=deriveV3Release(fake);
+ assert.deepEqual(derived.evaluation.eligibleStarIds,ids.map(tokenOf));
+ const execute=createPublishedP2Executor(root);
+ const runtime=createV3ReleaseRuntime(fake,JSON.stringify(derived.artifact,null,2)+'\n',{root,executorFactory:()=>execute});
+ const server=createApp({v3Release:runtime,publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
+ await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const url='http://127.0.0.1:'+server.address().port;
+ for(const fixture of controls)for(const [i,key]of ['tue_cai','tuong_female'].entries()){
+  const cast=castLocalChart(fixture.input),starId=records[i].publicContent.starId;
+  const row=execute(cast.normalizedChart,ids[i],cast.calendar.certainty);
+  if(cast.calendar.certainty!=='COMPUTED')assert.equal(row,null,fixture.id);
+  else assert.equal(row.result,fixture.expectedNominalConjunction[key]?'APPLIES':'DOES_NOT_APPLY',fixture.id+':'+ids[i]);
+  const response=await fetch(url+'/api/released-interpretations/v3',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:fixture.input,selection:{starId,palaceId:'menh'}})});
+  assert.equal(response.status,200);const body=await response.json();
+  const expected=cast.calendar.certainty!=='COMPUTED'?'not_evaluable':fixture.expectedNominalConjunction[key]?'released':'no_applicable';
+  assert.equal(body.availability,expected,fixture.id+':'+ids[i]);
+  assert.equal(body.interpretations.length,expected==='released'?1:0);
+  assert.doesNotMatch(JSON.stringify(body),/contentDigest|sourceRevision|editorialVersion|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|native_sex/u);
+  if(expected==='released')assert.deepEqual(body.interpretations[0].paragraphs,records[i].publicContent.paragraphs);
+ }
+ const positive=castLocalChart(controls[0].input).normalizedChart;
+ for(const id of ids)assert.equal(execute(positive,id,'COMPUTED',{underDecision:true}),null);
 });

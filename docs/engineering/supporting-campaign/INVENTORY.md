@@ -86,3 +86,7 @@ cell. Current canonical contextual registration remains3 WITHHELD/0 RELEASED.
 Original source-proposal status labels stay historical; compilation and each
 cell's current canonicalUnitIds are separate dimensions. General Tướng Quân's
 independent blockers are not repaired by its contextual successor.
+
+## Additive Tuế–Cái / female Tướng canonical checkpoint (2026-11-09)
+
+The five compiled units are now all canonically registered WITHHELD; supporting contextual RELEASED remains zero. Original six private source-proposal labels describe their provenance; current cell canonicalUnitIds show registration successors. Precise source cells remain 11. General knowledge remains 52 canonical /37 RELEASED /15 WITHHELD. No editorial approval or public applicability is inferred.

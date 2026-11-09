@@ -43,3 +43,26 @@ Node v22.23.4, Linux, on the registration working tree based on `448ec7ed`:
 - `git diff --check`: **PASS**.
 
 Logs: `/tmp/phutinh-tue-tuong-canonical-final.log`, `/tmp/phutinh-tue-tuong-canonical-ledger.log`, `/tmp/phutinh-tue-tuong-canonical-builder.log`. The initial four canonical tests also passed before the zero-execution assertion was tightened. The corrected final run is authoritative. No timing benchmark or full-suite claim is made.
+
+## Parent integration after reviewed #508 / #510
+
+The parent has now added the narrow fixed-family executor route and actual test
+registration. This supersedes the earlier registration-only integration limit.
+Current canonical WITHHELD content still never invokes applicability. A separate
+in-memory synthetic future-approval HTTP control reuses the actual executor for
+all eight real source controls, both identities, male/female/cohost/nonhost and
+uncertain-calendar behavior. It writes no report, approval or release artifact.
+
+Paired canonical/source/HTTP/privacy plus classification: **6/6 PASS**, zero
+skipped, 63.71 s (`/tmp/phutinh-tue-tuong-canonical-paired.log`). Updated census:
+**12/12 PASS**, zero skipped; five canonical supporting contextual units, zero
+released. All 62 previous records retain their exact digests, ledger rows and
+publication states. The M2 replay changes only the executor fingerprint. The
+frontend literal artifact witness set remains equal to every actually authorized
+released identity; expected total is now64 with19 withheld. Full current-head
+frontend/backend acceptance remains pending.
+
+Independent source/code review verified the three complete PDF sections and
+boundaries, both exact-current bundles, and unchanged predecessor rows. The
+parent follow-up addresses one LOW stale-count comment; no source or editorial
+authorization is inferred. REVIEW_NOT_PERFORMED remains the editorial status.

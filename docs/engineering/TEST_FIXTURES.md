@@ -600,3 +600,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - luuHaCalculationDependency.test.mjs: source-bound technical table dependency, real ENGINE_CAST operand comparisons and synthetic isolated pinned peer/absence-guard mutations; preserves ordinary unknown handling, not source approval.
 - luuHaPublishedIdentity.test.mjs: actual server ENGINE_CAST sidecar reaches published prepared chart references; unidentified external contexts never inherit the default, unrelated units remain compatible. No editorial authorization.
+
+- supportingTueCaiTuongV3Registration.test.mjs: exact source/context/digest binding and immutable62-record baseline; real ENGINE_CAST positive/negative/female/uncertain controls, actual canonical WITHHELD privacy and in-memory synthetic future-publication HTTP checks, never genuine review or approval.
