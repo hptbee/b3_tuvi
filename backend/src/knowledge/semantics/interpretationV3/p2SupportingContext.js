@@ -12,6 +12,8 @@ const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x
 freeze(pins);
 const khongPins=JSON.parse(readFileSync(new URL('./supporting-thien-khong-context-registry-pins.v1.json',import.meta.url),'utf8'));
 freeze(khongPins);
+const tueTuongPins=JSON.parse(readFileSync(new URL('./supporting-tue-cai-tuong-context-registry-pins.v1.json',import.meta.url),'utf8'));
+freeze(tueTuongPins);
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const fail=code=>{throw Error(code);};
 
@@ -55,6 +57,8 @@ function loadSources(root,descriptor){
 // Fixed exported entrypoints; callers cannot inject a registry or widen frozen families.
 export const loadSupportingContextSources=root=>loadSources(root,pins);
 export const loadSupportingThienKhongDaoSources=root=>loadSources(root,khongPins);
+export const loadSupportingTueCaiTuongSources=root=>loadSources(root,tueTuongPins);
+export const loadP2SupportingTueCaiTuongContext=root=>loadPrepared(root,tueTuongPins);
 export const loadP2SupportingContext=root=>loadPrepared(root,pins);
 export const loadP2SupportingThienKhongDaoContext=root=>loadPrepared(root,khongPins);
 function loadPrepared(root,descriptor){
