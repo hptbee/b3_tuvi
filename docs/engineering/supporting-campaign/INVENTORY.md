@@ -90,3 +90,15 @@ independent blockers are not repaired by its contextual successor.
 ## Additive Tuế–Cái / female Tướng canonical checkpoint (2026-11-09)
 
 The five compiled units are now all canonically registered WITHHELD; supporting contextual RELEASED remains zero. Original six private source-proposal labels describe their provenance; current cell canonicalUnitIds show registration successors. Precise source cells remain 11. General knowledge remains 52 canonical /37 RELEASED /15 WITHHELD. No editorial approval or public applicability is inferred.
+
+
+The reviewed source-audit Lưu Hà/Phá Toái successor adds three original proposals
+and three privately compiled units: separate male/female Lưu Hà readings and the
+explicit same-Mệnh Lưu Hà–Phá Toái primitive. Totals are nine original proposals,
+eight private compiled units and still11 precise cells. Both sex clauses share
+the Lưu Hà/Mệnh cell; Lưu Hà as a cohost is not a new host claim for the Phá Toái
+proposal. Each proposal retains the exact required T1 Lưu Hà table identity.
+This inventory does not evaluate that technical guard or infer applicability.
+The unresolved “toán quân lưỡng phá” label remains outside executable formations;
+D-2 is not activated. Current canonical contextual registration is5 WITHHELD,
+0 RELEASED; no source/compiler status supplies editorial approval.
