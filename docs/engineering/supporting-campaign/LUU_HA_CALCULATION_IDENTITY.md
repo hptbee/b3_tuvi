@@ -73,8 +73,14 @@ Public-producer and preview integration results are recorded after actual execut
 No full suite, hosted CI, Docker, deployment or editorial approval is inferred.
 
 
-Current preparatory checks: metadata4/4 PASS, including the actual public caster
-projection and ignored client table claims; client adapters55/55 PASS (53existing
-cases plus2new identity-boundary cases). Public V3 producer/executor wiring is
-serialized after the separate lazy Tài Bạch integration; this preparatory state
-must not be reported as completed public propagation.
+Current focused checks: metadata 4/4 PASS, including the actual public caster
+projection and ignored client table claims; client adapters 55/55 PASS (53 existing
+cases plus 2 new identity-boundary cases). Public interpreter boundary tests 2/2
+PASS: actual engine metadata reaches the private executor options, client table
+claims are ignored, the public `/2` shape contains no sidecar, and calendar
+uncertainty still closes before executor construction. The executor currently
+ignores this new option; phase 2 must consume and enforce it before any Lưu Hà
+interpretation can depend on the table. No profile guard is claimed here.
+The authenticated preview regression also adds rejection expectations for both
+client-supplied table names; its full corpus/HTTP case is not rerun in this
+focused metadata pass.
