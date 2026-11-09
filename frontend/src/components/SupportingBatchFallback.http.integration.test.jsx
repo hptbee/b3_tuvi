@@ -1,6 +1,7 @@
 /* global Buffer */
-// ENGINE_CAST geometry + SYNTHETIC in-memory authorization only. No source authentication,
-// real editorial approval, production release, or private artifact mutation is claimed.
+// ENGINE_CAST geometry + SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL only.
+// Source applicability uses the production executor; backend suites own full release-policy gates.
+// No source authentication, real editorial approval, new release artifact or private mutation is claimed.
 import {beforeAll,afterAll,afterEach,describe,it,expect,vi} from 'vitest';
 import {cleanup,render,screen,waitFor} from '@testing-library/react';
 import {fork} from 'node:child_process';
@@ -75,6 +76,7 @@ it.each(cases)('canonical WITHHELD %s stays neutral with the actual main-only ba
 
 describe('SYNTHETIC future selection through actual major-only batch',()=>{
 const synthetic=start(true);
+beforeAll(()=>{expect(synthetic.host.fixtureMode).toBe('SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL');});
 it.each(cases)('SYNTHETIC future %s displays source content through the missing batch selection path',async(_label,starId,input)=>{
  const host=synthetic.host;
  const props=await castAndBatch(host.url,input,starId);expect(props.releasedChartResource.availability).not.toBe('not_evaluable');transport(host.url);

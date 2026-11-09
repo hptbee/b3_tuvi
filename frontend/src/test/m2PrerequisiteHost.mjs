@@ -1,5 +1,6 @@
 // Ephemeral loopback host serving the CANONICAL committed V3 release by default.
-// An explicit child argument selects a SYNTHETIC in-memory future supporting release.
+// Explicit UI fixture mode: SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL.
+// This models server permission in memory, never an editorial approval or release artifact.
 import {createApp} from '../../../backend/src/app.js';
 import {defaultV3Release} from '../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import {m2VuKhucCases} from '../../../backend/test/fixtures/m2VuKhucFixtures.mjs';
@@ -17,18 +18,25 @@ process.on('disconnect', close);
 try {
     let runtime = defaultV3Release, syntheticItems;
     if (process.argv.includes('--synthetic-supporting-selection')) {
-        // Engineering fixture only: no canonical artifacts, ledgers or reports are written.
-        const {readV3Inputs, V3_LIBRARY, deriveV3Release} = await import('../../../backend/scripts/buildV3Release.mjs');
-        const {aiFixtureTexts} = await import('../../../backend/test/fixtures/aiReleaseFixtures.mjs');
+        // UI integration boundary only: full release-policy gates are tested in the backend.
+        // These exact pinned source records still use the production applicability executor.
+        const {readFileSync} = await import('node:fs');
+        const {deriveSupportingTueCaiTuongRecords, deriveSupportingLuuPhaRecords} = await import('../../../backend/src/knowledge/v3Release/v3Inputs.js');
         const {tokenOf} = await import('../../../backend/src/knowledge/v3Release/v3Content.js');
-        const {createV3ReleaseRuntime} = await import('../../../backend/src/knowledge/v3Release/v3Runtime.js');
-        const now = Date.parse('2026-10-29T00:00:00Z');
-        const inputs = aiFixtureTexts(V3_LIBRARY, readV3Inputs().packet, {approve: [
-            'P2:vu_khuc:thien_di:2', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2'
-        ].map(tokenOf)});
-        const artifact = deriveV3Release(inputs, {now}).artifact;
-        syntheticItems = artifact.candidates.filter(c => c.publication === 'released').map(c => c.publicContent);
-        runtime = createV3ReleaseRuntime(inputs, JSON.stringify(artifact), {now});
+        const {publicProvenance} = await import('../../../backend/src/knowledge/stars/starContent.js');
+        const {createV3Interpreter} = await import('../../../backend/src/knowledge/v3Release/v3Runtime.js');
+        const read = path => readFileSync(new URL('../../../' + path, import.meta.url), 'utf8');
+        const targetIds = new Set(['P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2'].map(tokenOf));
+        const records = [...deriveSupportingTueCaiTuongRecords(read), ...deriveSupportingLuuPhaRecords(read)]
+            .filter(record => targetIds.has(record.starId));
+        if (records.length !== targetIds.size) throw Error('Missing canonical UI fixture source record');
+        const pilot = JSON.parse(read('backend/src/knowledge/v3Release/v3-release.v1.json')).candidates
+            .find(candidate => candidate.candidateId === tokenOf('P2:vu_khuc:thien_di:2'));
+        if (pilot?.publication !== 'released') throw Error('M2 warmup requires its committed released candidate');
+        const permissionRows = records.map(record => ({candidateId: record.starId,
+            publicContent: record.publicContent, provenance: publicProvenance('unverified')}));
+        syntheticItems = permissionRows.map(row => row.publicContent);
+        runtime = createV3Interpreter([pilot, ...permissionRows]);
     }
     const url = await serve(runtime), charts = {};
     for (const fixture of m2VuKhucCases) {
@@ -38,5 +46,5 @@ try {
     }
     // Keep the existing M2 major-star warmup; never warm a supporting selection.
     runtime.interpret({...m2VuKhucCases[0].input, name: ''}, {starId: 'vu_khuc', palaceId: 'thien_di'});
-    process.send({url, charts, cases: m2VuKhucCases, realReleased: defaultV3Release.releasedCount(), ...(syntheticItems ? {syntheticItems} : {})});
+    process.send({url, charts, cases: m2VuKhucCases, realReleased: defaultV3Release.releasedCount(), ...(syntheticItems ? {syntheticItems, fixtureMode: 'SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL'} : {})});
 } catch (error) {console.error(error); await close();}
