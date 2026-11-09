@@ -7,7 +7,7 @@ import adoptionPins from './adoptionPins.json' with { type: 'json' };
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
-import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, STATEMENT_IDS, DECISION_INFO, DK, adoptionPathFor, decisionKey, closeDecisions } from './contracts.js';
+import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, STATEMENT_IDS, DECISION_INFO, DK, adoptionPathFor, decisionKey, closeDecisions, specOf } from './contracts.js';
 import { DELEGATED_KIND, delegatedPathFor, delegatedRecordProblems, delegatedD1Profiles } from './delegatedDecision.js';
 
 export const ADOPTION_SCHEMA = 'b3.owner-adoption/1';
@@ -48,8 +48,9 @@ export function trustedBaseProblems(contract, headText, trustedBase, recordPath 
     const baseRecord = read(recordPath);
     if (baseRecord === null) add(P.ADOPTION_NOT_ON_TRUSTED_BASE, recordPath);
     else if (lf(baseRecord) !== lf(headText)) add(P.ADOPTION_BASE_HEAD_DIFFER, recordPath);
-    const spec = read(DECISION_SPEC.path);
-    if (spec === null || sha256Hex(lf(spec)) !== DECISION_SPEC.sha256) add(P.TRUSTED_BASE_SPEC_CHANGED, DECISION_SPEC.path);
+    const SPEC = specOf(contract);
+    const spec = read(SPEC.path);
+    if (spec === null || sha256Hex(lf(spec)) !== SPEC.sha256) add(P.TRUSTED_BASE_SPEC_CHANGED, SPEC.path);
     const doc = read(contract.docPath);
     if (doc === null || sha256Hex(lf(doc)) !== contract.docSha256) add(P.TRUSTED_BASE_CONTRACT_CHANGED, contract.docPath);
     const recordSha256 = sha256Hex(lf(headText));
@@ -66,11 +67,11 @@ export function trustedBaseProblems(contract, headText, trustedBase, recordPath 
     try {
         if (ancestor && typeof trustedBase.readTextAt === 'function') {
             reviewedDoc = trustedBase.readTextAt(reviewed, contract.docPath);
-            reviewedSpec = trustedBase.readTextAt(reviewed, DECISION_SPEC.path);
+            reviewedSpec = trustedBase.readTextAt(reviewed, SPEC.path);
         }
     } catch { /* unavailable history closes the gate */ }
     if (typeof reviewedDoc !== 'string' || sha256Hex(lf(reviewedDoc)) !== contract.docSha256
-        || typeof reviewedSpec !== 'string' || sha256Hex(lf(reviewedSpec)) !== DECISION_SPEC.sha256) add(P.REVIEWED_CONTENT_CHANGED, 'reviewed contract/spec');
+        || typeof reviewedSpec !== 'string' || sha256Hex(lf(reviewedSpec)) !== SPEC.sha256) add(P.REVIEWED_CONTENT_CHANGED, 'reviewed contract/spec');
     let history = null;
     try { history = trustedBase.recordHistoryProblems?.(recordPath, recordSha256); } catch { /* closed */ }
     if (!Array.isArray(history) || history.length !== 0) add(P.ADOPTION_HISTORY_INVALID, 'immutable record / append-only pin history');
@@ -97,7 +98,7 @@ function shapeProblem(r, contract) {
     if (r.id !== `${contract.adoptionName}.adoption`) return 'id';
     if (r.status !== 'ADOPTED') return 'status';
     if (!exactKeys(r.decisionRef, DECISION_REF_KEYS)) return 'decisionRef keys';
-    if (r.decisionRef.spec !== DECISION_SPEC.path) return 'decisionRef.spec';
+    if (r.decisionRef.spec !== specOf(contract).path) return 'decisionRef.spec';
     if (typeof r.decisionRef.specSha256 !== 'string' || !SHA256.test(r.decisionRef.specSha256)) return 'decisionRef.specSha256';
     if (r.decisionRef.decisionId !== contract.decisionId) return 'decisionRef.decisionId';
     if (r.decisionRef.reviewedContract !== contract.docPath) return 'decisionRef.reviewedContract';
@@ -151,13 +152,14 @@ export function adoptionRecordProblems(contract, text, ctx = {}) {
     if (r.owner.login.toLowerCase() !== BOOTSTRAP_OWNER.toLowerCase()) add(P.ADOPTION_NOT_OWNER, 'owner.login');
     if (!statementOk(r.ownerStatement, r)) add(P.ADOPTION_STATEMENT_INVALID, 'ownerStatement.url');
     if (typeof now !== 'number' || !Number.isFinite(now) || Date.parse(r.adoptedAt) > now) add(P.ADOPTION_TIMESTAMP_IN_FUTURE, 'adoptedAt');
-    const statements = r.statementsAdopted.filter((s) => STATEMENT_IDS.includes(s));
+    const statements = r.statementsAdopted.filter((s) => (contract.statementIds ?? STATEMENT_IDS).includes(s));
     if (statements.length !== r.statementsAdopted.length) add(P.ADOPTION_STATEMENTS_INVALID, 'statementsAdopted');
     const decisions = decisionsForStatements(contract, statements);
     if (!decisions.length) add(P.ADOPTION_STATEMENTS_INVALID, 'no decision has all of its statements');
     // The record must name the exact pinned decision spec, and that spec must be present on disk with the pinned bytes.
-    if (typeof specText !== 'string') add(P.DECISION_SPEC_MISSING, DECISION_SPEC.path);
-    else if (r.decisionRef.specSha256 !== DECISION_SPEC.sha256 || sha256Hex(lf(specText)) !== DECISION_SPEC.sha256) add(P.DECISION_SPEC_CHANGED, DECISION_SPEC.path);
+    const SPEC = specOf(contract);
+    if (typeof specText !== 'string') add(P.DECISION_SPEC_MISSING, SPEC.path);
+    else if (r.decisionRef.specSha256 !== SPEC.sha256 || sha256Hex(lf(specText)) !== SPEC.sha256) add(P.DECISION_SPEC_CHANGED, SPEC.path);
     // The reviewed contract text must still be the pinned one.
     const actual = typeof docText === 'string' ? sha256Hex(lf(docText)) : null;
     if (actual !== contract.docSha256) add(P.CONTRACT_TEXT_CHANGED, contract.docPath);
@@ -191,7 +193,7 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
             // AI_DELEGATED_DOMAIN_DECISION (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md section 'Delegated'). Same pin, same trusted
             // base (origin/main), same immutable history; its evidence files must be on the base too. Owner + delegated record => closed.
             const own = headText !== null ? { problems: [{ code: P.DELEGATED_CONFLICTS_WITH_OWNER_RECORD, detail: adoptionPathFor(c.id) }], decisions: [] }
-                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(DECISION_SPEC.path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
+                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(specOf(c).path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
                     baseReadText: isObj(trustedBase) && typeof trustedBase.readText === 'function' ? (rel) => trustedBase.readText(rel) : null });
             const base = trustedBaseProblems(c, delegatedText, trustedBase, delegatedPathFor(c.id));
             const problems = [...own.problems, ...base];
@@ -200,7 +202,7 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
             if (adopted) { for (const d of own.decisions) active.push(decisionKey(c.id, d)); if (own.d1ProfileApproval) { d1ProfileApproval = d1ProfileApproval ? false : own.d1ProfileApproval; } } // a second approval source (impossible today) closes it
             continue;
         }
-        const own = adoptionRecordProblems(c, headText, { docText: read(c.docPath), specText: read(DECISION_SPEC.path), now });
+        const own = adoptionRecordProblems(c, headText, { docText: read(c.docPath), specText: read(specOf(c).path), now });
         // Trusted base (condition 5): checked for every record that exists in the evaluated tree, whatever its other problems.
         const base = typeof headText === 'string' ? trustedBaseProblems(c, headText, trustedBase) : [];
         const problems = [...own.problems, ...base];

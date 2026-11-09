@@ -8,7 +8,9 @@
 // Coverage classes: every cell also gets exactly one class (RELEASED ... NOT_RESEARCHED) computed from the artifact plus the committed
 // research input docs/planning/chinhtinh-campaign/coverage-research-input.json (clause matrix, shortlist ranks, Tai Bach configuration
 // rows, Menh units, with provenance). A cell takes the BEST class of any non-released clause in it. Impact tables list what each
-// undecided ruling would unblock; nothing is counted as released.
+// undecided ruling would unblock; nothing is counted as released. For unreleased cells listed in
+// docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json the class comes from that packet (see classifyRemaining);
+// unlisted cells fall back to the research input but are never called SOURCE_READY from it alone.
 // Runtime-served is DERIVED from declarations and the pin, not executed against a chart: executing needs the backend runtime
 // with node_modules and a Git-capable trusted base, which this documentation script does not require.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -210,6 +212,33 @@ for (const palace of PALACES) for (const star of STARS) {
   }
 }
 
+// ---- remaining-cells packet (authoritative for unreleased cells it covers) ----
+// docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json is a per-cell J2 re-read that supersedes the older
+// coverage-research-input.json for every unreleased cell it lists. Precedence (first match wins; artifact RELEASED always wins first):
+//   1. NO_ENTRY present                                   -> NO_SOURCE
+//   2. blockers exactly {D-1}                             -> BLOCKED_D1
+//   3. D-3 present, every other blocker is D-1            -> BLOCKED_D3   (D-3 outranks D-1 because it is the rarer, named gate)
+//   4. H5_J2_604 present, every other blocker is D-1      -> BLOCKED_H5
+//   5. every blocker other than D-1 is a source-shape type (SOURCE_SHAPE) -> SOURCE_LIMITED (no decision can clear the shape)
+//   6. anything else (undefined sets, 耗/空亡 identity, Kien zone, Tat Ach J2:664, OTHER:*, mixed decisions) -> BLOCKED_OTHER_DOMAIN
+const RC_PATH = 'docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json';
+const rcData = js(RC_PATH);
+const rcByCell = new Map(rcData.cells.map((c) => [c.cell, c]));
+const SOURCE_SHAPE = new Set(['MID_ENTRY_TAIL', 'RECIPROCAL_CONTRADICTION', 'OTHER:SOURCE_LIMITED', 'OTHER:CLAUSE_BOUNDARY']);
+function classifyRemaining(types) {
+  const t = new Set(types);
+  const rest = (x) => [...t].filter((k) => k !== x && k !== 'D-1');
+  if (!t.size) return null;
+  if (t.has('NO_ENTRY')) return 'NO_SOURCE';
+  if (t.size === 1 && t.has('D-1')) return 'BLOCKED_D1';
+  if (t.has('D-3') && !rest('D-3').length) return 'BLOCKED_D3';
+  if (t.has('H5_J2_604') && !rest('H5_J2_604').length) return 'BLOCKED_H5';
+  if ([...t].every((k) => k === 'D-1' || SOURCE_SHAPE.has(k))) return 'SOURCE_LIMITED';
+  return 'BLOCKED_OTHER_DOMAIN';
+}
+// Blocker type -> owner decision that would clear it. Types not listed (NO_ENTRY, OTHER:*, source-shape) are never cleared.
+const CLEARED_BY = { 'D-1': 'D-1', 'D-3': 'D-3', UNDEFINED_SET: 'UNDEF', KIEN_ZONE: 'UNDEF', HAO_KHONGVONG_IDENTITY: 'HAO', H5_J2_604: 'H5', TAT_ACH_J2_664: 'TATACH' };
+const rcTypes = (c) => [...new Set((c.blockers || []).map((b) => b.type))];
 const cellInfo = new Map();
 const L15 = (cell) => cells.get(cell);
 for (const palace of PALACES) for (const star of STARS) {
@@ -223,7 +252,16 @@ for (const palace of PALACES) for (const star of STARS) {
   } else if (!palaceHasInput(palace)) cls = 'NOT_RESEARCHED';
   else if (L15(cell)?.state === 'SOURCE_LIMITED') cls = 'SOURCE_LIMITED';
   else { cls = 'NO_SOURCE'; reason = input.palaces[palace]?.missingHostEntries.includes(star) ? 'no J2 entry for this star in this palace (research input missingHostEntries)' : 'no clause for the star in this palace'; if (L15(cell)?.sourceLocated === 'LOCATED') reason += '; ledger snapshot says LOCATED (ledger scope differs)'; }
-  const ready = cl.filter((c) => c.cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION'), rev = cl.filter((c) => c.cls === 'NEEDS_EDITORIAL_REVIEW' || c.cls === 'READY_TO_RELEASE');
+  const rcRow = rcByCell.get(cell);
+  let rcSrc = null;
+  if (cls !== 'RELEASED' && rcRow?.outcome === 'BLOCKED' && classifyRemaining(rcTypes(rcRow))) {
+    cls = classifyRemaining(rcTypes(rcRow)); rcSrc = rcRow; reason = 'class from remaining-cells.json (supersedes coverage-research-input.json)';
+  } else if (cls !== 'RELEASED') {
+    if (rcRow) reason = [reason, `remaining-cells.json row says ${rcRow.outcome} but the artifact does not release the cell; fallback class`].filter(Boolean).join('; ');
+    if (cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION') { cls = 'NOT_RESEARCHED'; reason = [reason, 'stale research input claims source-ready; not re-verified by remaining-cells.json, so not called SOURCE_READY'].filter(Boolean).join('; '); }
+  }
+  const ready = cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION' ? cl.filter((c) => c.cls === 'SOURCE_READY_NEEDS_IMPLEMENTATION') : [];
+  const rev = cl.filter((c) => c.cls === 'NEEDS_EDITORIAL_REVIEW' || c.cls === 'READY_TO_RELEASE');
   const blocked = cl.filter((c) => c.cls.startsWith('BLOCKED'));
   const sufficient = Object.keys(DEC).filter((f) => blocked.some((c) => c.codes.length && c.codes.every((x) => DEC[f].includes(x))));
   const hist = {};
@@ -231,7 +269,7 @@ for (const palace of PALACES) for (const star of STARS) {
   const same = cl.filter((c) => c.cls === cls);
   const best = [...(same.length ? same : cl)].sort((a, b) => ORDER(a.cls) - ORDER(b.cls) || (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.j2 ?? 0) - (b.j2 ?? 0))[0];
   const minRank = Math.min(Infinity, ...ready.map((c) => c.rank ?? Infinity));
-  cellInfo.set(cell, { palace, star, cls, reason, cl, ready, rev, blocked, sufficient, hist, best, minRank, row });
+  cellInfo.set(cell, { palace, star, cls, reason, cl, rcSrc, ready, rev, blocked, sufficient, hist, best, minRank, row });
 }
 
 // owner / next action / gain
@@ -314,6 +352,7 @@ out.push('> GENERATED by `node scripts/planning/build-chinhtinh-coverage.mjs`; d
 out.push(`Inputs: \`v3-release.v1.json\` (${M.registeredCandidates} candidates), \`ai-release-ledger.json\`, \`${ledgerDir}\` (source status and registered units; a point-in-time snapshot, baseline \`${ledger.baselineCommit}\`), \`candidates.authored.json\` servedUnder declarations, \`coverage-research-input.json\` (committed AI research input with provenance: clause matrix, shortlist, Tai Bach and Menh blocker evidence; not a decision or approval), runtime pin \`V3_DOMAIN_AUTHORITY_BASE=${pin.slice(0, 8)}\`.`, '');
 const short = (s, n = 110) => { const t = String(s ?? ''); return t.length > n ? `${t.slice(0, n)}...` : t; };
 const evid = (ci) => {
+  if (ci.rcSrc) return `${ci.rcSrc.blockers.map((b) => `${b.type}${b.j2Line ? ` J2:${b.j2Line}` : ''} ${short(b.verbatim, 60)}`).join('; ')}; ${ci.reason}`;
   const b = ci.best;
   const parts = [];
   if (b) parts.push(`${short(b.ref, 140)}${b.codes.length ? ` [${b.codes.join(' + ')}]` : ''}${b.kind !== 'clause' && b.text ? `: ${short(b.text, 100)}` : ''}`);
@@ -343,6 +382,15 @@ out.push('', '### D-1 and H5 impact (nothing here is counted as released or deci
 out.push('"Blocked units" counts non-released clauses (10 palaces), configurations (Tai Bach) and registered units (Menh) whose blocker set includes the ruling. "Sufficient" units are blocked by that ruling and nothing else. "New source-ready cells" are uncovered cells that have at least one sufficient unit and are not already in a gain-now class (READY, SOURCE_READY, NEEDS_EDITORIAL_REVIEW): they would become source-ready, with a unit still to author and review. H5 assumes the ruling that a section-level adverse clause does not scope onto star entries (as the P2 star-specs already encode); the opposite ruling keeps those units blocked, because the section clause carries undefined 殺 and 忌 operands. `D-3/FAIL_CLOSED` blockers count as touching D-3 but are never sufficient (the same tail also has an open 空 identity).', '');
 out.push('| Ruling | Blocked units (by kind) | Uncovered cells affected | Sufficient units | New source-ready cells | Sufficient cells already source-ready | New cells |', '|---|---|--:|--:|--:|--:|---|');
 for (const x of IMPACT) out.push(`| ${x.label} | ${x.units} (${x.byKind}) | ${x.cells} | ${x.sufficientUnits} | ${x.newCells} | ${x.already} | ${x.newCellList.map((c) => `${c.palace}:${c.star}`).join(', ') || '-'} |`);
+out.push('');
+const DLABEL = { 'D-1': 'D-1/D-6 brightness', 'D-3': 'D-3 Tu Hoa', UNDEF: 'undefined-set and Kien-zone definitions', HAO: '耗/空亡 identity', H5: 'H5 J2:604 section scope', TATACH: 'Tat Ach J2:664 ruling' };
+const rcOpen = ciList.filter((c) => c.rcSrc);
+const GAIN = [['D-1 alone', ['D-1']], ['D-1 + undefined-set definitions', ['D-1', 'UNDEF']], ['D-1 + D-3', ['D-1', 'D-3']], ['D-1 + 耗/空亡 identity', ['D-1', 'HAO']], ['All decisions (D-1, D-3, UNDEF, HAO, H5, TATACH)', Object.keys(DLABEL)]]
+  .map(([label, ds]) => { const hit = rcOpen.filter((c) => rcTypes(c.rcSrc).every((t) => ds.includes(CLEARED_BY[t]))); return { label, n: hit.length, list: hit.map((c) => `${c.palace}:${c.star}`) }; });
+out.push('### Gain if adopted (remaining-cells.json; nothing here is decided or released)', '');
+out.push(`Counts unreleased cells (of ${rcOpen.length} classified from remaining-cells.json) whose blockers would ALL be cleared. Blocker type -> decision: ${Object.entries(CLEARED_BY).map(([t, d]) => `${t} -> ${DLABEL[d]}`).join('; ')}. NO_ENTRY, OTHER:*, MID_ENTRY_TAIL and RECIPROCAL_CONTRADICTION are never cleared by a decision. A cleared cell still needs authoring and editorial review.`, '');
+out.push('| Decision set | Cells fully cleared | Cells |', '|---|--:|---|');
+for (const g of GAIN) out.push(`| ${g.label} | ${g.n} | ${g.list.join(', ') || '-'} |`);
 out.push('');
 out.push('## Metrics (separate; none is a completion percentage)', '');
 out.push('| Metric | Value | Source and caveat |', '|---|---|---|');

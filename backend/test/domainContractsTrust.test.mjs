@@ -29,6 +29,8 @@ const readRepo = (p) => readFileSync(join(root, p), 'utf8');
 const SPEC_TEXT = readRepo(DECISION_SPEC.path);
 const SPEC = JSON.parse(SPEC_TEXT);
 const NEW_SPEC_SHA = '077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a'; // literal: recomputed LF blob sha of the amended spec
+// The M3 spec (M3-DFR/1) governs the four M3 contracts; MDC-P2SETS/1 binds its own spec (P2-DFR/1) and has no proposal file.
+const M3_CONTRACTS = CONTRACTS.filter((c) => c.spec === DECISION_SPEC);
 const proposalPath = (c) => adoptionPathFor(c.id).replace(/\.adoption\.json$/, '.adoption.proposed.json');
 
 // ---- one schema --------------------------------------------------------------------------------------------------
@@ -36,7 +38,7 @@ test('spec pin: the decision spec on disk is the pinned LF text, and the runtime
     assert.equal(DECISION_SPEC.sha256, NEW_SPEC_SHA);
     assert.equal(sha(SPEC_TEXT), NEW_SPEC_SHA);
     // every human reference to the spec pin names the new digest, not the superseded 33facb9a
-    for (const p of ['docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md', ...CONTRACTS.map(proposalPath)]) {
+    for (const p of ['docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md', ...M3_CONTRACTS.map(proposalPath)]) {
         const t = readRepo(p);
         assert.ok(t.includes(NEW_SPEC_SHA.slice(0, 8)), `${p} names the current spec digest`);
         assert.ok(!t.includes('33facb9a'), `${p} no longer names the superseded digest`);
@@ -50,8 +52,8 @@ test('one schema: the spec adoptionRecordContract, the four proposals and the ru
     assert.ok(rc.ownerStatementKinds.every(k => STATEMENT_KINDS.includes(k)), 'legacy GitHub forms remain accepted; #340 adds issue/written evidence');
     assert.equal(rc.schema, 'b3.owner-adoption/1');
     assert.equal(rc.status, 'ADOPTED');
-    assert.deepEqual(rc.recordPaths, CONTRACTS.map((c) => adoptionPathFor(c.id)));
-    assert.deepEqual(SPEC.adoptionProposals, CONTRACTS.map(proposalPath));
+    assert.deepEqual(rc.recordPaths, M3_CONTRACTS.map((c) => adoptionPathFor(c.id)));
+    assert.deepEqual(SPEC.adoptionProposals, M3_CONTRACTS.map(proposalPath));
     // The pinned historical spec retains its original transport notes; #340 supersedes signing, not its domain statements.
     assert.match(rc.pinFormat, /single-quoted lowercase 64-hex/);
     assert.equal(SPEC.adoptionRecords, undefined, 'the proposals are no longer called adoption records');
@@ -59,7 +61,8 @@ test('one schema: the spec adoptionRecordContract, the four proposals and the ru
     for (const d of SPEC.decisions ?? []) for (const req of d.activationGate?.requires ?? []) assert.ok(!/proposed\.json completed/.test(req), req);
     assert.ok(!/adoption\.proposed\.json completed/.test(SPEC_TEXT));
     assert.equal((SPEC_TEXT.match(/a separate owner adoption record docs\/planning\/adoption\/M3-[A-Z0-9-]+\.adoption\.json/g) ?? []).length, 4);
-    for (const c of CONTRACTS) {
+    assert.equal(M3_CONTRACTS.length, 4);
+    for (const c of M3_CONTRACTS) {
         const proposalText = readRepo(proposalPath(c));
         const p = JSON.parse(proposalText);
         assert.equal(p.schema, 'b3.owner-adoption-proposal/1');
@@ -109,7 +112,7 @@ function goodBase(rec, over = {}) {
 const codesOf = (list) => list.map((p) => p.code).sort();
 
 test('trusted base: strict JSON pins reject JS/comment/string decoys, duplicates and expressions', () => {
-    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']); // owner D-8a, D-8 record pins, then the AI_DELEGATED D-1 record pin (inactive until on origin/main); append-only
+    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2', '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']); // the owner D-8a and D-8 record pins, append-only
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
     assert.deepEqual(parseAdoptionPins(JSON.stringify([a,b])), [a,b]);
     for (const text of [null,'{}','[1]',JSON.stringify([a,a]),JSON.stringify(['A'.repeat(64)]),
@@ -173,7 +176,7 @@ test('trusted base: a head-only unpinned record and a perfect injected base stil
         assert.equal(real.report.contracts['MDC-D8/1'].adopted, false);
         assert.equal(real.report.contracts['MDC-D1-D6/1'].adopted, false, 'the AI_DELEGATED D-1 record is closed without main');
     }
-    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']);
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2', '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51']);
     for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), ['MDC-D8A/1', 'MDC-D8/1'].includes(c.id), adoptionPathFor(c.id));
 });
 
@@ -277,8 +280,12 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const RUNTIME = 'backend/src/knowledge/v3Release/v3Runtime.js', CROSS = 'backend/src/knowledge/semantics/interpretationV3/crossWave.js';
     // v3Inputs.js reads adoptionPins.json as build-time data for the cohort declaration check; it imports no domain-contract code.
     const INPUTS = 'backend/src/knowledge/v3Release/v3Inputs.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, RUNTIME].sort());
-    assert.ok(!/import[^;]*domainContracts\//.test(readFileSync(join(root, INPUTS), 'utf8')), 'v3Inputs.js only reads the pin file');
+    // p2Encoding.js (palace pending-decision keys) and v3Inputs.js (palace cohort /2 declaration) import only the pure contracts.js data.
+    const P2ENC = 'backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
+    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, RUNTIME].sort());
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js']])
+        assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
+    for (const f of [INPUTS, P2ENC]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     assert.deepEqual([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../semantics/domainContracts/loadAuthority.js', '../semantics/domainContracts/authority.js']);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)

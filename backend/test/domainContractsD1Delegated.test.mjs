@@ -92,8 +92,9 @@ test('contested cells stay UNRESOLVED (CONTESTED) wherever the J2 candidate grad
 });
 
 test('no released reading changes outcome; every changed M3 unit names D-1 as a blocker', () => {
-    assert.deepEqual([...activeDecisions(MAIN_TODAY.capability)].sort(), [DK.D8A, DK.D8_REG].sort());
-    assert.deepEqual([...activeDecisions(ACTIVE.capability)].sort(), [DK.D1, DK.DN_COMBINED, DK.D8A, DK.D8_REG].sort());
+    const today = [...activeDecisions(MAIN_TODAY.capability)].sort();
+    assert.ok(!today.includes(DK.D1) && today.includes(DK.D8A) && today.includes(DK.D8_REG), JSON.stringify(today));
+    assert.deepEqual([...activeDecisions(ACTIVE.capability)].sort(), [...today, DK.D1, DK.DN_COMBINED].sort());
     const m3 = loadM3Units(root);
     const released = new Set(release.candidates.filter((x) => x.publication === 'released').map((x) => Buffer.from(x.candidateId.slice(4), 'base64url').toString()));
     const key = (r) => { assert.equal(typeof r.result, 'string'); return r.result; };
