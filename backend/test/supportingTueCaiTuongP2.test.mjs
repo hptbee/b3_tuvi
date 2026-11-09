@@ -69,7 +69,7 @@ test('missing sex/chart/calendar are unresolved or non-evaluable, never a fabric
 test('pinned identity, source, sex, cohost, conditions and full-context substitutions fail closed',()=>{
  const mutations=[c=>{c.raw.starId='thien_tuong';},c=>{c.raw.palace='than';},c=>{c.raw.condition.items.pop();},c=>{c.raw.sourceScopeEvidence.scopedOperandBindings[0].starId='thien_tuong';},c=>{c.raw.valence='FAVOURABLE';},c=>{c.raw.clause+='changed';},c=>{c.sourceText+='changed';}];
  for(const i of [0,1])for(const change of mutations){const c=structuredClone(input(i));change(c);assert.equal(compileP2Placement(c).valid,false);}
- for(const [i,change]of [[0,c=>{c.raw.condition.items[1].starId='long_tri';}],[1,c=>{c.raw.condition.items[1].sex='male';}]]){const c=structuredClone(input(i));change(c);assert.equal(compileP2Placement(c).valid,false);}
+ for(const [i,change]of [[0,c=>{c.raw.starId='luu_thai_tue';}],[0,c=>{c.raw.condition.items[1].starId='long_tri';}],[1,c=>{c.raw.condition.items[1].sex='male';}]]){const c=structuredClone(input(i));change(c);assert.equal(compileP2Placement(c).valid,false);}
  const pins=JSON.parse(read('backend/src/knowledge/semantics/interpretationV3/supporting-tue-cai-tuong-context-registry-pins.v1.json'));
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'b3-tue-tuong-'));
  try{
