@@ -1,0 +1,140 @@
+{
+  "schema": "b3.supporting-p2-source-units/1",
+  "scope": "PRIVATE_COMPILED_WITHHELD",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "source": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+    "fileLfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+    "witnessFamily": "VN_TAN_BIEN_SINGLE_DIGITAL_WITNESS",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "pdfSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pdfPage1Based": 47,
+    "section": "3.58",
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf"
+  },
+  "units": [
+    {
+      "unitId": "P2:thai_tue:menh:1",
+      "source": "SUPPORTING_T1_AUTHORED",
+      "coverage": "PRIVATE_SOURCE_BOUND",
+      "starId": "thai_tue",
+      "palace": "menh",
+      "supporting": true,
+      "kind": "SOURCE_STATED_SAME_PALACE_COHOST",
+      "locator": {
+        "source": "T1",
+        "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+        "line": 14,
+        "endLine": 14,
+        "lfSpanSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5"
+      },
+      "clause": "- Cung Mệnh có Tuế, Cái tọa thủ đồng cung: ăn nói kiêu kỳ. ",
+      "gloss": "The Thái Tuế section describes haughty speech when Tuế and Cái occupy Mệnh together. Own Thái Tuế heading and complete same-edition Hoa Cái section bind these two source-scoped operands.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "CHARACTER"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thai_tue"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_cai"
+          }
+        ]
+      },
+      "exclusion": null,
+      "conventions": [],
+      "alternatives": [],
+      "notComputable": [],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "condition",
+          "path": "$.items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        }
+      ],
+      "notes": "Exact independent §3.58 last bullet: named Thái Tuế host plus Hoa Cái cohost in the same functional Mệnh. Complete §3.44 binds scoped Cái only; no global alias or Tứ Linh formation. Other good/bright/sát-star bullets are context, not unstated conditions or exclusions. This is source-bound private preparation, not editorial approval, source authentication or publication.",
+      "encodeStatus": "READY",
+      "blockers": [],
+      "sourceScopeEvidence": {
+        "completeContext": [
+          {
+            "source": "T1-THAI-TUE",
+            "startLine": 1,
+            "endLine": 14,
+            "spanLfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa"
+          },
+          {
+            "source": "T1-HOA-CAI",
+            "startLine": 1,
+            "endLine": 7,
+            "spanLfSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a"
+          }
+        ],
+        "sourceDescriptor": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+        "scopedOperandBindings": [
+          {
+            "token": "Tuế",
+            "starId": "thai_tue",
+            "basis": "Own §3.58 heading Thái Tuế; scoped anaphor, not all bare Tuế tokens or annual Lưu Thái Tuế."
+          },
+          {
+            "token": "Cái",
+            "starId": "hoa_cai",
+            "basis": "Complete §3.44 heading Hoa Cái and its repeated bare Cái wording in this same edition; scoped reading only, not global alias."
+          }
+        ],
+        "placementEvidence": {
+          "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+          "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+          "rows": {
+            "thai_tue": "/rows/9",
+            "tuong_quan": "/rows/25",
+            "hoa_cai": "/rows/47"
+          },
+          "scope": "FINITE_ARCHIVED_SOURCE_COMPARISONS_NOT_GLOBAL_NATAL_VERIFICATION"
+        },
+        "canonicalSourceFiles": {
+          "T1-THAI-TUE": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+          "T1-HOA-CAI": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt",
+          "T1-TUONG-QUAN": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt"
+        },
+        "nativeSexContract": null,
+        "knownNonClaims": [
+          "Other §3.58 good/bright-star and malefic-set conditions belong to separate bullets, not this same-palace clause.",
+          "No Tứ Linh formation or shared §3.44 benefit/adverse clause is activated.",
+          "No brightness, gender or exclusion not stated in the exact clause is added."
+        ]
+      }
+    }
+  ],
+  "sourceScopePacket": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json"
+}
