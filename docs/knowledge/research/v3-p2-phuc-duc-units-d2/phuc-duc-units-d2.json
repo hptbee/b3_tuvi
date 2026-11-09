@@ -2308,7 +2308,7 @@
               "kiep_sat"
             ],
             "female": true,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "EXCLUDED",
           "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED.",
@@ -2551,7 +2551,7 @@
               "luu_ha"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "APPLIES_UNDER_CONVENTION",
           "why": "A tail operand sits only in the opposite palace: the host gate does not fire, and HOST_PLUS_OPPOSITE is decisive. On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES_UNDER_CONVENTION (never served).",
@@ -2606,7 +2606,7 @@
               "dia_vong"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "The host shares Phúc Đức with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply.",
@@ -2666,7 +2666,7 @@
               "dia_kiep"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "The host star is not in Phúc Đức: the unit does not apply.",
@@ -5481,7 +5481,7 @@
               "dia_vong"
             ],
             "female": true,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "UNRESOLVED",
           "why": "P2-JI member only elsewhere in 三方四正 (會 zone not ruled by KIAN): UNRESOLVED, withheld.",
@@ -5590,7 +5590,7 @@
               "luu_ha"
             ],
             "female": true,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "No P2-JI member or wider-arm star in Phúc Đức or its 三方四正: DOES_NOT_APPLY.",
@@ -5712,7 +5712,7 @@
               "kiep_sat"
             ],
             "female": true,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "EXCLUDED",
           "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED.",
@@ -5826,7 +5826,7 @@
               "dia_kiep"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "The host star is not in Phúc Đức: the unit does not apply.",
@@ -8149,7 +8149,7 @@
               "dia_khong"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "EXCLUDED",
           "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED.",
@@ -8201,7 +8201,7 @@
               "thien_hu"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "EXCLUDED",
           "why": "P2-HAO operand firing: Đại Hao (大耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED (matched member 大耗; HAO-B would also exclude).",
@@ -8253,7 +8253,7 @@
               "thien_hu"
             ],
             "female": true,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "EXCLUDED",
           "why": "P2-HAO operand firing: Tiểu Hao (小耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED under HAO-A (matched member 小耗); HAO-B (大耗 only) would not exclude: disclosed.",
@@ -8431,7 +8431,7 @@
               "dia_vong"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "The host shares Phúc Đức with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply.",
@@ -8491,7 +8491,7 @@
               "dia_kiep"
             ],
             "female": false,
-            "stemNotCanh": false
+            "stemNotCanh": true
           },
           "expected": "DOES_NOT_APPLY",
           "why": "The host star is not in Phúc Đức: the unit does not apply.",
