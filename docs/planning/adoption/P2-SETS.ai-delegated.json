@@ -1,0 +1,81 @@
+{
+  "id": "P2-SETS.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json",
+    "specSha256": "864c38c6d4b2b9bff21b3682451632d086f5dcdd92bf01d14a47717ee680de95",
+    "decisionId": "P2-DFR-SETS/1",
+    "reviewedContract": "backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-P2SETS/1#P2-HAO",
+      "MDC-P2SETS/1#P2-J2-604",
+      "MDC-P2SETS/1#P2-JI",
+      "MDC-P2SETS/1#P2-KIAN",
+      "MDC-P2SETS/1#P2-KONG",
+      "MDC-P2SETS/1#P2-RECIPROCAL",
+      "MDC-P2SETS/1#P2-SHA",
+      "MDC-P2SETS/1#P2-SISHA",
+      "MDC-P2SETS/1#P2-XIANGSHENG-ZHI"
+    ],
+    "leftUnresolved": [
+      "GUI (貴): not adopted (GUI-B, deferred)",
+      "JI wider arm: 祿存 and main stars named in a 諸吉星 list",
+      "SISHA / SHA: members reaching the palace only from the opposite palace or 三方",
+      "SHA: 七殺, 地空, 地劫, 劫殺 arm; J2:601 殺 item; 兇殺, 惡殺, 諸殺, 耗殺",
+      "XIANGSHENG-ZHI: 相生 at every branch except 寅; two-element stars; 無製",
+      "KONG: J2:349 落空亡, J2:671 劫殺空亡, J2:714 陷空; 截路空亡 and 旬空 (refused markers)",
+      "KIAN: an adverse listed star only in the opposite palace or 三方 (disclosed or UNRESOLVED, never dropped)",
+      "J2-604: 刑殺 membership, 無製化相生, day/night birth boundary, 照 zone and the antecedent of 此星",
+      "RECIPROCAL: the scope of 加四殺空劫亦克早 at J2:833 and every conditional 加殺 clause",
+      "Tứ Hóa operands (MDC-D3/1#L-10) and brightness (MDC-D1-D6/1#D1) are outside this contract"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a713b8118dbac3a7e",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-decisions-2-records/P2-SETS.primary-analysis.md",
+      "sha256": "039f5c6f34215b61dab0737425064aba75406e8aa6a6bd97bd4fa9a970e41d05"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a6f00f653615e93df",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-decisions-2-records/P2-SETS.adversarial-review.md",
+      "sha256": "003430d2548193260ee7846cffb63fcb151afc83371225c34264483b06ecf09f"
+    }
+  },
+  "leadSelection": {
+    "by": "Lead (campaign coordinator; a Claude agent, not a human reviewer), selected the nine recommendations on 2026-11-09",
+    "option": "S1-S9 as written in RECOMMENDED_DECISIONS.md (JI-B′, SISHA-A, SHA-A narrowed, SZ-A′+SZ-C′, HAO-A, KONG-A narrowed, KIAN-A modified, H5-A modified, RC-B)",
+    "rationale": "Primary analysis a713b8118dbac3a7e: ADOPT or ADOPT_WITH_NOTES on all nine. Independent adversarial review a6f00f653615e93df: UPHOLD_WITH_CONDITIONS on all nine; its conditions bind unit encoding (no double counting where bare 殺 and an explicit list co-occur; J2:601 對宮 applied as a named zone in Tử Tức; 少子 and 必然絕祀 shown verbatim, attributed, never as certain predictions; S2 presence rule shared with S7). Nine earlier per-packet adversarial reviews are listed in RECOMMENDED_DECISIONS.md."
+  },
+  "profileApproval": null,
+  "reviewedCommit": "b0ea5ea40aa960af77582274640663f75e002fd4",
+  "recordedAt": "2026-11-09T00:00:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}

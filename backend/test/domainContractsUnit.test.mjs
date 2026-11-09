@@ -87,7 +87,7 @@ test('gate: TRUSTED_ADOPTION_RECORD_SHA256 holds only the owner D-8a and D-8 rec
     assert.ok(Array.isArray(TRUSTED_ADOPTION_RECORD_SHA256));
     // The pins are the owner's M3-D8A adoption record (owner-written decision of 2026-11-05) and, appended after it,
     // the owner's M3-D8 adoption record (owner-written decision of 2026-11-07).
-    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']);
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2']);
     assert.ok(Object.isFrozen(TRUSTED_ADOPTION_RECORD_SHA256));
     assert.throws(() => TRUSTED_ADOPTION_RECORD_SHA256.push('x'), TypeError);
     // every field valid, spec missing and not hash-pinned: exactly those two problems

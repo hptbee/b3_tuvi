@@ -62,7 +62,9 @@ test('this branch: the real records at the pinned accepted base keep D8-REG and 
     assert.equal(loaded.report.contracts['MDC-D8/1'].adopted, true);
     assert.equal(loaded.report.contracts['MDC-D8A/1'].adopted, true);
     assert.equal(loaded.report.contracts[P2.id].adopted, false);
-    assert.deepEqual(loaded.report.contracts[P2.id].problems.map((p) => p.code), ['ADOPTION_RECORD_ABSENT']);
+    // The P2-SETS AI_DELEGATED record and its pin exist on this branch but not on the accepted base: closed, never active.
+    const codes = loaded.report.contracts[P2.id].problems.map((p) => p.code);
+    assert.ok(codes.includes('ADOPTION_NOT_ON_TRUSTED_BASE') && codes.includes('ADOPTION_PIN_NOT_ON_TRUSTED_BASE'), codes.join(','));
     for (const k of P2_REACHABLE_DECISION_KEYS) assert.equal(active.has(k), false, k);
 });
 

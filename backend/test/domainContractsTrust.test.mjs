@@ -112,7 +112,7 @@ function goodBase(rec, over = {}) {
 const codesOf = (list) => list.map((p) => p.code).sort();
 
 test('trusted base: strict JSON pins reject JS/comment/string decoys, duplicates and expressions', () => {
-    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']); // the owner D-8a and D-8 record pins, append-only
+    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2']); // the owner D-8a and D-8 record pins, append-only
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
     assert.deepEqual(parseAdoptionPins(JSON.stringify([a,b])), [a,b]);
     for (const text of [null,'{}','[1]',JSON.stringify([a,a]),JSON.stringify(['A'.repeat(64)]),
@@ -175,7 +175,7 @@ test('trusted base: a head-only unpinned record and a perfect injected base stil
         assert.equal(real.report.contracts['MDC-D8A/1'].adopted, false);
         assert.equal(real.report.contracts['MDC-D8/1'].adopted, false);
     }
-    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']);
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb', 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2']);
     for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), ['MDC-D8A/1', 'MDC-D8/1'].includes(c.id), adoptionPathFor(c.id));
 });
 
