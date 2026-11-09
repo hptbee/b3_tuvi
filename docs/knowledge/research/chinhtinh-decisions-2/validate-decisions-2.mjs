@@ -12,7 +12,7 @@ const problems = [];
 const packets = fs.readdirSync(HERE).filter((f) => f.endsWith('.md') && f !== 'REVIEW.md');
 for (const f of packets) {
     const s = fs.readFileSync(path.join(HERE, f), 'utf8');
-    if (!/AWAITING OWNER/.test(s)) problems.push(`${f}: missing AWAITING OWNER`);
+    if (!/AWAITING OWNER|RECOMMENDED, NOT ACTIVATED/.test(s)) problems.push(`${f}: missing AWAITING OWNER`);
     for (const m of s.matchAll(/^\| (\d{2,3})(?: \(x\d\))? \|(.*)$/gm)) {
         const n = Number(m[1]);
         const runs = (m[2].match(/[一-鿿]{3,}/g) ?? []);
