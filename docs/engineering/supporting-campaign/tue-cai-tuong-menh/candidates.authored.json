@@ -1,0 +1,239 @@
+{
+  "schema": "b3.supporting-tue-cai-tuong-private-proposals/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_RUNTIME",
+  "baseline": "21e8d611",
+  "records": [
+    {
+      "proposalId": "SUP-CONTEXT:thai_tue:menh:T1-3.58-14",
+      "starId": "thai_tue",
+      "palaceId": "menh",
+      "cohostStarIds": [
+        "hoa_cai"
+      ],
+      "sourceClause": "- Cung Mệnh có Tuế, Cái tọa thủ đồng cung: ăn nói kiêu kỳ. ",
+      "sourceEvidence": {
+        "source": "T1-THAI-TUE",
+        "startLine": 14,
+        "endLine": 14,
+        "spanLfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-THAI-TUE",
+          "startLine": 1,
+          "endLine": 14,
+          "spanLfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa"
+        },
+        {
+          "source": "T1-HOA-CAI",
+          "startLine": 1,
+          "endLine": 7,
+          "spanLfSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "thai_tue"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "hoa_cai"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-THAI-TUE",
+              "startLine": 14,
+              "endLine": 14,
+              "spanLfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-THAI-TUE",
+              "startLine": 14,
+              "endLine": 14,
+              "spanLfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-THAI-TUE",
+              "startLine": 14,
+              "endLine": 14,
+              "spanLfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated for this exact independent bullet. Other section clauses are retained context, not silently imported as exclusions.",
+      "valenceProposal": {
+        "value": "UNFAVOURABLE",
+        "status": "EDITORIAL_REVIEW_REQUIRED",
+        "rationale": "Adverse speech/relationship descriptions are preserved verbatim; no whole-chart polarity score is inferred."
+      },
+      "editorial": {
+        "titleVi": "Thái Tuế và Hoa Cái đồng cung tại Mệnh",
+        "interpretationVi": "Theo mục Thái Tuế của Tân Biên, khi Thái Tuế và Hoa Cái cùng tọa thủ cung Mệnh, nguồn luận là ăn nói kiêu kỳ.",
+        "sourceDisclosureVi": "Diễn giải riêng theo mục 3.58 của Tử Vi đẩu số tân biên; tên viết tắt Cái được đối chiếu trong cùng bản với mục Hoa Cái 3.44. Bản làm việc chưa được xác thực với bản in gốc.",
+        "limitationsVi": "Giữ đúng trường hợp hai sao cùng tọa thủ Mệnh; không chuyển sang Thân, tam phương, các cung khác hay thời vận."
+      },
+      "editorialDigest": "14c8e62761dd955228146ca30ec12412080b3b1b31b29a9eae09ec94426d28db",
+      "sourceSpecificMappings": [
+        {
+          "token": "Tuế",
+          "starId": "thai_tue",
+          "basis": "Own §3.58 heading Thái Tuế; scoped anaphor, not all bare Tuế tokens or annual Lưu Thái Tuế."
+        },
+        {
+          "token": "Cái",
+          "starId": "hoa_cai",
+          "basis": "Complete §3.44 heading Hoa Cái and its repeated bare Cái wording in this same edition; scoped reading only, not global alias."
+        }
+      ],
+      "knownNonClaims": [
+        "Other §3.58 good/bright-star and malefic-set conditions belong to separate bullets, not this same-palace clause.",
+        "No Tứ Linh formation or shared §3.44 benefit/adverse clause is activated.",
+        "No brightness, gender or exclusion not stated in the exact clause is added."
+      ],
+      "dependencies": [
+        "BOUNDED_SOURCE_UNIT_AND_CANONICAL_REGISTRATION",
+        "GENUINE_ELIGIBLE_EXACT_DIGEST_EDITORIAL_REVIEW"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "proposalId": "SUP-CONTEXT:tuong_quan:menh:T1-3.67-9",
+      "starId": "tuong_quan",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "sourceClause": "- Đàn bà mà cung Mệnh có tướng tọa thủ: hay ghen tuông, hay lấn át chồng. ",
+      "sourceEvidence": {
+        "source": "T1-TUONG-QUAN",
+        "startLine": 9,
+        "endLine": 9,
+        "spanLfSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-TUONG-QUAN",
+          "startLine": 1,
+          "endLine": 9,
+          "spanLfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "tuong_quan"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-TUONG-QUAN",
+              "startLine": 9,
+              "endLine": 9,
+              "spanLfSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-TUONG-QUAN",
+              "startLine": 9,
+              "endLine": 9,
+              "spanLfSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-TUONG-QUAN",
+              "startLine": 9,
+              "endLine": 9,
+              "spanLfSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated for this exact independent bullet. Other section clauses are retained context, not silently imported as exclusions.",
+      "valenceProposal": {
+        "value": "UNFAVOURABLE",
+        "status": "EDITORIAL_REVIEW_REQUIRED",
+        "rationale": "Adverse speech/relationship descriptions are preserved verbatim; no whole-chart polarity score is inferred."
+      },
+      "editorial": {
+        "titleVi": "Tướng Quân tại Mệnh của đàn bà",
+        "interpretationVi": "Theo mục Tướng Quân của Tân Biên, đàn bà có Tướng Quân tọa thủ cung Mệnh được nguồn mô tả là hay ghen tuông, hay lấn át chồng.",
+        "sourceDisclosureVi": "Diễn giải riêng theo câu cuối mục 3.67 của Tử Vi đẩu số tân biên; giữ điều kiện đàn bà có sao tọa thủ tại Mệnh. Bản làm việc chưa được xác thực với bản in gốc.",
+        "limitationsVi": "Chỉ trường hợp đàn bà được câu nguồn nêu rõ; không mở rộng cho nam, Thân hoặc cung khác, không chuyển thành lời luận chung cho mọi Tướng Quân."
+      },
+      "editorialDigest": "a1c1c5f34942985190da6d18340db670ab56170700c2df98b7123119cf1ac08a",
+      "sourceSpecificMappings": [
+        {
+          "token": "tướng",
+          "starId": "tuong_quan",
+          "basis": "Local §3.67 Tướng Quân heading and final bullet. Not global Tướng, not major Thiên Tướng, and not a new Han alias."
+        }
+      ],
+      "knownNonClaims": [
+        "The separately malformed general Tướng Quân record is not repaired, approved or reused as publication authority.",
+        "Earlier military, literal 'Gặp Thiên, Tướng' and Tuần/Triệt bullets are retained context, not exceptions to the final female clause. Their unresolved shorthand/combination readings are not adopted.",
+        "The source native-sex literal is not an adoption of unrelated D-5 sex-contrast/default-reading options."
+      ],
+      "dependencies": [
+        "BOUNDED_SOURCE_UNIT_AND_CANONICAL_REGISTRATION",
+        "GENUINE_ELIGIBLE_EXACT_DIGEST_EDITORIAL_REVIEW"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0,
+  "limitations": [
+    "No interpretation evaluator is invoked by this source packet.",
+    "Both original adverse descriptions remain; no overall cát/hung judgment or strength ranking.",
+    "Source consistency is not historical authentication, rights clearance or eligible editorial review."
+  ]
+}
