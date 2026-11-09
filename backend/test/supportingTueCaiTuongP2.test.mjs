@@ -55,10 +55,12 @@ test('missing sex/chart/calendar are unresolved or non-evaluable, never a fabric
  const fixture=controls.find(c=>c.id==='tuong-female-host-positive'),cast=castLocalChart(fixture.input),prepared=prepare(cast.normalizedChart,fixture.input);
  const noCalendar=evaluateP2CrossWaveCells([loaded.registry],prepared.handle,cells);assert(noCalendar.cells.every(c=>c.units.every(u=>u.applicability.result==='NOT_EVALUABLE')));
  // SYNTHETIC unavailable natal operand. Such an incomplete birth input is not claimed reachable through casting.
- const missing=structuredClone(cast.normalizedChart);missing.input.gender=null;
+ const missing=structuredClone(cast.normalizedChart);missing.input.gender=null;missing.amDuong=null;
  const handle=prepare(missing,fixture.input);assert.equal(handle.valid,true);
  assert.equal(evaluateV3Condition({op:'native_sex',sex:'female'},handle.handle).status,'UNRESOLVED');
- const batch=evaluateV3Batch(loaded.handles,handle.handle);assert(batch.results.every(r=>r.result==='NOT_EVALUABLE'));
+ const batch=evaluateV3Batch(loaded.handles,handle.handle);assert.equal(batch.results.find(r=>r.unitId===ids[1]).result,'UNRESOLVED');
+ const noDate=structuredClone(cast.normalizedChart);noDate.input.day=null;const noDateHandle=prepare(noDate,fixture.input);assert.equal(noDateHandle.valid,true);assert(evaluateV3Batch(loaded.handles,noDateHandle.handle).results.every(r=>r.result==='NOT_EVALUABLE'));
+ const inconsistent=structuredClone(cast.normalizedChart);inconsistent.input.gender=1;const conflicting=prepare(inconsistent,fixture.input);assert.equal(conflicting.valid,true);assert.equal(evaluateV3Condition({op:'native_sex',sex:'female'},conflicting.handle).status,'UNRESOLVED');
  assert.equal(evaluateV3Condition(input(1).raw.condition,null).status,'UNRESOLVED');
 });
 
