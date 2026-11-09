@@ -602,3 +602,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - luuHaPublishedIdentity.test.mjs: actual server ENGINE_CAST sidecar reaches published prepared chart references; unidentified external contexts never inherit the default, unrelated units remain compatible. No editorial authorization.
 
 - supportingTueCaiTuongV3Registration.test.mjs: exact source/context/digest binding and immutable62-record baseline; real ENGINE_CAST positive/negative/female/uncertain controls, actual canonical WITHHELD privacy and in-memory synthetic future-publication HTTP checks, never genuine review or approval.
+
+- supportingLuuHaPhaToaiP2.test.mjs: exact source/context/profile dependencies and actual ENGINE_CAST sex/cohost/calendar controls across T1/legacy tables; synthetic missing-profile/sex mutations remain distinct from natal evidence. All earlier private/canonical identities unchanged; no editorial approval or formation adoption.
+
+- v3PublishedSupportingClosure.test.mjs: full-private versus bounded published source preparation/applicability across four fixed supporting families, exact eight-unit scope, Rule E closure mutations, 47 pinned source checks and nonregular paths. ENGINE_CAST/profile controls are not source authentication, natal or editorial approval.
