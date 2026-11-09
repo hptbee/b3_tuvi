@@ -34,7 +34,7 @@ test('structured source clauses locate a bounded source scope without executable
     assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].runtimeAuthorization,cell(star,palace).canonicalUnitIds.length?'NOT_EVALUATED_BY_INVENTORY':'NO_REGISTERED_SUPPORTING_UNIT');
   }
   assert.equal(result.totals.contextualSourceLocatedCells, 11);
-  assert.equal(result.totals.contextualAuthoredPrivateProposals,4);
+  assert.equal(result.totals.contextualAuthoredPrivateProposals,6);
   for(const star of ['thien_khoc','thien_hu']){
     assert.equal(cell(star,'tat_ach').sourceStatus,'LOCATED');
     assert.equal(cell(star,'tat_ach').executionStatus,'UNREGISTERED');
@@ -116,20 +116,38 @@ test('bounded heading discoveries preserve groups, precise clauses and unassesse
 
 test('private Thien Khong cohost proposals enrich one existing cell without promoting cohosts or profile readiness',()=>{
  const r=buildSupportingCampaign(input),claims=r.contextualClaims.filter(c=>c.id.startsWith('SUP-CONTEXT:thien_khong:'));
- assert.equal(claims.length,2);assert.equal(r.totals.contextualSourceLocatedCells,11);assert.equal(r.totals.contextualAuthoredPrivateProposals,4);
+ assert.equal(claims.length,2);assert.equal(r.totals.contextualSourceLocatedCells,11);assert.equal(r.totals.contextualAuthoredPrivateProposals,6);
  for(const c of claims){assert.deepEqual(c.starIds,['thien_khong']);assert.deepEqual(c.palaceIds,['menh']);assert.equal(c.scope,'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED');assert.equal(c.evidence.length,3);}
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,2);
+ assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,3);
 });
 
 
 test('private typed-source compilation remains separate from canonical registration and public release',()=>{
- const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,3);
+ const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,5);
  const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
- assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,[]);assert.deepEqual(tk.releasedUnitIds,[]);
- assert.equal(r.totals.contextualCanonicalUnits,2);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,[]);
+ assert.equal(r.totals.contextualCanonicalUnits,3);assert.equal(r.totals.contextualReleasedUnits,0);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
+});
+
+
+test('Tue Cai and female Tuong source successors keep original proposal scope, typed readiness and host identities separate',()=>{
+ const r=buildSupportingCampaign(input),cell=star=>r.cells.find(c=>c.starId===star&&c.palaceId==='menh');
+ const claims=r.contextualClaims.filter(c=>['SUP-CONTEXT:thai_tue:menh:T1-3.58-14','SUP-CONTEXT:tuong_quan:menh:T1-3.67-9'].includes(c.id));
+ assert.equal(claims.length,2);assert.equal(r.totals.contextualAuthoredPrivateProposals,6);
+ assert.equal(r.totals.contextualCompiledSourceUnits,5);assert.equal(r.totals.contextualSourceLocatedCells,11);
+ for(const star of ['thai_tue','tuong_quan']){
+  const claim=claims.find(c=>c.starIds.includes(star));
+  assert.deepEqual(claim.starIds,[star]);assert.deepEqual(claim.palaceIds,['menh']);
+  assert.equal(claim.scope,'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED');assert.equal(claim.operandBinding,'SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED');
+  assert.ok(claim.evidence.length>=2);assert.deepEqual(cell(star).privateCompiledUnitIds,[`P2:${star}:menh:1`]);
+  assert.deepEqual(cell(star).canonicalUnitIds,[]);assert.deepEqual(cell(star).releasedUnitIds,[]);
+ }
+ assert.deepEqual(claims.find(c=>c.starIds[0]==='thai_tue').cohostStarIds,['hoa_cai']);
+ assert.deepEqual(claims.find(c=>c.starIds[0]==='tuong_quan').cohostStarIds,[]);
+ assert.deepEqual(cell('hoa_cai').sourceClaimIds,[],'Hoa Cai context/cohost does not become a host-cell claim');
 });
