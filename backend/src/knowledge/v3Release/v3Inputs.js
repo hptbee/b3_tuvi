@@ -4,6 +4,8 @@ import {sha256Hex,canonicalJson} from '../stars/starContent.js';
 import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';
 import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';
 import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
+// Pure, frozen decision registry data only (no authority, no fs): which decision keys a palace unit may name and where their records live.
+import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,THIEN_DI_BATCH2_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,NO_BOC_BATCH2_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,PHU_MAU_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH3_UNIT_IDS,PHU_THE_BATCH2_UNIT_IDS,QUAN_LOC_BATCH3_UNIT_IDS,HUYNH_DE_BATCH1_UNIT_IDS,HUYNH_DE_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,TAT_ACH_BATCH1_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
@@ -590,6 +592,29 @@ export function deriveQuanLocBatch1Records(read){
  return records;
 }
 
+// Palace cohort /2: decision-record sources 'DECISION-RECORD:<adoptionName>' (one per contract, the owner adoption or the AI-delegated record).
+const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>{
+ const contract=CONTRACTS.find(x=>`DECISION-RECORD:${x.adoptionName}`===r.id);
+ const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id)]:[];
+ return [r.id,paths.includes(r.path)?r.path:null];
+}));
+/**
+ * servedUnder of a READY_PENDING_DECISION palace unit (cohort /2). The declaration names exactly the unit's pending keys and, per contract
+ * they belong to (CONTRACTS order), the full-file sha256 of that contract's cited decision record, which must be pinned in adoptionPins.json.
+ * It grants nothing by itself: the runtime still needs every key active from the accepted base and the unit lifted by exactly those keys.
+ */
+function palaceServedUnder(readRaw,candidate,pending,sources){
+ const d=candidate.servedUnder,fail=m=>{throw Error('P2_COHORT_'+m);};
+ if(!exact(d,['decisions','adoptionRecordSha256s'])||!Array.isArray(d.decisions)||!equal(d.decisions,[...pending].sort())||pending.some(k=>!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('SERVED_UNDER');
+ const contracts=CONTRACTS.filter(x=>pending.some(k=>DECISION_INFO[k]?.contractId===x.id));
+ const pins=(()=>{const t=lfRead(readRaw,ADOPTION_PINS);try{return t===null?null:parseStrictJson(t);}catch{return null;}})();
+ if(!Array.isArray(pins)||!Array.isArray(d.adoptionRecordSha256s)||d.adoptionRecordSha256s.length!==contracts.length)fail('SERVED_UNDER');
+ contracts.forEach((x,i)=>{
+  const sha=d.adoptionRecordSha256s[i],ref=sources.find(r=>r.id===`DECISION-RECORD:${x.adoptionName}`);
+  if(typeof sha!=='string'||!pins.includes(sha)||!ref||ref.hashMethod!=='FULL_FILE_BYTES'||ref.sha256!==sha)fail('SERVED_UNDER');
+ });
+ return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
+}
 export function derivePreparedPalaceCohort(readRaw,cohort){
  const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
 
@@ -604,7 +629,8 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  const source=parseStrictJson(read(V3_SOURCE_PATHS.sourceDescriptor)).sources.J2;
  if(source.path!==sourcePath)fail('SOURCE_SCOPE');
  const context={source,sourceText:read(source.path),p1Conventions:parseStrictJson(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),p2Conventions:parseStrictJson(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json'))};
- if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
+ const v2=c.schema==='b3.v3-wave-editorial-candidates/2';
+ if(!['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2'].includes(c.schema)||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
  if(c.unitsRef.sha256!==unitsPin.sha256||c.unitsRef.path!==unitsPin.path||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
  if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
  const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
@@ -613,7 +639,9 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
   'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
   ...(selected.relationSuccessors?{'QUAN-LOC-RELATIONS':selected.relationSuccessors.path}:{}),
-  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
+  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath])),
+  // Cohort /2 only: the decision record (owner adoption or AI-delegated) of each contract a READY_PENDING_DECISION unit waits on.
+  ...(v2?decisionRecordSources(c.sources):{})};
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
   if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
@@ -638,7 +666,11 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  }
  const records=c.candidates.map(candidate=>{
   const found=packet.units.filter(x=>x.unitId===candidate.unitId);if(found.length!==1)fail('SOURCE_IDENTITY');const u=found[0];
-  const compiled=compileP2Placement({...context,raw:u});if(!compiled.valid||u.encodeStatus!=='READY'||u.blockers.length)fail('NOT_PREPARED');
+  const compiled=compileP2Placement({...context,raw:u});
+  const pending=u.encodeStatus==='READY_PENDING_DECISION';
+  if(!compiled.valid||(pending?!(v2&&compiled.pendingDecisions?.length):(u.encodeStatus!=='READY'||u.blockers.length)))fail('NOT_PREPARED');
+  if(!pending&&Object.hasOwn(candidate,'servedUnder'))fail('SERVED_UNDER');
+  const servedUnder=pending?palaceServedUnder(readRaw,candidate,compiled.pendingDecisions,c.sources):null;
   const pair=u.condition?.items?.find(n=>n.op==='same_palace');
   // A solo-cohort unit names no co-host (cohostStarId null) and is anchored NAMED_IN_CONDITION with no cohost; pair units are unchanged.
   // A cohort names its solo units explicitly (soloIds); every other unit is an ordinary pair unit. A unit whose co-host presence
@@ -668,8 +700,12 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
    sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',lineage:{unit:semantic(u),sourceDescriptor:context.source,sourceRefs:refs,
     relations:effectiveRelations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes:cellDisputes.length?cellDisputes:signals}};
   const sentenceMap=candidate.sentenceMap;
-  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap});
+  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap,...(servedUnder?{servedUnder}:{})});
  });
+ // Exactly one DECISION-RECORD source per contract a pending unit waits on: no extra, none missing.
+ const usedContracts=new Set(records.flatMap(r=>(r.editorialDefinition?.servedUnder?.decisions??[]).map(k=>DECISION_INFO[k].contractId)));
+ const cited=c.sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>r.id).sort();
+ if(!equal(cited,CONTRACTS.filter(x=>usedContracts.has(x.id)).map(x=>`DECISION-RECORD:${x.adoptionName}`).sort()))fail('SOURCE_SCOPE');
  return {records,sourcePacketSha256:c.unitsRef.sha256,relationsSha256:relationRef.sha256};
 }
 
