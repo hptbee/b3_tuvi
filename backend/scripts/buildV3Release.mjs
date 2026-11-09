@@ -6,7 +6,7 @@ import {RELEASE_POLICY,publicProvenance,sha256Hex} from '../src/knowledge/stars/
 import {AI_REVIEWERS_PATH,aiLedgerPath,aiReviewsDir,aiReportPath,decisionProblem,isCommissionedRejectionAt} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {V3_LIBRARY_ID,V3_ARTIFACT_SCHEMA,V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {deriveV3Packet} from '../src/knowledge/v3Release/v3Inputs.js';
-import {revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
+import {revisionFileNumber,revisionFilesProblem} from '../src/knowledge/stars/recordRevisions.js';
 import {applyV3Revisions,RECORDED_V3_QA_FINDINGS} from '../src/knowledge/v3Release/v3Revisions.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
 import {REPO_ROOT,AI_LEDGER_POLICY,readReports,readRevisions,symlinkedUnder,serialize,syncAiLedger,aiLedgerDrift,reportsSha256,futureTimestamps,releaseWarnings} from './buildStarRelease.mjs';
@@ -34,9 +34,11 @@ export function readV3Inputs(library=V3_LIBRARY,root=REPO_ROOT,options={}){
   // A recorded pre-publication correction is valid only while the ledger holds no decision of any kind for its base
   // digest (a readable ledger is required; an unreadable one refuses the correction).
   const verifyCorrection=(digest,starId)=>{if(ledger.reason||!ledger.value)return false;const entry=ledger.value.get(starId);const basePath=aiReportPath(V3_LIBRARY_ID,starId,digest);return Boolean(entry)&&entry.aiVerification.every(d=>d?.reviewedDigest!==digest&&d?.reportPath!==basePath)&&!Object.hasOwn(reports,basePath);};
+  // Revision files apply in numeric REVISIONS-n order whatever order the caller listed them in (a record's revision n+1
+  // may sit in a later file than lexical order puts first, e.g. REVISIONS-15 after REVISIONS-7).
   // Committed QA finding reports (post-release corrections) are read only at their listed paths.
   const qaReports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,read(e.reportPath)]).filter(([,t])=>typeof t==='string'));
-  const applied=applyV3Revisions(packet,Object.values(revisions),{...reports,...qaReports},verify,verifyCorrection,
+  const applied=applyV3Revisions(packet,Object.keys(revisions).sort((a,b)=>revisionFileNumber(a)-revisionFileNumber(b)).map(k=>revisions[k]),{...reports,...qaReports},verify,verifyCorrection,
    (digest,starId)=>!ledger.reason&&Boolean(ledger.value?.get(starId)?.aiVerification.some(d=>d?.reviewedDigest===digest)));packet=applied.packet;superseded=applied.superseded;supersededByRecord=applied.supersededByRecord;postReleaseBases=applied.postReleaseBases;}catch(e){revisionProblem=e.message;packet=null;}
  return {packet:packet?JSON.stringify(packet):'{}',derivation,revisionProblem,superseded,supersededByRecord,postReleaseBases,revisions,reports,
   aiLedger:read(library.paths.aiLedger),aiReviewers:read(library.paths.aiReviewers),reviewers:read(library.paths.reviewers)};
