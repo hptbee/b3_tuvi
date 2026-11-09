@@ -2,6 +2,7 @@
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {qaFindingsFor} from './v3Revisions.js';
 import {sectionNoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
@@ -107,6 +108,7 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
 const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
 export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
+export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
  * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
@@ -117,8 +119,11 @@ function evaluate(args){
  const packet=v3Base.readPacket(args?.packet??null).value;
  // Rights status is internal and never served: a record whose served text names it is withheld, whatever its review says.
  const screened=out.records.map(r=>r.eligible&&rightsWordingIn(packet?.get(r.starId)?.publicContent)?{...r,eligible:false,reasons:[...r.reasons,RIGHTS_WORDING_SERVED]}:r);
- const byId=new Map(screened.map(r=>[r.starId,r]));
- const records=screened.map(r=>{
+ // Post-release QA hold (fail closed): a digest with a listed QA finding (RECORDED_V3_QA_FINDINGS) is withheld until a
+ // corrected successor digest replaces it. Subtractive only.
+ const held=screened.map(r=>r.eligible&&qaFindingsFor(r.starId,r.contentDigest).length?{...r,eligible:false,reasons:[...r.reasons,QA_FINDING_OPEN]}:r);
+ const byId=new Map(held.map(r=>[r.starId,r]));
+ const records=held.map(r=>{
   if(!r.eligible)return r;
   const peerUnit=requiredPairPeerOf(unitIdOf(r.starId));if(!peerUnit)return r;
   const peer=byId.get(tokenOf(peerUnit));

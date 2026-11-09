@@ -1,0 +1,5832 @@
+{
+  "schema": "b3.chinhtinh-decisions-2-occurrences/1",
+  "status": "RESEARCH_ONLY_AWAITING_OWNER",
+  "j2": {
+    "path": "juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "lines": 850
+  },
+  "note": "Tags are lexical heuristics to sort occurrences for the owner; they are not readings.",
+  "terms": {
+    "JI": {
+      "label": "吉 (吉星 / 加吉 / 會吉 / 化吉)",
+      "count": 286,
+      "byTag": {
+        "HUA_JI (化吉: Tứ Hóa / D-3)": 7,
+        "SET (吉 + star/meeting noun)": 122,
+        "OUTCOME_OR_OTHER (吉 as verdict, heuristic)": 125,
+        "SET (meeting/addition verb + 吉)": 32
+      },
+      "occurrences": [
+        {
+          "line": 65,
+          "section": "general",
+          "match": "吉",
+          "window": "諸星分屬南北鬥化吉兇並分屬五行",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 85,
+          "section": "general",
+          "match": "吉",
+          "window": "曜，魁鉞天馬亦是吉星俱不入正曜。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "吉",
+          "window": " 與羊陀火鈴沖合吉多亦發財，常庶人",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "吉",
+          "window": "多亦發財，常庶人吉。女命會吉清秀旺",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "吉",
+          "window": "常庶人吉。女命會吉清秀旺夫益子。",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 135,
+          "section": "menh",
+          "match": "吉",
+          "window": "紫微入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 139,
+          "section": "menh",
+          "match": "吉",
+          "window": "刑傷，若是空門為吉利。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 140,
+          "section": "menh",
+          "match": "吉",
+          "window": "紫微入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 141,
+          "section": "menh",
+          "match": "吉",
+          "window": "尊星同到宮，更得吉星同主照，金冠封",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 142,
+          "section": "menh",
+          "match": "吉",
+          "window": "女命守夫宮，三方吉拱便為榮，若逢殺",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 143,
+          "section": "menh",
+          "match": "吉",
+          "window": "紫微入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 144,
+          "section": "menh",
+          "match": "吉",
+          "window": "紫微垣內吉星臨，二限相逢福",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 147,
+          "section": "menh",
+          "match": "吉",
+          "window": "丁生人遇之入廟化吉，得左右昌曲魁鉞",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 154,
+          "section": "menh",
+          "match": "吉",
+          "window": "天機入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 157,
+          "section": "menh",
+          "match": "吉",
+          "window": "天機入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 158,
+          "section": "menh",
+          "match": "吉",
+          "window": "天機女命吉星扶，作事操持過",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 160,
+          "section": "menh",
+          "match": "吉",
+          "window": "天機入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "吉",
+          "window": "武皆宜之。 身逢吉聚貴人門下客，否",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "吉",
+          "window": "不一，出外離祖可吉。 與羊陀沖破又",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 170,
+          "section": "menh",
+          "match": "吉",
+          "window": "地與太陰同度，加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 171,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陽入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 173,
+          "section": "menh",
+          "match": "吉",
+          "window": "無化福難豐，更有吉星終不美，若逢殺",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 175,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陽入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 176,
+          "section": "menh",
+          "match": "吉",
+          "window": "殊常性格貞，更得吉星同主照，金冠封",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 179,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陽入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 183,
+          "section": "menh",
+          "match": "吉",
+          "window": "能。 會貪遇火化吉為上格，丙丁庚辛",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 190,
+          "section": "menh",
+          "match": "吉",
+          "window": "武曲入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 191,
+          "section": "menh",
+          "match": "吉",
+          "window": "武曲守命化為權，吉曜來臨福壽全，誌",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 192,
+          "section": "menh",
+          "match": "吉",
+          "window": "武曲之星守命宮，吉星守照始榮昌，若",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 193,
+          "section": "menh",
+          "match": "吉",
+          "window": "武曲入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 196,
+          "section": "menh",
+          "match": "吉",
+          "window": "武曲入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 198,
+          "section": "menh",
+          "match": "吉",
+          "window": "求謀事有成，更遇吉星同會合，文人名",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 201,
+          "section": "menh",
+          "match": "吉",
+          "window": "相目疾。 女命會吉星作命婦，旺夫益",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 208,
+          "section": "menh",
+          "match": "吉",
+          "window": "天同入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 210,
+          "section": "menh",
+          "match": "吉",
+          "window": "天同若與吉星逢，性格聰明百",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 212,
+          "section": "menh",
+          "match": "吉",
+          "window": "天同入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 215,
+          "section": "menh",
+          "match": "吉",
+          "window": "天同入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "吉",
+          "window": "居未申宮，化祿逢吉富貴必矣。若在諸",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "吉",
+          "window": "殘疾。 女命三合吉拱主封贈，雖惡殺",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "吉",
+          "window": "旺夫益子。僧道加吉拱，有師號，此星",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 221,
+          "section": "menh",
+          "match": "吉",
+          "window": "同度，乙辛癸生人吉。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 225,
+          "section": "menh",
+          "match": "吉",
+          "window": "，與七殺同度，加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 226,
+          "section": "menh",
+          "match": "吉",
+          "window": "廉貞入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 229,
+          "section": "menh",
+          "match": "吉",
+          "window": "廉貞落陷入閑宮，吉曜相逢也有兇，腰",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 230,
+          "section": "menh",
+          "match": "吉",
+          "window": "廉貞入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 231,
+          "section": "menh",
+          "match": "吉",
+          "window": "政清廉格局新，諸吉拱照無殺破，定教",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 233,
+          "section": "menh",
+          "match": "吉",
+          "window": "廉貞入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 234,
+          "section": "menh",
+          "match": "吉",
+          "window": "入限旺宮臨，喜逢吉曜福駢臻，財物自",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 243,
+          "section": "menh",
+          "match": "吉",
+          "window": "丑未宮入廟加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 244,
+          "section": "menh",
+          "match": "吉",
+          "window": "天府入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 247,
+          "section": "menh",
+          "match": "吉",
+          "window": "天府入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 250,
+          "section": "menh",
+          "match": "吉",
+          "window": "天府入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 254,
+          "section": "menh",
+          "match": "吉",
+          "window": "隨娘繼拜，陷地化吉科權祿，反以兇論",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 254,
+          "section": "menh",
+          "match": "吉",
+          "window": "兇論，出外離祖則吉。 更遇羊陀火鈴",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 254,
+          "section": "menh",
+          "match": "吉",
+          "window": "戊生人，化科權祿吉。 女命會太陽入",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 258,
+          "section": "menh",
+          "match": "吉",
+          "window": "丙丁生人財官格，吉星眾大貴。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 259,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陰入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 262,
+          "section": "menh",
+          "match": "吉",
+          "window": "機昌曲月逢，縱然吉拱不豐隆，男為仆",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 264,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陰入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 265,
+          "section": "menh",
+          "match": "吉",
+          "window": "同陽在命宮，三方吉拱必盈豐，不見兇",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 267,
+          "section": "menh",
+          "match": "吉",
+          "window": "太陰入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 279,
+          "section": "menh",
+          "match": "吉",
+          "window": "貪狼入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 283,
+          "section": "menh",
+          "match": "吉",
+          "window": "貪狼入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 284,
+          "section": "menh",
+          "match": "吉",
+          "window": "四墓宮中多吉利，更逢左右方為",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 286,
+          "section": "menh",
+          "match": "吉",
+          "window": "貪狼入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 289,
+          "section": "menh",
+          "match": "吉",
+          "window": "賭蕩風流去財寶，吉曜三方可免災。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 290,
+          "section": "menh",
+          "match": "吉",
+          "window": "六甲免災殃，若無吉曜來相會，須知一",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 300,
+          "section": "menh",
+          "match": "吉",
+          "window": "巨門入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 301,
+          "section": "menh",
+          "match": "吉",
+          "window": "遇以為榮，三合化吉科權祿，官高極品",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 304,
+          "section": "menh",
+          "match": "吉",
+          "window": "巨門入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 305,
+          "section": "menh",
+          "match": "吉",
+          "window": "巨門旺地多生吉，左右加臨壽更長",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 307,
+          "section": "menh",
+          "match": "吉",
+          "window": "巨門入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 308,
+          "section": "menh",
+          "match": "吉",
+          "window": "災並口舌，逢兇化吉得安寧。",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 313,
+          "section": "menh",
+          "match": "吉",
+          "window": "衣祿遂心，僧道屯吉。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 315,
+          "section": "menh",
+          "match": "吉",
+          "window": "宮陷地，乙辛生人吉。甲庚生人主困。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 317,
+          "section": "menh",
+          "match": "吉",
+          "window": "入廟未宮得地，加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 320,
+          "section": "menh",
+          "match": "吉",
+          "window": "天相入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 322,
+          "section": "menh",
+          "match": "吉",
+          "window": "天相吉星為命主，必定斯",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 324,
+          "section": "menh",
+          "match": "吉",
+          "window": "天相入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 327,
+          "section": "menh",
+          "match": "吉",
+          "window": "天相入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 339,
+          "section": "menh",
+          "match": "吉",
+          "window": "天梁入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 344,
+          "section": "menh",
+          "match": "吉",
+          "window": "天梁入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 345,
+          "section": "menh",
+          "match": "吉",
+          "window": "天梁化蔭吉星和，二限逢之福",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 345,
+          "section": "menh",
+          "match": "吉",
+          "window": "逢之福必多，若加吉曜逢廟地，貴極一",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 347,
+          "section": "menh",
+          "match": "吉",
+          "window": "延長，作事求謀更吉昌，若遇火鈴羊陀",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "吉",
+          "window": "辰宮安命六庚生人吉利，羊陀火鈴沖會",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 352,
+          "section": "menh",
+          "match": "吉",
+          "window": "辰戌宮入廟，加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 353,
+          "section": "menh",
+          "match": "吉",
+          "window": "，與廉貞同度，加吉星財官格。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 356,
+          "section": "menh",
+          "match": "吉",
+          "window": "七殺入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 360,
+          "section": "menh",
+          "match": "吉",
+          "window": "七殺入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 363,
+          "section": "menh",
+          "match": "吉",
+          "window": "七殺入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 375,
+          "section": "menh",
+          "match": "吉",
+          "window": "破軍入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 380,
+          "section": "menh",
+          "match": "吉",
+          "window": "破軍入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 383,
+          "section": "menh",
+          "match": "吉",
+          "window": "破軍入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 388,
+          "section": "menh",
+          "match": "吉",
+          "window": "女命入廟平常，加吉曜富貴，陷地遇羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 393,
+          "section": "menh",
+          "match": "吉",
+          "window": "文昌入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 396,
+          "section": "menh",
+          "match": "吉",
+          "window": "文昌入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 399,
+          "section": "menh",
+          "match": "吉",
+          "window": "文昌入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 403,
+          "section": "menh",
+          "match": "吉",
+          "window": "科甲星。與文昌逢吉主科第， 單居身",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 408,
+          "section": "menh",
+          "match": "吉",
+          "window": "文曲入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 411,
+          "section": "menh",
+          "match": "吉",
+          "window": "文曲入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 413,
+          "section": "menh",
+          "match": "吉",
+          "window": "文曲入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 417,
+          "section": "menh",
+          "match": "吉",
+          "window": "機下局。 女命會吉星旺夫益子，僧道",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 418,
+          "section": "menh",
+          "match": "吉",
+          "window": "左輔入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 420,
+          "section": "menh",
+          "match": "吉",
+          "window": "方照，縱有財官非吉兆，廉貞破巨更來",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 421,
+          "section": "menh",
+          "match": "吉",
+          "window": "左輔入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 424,
+          "section": "menh",
+          "match": "吉",
+          "window": "左輔入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 428,
+          "section": "menh",
+          "match": "吉",
+          "window": "殘帶疾。 女命會吉星旺夫益子，僧道",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 429,
+          "section": "menh",
+          "match": "吉",
+          "window": "右弼入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 430,
+          "section": "menh",
+          "match": "吉",
+          "window": "無火忌羊陀會，加吉財官冠世英。",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 432,
+          "section": "menh",
+          "match": "吉",
+          "window": "右弼入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 437,
+          "section": "menh",
+          "match": "吉",
+          "window": "祿存入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 440,
+          "section": "menh",
+          "match": "吉",
+          "window": "祿存入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 442,
+          "section": "menh",
+          "match": "吉",
+          "window": "火鈴必為災，若無吉曜來相湊，夫妻分",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 443,
+          "section": "menh",
+          "match": "吉",
+          "window": "祿存入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 444,
+          "section": "menh",
+          "match": "吉",
+          "window": "為良，作事求謀盡吉祥，仕吏逢之多轉",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "吉",
+          "window": "身命逢之，更得諸吉加臨，三合吉星守",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "吉",
+          "window": "得諸吉加臨，三合吉星守照，必少年登",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "吉",
+          "window": "儀可象。 女命逢吉多為宰相婦，逢兇",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 450,
+          "section": "menh",
+          "match": "吉",
+          "window": "魁鉞入命限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 456,
+          "section": "menh",
+          "match": "吉",
+          "window": "擎羊入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 460,
+          "section": "menh",
+          "match": "吉",
+          "window": "擎羊入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 462,
+          "section": "menh",
+          "match": "吉",
+          "window": "擎羊入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 467,
+          "section": "menh",
+          "match": "吉",
+          "window": "人又坐四墓宮，加吉星眾者為福，會日",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 467,
+          "section": "menh",
+          "match": "吉",
+          "window": "且傷殘帶疾。僧道吉利， 女命內狠外",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 470,
+          "section": "menh",
+          "match": "吉",
+          "window": "陀羅入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 473,
+          "section": "menh",
+          "match": "吉",
+          "window": "陀羅入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 474,
+          "section": "menh",
+          "match": "吉",
+          "window": "羅一曜女命逢，遇吉加臨淫蕩容，兇殺",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 475,
+          "section": "menh",
+          "match": "吉",
+          "window": "陀羅入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 476,
+          "section": "menh",
+          "match": "吉",
+          "window": "忍耐要謙和，若無吉曜同相會，須教一",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 480,
+          "section": "menh",
+          "match": "吉",
+          "window": "頓，巳酉丑人得地吉，亥卯未人利益，",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 480,
+          "section": "menh",
+          "match": "吉",
+          "window": "，亥卯未人利益，吉多發福。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 481,
+          "section": "menh",
+          "match": "吉",
+          "window": "火星入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 485,
+          "section": "menh",
+          "match": "吉",
+          "window": "親，傷夫克子，遇吉始能豐足。",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 486,
+          "section": "menh",
+          "match": "吉",
+          "window": "鈴星入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 487,
+          "section": "menh",
+          "match": "吉",
+          "window": "多，更加入廟逢諸吉，富貴聲揚處處歌",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 488,
+          "section": "menh",
+          "match": "吉",
+          "window": "二限必癲狂，若無吉曜來相照，未免招",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 489,
+          "section": "menh",
+          "match": "吉",
+          "window": "火鈴二星入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 492,
+          "section": "menh",
+          "match": "吉",
+          "window": "火鈴二星入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 495,
+          "section": "menh",
+          "match": "吉",
+          "window": "火鈴二星入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 496,
+          "section": "menh",
+          "match": "吉",
+          "window": "相會福還多，更加吉曜多權柄，富貴聲",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 499,
+          "section": "menh",
+          "match": "吉",
+          "window": "，為邪僻之事，有吉禍輕，三方四正加",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 501,
+          "section": "menh",
+          "match": "吉",
+          "window": "地劫入命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 503,
+          "section": "menh",
+          "match": "吉",
+          "window": "地劫入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "吉",
+          "window": "退祖榮昌，空多不吉，名曰斷橋， 有",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "吉",
+          "window": "，名曰斷橋， 有吉禍輕，四殺加少者",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "吉",
+          "window": "遇逢，有正曜星加吉者平安，經雲：項",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 508,
+          "section": "menh",
+          "match": "吉",
+          "window": "地空入命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 510,
+          "section": "menh",
+          "match": "吉",
+          "window": "地空入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 512,
+          "section": "menh",
+          "match": "吉",
+          "window": "地劫地空同入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 516,
+          "section": "menh",
+          "match": "吉",
+          "window": "天馬在夫妻宮，加吉會者富貴，加殺不",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 517,
+          "section": "menh",
+          "match": "吉",
+          "window": "天馬入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 521,
+          "section": "menh",
+          "match": "吉",
+          "window": "仕之喜，大限十年吉慶，惡曜來臨並羊",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 521,
+          "section": "menh",
+          "match": "吉",
+          "window": "亦不為害。 女人吉湊作命婦，內外威",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 524,
+          "section": "menh",
+          "match": "吉",
+          "window": "生旺，凡有施為盡吉祥。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 528,
+          "section": "menh",
+          "match": "吉",
+          "window": " 小限相逢無有不吉，大限十年必遂，",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 529,
+          "section": "menh",
+          "match": "吉",
+          "window": "化權入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 530,
+          "section": "menh",
+          "match": "吉",
+          "window": "權星最喜吉星扶，事業軒昂膽",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 531,
+          "section": "menh",
+          "match": "吉",
+          "window": "化權入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 532,
+          "section": "menh",
+          "match": "吉",
+          "window": "化權吉曜喜相逢，更吉加",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 532,
+          "section": "menh",
+          "match": "吉",
+          "window": "權吉曜喜相逢，更吉加臨衣祿豐，富貴",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 533,
+          "section": "menh",
+          "match": "吉",
+          "window": "化權入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 538,
+          "section": "menh",
+          "match": "吉",
+          "window": "化科入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 541,
+          "section": "menh",
+          "match": "吉",
+          "window": "化科入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 542,
+          "section": "menh",
+          "match": "吉",
+          "window": "兼全性格清，更遇吉星權祿湊，夫榮子",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 543,
+          "section": "menh",
+          "match": "吉",
+          "window": "化科入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 546,
+          "section": "menh",
+          "match": "吉",
+          "window": " 如遇紫府昌曲同吉利，權祿與忌同宮",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 546,
+          "section": "menh",
+          "match": "吉",
+          "window": "戌化忌，丁生人遇吉，巨門在辰化忌辛",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 547,
+          "section": "menh",
+          "match": "吉",
+          "window": "化忌入男命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 548,
+          "section": "menh",
+          "match": "吉",
+          "window": "兇星愈肆兇，若得吉星來助救，縱然富",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 548,
+          "section": "menh",
+          "match": "吉",
+          "window": "狼破軍居陷地，遇吉化忌終不利，男為",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 549,
+          "section": "menh",
+          "match": "吉",
+          "window": "化忌入女命吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 550,
+          "section": "menh",
+          "match": "吉",
+          "window": "衣食艱辛貧賤甚，吉星湊合減災危。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 551,
+          "section": "menh",
+          "match": "吉",
+          "window": "化忌入限吉兇訣",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 552,
+          "section": "menh",
+          "match": "吉",
+          "window": "退名不遂，更兼遇吉保安康。 二限宮",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 572,
+          "section": "huynh_de",
+          "match": "吉",
+          "window": "克害入廟一人，眾吉星加有二三人，陷",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 573,
+          "section": "huynh_de",
+          "match": "吉",
+          "window": "火星入廟逢有吉星有一二人，加廉",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 575,
+          "section": "huynh_de",
+          "match": "吉",
+          "window": "在兄弟宮過度，逢吉星兄弟一年和睦，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 577,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "鈴亦刑，貪狼同有吉星免刑。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 578,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "火鈴主生離，晚娶吉，天梁同宜年長，",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 579,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "太陽廟旺遲娶吉，早娶克，因妻得",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 581,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "年夫婦也相當，加吉星因妻得財，兇娶",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 593,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "文曲相生會太陰諸吉星諧老，同昌曲妻",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 596,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "羊陀入廟加吉星，遲娶免刑或久",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 597,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "火星鈴星入廟加吉無刑，陷地刑克。",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 598,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "宮必主得妻財，加吉星同主貴美夫婦。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 599,
+          "section": "phu_the",
+          "match": "吉",
+          "window": "鬥君過度在妻宮逢吉星妻妾美無災克，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 606,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "天府同加吉星四五人，加昌曲",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 611,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "在寅宮加吉星有三子，加羊陀",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 617,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "，天機同一人，有吉星同二人加空劫全",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 620,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "天同同加昌曲左右吉星有三人，天機同",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 621,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "人之分，紫微同再吉星有三人，見羊陀",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 623,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "一，見紫微天府諸吉星主貴子，見破殺",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 624,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "右弼三人加吉星有貴子，見羊陀",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 625,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "文昌三人，加吉星更多，有擎陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 627,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "出一螟蛉之子，加吉星有一人，加火星",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "羊陀陷宮孤單，加吉星廟旺有一人，如",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "有一人，如對宮有吉星多無殺沖，亦有",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 629,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "火星逢吉同不孤，陷宮加殺",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 630,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "鈴星獨守孤單，加吉星入廟可許庶出，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 630,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "可許庶出，看對宮吉多二三人。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 632,
+          "section": "tu_tuc",
+          "match": "吉",
+          "window": "在子女宮過度，逢吉子女昌盛，逢兇刑",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 635,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "富之官，七殺同加吉財帛橫發。",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 637,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "遂，太陰同加左右吉星發財不小，祿存",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 638,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "武曲豐足化吉有巨萬家資，無吉",
+          "tag": "HUA_JI (化吉: Tứ Hóa / D-3)"
+        },
+        {
+          "line": 638,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "吉有巨萬家資，無吉加鬧中進財，破軍",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 647,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "白手成家，九流人吉，加羊陀火鈴空劫",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 653,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "文昌富足倉箱，加吉星財氣旺，巨門同",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 654,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "文曲入廟富足，加吉星得貴人財，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 655,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "，諸宮富足，會諸吉星得貴人財，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 656,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "倉箱堆金積玉，加吉美不待勞而財自加",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 659,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "破，陷宮辛勤，加吉星財多遂誌。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 662,
+          "section": "tai_bach",
+          "match": "吉",
+          "window": "鬥君遇吉其月發財。遇兇惡",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 670,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "腰足之疾，入廟加吉和平，遇貪狼同，",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 673,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "若太陽同加吉美一生災少，羊陀",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 678,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "鈴空劫災多，同諸吉星一生無災。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 679,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "文曲災少加吉星一世無災，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 680,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "左輔獨守平和，加吉星災少，見羊陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 682,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "祿存少年多災，加吉星災少，見羊陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 684,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "頭面破相延壽，加吉星災少。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 686,
+          "section": "tat_ach",
+          "match": "吉",
+          "window": "鬥君遇吉身心安寧其年無災",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 689,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "非，巨門同動中則吉，天梁同出外稱意",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 689,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "稱意，太陰同忙中吉，加羊陀火鈴在外",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 690,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "，太陰同出外忙中吉，巨門勞心，加羊",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 693,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "財，天相同動中則吉，加羊陀並三方有",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 698,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "貴人提撕，紫微同吉利，武曲同在外發",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 700,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "少，武曲同動中則吉，廉貞同在外生財",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 703,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "文曲在外近貴，加吉星得財，加羊陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 707,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "在外衣祿遂心，加吉星鬧中發財，陷地",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 708,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "陀羅會吉星在外遇貴得財，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 709,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "獨守出外不安，加吉星鬧中進財，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 710,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "鈴星有吉星同在外吉，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 710,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "鈴星有吉星同在外吉，加羊火鈴空劫不",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 711,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "鬥君過度遇吉動中吉，遇兇殺動",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 711,
+          "section": "thien_di",
+          "match": "吉",
+          "window": "鬥君過度遇吉動中吉，遇兇殺動中有口",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 714,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "陰同欠力，巨門加吉星有奴婢，加擎陀",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 731,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "祿存奴仆多，加吉星衛主起家，見羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 733,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "欠力怨主，入廟加吉星有分。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 734,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "守怨主不得力，加吉星入廟可招一二。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 735,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "不得力，恨主，會吉星入廟，助主衛家",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 736,
+          "section": "no_boc",
+          "match": "吉",
+          "window": "鬥君過度逢吉星則奴仆歸順。逢",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 740,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "良，不見羊陀火鈴吉，太陰同貴顯，左",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 743,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "皆宜，無羊陀火鈴吉，巨門同先小後大",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 743,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "，太陽昌曲科權祿吉美天姿，同權貴太",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 745,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "天府入廟文武皆吉，無羊陀火鈴空耗",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 748,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "長，天機同在卯宮吉美，在酉宮雖美無",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 755,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "文昌入廟太陽同加吉科權祿，文武之材",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 757,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "旺，不利文人，會吉星身中清，文武皆",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 759,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "祿存會吉文武皆良，財官雙",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 760,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "入廟最利武職，同吉星權貴，陷地平常",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 761,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "陀羅獨守平常，加吉星亦虛名而已。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 762,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "成敗，會紫微貪狼吉，陷地不美。",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 763,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "鈴星獨守旺宮吉，陷地不美，加諸",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 763,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "，陷地不美，加諸吉星權貴。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 764,
+          "section": "quan_loc",
+          "match": "吉",
+          "window": "鬥君遇吉其年月財官旺，逢",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 768,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "旺未平，太陰同加吉星田多，巨門同在",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 780,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "文昌會諸吉田園廣置，加羊陀",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 781,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "有分，守祖業，加吉星自置，同羊陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 782,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "退祖，田地少，會吉星多。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 783,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "田園多旺自置，會吉星承祖業榮昌，加",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 785,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "退祖辛勤度日，加吉星先無後有，加空",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 786,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "獨守，退祖業，會吉星先無後有，加空",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 787,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "鈴星退祖，入廟加吉星自有置，見空劫",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 788,
+          "section": "dien_trach",
+          "match": "吉",
+          "window": "鬥君過度遇吉星其年田產倍進，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 790,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "天府天相同終身獲吉，破軍同勞心費力",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 793,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "女人會吉星，招賢明之夫，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 802,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "快樂，天機同忙中吉，太陽同福壽雙全",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        },
+        {
+          "line": 806,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "文昌加吉星入廟享福快樂，",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 807,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "左輔加吉星享福獨守，晚年",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 808,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "生平福祿全美，加吉星一生少憂，見羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 809,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "福厚安靜處世，加吉星有喜有福，見羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 811,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "陷宮勞心欠力，得吉星，同減憂獨守身",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 812,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "祿，陷地奔馳，加吉星晚年有福。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 813,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "欠安勞力辛勤，加吉星晚年遂誌。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 814,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "鈴星勞苦，加吉星平和，獨守辛勤",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 815,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "鬥君遇吉其年安靜，逢殺不",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 816,
+          "section": "phuc_duc",
+          "match": "吉",
+          "window": "歲君大小限過，逢吉則享福，逢兇則勞",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 834,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "同刑早，紫微同加吉星無刑，加羊陀火",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 836,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "文昌加吉星入廟無刑，加羊",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 839,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "右弼獨守無刑，加吉星得父母庇蔭，見",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 841,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "日月重重退祖，加吉星眾免刑。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 842,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "祖，二姓安居，加吉星入贅過房，或重",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 843,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "克，二姓延生，加吉星平和。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 845,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "魁鉞主父母榮貴同吉星雙全。",
+          "tag": "SET (吉 + star/meeting noun)"
+        },
+        {
+          "line": 846,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "鬥君過度逢吉父母吉利無災傷，",
+          "tag": "SET (meeting/addition verb + 吉)"
+        },
+        {
+          "line": 846,
+          "section": "phu_mau",
+          "match": "吉",
+          "window": "鬥君過度逢吉父母吉利無災傷，得安逸",
+          "tag": "OUTCOME_OR_OTHER (吉 as verdict, heuristic)"
+        }
+      ]
+    },
+    "GUI": {
+      "label": "貴 (遇貴 / 貴星 / 貴人)",
+      "count": 145,
+      "byTag": {
+        "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)": 121,
+        "SET (meeting verb + 貴)": 7,
+        "SET (貴星 / 貴人)": 17
+      },
+      "occurrences": [
+        {
+          "line": 68,
+          "section": "general",
+          "match": "貴",
+          "window": "祿存屬土北鬥司爵貴壽星",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 69,
+          "section": "general",
+          "match": "貴",
+          "window": "太陽屬火南北鬥化貴為官祿主",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "貴",
+          "window": "，食祿千鍾巨富大貴。 與祿存同奇特",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 128,
+          "section": "menh",
+          "match": "貴",
+          "window": "子宮喜丁己庚生人貴格，壬癸生人不耐",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 130,
+          "section": "menh",
+          "match": "貴",
+          "window": "度，乙辛甲庚生人貴不耐久。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 136,
+          "section": "menh",
+          "match": "貴",
+          "window": "逢相佐宮中會，富貴雙全播令名。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 138,
+          "section": "menh",
+          "match": "貴",
+          "window": "戌遇破軍，富而不貴有虛名，若逢貪狼",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 139,
+          "section": "menh",
+          "match": "貴",
+          "window": "會，七殺同宮多不貴，欺人孤獨更刑傷",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 147,
+          "section": "menh",
+          "match": "貴",
+          "window": "祿不小，文武皆大貴極品。 加巨門羊",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 147,
+          "section": "menh",
+          "match": "貴",
+          "window": "，孤窮，縱有財官貴顯亦不耐久，只宜",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 158,
+          "section": "menh",
+          "match": "貴",
+          "window": "逢守照，榮膺誥命貴無倫。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 161,
+          "section": "menh",
+          "match": "貴",
+          "window": "為，出入經營多遇貴，發財發福少人知",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "貴",
+          "window": "太陽火，南北鬥化貴，為官祿主。太陽",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "貴",
+          "window": "宜之。 身逢吉聚貴人門下客，否則公",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "貴",
+          "window": "久。 廟旺終身富貴，陷地雖化權祿也",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 172,
+          "section": "menh",
+          "match": "貴",
+          "window": "昌左右來相湊，富貴雙全比石崇。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 183,
+          "section": "menh",
+          "match": "貴",
+          "window": "府相梁月祿馬會主貴，西北生人為福，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 183,
+          "section": "menh",
+          "match": "貴",
+          "window": "祖。 女命入廟權貴，陷地值殺孤單，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 189,
+          "section": "menh",
+          "match": "貴",
+          "window": "同度，戊辛生人大貴財官格。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 194,
+          "section": "menh",
+          "match": "貴",
+          "window": "右祿存相逢聚，富貴雙全美無窮。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "貴",
+          "window": "忿爭。 入廟武職貴，遇府相左右有科",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "貴",
+          "window": "有科權祿存同宮富貴。逢昌曲七殺立武",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "貴",
+          "window": "申宮，化祿逢吉富貴必矣。若在諸宮逢",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 222,
+          "section": "menh",
+          "match": "貴",
+          "window": "和平，甲庚己生人貴格。申宮入廟甲庚",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 222,
+          "section": "menh",
+          "match": "貴",
+          "window": "宮入廟甲庚戊生人貴格，丙生人次之。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 227,
+          "section": "menh",
+          "match": "貴",
+          "window": "強，格故鼎新官大貴，為官清顯姓名香",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 237,
+          "section": "menh",
+          "match": "貴",
+          "window": "亥卯未，六己生人貴格。 若居巳酉丑",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 237,
+          "section": "menh",
+          "match": "貴",
+          "window": "命者，甲庚生人不貴，先大後小，有始",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 258,
+          "section": "menh",
+          "match": "貴",
+          "window": "財官格，吉星眾大貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 261,
+          "section": "menh",
+          "match": "貴",
+          "window": "化權星，清秀聰明貴無倫，稟性溫良恭",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 265,
+          "section": "menh",
+          "match": "貴",
+          "window": "見兇殺來沖會，富貴雙全保到終。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 274,
+          "section": "menh",
+          "match": "貴",
+          "window": "紫微同度，見火星貴，乙辛己生人宜之",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 278,
+          "section": "menh",
+          "match": "貴",
+          "window": "火星，戊己庚生人貴格。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 280,
+          "section": "menh",
+          "match": "貴",
+          "window": "功，火星拱會誠為貴，名震諸夷定有封",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 284,
+          "section": "menh",
+          "match": "貴",
+          "window": "利，更逢左右方為貴，祿財豐富旺夫君",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 288,
+          "section": "menh",
+          "match": "貴",
+          "window": "星多橫發，自然富貴冠鄉鄰。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 292,
+          "section": "menh",
+          "match": "貴",
+          "window": "，辰戌安命卻不富貴。 子午宮安命，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 298,
+          "section": "menh",
+          "match": "貴",
+          "window": "和平，癸辛生人主貴，丁生人困。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 305,
+          "section": "menh",
+          "match": "貴",
+          "window": "長，女人得此誠為貴，簾卷珍珠坐繡房",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 321,
+          "section": "menh",
+          "match": "貴",
+          "window": "天相星辰貴等倫，照守身命喜",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 325,
+          "section": "menh",
+          "match": "貴",
+          "window": "豐盈財帛足，旺夫貴子顯門庭。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 332,
+          "section": "menh",
+          "match": "貴",
+          "window": "入相。要入廟方富貴，陷地遇火羊破局",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 332,
+          "section": "menh",
+          "match": "貴",
+          "window": "卯未宮安命者，富貴雙全。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 333,
+          "section": "menh",
+          "match": "貴",
+          "window": "男子之誌，入廟富貴，陷地加殺傷夫克",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 337,
+          "section": "menh",
+          "match": "貴",
+          "window": "官格，六戊生人大貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 340,
+          "section": "menh",
+          "match": "貴",
+          "window": "曲來會合，管教富貴列朝綱。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 345,
+          "section": "menh",
+          "match": "貴",
+          "window": "若加吉曜逢廟地，貴極一品輔山河。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "貴",
+          "window": "地殘疾下局，雖富貴不耐久。 女人入",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 362,
+          "section": "menh",
+          "match": "貴",
+          "window": "逢，火陀湊合非為貴，女人得此性不良",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 367,
+          "section": "menh",
+          "match": "貴",
+          "window": "則孤單殘疾，雖富貴不久、夭折。 丙",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 367,
+          "section": "menh",
+          "match": "貴",
+          "window": "微同垣或對居，富貴不小。遇廉貞羊陀",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 388,
+          "section": "menh",
+          "match": "貴",
+          "window": "祿存財官昭卓，富貴聲揚， 陷地先難",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 388,
+          "section": "menh",
+          "match": "貴",
+          "window": "廟平常，加吉曜富貴，陷地遇羊火巨機",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 390,
+          "section": "menh",
+          "match": "貴",
+          "window": "得地，癸甲庚生人貴格。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 391,
+          "section": "menh",
+          "match": "貴",
+          "window": "廟，乙戊辛生人大貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 397,
+          "section": "menh",
+          "match": "貴",
+          "window": "沖三合照，管教富貴著霞裳。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 403,
+          "section": "menh",
+          "match": "貴",
+          "window": "巳酉丑宮，侯伯官貴。 與貪狼火星同",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 406,
+          "section": "menh",
+          "match": "貴",
+          "window": "人遇紫微同宮大富貴格。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 410,
+          "section": "menh",
+          "match": "貴",
+          "window": "言，惟在空門可遇貴。",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 417,
+          "section": "menh",
+          "match": "貴",
+          "window": "再加右弼同垣，富貴不小，財官雙美，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 419,
+          "section": "menh",
+          "match": "貴",
+          "window": "會，文官武職多清貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 436,
+          "section": "menh",
+          "match": "貴",
+          "window": "祿存土，北鬥司爵貴星。老成持重心慈",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 436,
+          "section": "menh",
+          "match": "貴",
+          "window": "學多能，命遇主富貴，文人有聲名，諸",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "貴",
+          "window": "魁鉞火，即天乙貴人，若人身命逢之",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "貴",
+          "window": "身命逢之，雖不富貴亦主聰明，為人秀",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "貴",
+          "window": "婦，逢兇殺也主富貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 453,
+          "section": "menh",
+          "match": "貴",
+          "window": "化氣為刑。入廟權貴，身旺形粗破相，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 453,
+          "section": "menh",
+          "match": "貴",
+          "window": "道。 女命入廟權貴，陷地傷夫克子，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 457,
+          "section": "menh",
+          "match": "貴",
+          "window": "逢之福祿加，更得貴人相守照，兵權萬",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 485,
+          "section": "menh",
+          "match": "貴",
+          "window": "眾，宜寅午戌人權貴，亦利東南生人限",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 485,
+          "section": "menh",
+          "match": "貴",
+          "window": "人限行成敗，雖富貴亦不耐久， 入廟",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 485,
+          "section": "menh",
+          "match": "貴",
+          "window": "，更會紫府左右不貴即富， 如居陷地",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 487,
+          "section": "menh",
+          "match": "貴",
+          "window": "加入廟逢諸吉，富貴聲揚處處歌。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 490,
+          "section": "menh",
+          "match": "貴",
+          "window": "權，鎮壓鄉邦終有貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 496,
+          "section": "menh",
+          "match": "貴",
+          "window": "加吉曜多權柄，富貴聲揚處處歌。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 516,
+          "section": "menh",
+          "match": "貴",
+          "window": "妻宮，加吉會者富貴，加殺不美，加權",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 526,
+          "section": "menh",
+          "match": "貴",
+          "window": "明，常庶相逢當大貴，自然蓄積廣金銀",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 532,
+          "section": "menh",
+          "match": "貴",
+          "window": "吉加臨衣祿豐，富貴雙全人性硬，奪夫",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 537,
+          "section": "menh",
+          "match": "貴",
+          "window": "雖四殺沖破也主富貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 542,
+          "section": "menh",
+          "match": "貴",
+          "window": "星權祿湊，夫榮子貴作夫人。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 544,
+          "section": "menh",
+          "match": "貴",
+          "window": "香，僧道庶人多富貴，百謀百遂事英揚",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 548,
+          "section": "menh",
+          "match": "貴",
+          "window": "星來助救，縱然富貴不豐隆。 貪狼破",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 552,
+          "section": "menh",
+          "match": "貴",
+          "window": "逢。 祿會祿存富貴，權會巨武英揚，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 552,
+          "section": "menh",
+          "match": "貴",
+          "window": "武英揚，科會魁鉞貴顯，忌會身命招是",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 579,
+          "section": "phu_the",
+          "match": "貴",
+          "window": "，早娶克，因妻得貴，與天梁同加左右",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 584,
+          "section": "phu_the",
+          "match": "貴",
+          "window": "天府相生寵愛夫主貴，見羊陀火鈴空劫",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 585,
+          "section": "phu_the",
+          "match": "貴",
+          "window": "太陰入廟男女皆貴美夫婦，加昌曲極",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 598,
+          "section": "phu_the",
+          "match": "貴",
+          "window": "妻財，加吉星同主貴美夫婦。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 602,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "主有幾子。若善星貴星守子女宮必主其",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 602,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "必主其人生子昌盛貴顯。若惡星又同刑",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 606,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "人，加昌曲左右有貴子，若獨守再加空",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 608,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "入廟男三女二晚子貴，巨門同三人，太",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 610,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "天同廟旺五子有貴，巨門同三人，太",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 612,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "貞一人，天府同主貴子三人，若貪狼破",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 614,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "先女後男，廟旺有貴子，陷地減半，招",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 623,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "紫微天府諸吉星主貴子，見破殺羊陀火",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 624,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "右弼三人加吉星有貴子，見羊陀火鈴空",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 631,
+          "section": "tu_tuc",
+          "match": "貴",
+          "window": "魁鉞單守主有貴子。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 638,
+          "section": "tai_bach",
+          "match": "貴",
+          "window": "相同財帛豐盈，遇貴生財成家，",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 649,
+          "section": "tai_bach",
+          "match": "貴",
+          "window": "梁富足入廟上等富貴，陷宮辛勤求財度",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 654,
+          "section": "tai_bach",
+          "match": "貴",
+          "window": "廟富足，加吉星得貴人財，加羊陀火鈴",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 655,
+          "section": "tai_bach",
+          "match": "貴",
+          "window": "富足，會諸吉星得貴人財，加羊陀火鈴",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 688,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "紫微同左右出外貴人扶持發福，天府",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 688,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "在外發財，破軍同貴人見愛，小人不足",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 689,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天機出外遇貴居家有是非，巨門",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 692,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天同出外遇貴人扶持，巨門同勞",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 692,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "陰同辛苦，天梁同貴人見愛，加羊陀火",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 693,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "廉貞出外通達近貴，在家日少，貪狼",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 694,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天府出外遇貴人扶，持同紫微發",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 695,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "太陰入廟出外遇貴發財，陷宮招是非",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 698,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天相出外貴人提撕，紫微同吉",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 699,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天梁出外近貴貴人成就，天同同",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 699,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "天梁出外近貴貴人成就，天同同福",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 702,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "文昌出外遇貴發達，小人不足，",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 703,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "文曲在外近貴，加吉星得財，加",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 704,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "左輔動中貴人扶持發福，加羊",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 705,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "右弼出外遇貴人扶持發達，不宜",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 708,
+          "section": "thien_di",
+          "match": "貴",
+          "window": "陀羅會吉星在外遇貴得財，陷地加羊火",
+          "tag": "SET (meeting verb + 貴)"
+        },
+        {
+          "line": 738,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "鈴平常，天府同權貴名利兩全，天相加",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 738,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "全，天相加內外權貴清正，破軍同鬧中",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 739,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "天機入廟權貴，會文曲為良巨，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 740,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "陀火鈴吉，太陰同貴顯，左右昌曲魁鉞",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 740,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "祿權，定居一品之貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 743,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "祿吉美天姿，同權貴太陰同，陷宮胥更",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 744,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "廉貞入廟武職權貴不耐久，貪狼同鬧",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 744,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "久，貪狼同鬧中權貴，紫微會三方文職",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 744,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "天相天府同衣錦富貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 745,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "名，廉貞武曲同權貴，見空劫平常。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 746,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "太陰入廟多貴，陷地氣高橫破難",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 746,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "陽昌曲左右三品之貴，天同同文武皆宜",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 747,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "紫微同文武之職權貴非小，陷宮貪汙之",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 748,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "巨門入廟武職權貴，文人不耐久，太",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 750,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "地成敗，紫微同權貴，昌曲左右同權顯",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 750,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "昌曲左右同權顯榮貴，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 751,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "職，廉貞同崢嶸權貴，加羊陀火鈴空劫",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 752,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "文武之材天同同權貴不小，天機同崢嶸",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 752,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "不小，天機同崢嶸貴顯，加羊陀火鈴空",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 753,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "殺廟旺武職崢嶸權貴非小，不宜文人，",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 753,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "宜文人，武曲同權貴，廉貞同功名顯達",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 755,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "材，同天府文曲富貴雙全。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 756,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "太陰同宮，胥吏權貴，會紫府左右近君",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 760,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "利武職，同吉星權貴，陷地平常，虛名",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 763,
+          "section": "quan_loc",
+          "match": "貴",
+          "window": "不美，加諸吉星權貴。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        },
+        {
+          "line": 810,
+          "section": "phuc_duc",
+          "match": "貴",
+          "window": "魁鉞有貴人，為伴享福快樂",
+          "tag": "SET (貴星 / 貴人)"
+        },
+        {
+          "line": 845,
+          "section": "phu_mau",
+          "match": "貴",
+          "window": "魁鉞主父母榮貴同吉星雙全。",
+          "tag": "OUTCOME_OR_OTHER (貴 as rank/verdict, heuristic)"
+        }
+      ]
+    },
+    "SISHA": {
+      "label": "四殺",
+      "count": 19,
+      "byTag": {
+        "ALL": 19
+      },
+      "occurrences": [
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "四殺",
+          "window": "橋， 有吉禍輕，四殺加少者平常論，多",
+          "tag": null
+        },
+        {
+          "line": 509,
+          "section": "menh",
+          "match": "四殺",
+          "window": "天相實堪誇，若逢四殺同身命，受蔭承恩",
+          "tag": null
+        },
+        {
+          "line": 537,
+          "section": "menh",
+          "match": "四殺",
+          "window": "守，作公卿婦，雖四殺沖破也主富貴。",
+          "tag": null
+        },
+        {
+          "line": 580,
+          "section": "phu_the",
+          "match": "四殺",
+          "window": "鈴空劫不克，有此四殺，反空劫定克，遇",
+          "tag": null
+        },
+        {
+          "line": 582,
+          "section": "phu_the",
+          "match": "四殺",
+          "window": "夫宜長妻宜少，加四殺欠和生離，巨門同",
+          "tag": null
+        },
+        {
+          "line": 582,
+          "section": "phu_the",
+          "match": "四殺",
+          "window": "和生離，巨門同加四殺亦克，太陰同助美",
+          "tag": null
+        },
+        {
+          "line": 587,
+          "section": "phu_the",
+          "match": "四殺",
+          "window": "克欠和，太陽同無四殺加諧老，天機同內",
+          "tag": null
+        },
+        {
+          "line": 640,
+          "section": "tai_bach",
+          "match": "四殺",
+          "window": "天梁同財大旺，加四殺空劫或九流人生財",
+          "tag": null
+        },
+        {
+          "line": 648,
+          "section": "tai_bach",
+          "match": "四殺",
+          "window": "氣橫進，武曲同加四殺百工生財，廉貞同",
+          "tag": null
+        },
+        {
+          "line": 668,
+          "section": "tat_ach",
+          "match": "四殺",
+          "window": "廟旺無疾，陷地加四殺，眼手足疾痔疾瘋",
+          "tag": null
+        },
+        {
+          "line": 669,
+          "section": "tat_ach",
+          "match": "四殺",
+          "window": "血氣疾，天梁同加四殺心氣疾。",
+          "tag": null
+        },
+        {
+          "line": 675,
+          "section": "tat_ach",
+          "match": "四殺",
+          "window": "同災少，武曲同加四殺破相，廉貞同加空",
+          "tag": null
+        },
+        {
+          "line": 676,
+          "section": "tat_ach",
+          "match": "四殺",
+          "window": "主痔疾，武曲同加四殺手足傷殘，廉貞同",
+          "tag": null
+        },
+        {
+          "line": 696,
+          "section": "thien_di",
+          "match": "四殺",
+          "window": "橫進財，廉貞同加四殺，在外艱難，武曲",
+          "tag": null
+        },
+        {
+          "line": 823,
+          "section": "phu_mau",
+          "match": "四殺",
+          "window": "全遲刑，巨門同加四殺空劫早克，天梁同",
+          "tag": null
+        },
+        {
+          "line": 825,
+          "section": "phu_mau",
+          "match": "四殺",
+          "window": "獨守廟旺無刑，加四殺重拜父母，巨門同",
+          "tag": null
+        },
+        {
+          "line": 828,
+          "section": "phu_mau",
+          "match": "四殺",
+          "window": "房棄祖，太陽同無四殺父母雙全，天機同",
+          "tag": null
+        },
+        {
+          "line": 833,
+          "section": "phu_mau",
+          "match": "四殺",
+          "window": "天同同加四殺有刑，無殺無刑，",
+          "tag": null
+        },
+        {
+          "line": 833,
+          "section": "phu_mau",
+          "match": "四殺",
+          "window": "，太陽同克遲，加四殺空劫亦克早。",
+          "tag": null
+        }
+      ]
+    },
+    "SHA": {
+      "label": "殺 (every occurrence, tagged; BARE 殺 is the blocker)",
+      "count": 171,
+      "byTag": {
+        "STAR 七殺": 54,
+        "HUA (北鬥化殺 element/transformation label)": 1,
+        "BARE 殺": 59,
+        "COMPOUND 兇殺": 11,
+        "GROUP 二殺": 1,
+        "COMPOUND 惡殺": 10,
+        "COMPOUND 耗殺": 5,
+        "COMPOUND 殺星": 1,
+        "COMPOUND 諸殺": 4,
+        "STAR? 劫殺": 4,
+        "GROUP 四殺": 19,
+        "COMPOUND 刑殺": 2
+      },
+      "occurrences": [
+        {
+          "line": 58,
+          "section": "general",
+          "match": "殺",
+          "window": "在辰戌為閑宮，七殺在辰亥為閑宮，",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 71,
+          "section": "general",
+          "match": "殺",
+          "window": "廉真屬火北鬥化殺囚在官祿為官祿主",
+          "tag": "HUA (北鬥化殺 element/transformation label)"
+        },
+        {
+          "line": 75,
+          "section": "general",
+          "match": "殺",
+          "window": "屬水木北鬥化桃花殺主禍福",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 79,
+          "section": "general",
+          "match": "殺",
+          "window": "七殺屬火金南鬥降星遇",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 118,
+          "section": "general",
+          "match": "殺",
+          "window": "侯笑語中，若然兇殺來臨破，須然好處",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "殺",
+          "window": "恭耿直，其威製七殺降火鈴。 若與府",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 132,
+          "section": "menh",
+          "match": "殺",
+          "window": "巳亥宮旺地與七殺同度，乙戊生人財",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 137,
+          "section": "menh",
+          "match": "殺",
+          "window": "微守命最為良，二殺逢之壽不長，羊陀",
+          "tag": "GROUP 二殺"
+        },
+        {
+          "line": 139,
+          "section": "menh",
+          "match": "殺",
+          "window": "鈴羊陀來相會，七殺同宮多不貴，欺人",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 142,
+          "section": "menh",
+          "match": "殺",
+          "window": "吉拱便為榮，若逢殺破來沖破，衣祿盈",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 145,
+          "section": "menh",
+          "match": "殺",
+          "window": "本為祥，只恐三方殺破狼，常庶逢之多",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "殺",
+          "window": "禍輕延生矣，加兇殺帶疾，化忌目疾。",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 168,
+          "section": "menh",
+          "match": "殺",
+          "window": "財官格。亥宮陷逢殺孤寡貧窮。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 173,
+          "section": "menh",
+          "match": "殺",
+          "window": "吉星終不美，若逢殺湊一生窮。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 177,
+          "section": "menh",
+          "match": "殺",
+          "window": "奇能，陷地須防惡殺淩，作事沈吟多進",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 181,
+          "section": "menh",
+          "match": "殺",
+          "window": "多般，陷地須防惡殺侵，加忌逢兇多阻",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 183,
+          "section": "menh",
+          "match": "殺",
+          "window": "入廟權貴，陷地值殺孤單，刑夫克子兼",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 185,
+          "section": "menh",
+          "match": "殺",
+          "window": "卯酉宮利益，與七殺同度，乙辛生人財",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 192,
+          "section": "menh",
+          "match": "殺",
+          "window": "照始榮昌，若加耗殺來沖破，任是財多",
+          "tag": "COMPOUND 耗殺"
+        },
+        {
+          "line": 211,
+          "section": "menh",
+          "match": "殺",
+          "window": "守命落閑宮，火鈴殺湊更為兇，天機梁",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 217,
+          "section": "menh",
+          "match": "殺",
+          "window": "天同，陷地須防惡殺沖，作事美中終不",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "殺",
+          "window": "火，北鬥化次桃花殺、囚星，為官祿主",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "殺",
+          "window": "宮富貴。逢昌曲七殺立武功。與擎羊同",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 219,
+          "section": "menh",
+          "match": "殺",
+          "window": "吉拱主封贈，雖惡殺沖破不為下局， ",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 225,
+          "section": "menh",
+          "match": "殺",
+          "window": "丑未宮利益，與七殺同度，加吉星財官",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 229,
+          "section": "menh",
+          "match": "殺",
+          "window": "殘難脫厄，更加惡殺命該終。",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 231,
+          "section": "menh",
+          "match": "殺",
+          "window": "局新，諸吉拱照無殺破，定教封贈在青",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 235,
+          "section": "menh",
+          "match": "殺",
+          "window": "災難脫逃，破軍貪殺赴幽冥。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 262,
+          "section": "menh",
+          "match": "殺",
+          "window": "為仆從女為妓，加殺沖殺到老窮。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 262,
+          "section": "menh",
+          "match": "殺",
+          "window": "從女為妓，加殺沖殺到老窮。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 265,
+          "section": "menh",
+          "match": "殺",
+          "window": "拱必盈豐，不見兇殺來沖會，富貴雙全",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 266,
+          "section": "menh",
+          "match": "殺",
+          "window": "和身，不喜三方惡殺侵，克害夫君又夭",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 272,
+          "section": "menh",
+          "match": "殺",
+          "window": "貪狼屬木，化桃花殺。貪狼入廟長聳肥",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 281,
+          "section": "menh",
+          "match": "殺",
+          "window": "狼守命擎羊逢，陀殺交加必困窮，武破",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 281,
+          "section": "menh",
+          "match": "殺",
+          "window": "困窮，武破廉貞同殺劫，百藝防身度歲",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 302,
+          "section": "menh",
+          "match": "殺",
+          "window": "化暗不宜逢，更會殺星愈肆兇，唇齒有",
+          "tag": "COMPOUND 殺星"
+        },
+        {
+          "line": 326,
+          "section": "menh",
+          "match": "殺",
+          "window": "破軍七殺來相會，羊陀火鈴",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 330,
+          "section": "menh",
+          "match": "殺",
+          "window": "可當，更有火鈴諸殺湊，須教一命入泉",
+          "tag": "COMPOUND 諸殺"
+        },
+        {
+          "line": 332,
+          "section": "menh",
+          "match": "殺",
+          "window": "夭折。 逢天機耗殺清閑，僧道受製誥",
+          "tag": "COMPOUND 耗殺"
+        },
+        {
+          "line": 333,
+          "section": "menh",
+          "match": "殺",
+          "window": "入廟富貴，陷地加殺傷夫克子又淫賤。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 342,
+          "section": "menh",
+          "match": "殺",
+          "window": "梁遇火落閑宮，陀殺重逢更是兇，孤刑",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 348,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺火金，南鬥將星，",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "殺",
+          "window": "為權，其余諸宮皆殺。為人目大性急，",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "殺",
+          "window": "謀略，遇紫微掌生殺之權，武職最利。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 356,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺入男命吉兇訣",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 357,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺寅申子午宮，四夷",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 358,
+          "section": "menh",
+          "match": "殺",
+          "window": "殺居陷地不堪言，兇",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 358,
+          "section": "menh",
+          "match": "殺",
+          "window": "猶如伴虎眠，若是殺強無製伏，少年惡",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 359,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺居命落閑宮，巨宿",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 360,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺入女命吉兇訣",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 361,
+          "section": "menh",
+          "match": "殺",
+          "window": "女命愁逢七殺星，作事果斷又聰",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 362,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺孤星貪宿逢，火陀",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 363,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺入限吉兇訣",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 364,
+          "section": "menh",
+          "match": "殺",
+          "window": "二限雖然逢七殺，從容和緩家道發",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 365,
+          "section": "menh",
+          "match": "殺",
+          "window": "七殺之星主啾唧，作事",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 368,
+          "section": "menh",
+          "match": "殺",
+          "window": "子午入廟，陷地加殺則殘疾下賤淫欲。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 376,
+          "section": "menh",
+          "match": "殺",
+          "window": "破軍七殺與貪狼，入廟英雄",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 378,
+          "section": "menh",
+          "match": "殺",
+          "window": "常，若還陷地仍加殺，破祖離宗出遠鄉",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 385,
+          "section": "menh",
+          "match": "殺",
+          "window": "廟地無兇少損傷，殺湊破軍防破耗，更",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 388,
+          "section": "menh",
+          "match": "殺",
+          "window": "之人，陷地獨守加殺帶疾，亦能延壽，",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 388,
+          "section": "menh",
+          "match": "殺",
+          "window": "，陷地遇羊火巨機殺忌，則下賤淫娼使",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 403,
+          "section": "menh",
+          "match": "殺",
+          "window": " 單居身命更逢惡殺湊合，無名便佞之",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 403,
+          "section": "menh",
+          "match": "殺",
+          "window": "將相之命。武貞羊殺破狼，居陷地則喪",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 410,
+          "section": "menh",
+          "match": "殺",
+          "window": "火忌，不喜三方惡殺聚，此人雖巧口能",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 412,
+          "section": "menh",
+          "match": "殺",
+          "window": "明伶俐不尋常，有殺偏房也淫欲。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 417,
+          "section": "menh",
+          "match": "殺",
+          "window": "，旺宮有暗痣，三殺如陷地加巨門七殺",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 417,
+          "section": "menh",
+          "match": "殺",
+          "window": "殺如陷地加巨門七殺天機下局。 女命",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 423,
+          "section": "menh",
+          "match": "殺",
+          "window": "陀相會不為良，七殺破軍壽不長，只可",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 426,
+          "section": "menh",
+          "match": "殺",
+          "window": "之星入限來，不宜殺湊主悲哀，火鈴空",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 428,
+          "section": "menh",
+          "match": "殺",
+          "window": "身福厚。 若與諸殺同纏及羊陀火鈴忌",
+          "tag": "COMPOUND 諸殺"
+        },
+        {
+          "line": 431,
+          "section": "menh",
+          "match": "殺",
+          "window": "尊星入命宮，若還殺湊主常庸，羊陀空",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 436,
+          "section": "menh",
+          "match": "殺",
+          "window": "宮降福消災，逢諸殺棄祖重拜父母。 ",
+          "tag": "COMPOUND 諸殺"
+        },
+        {
+          "line": 449,
+          "section": "menh",
+          "match": "殺",
+          "window": "多為宰相婦，逢兇殺也主富貴。",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 459,
+          "section": "menh",
+          "match": "殺",
+          "window": "兇，更若身命同劫殺，定然夭絕在途中",
+          "tag": "STAR? 劫殺"
+        },
+        {
+          "line": 461,
+          "section": "menh",
+          "match": "殺",
+          "window": "忌必常庸，三方兇殺兼來湊，不夭終須",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 465,
+          "section": "menh",
+          "match": "殺",
+          "window": "擎羊加殺最為兇，二限休教",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 467,
+          "section": "menh",
+          "match": "殺",
+          "window": "。 若居陷地逢巨殺，必傷妻克子，背",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 474,
+          "section": "menh",
+          "match": "殺",
+          "window": "吉加臨淫蕩容，兇殺三方相照破，須防",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 493,
+          "section": "menh",
+          "match": "殺",
+          "window": "會得和諧，三方無殺諸般美，坐守香閨",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 494,
+          "section": "menh",
+          "match": "殺",
+          "window": "刑傷，若遇三方加殺湊，須防目下入泉",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 499,
+          "section": "menh",
+          "match": "殺",
+          "window": "地劫火，乃劫殺之神，性惡作事疏",
+          "tag": "STAR? 劫殺"
+        },
+        {
+          "line": 499,
+          "section": "menh",
+          "match": "殺",
+          "window": "禍輕，三方四正加殺多者夭壽論。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 504,
+          "section": "menh",
+          "match": "殺",
+          "window": "當年有禍危，太歲殺臨多疾厄，官符星",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "殺",
+          "window": "， 有吉禍輕，四殺加少者平常論，多",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 509,
+          "section": "menh",
+          "match": "殺",
+          "window": "相實堪誇，若逢四殺同身命，受蔭承恩",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 516,
+          "section": "menh",
+          "match": "殺",
+          "window": "加吉會者富貴，加殺不美，加權祿照臨",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 521,
+          "section": "menh",
+          "match": "殺",
+          "window": "命婦，內外威嚴，殺湊平常。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 528,
+          "section": "menh",
+          "match": "殺",
+          "window": "化權星木，掌判生殺之神，守身命科祿",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 537,
+          "section": "menh",
+          "match": "殺",
+          "window": "，作公卿婦，雖四殺沖破也主富貴。",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 548,
+          "section": "menh",
+          "match": "殺",
+          "window": "為奸盜女淫娼，加殺照命無眠睡。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 552,
+          "section": "menh",
+          "match": "殺",
+          "window": "星落陷在閑宮，惡殺加臨作禍兇，財散",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 556,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "三人，與巨門同無殺加有三人，太陰同",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 557,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "人，不合，陷宮加殺只一人，天相同二",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 557,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "相同二人，破軍七殺同有一人，不和睦",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 558,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "二三人，巨門同無殺三人，太陰同四五",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 559,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "怨天相同二人，七殺同一人，天府同加",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 564,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "和平有二三人，見殺全無紫微同有三四",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 566,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "七殺主孤克，在子午寅",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 567,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "入廟三人，陷地加殺孤單，武曲同二人",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 571,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "祿存相生有兄弟見殺克害招怨。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 573,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "星有一二人，加廉殺破鈴孤克。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 575,
+          "section": "huynh_de",
+          "match": "殺",
+          "window": "弟一年和睦，逢兇殺有刑者不見刑主有",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 580,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "空劫不克，有此四殺，反空劫定克，遇",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 581,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "貪狼同招遲無刑七殺同克二三妻，加羊",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 582,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "宜長妻宜少，加四殺欠和生離，巨門同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 582,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "生離，巨門同加四殺亦克，太陰同助美",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 583,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "，即貪狼同愈克七殺同亦刑，且欠和加",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 587,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "欠和，太陽同無四殺加諧老，天機同內",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 590,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "七殺早克，武曲同亦克",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 596,
+          "section": "phu_the",
+          "match": "殺",
+          "window": "加日月巨機火鈴武殺，主生離。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 601,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "若加羊陀火玲空劫殺忌主生子女有刑克",
+          "tag": "STAR? 劫殺"
+        },
+        {
+          "line": 602,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "顯。若惡星又同刑殺守子女宮，不是刑",
+          "tag": "COMPOUND 刑殺"
+        },
+        {
+          "line": 604,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "專看刑殺守本宮無製化相生",
+          "tag": "COMPOUND 刑殺"
+        },
+        {
+          "line": 609,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "，後親生一子，七殺同主孤或傷殘之子",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 612,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "人，若貪狼破軍七殺同主孤，再加羊陀",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 618,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "同有二子成器，有殺先招祀子居長，親",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 621,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "七殺主孤一人之分，紫",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 623,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "吉星主貴子，見破殺羊陀火鈴空劫止二",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 627,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "有一人，加火星諸殺孤刑。",
+          "tag": "COMPOUND 諸殺"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "如對宮有吉星多無殺沖，亦有三四人，",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "亦有三四人，見耗殺忌，在本宮絕嗣。",
+          "tag": "COMPOUND 耗殺"
+        },
+        {
+          "line": 629,
+          "section": "tu_tuc",
+          "match": "殺",
+          "window": "吉同不孤，陷宮加殺刑傷。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 635,
+          "section": "tai_bach",
+          "match": "殺",
+          "window": "右為財富之官，七殺同加吉財帛橫發。",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 639,
+          "section": "tai_bach",
+          "match": "殺",
+          "window": "七殺同白手生財成家，",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 640,
+          "section": "tai_bach",
+          "match": "殺",
+          "window": "梁同財大旺，加四殺空劫或九流人生財",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 642,
+          "section": "tai_bach",
+          "match": "殺",
+          "window": "七殺同鬧中取，天相同",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 648,
+          "section": "tai_bach",
+          "match": "殺",
+          "window": "橫進，武曲同加四殺百工生財，廉貞同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 668,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "天相同招暗疾，七殺同血疾，貪狼同廟",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 668,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "旺無疾，陷地加四殺，眼手足疾痔疾瘋",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 669,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "氣疾，天梁同加四殺心氣疾。",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 670,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "陷地眼疾災多，七殺破軍天府同災少。",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 671,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "瘋疾，廉貞同加劫殺空亡，半途傷殘。",
+          "tag": "STAR? 劫殺"
+        },
+        {
+          "line": 675,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "災少，武曲同加四殺破相，廉貞同加空",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 676,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "七殺幼年多災，長主痔",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 676,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "痔疾，武曲同加四殺手足傷殘，廉貞同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 686,
+          "section": "tat_ach",
+          "match": "殺",
+          "window": "寧其年無災。遇兇殺本生人有畏忌其年",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 691,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "貪狼同作巨商，七殺破軍同身心不得靜",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 693,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "狼同鬧中立腳，七殺同在外廣招財，天",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 693,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "加羊陀並三方有兇殺死於外道。",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 696,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "進財，廉貞同加四殺，在外艱難，武曲",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 696,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "加羊陀火鈴空劫耗殺流年遭兵劫掠。",
+          "tag": "COMPOUND 耗殺"
+        },
+        {
+          "line": 700,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "七殺在外日多，在家日",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 711,
+          "section": "thien_di",
+          "match": "殺",
+          "window": "遇吉動中吉，遇兇殺動中有口舌。",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 716,
+          "section": "no_boc",
+          "match": "殺",
+          "window": "，天相同得力，七殺同，背主，貪狼同",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 718,
+          "section": "no_boc",
+          "match": "殺",
+          "window": "，貪狼同欠力，七殺同背主，天同同多",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 725,
+          "section": "no_boc",
+          "match": "殺",
+          "window": "七殺欺主有剛強之仆，",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 736,
+          "section": "no_boc",
+          "match": "殺",
+          "window": "仆歸順。逢兇忌耗殺或恨主而走，或兇",
+          "tag": "COMPOUND 耗殺"
+        },
+        {
+          "line": 742,
+          "section": "quan_loc",
+          "match": "殺",
+          "window": "與安身七殺同橫立功名，陷宮",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 744,
+          "section": "quan_loc",
+          "match": "殺",
+          "window": "會三方文職諭，七殺同軍旅出身，天相",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 753,
+          "section": "quan_loc",
+          "match": "殺",
+          "window": "七殺廟旺武職崢嶸權貴",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 770,
+          "section": "dien_trach",
+          "match": "殺",
+          "window": "先見破後方有，七殺同心不欲，天府同",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 772,
+          "section": "dien_trach",
+          "match": "殺",
+          "window": "祖業，不耐久，七殺同自置，天府同守",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 788,
+          "section": "dien_trach",
+          "match": "殺",
+          "window": "年田產倍進，逢兇殺忌耗退敗。",
+          "tag": "COMPOUND 兇殺"
+        },
+        {
+          "line": 795,
+          "section": "phuc_duc",
+          "match": "殺",
+          "window": "七殺同欠安康，貪狼同",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 803,
+          "section": "phuc_duc",
+          "match": "殺",
+          "window": "七殺入廟享福，陷地加",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 815,
+          "section": "phuc_duc",
+          "match": "殺",
+          "window": "遇吉其年安靜，逢殺不寧。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 818,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "星主刑克，又加惡殺的以刑克斷之， ",
+          "tag": "COMPOUND 惡殺"
+        },
+        {
+          "line": 819,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "同無刑，貪狼同無殺加亦無刑，破軍同",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 821,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "梁同無刑，俱要無殺，加有殺，加也不",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 821,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "，俱要無殺，加有殺，加也不免刑傷，",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 823,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "遲刑，巨門同加四殺空劫早克，天梁同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 824,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "，貪狼同刑克，七殺同有刑，天相同加",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 825,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "守廟旺無刑，加四殺重拜父母，巨門同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 826,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "，貪狼同早刑，七殺孤克，天府同免刑",
+          "tag": "STAR 七殺"
+        },
+        {
+          "line": 828,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "棄祖，太陽同無四殺父母雙全，天機同",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 829,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "主孤單，紫微同無殺加雙全。",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 833,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "天同同加四殺有刑，無殺無刑，",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 833,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "同加四殺有刑，無殺無刑，天機同無刑",
+          "tag": "BARE 殺"
+        },
+        {
+          "line": 833,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "太陽同克遲，加四殺空劫亦克早。",
+          "tag": "GROUP 四殺"
+        },
+        {
+          "line": 834,
+          "section": "phu_mau",
+          "match": "殺",
+          "window": "七殺克早離祖，六親骨",
+          "tag": "STAR 七殺"
+        }
+      ]
+    },
+    "SHENGZHI": {
+      "label": "相生 / 製 / 製化 / 受製",
+      "count": 18,
+      "byTag": {
+        "ALL": 18
+      },
+      "occurrences": [
+        {
+          "line": 61,
+          "section": "general",
+          "match": "製化",
+          "window": "論星辰生克製化",
+          "tag": null
+        },
+        {
+          "line": 62,
+          "section": "general",
+          "match": "製化",
+          "window": "星曜全明生克製化之機，次看落於何",
+          "tag": null
+        },
+        {
+          "line": 64,
+          "section": "general",
+          "match": "受製",
+          "window": " 土入木鄉 俱為受製",
+          "tag": null
+        },
+        {
+          "line": 127,
+          "section": "menh",
+          "match": "製",
+          "window": "，謙恭耿直，其威製七殺降火鈴。 若",
+          "tag": null
+        },
+        {
+          "line": 332,
+          "section": "menh",
+          "match": "受製",
+          "window": "機耗殺清閑，僧道受製誥，六壬生人，亥",
+          "tag": null
+        },
+        {
+          "line": 358,
+          "section": "menh",
+          "match": "無製",
+          "window": "伴虎眠，若是殺強無製伏，少年惡死到黃",
+          "tag": null
+        },
+        {
+          "line": 367,
+          "section": "menh",
+          "match": "製",
+          "window": "威權，天梁天府能製其惡，與文曲同度",
+          "tag": null
+        },
+        {
+          "line": 571,
+          "section": "huynh_de",
+          "match": "相生",
+          "window": "祿存相生有兄弟見殺克害招",
+          "tag": null
+        },
+        {
+          "line": 574,
+          "section": "huynh_de",
+          "match": "相生",
+          "window": "鈴星入廟相生有兄弟，加羊陀火",
+          "tag": null
+        },
+        {
+          "line": 584,
+          "section": "phu_the",
+          "match": "相生",
+          "window": "天府相生寵愛夫主貴，見羊",
+          "tag": null
+        },
+        {
+          "line": 593,
+          "section": "phu_the",
+          "match": "相生",
+          "window": "文曲相生會太陰諸吉星諧老",
+          "tag": null
+        },
+        {
+          "line": 594,
+          "section": "phu_the",
+          "match": "相生",
+          "window": "祿存相生無克，妻宜年少並",
+          "tag": null
+        },
+        {
+          "line": 604,
+          "section": "tu_tuc",
+          "match": "無製",
+          "window": "專看刑殺守本宮無製化相生，必然絕祀",
+          "tag": null
+        },
+        {
+          "line": 604,
+          "section": "tu_tuc",
+          "match": "相生",
+          "window": "刑殺守本宮無製化相生，必然絕祀。日生",
+          "tag": null
+        },
+        {
+          "line": 622,
+          "section": "tu_tuc",
+          "match": "相生",
+          "window": "貞同一人，見羊陀相生有製，無製見空劫",
+          "tag": null
+        },
+        {
+          "line": 622,
+          "section": "tu_tuc",
+          "match": "有製",
+          "window": "一人，見羊陀相生有製，無製見空劫火陀",
+          "tag": null
+        },
+        {
+          "line": 622,
+          "section": "tu_tuc",
+          "match": "無製",
+          "window": "見羊陀相生有製，無製見空劫火陀少子。",
+          "tag": null
+        },
+        {
+          "line": 838,
+          "section": "phu_mau",
+          "match": "相生",
+          "window": "貞同早刑，加文昌相生無刑，加羊陀火鈴",
+          "tag": null
+        }
+      ]
+    },
+    "HAO": {
+      "label": "耗 (大耗 / 小耗 / 化耗 / bare)",
+      "count": 29,
+      "byTag": {
+        "HUA (破軍 化耗 label)": 2,
+        "NAMED 小耗": 2,
+        "NAMED 大耗": 2,
+        "BARE 耗": 23
+      },
+      "occurrences": [
+        {
+          "line": 80,
+          "section": "general",
+          "match": "耗",
+          "window": "破軍屬水北鬥化耗司夫妻子女奴仆",
+          "tag": "HUA (破軍 化耗 label)"
+        },
+        {
+          "line": 103,
+          "section": "general",
+          "match": "耗",
+          "window": "大小耗屬火小耗錢財大耗",
+          "tag": "NAMED 小耗"
+        },
+        {
+          "line": 103,
+          "section": "general",
+          "match": "耗",
+          "window": "大小耗屬火小耗錢財大耗退祖",
+          "tag": "NAMED 小耗"
+        },
+        {
+          "line": 103,
+          "section": "general",
+          "match": "耗",
+          "window": "耗屬火小耗錢財大耗退祖",
+          "tag": "NAMED 大耗"
+        },
+        {
+          "line": 192,
+          "section": "menh",
+          "match": "耗",
+          "window": "守照始榮昌，若加耗殺來沖破，任是財",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 332,
+          "section": "menh",
+          "match": "耗",
+          "window": "寡夭折。 逢天機耗殺清閑，僧道受製",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 367,
+          "section": "menh",
+          "match": "耗",
+          "window": "破軍水，北鬥化耗星，主妻子、奴仆",
+          "tag": "HUA (破軍 化耗 label)"
+        },
+        {
+          "line": 385,
+          "section": "menh",
+          "match": "耗",
+          "window": "傷，殺湊破軍防破耗，更防妻子自身亡",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 528,
+          "section": "menh",
+          "match": "耗",
+          "window": "不為災，如遇羊陀耗使空劫，聽說貽累",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 580,
+          "section": "phu_the",
+          "match": "耗",
+          "window": "，反空劫定克，遇耗非禮成婚。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 585,
+          "section": "phu_the",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌，不克主生離，",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "耗",
+          "window": "，亦有三四人，見耗殺忌，在本宮絕嗣",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 642,
+          "section": "tai_bach",
+          "match": "耗",
+          "window": "相同富足倉箱，如耗劫天空常在官府中",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 648,
+          "section": "tai_bach",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌，成敗無積聚。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 655,
+          "section": "tai_bach",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌，主成敗而不聚",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 656,
+          "section": "tai_bach",
+          "match": "耗",
+          "window": "加，羊陀火鈴空劫耗忌先無後有。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 662,
+          "section": "tai_bach",
+          "match": "耗",
+          "window": "發財。遇兇惡空劫耗忌星其月損財，招",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 696,
+          "section": "thien_di",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗殺流年遭兵劫掠。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 729,
+          "section": "no_boc",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌背主難招。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 730,
+          "section": "no_boc",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌，背主盜財而走",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 731,
+          "section": "no_boc",
+          "match": "耗",
+          "window": "起家，見羊陀火鈴耗忌欠力。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 735,
+          "section": "no_boc",
+          "match": "耗",
+          "window": "助主衛家，加空劫耗忌全欠力。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 736,
+          "section": "no_boc",
+          "match": "耗",
+          "window": "奴仆歸順。逢兇忌耗殺或恨主而走，或",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 745,
+          "section": "quan_loc",
+          "match": "耗",
+          "window": "吉，無羊陀火鈴空耗全美，紫微同文武",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 769,
+          "section": "dien_trach",
+          "match": "耗",
+          "window": "退後方成，破軍大耗同破蕩家產，有也",
+          "tag": "NAMED 大耗"
+        },
+        {
+          "line": 779,
+          "section": "dien_trach",
+          "match": "耗",
+          "window": "貞同先破後有置，耗忌全無。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 788,
+          "section": "dien_trach",
+          "match": "耗",
+          "window": "產倍進，逢兇殺忌耗退敗。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 793,
+          "section": "phuc_duc",
+          "match": "耗",
+          "window": "加羊陀火鈴空劫忌耗，終身不美之論。",
+          "tag": "BARE 耗"
+        },
+        {
+          "line": 798,
+          "section": "phuc_duc",
+          "match": "耗",
+          "window": "，加羊陀火鈴空劫耗忌勞苦過日。",
+          "tag": "BARE 耗"
+        }
+      ]
+    },
+    "KONG": {
+      "label": "空亡 / 截路空亡 / 天空 / bare 空 (excluding 空劫)",
+      "count": 45,
+      "byTag": {
+        "ALL": 45
+      },
+      "occurrences": [
+        {
+          "line": 92,
+          "section": "general",
+          "match": "天空",
+          "window": "天空地劫屬火",
+          "tag": null
+        },
+        {
+          "line": 116,
+          "section": "general",
+          "match": "空亡",
+          "window": "高官三品入朝中，空亡惡曜三方見，指是",
+          "tag": null
+        },
+        {
+          "line": 137,
+          "section": "menh",
+          "match": "空",
+          "window": "火鈴來相會，只好空門禮梵王。",
+          "tag": null
+        },
+        {
+          "line": 139,
+          "section": "menh",
+          "match": "空",
+          "window": "孤獨更刑傷，若是空門為吉利。",
+          "tag": null
+        },
+        {
+          "line": 192,
+          "section": "menh",
+          "match": "空",
+          "window": "破，任是財多畢竟空。",
+          "tag": null
+        },
+        {
+          "line": 211,
+          "section": "menh",
+          "match": "空",
+          "window": "梁月來相會，只好空門度歲終。",
+          "tag": null
+        },
+        {
+          "line": 246,
+          "section": "menh",
+          "match": "空",
+          "window": "同垣不為佳，只宜空門享福人。",
+          "tag": null
+        },
+        {
+          "line": 249,
+          "section": "menh",
+          "match": "空",
+          "window": "相背子難招，只好空門為尼計。",
+          "tag": null
+        },
+        {
+          "line": 263,
+          "section": "menh",
+          "match": "空",
+          "window": "此命只宜僧與道，空門出入得從容。",
+          "tag": null
+        },
+        {
+          "line": 323,
+          "section": "menh",
+          "match": "空",
+          "window": "技術經商輩，若在空門享福隆。",
+          "tag": null
+        },
+        {
+          "line": 342,
+          "section": "menh",
+          "match": "空",
+          "window": "孤刑帶疾破家財，空門技藝可營工。",
+          "tag": null
+        },
+        {
+          "line": 343,
+          "section": "menh",
+          "match": "空",
+          "window": "孤獨，克夫刑子守空房。",
+          "tag": null
+        },
+        {
+          "line": 349,
+          "section": "menh",
+          "match": "空亡",
+          "window": "合，位至極品。落空亡無威力。 遇兇曜",
+          "tag": null
+        },
+        {
+          "line": 359,
+          "section": "menh",
+          "match": "空",
+          "window": "若不傷肢必損骨，空門僧道可興隆。",
+          "tag": null
+        },
+        {
+          "line": 403,
+          "section": "menh",
+          "match": "空",
+          "window": "陀火鈴沖破，只宜空門。 旺有暗痣，",
+          "tag": null
+        },
+        {
+          "line": 410,
+          "section": "menh",
+          "match": "空",
+          "window": "雖巧口能言，惟在空門可遇貴。",
+          "tag": null
+        },
+        {
+          "line": 439,
+          "section": "menh",
+          "match": "空",
+          "window": "天機空劫忌相會，空門僧道得清閑。",
+          "tag": null
+        },
+        {
+          "line": 447,
+          "section": "menh",
+          "match": "空",
+          "window": "馳限步逢，最怕劫空相遇同，更兼太歲",
+          "tag": null
+        },
+        {
+          "line": 505,
+          "section": "menh",
+          "match": "地空",
+          "window": "地空",
+          "tag": null
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "地空",
+          "window": "地空乃空亡之神，性惡",
+          "tag": null
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "空亡",
+          "window": "地空乃空亡之神，性惡作事虛",
+          "tag": null
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "空",
+          "window": "之神，性惡作事虛空，不行正道，成敗",
+          "tag": null
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "空",
+          "window": "聚財，退祖榮昌，空多不吉，名曰斷橋",
+          "tag": null
+        },
+        {
+          "line": 506,
+          "section": "menh",
+          "match": "天空",
+          "window": "：項羽英雄，限到天空而喪國。",
+          "tag": null
+        },
+        {
+          "line": 508,
+          "section": "menh",
+          "match": "地空",
+          "window": "地空入命吉兇訣",
+          "tag": null
+        },
+        {
+          "line": 509,
+          "section": "menh",
+          "match": "地空",
+          "window": "命坐地空定出家，文昌天相",
+          "tag": null
+        },
+        {
+          "line": 510,
+          "section": "menh",
+          "match": "地空",
+          "window": "地空入限吉兇訣",
+          "tag": null
+        },
+        {
+          "line": 511,
+          "section": "menh",
+          "match": "天空",
+          "window": "天空入限破田莊，妻子",
+          "tag": null
+        },
+        {
+          "line": 512,
+          "section": "menh",
+          "match": "地空",
+          "window": "地劫地空同入限吉兇訣",
+          "tag": null
+        },
+        {
+          "line": 513,
+          "section": "menh",
+          "match": "空",
+          "window": "極居卯酉劫空臨，為僧為道福興",
+          "tag": null
+        },
+        {
+          "line": 514,
+          "section": "menh",
+          "match": "空",
+          "window": "劫空二限最乖張，夫子",
+          "tag": null
+        },
+        {
+          "line": 516,
+          "section": "menh",
+          "match": "截路空亡",
+          "window": "最喜會祿存，極忌截路空亡。 如命在辰戌丑",
+          "tag": null
+        },
+        {
+          "line": 519,
+          "section": "menh",
+          "match": "空",
+          "window": "限不得住，又怕劫空來相遇，更兼太歲",
+          "tag": null
+        },
+        {
+          "line": 536,
+          "section": "menh",
+          "match": "截路空亡",
+          "window": "作群英師範，但嫌截路空亡、旬空、亦畏忌天",
+          "tag": null
+        },
+        {
+          "line": 536,
+          "section": "menh",
+          "match": "空",
+          "window": "但嫌截路空亡、旬空、亦畏忌天空。",
+          "tag": null
+        },
+        {
+          "line": 536,
+          "section": "menh",
+          "match": "天空",
+          "window": "亡、旬空、亦畏忌天空。",
+          "tag": null
+        },
+        {
+          "line": 546,
+          "section": "menh",
+          "match": "空",
+          "window": "忌同宮又兼羊火鈴空作事進退，橫發橫",
+          "tag": null
+        },
+        {
+          "line": 594,
+          "section": "phu_the",
+          "match": "截路空亡",
+          "window": "加羊陀火鈴空劫見截路空亡孤單。",
+          "tag": null
+        },
+        {
+          "line": 639,
+          "section": "tai_bach",
+          "match": "空亡",
+          "window": "羊陀火鈴不聚極怕空亡。",
+          "tag": null
+        },
+        {
+          "line": 642,
+          "section": "tai_bach",
+          "match": "天空",
+          "window": "富足倉箱，如耗劫天空常在官府中破財。",
+          "tag": null
+        },
+        {
+          "line": 653,
+          "section": "tai_bach",
+          "match": "空",
+          "window": "，陷地將同陀火鈴空敗寒儒輩。",
+          "tag": null
+        },
+        {
+          "line": 671,
+          "section": "tat_ach",
+          "match": "空亡",
+          "window": "疾，廉貞同加劫殺空亡，半途傷殘。",
+          "tag": null
+        },
+        {
+          "line": 714,
+          "section": "no_boc",
+          "match": "空",
+          "window": "天機入廟得力，陷空怨主，天梁同晚招",
+          "tag": null
+        },
+        {
+          "line": 745,
+          "section": "quan_loc",
+          "match": "空",
+          "window": "皆吉，無羊陀火鈴空耗全美，紫微同文",
+          "tag": null
+        },
+        {
+          "line": 771,
+          "section": "dien_trach",
+          "match": "空",
+          "window": "後進，加羊陀火鈴空忌全無。",
+          "tag": null
+        }
+      ]
+    },
+    "KIAN": {
+      "label": "見 (palace-section tails)",
+      "count": 68,
+      "byTag": {
+        "OUTSIDE_PALACE_SECTIONS": 13,
+        "PALACE_SECTION": 55
+      },
+      "occurrences": [
+        {
+          "line": 94,
+          "section": "general",
+          "match": "見",
+          "window": "化祿屬土喜見祿存",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 116,
+          "section": "general",
+          "match": "見",
+          "window": "中，空亡惡曜三方見，指是虛名受蔭封",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 147,
+          "section": "menh",
+          "match": "見",
+          "window": "。 天梁太陰巨門見羊陀火鈴忌沖合財",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 164,
+          "section": "menh",
+          "match": "見",
+          "window": "夫益子，若陷地又見羊陀火鈴忌劫，貧",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 180,
+          "section": "menh",
+          "match": "見",
+          "window": "二限偏宜見太陽，添財進業福",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 265,
+          "section": "menh",
+          "match": "見",
+          "window": "方吉拱必盈豐，不見兇殺來沖會，富貴",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 269,
+          "section": "menh",
+          "match": "見",
+          "window": "二限偏宜見太陰，添屋進財福",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 274,
+          "section": "menh",
+          "match": "見",
+          "window": "益，與紫微同度，見火星貴，乙辛己生",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 278,
+          "section": "menh",
+          "match": "見",
+          "window": "廟，與武曲同度，見火星，戊己庚生人",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 288,
+          "section": "menh",
+          "match": "見",
+          "window": "喜人生四墓生，若見火星多橫發，自然",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 379,
+          "section": "menh",
+          "match": "見",
+          "window": "貞火羊陀會兇，不見傷殘定壽夭，只宜",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 417,
+          "section": "menh",
+          "match": "見",
+          "window": "，財官雙美， 若見羊陀火忌中局，旺",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 552,
+          "section": "menh",
+          "match": "見",
+          "window": "安康。 二限宮中見忌星，致災為禍必",
+          "tag": "OUTSIDE_PALACE_SECTIONS"
+        },
+        {
+          "line": 555,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "，太陰同二三人，見羊陀火鈴雖有而克",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 557,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "昌曲左右有三人，見羊陀火鈴空劫孤單",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 558,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "，陷地，只二人，見羊陀火鈴空劫忌，",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 559,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "左右昌曲有三人，見羊陀火鈴空劫有克",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 560,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "人，廉貞同三人，見羊陀火鈴空劫只二",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 561,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "，科權同四五人，見羊陀火鈴空劫減半",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 564,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "相和平有二三人，見殺全無紫微同有三",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 564,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "人，廉貞同二人，見羊陀火鈴空劫孤單",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 565,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "人，天機同二人，見羊陀火鈴空劫少。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 568,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "曲諸宮皆有三人，見羊陀火鈴，廟旺不",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 571,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "祿存相生有兄弟見殺克害招怨。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 575,
+          "section": "huynh_de",
+          "match": "見",
+          "window": "，逢兇殺有刑者不見刑主有兄弟爭鬥。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 584,
+          "section": "phu_the",
+          "match": "見",
+          "window": "相生寵愛夫主貴，見羊陀火鈴空劫遲娶",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 594,
+          "section": "phu_the",
+          "match": "見",
+          "window": "，加羊陀火鈴空劫見截路空亡孤單。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 611,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "，加羊陀火鈴空劫見刑克，子少送終。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 619,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "，武曲同有三人，見羊陀火鈴空劫必克",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 621,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "同再吉星有三人，見羊陀火鈴空劫全無",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 622,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "人，廉貞同一人，見羊陀相生有製，無",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 622,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "陀相生有製，無製見空劫火陀少子。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 623,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "輔單居男三女一，見紫微天府諸吉星主",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 623,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "府諸吉星主貴子，見破殺羊陀火鈴空劫",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 624,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "人加吉星有貴子，見羊陀火鈴空劫減半",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "見",
+          "window": "沖，亦有三四人，見耗殺忌，在本宮絕",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 641,
+          "section": "tai_bach",
+          "match": "見",
+          "window": "貪狼生橫發橫破，見羊火極生橫進之財",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 643,
+          "section": "tai_bach",
+          "match": "見",
+          "window": "天府富足，見羊陀火鈴空劫有成",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 645,
+          "section": "tai_bach",
+          "match": "見",
+          "window": "家計自後更豐盈，見火星三十年前成敗",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 647,
+          "section": "tai_bach",
+          "match": "見",
+          "window": "太陽同入廟守見成家計，天機同財",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 650,
+          "section": "tai_bach",
+          "match": "見",
+          "window": "發財不多，更改方見成家，加羊陀火鈴",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 680,
+          "section": "tat_ach",
+          "match": "見",
+          "window": "和，加吉星災少，見羊陀火鈴空劫常有",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 681,
+          "section": "tat_ach",
+          "match": "見",
+          "window": "弼獨守逢災有救，見羊陀火鈴空劫災多",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 682,
+          "section": "tat_ach",
+          "match": "見",
+          "window": "災，加吉星災少，見羊陀火鈴四肢必傷",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 688,
+          "section": "thien_di",
+          "match": "見",
+          "window": "發財，破軍同貴人見愛，小人不足，加",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 692,
+          "section": "thien_di",
+          "match": "見",
+          "window": "辛苦，天梁同貴人見愛，加羊陀火鈴空",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 717,
+          "section": "no_boc",
+          "match": "見",
+          "window": "鈴有背主之奴，若見空劫怨主會走。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 731,
+          "section": "no_boc",
+          "match": "見",
+          "window": "加吉星衛主起家，見羊陀火鈴耗忌欠力",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 739,
+          "section": "quan_loc",
+          "match": "見",
+          "window": "，會文曲為良巨，見羊陀火鈴方宜，天",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 740,
+          "section": "quan_loc",
+          "match": "見",
+          "window": "入廟文武為良，不見羊陀火鈴吉，太陰",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 745,
+          "section": "quan_loc",
+          "match": "見",
+          "window": "廉貞武曲同權貴，見空劫平常。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 757,
+          "section": "quan_loc",
+          "match": "見",
+          "window": "中清，文武皆良，見羊陀火鈴空劫進退",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 758,
+          "section": "quan_loc",
+          "match": "見",
+          "window": "陷宮成敗有貶謫，見美陀火鈴空劫亦有",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 766,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "同退祖，天相同有見成家業，得左右昌",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 770,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "天相同先見破後方有，七殺同",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 770,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "心不欲，天府同守見成家業，貪狼同晚",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 770,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "業，貪狼同晚置，見火鈴星同極美，田",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 772,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "同自置，天府同守見成家業，天相同先",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 773,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "曲同守祖業榮昌，見羊陀火鈴空劫更少",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 775,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "業，武曲同晚置，見火鈴星守祖業，有",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 778,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "難後易，天機同不見羊陀火鈴空劫，終",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 779,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "宮守祖業榮昌，但見有進退，加羊陀火",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 779,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "祖田少，紫微同有見成家業，廉貞同先",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 787,
+          "section": "dien_trach",
+          "match": "見",
+          "window": "廟加吉星自有置，見空劫全無。",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 795,
+          "section": "phuc_duc",
+          "match": "見",
+          "window": "貪狼同晚年享福，見火鈴星安逸，加羊",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 808,
+          "section": "phuc_duc",
+          "match": "見",
+          "window": "加吉星一生少憂，見羊陀火鈴空劫，湊",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 809,
+          "section": "phuc_duc",
+          "match": "見",
+          "window": "加吉星有喜有福，見羊陀火鈴空劫，心",
+          "tag": "PALACE_SECTION"
+        },
+        {
+          "line": 839,
+          "section": "phu_mau",
+          "match": "見",
+          "window": "吉星得父母庇蔭，見羊陀火鈴湊，離祖",
+          "tag": "PALACE_SECTION"
+        }
+      ]
+    },
+    "TUHOA": {
+      "label": "Tứ Hóa operands in palace sections (忌 / 化X / 科權祿)",
+      "count": 36,
+      "byTag": {
+        "ALL": 36
+      },
+      "occurrences": [
+        {
+          "line": 558,
+          "section": "huynh_de",
+          "match": "忌",
+          "window": "，見羊陀火鈴空劫忌，少宜分居不和。",
+          "tag": null
+        },
+        {
+          "line": 561,
+          "section": "huynh_de",
+          "match": "科權",
+          "window": "人，天機同二人，科權同四五人，見羊陀",
+          "tag": null
+        },
+        {
+          "line": 585,
+          "section": "phu_the",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌，不克主生離，太",
+          "tag": null
+        },
+        {
+          "line": 592,
+          "section": "phu_the",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫深忌。",
+          "tag": null
+        },
+        {
+          "line": 593,
+          "section": "phu_the",
+          "match": "忌",
+          "window": "，加羊陀火鈴空劫忌星有克。",
+          "tag": null
+        },
+        {
+          "line": 601,
+          "section": "tu_tuc",
+          "match": "忌",
+          "window": "加羊陀火玲空劫殺忌主生子女有刑克，",
+          "tag": null
+        },
+        {
+          "line": 628,
+          "section": "tu_tuc",
+          "match": "忌",
+          "window": "有三四人，見耗殺忌，在本宮絕嗣。",
+          "tag": null
+        },
+        {
+          "line": 638,
+          "section": "tai_bach",
+          "match": "化吉",
+          "window": "武曲豐足化吉有巨萬家資，無吉",
+          "tag": null
+        },
+        {
+          "line": 643,
+          "section": "tai_bach",
+          "match": "權祿",
+          "window": "積，廉貞武曲同加權祿為富奢翁。",
+          "tag": null
+        },
+        {
+          "line": 648,
+          "section": "tai_bach",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌，成敗無積聚。",
+          "tag": null
+        },
+        {
+          "line": 654,
+          "section": "tai_bach",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫家忌，東來西去成敗不",
+          "tag": null
+        },
+        {
+          "line": 655,
+          "section": "tai_bach",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌，主成敗而不聚。",
+          "tag": null
+        },
+        {
+          "line": 656,
+          "section": "tai_bach",
+          "match": "忌",
+          "window": "，羊陀火鈴空劫耗忌先無後有。",
+          "tag": null
+        },
+        {
+          "line": 662,
+          "section": "tai_bach",
+          "match": "忌",
+          "window": "財。遇兇惡空劫耗忌星其月損財，招口",
+          "tag": null
+        },
+        {
+          "line": 664,
+          "section": "tat_ach",
+          "match": "化忌",
+          "window": "陷加羊陀火鈴空劫化忌守照如何，又看疾",
+          "tag": null
+        },
+        {
+          "line": 667,
+          "section": "tat_ach",
+          "match": "化忌",
+          "window": "陽頭風，太陰同加化忌，羊陀主眼目有傷",
+          "tag": null
+        },
+        {
+          "line": 674,
+          "section": "tat_ach",
+          "match": "忌",
+          "window": "羊火酒免之疾，加忌有耳目之憂。",
+          "tag": null
+        },
+        {
+          "line": 686,
+          "section": "tat_ach",
+          "match": "忌",
+          "window": "遇兇殺本生人有畏忌其年多災。",
+          "tag": null
+        },
+        {
+          "line": 729,
+          "section": "no_boc",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌背主難招。",
+          "tag": null
+        },
+        {
+          "line": 730,
+          "section": "no_boc",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌，背主盜財而走。",
+          "tag": null
+        },
+        {
+          "line": 731,
+          "section": "no_boc",
+          "match": "忌",
+          "window": "家，見羊陀火鈴耗忌欠力。",
+          "tag": null
+        },
+        {
+          "line": 735,
+          "section": "no_boc",
+          "match": "忌",
+          "window": "主衛家，加空劫耗忌全欠力。",
+          "tag": null
+        },
+        {
+          "line": 736,
+          "section": "no_boc",
+          "match": "忌",
+          "window": "則奴仆歸順。逢兇忌耗殺或恨主而走，",
+          "tag": null
+        },
+        {
+          "line": 741,
+          "section": "quan_loc",
+          "match": "科權祿",
+          "window": "嶸，常人發福，會科權祿為財富之官，貪狼",
+          "tag": null
+        },
+        {
+          "line": 742,
+          "section": "quan_loc",
+          "match": "忌",
+          "window": "名，陷宮及陀鈴劫忌功名無分。",
+          "tag": null
+        },
+        {
+          "line": 743,
+          "section": "quan_loc",
+          "match": "科權祿",
+          "window": "小後大，太陽昌曲科權祿吉美天姿，同權貴",
+          "tag": null
+        },
+        {
+          "line": 754,
+          "section": "quan_loc",
+          "match": "權祿",
+          "window": "職軒勝，武曲同加權祿，文昌文曲顯達，",
+          "tag": null
+        },
+        {
+          "line": 755,
+          "section": "quan_loc",
+          "match": "科權祿",
+          "window": "昌入廟太陽同加吉科權祿，文武之材，同天",
+          "tag": null
+        },
+        {
+          "line": 764,
+          "section": "quan_loc",
+          "match": "忌",
+          "window": "年月財官旺，逢兇忌財官不顯達，有勞",
+          "tag": null
+        },
+        {
+          "line": 771,
+          "section": "dien_trach",
+          "match": "忌",
+          "window": "進，加羊陀火鈴空忌全無。",
+          "tag": null
+        },
+        {
+          "line": 774,
+          "section": "dien_trach",
+          "match": "忌",
+          "window": "入廟田多，陷地加忌及羊陀火鈴空劫田",
+          "tag": null
+        },
+        {
+          "line": 774,
+          "section": "dien_trach",
+          "match": "權祿",
+          "window": "白手自置，同左右權祿及祿存主多田產。",
+          "tag": null
+        },
+        {
+          "line": 779,
+          "section": "dien_trach",
+          "match": "忌",
+          "window": "同先破後有置，耗忌全無。",
+          "tag": null
+        },
+        {
+          "line": 788,
+          "section": "dien_trach",
+          "match": "忌",
+          "window": "田產倍進，逢兇殺忌耗退敗。",
+          "tag": null
+        },
+        {
+          "line": 793,
+          "section": "phuc_duc",
+          "match": "忌",
+          "window": "，加羊陀火鈴空劫忌耗，終身不美之論",
+          "tag": null
+        },
+        {
+          "line": 798,
+          "section": "phuc_duc",
+          "match": "忌",
+          "window": "加羊陀火鈴空劫耗忌勞苦過日。",
+          "tag": null
+        }
+      ]
+    }
+  }
+}
