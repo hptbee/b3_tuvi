@@ -587,3 +587,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - supportingContextV3Registration.test.mjs: ENGINE_CAST positive/negative/uncertain source-host controls, canonical WITHHELD public HTTP/privacy and explicitly in-memory synthetic future-release tests; never authentic editorial approval.
 
 - supportingThienKhongDaoP2.test.mjs: source-bound same-Mệnh Không/Đào conjunction, six actual ENGINE_CAST controls, synthetic invalid/missing operands and exact frozen Giải Thần/legacy compiler preservation. No global aliases, Hồng activation or editorial approval.
+
+- supportingKhongDaoV3Registration.test.mjs: exact full-context canonical WITHHELD identity, actual source/cohost positive/negative/calendar-uncertain ENGINE_CAST and HTTP/private-data boundaries; synthetic future approvals remain memory-only, never real reviews.

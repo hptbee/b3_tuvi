@@ -24,7 +24,7 @@ const prepare=(chart,input)=>prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:h
 const input=()=>({...source.context,raw});
 
 test('the one exact source-stated Khong/Dao conjunction uses the existing /3 compiler and remains private',()=>{
- assert.deepEqual(loaded.inventory.map(r=>r.unitId),['P2:thien_khong:menh:1']);assert.equal(V3_UNIT_IDS.includes(raw.unitId),false,'private preparation must not register a public candidate');
+ assert.deepEqual(loaded.inventory.map(r=>r.unitId),['P2:thien_khong:menh:1']);assert.equal(V3_UNIT_IDS.includes(raw.unitId),true,'the separate canonical successor registers only WITHHELD metadata; the private AST grants no release');
  const result=compileP2Placement(input());assert.equal(result.valid,true);assert.equal(result.sourceFamily,'SUPPORTING_T1');
  assert.equal(result.unit.unitId,raw.unitId);assert.equal(result.unit.statement.valence,'MIXED');
  assert.deepEqual(result.unit.anchors,{stars:[{starId:'thien_khong',role:'host'}],palace:{functionPalaceId:'menh'}});
