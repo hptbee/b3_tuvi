@@ -130,10 +130,21 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDox': '6c6b0752c3066edd9e63fe73ec6299d177dba86d175c5225312cf893e534754f',
     // Huynh Đệ batch 2 (palace family): Thất Sát :1 (J2:566 branch clause, Tý/Ngọ/Dần/Thân).
     'v3u-UDI6dGhhdF9zYXQ6aHV5bmhfZGU6MQ': 'e6ba5eaea7f9dcf44fadd134e9f5a833f4cd39563c9eab61dec7a1b58eca8c75',
+    // Decisions-2 palace units: approved exact digests, previously decision-gated.
+    'v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox': '793b906be3353ff7aedf31ca32fc0b193848bfc532b31cf1177986eff19d67e5',
+    'v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE': '085337f183c8ae7770767c13bb984f9096a72f26ee5b4fb6cc11ae9cd82dcf7b',
+    'v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ': '2dbf70397d70d538050d5092d1006b9a7da60fabf6a159b898c535252d922184',
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE': '80e6e3732912015522d3450bef3c5507527f1c8b7156821b43cb12a1ca260c30',
+    'v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox': '213c10608ee3cb1fc046d4fc9b91880547414876db652bb9a39bbf656f381467',
+    'v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE': 'ac65b35314268fd3aea38d325bb3394e45769ec2e395fce26e364338753f29b5',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg': '7062d74a7ecce11cb5eef505f8c42d1a48b51ab05f944b4f0c1caf92bfb10bf8',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw': '29a4f17fc1c7a6bd374453139898516f8f509c4638bfc411ef6958923a4b09fe',
+    'v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ': 'd5e2f2f5faf157c78f9444c4bf4c035d769156b95be6d38f7269533e1c9cd7f7',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
-// Empty since the base moved to the #430 merge (D-8a and D-8 S1/S2): Thien Co 03a (MDC-D8/1#D8-REG) is served. The real runtime serves
+// Empty under reviewed accepted main base 5bd73fd9 (#438, including #497 and #501):
+// D-8/D-8a and D-1/D-3/P2-SETS decisions are pinned; the production trust gate still fails closed without Git.
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
 export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;

@@ -14,9 +14,11 @@ try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs')
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
-// Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
-// is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
-export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+// Accepted main merge #438 (5bd73fd9) includes D-8a, D-8 S1/S2 and the pinned
+// AI-delegated D-1, D-3 L-10 and P2-SETS decisions. This literal reviewed main
+// base is not request-selectable; the trusted Git adapter checks ancestry,
+// unchanged records and append-only pins. Missing Git/trust fails closed.
+export const V3_DOMAIN_AUTHORITY_BASE='5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
