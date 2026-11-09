@@ -34,7 +34,7 @@ test('three exact source-scoped clauses compile with one digest-bound technical 
   assert.equal(compiled.unit.condition.op,'and');assert.deepEqual(compiled.dependencies,[{unitId:ids[i],kind:'CALCULATION_IDENTITY',key:'luuHaTable',required:T1}]);
   assert.deepEqual(compiled.unit.condition.items.map(n=>n.op),['star_present',i===2?'star_present':'native_sex']);
   assert(compiled.unit.condition.items.every(n=>n.origin==='SOURCE_STATED'));assert.equal(compiled.unit.status.editorialRelease.state,'WITHHELD');assert.equal(compiled.unit.status.sourceFidelity,'NOT_REVIEWED');
-  assert.equal(V3_UNIT_IDS.includes(ids[i]),false,'private compilation is not canonical registration');
+  assert.equal(V3_UNIT_IDS.includes(ids[i]),true,'canonical registration remains explicitly WITHHELD');
  }
  assert.deepEqual(contexts[2].raw.sourceScopeEvidence.unresolvedTerms,[{term:'toán quân lưỡng phá',status:'UNRESOLVED',handling:'RETAIN_LABEL_NOT_EXECUTABLE_NO_FORMATION_ACTIVATION',ownerDecision:'D-2 OPEN'}]);
  assert(loaded.inventory.every(row=>row.compiled&&row.publication==='WITHHELD'&&!row.interpretationAllowed));
@@ -100,5 +100,5 @@ test('all five earlier private supporting definitions and all 64 canonical publi
   const before=JSON.parse(execFileSync('git',['show',`e413d074:${file}`],{cwd:root,encoding:'utf8'})),after=JSON.parse(read(file));
   assert.equal(before[key].length,64);for(const old of before[key]){const current=after[key].filter(row=>row[id]===old[id]);assert.equal(current.length,1);assert.deepEqual(current[0],old,old[id]);}
  }
- const artifact=JSON.parse(read(artifactFile));assert.equal(artifact.candidates.length,64);assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
+ const artifact=JSON.parse(read(artifactFile));assert.equal(artifact.candidates.length,67);assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
 });
