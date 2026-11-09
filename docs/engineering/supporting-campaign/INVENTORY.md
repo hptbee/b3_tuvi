@@ -68,3 +68,21 @@ and /3 compiler. Each cell lists privateCompiledUnitIds; this does not run chart
 grant canonical registration or show source prose publicly. At this checkpoint
 only the two Giải Thần units are canonical, both WITHHELD; Không–Hồng is absent
 from typed units because its source/profile dependency remains unresolved.
+
+
+After #485, all three compiled units have canonical WITHHELD successors:
+Giải Thần at Điền Trạch/Tài Bạch and Không–Đào at Mệnh. There are zero released
+supporting contextual units. Four private proposal records remain source-origin
+evidence; their original scope/binding descriptions are not retroactively
+rewritten into approvals. Consult each current cell's canonicalUnitIds for its
+successor registration. General52/37released/15held/27unregistered is unchanged.
+
+
+After #491/#505, two additional original source proposals and their private typed
+successors are indexed: Thái Tuế with Hoa Cái together at Mệnh, and female Tướng
+Quân at Mệnh. There are six original private proposals and five privately compiled
+source units. Precise source cells remain11; Hoa Cái is a cohost, not a new host
+cell. Current canonical contextual registration remains3 WITHHELD/0 RELEASED.
+Original source-proposal status labels stay historical; compilation and each
+cell's current canonicalUnitIds are separate dimensions. General Tướng Quân's
+independent blockers are not repaired by its contextual successor.

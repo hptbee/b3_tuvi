@@ -4,7 +4,7 @@
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
-    "contextual": "Structured canonical conditions, two private Khoc/Hu Tat Ach proposals and two private Thien Khong Menh cohost proposals; not a survey of the complete classical corpus",
+    "contextual": "Structured canonical conditions plus original private source proposals for Khoc/Hu Tat Ach, Thien Khong cohosts and Tue/Cai/female Tuong Quan Menh; not a survey of the complete classical corpus",
     "placement": "All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate"
   },
   "totals": {
@@ -21,9 +21,9 @@
       "groupOnlyCells": 27,
       "boundedHeadingAbsences": 867
     },
-    "contextualAuthoredPrivateProposals": 4,
-    "contextualCompiledSourceUnits": 3,
-    "contextualCanonicalUnits": 2,
+    "contextualAuthoredPrivateProposals": 6,
+    "contextualCompiledSourceUnits": 5,
+    "contextualCanonicalUnits": 3,
     "contextualReleasedUnits": 0,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -34,6 +34,7 @@
     "Physical branch tokens, Thân overlay, source-subject ambiguity, cohost and school dependencies remain distinct from functional-palace applicability.",
     "Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).",
     "No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.",
+    "Private-proposal scope/binding labels describe source-packet origins; current canonical registration is recorded separately in each cell canonicalUnitIds.",
     "Private compiled unit IDs mean exact source/compiler validation only; they do not imply chart applicability, canonical publication or runtime authorization.",
     "Inventory execution performs no HTTP/React chart acceptance and no independent new placement verification."
   ],
@@ -4604,6 +4605,89 @@
           "editionId": "tan-bien-retypeset-277-cover-1956"
         }
       ]
+    },
+    {
+      "id": "SUP-CONTEXT:thai_tue:menh:T1-3.58-14",
+      "starIds": [
+        "thai_tue"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [
+        "hoa_cai"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+          "source": "T1-THAI-TUE",
+          "startLine": 14,
+          "endLine": 14,
+          "lfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+          "source": "T1-THAI-TUE",
+          "startLine": 1,
+          "endLine": 14,
+          "lfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt",
+          "source": "T1-HOA-CAI",
+          "startLine": 1,
+          "endLine": 7,
+          "lfSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:tuong_quan:menh:T1-3.67-9",
+      "starIds": [
+        "tuong_quan"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+        "pointer": "/records/1"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt",
+          "source": "T1-TUONG-QUAN",
+          "startLine": 9,
+          "endLine": 9,
+          "lfSha256": "449dda2b82066c78cf47fad70e956043e977a16164754ff84e01a75c3bea40e1",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt",
+          "source": "T1-TUONG-QUAN",
+          "startLine": 1,
+          "endLine": 9,
+          "lfSha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
     }
   ],
   "cells": [
@@ -5790,9 +5874,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:thien_khong:menh:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "thien_khong",
@@ -6361,9 +6447,12 @@
       "palaceId": "menh",
       "sourceStatus": "LOCATED",
       "sourceClaimIds": [
-        "thai_tue:conditions:4"
+        "thai_tue:conditions:4",
+        "SUP-CONTEXT:thai_tue:menh:T1-3.58-14"
       ],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:thai_tue:menh:1"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
@@ -9497,9 +9586,12 @@
       "palaceId": "menh",
       "sourceStatus": "LOCATED",
       "sourceClaimIds": [
-        "tuong_quan:conditions:2"
+        "tuong_quan:conditions:2",
+        "SUP-CONTEXT:tuong_quan:menh:T1-3.67-9"
       ],
-      "privateCompiledUnitIds": [],
+      "privateCompiledUnitIds": [
+        "P2:tuong_quan:menh:1"
+      ],
       "headingDiscovery": {
         "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
         "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
@@ -19983,7 +20075,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "3a3c7472629a6b6190eb63d8f2b2ffa32d0f5e889cd9093097525bfd3181da6f",
-    "effectiveV3PacketSha256": "2968a6123d192de025e7805f99bedf52f003e1549f4bd8161c3413ffc25a28b5",
+    "effectiveV3PacketSha256": "785d0c1b25c11f08b1a64b730011537b9ab575aeca2798cf167f353b77a17396",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20006,16 +20098,20 @@
         "sha256": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec"
       },
       {
+        "file": "backend/src/knowledge/semantics/contextualLeaves.js",
+        "sha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25"
+      },
+      {
         "file": "backend/src/knowledge/semantics/interpretationV3/natalCast.js",
         "sha256": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "0e570c40e8ee30ffe739ba1e39e5113fff08c54582f849880ebfa30294e9be5f"
+        "sha256": "654ad5170cdc80254569987ece0aa0fb0ec35dcc453e7ea6d72aad71cb8a825c"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "8d8eb06453e40b9d7f5d4de147cf57dbd4fb0c5c5d72c8394112cab5629881d3"
+        "sha256": "af0d0771649f48ce8a0b86706f879d41af1369a8b41838fe2e95f4008ce9c61a"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20024,6 +20120,10 @@
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-thien-khong-context-registry-pins.v1.json",
         "sha256": "a3ac135d5f7c4fdf13ad335a824464deab990a5ddf1fd0b94367e5327444c824"
+      },
+      {
+        "file": "backend/src/knowledge/semantics/interpretationV3/supporting-tue-cai-tuong-context-registry-pins.v1.json",
+        "sha256": "280bb82ed11a8b8cbe2dd6468b8fb7694fabb5153a935a905647f3180abd852e"
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
@@ -20043,7 +20143,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "2332eaa0bdeb79075eaf226d238050921a5f5689ecd58132d00b367629b8330a"
+        "sha256": "009391e60e746fd5d8b077946a85608a114cbce01c325552d4c9c5fcdd33be44"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
@@ -20258,6 +20358,34 @@
         "sha256": "7f3cfa693f97ad0d49f97479904b57829ad398c631b1f5be86de856f0b2f32d3"
       },
       {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+        "sha256": "8000085317df2b3e3cf116454aa157ab7d3a1f7dde00dc93f7923c0933e84fca"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine-controls.json",
+        "sha256": "d726e99d785c64468249bf9059b7039184a42757c90f6a7b519f547f11c03b8c"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt",
+        "sha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+        "sha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.67.txt",
+        "sha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+        "sha256": "2ba5f3577e4bb65ae878f6846d8c03dc08f6dcbd7b6d2af02b99fc13edceb39f"
+      },
+      {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/validate.mjs",
+        "sha256": "b9e601db69c97b0f439eea533b38e2832eac8718430cebad18d185d5fc6679fa"
+      },
+      {
         "file": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
         "sha256": "5733ac862f38dc80af54e84321af04794381c976cd2946eeea12a92fe74cfb04"
       },
@@ -20432,6 +20560,26 @@
       {
         "file": "docs/knowledge/research/v3-p2-supporting-thien-khong-dao/units.json",
         "sha256": "2cd0475af2d6157094f69dfee5240a45b110f0d2d05ab3cfbb96e6c75a021187"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt",
+        "sha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+        "sha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt",
+        "sha256": "3e6882ffec587bee172f8bd40a1be0be01098d26422527a5b963a4d160648aa9"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json",
+        "sha256": "5ad55aae81c3d507c1ce9814d82e054922ba3f43a922ca23b9667300b84088b9"
+      },
+      {
+        "file": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
+        "sha256": "8fbf429cd45780c1bc54126b6db4f8830aa94172493f75caf07f701974c49466"
       }
     ]
   }
