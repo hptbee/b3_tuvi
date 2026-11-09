@@ -101,7 +101,7 @@ const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_K
  * that the AI ledger records no decision for `digest`. Both default to refusal.
  */
 export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection,hasDecision){
- const records=new Map(packet.records.map(r=>[r.starId,r])),counts=new Map();const superseded=new Set(),supersededByRecord=new Map(),usedCorrections=new Set(),usedFindings=new Set();
+ const records=new Map(packet.records.map(r=>[r.starId,r])),counts=new Map();const superseded=new Set(),supersededByRecord=new Map(),usedCorrections=new Set(),usedFindings=new Set(),postReleaseBases=new Map();
  for(const text of files){
   const f=parseStrictJson(text);
   if(!exact(f,['schema','libraryId','policy','revisions'])||f.schema!==V3_REVISIONS_SCHEMA||f.libraryId!==V3_LIBRARY_ID||f.policy!==RELEASE_POLICY||!Array.isArray(f.revisions)||!f.revisions.length)throw Error('V3_REVISION_MALFORMED');
@@ -117,6 +117,8 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
     // Only a digest with a recorded ledger decision takes this path (an unreviewed one uses pre_publication_correction).
     if(typeof hasDecision!=='function'||hasDecision(record.contentDigest,rev.starId)!==true)throw Error('V3_QA_FINDING_BASE_UNREVIEWED');
     usedFindings.add(id);
+    // The verified base of a post-release correction keeps its recorded decision as history (check-star-ledger).
+    if(!postReleaseBases.has(rev.starId))postReleaseBases.set(rev.starId,new Set());postReleaseBases.get(rev.starId).add(record.contentDigest);
    }else if(correction){
     if(!isCorrection(rev.motivatedBy))throw Error('V3_REVISION_CORRECTION_UNKNOWN');
     const c=RECORDED_V3_CORRECTIONS[rev.motivatedBy.correctionId];
@@ -150,5 +152,5 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
    records.set(rev.starId,record);counts.set(rev.starId,rev.revision);
   }
  }
- return {packet:{...packet,records:packet.records.map(r=>records.get(r.starId))},superseded,supersededByRecord};
+ return {packet:{...packet,records:packet.records.map(r=>records.get(r.starId))},superseded,supersededByRecord,postReleaseBases};
 }
