@@ -9,11 +9,12 @@ import {listFunctionPalaces} from '../../backend/src/engine/palaceCatalog.js';
 import {CANONICAL_SUPPORTING_STAR_IDS, contentDigestOf} from '../../backend/src/knowledge/stars/supportingStarContent.js';
 import {createSupportingStarReleaseRuntime} from '../../backend/src/knowledge/stars/supportingStarRelease.js';
 import {readSupportingInputs, deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
-import {loadSupportingContextSources,loadSupportingThienKhongDaoSources} from '../../backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js';
+import {loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources} from '../../backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js';
 import {compileP2Placement} from '../../backend/src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {readV3Inputs} from '../../backend/scripts/buildV3Release.mjs';
 import {validateContextualSources} from '../../docs/engineering/supporting-campaign/contextual-sources/validate.mjs';
 import {validate as validateThienKhongSources} from '../../docs/engineering/supporting-campaign/thien-khong-menh/validate.mjs';
+import {validate as validateTueTuongSources} from '../../docs/engineering/supporting-campaign/tue-cai-tuong-menh/validate.mjs';
 import {buildPlacementCoverage} from '../../docs/engineering/supporting-campaign/placement/build.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -22,6 +23,7 @@ const COMPLETION = 'docs/engineering/release-preparation/supporting-individual-s
 const HISTORICAL = 'docs/engineering/release-preparation/supporting-backlog/matrix.generated.json';
 const CONTEXT = 'docs/engineering/supporting-campaign/contextual-sources';
 const KHONG = 'docs/engineering/supporting-campaign/thien-khong-menh';
+const TUE_TUONG = 'docs/engineering/supporting-campaign/tue-cai-tuong-menh';
 const PLACEMENT = 'docs/engineering/supporting-campaign/placement/coverage.generated.json';
 const HEADINGS = 'docs/engineering/supporting-campaign/palace-source-index/census.generated.json';
 const ARTIFACT = 'backend/src/knowledge/stars/supporting-star-release.v1.json';
@@ -126,16 +128,28 @@ export function readCampaignInputs(root = ROOT) {
       privateProposalPointer:{file:KHONG+'/candidates.authored.json',pointer:`/records/${i}`},scope:'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED',
       operandBinding:record.cohostStarIds.includes('hong_loan')?'SOURCE_PROFILE_AMBIGUOUS':'SCOPED_SOURCE_READING_NOT_REGISTERED',evidence});
   }
+  validateTueTuongSources(file=>pin(file).toString('utf8'),{verifyEngine:false});
+  pin(TUE_TUONG+'/validate.mjs');
+  const tueTuongPacket=read(TUE_TUONG+'/candidates.authored.json'),tueTuongSources=read(TUE_TUONG+'/sources.json');
+  for(const [i,record]of tueTuongPacket.records.entries()){
+    const evidence=[record.sourceEvidence,...record.sourceContextEvidence].map(e=>{
+      const source=tueTuongSources.sources[e.source];
+      return verifySourceSpan(pin(source.path).toString('utf8'),{...source,family:tueTuongSources.workingPdf.sourceFamily,editionId:tueTuongSources.workingPdf.edition},{...e,lfSha256:e.spanLfSha256});
+    });
+    contextualClaims.push({id:record.proposalId,starIds:[record.starId],palaceIds:[record.palaceId],cohostStarIds:record.cohostStarIds,
+      privateProposalPointer:{file:TUE_TUONG+'/candidates.authored.json',pointer:`/records/${i}`},scope:'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED',
+      operandBinding:record.predicateProposal.sourceReadingStatus,evidence});
+  }
   const placementCoverage = read(PLACEMENT);
   assert.deepEqual(placementCoverage,JSON.parse(JSON.stringify(buildPlacementCoverage(root))),'Placement evidence index is stale'); // Compare the serialized JSON boundary, which omits undefined fields.
   pin('docs/engineering/supporting-campaign/placement/build.mjs');
   pin('docs/engineering/supporting-campaign/placement/input-pins.json');
   const compiledSourceUnits=[];
-  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json']){
+  for(const descriptorPath of ['supporting-context-registry-pins.v1.json','supporting-thien-khong-context-registry-pins.v1.json','supporting-tue-cai-tuong-context-registry-pins.v1.json']){
     const file='backend/src/knowledge/semantics/interpretationV3/'+descriptorPath,descriptor=read(file);
     for(const sourceFile of Object.keys(descriptor.files))pin(sourceFile);
   }
-  for(const loader of [loadSupportingContextSources,loadSupportingThienKhongDaoSources])for(const {packet:sourcePacket,context}of loader(root).contexts)for(const raw of sourcePacket.units){
+  for(const loader of [loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources])for(const {packet:sourcePacket,context}of loader(root).contexts)for(const raw of sourcePacket.units){
     const result=compileP2Placement({...context,raw});assert.equal(result.valid,true,'Private source compilation failed');
     assert.equal(result.sourceFamily,'SUPPORTING_T1');assert.equal(result.unit.status.editorialRelease.state,'WITHHELD');
     compiledSourceUnits.push({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace});
@@ -235,7 +249,7 @@ export function buildSupportingCampaign(input) {
   const released = rows.filter(row => row.general.publication === 'RELEASED').length;
   return {schema: 'b3.supporting-campaign-inventory/1', evaluationAsOf: EVALUATION_AS_OF,
     authority: 'ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION',
-    scope: {general: 'Actual canonical packet, governed artifact and runtime projection', contextual: 'Structured canonical conditions, two private Khoc/Hu Tat Ach proposals and two private Thien Khong Menh cohost proposals; not a survey of the complete classical corpus',
+    scope: {general: 'Actual canonical packet, governed artifact and runtime projection', contextual: 'Structured canonical conditions plus original private source proposals for Khoc/Hu Tat Ach, Thien Khong cohosts and Tue/Cai/female Tuong Quan Menh; not a survey of the complete classical corpus',
       placement: 'All79 successor evidence rows checked against pinned inputs; finite historical/written-rule categories and adopted profile decisions remain separate'},
     totals: {identities: catalog.length, canonical: canonical.size, generalReleased: released, generalWithheld: canonical.size - released, unregistered: catalog.length - canonical.size,
       generalRuntimeProjectedReleased: runtime.releasedStarIds().length, contextualPotentialCells: cells.length, contextualSourceLocatedCells: cells.filter(cell => cell.sourceClaimIds.length).length,
@@ -248,6 +262,7 @@ export function buildSupportingCampaign(input) {
       'Physical branch tokens, Thân overlay, source-subject ambiguity, cohost and school dependencies remain distinct from functional-palace applicability.',
       'Prior triage blockers and placement rows are historical leads; later adopted decisions may supersede them (notably Lưu Hà).',
       'No source availability, rights clearance or editorial eligibility is inferred from a missing or present catalog row.',
+      'Private-proposal scope/binding labels describe source-packet origins; current canonical registration is recorded separately in each cell canonicalUnitIds.',
       'Private compiled unit IDs mean exact source/compiler validation only; they do not imply chart applicability, canonical publication or runtime authorization.',
       'Inventory execution performs no HTTP/React chart acceptance and no independent new placement verification.'],
     cellStatusDefinitions: {source: {LOCATED: 'LOCATED_STRUCTURED_SOURCE_CLAUSE', UNASSESSED: 'NOT_ASSESSED_BEYOND_BOUNDED_CANONICAL_AND_PRIVATE_SOURCE_PACKETS'},
