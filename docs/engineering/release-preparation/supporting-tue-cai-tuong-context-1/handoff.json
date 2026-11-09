@@ -1,0 +1,55 @@
+{
+  "schema": "b3.v3-supporting-source-handoff/1",
+  "scope": "EXACT_SOURCE_AND_CONTENT_BINDING_NOT_REVIEW",
+  "canonicalPrerequisite": "Registered WITHHELD; parent must integrate the reviewed published-executor routing before future release; no review or release is granted here.",
+  "sourceFamilies": 1,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "editorialReview": "REVIEW_NOT_PERFORMED",
+  "publication": "WITHHELD",
+  "records": [
+    {
+      "unitId": "P2:thai_tue:menh:1",
+      "starId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhhaV90dWU6bWVuaDox",
+      "sourceRevision": "39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6",
+      "editorialVersion": "4a81ceb38b1887a73a9ca40f218d48b7a3147ee9e772b5d23874b1910986f74a",
+      "contentDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+      "anchors": {
+        "hostStarId": "thai_tue",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_cai"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dGhhaV90dWU6bWVuaDox"
+    },
+    {
+      "unitId": "P2:tuong_quan:menh:1",
+      "starId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+      "sourceRevision": "98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d",
+      "editorialVersion": "dece02651f443f676f546fd3762ca774ce0c5acd5b4b56b1418a7af386eb1cd6",
+      "contentDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+      "anchors": {
+        "hostStarId": "tuong_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "prepare": "node scripts/release/prepare-ai-review.mjs --library v3 --star v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE"
+    }
+  ],
+  "sourceInputs": [
+    "docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/thai-tue.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+    "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+    "docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/tuong-quan.authored.json",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/tuong-quan-units.json",
+    "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.67.txt"
+  ]
+}

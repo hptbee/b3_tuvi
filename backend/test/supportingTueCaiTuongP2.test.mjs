@@ -29,7 +29,7 @@ test('two separately source-bound clauses use existing and/native_sex preparatio
   assert.equal(result.unit.condition.op,'and');assert.equal(result.unit.exclusion,null);assert.deepEqual(result.dependencies,[]);
   assert.equal(result.unit.statement.clause,input(i).raw.clause);assert(result.unit.condition.items.every(n=>n.origin==='SOURCE_STATED'));
   assert.equal(result.unit.status.editorialRelease.state,'WITHHELD');assert.equal(result.unit.status.sourceFidelity,'NOT_REVIEWED');
-  assert.equal(V3_UNIT_IDS.includes(id),false,'private compilation creates no canonical/public candidate');
+  assert.equal(V3_UNIT_IDS.includes(id),true,'canonical registration is separate; private compiler still grants no publication');
  }
  assert.deepEqual(compileP2Placement(input(0)).unit.condition.items.map(n=>[n.op,n.target,n.starId]),[['star_present','menh','thai_tue'],['star_present','menh','hoa_cai']]);
  assert.deepEqual(compileP2Placement(input(1)).unit.condition.items.map(n=>[n.op,n.starId??null,n.sex??null]),[['star_present','tuong_quan',null],['native_sex',null,'female']]);

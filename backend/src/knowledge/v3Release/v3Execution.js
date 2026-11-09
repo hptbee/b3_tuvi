@@ -14,9 +14,9 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../semantics/interpretationV3/calculationIdentity.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadP2SupportingContext,loadP2SupportingThienKhongDaoContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadP2SupportingContext,loadP2SupportingThienKhongDaoContext,loadP2SupportingTueCaiTuongContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
@@ -123,6 +123,7 @@ function supportingContextRegistry(root,loader=loadP2SupportingContext,unitIds=S
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
  // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
+ let supportingTueTuong; // independent fixed-source successor; no approval implied
  let supportingKhongDao; // fixed source successor, cached failure closed independently
  let supportingContext; // undefined: not built; null: failed, never retried.
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
@@ -157,6 +158,13 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch{supportingKhongDao=null;}}
    if(!supportingKhongDao)return null;
    const out=evaluateP2CrossWaveCells(supportingKhongDao.registries,prepared.handle,[supportingKhongDao.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(unitId)){
+   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch{supportingTueTuong=null;}}
+   if(!supportingTueTuong)return null;
+   const out=evaluateP2CrossWaveCells(supportingTueTuong.registries,prepared.handle,[supportingTueTuong.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

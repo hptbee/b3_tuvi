@@ -121,7 +121,7 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,3);
+ assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,5);
 });
 
 
@@ -129,7 +129,7 @@ test('private typed-source compilation remains separate from canonical registrat
  const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,5);
  const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
  assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,[]);
- assert.equal(r.totals.contextualCanonicalUnits,3);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.equal(r.totals.contextualCanonicalUnits,5);assert.equal(r.totals.contextualReleasedUnits,0);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });
@@ -145,7 +145,7 @@ test('Tue Cai and female Tuong source successors keep original proposal scope, t
   assert.deepEqual(claim.starIds,[star]);assert.deepEqual(claim.palaceIds,['menh']);
   assert.equal(claim.scope,'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED');assert.equal(claim.operandBinding,'SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED');
   assert.ok(claim.evidence.length>=2);assert.deepEqual(cell(star).privateCompiledUnitIds,[`P2:${star}:menh:1`]);
-  assert.deepEqual(cell(star).canonicalUnitIds,[]);assert.deepEqual(cell(star).releasedUnitIds,[]);
+  assert.deepEqual(cell(star).canonicalUnitIds,[`P2:${star}:menh:1`]);assert.deepEqual(cell(star).releasedUnitIds,[]);
  }
  assert.deepEqual(claims.find(c=>c.starIds[0]==='thai_tue').cohostStarIds,['hoa_cai']);
  assert.deepEqual(claims.find(c=>c.starIds[0]==='tuong_quan').cohostStarIds,[]);
