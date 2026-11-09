@@ -167,6 +167,7 @@ export const unitTests = [
     'test/supportingHeldReview.test.mjs',
     'test/supportingContextP2.test.mjs',
     'test/supportingThienKhongDaoP2.test.mjs',
+    'test/supportingTueCaiTuongP2.test.mjs',
     'test/supportingContextV3Registration.test.mjs',
     'test/supportingKhongDaoV3Registration.test.mjs',
     'test/combinationMatch.test.mjs',
