@@ -23,7 +23,14 @@
     "docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json": "4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd",
     "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af",
     "docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json": "203bcc94cdedaadf77fd9563296e45e035dfcba2f0d54eaa60843c68251ff88e",
-    "docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json": "6b0134eca3d8cf96ee0f334c5108313d1751994fed1cc62beae54373f5b923b8"
+    "docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json": "6b0134eca3d8cf96ee0f334c5108313d1751994fed1cc62beae54373f5b923b8",
+    "docs/knowledge/research/v3-p2-dien-trach-units-d2/dien-trach-units.json": "d620e64f797cdb6741b00746a7e532ad50f67c844e1343b4de29ebf908f60c6f",
+    "docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json": "c2d85965269931113b0532487f4e29945986cdbeedaa164a0ad059bd803ba26f",
+    "docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json": "2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf",
+    "docs/knowledge/research/v3-p2-phuc-duc-units-d2/phuc-duc-units-d2.json": "0f1fdae103c8f07d8273db8020593f5eacc8306c3c121ab63f220500e66a074e",
+    "docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json": "3925c9e7a0dba1a6234cb3a9ec4f0a7333646f0928871a01d768d72b841724fa",
+    "docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json": "0c67d5a83f34c8bb129d03cd687762a001d1509474389deeaaa380b076a0bf72",
+    "docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json": "04a79324f100bfda86d0dd67bf720fc784fbbd53db588a9f56350a7ef6d82b95"
   },
   "families": [
     {
@@ -292,6 +299,117 @@
         "P2:thien_co:dien_trach:1": "806345564083d6c70d775a83a8b38a314527b42c8761c4a35fbc030a22b4073f",
         "P2:thien_phu:dien_trach:1": "7b7225a8b7a3909596d45d0bb404dbfa4ea2521fd72486bcbc78df70740f9d47",
         "P2:thien_luong:dien_trach:1": "4a3345c7a8b7dc94b1343e8b7209a598e1f3cb537a3549416fc16d1e49586480"
+      }
+    },
+    {
+      "id": "dientrachd2",
+      "palace": "dien_trach",
+      "packetRef": "docs/knowledge/research/v3-p2-dien-trach-units-d2/dien-trach-units.json",
+      "stars": [
+        "pha_quan",
+        "thien_dong"
+      ],
+      "packet": "e416f9480293dafaf9822651a88beea5e6f3e2bae914bfbb2c6378f6565f1a2c",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:pha_quan:dien_trach:1": "4b079c8158148a346fd6ec6a46988f1532382bb56bee2bc224f14377d6d8a889",
+        "P2:thien_dong:dien_trach:1": "dc1a6d4337e97c6808bd4459cf29c30e8ba5696ee4a05c479f79cffaacd12202"
+      }
+    },
+    {
+      "id": "huynhded2",
+      "palace": "huynh_de",
+      "packetRef": "docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json",
+      "stars": [
+        "thien_tuong"
+      ],
+      "packet": "a0bc00752e3c8a61fc040b799c0f389ed0dd98b8197304bf94cde094fdae9db6",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_tuong:huynh_de:1": "bd746ac716938f7bdc3b72cbb2c4c5c26c70284cf1caa8a49a1ec7d920c065ad"
+      }
+    },
+    {
+      "id": "phuthed2",
+      "palace": "phu_the",
+      "packetRef": "docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json",
+      "stars": [
+        "thien_dong"
+      ],
+      "packet": "7b7c498d6e56a7bd6f11b648d0fe6b6987fd90c42a90c9b3b0558292f2c6c241",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_dong:phu_the:1": "a9ffd5914545b194080b3db308318beb94292d7c8733a7accf1adc2c8ce93ad9"
+      }
+    },
+    {
+      "id": "phucducd2",
+      "palace": "phuc_duc",
+      "packetRef": "docs/knowledge/research/v3-p2-phuc-duc-units-d2/phuc-duc-units-d2.json",
+      "stars": [
+        "thai_duong",
+        "thien_phu"
+      ],
+      "packet": "0197ce97a39713787d35f189c7d3a1509276cd5fd0ef0661190040a5d9df22bf",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_duong:phuc_duc:1": "dbc20602f3f82865543908490ba208e1f12c949f6565fe94b8023557d332e81c",
+        "P2:thai_duong:phuc_duc:2": "287e9e66c5bea880627a894b0d85a4263291165b249c26f03190b1be7f481f9e",
+        "P2:thien_phu:phuc_duc:1": "7d6a909668561a07d78b4eaec4dfe27aebec5f98e46d62a2ecbd54abe9caa81d"
+      }
+    },
+    {
+      "id": "taibachd2",
+      "palace": "tai_bach",
+      "packetRef": "docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json",
+      "stars": [
+        "thien_tuong"
+      ],
+      "packet": "a44111fcbb20dc2ff0320f9283fac479867a5d99561f7365e123b6346eb47825",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_tuong:tai_bach:2": "cbde84f2411636de25f948146eb5144b9c8bc3a28942a7df319590719d96fb5b",
+        "P2:thien_tuong:tai_bach:3": "aa78d484af8878d004f1bd7b679260c94c8322a0e349815ee04fac89b3ee5670"
+      }
+    },
+    {
+      "id": "tatachd2",
+      "palace": "tat_ach",
+      "packetRef": "docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json",
+      "stars": [
+        "cu_mon"
+      ],
+      "packet": "4f1e96a5fc0571b5f329c68c00e5586bc5f2c97a4138da4f7af717aaa9ec2cc0",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:cu_mon:tat_ach:1": "ecb5c4b8197dd11b68c22f2a06e7f0d712f90be2c158b2d43b78c6cfa69c1d40"
+      }
+    },
+    {
+      "id": "tutucd2",
+      "palace": "tu_tuc",
+      "packetRef": "docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json",
+      "stars": [
+        "thien_tuong"
+      ],
+      "packet": "e2b17fda92dafc5ac12336e314d6166470362237d320fe1b3d4a272b84db5caa",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thien_tuong:tu_tuc:1": "a342beaad4313301868fbb0af2c9ce216a128c44e9d9649bee22e689dc051f06"
       }
     }
   ]

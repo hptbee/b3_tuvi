@@ -282,9 +282,9 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(117);expect(committedReleasedCount).toBe(106);
- // Withheld: the six OD-PP-1 commissioned rejections and the Quan Lộc batch (Thiên Đồng 04a is served again after V3-QA-02).
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+ expect(artifact.candidates).toHaveLength(127);expect(committedReleasedCount).toBe(106);
+ // Withheld: the six OD-PP-1 commissioned rejections and the Quan Lộc batch (Thiên Đồng 04a is served again after V3-QA-02). Plus the ten decisions-2 palace units (WITHHELD until their decisions are active).
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:pha_quan:dien_trach:1','P2:thien_dong:dien_trach:1','P2:thien_tuong:huynh_de:1','P2:thien_dong:phu_the:1','P2:thai_duong:phuc_duc:1','P2:thien_phu:phuc_duc:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:cu_mon:tat_ach:1','P2:thien_tuong:tu_tuc:1']);
 });
 // Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
 it.each([

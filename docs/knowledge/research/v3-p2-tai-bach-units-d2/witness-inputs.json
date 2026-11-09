@@ -1,0 +1,690 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "oracle": "INTRINSIC_DECIDED_SEMANTICS (primary trees, Hóa Kỵ leaf as host presence, non-庚 years where it decides); primaryTreeToday = school guard on, decisions inactive; registeredPathToday = UNRESOLVED / P2_DECISION_PENDING for every role by design",
+  "cases": [
+    {
+      "id": "P2:thien_tuong:tai_bach:2#positive",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "positive",
+      "input": {
+        "year": 1962,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "phuong_cac",
+          "giai_than",
+          "thien_quan",
+          "hoa_khoa",
+          "bach_ho"
+        ]
+      },
+      "expected": "APPLIES",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "The seat holds with no tail member (羊陀火鈴空劫, 大耗/小耗, Hóa Kỵ) and no supporting star of the CO-1 arms in Tài Bạch or opposite, in a non-庚 year: APPLIES under the decided semantics. Today the primary tree is UNRESOLVED (Hóa Kỵ leaf guarded) and the registered path gives UNRESOLVED / P2_DECISION_PENDING."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#excluded_sat6",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "excluded_sat6",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "The seat holds and one of 羊陀火鈴空劫 is in Tài Bạch: the adverse end tail governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#excluded_dai_hao",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "excluded_dai_hao",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 28,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "thien_y",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_dieu",
+          "dau_quan",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "dia_giai",
+          "phong_cao",
+          "thien_quy",
+          "tam_thai",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "tieu_hao",
+          "truc_phu",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Decided operand fires: 大耗 (dai_hao) is in Tài Bạch, a member of 耗 under HAO-A: EXCLUDED (matched member dai_hao; HAO-B 大耗-only agrees)."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#excluded_tieu_hao",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "excluded_tieu_hao",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "van_xuong",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "dau_quan",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "thai_phu",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "dai_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Decided operand fires: 小耗 (tieu_hao) is in Tài Bạch, a member of 耗 under HAO-A: EXCLUDED (matched member tieu_hao). Under the disclosed HAO-B reading (大耗 only) this chart would not be excluded by 耗."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#excluded_hoa_ky",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "excluded_hoa_ky",
+      "input": {
+        "year": 1969,
+        "month": 2,
+        "day": 25,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong",
+          "tau_thu",
+          "quan_phu_f9",
+          "van_xuong",
+          "van_khuc",
+          "long_tri",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "hoa_cai",
+          "tam_thai",
+          "bat_toa",
+          "thien_dieu",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "dia_giai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "dieu_khach",
+          "linh_tinh",
+          "qua_tu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Decided operand fires: Hóa Kỵ is in Tài Bạch in a non-庚 year (忌 = 化忌, L-10): EXCLUDED. Today the leaf is TU_HOA_BINDING_UNRESOLVED, so the primary tree is UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#support_only",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "support_only",
+      "input": {
+        "year": 1962,
+        "month": 1,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "thien_quan",
+          "bach_ho"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "ta_phu",
+          "phi_liem",
+          "tang_mon",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "A supporting star of the CO-1 arms (J2:653-656) is in Tài Bạch with no tail member: its arm is UNRESOLVED (grade, 家忌 / 耗忌 open as authored in v3-p2-tai-bach-units-2): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#opposite_only_tail_star",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "opposite_only_tail_star",
+      "input": {
+        "year": 1962,
+        "month": 1,
+        "day": 7,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "thanh_long",
+          "thien_giai",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "hoa_cai",
+          "benh_phu",
+          "thai_tue",
+          "dia_kiep",
+          "hoa_tinh",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "A tail member sits only in the opposite palace: the host gate does not fire, so the primary result is APPLIES; the HOST_PLUS_OPPOSITE alternative is decisive, so the served state is APPLIES_UNDER_CONVENTION with disclosure, never a plain positive."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#wrong_host",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "primaryTreeToday": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:2#listed_cohost",
+      "unitId": "P2:thien_tuong:tai_bach:2",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "hoa_tinh",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "primaryTreeToday": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng shares Tài Bạch with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#positive",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "positive",
+      "input": {
+        "year": 1963,
+        "month": 3,
+        "day": 25,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thieu_duong",
+          "benh_phu",
+          "thien_khong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "long_duc",
+          "thien_giai",
+          "phong_cao",
+          "thien_tru",
+          "hoa_loc",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "The seat holds with no tail member (羊陀火鈴空劫, 大耗/小耗, Hóa Kỵ) and no supporting star of the CO-1 arms in Tài Bạch or opposite, in a non-庚 year: APPLIES under the decided semantics. Today the primary tree is UNRESOLVED (Hóa Kỵ leaf guarded) and the registered path gives UNRESOLVED / P2_DECISION_PENDING."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#excluded_sat6",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "excluded_sat6",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "dia_kiep",
+          "hoa_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "The seat holds and one of 羊陀火鈴空劫 is in Tài Bạch: the adverse end tail governs, EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#excluded_hoa_ky",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "excluded_hoa_ky",
+      "input": {
+        "year": 1969,
+        "month": 8,
+        "day": 19,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thieu_duong",
+          "ta_phu",
+          "van_khuc",
+          "bat_toa",
+          "benh_phu",
+          "thien_khong",
+          "dia_vong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "pha_quan",
+          "thanh_long",
+          "long_duc",
+          "huu_bat",
+          "van_xuong",
+          "tam_thai",
+          "linh_tinh",
+          "thien_la"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Decided operand fires: Hóa Kỵ is in Tài Bạch in a non-庚 year (忌 = 化忌, L-10): EXCLUDED. Today the leaf is TU_HOA_BINDING_UNRESOLVED, so the primary tree is UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#support_only",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "support_only",
+      "input": {
+        "year": 1962,
+        "month": 2,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "tau_thu",
+          "ta_phu",
+          "van_xuong",
+          "duong_phu",
+          "hoa_quyen",
+          "hoa_khoa",
+          "tang_mon",
+          "thien_khoc",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "huu_bat",
+          "van_khuc",
+          "hoa_cai",
+          "thien_tai",
+          "thien_tho",
+          "thien_quan",
+          "da_la",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "dia_vong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "A supporting star of the CO-1 arms (J2:653-656) is in Tài Bạch with no tail member: its arm is UNRESOLVED (grade, 家忌 / 耗忌 open as authored in v3-p2-tai-bach-units-2): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#opposite_only_tail_star",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "opposite_only_tail_star",
+      "input": {
+        "year": 1962,
+        "month": 4,
+        "day": 7,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "tau_thu",
+          "duong_phu",
+          "hoa_quyen",
+          "tang_mon",
+          "thien_khoc",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_giai",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tai",
+          "thien_quan",
+          "da_la",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "dia_vong"
+        ]
+      },
+      "expected": "APPLIES",
+      "primaryTreeToday": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "A tail member sits only in the opposite palace: the host gate does not fire, so the primary result is APPLIES; the HOST_PLUS_OPPOSITE alternative is decisive, so the served state is APPLIES_UNDER_CONVENTION with disclosure, never a plain positive."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#wrong_host",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "primaryTreeToday": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is not in Tài Bạch: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#wrong_cohost",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "bat_toa",
+          "hoa_tinh",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "primaryTreeToday": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is in Tài Bạch with another main star, not Tử Vi: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:tai_bach:3#solo_host",
+      "unitId": "P2:thien_tuong:tai_bach:3",
+      "role": "solo_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "primaryTreeToday": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is alone among main stars in Tài Bạch: the pair unit does not apply."
+    }
+  ]
+}

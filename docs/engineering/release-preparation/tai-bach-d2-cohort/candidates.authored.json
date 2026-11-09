@@ -1,0 +1,539 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "tai-bach-d2-cohort",
+ "about": "Private draft editorial preparation for two READY_PENDING_DECISION Tài Bạch units (Thiên Tướng solo opening and Thiên Tướng + Tử Vi pair, J2:648); pending MDC-D3/1#L-10 and MDC-P2SETS/1#P2-HAO; no editorial approval, decision activation or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json",
+  "sha256": "3925c9e7a0dba1a6234cb3a9ec4f0a7333646f0928871a01d768d72b841724fa"
+ },
+ "sources": [
+  {
+   "id": "J2-634",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 634,
+   "endLine": 634,
+   "sha256": "a04958767afe34435f5fa56c87f0dc776e403b64358e740095c4a06c5c4dd0c9",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-648",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 648,
+   "endLine": 648,
+   "sha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-653",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 653,
+   "endLine": 653,
+   "sha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-654",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 654,
+   "endLine": 654,
+   "sha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-655",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 655,
+   "endLine": 655,
+   "sha256": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔右弼，諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，主成敗而不聚。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-656",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 656,
+   "endLine": 656,
+   "sha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json",
+   "sha256": "3925c9e7a0dba1a6234cb3a9ec4f0a7333646f0928871a01d768d72b841724fa",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "DECISION-RECORD:M3-D3",
+   "path": "docs/planning/adoption/M3-D3.ai-delegated.json",
+   "sha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "decision record for MDC-D3/1 (L-10)"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/P2-SETS.ai-delegated.json",
+   "sha256": "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "decision record for MDC-P2SETS/1 (P2-HAO)"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_tuong:tai_bach:2",
+   "editorialVersion": "tai-bach-d2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Tài Bạch: “phú túc”, tức tiền của đầy đủ, sung túc."
+    ],
+    "conditionVi": "Thiên Tướng ở cung Tài Bạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Tướng đồng cung Tử Vi, Vũ Khúc hoặc Liêm Trinh, mục Thiên Tướng có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Lời luận nói về tiền của, tài lộc (tài bạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ, thành bại vô tích tụ”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao hoặc Kỵ thì có thành có bại, không tích tụ được; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Chữ “Hao” trong câu này được hiểu là Đại Hao hoặc Tiểu Hao (gặp một trong hai sao là đủ); khi lời luận bị loại vì Hao, kết quả nêu rõ sao nào đã gặp. Có cách hiểu khác chỉ tính Đại Hao; theo cách hiểu ấy, Tiểu Hao một mình không loại lời luận. Phá Quân không được tính là Hao. Chữ “Kỵ” được hiểu là Hóa Kỵ (theo năm sinh) nằm ở cung Tài Bạch. Bảng an Tứ Hóa không có trong quyển 2 của sách; chỉ dùng những trường hợp mà các bảng của các trường phái đã đăng ký đều thống nhất. Với can Canh, các trường phái an Hóa Kỵ khác nhau, nên chưa xác định được và sự khác biệt giữa các trường phái được nêu rõ; lời luận bất lợi không bị ẩn đi vì lý do ấy. Cũng có cách hiểu thiểu số cho rằng “Kỵ” ở đây chỉ Đà La; cách hiểu ấy được ghi nhận. Lời luận cũng không được hiển thị khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: các mục của những sao này trong cùng phần Tài Bạch có câu gắn với độ sáng của sao (chưa có bảng được chấp nhận) hoặc với “Hao Kỵ”, “gia Kỵ” mà gói nghiên cứu này chưa xét lại, nên chưa xác định được. Khi các sao bất lợi ấy chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị và điều này được ghi rõ.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tiền bạc, tài sản thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số. Lời luận này chỉ được hiển thị sau khi các quyết định về cách hiểu chữ “Hao” (MDC-P2SETS/1, P2-HAO) và về Tứ Hóa (MDC-D3/1, L-10) có hiệu lực; trước đó lời luận được giữ lại.",
+    "detailVi": "Câu “Thiên Tướng phú túc” là câu mở đầu mục Thiên Tướng trong cung Tài Bạch. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng của sao.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Tướng đứng một mình ở cung Tài Bạch. Khi Thiên Tướng đồng cung chính tinh khác, mục Thiên Tướng có các câu riêng (với Tử Vi: “tài khí hoành tiến”; với Vũ Khúc: “gia tứ sát bách công sinh tài”; với Liêm Trinh: “thương cổ sinh tài”). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Tài Bạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "servedUnder": {
+    "decisions": [
+     "MDC-D3/1#L-10",
+     "MDC-P2SETS/1#P2-HAO"
+    ],
+    "adoptionRecordSha256s": [
+     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
+     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+    ]
+   },
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "2cd3cf96ebc8e4edcbe31c68fd2719d8124e55e9395d65fa82615063a1b2af82",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "64da787d5130fccc49a94ee984c5aed3ae3d9d196abd39bd531b716e8d99cfb7",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "51af690649f50ef7fa1cd6ded857570798a04af090f4b5904de34f397b0b27c6",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "cef939e596661cc83913eb4240819831a8dc28ff3856e5dd0c01fa78c695e917",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "f31684f0f8594c213f1aee01e9367687eaabeb67d11741be6588f9733c89daec",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "0abd44f8d40cf931e827ed31d484413d11ef55a1cdbab8e51bad4d7c80e7a5a0",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "9a1cb188e68d251cd468b6f2cd8520c6219fc5cbcaba289568b4bfe5958d22dc",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  },
+  {
+   "unitId": "P2:thien_tuong:tai_bach:3",
+   "editorialVersion": "tai-bach-d2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Tài Bạch: đồng cung Tử Vi thì “tài khí hoành tiến”, tức tiền của đến nhiều và bất ngờ."
+    ],
+    "conditionVi": "Thiên Tướng và Tử Vi phải cùng ở cung Tài Bạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về tiền của, tài lộc (tài bạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thiên Tướng, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ, thành bại vô tích tụ”: trong cung Tài Bạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hao hoặc Kỵ thì có thành có bại, không tích tụ được; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Câu cuối mục này được hiểu là áp dụng cho cả câu về cặp sao; có cách hiểu khác cho rằng nó không áp dụng cho câu này, cách hiểu ấy được ghi nhận. Chữ “Hao” trong câu này được hiểu là Đại Hao hoặc Tiểu Hao (gặp một trong hai sao là đủ); khi lời luận bị loại vì Hao, kết quả nêu rõ sao nào đã gặp. Có cách hiểu khác chỉ tính Đại Hao; theo cách hiểu ấy, Tiểu Hao một mình không loại lời luận. Phá Quân không được tính là Hao. Chữ “Kỵ” được hiểu là Hóa Kỵ (theo năm sinh) nằm ở cung Tài Bạch. Bảng an Tứ Hóa không có trong quyển 2 của sách; chỉ dùng những trường hợp mà các bảng của các trường phái đã đăng ký đều thống nhất. Với can Canh, các trường phái an Hóa Kỵ khác nhau, nên chưa xác định được và sự khác biệt giữa các trường phái được nêu rõ; lời luận bất lợi không bị ẩn đi vì lý do ấy. Cũng có cách hiểu thiểu số cho rằng “Kỵ” ở đây chỉ Đà La; cách hiểu ấy được ghi nhận. Lời luận cũng không được hiển thị khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Tài Bạch: các mục của những sao này trong cùng phần Tài Bạch có câu gắn với độ sáng của sao (chưa có bảng được chấp nhận) hoặc với “Hao Kỵ”, “gia Kỵ” mà gói nghiên cứu này chưa xét lại, nên chưa xác định được. Khi các sao bất lợi ấy chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị và điều này được ghi rõ.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tiền bạc, tài sản thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số. Lời luận này chỉ được hiển thị sau khi các quyết định về cách hiểu chữ “Hao” (MDC-P2SETS/1, P2-HAO) và về Tứ Hóa (MDC-D3/1, L-10) có hiệu lực; trước đó lời luận được giữ lại.",
+    "detailVi": "Câu “Tử Vi đồng tài khí hoành tiến” thuộc mục Thiên Tướng; “hoành tiến” là tiền của đến bất ngờ, ngoài dự tính, và được giữ nguyên nghĩa ấy. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng của sao.",
+    "relationNoticeVi": "Mục Tử Vi trong phần Tài Bạch luận cùng cặp sao này theo cách khác: “Thiên Tướng đồng tài bạch súc tích”, tức tiền của tích tụ được. Hai câu thuộc hai mục khác nhau, cùng là lời luận cát lợi nhưng nói khác nhau; chúng được nêu song song, không gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Tài Bạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tài Bạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "servedUnder": {
+    "decisions": [
+     "MDC-D3/1#L-10",
+     "MDC-P2SETS/1#P2-HAO"
+    ],
+    "adoptionRecordSha256s": [
+     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
+     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+    ]
+   },
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "tai_bach",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "81539b08913966ca371c2ccd83e8c4b4cc8f61753b7feecefbd83f70c7359ac6",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "f7d5f51504d549a7a476239b150c754e85a625a134c4302a36efd37854216cd0",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "0171076199e044d40decae15cd93ed8045de07ffe0ebbb717656681778365762",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "cef939e596661cc83913eb4240819831a8dc28ff3856e5dd0c01fa78c695e917",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "31951081d568871890cafed65b82cb14ca8baca5242a8efeaf9f43c03c4fa30f",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "b11ef3e0e6a49125f05d900d18b8b15b76fdf82bace9e1caef964cf135837882",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "9a1cb188e68d251cd468b6f2cd8520c6219fc5cbcaba289568b4bfe5958d22dc",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "311d44119e58b487dfc3c164cdc758f983e1111c81eabc08bb61ee98dbe82a20",
+     "sourceIds": [
+      "J2-634",
+      "J2-648",
+      "J2-653",
+      "J2-654",
+      "J2-655",
+      "J2-656",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "DECISION-RECORD:M3-D3",
+      "DECISION-RECORD:P2-SETS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}
