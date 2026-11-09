@@ -54,7 +54,9 @@ test('all eight reachable real casts exercise cohosts, same palace, female/male 
 test('missing sex/chart/calendar are unresolved or non-evaluable, never a fabricated source match',()=>{
  const fixture=controls.find(c=>c.id==='tuong-female-host-positive'),cast=castLocalChart(fixture.input),prepared=prepare(cast.normalizedChart,fixture.input);
  const noCalendar=evaluateP2CrossWaveCells([loaded.registry],prepared.handle,cells);assert(noCalendar.cells.every(c=>c.units.every(u=>u.applicability.result==='NOT_EVALUABLE')));
- // SYNTHETIC unavailable natal operand. Such an incomplete birth input is not claimed reachable through casting.
+ // Existing native-sex resolution may use consistent amDuong when input.gender is absent.
+ const fallback=structuredClone(cast.normalizedChart);fallback.input.gender=null;const fallbackHandle=prepare(fallback,fixture.input);assert.equal(fallbackHandle.valid,true);assert.equal(evaluateV3Condition({op:'native_sex',sex:'female'},fallbackHandle.handle).status,'MATCH');
+ // SYNTHETIC unavailable natal operand. Remove both sources; this is not a reachable cast.
  const missing=structuredClone(cast.normalizedChart);missing.input.gender=null;missing.amDuong=null;
  const handle=prepare(missing,fixture.input);assert.equal(handle.valid,true);
  assert.equal(evaluateV3Condition({op:'native_sex',sex:'female'},handle.handle).status,'UNRESOLVED');

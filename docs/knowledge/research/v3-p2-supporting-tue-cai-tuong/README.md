@@ -61,7 +61,10 @@ counterexample, female nonhost and two uncertain nominal positives. Their class
 is engine replay, never independently justified natal placements. Incomplete
 sex is a labelled synthetic missing-operand case; no unreachable birth input
 is fabricated. Missing calendar/required natal input must be NOT_EVALUABLE;
-unknown leaf sex is UNRESOLVED, never a manufactured match.
+unknown leaf sex is UNRESOLVED, never a manufactured match. The existing native-sex
+resolver can use consistent amDuong when input.gender is absent. Synthetic missing
+sex removes both sources; conflicting input and amDuong remains UNRESOLVED.
+That epistemic unknown is not collapsed into technical missing-date non-evaluability.
 
 ```sh
 node docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/build-pins.mjs --check
