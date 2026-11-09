@@ -55,9 +55,9 @@
     }
   },
   "leadSelection": {
-    "by": "Lead (selection prepared by the delegated decision preparer; confirmed only by the Lead at PR review)",
-    "option": "D1-B with DN-COMBINED",
-    "rationale": "Both independent AI reviews select D1-B; D1-B review finds no blocking defect; only option grading J2 text by J2 own table; DN-COMBINED supported by J2:164 with J2:165-170 and decisive only where both agree. See docs/knowledge/research/chinhtinh-d1-resolution/DECISION_RECORD.md."
+    "by": "Lead (campaign coordinator; a Claude agent, not a human reviewer), selected at PR #497 review on 2026-11-09",
+    "option": "D1-B with S1, S2, S4 (DN-COMBINED decisive only where J2:164 and J2:165-170 agree)",
+    "rationale": "Both independent AI reviews (a8687825c973c9fd4, a25a980a4da3ea07d) concur; no blocking defect; 0 released units changed in the activation regression. Q-BR-01a, cross-line contest, NO_REFERENT, UNKNOWN_CELL, li/li-yi, WQC and the P2 hook extension stay UNRESOLVED. See docs/knowledge/research/chinhtinh-d1-resolution/DECISION_RECORD.md."
   },
   "profileApproval": {
     "profileId": "w2-iztro-juan2",

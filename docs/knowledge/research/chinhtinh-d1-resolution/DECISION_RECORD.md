@@ -17,7 +17,11 @@ This is a general delegation. It does not adopt any specific profile.
 
 Both reviewers were fresh Opus subagents, given only the package and the evidence. Neither saw the other's report.
 
-## (c) Selection prepared for the Lead
+## (c) Selection
+
+**Lead selection (2026-11-09, at PR #497 review; the Lead is the campaign coordinator, a Claude agent, not a human reviewer):** D1-B with S1, S2, S4. DN-COMBINED is decisive only where J2:164 and J2:165-170 agree. Q-BR-01a, the cross-line contest, NO_REFERENT, UNKNOWN_CELL, 利/利益, WQC and the P2 hook extension stay UNRESOLVED. Lead's rationale: both independent reviews concur, no blocking defect, 0 released units changed. The machine record's `leadSelection` carries the same text (record sha256 `77007cff…`).
+
+### As prepared for the Lead
 
 **Option D1-B.** Statements S1, S2 and S4 activate:
 - `MDC-D1-D6/1#D1`: BR-BIND/1, BR-CONTEST/1 (agreement only) and BR-ATTRIBUTION/1;
@@ -52,7 +56,7 @@ On the `d1bPlusDnCombined` tally of `chinhtinh-d1-ready/simulation.generated.jso
 - `no_boc:thai_duong` and `tai_bach:thai_duong` stay UNRESOLVED. The grid charts carry no hour (`HOUR_UNKNOWN`), and even with an hour only 子/午 decide.
 - The remaining 27 cells keep the #493 reasons: NO_REFERENT, CROSS_LINE_GRADE_CONTEST, OVERLAY_PENDING_QBR01A, UNKNOWN_CELL, and non-D-1 operands.
 
-Released readings: none of the 22 released M3 units has a D-1 blocker. The activation test checks that their outcomes are unchanged.
+Released readings: none of the released M3 units has a D-1 blocker; the activation test checks that their outcomes are unchanged. Six results change indirectly (Rule E peer, CONTESTED→APPLIES_UNDER_CONVENTION, unreleased); see the PR body for unit ids.
 
 ## Limits
 
