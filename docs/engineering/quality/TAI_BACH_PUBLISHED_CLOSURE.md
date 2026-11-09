@@ -28,3 +28,32 @@ A completely cold HTTP executor, before the frontend helper's initial pilot prep
 The first equivalence-test draft compared differently ordered registry rows and failed; the final test compares complete rows by canonical unit identity. No applicability data was normalized or omitted.
 
 Full-suite, hosted CI, frontend acceptance, release-builder and independent-review outcomes are not claimed here. The parent integration must register/classify the new test, run affected frontend acceptance and perform independent code/security review before push. Existing frozen evidence, release artifacts and ledger bytes are unchanged. Docker remains deferred.
+
+## Parent integration receipt
+
+At the bounded loader plus current assertion changes, the five previously failing
+frontend HTTP files passed **93/93 tests, zero skipped** in two exact-file runs:
+ChartReadings.http (80), M2VuKhucPresentation (5), P2ThienTuongPresentation (2)
+in 118.93 s, then RealV3PublicPresentation (2) and B19D19Preparation.http (4)
+in 43.95 s. Logs: `/tmp/phutinh-tai-bounded-five.log` and
+`/tmp/phutinh-tai-bounded-two.log`. The first command's two misspelled filename
+filters matched only three files; the remaining exact two paths were then run.
+This is targeted evidence, not a full frontend-suite result.
+
+The updated UI assertions require the actual distinct calendar-uncertainty copy
+and continue rejecting transport-error copy and interpretation leakage. The
+literal artifact witness test retains equality against every authorized released
+identity and records all 17 withheld identities (62 total, 45 released).
+The M2 fixture generator replay preserved all four observations and every other
+field; only the executor source fingerprint changed. Both new backend tests are
+registered and classified once. Independent code/security review found no
+confirmed issues; the reviewer independently ran two closure/mutation cases and
+inspected the heavy parity/HTTP receipts. A second independent review checked
+all six integration/test changes and independently passed classification.
+
+The subsequent merge retains the paired Lưu Hà metadata transport from #507;
+this performance change adds no table-dependent interpretation or identity guard.
+Full integrated acceptance remains pending. No deadline, release state, privacy
+filter or engine formula was weakened.
+
+Post-merge M2 fixture/source/publication regressions plus classification: **4/4 PASS**, zero skipped, 33.99 s (`/tmp/phutinh-tai-bounded-integration-backend.log`).
