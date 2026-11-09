@@ -117,7 +117,7 @@ function quanLocRegistry(root,corpus){
  * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
  * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
  * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
- * `underDecision` (wave units only): evaluate under the owner domain-contract `capability` given at construction. Without that
+ * `underDecision` (wave and palace-family units only): evaluate under the owner domain-contract `capability` given at construction. Without that
  * capability the call returns null (fail closed); a record that does not declare a decision is never evaluated this way.
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
@@ -132,7 +132,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
-  if(underDecision&&(!capability||!WAVE_UNIT_IDS.includes(unitId)))return null;
+  // Wave (M3 Menh) and palace-family units may be evaluated under the owner/delegated capability; every other family never is.
+  if(underDecision&&(!capability||!(WAVE_UNIT_IDS.includes(unitId)||PALACE_FAMILY_UNIT_IDS.includes(unitId))))return null;
   if(WAVE_UNIT_IDS.includes(unitId)){
    const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],underDecision?{calendarCertainty,capability}:{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
@@ -146,7 +147,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   }
   if(PALACE_FAMILY_UNIT_IDS.includes(unitId)){
    if(!palaces)return null;
-   const out=evaluateP2CrossWaveCells(palaces.registries,prepared.handle,[palaces.cells.get(unitId)],{calendarCertainty});
+   const out=evaluateP2CrossWaveCells(palaces.registries,prepared.handle,[palaces.cells.get(unitId)],underDecision?{calendarCertainty,capability}:{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

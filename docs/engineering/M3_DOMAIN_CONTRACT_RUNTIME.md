@@ -226,3 +226,38 @@ A delegated record lives at `docs/planning/adoption/<adoptionName>.ai-delegated.
 - (f) the record and pin are on the trusted base (`origin/main`, `scripts/trust/oa1-adapter.mjs`) with immutable history, i.e. only after the Owner (CODEOWNERS) merges the PR that introduces it into main. On `feature/*` the runtime keeps it inactive; tests there inject a base.
 
 An Owner record for the same contract always wins: if both exist the contract is closed (`DELEGATED_CONFLICTS_WITH_OWNER_RECORD`). Report fields: `contracts[id].authorityKind`, `delegatedDecisions`. Tests: `backend/test/domainContractsDelegated.test.mjs`.
+
+## P2 palace decision hook (`MDC-P2SETS/1`, spec `P2-DFR/1`)
+
+`MDC-P2SETS/1` is a fifth contract with its own versioned spec, `backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json` (`P2-DFR/1`), and contract text `P2_DECISION_CONTRACT_SETS.md` in the same directory. It is additive: `DECISION_SPEC` (`M3-DFR/1`, `077a0803…`) is unchanged, so the M3-D8 and M3-D8A records keep binding the same bytes. Each contract now names the spec its records bind (`specOf`) and its own statement ids. P2 records use S1..S9.
+
+| Statement | Key |
+| --- | --- |
+| S1 | `MDC-P2SETS/1#P2-JI` (requires `P2-KIAN`) |
+| S2 | `MDC-P2SETS/1#P2-SISHA` |
+| S3 | `MDC-P2SETS/1#P2-SHA` (requires `P2-SISHA`) |
+| S4 | `MDC-P2SETS/1#P2-XIANGSHENG-ZHI` |
+| S5 | `MDC-P2SETS/1#P2-HAO` |
+| S6 | `MDC-P2SETS/1#P2-KONG` |
+| S7 | `MDC-P2SETS/1#P2-KIAN` |
+| S8 | `MDC-P2SETS/1#P2-J2-604` |
+| S9 | `MDC-P2SETS/1#P2-RECIPROCAL` |
+
+A record is `docs/planning/adoption/P2-SETS.adoption.json` (owner) or `P2-SETS.ai-delegated.json` (delegated). The rules are the same as for M3: the record must be pinned and must be on the trusted base. The public runtime reads authority at `V3_DOMAIN_AUTHORITY_BASE`, so a new record takes effect only after a reviewed change moves that pin to a main commit that carries it.
+
+**Unit side.** A palace-family (wave 5) source unit opts in with `encodeStatus: "READY_PENDING_DECISION"` and `blockers` set to a non-empty list of `P2_REACHABLE_DECISION_KEYS`. The allowed keys are `MDC-D1-D6/1#D1`, `MDC-D3/1#L-10` and the nine P2 keys (`p2Encoding.palacePendingDecisions`). Any other wave-5 unit with blockers fails to compile.
+
+**Default path.** Every determinate result of such a unit is `UNRESOLVED`, with `P2_DECISION_PENDING:<keys>`.
+
+**Domain-contract path.** `domainContractBatch.p2Intrinsic` lifts the unit only when every listed key is active:
+- D-1 uses the bound J2 brightness hook.
+- L-10 runs the all-profile Tứ Hóa agreement, natal only, with the D3 guards.
+- A P2 key authorises the unit's explicit member encoding and adds no hook.
+- A listed D-1 or L-10 key with no matching leaf is refused (`P2_DECISION_NOT_USED`).
+- The open-gate chart guards apply.
+
+A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to the listed keys. A negative is restored as it was. `UNRESOLVED` and `CONTESTED` are never changed.
+
+**Publication.** The executor evaluates palace units under the capability only for records that declare `servedUnder`. A palace cohort declares it with schema `b3.v3-wave-editorial-candidates/2`: `servedUnder: { decisions, adoptionRecordSha256s }`, with one cited `DECISION-RECORD:<adoptionName>` source per contract, each pinned in `adoptionPins.json`.
+
+No palace unit waits on a decision today, so nothing evaluated or released changes (`backend/test/p2DecisionHook.integration.test.mjs`).

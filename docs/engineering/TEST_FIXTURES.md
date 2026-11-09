@@ -182,6 +182,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 ## Synthetic test case
 
 - `domainDecisionRecords.integration.test.mjs`: unsigned temporary Git repositories for accepted and rejected domain-decision records, reviewed contract/spec hashes, ancestry, immutable records, append-only JSON pins, ordinary merges, stale/head-only/conflicting evidence and path/history integrity. Engineering authorization fixtures only; no genuine Owner adoption, source verification or publication.
+- `p2DecisionHook.integration.test.mjs`: unsigned temporary Git repositories holding a synthetic AI-delegated `MDC-P2SETS/1` record; it is inactive on a branch and activates only after the fixture's `origin/main` carries it. The record exists only in the fixture.
 
 - `formationsV3Peers.test.mjs`: M5 Rule E over synthetic definitions and relations (a 6 x 6 x 3 literal matrix copied from the V3 oracle, same-anchor and cross-palace relations, unknown and silenced anchors) plus the one real-chart FREL-01 case. Synthetic relations are test seams, not source relations.
 - `httpSecuritySmoke.integration.test.mjs`: synthetic birth and exception sentinels, standalone smoke CLI, and loopback socket rate-limit boundaries; engineering security coverage, not release authorization.

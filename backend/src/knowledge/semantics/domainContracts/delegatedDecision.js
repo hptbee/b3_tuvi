@@ -13,7 +13,7 @@
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
-import { DECISION_SPEC, STATEMENT_IDS, D1_PROFILE_PIN, DK, ADOPTION_DIR, contractById, decisionKey, closeDecisions } from './contracts.js';
+import { STATEMENT_IDS, D1_PROFILE_PIN, DK, decisionKey, closeDecisions, specOf, delegatedRecordPathFor } from './contracts.js';
 import { loadSourceProfiles } from '../sourceBrightness/sourceBrightness.js';
 import { profileContentSha256 } from '../brightnessProfiles.js';
 
@@ -22,7 +22,7 @@ export const DELEGATED_SCHEMA = 'b3.ai-delegated-domain-decision/1';
 export const DELEGATED_STATUS = 'DELEGATED_DECISION_RECORDED';
 export const DELEGATED_EFFECTIVENESS = 'ONLY_AFTER_OWNER_MERGE_TO_MAIN';
 export const DELEGATION_CHANNEL = 'chat with Claude Code session';
-export const delegatedPathFor = (contractId) => `${ADOPTION_DIR}/${contractById(contractId).adoptionName}.ai-delegated.json`;
+export const delegatedPathFor = delegatedRecordPathFor;
 
 /**
  * Registered Owner delegation instructions, quoted verbatim. Adding one is a reviewed code change that itself only takes effect on
@@ -65,9 +65,10 @@ function shapeProblem(r, contract) {
     if (r.decisionKind !== DELEGATED_KIND) return 'decisionKind';
     if (r.status !== DELEGATED_STATUS) return 'status';
     if (r.effectiveness !== DELEGATED_EFFECTIVENESS) return 'effectiveness';
-    if (!exactKeys(r.decisionRef, REF_KEYS) || r.decisionRef.spec !== DECISION_SPEC.path || r.decisionRef.decisionId !== contract.decisionId
-        || r.decisionRef.reviewedContract !== contract.docPath || r.decisionRef.specSha256 !== DECISION_SPEC.sha256) return 'decisionRef';
-    if (!strings(r.statementsSelected) || !r.statementsSelected.length || r.statementsSelected.some((s) => !STATEMENT_IDS.includes(s))) return 'statementsSelected';
+    const SPEC = specOf(contract);
+    if (!exactKeys(r.decisionRef, REF_KEYS) || r.decisionRef.spec !== SPEC.path || r.decisionRef.decisionId !== contract.decisionId
+        || r.decisionRef.reviewedContract !== contract.docPath || r.decisionRef.specSha256 !== SPEC.sha256) return 'decisionRef';
+    if (!strings(r.statementsSelected) || !r.statementsSelected.length || r.statementsSelected.some((s) => !(contract.statementIds ?? STATEMENT_IDS).includes(s))) return 'statementsSelected';
     if (!exactKeys(r.scope, ['decisionKeys', 'leftUnresolved']) || !strings(r.scope.decisionKeys) || !strings(r.scope.leftUnresolved)) return 'scope';
     if (!exactKeys(r.delegation, DELEGATION_KEYS)) return 'delegation keys';
     if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, ANALYSIS_KEYS) || !exactKeys(r.analyses.adversarial, ANALYSIS_KEYS)) return 'analyses keys';
@@ -128,7 +129,7 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
         else d1ProfileApproval = Object.freeze({ recordId: r.id, reviewers: Object.freeze([r.analyses.primary.agentId, r.analyses.adversarial.agentId]) });
     } else if (r.profileApproval !== null) add('DELEGATED_PROFILE_APPROVAL_INVALID', 'profileApproval must be null');
     if (typeof now !== 'number' || !Number.isFinite(now) || Date.parse(r.recordedAt) > now) add('DELEGATED_TIMESTAMP_IN_FUTURE', 'recordedAt');
-    if (typeof specText !== 'string' || sha256Hex(lf(specText)) !== DECISION_SPEC.sha256) add('DECISION_SPEC_CHANGED', DECISION_SPEC.path);
+    if (typeof specText !== 'string' || sha256Hex(lf(specText)) !== specOf(contract).sha256) add('DECISION_SPEC_CHANGED', specOf(contract).path);
     if (typeof docText !== 'string' || sha256Hex(lf(docText)) !== contract.docSha256) add('CONTRACT_TEXT_CHANGED', contract.docPath);
     // (e) existing pin mechanism.
     if (!trusted.includes(sha256Hex(lf(text)))) add('ADOPTION_RECORD_NOT_TRUSTED', 'record sha256 is not pinned in adoptionPins.json');

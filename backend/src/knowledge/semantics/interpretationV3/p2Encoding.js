@@ -8,6 +8,7 @@ import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
+import { P2_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -81,6 +82,19 @@ function checkedContext(input) {
     // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
     return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,quanLocR2:!!familyR2};
 }
+/**
+ * Decision keys a palace-family (wave 5) source unit waits on. READY with no blockers -> []. READY_PENDING_DECISION -> its blockers, which
+ * must be a non-empty, duplicate-free list of P2_REACHABLE_DECISION_KEYS (sorted copy). Any other wave-5 unit with blockers, or a pending unit
+ * with an unknown key, is not executable (fail closed). The keys never activate anything: domainContractBatch.js lifts the pending
+ * downgrade only when every key is active in an authority capability resolved from the trusted base.
+ */
+export function palacePendingDecisions(raw){
+    const b=raw?.blockers;
+    if(!Array.isArray(b))fail('PALACE_BLOCKERS_INVALID');
+    if(raw.encodeStatus!=='READY_PENDING_DECISION'){if(b.length)fail('PALACE_BLOCKERS_NOT_EXECUTABLE');return [];}
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
+    return [...b].sort();
+}
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
     catch(e){return freeze({valid:false,raw:null,wave1:false,errors:[{path:'/',code:e.message}]});}
@@ -139,6 +153,7 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
+    const pendingDecisions = c.wave===5 ? palacePendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
@@ -149,7 +164,7 @@ function compile(c) {
         provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
             alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
-    return { unit, dependencies };
+    return { unit, dependencies, ...(pendingDecisions.length ? { pendingDecisions } : {}) };
 }
 export function validateP2EncodedUnit(input, context) {
     try {
