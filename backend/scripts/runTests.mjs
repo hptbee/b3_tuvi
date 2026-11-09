@@ -169,6 +169,7 @@ export const unitTests = [
     'test/supportingHeldReview.test.mjs',
     'test/supportingContextP2.test.mjs',
     'test/supportingThienKhongDaoP2.test.mjs',
+    'test/supportingTueCaiTuongP2.test.mjs',
     'test/supportingContextV3Registration.test.mjs',
     'test/supportingKhongDaoV3Registration.test.mjs',
     'test/combinationMatch.test.mjs',
@@ -293,6 +294,8 @@ export const unitTests = [
 export const serialTests = [
     'test/temporalPreview.integration.test.mjs',
     // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
+    'test/luuHaCalculationIdentity.test.mjs',
+    'test/luuHaPublicIdentity.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

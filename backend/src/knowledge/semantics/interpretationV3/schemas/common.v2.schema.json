@@ -186,6 +186,10 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 12
+        },
+        "luuHaTable": {
+          "type": "string",
+          "enum": ["t1-tan-bien-8-31", "b3-legacy-initial"]
         }
       },
       "required": [

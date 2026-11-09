@@ -9,21 +9,25 @@ import { convertB3 } from '../calendar/b3Calendar.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
 import { invalidChartInputBody, validateChartInput } from '../engine/chartInput.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
+import {calculationIdentityFromProducer} from '../knowledge/semantics/interpretationV3/calculationIdentity.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { logSafeError } from '../http/safeErrorLog.js';
 import { defaultContextualRelease } from '../knowledge/contextualRelease/contextualReleaseRuntime.js';
 
 const FAILED = Object.freeze({ error: 'Không đánh giá được diễn giải theo ngữ cảnh.', code: 'CONTEXTUAL_EVALUATION_FAILED' });
 
-/** The normalized chart of validated birth input (same steps as POST /api/charts/generate), or null. */
-export function normalizedChartOf({ name, day, month, year, hour, gender }) {
+/** Internal server cast with producer calculation identity beside the unchanged normalized chart, or null. */
+export function normalizedChartCastOf({ name, day, month, year, hour, gender }) {
     const conversion = convertB3({ day, month, year });
     if (!conversion.ok) return null;
     const ld = conversion.lunar;
     const tvInfo = calculateTuVi(ld.canIndex, ld.chiIndex, ld.lunarDay, ld.lunarMonth, hourBranchIndex(hour), gender, ld.isLeapMonth);
     const normalized = normalizeChart({ tuviInfo: tvInfo, lunarInfo: ld, input: { name, day, month, year, hour, gender } });
-    return normalized.ok ? normalized : null;
+    return normalized.ok ? {chart:normalized,calculationIdentity:calculationIdentityFromProducer(tvInfo)} : null;
 }
+
+// Compatibility projection: no table identity or extra key enters the normalized/public chart.
+export function normalizedChartOf(input) { return normalizedChartCastOf(input)?.chart ?? null; }
 
 /** Router over a contextual release runtime ({ interpret(chart), releasedCount() }). */
 export function createContextualRoutes(runtime = defaultContextualRelease) {

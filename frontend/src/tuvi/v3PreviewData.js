@@ -24,7 +24,9 @@ export function snapshotPreviewData(input) {
 }
 export const exactPreviewKeys=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join('|')===[...keys].sort().join('|');
 export function validPreviewChartRef(p){
- return exactPreviewKeys(p,['engineVersion','schoolId','calendarConvention','brightnessProfile','tuHoaTable','chuMenhBy','hourBranch'])
+ return (exactPreviewKeys(p,['engineVersion','schoolId','calendarConvention','brightnessProfile','tuHoaTable','chuMenhBy','hourBranch'])
+   ||exactPreviewKeys(p,['engineVersion','schoolId','calendarConvention','brightnessProfile','tuHoaTable','chuMenhBy','hourBranch','luuHaTable'])
+     &&['t1-tan-bien-8-31','b3-legacy-initial'].includes(p.luuHaTable))
   &&p.engineVersion==='b3-normalized-natal-v1'&&p.schoolId==='vn-tam-hop-default'&&p.calendarConvention==='b3-vietnamese-utc7/v1'
   &&p.brightnessProfile===null&&p.tuHoaTable==='RUNTIME_ENGINE'&&p.chuMenhBy==='yearChi'&&Number.isInteger(p.hourBranch)&&p.hourBranch>=1&&p.hourBranch<=12;
 }

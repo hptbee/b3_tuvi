@@ -1,4 +1,4 @@
-import { snapshotPreviewData } from './v3PreviewData.js';
+import { snapshotPreviewData, validPreviewChartRef } from './v3PreviewData.js';
 import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 const statuses = new Set(['APPLIES','APPLIES_UNDER_CONVENTION','CONTESTED','UNRESOLVED','NOT_EVALUABLE','DOES_NOT_APPLY','EXCLUDED']);
 const sections = ['favourable','unfavourable','mixed','context','contested','unresolved','not_applicable','conditions'];
@@ -17,10 +17,7 @@ export function adaptPalacePreview(input, selection) {
       || !Object.hasOwn(PALACE_LABELS,selection.palaceId) || typeof data.calculationRevision !== 'string' || !data.calculationRevision
       || data.chartRef?.engineVersion !== 'b3-normalized-natal-v1') throw Error();
     const profile=data.chartRef;
-    if (!exact(profile,['engineVersion','schoolId','calendarConvention','brightnessProfile','tuHoaTable','chuMenhBy','hourBranch'])
-      || profile.schoolId!=='vn-tam-hop-default' || profile.calendarConvention!=='b3-vietnamese-utc7/v1'
-      || profile.brightnessProfile!==null || profile.tuHoaTable!=='RUNTIME_ENGINE' || profile.chuMenhBy!=='yearChi'
-      || !Number.isInteger(profile.hourBranch) || profile.hourBranch<1 || profile.hourBranch>12) throw Error();
+    if (!validPreviewChartRef(profile)) throw Error();
     const d = data.dossier, ids = d.unitIds;
     if (!exact(d,['palaceId','name','method','facts','unitIds','sections','absentSections','crossRefs','interactionRefs','formationRefs','vcd','gaps','researchGaps','coverage','publication'])) throw Error();
     if (d.palaceId !== selection.palaceId || d.method !== 'NONE' || d.publication !== 'WITHHELD' || !Array.isArray(ids) || ids.length>119
