@@ -83,3 +83,14 @@ its P2 placeholder inside a unit-ID literal. Correcting that generator restored
 literal P2 identifiers; no source, accepted hash or schema was relaxed. That
 failed diagnostic remains outside Git. Final executed tests and independent
 reviews are reported by the integration owner; pending tests are not PASS.
+
+
+Author execution at41bbff1d on Node22.23.4 Linux: five focused backend tests
+PASS, zero skips (62.048s). These include all eight real casts, missing/unknown
+boundaries, source mutations and both frozen existing validators. A separate
+Git-backed comparison against5dee88db found all14legacy compiler outputs equal:
+eleven successful encodings plus the same three known CSI migration refusals
+(Tử Vi, Thiên Đồng, Thiên Phủ). Fixed metadata check and documentation links
+(1472Markdown files) also passed. No full-suite, HTTP, React, Docker, hosted CI,
+native-Windows or registered editorial-review PASS is claimed here. Independent
+review and parent runner/classification/freeze integration remain separate.
