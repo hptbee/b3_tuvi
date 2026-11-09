@@ -292,6 +292,8 @@ export const unitTests = [
 export const serialTests = [
     'test/temporalPreview.integration.test.mjs',
     // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
+    'test/luuHaCalculationIdentity.test.mjs',
+    'test/luuHaPublicIdentity.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

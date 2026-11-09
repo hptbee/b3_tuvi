@@ -591,3 +591,6 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - supportingKhongDaoV3Registration.test.mjs: exact full-context canonical WITHHELD identity, actual source/cohost positive/negative/calendar-uncertain ENGINE_CAST and HTTP/private-data boundaries; synthetic future approvals remain memory-only, never real reviews.
 
 - supportingTueCaiTuongP2.test.mjs: source-bound Thái Tuế/Hoa Cái and female Tướng Quân predicates, actual ENGINE_CAST positive/negative/uncertain controls, synthetic missing/inconsistent native-sex UNRESOLVED versus missing-date NOT_EVALUABLE, and exact frozen Giải Thần/Không–Đào/legacy compatibility. No editorial approval or general-record repair.
+
+- luuHaCalculationIdentity.test.mjs: real ENGINE_CAST T1/legacy table comparisons, producer metadata and strict optional identity schema; synthetic missing/getter/proxy and unknown metadata controls are not natal proof.
+- luuHaPublicIdentity.test.mjs: actual public-caster identity forwarding into private executor options, privacy and client-claim rejection, including calendar uncertainty; no source applicability or approval inferred.

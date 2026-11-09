@@ -11,7 +11,7 @@ import {inspectAuthority,activeDecisions} from '../semantics/domainContracts/aut
 // once and optionally: when it is absent, no domain capability exists and declared records are not authorized.
 let makeTrustedBase=null;
 try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs'));}catch{makeTrustedBase=null;}
-import {normalizedChartOf} from '../../routes/contextualRoutes.js';
+import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // Accepted main commit that carries the owner adoption records the runtime may act on (M3-D8A, merged in #391). A later adoption
@@ -93,7 +93,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    try{
     const conversion=convertB3(input);
     if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
-    const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable',selection);
+    const cast=normalizedChartCastOf({...input,name:''}),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
     // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
@@ -102,7 +102,7 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=executor(chart,unitId,conversion.calendar.certainty,released.servedUnder?{underDecision:true}:{});}catch{actual=null;}
+     try{actual=executor(chart,unitId,conversion.calendar.certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
      // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
      // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
      if(released.servedUnder){

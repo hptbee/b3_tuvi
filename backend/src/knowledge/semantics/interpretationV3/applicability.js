@@ -8,6 +8,7 @@ import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { evaluateSemanticCondition, factsForChart } from '../condition.js';
 import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
+import {isKnownLuuHaTable} from './calculationIdentity.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
@@ -226,7 +227,7 @@ export const V3_ENGINE_REVISIONS = Object.freeze({ 'b3-normalized-natal-v1': Obj
 export function prepareV3Chart(input, ref) {
     const c = snapshot(input), r = snapshot(ref);
     const errors = [], keys = ['engineVersion', 'schoolId', 'calendarConvention', 'brightnessProfile', 'tuHoaTable', 'chuMenhBy', 'hourBranch'];
-    if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
+    if (!c.ok || !r.ok || !r.value || Array.isArray(r.value) || Object.keys(r.value).filter(k=>k!=='luuHaTable').sort().join() !== keys.sort().join()) errors.push(fault('/chart', 'INVALID_CHART_CONTEXT'));
     if (errors.length) return freeze({ valid: false, errors, handle: null });
     const chart = c.value, chartRef = r.value;
     if (!chart || chart.ok !== true || typeof chartRef.engineVersion !== 'string' || !Object.hasOwn(V3_ENGINE_REVISIONS, chartRef.engineVersion)
@@ -235,6 +236,7 @@ export function prepareV3Chart(input, ref) {
         || chartRef.calendarConvention !== 'b3-vietnamese-utc7/v1' || chartRef.brightnessProfile !== null
         || chartRef.tuHoaTable !== 'RUNTIME_ENGINE' || chartRef.chuMenhBy !== DEFAULT_SCHOOL.chuMenhBy
         || !Number.isInteger(chartRef.hourBranch) || chartRef.hourBranch < 1 || chartRef.hourBranch > 12) errors.push(fault('/chartRef', 'PROFILE_MISMATCH'));
+    if (Object.hasOwn(chartRef,'luuHaTable') && !isKnownLuuHaTable(chartRef.luuHaTable)) errors.push(fault('/chartRef/luuHaTable','PROFILE_MISMATCH'));
     const hour = chart?.input?.hour;
     if (hour !== null && hour !== undefined && (!Number.isInteger(hour) || hour < 0 || hour > 23 || hourBranchIndex(hour) !== chartRef.hourBranch)) errors.push(fault('/chartRef/hourBranch', 'PROFILE_MISMATCH'));
     if (errors.length) return freeze({ valid: false, errors, handle: null });
