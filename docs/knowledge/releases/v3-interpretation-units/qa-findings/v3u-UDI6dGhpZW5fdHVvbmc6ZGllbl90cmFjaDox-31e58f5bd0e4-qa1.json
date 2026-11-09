@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_tuong:dien_trach:1",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox",
+  "reviewedDigest": "31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5",
+  "bundleSha256": "17e97b38c538b4cf89faaced09c66308fdca738e35c14f37a65853826e6f1a63",
+  "allegedDefect": "Alleged: relationNoticeVi quotes and glosses a clause that is not itself released (the Tử Vi entry pair clause at J2:766 天相同有見成家業，得左右昌曲); the bundle serving rule (policy section 7) forbids a relation disclosure from quoting an unreleased peer clause.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "relationNoticeVi quotes and glosses the Tử Vi entry's paired-star clause 天相同有見成家業，得左右昌曲, and that clause is not itself released. Project rule 3 forbids a relation disclosure from quoting an unreleased peer clause. Note that policy.md §7 as supplied does not state this rule in those words; the prohibition comes from the bundle's projectRules, which attribute it to §7.",
+      "evidence": "J2:766 reads 紫微茂盛自置旺相…天相同有見成家業，得左右昌曲. The served relationNoticeVi quotes 'Thiên Tướng đồng hữu kiến thành gia nghiệp, đắc Tả Hữu Xương Khúc' and glosses it as 'có sẵn cơ nghiệp' with Tả Phù, Hữu Bật, Văn Xương, Văn Khúc. releasedReadingsInSamePalace contains only P2:tu_vi:dien_trach:1, whose cohostStarIds is [], so it is Tử Vi alone. No released unit covers the Tử Vi + Thiên Tướng pair clause.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Rewrite relationNoticeVi so it does not quote or gloss the unreleased J2:766 pair clause. Keep a short neutral note: the Tử Vi entry in the same Điền Trạch section also discusses this star pair in different wording, and that reading has not been released. Leave the conditions, the exclusions and the J2:777 reading 紫微同自置 unchanged. The quote is faithful to the source and the polarity is correct, so the issue is a serving-rule violation, not a misstatement of the source.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "a0eb3958ffe190989"
+  },
+  "reviewedAt": "2026-11-09T05:11:09Z"
+}
