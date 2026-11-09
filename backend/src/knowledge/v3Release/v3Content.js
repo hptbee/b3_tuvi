@@ -103,14 +103,16 @@ export const DIEN_TRACH_BATCH3_UNIT_IDS=Object.freeze(['P2:thien_tuong:dien_trac
 export const QUAN_LOC_BATCH3_UNIT_IDS=Object.freeze(['P2:tu_vi:quan_loc:2','P2:pha_quan:quan_loc:4']);
 // Huynh Đệ batch 1 (huynh-de-batch1-cohort): the Tử Vi and Thiên Phủ solo openings with the CO-1 supporting-star arms (J2:568-572).
 export const HUYNH_DE_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:huynh_de:1','P2:thien_phu:huynh_de:1']);
+// Huynh Đệ batch 2 (huynh-de-batch2-cohort): the Thất Sát opening with its branch clause (J2:566, Tý/Ngọ/Dần/Thân) and the CO-1 arms (J2:566, 568-574).
+export const HUYNH_DE_BATCH2_UNIT_IDS=Object.freeze(['P2:that_sat:huynh_de:1']);
 // Tật Ách batch 1 (tat-ach-batch1-cohort): five solo openings (J2:665, 671, 675, 676, 677) with the CO-1 supporting-star arms (J2:678-685), palace family (wave 5).
 export const TAT_ACH_BATCH1_UNIT_IDS=Object.freeze(['P2:tu_vi:tat_ach:1','P2:thien_phu:tat_ach:1','P2:thien_tuong:tat_ach:1','P2:that_sat:tat_ach:1','P2:pha_quan:tat_ach:1']);
 // Phu Thê batch 2 (phu-the-batch2-cohort): three solo entry openings (J2:577, 587, 588) with the CO-1 supporting-star arms (J2:592-597).
 export const PHU_THE_BATCH2_UNIT_IDS=Object.freeze(['P2:tu_vi:phu_the:1','P2:cu_mon:phu_the:1','P2:thien_tuong:phu_the:1']);
 // Điền Trạch batch 4 (dien-trach-batch4-cohort): solo openings J2:766 / 767 / 773 and the Thiên Lương + Thiên Cơ pair J2:778, with the CO-1 arms (J2:780-787).
 export const DIEN_TRACH_BATCH4_UNIT_IDS=Object.freeze(['P2:tu_vi:dien_trach:1','P2:thien_co:dien_trach:1','P2:thien_phu:dien_trach:1','P2:thien_luong:dien_trach:1']);
-export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS]);
-export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS]);
+export const PALACE_FAMILY_UNIT_IDS=Object.freeze([...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS]);
+export const V3_UNIT_IDS=Object.freeze([...REF001_UNIT_IDS,...WAVE_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS,...TAI_BACH_BATCH1_UNIT_IDS,...QUAN_LOC_BATCH1_UNIT_IDS,...TAI_BACH_BATCH2_UNIT_IDS,...TAI_BACH_BATCH4_UNIT_IDS,...TAI_BACH_BATCH5_UNIT_IDS,...THIEN_DI_BATCH1_UNIT_IDS,...NO_BOC_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH1_UNIT_IDS,...PHU_THE_BATCH1_UNIT_IDS,...PHUC_DUC_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH1_UNIT_IDS,...TU_TUC_BATCH1_UNIT_IDS,...PHU_MAU_BATCH1_UNIT_IDS,...DIEN_TRACH_BATCH3_UNIT_IDS,...HUYNH_DE_BATCH1_UNIT_IDS,...THIEN_DI_BATCH2_UNIT_IDS,...QUAN_LOC_BATCH3_UNIT_IDS,...NO_BOC_BATCH2_UNIT_IDS,...TAT_ACH_BATCH1_UNIT_IDS,...PHU_THE_BATCH2_UNIT_IDS,...PHU_MAU_BATCH2_UNIT_IDS,...DIEN_TRACH_BATCH4_UNIT_IDS,...HUYNH_DE_BATCH2_UNIT_IDS]);
 export const V3_RECORD_IDS=Object.freeze(V3_UNIT_IDS.map(tokenOf));
 // Exact public identity of each record: [starId, function palace, cohosts named in the condition, polarity].
 const PUBLIC_IDENTITIES=Object.freeze({
@@ -164,12 +166,12 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_phu:phu_mau:1':['thien_phu','phu_mau',['tu_vi'],'favourable'],'P2:thien_tuong:phu_mau:1':['thien_tuong','phu_mau',['tu_vi'],'favourable'],
  'P2:thien_tuong:dien_trach:1':['thien_tuong','dien_trach',['tu_vi'],'favourable'],
  'P2:tu_vi:quan_loc:2':['tu_vi','quan_loc',['pha_quan'],'mixed'],'P2:pha_quan:quan_loc:4':['pha_quan','quan_loc',['tu_vi'],'favourable'],
- 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],
+ 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],'P2:that_sat:huynh_de:1':['that_sat','huynh_de',[],'unfavourable'],
  'P2:tu_vi:tat_ach:1':['tu_vi','tat_ach',[],'favourable'],'P2:thien_phu:tat_ach:1':['thien_phu','tat_ach',[],'favourable'],
  'P2:thien_tuong:tat_ach:1':['thien_tuong','tat_ach',[],'mixed'],'P2:that_sat:tat_ach:1':['that_sat','tat_ach',[],'unfavourable'],'P2:pha_quan:tat_ach:1':['pha_quan','tat_ach',[],'unfavourable'],
  'P2:tu_vi:phu_the:1':['tu_vi','phu_the',[],'favourable'],'P2:cu_mon:phu_the:1':['cu_mon','phu_the',[],'unfavourable'],'P2:thien_tuong:phu_the:1':['thien_tuong','phu_the',[],'favourable'],
  'P2:vu_khuc:phu_mau:1':['vu_khuc','phu_mau',[],'unfavourable'],'P2:that_sat:phu_mau:1':['that_sat','phu_mau',[],'unfavourable'],'P2:pha_quan:phu_mau:1':['pha_quan','phu_mau',[],'unfavourable'],
- 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],
+ 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],'P2:that_sat:huynh_de:1':['that_sat','huynh_de',[],'unfavourable'],
  'P2:tu_vi:dien_trach:1':['tu_vi','dien_trach',[],'favourable'],'P2:thien_co:dien_trach:1':['thien_co','dien_trach',[],'mixed'],'P2:thien_phu:dien_trach:1':['thien_phu','dien_trach',[],'favourable'],'P2:thien_luong:dien_trach:1':['thien_luong','dien_trach',['thien_co'],'favourable']});
 export const digestOf=value=>sha256Hex(canonicalJson(value));
 export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);

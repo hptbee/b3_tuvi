@@ -134,6 +134,8 @@ COPY docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.au
 COPY docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json /app/docs/knowledge/research/v3-p2-dien-trach-units-3/
 COPY docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-batch1-cohort/
 COPY docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json /app/docs/knowledge/research/v3-p2-huynh-de-units/
+COPY docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json /app/docs/engineering/release-preparation/huynh-de-batch2-cohort/
+COPY docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json /app/docs/knowledge/research/v3-p2-huynh-de-units-2/
 COPY docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json /app/docs/engineering/release-preparation/quan-loc-batch3-cohort/
 COPY docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json /app/docs/knowledge/research/v3-p2-quan-loc-units-3/
 COPY docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json /app/docs/engineering/release-preparation/tat-ach-batch1-cohort/
