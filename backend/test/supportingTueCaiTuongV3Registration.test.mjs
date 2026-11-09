@@ -27,7 +27,7 @@ const controls=JSON.parse(read('docs/engineering/supporting-campaign/tue-cai-tuo
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|native_sex|ăn nói kiêu kỳ|hay ghen tuông|lấn át chồng/u;
 
 test('two additive source-bound registrations preserve all62 predecessor identities, digests, ledger rows and publication states',()=>{
- assert.equal(packet.records.length,64);assert.deepEqual(evaluation.fileReasons,[]);
+ assert.equal(packet.records.length,67);assert.deepEqual(evaluation.fileReasons,[]);
  assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
  for(const old of baseline.records){const r=packet.records.find(r=>r.starId===old.starId);assert.deepEqual(Object.fromEntries(Object.keys(old).map(k=>[k,r[k]])),old);}
  const oldArtifact=JSON.parse(atBase(V3_LIBRARY.paths.artifact));for(const old of oldArtifact.candidates)assert.deepEqual(artifact.candidates.find(c=>c.candidateId===old.candidateId),old);

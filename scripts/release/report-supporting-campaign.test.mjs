@@ -121,7 +121,7 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,5);
+ assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,8);
 });
 
 
@@ -129,7 +129,7 @@ test('private typed-source compilation remains separate from canonical registrat
  const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,8);
  const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
  assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,[]);
- assert.equal(r.totals.contextualCanonicalUnits,5);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.equal(r.totals.contextualCanonicalUnits,8);assert.equal(r.totals.contextualReleasedUnits,0);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });
@@ -168,8 +168,8 @@ test('Luu Ha sex clauses and Luu Pha primitive share existing cells without prof
  assert.deepEqual(cell('luu_ha').privateCompiledUnitIds,['P2:luu_ha:menh:1','P2:luu_ha:menh:2']);
  assert.deepEqual(cell('pha_toai').privateCompiledUnitIds,['P2:pha_toai:menh:1']);
  for(const star of ['luu_ha','pha_toai']){
-  assert.deepEqual(cell(star).canonicalUnitIds,[]);assert.deepEqual(cell(star).releasedUnitIds,[]);
-  assert.equal(cell(star).executionStatus,'UNREGISTERED');
+  assert.deepEqual(cell(star).canonicalUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);assert.deepEqual(cell(star).releasedUnitIds,[]);
+  assert.equal(cell(star).executionStatus,'REGISTERED_UNVERIFIED');
  }
  assert.equal(r.totals.contextualRuntimeAuthorized,'NOT_EVALUATED');assert.equal(r.totals.contextualReleasedUnits,0);
 });

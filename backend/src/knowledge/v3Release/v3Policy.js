@@ -50,7 +50,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Source-bound Không–Đào at Mệnh; registration only, no review or release.
  "7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746",
  // Two source-bound supporting Mệnh clauses; no review or release.
- "39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d"]);
+ "39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d",
+ // Three source-bound Lưu Hà/Phá Toái definitions; explicit T1 calculation identity, no review or release.
+ "e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4","52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c","f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};

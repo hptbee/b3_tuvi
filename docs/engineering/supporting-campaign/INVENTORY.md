@@ -102,3 +102,7 @@ This inventory does not evaluate that technical guard or infer applicability.
 The unresolved “toán quân lưỡng phá” label remains outside executable formations;
 D-2 is not activated. Current canonical contextual registration is5 WITHHELD,
 0 RELEASED; no source/compiler status supplies editorial approval.
+
+## Table-bound Lưu Hà / Phá Toái canonical checkpoint (2026-11-09)
+
+All eight compiled supporting units now have canonical WITHHELD identities; contextual RELEASED remains zero. Original nine private source-proposal labels retain provenance, while current canonicalUnitIds record their successors. Lưu Hà sex-specific units share one Mệnh cell; source cells remain 11. Actual T1 identity is required by the three new definitions, not inferred by this report. D-2 and the named formation stay unresolved. General counts remain 52 canonical /37 RELEASED /15 WITHHELD.
