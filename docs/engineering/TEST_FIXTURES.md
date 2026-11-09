@@ -597,3 +597,6 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - luuHaCalculationIdentity.test.mjs: real ENGINE_CAST T1/legacy table comparisons, producer metadata and strict optional identity schema; synthetic missing/getter/proxy and unknown metadata controls are not natal proof.
 - luuHaPublicIdentity.test.mjs: actual public-caster identity forwarding into private executor options, privacy and client-claim rejection, including calendar uncertainty; no source applicability or approval inferred.
+
+- luuHaCalculationDependency.test.mjs: source-bound technical table dependency, real ENGINE_CAST operand comparisons and synthetic isolated pinned peer/absence-guard mutations; preserves ordinary unknown handling, not source approval.
+- luuHaPublishedIdentity.test.mjs: actual server ENGINE_CAST sidecar reaches published prepared chart references; unidentified external contexts never inherit the default, unrelated units remain compatible. No editorial authorization.

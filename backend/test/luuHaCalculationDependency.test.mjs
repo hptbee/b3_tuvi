@@ -1,5 +1,6 @@
 // Synthetic compiler/Rule E controls in an isolated runtime copy, never source authorization.
 import test from 'node:test';
+import {unitTests,integrationTests} from '../scripts/runTests.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -81,4 +82,12 @@ test('isolated synthetic pinned units: missing identity stays NE and cannot beco
   const chart=api.prepareV3Chart(missing,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(input.hour),luuHaTable:table});
   assert(api.evaluateV3Batch(handles,chart.handle).results.every(r=>r.result==='NOT_EVALUABLE'&&r.peers[0].result==='NOT_EVALUABLE'));
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
+});
+
+// Registration, unlike scheduling exclusions, determines whether canonical validation executes these guards.
+test('all calculation-identity regressions are present exactly once in the executed registry',()=>{
+ const registry=[...unitTests,...integrationTests];
+ for(const name of ['luuHaCalculationDependency','luuHaPublishedIdentity','luuHaCalculationIdentity','luuHaPublicIdentity']){
+  assert.equal(registry.filter(file=>file===`test/${name}.test.mjs`).length,1,name);
+ }
 });

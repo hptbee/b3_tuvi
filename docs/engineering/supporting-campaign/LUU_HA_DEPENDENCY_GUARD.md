@@ -44,3 +44,28 @@ This change does not edit parent-owned `v3Execution.js`. Its executor must consu
 The helper copies only a recognized own data property and adds no default. The public producer already passes its actual sidecar; client request profiles cannot choose it. Missing external identity remains unidentified. Register/classify the new backend test, run independent code/security review, then validate the paired executor/public boundary. No full suite, hosted CI, Docker or deployment result is claimed.
 
 Future source packets and review bundles must preserve the complete Lưu Hà/Phá Toái clauses and source scopes. This engineering guard alone does not authorize those interpretations or resolve any ambiguous formation label.
+
+## Paired integration and independent review
+
+The parent implemented the compatible public-executor sidecar wiring described
+above after merging #508. The actual server cast now supplies the optional eighth
+private chart-reference field. A missing, inherited or unknown external identity
+stays absent; unrelated existing units retain their applicability. Public response
+keys remain unchanged; no Lưu Hà source unit is registered by this change.
+
+Paired actual-executor/public-boundary/dependency/classification tests: **7/7 PASS**,
+zero skipped, 12.99 s (`/tmp/phutinh-lh-guard-paired.log`). M2 fixture regeneration
+preserved all four observations and every other field; only the executor source
+fingerprint changed (`/tmp/phutinh-lh-guard-m2.log`).
+
+Independent review found one confirmed MEDIUM integration defect, LH-INT-01:
+the four identity tests had been added only to `serialTests`, a scheduling list,
+instead of the executed test registry. This included the two phase-1 entries.
+They are now in `unitTests` exactly once; they assert no wall-clock budgets and
+need no serial-only scheduling. A registry regression and the existing pool
+registry guard prevent recurrence. Corrected dependency/pool/classification
+checks: **6/6 PASS**, zero skipped (`/tmp/phutinh-lh-guard-registration-fix.log`).
+The original reviewer failure is retained in `/tmp/phutinh-lh-runner-review-before.log`.
+No validator was weakened or test removed. Independent core review also ran the
+three original guard tests successfully and inspected existing 17/17 plus full
+85-record compiler parity. Full suite acceptance remains pending.
