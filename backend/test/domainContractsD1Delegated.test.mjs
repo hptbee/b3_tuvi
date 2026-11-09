@@ -97,7 +97,7 @@ test('no released reading changes outcome; every changed M3 unit names D-1 as a 
     const m3 = loadM3Units(root);
     const released = new Set(release.candidates.filter((x) => x.publication === 'released').map((x) => Buffer.from(x.candidateId.slice(4), 'base64url').toString()));
     const key = (r) => { assert.equal(typeof r.result, 'string'); return r.result; };
-    let changed = 0, compared = 0; const transitions = {};
+    let changed = 0, compared = 0; const transitions = {}; const peers = new Set();
     for (const { cast, local } of charts) {
         const prepared = prepareV3Chart(local.normalizedChart, { ...LOCAL_PROFILE, hourBranch: hourBranchIndex(cast.hour) });
         const run = (cap) => BATCHES.flatMap((h) => { const b = evaluateV3BatchUnderDomainContracts(h, prepared.handle, cap, { calendarCertainty: local.calendar.certainty }); assert.equal(b.valid, true, JSON.stringify(b.errors)); return b.results; });
@@ -120,9 +120,10 @@ test('no released reading changes outcome; every changed M3 unit names D-1 as a 
             // on a chart where a D-1-gated peer itself was lifted; no determinate result is ever flipped.
             if (kind === "D1_LIFT") assert.equal(p.result, 'UNRESOLVED', `${r.unitId}: ${p.result} -> ${r.result}`);
             else { assert.equal(p.result, 'CONTESTED', `${r.unitId} changed without a D-1 blocker: ${p.result} -> ${r.result}`); assert.ok(direct.size > 0, `${r.unitId}: peer change with no D-1 lift`); }
+            if (kind === 'RULE_E_PEER') peers.add(`${r.unitId}@${JSON.stringify(cast)}`);
             transitions[`${kind}:${p.result}->${r.result}`] = (transitions[`${kind}:${p.result}->${r.result}`] ?? 0) + 1;
         }
     }
     assert.ok(compared > 0);
-    console.log(`# compared ${compared} unit results over ${charts.length} charts; ${changed} changed (all D-1-blocked, none released) ${JSON.stringify(transitions)}`);
+    console.log(`# compared ${compared} unit results over ${charts.length} charts; ${changed} changed (all D-1-blocked, none released) ${JSON.stringify(transitions)} RULE_E_PEER=${JSON.stringify([...peers])}`);
 });
