@@ -52,3 +52,19 @@ units, both WITHHELD. The regenerated inventory records their exact P2 unit IDs,
 while retaining NOT_EVALUATED runtime authorization and no HTTP execution claim
 from inventory generation itself. Separate focused HTTP/engine tests are cited
 in the registration handoff; no real approval or contextual release exists.
+
+
+The §3.22/§3.36 Thiên Không successor now contributes two additional private
+cohost proposals at the already located Mệnh cell, so there are four private
+proposals and still11precise cells. Host and cohost roles stay separate: Đào Hoa
+and Hồng Loan do not acquire new host cells. Không–Hồng explicitly retains T1
+placement ambiguity. Scoped source evidence is not canonical registration or
+public release; future compiler/readiness results need their own receipts.
+
+
+Private compiler validation is another explicit dimension: three source-bound
+units (two Giải Thần plus Không–Đào) are compiled using the existing fixed loaders
+and /3 compiler. Each cell lists privateCompiledUnitIds; this does not run charts,
+grant canonical registration or show source prose publicly. At this checkpoint
+only the two Giải Thần units are canonical, both WITHHELD; Không–Hồng is absent
+from typed units because its source/profile dependency remains unresolved.
