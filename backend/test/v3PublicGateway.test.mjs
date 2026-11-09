@@ -8,6 +8,7 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {RECORDED_V3_QA_FINDINGS} from '../src/knowledge/v3Release/v3Revisions.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED, V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
@@ -181,7 +182,11 @@ test('declared production image data supports canonical checks and real released
  }
  // The committed revisions and review reports ship in the image (Dockerfile copies the V3 release directory), so the
  // image derives the same effective packet and serves the committed release.
- const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports)];assert.ok(shipped.length>=2);
+ // The post-release QA finding reports (RECORDED_V3_QA_FINDINGS) are read by the same derivation and ship exactly.
+ const qaFindings=['docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json'];
+ assert.deepEqual(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>e.reportPath).sort(),[...qaFindings].sort());
+ const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports),...qaFindings];assert.ok(shipped.length>=2);
  for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
  fs.mkdirSync(path.join(dir,'backend/src/knowledge/v3Release'),{recursive:true});fs.copyFileSync(path.join(root,V3_LIBRARY.paths.artifact),path.join(dir,V3_LIBRARY.paths.artifact));
  const imageInputs=readV3Inputs(V3_LIBRARY,dir);assert.equal(imageInputs.revisionProblem,null);assert.equal(imageInputs.packet,real.packet);
