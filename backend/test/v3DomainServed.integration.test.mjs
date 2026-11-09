@@ -1,6 +1,7 @@
 // Records served under an owner-adopted domain decision (INTERPRETATION_F_PUBLIC_GATEWAY.md, "Served under an owner-adopted
 // decision"). Real engine casts, the real owner capability from the pinned accepted base, and SYNTHETIC in-memory approvals of the
-// declared records (the eleven D-8a ones and Thien Co 03a under D-8; never written). Undeclared records must behave exactly as before.
+// declared Mệnh records (the eleven D-8a ones and Thien Co 03a under D-8; never written). The accepted main pin also contains
+// delegated D-1, D-3 L-10 and P2-SETS keys. Undeclared records must behave exactly as before.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,6 +19,11 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8A = 'MDC-D8A/1#D8A-SOLO';
 const D8REG = 'MDC-D8/1#D8-REG';
+const ACCEPTED_KEYS = Object.freeze([D8A, D8REG,
+    'MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
+    'MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-J2-604', 'MDC-P2SETS/1#P2-JI',
+    'MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-RECIPROCAL',
+    'MDC-P2SETS/1#P2-SHA', 'MDC-P2SETS/1#P2-SISHA', 'MDC-P2SETS/1#P2-XIANGSHENG-ZHI']);
 const DECLARED = ['M3:menh:tham_lang:05a', 'M3:menh:thien_luong:02', 'M3:menh:thien_luong:07a', 'M3:menh:that_sat:19',
     'P2M3:pha_quan:menh:02', 'P2M3:pha_quan:menh:03', 'P2M3:pha_quan:menh:24a', 'P2M3:vu_khuc:menh:02', 'M3:menh:cu_mon:08d', 'M3:menh:thien_tuong:02', 'M3:menh:thai_am:02',
     'M3:menh:thien_co:03a'];
@@ -46,12 +52,12 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted base yields exactly the owner D-8a and D-8 (D8-REG) decisions; every failure is a null capability', () => {
+test('authority: the pinned accepted main carries scoped D-8 plus AI-delegated keys; failures still return null capability', () => {
     const report = inspectAuthority(capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);
     assert.equal(report.trustedBaseRevision, V3_DOMAIN_AUTHORITY_BASE);
-    assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A].sort());
+    assert.deepEqual([...activeDecisions(capability)].sort(), [...ACCEPTED_KEYS].sort());
     const outside = fs.mkdtempSync(fileURLToPath(new URL('../../.b3/', import.meta.url)) + 'no-repo-');
     try {
         assert.equal(loadPublishedDomainAuthority(outside), null, 'not a repository');
@@ -106,14 +112,16 @@ test('committed runtime: declared records are authorized only with an owner capa
     // Eleven of the twelve declared records are released; M3:menh:that_sat:19 is withheld by its OD-PP-1 commissioned rejection.
     const releasedDeclared = DECLARED.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
     assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
-    // The real pinned base (merge of #430) carries D-8a and D-8 S1/S2: every released declared record, Thien Co 03a (D8-REG) included, is authorized.
-    assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A].sort());
+    const d2Released = DECISIONS2_UNIT_IDS.filter(id => releasedRows.some(c => c.candidateId === tokenOf(id)));
+    assert.equal(d2Released.length, 9, 'nine D2 records now released under accepted authority');
+    // The accepted #438 base carries D-8a/D-8 and the scoped delegated D-1/D-3/P2 decisions.
+    assert.deepEqual([...activeDecisions(capability)].sort(), [...ACCEPTED_KEYS].sort());
     assert.equal(on.releasedCount(), released);
     // The previous pin (D-8a only) still drops the D8-REG record: it is honoured only from a base that carries its adoption record.
     const prior = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: (r, n) => loadPublishedDomainAuthority(r, n, 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb')});
-    assert.equal(prior.releasedCount(), released - 1);
+    assert.equal(prior.releasedCount(), released - 1 - d2Released.length);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - releasedDeclared.length);
+    assert.equal(off.releasedCount(), released - releasedDeclared.length - d2Released.length);
     // Thien Co 03a (D8-REG) is served on the real base exactly on its literal APPLIES witness; its UNRESOLVED and negative witnesses never serve it.
     const co = releasedRows.find(c => c.candidateId === tokenOf('M3:menh:thien_co:03a'));
     assert.ok(co);

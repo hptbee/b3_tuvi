@@ -1,6 +1,6 @@
-// MDC-P2SETS/1 (P2-DFR/1) and the P2 palace decision hook. The M3 spec M3-DFR/1 is unchanged; P2 keys are inactive on this branch and
-// activate only from a trusted base (origin/main) that carries the record and its pin. Every record built here exists only in memory or in
-// an isolated synthetic Git fixture.
+// MDC-P2SETS/1 (P2-DFR/1) and the P2 palace decision hook. The M3 spec M3-DFR/1 is unchanged.
+// The accepted #438 main pin activates the nine P2 keys; the older D-8 pin does not.
+// Synthetic isolated Git fixtures below still verify source and adoption gates.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -53,19 +53,23 @@ test('additive spec: M3-DFR/1 keeps its pinned sha (077a0803...) and P2-DFR/1 is
     assert.deepEqual([...closeDecisions([DK.P2_JI, DK.P2_KIAN])].sort(), [DK.P2_JI, DK.P2_KIAN].sort());
 });
 
-test('this branch: the real records at the pinned accepted base keep D8-REG and D8A-SOLO active and no P2 key active', () => {
+test('accepted #438 main pin carries the pinned D8, D1, D3 and all nine P2-SETS keys; prior pin does not', () => {
     const base = /V3_DOMAIN_AUTHORITY_BASE='([a-f0-9]{40})'/.exec(readRepo('backend/src/knowledge/v3Release/v3Runtime.js'))[1];
-    assert.equal(base, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    const loaded = loadDomainContractAuthority(root, NOW, { trustedBase: makeTrustedBase({ repoRoot: root, revision: base }) });
+    assert.equal(base, '5bd73fd9deff2c33ec8e1e59680786f94ed4c44d');
+    const loaded = loadDomainContractAuthority(root, NOW, {trustedBase: makeTrustedBase({repoRoot: root, revision: base})});
     const active = activeDecisions(loaded.capability);
-    assert.deepEqual([...active].sort(), [DK.D8A, DK.D8_REG].sort());
-    assert.equal(loaded.report.contracts['MDC-D8/1'].adopted, true);
-    assert.equal(loaded.report.contracts['MDC-D8A/1'].adopted, true);
-    assert.equal(loaded.report.contracts[P2.id].adopted, false);
-    // The P2-SETS AI_DELEGATED record and its pin exist on this branch but not on the accepted base: closed, never active.
-    const codes = loaded.report.contracts[P2.id].problems.map((p) => p.code);
-    assert.ok(codes.includes('ADOPTION_NOT_ON_TRUSTED_BASE') && codes.includes('ADOPTION_PIN_NOT_ON_TRUSTED_BASE'), codes.join(','));
-    for (const k of P2_REACHABLE_DECISION_KEYS) assert.equal(active.has(k), false, k);
+    for (const key of [DK.D8A, DK.D8_REG, DK.D1, DK.DN_COMBINED, DK.L10, ...P2_KEYS]) {
+        assert.ok(active.has(key), key + ' must be active at the accepted base');
+    }
+    for (const contract of ['MDC-D8/1','MDC-D8A/1','MDC-D1-D6/1','MDC-D3/1',P2.id]) {
+        assert.equal(loaded.report.contracts[contract].adopted, true, contract);
+    }
+    const prior = loadDomainContractAuthority(root, NOW, {
+        trustedBase: makeTrustedBase({repoRoot: root, revision: '57eee2073cd44fc8c19cfb8aad15f92f2804af3f'})
+    });
+    assert.deepEqual([...activeDecisions(prior.capability)].sort(), [DK.D8A, DK.D8_REG].sort());
+    assert.equal(prior.report.contracts[P2.id].adopted, false);
+    for (const key of P2_REACHABLE_DECISION_KEYS) assert.equal(activeDecisions(prior.capability).has(key), false, key);
 });
 
 test('registered palace units wait only in the decisions-2 (*-d2) packets, each on P2-reachable keys; every other packet waits on none', () => {
