@@ -137,9 +137,9 @@ const otherCases=[
  // Thái Âm sole: only the D-8a 02 applies (was no_applicable).
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),['02'],false,'released','thai_am'],
  ['Thái Âm 02 solo (D-8a)',birth(22,4,2018,22,-1),['02'],false,'released','thai_am'],
- // Thiên Đồng 04a is WITHHELD on main (V3_PUBLIC_RIGHTS_WORDING gate): nothing is served and it is no longer a witness.
- ['Thiên Đồng 04a Hợi Canh (withheld)',birth(23,2,2000,5,-1),[],false,'no_applicable','thien_dong'],
- ['Thiên Đồng 04a male peer (withheld)',birth(23,2,2000,5,1),[],false,'no_applicable','thien_dong'],
+ // Thiên Đồng 04a is served again at its post-release-corrected digest (V3-QA-02, REVISIONS-15).
+ ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
+ ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
  ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
@@ -280,15 +280,19 @@ const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(st
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
  expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- expect(artifact.candidates).toHaveLength(116);expect(committedReleasedCount).toBe(104);
- // Withheld: the six OD-PP-1 commissioned rejections, Thiên Đồng 04a (rights wording), the Quan Lộc batch.
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:thien_dong:04a','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
+ expect(artifact.candidates).toHaveLength(116);expect(committedReleasedCount).toBe(105);
+ // Withheld: the six OD-PP-1 commissioned rejections and the Quan Lộc batch (Thiên Đồng 04a is served again after V3-QA-02).
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1']);
 });
-it.each([['Hợi Canh',birth(23,2,2000,5,-1)],['male peer',birth(23,2,2000,5,1)]])('Thiên Đồng 04a %s: held by the rights-wording gate, so no Thiên Đồng reading is served',async(label,input)=>{
+// Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
+it.each([
+ ['Thiên Đồng 04a Hợi Canh','thien_dong',birth(23,2,2000,5,-1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
+ ['Thiên Đồng 04a male peer','thien_dong',birth(23,2,2000,5,1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
+ ['Thiên Tướng + Tử Vi at Điền Trạch','thien_tuong',birth(1,3,1960,4,-1),'với cách nói khác','hữu kiến thành gia nghiệp']
+])('post-release correction %s: corrected text served, defective text absent',async(label,starId,input,present,absent)=>{
  const response=await remote('/api/released-interpretations/v3/chart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input})});
- expect(response.status).toBe(200);const batch=await response.json();
- const thienDong=batch.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
- expect(thienDong.some(r=>r.availability==='released')).toBe(false);
+ expect(response.status).toBe(200);const text=JSON.stringify(await response.json());
+ expect(text).toContain(present);expect(text).not.toContain(absent);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};
