@@ -44,7 +44,7 @@ export async function search(dir) {
     outer: for (let year = 1960; year <= 2010; year++) for (let month = 1; month <= 12; month++) for (let day = 1; day <= 28; day += 3) for (let hour = 0; hour < 24; hour += 2) for (const gender of [1, -1]) {
         if (found.size >= want.size) break outer;
         const input = { year, month, day, hour, gender }; let f;
-        try { f = factsOf(pend.castLocalChart(input).normalizedChart, PALACE); f.female = gender === -1; f.stemNotCanh = year % 10 !== 0 && !(year % 10 === 1 && month < 3); } catch (e) { if (e.message !== 'INVALID_CALENDAR_INPUT') throw e; continue; }
+        try { const nc = pend.castLocalChart(input).normalizedChart; f = factsOf(nc, PALACE); f.female = gender === -1; f.stemNotCanh = nc.lunar.canName !== 'Canh'; /* real birth-year (lunar) stem */ } catch (e) { if (e.message !== 'INVALID_CALENDAR_INPUT') throw e; continue; }
         const ms = f.stars.filter(s => MAIN.includes(s));
         const hits = [...want].filter(([k, w]) => !found.has(k) && w.pred(f, ms)); if (!hits.length) continue;
         const r = pend.ev(input); if (!r.results || r.cast.calendar.certainty !== 'COMPUTED') continue;

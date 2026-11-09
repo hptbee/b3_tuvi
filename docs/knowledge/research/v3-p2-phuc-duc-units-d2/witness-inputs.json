@@ -113,7 +113,7 @@
           "kiep_sat"
         ],
         "female": true,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "EXCLUDED",
       "registeredPathToday": "UNRESOLVED",
@@ -356,7 +356,7 @@
           "luu_ha"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "APPLIES_UNDER_CONVENTION",
       "registeredPathToday": "UNRESOLVED",
@@ -411,7 +411,7 @@
           "dia_vong"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -471,7 +471,7 @@
           "dia_kiep"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -648,7 +648,7 @@
           "dia_vong"
         ],
         "female": true,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "UNRESOLVED",
       "registeredPathToday": "UNRESOLVED",
@@ -757,7 +757,7 @@
           "luu_ha"
         ],
         "female": true,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -879,7 +879,7 @@
           "kiep_sat"
         ],
         "female": true,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "EXCLUDED",
       "registeredPathToday": "UNRESOLVED",
@@ -993,7 +993,7 @@
           "dia_kiep"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -1109,7 +1109,7 @@
           "dia_khong"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "EXCLUDED",
       "registeredPathToday": "UNRESOLVED",
@@ -1161,7 +1161,7 @@
           "thien_hu"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "EXCLUDED",
       "registeredPathToday": "UNRESOLVED",
@@ -1213,7 +1213,7 @@
           "thien_hu"
         ],
         "female": true,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "EXCLUDED",
       "registeredPathToday": "UNRESOLVED",
@@ -1391,7 +1391,7 @@
           "dia_vong"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -1451,7 +1451,7 @@
           "dia_kiep"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": "DOES_NOT_APPLY",
       "registeredPathToday": "UNRESOLVED",
@@ -1510,7 +1510,7 @@
           "pha_toai"
         ],
         "female": false,
-        "stemNotCanh": false
+        "stemNotCanh": true
       },
       "expected": null,
       "registeredPathToday": null,

@@ -47,6 +47,11 @@ const EXCL=(own,tail,meaning)=>`Cuối mục ${own}, sách ghi ${tail} (${meanin
 const TD_EX=EXCL('Thái Dương',TD_TAIL,'gặp sáu sát tinh, Hóa Kỵ hay sao Hao thì trọn đời không tốt đẹp');
 const TP_EX=EXCL('Thiên Phủ',TP_TAIL,'gặp sáu sát tinh, sao Hao hay Hóa Kỵ thì sống ngày tháng vất vả');
 const PENDING='Lời luận này phụ thuộc vào các quyết định về cách hiểu “hao” và “kỵ” (và với câu về nữ mệnh, cách hiểu “cát tinh”) do AI đề xuất, chưa được chủ sở hữu thông qua; trước khi được thông qua, lời luận không được hiển thị.';
+// DROPPED from the release cohort (integration, 2026-11-09): P2:thai_duong:phuc_duc:2 is the female 會吉星 clause. Its condition is
+// and(native_sex, star_present host, or(吉星 presence)) with no host_stars exact solo gate and no co-host, so it fits neither anchor path of
+// v3Inputs.derivePreparedPalaceCohort (solo: host_stars exact gate; pair: one same_palace co-host). A third anchor path would widen a
+// release-safety invariant for one unit; it is not added. The draft stays here and the packet unit stays registered (READY_PENDING_DECISION).
+export const DROPPED=['P2:thai_duong:phuc_duc:2'];
 export const CANDIDATES=[
  {unitId:'P2:thai_duong:phuc_duc:1',host:'thai_duong',cohosts:[],editorial:{
   paragraphs:['Toàn Thư luận Thái Dương ở cung Phúc Đức: “mang trung phát phúc”, tức trong lúc bận rộn mà được phúc.'],
@@ -74,10 +79,10 @@ const FIELDS=['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','r
 const ALL=sources.map(s=>s.id);
 export function build(){
  return {schema:'b3.v3-wave-editorial-candidates/2',cohortId:'phuc-duc-d2-cohort',
-  about:'Private draft editorial preparation for three READY_PENDING_DECISION Phúc Đức units (J2:792, 793, 798); no editorial approval or release decision; the decisions they wait on are not active.',
+  about:'Private draft editorial preparation for two READY_PENDING_DECISION Phúc Đức units (J2:792, 798); P2:thai_duong:phuc_duc:2 (J2:793) is drafted but not in the release cohort (see DROPPED); no editorial approval or release decision; the decisions they wait on are not active.',
   author:{kind:'ai-agent',agent:'claude',role:'editorial-preparation',registeredEditorialReview:false},
   unitsRef:{path:UNITS,sha256:sha(lf(UNITS))},sources,
-  candidates:CANDIDATES.map(c=>({unitId:c.unitId,servedUnder:servedUnder(c.unitId),editorialVersion:'phuc-duc-d2-vi/1',editorial:c.editorial,scope:'STAR_PLACEMENT',
+  candidates:CANDIDATES.filter(c=>!DROPPED.includes(c.unitId)).map(c=>({unitId:c.unitId,servedUnder:servedUnder(c.unitId),editorialVersion:'phuc-duc-d2-vi/1',editorial:c.editorial,scope:'STAR_PLACEMENT',
    anchors:{hostStarId:c.host,functionPalaceId:'phuc_duc',cohostStarIds:c.cohosts,cohostMode:c.cohosts.length?'ALL_OF':'NAMED_IN_CONDITION'},
    sentenceMap:FIELDS.map(field=>({field,sha256:sha(canonicalJson(c.editorial[field])),sourceIds:ALL}))}))};
 }
