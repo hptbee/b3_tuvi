@@ -52,14 +52,20 @@ for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
   };
   walk(js(f));
 }
-const D8A_ACTIVE = true;  // MDC-D8A/1 adopted in #391; the pin carries it (CURRENT_STATUS).
-// MDC-D8/1 (#430) is active only when the pin is an accepted base carrying its adoption record (the #430 merge 57eee207 or a reviewed later one).
-const D8_BASES = new Set(['57eee2073cd44fc8c19cfb8aad15f92f2804af3f']);
-const D8_ACTIVE = D8_BASES.has(pin);
-// MDC-D3/1 and MDC-P2SETS/1 AI-delegated records (#501) are later than the #430 pin: inactive at that pin.
-const LATER_THAN_D8_PIN = (d) => (d.startsWith('MDC-D3/') || d.startsWith('MDC-P2SETS/')) && D8_BASES.has(pin);
-const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : LATER_THAN_D8_PIN(d) ? false : null);
-
+// Documentation-only conservative decisions at exact accepted main Git bases.
+// Real runtime trust checks remain authoritative; these counts are not HTTP PASS.
+const PIN_D8='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+const PIN_MAIN='5bd73fd9deff2c33ec8e1e59680786f94ed4c44d';
+const D8_KEYS=['MDC-D8A/1#D8A-SOLO','MDC-D8/1#D8-REG'];
+const DELEGATED_KEYS=['MDC-D1-D6/1#D1','MDC-D1-D6/1#DN-COMBINED','MDC-D3/1#L-10',
+  'MDC-P2SETS/1#P2-HAO','MDC-P2SETS/1#P2-J2-604','MDC-P2SETS/1#P2-JI',
+  'MDC-P2SETS/1#P2-KIAN','MDC-P2SETS/1#P2-KONG','MDC-P2SETS/1#P2-RECIPROCAL',
+  'MDC-P2SETS/1#P2-SHA','MDC-P2SETS/1#P2-SISHA','MDC-P2SETS/1#P2-XIANGSHENG-ZHI'];
+const ACCEPTED_KEYS=new Map([[PIN_D8,new Set(D8_KEYS)],[PIN_MAIN,new Set([...D8_KEYS,...DELEGATED_KEYS])]]);
+const decisionActive=(d)=>{
+  const decisions=ACCEPTED_KEYS.get(pin);
+  return decisions ? decisions.has(d) : null; // Unknown pin: never assume adoption
+};
 const lastAi = (id) => {
   const e = aiLedger.entries.find((x) => x.starId === id);
   const a = e?.aiVerification?.at(-1);
@@ -400,15 +406,12 @@ out.push(`| Cells with located source | ${M.located} / ${M.cells} | ${ledgerDir}
 out.push(`| Artifact RELEASED units | ${M.releasedUnits} / ${M.registeredCandidates} candidates | \`v3-release.v1.json\` |`);
 out.push(`| Artifact RELEASED cells | ${M.releasedCells} / ${M.cells} | distinct star x palace with at least one released unit |`);
 out.push(`| Artifact WITHHELD units | ${M.withheldUnits} | in ${M.withheldCells} cells (${M.withheldOnlyCells} with nothing released) |`);
-out.push(`| Runtime-authorized units | ${M.runtimeUnits} | DERIVED (released, and any servedUnder decision is active at the pin); not executed. CURRENT_STATUS states 45 units / 23 cells / 11 of 14 Menh stars |`);
+out.push(`| Runtime-authorized units | ${M.runtimeUnits} | DERIVED under accepted pin ${pin.slice(0,8)}; no latest-head HTTP or deployment PASS implied |`);
 out.push(`| Runtime-authorized cells | ${M.runtimeCells} | derived as above |`);
 out.push(`| Menh stars with a released reading | ${M.menhReleasedStars} / 14 | artifact |`);
 out.push(`| Menh stars runtime-authorized | ${M.menhRuntimeStars} / 14 | derived as above |`);
 out.push(`| Cells with a recorded school/source dispute | ${M.disputedCells} | ledger snapshot |`, '');
-const dm = M.runtimeUnits !== 45 || M.runtimeCells !== 23 || M.menhRuntimeStars !== 11;
-out.push(dm
-  ? `> MISMATCH: derived runtime figures (${M.runtimeUnits} units / ${M.runtimeCells} cells / ${M.menhRuntimeStars} Menh stars) differ from the CURRENT_STATUS statement (45/23/11). Treat the runtime columns as UNKNOWN until reconciled.`
-  : '> Derived runtime figures agree with the CURRENT_STATUS statement (45 units, 23 cells, 11 of 14 Menh stars). Every released unit is served; Thien Co 03a (`MDC-D8/1#D8-REG`) is active from the #430 base.');
+out.push(`> Runtime authorization counts are derived from the accepted-main pin ${pin.slice(0,8)} and are not evidence of executed chart/HTTP or deployment verification.`);
 out.push('', '`runtime-served` is `yes` only for released units whose servedUnder decisions are active at the pin; it also needs an evaluable real chart. It is not a deployment claim.', '');
 out.push('## Grid (artifact publication view)', '', 'R released and runtime-served (derived); r released, not runtime-served; R+W released plus a withheld sibling; W withheld only; c registered units in the snapshot, none in the artifact; SL source limited; . no unit and nothing registered.', '');
 out.push(`| Palace \\ Star | ${STARS.join(' | ')} |`, `|---|${STARS.map(() => ':-:').join('|')}|`);
@@ -444,7 +447,7 @@ if (rc) {
 out.push('', '## Caveats', '');
 out.push('- UNKNOWN or derived values are labelled; nothing here is an owner decision, editorial verification or authentication of a source.');
 out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag the artifact (it was built from an earlier artifact); the artifact columns are current.`);
-out.push('- Decisions not adopted (D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3, CO-1, EX-1, source variants) are not listed per cell because the artifacts do not name them per unit; dispositions such as READY_PENDING_DECISION mark where a decision gates a unit.');
+out.push('- The accepted main base carries narrowly scoped AI-delegated D-1, D-3 L-10 and P2-SETS keys. D-6 display labels, D-5 S3, CO-1/EX-1 and unresolved source variants are NOT automatically adopted. Research blockers do not disappear merely because the authority pin advanced.');
 out.push(`- ${decoded ? 'All candidate ids decoded to a known star and palace.' : 'WARNING: some candidate ids did not decode to a known star/palace.'}`, '');
 const text = out.join('\n');
 if (process.argv.includes('--check')) {
