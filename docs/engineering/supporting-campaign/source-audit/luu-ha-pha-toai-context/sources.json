@@ -1,0 +1,96 @@
+{
+  "schema": "b3.supporting-luu-pha-source-evidence/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_PUBLICATION",
+  "workingPdf": {
+    "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+    "pages": 277,
+    "edition": "tan-bien-retypeset-277-cover-1956",
+    "attribution": "Vân Đằng Thái Thứ Lang",
+    "extractor": "pypdf6.10.0 PdfReader.pages[n-1].extract_text(); CRLF to LF only",
+    "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+  },
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "imageVerification": "NOT_PERFORMED",
+  "sources": {
+    "T1-LUU-HA": {
+      "path": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+      "section": "3.54",
+      "originalPdfPage1Based": 46,
+      "originalPhysicalLines": [
+        19,
+        23
+      ],
+      "fileLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+      "physicalLineCount": 5,
+      "terminalLF": false,
+      "nextHeading": {
+        "pdfPage1Based": 46,
+        "physicalLine": 24,
+        "prefix": "3.55. Phá Toái"
+      },
+      "historicalTrimmedComparison": {
+        "method": "rstrip complete section; do not alter historical bytes",
+        "sha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895",
+        "path": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/luu-ha.txt",
+        "fileLfSha256": "2a35cdf20f1a6d5f7c9c6418d5f2dfde298585df12a2786a32de46eadd1a50aa",
+        "comparison": "Exact current capture .rstrip() equals retained prior capture .rstrip(); prior bytes remain unchanged."
+      }
+    },
+    "T1-PHA-TOAI": {
+      "path": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+      "section": "3.55",
+      "originalPdfPage1Based": 46,
+      "originalPhysicalLines": [
+        24,
+        28
+      ],
+      "fileLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+      "physicalLineCount": 5,
+      "terminalLF": false,
+      "nextHeading": {
+        "pdfPage1Based": 46,
+        "physicalLine": 29,
+        "prefix": "3.56. Thiên Tài"
+      },
+      "historicalTrimmedComparison": {
+        "method": "rstrip complete section; do not alter historical bytes",
+        "sha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1",
+        "path": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/pha-toai-context.txt",
+        "fileLfSha256": "af0cc573243f70e6802a2c6ffa5d8736c5192d8f7fe36c37852d17142acb8485",
+        "comparison": "Exact current capture .rstrip() equals retained prior capture .rstrip(); prior bytes remain unchanged."
+      }
+    }
+  },
+  "decision": {
+    "path": "docs/planning/OD_CALC_LH_01_DECISION_RECORD.md",
+    "fileLfSha256": "02fedfc530b5ef0a8ce33a6408f18c70f7842abe222140dbe5f1fa8945ee62df",
+    "locator": "§4 Effects — future consumers must carry luuHaTable in calculation identity; existing default T1 adopted, no new decision"
+  },
+  "placementEvidence": {
+    "path": "docs/engineering/supporting-campaign/placement/coverage.generated.json",
+    "fileLfSha256": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",
+    "rows": {
+      "luu_ha": "/rows/63",
+      "pha_toai": "/rows/65"
+    }
+  },
+  "captureConvention": "pypdf6.10.0 physical trailing spaces retained, UTF-8 LF joins, no terminal LF. Historical rstrip captures remain unchanged.",
+  "sourceFamilyIndependence": "ONE_VIETNAMESE_WORKING_EDITION_NOT_INDEPENDENT_SOURCE_FAMILIES",
+  "nativeSexContract": {
+    "path": "backend/src/knowledge/semantics/contextualLeaves.js",
+    "fileLfSha256": "c25183956b3c9dbcec0f8204e2aa577b33f9d71adc2abfd45147921e883c4c25",
+    "op": "native_sex",
+    "inputEncoding": {
+      "1": "male",
+      "-1": "female"
+    },
+    "missingOrInconsistent": "UNRESOLVED",
+    "scope": "Existing native_sex literal only; no sex-contrast/default-reading owner decision is made.",
+    "acceptedLiterals": [
+      "male",
+      "female"
+    ]
+  }
+}
