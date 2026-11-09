@@ -1,0 +1,86 @@
+// Post-release correction path (RECORDED_V3_QA_FINDINGS, AI-QA-POST-RELEASE-01). In-memory only: committed files are read, never written.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {V3_LIBRARY,readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../src/knowledge/v3Release/v3Content.js';
+import {applyV3Revisions,RECORDED_V3_QA_FINDINGS,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
+import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
+import {QA_FINDING_OPEN} from '../src/knowledge/v3Release/v3Policy.js';
+
+const root=fileURLToPath(new URL('../../',import.meta.url));
+// The packet before any post-release correction: every committed revision file that cites no QA finding.
+const committedRevs=readV3Inputs(V3_LIBRARY,root).revisions;
+const preQa=Object.fromEntries(Object.entries(committedRevs).filter(([,t])=>!t.includes('"post_release_correction"')));
+const base=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:preQa}).packet);
+const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
+const reports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,lf(e.reportPath)]));
+const DT='v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox',dt=base.records.find(r=>r.starId===DT);
+const mot=(id='V3-QA-01')=>({kind:V3_POST_RELEASE_KIND,findingId:id});
+function revisionOf(record,{n=1,motivatedBy=mot()}={}){
+ const editorial=structuredClone(record.editorialDefinition.editorial);editorial.cautionVi+=' Lời luận cần được đọc cùng nguồn.';
+ return {starId:record.starId,baseDigest:record.contentDigest,revision:n,motivatedBy,editorial,
+  sentenceMap:EDITORIAL_FIELDS.map(field=>({field,sha256:digestOf(editorial[field]),sourceIds:[]})),rationale:'SYNTHETIC FIXTURE: post-release correction.'};
+}
+const fileOf=revs=>JSON.stringify({schema:'b3.v3-editorial-revisions/1',libraryId:V3_LIBRARY_ID,policy:'b3-release-policy/3',revisions:revs});
+const never=()=>{throw Error('rejection verifier must not be consulted');};
+const apply=(revs,reps=reports,has=()=>true)=>applyV3Revisions(base,[fileOf(revs)],reps,never,never,has);
+
+test('each listed QA finding binds its own record, digest, report path and committed report bytes',()=>{
+ assert.ok(Object.isFrozen(RECORDED_V3_QA_FINDINGS));
+ for(const [id,e] of Object.entries(RECORDED_V3_QA_FINDINGS)){
+  assert.equal(e.reportPath,qaFindingReportPath(e.starId,e.reviewedDigest));
+  assert.equal(base.records.find(r=>r.starId===e.starId).contentDigest,e.reviewedDigest,`${id} binds the base digest`);
+  assert.equal(qaFindingProblem(id,reports),null,id);
+  assert.equal(e.recordedBy.kind,'ai-agent');
+  const r=JSON.parse(reports[e.reportPath]);assert.equal(r.verdict,'defect_confirmed');assert.equal(r.reviewer.kind,'ai-agent');
+ }
+});
+
+test('a finding-motivated revision applies even though the base digest is approved, and changes the digest',()=>{
+ const next=apply([revisionOf(dt)]).packet.records.find(r=>r.starId===DT);
+ assert.notEqual(next.contentDigest,dt.contentDigest);
+ assert.deepEqual(next.editorialDefinition.revision.motivatedBy,mot());
+});
+
+test('the path cannot be used without a recorded, matching QA finding',()=>{
+ assert.throws(()=>apply([revisionOf(dt,{motivatedBy:mot('V3-QA-99')})]),/V3_QA_FINDING_UNKNOWN/);
+ assert.throws(()=>apply([revisionOf(dt)],{}),/V3_QA_FINDING_REPORT_MISSING/);
+ const p=RECORDED_V3_QA_FINDINGS['V3-QA-01'].reportPath;
+ assert.throws(()=>apply([revisionOf(dt)],{...reports,[p]:reports[p].replace('defect_confirmed','defect_not_confirmed')}),/V3_QA_FINDING_REPORT_MISMATCH/);
+ // A base digest without a recorded decision is refused (that is the pre-publication path).
+ assert.throws(()=>apply([revisionOf(dt)],reports,()=>false),/V3_QA_FINDING_BASE_UNREVIEWED/);
+ // A finding of another record, or reuse of one finding, is refused.
+ assert.throws(()=>apply([revisionOf(dt,{motivatedBy:mot('V3-QA-02')})]),/V3_QA_FINDING_MISMATCH/);
+ const r1=revisionOf(dt),next=apply([r1]).packet.records.find(r=>r.starId===DT);
+ assert.throws(()=>apply([r1,{...revisionOf(next,{n:2}),baseDigest:next.contentDigest}]),/V3_QA_FINDING_MISMATCH/);
+ // Extra keys in motivatedBy are not the post-release kind.
+ assert.throws(()=>apply([revisionOf(dt,{motivatedBy:{...mot(),correctionId:'V3-CORR-02'}})]),/V3_REVISION_CORRECTION_UNKNOWN/);
+});
+
+test('a listed finding withholds its digest (fail closed) and nothing else',()=>{
+ const pre=readV3Inputs(V3_LIBRARY,root,{revisions:preQa});
+ // The ledger as it stood before the corrected digests were reviewed: drop decisions bound to a corrected digest.
+ const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.starId,e.reviewedDigest]));
+ for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
+ const inputs={...pre,aiLedger:serialize(synced)};
+ const {evaluation}=deriveV3Release(inputs);
+ for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
+  const r=evaluation.records.find(x=>x.starId===e.starId);assert.equal(r.eligible,false);
+  assert.deepEqual(qaFindingsFor(e.starId,e.reviewedDigest).length,1);
+ }
+ assert.deepEqual(evaluation.records.find(x=>x.starId===DT).reasons,[QA_FINDING_OPEN]);
+ assert.deepEqual(qaFindingsFor(DT,'0'.repeat(64)),[]);
+});
+
+test('no approval carries to a corrected digest: a committed release of it needs its own ledger decision',()=>{
+ const inputs=readV3Inputs(V3_LIBRARY,root),{evaluation}=deriveV3Release(inputs);const ledger=JSON.parse(inputs.aiLedger);
+ for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
+  const cur=JSON.parse(inputs.packet).records.find(r=>r.starId===e.starId);assert.notEqual(cur.contentDigest,e.reviewedDigest);
+  const decisions=ledger.entries.find(x=>x.starId===e.starId).aiVerification;
+  const released=evaluation.records.find(x=>x.starId===e.starId).eligible;
+  assert.equal(released,decisions.some(d=>d.decision==='approved'&&d.reviewedDigest===cur.contentDigest));
+ }
+});
