@@ -1,0 +1,1521 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "state": "expected = intrinsic result under the decided semantics (every listed key active, D-3 tables agreeing); registeredPathToday = the registered engine path on this branch (UNRESOLVED / P2_DECISION_PENDING by design); engineLiftedNoD3Hook = the trees evaluated READY without the D-3 hook (the 化忌 leaf stays UNRESOLVED)",
+  "cases": [
+    {
+      "id": "P2:thai_duong:phuc_duc:1#positive",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 8,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "hoa_loc",
+          "benh_phu",
+          "thai_tue"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "thanh_long",
+          "van_xuong",
+          "phong_cao",
+          "an_quang",
+          "thien_tho",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "trineStars": [
+          "cu_mon",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_cai",
+          "dau_quan",
+          "thien_la",
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "thien_giai",
+          "thien_quy",
+          "bach_ho",
+          "luu_ha"
+        ],
+        "female": true,
+        "stemNotCanh": false
+      },
+      "expected": "APPLIES",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "The host is the only main star in Phúc Đức, with none of the six malefics, Hóa Kỵ, Đại Hao or Tiểu Hao there or opposite and no CO-1 supporting star (SCOPE-1 solo seat). On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "hoa_khoa",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "cu_mon",
+          "hong_loan",
+          "nguyet_duc",
+          "phuc_binh",
+          "tu_phu",
+          "thien_la",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "dia_khong",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#hao_dai_hao",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "hao_dai_hao",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thai_duong",
+          "thai_phu",
+          "nguyet_duc",
+          "hoa_loc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "cu_mon",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "linh_tinh",
+          "dau_quan"
+        ],
+        "trineStars": [
+          "thai_am",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "hoa_khoa",
+          "kinh_duong",
+          "thien_hinh",
+          "thien_luong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "phong_cao",
+          "duong_phu",
+          "thien_tho",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "female": false,
+        "stemNotCanh": false
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "P2-HAO operand firing: Đại Hao (大耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED (matched member 大耗; HAO-B would also exclude)."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#hao_tieu_hao",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "hao_tieu_hao",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 22,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thai_duong",
+          "thai_phu",
+          "nguyet_duc",
+          "hoa_loc",
+          "tieu_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "cu_mon",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "truc_phu",
+          "dau_quan"
+        ],
+        "trineStars": [
+          "thai_am",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_luong",
+          "hi_than",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "phong_cao",
+          "duong_phu",
+          "thien_tho",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "female": true,
+        "stemNotCanh": false
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "P2-HAO operand firing: Tiểu Hao (小耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED under HAO-A (matched member 小耗); HAO-B (大耗 only) would not exclude: disclosed."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#ji_hoa_ky",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "ji_hoa_ky",
+      "input": {
+        "year": 1961,
+        "month": 8,
+        "day": 16,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "van_xuong",
+          "thien_ma",
+          "thien_quy",
+          "bat_toa",
+          "hoa_quyen",
+          "phuc_binh",
+          "dieu_khach",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "thai_phu",
+          "thien_phuc",
+          "hoa_loc",
+          "thien_khoc"
+        ],
+        "trineStars": [
+          "thai_am",
+          "van_khuc",
+          "an_quang",
+          "tam_thai",
+          "hoa_khoa",
+          "phi_liem",
+          "tang_mon",
+          "thien_hinh",
+          "luu_ha",
+          "thien_luong",
+          "thanh_long",
+          "thien_y",
+          "tue_pha",
+          "thien_hu",
+          "thien_dieu"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "L-10 operand firing: Hóa Kỵ in Phúc Đức (birth stem not 庚, so the Kỵ carrier is undisputed) and no other tail operand there: EXCLUDED under the decided semantics. Without the D-3 hook the leaf stays UNRESOLVED (engineLiftedNoD3Hook)."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#opposite_only",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thai_duong",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thai_am",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "dia_kiep",
+          "hoa_tinh",
+          "thien_la"
+        ],
+        "trineStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than",
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "dia_khong",
+          "luu_ha"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "A tail operand sits only in the opposite palace: the host gate does not fire, and HOST_PLUS_OPPOSITE is decisive. On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES_UNDER_CONVENTION (never served)."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#listed_cohost",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "hoa_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "trineStars": [
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha",
+          "thien_hy",
+          "thien_quy",
+          "benh_phu",
+          "truc_phu",
+          "dia_khong",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "The host shares Phúc Đức with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:1#wrong_host",
+      "unitId": "P2:thai_duong:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#positive",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 25,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "thien_ma",
+          "thien_tru",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "van_xuong",
+          "thien_giai",
+          "thai_phu",
+          "tam_thai",
+          "bach_ho",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "thanh_long",
+          "van_khuc",
+          "bat_toa",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "phuc_binh",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "female": true,
+        "stemNotCanh": false
+      },
+      "expected": "APPLIES",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "Female chart, Thái Dương in Phúc Đức with a P2-JI member there and no tail operand there or opposite. On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#male",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "male",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 19,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "thien_ma",
+          "thien_tru",
+          "hoa_loc",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "huu_bat",
+          "van_khuc",
+          "thien_tho",
+          "bach_ho",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "ta_phu",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thanh_long",
+          "phuong_cac",
+          "thien_giai",
+          "giai_than",
+          "thai_phu",
+          "thien_quy",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "female": false,
+        "stemNotCanh": false
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "Male chart: the clause names 女人 (native_sex female): DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#ji_zone_only",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "ji_zone_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 2,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "benh_phu",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "trineStars": [
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha",
+          "tuong_quan",
+          "thien_hy",
+          "thien_quy",
+          "truc_phu",
+          "dia_khong",
+          "hoa_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "P2-JI member only elsewhere in 三方四正 (會 zone not ruled by KIAN): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#ji_wider_loc_ton",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "ji_wider_loc_ton",
+      "input": {
+        "year": 1995,
+        "month": 10,
+        "day": 25,
+        "hour": 18,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_duong",
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "quan_phu_f9",
+          "long_tri",
+          "dia_giai",
+          "thai_phu",
+          "hoa_quyen"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_y",
+          "phi_liem",
+          "dieu_khach",
+          "thien_dieu",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "tuong_quan",
+          "hoa_cai",
+          "bach_ho",
+          "thien_khoc",
+          "thai_am",
+          "quoc_an",
+          "phuong_cac",
+          "giai_than",
+          "phong_cao",
+          "benh_phu",
+          "thai_tue",
+          "hoa_ky"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "Only Lộc Tồn (P2-JI wider arm) in Phúc Đức: UNRESOLVED, disclosed."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#no_ji",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "no_ji",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thai_duong",
+          "tuong_quan",
+          "thien_hy",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "thai_am",
+          "hong_loan",
+          "nguyet_duc",
+          "phuc_binh",
+          "tu_phu",
+          "dia_kiep",
+          "thien_la"
+        ],
+        "trineStars": [
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "benh_phu",
+          "hoa_tinh",
+          "co_than",
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "dia_khong",
+          "luu_ha"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "No P2-JI member or wider-arm star in Phúc Đức or its 三方四正: DOES_NOT_APPLY."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#excluded_hao",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "excluded_hao",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 28,
+        "hour": 14,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "van_khuc",
+          "thien_quy",
+          "van_tinh",
+          "thien_tho",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "truc_phu",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "linh_tinh",
+          "dau_quan",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thai_am",
+          "tau_thu",
+          "thieu_am",
+          "van_xuong",
+          "hong_loan",
+          "thien_y",
+          "an_quang",
+          "hoa_khoa",
+          "thien_dieu",
+          "thien_luong",
+          "luc_si",
+          "long_duc",
+          "thien_viet",
+          "tam_thai",
+          "bat_toa",
+          "da_la",
+          "hoa_tinh"
+        ],
+        "female": true,
+        "stemNotCanh": false
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "P2-HAO operand firing on the female clause: a JI member is present but Đại Hao / Tiểu Hao is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#excluded_malefic",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_duong",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "hoa_khoa",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "cu_mon",
+          "hong_loan",
+          "nguyet_duc",
+          "phuc_binh",
+          "tu_phu",
+          "thien_la",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "dia_khong",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#ji_hoa_ky",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "ji_hoa_ky",
+      "input": {
+        "year": 1964,
+        "month": 4,
+        "day": 1,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thai_am",
+          "thai_duong",
+          "hi_than",
+          "thieu_am",
+          "thien_viet",
+          "duong_phu",
+          "thien_quan",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "luc_si",
+          "phuc_duc",
+          "thien_khoi",
+          "thien_duc",
+          "da_la",
+          "dia_khong",
+          "qua_tu",
+          "dau_quan",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thien_luong",
+          "long_duc",
+          "hong_loan",
+          "tam_thai",
+          "tieu_hao",
+          "bat_toa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "truc_phu"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "L-10 operand firing: Hóa Kỵ in Phúc Đức (birth stem not 庚, so the Kỵ carrier is undisputed) and no other tail operand there: EXCLUDED under the decided semantics. Without the D-3 hook the leaf stays UNRESOLVED (engineLiftedNoD3Hook)."
+    },
+    {
+      "id": "P2:thai_duong:phuc_duc:2#wrong_host",
+      "unitId": "P2:thai_duong:phuc_duc:2",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#positive",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "positive",
+      "input": {
+        "year": 1961,
+        "month": 4,
+        "day": 22,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_phu",
+          "hoa_cai",
+          "tam_thai",
+          "bat_toa",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "that_sat",
+          "liem_trinh",
+          "thanh_long",
+          "phong_cao",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "van_xuong",
+          "long_tri",
+          "thien_phuc",
+          "thien_khoc",
+          "hoa_ky",
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "thien_quan",
+          "hoa_khoa",
+          "bach_ho"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "APPLIES",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "The host is the only main star in Phúc Đức, with none of the six malefics, Hóa Kỵ, Đại Hao or Tiểu Hao there or opposite and no CO-1 supporting star (SCOPE-1 solo seat). On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#excluded_malefic",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_phu",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue",
+          "hoa_tinh"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dia_kiep",
+          "pha_toai",
+          "tau_thu",
+          "an_quang",
+          "thien_quy",
+          "tang_mon",
+          "dia_khong"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "One of the six malefics of the end tail is in Phúc Đức: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#hao_dai_hao",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "hao_dai_hao",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_phu",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_loc",
+          "tieu_hao",
+          "hoa_tinh"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "tau_thu",
+          "tang_mon",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "dia_khong",
+          "dia_kiep",
+          "thien_hu"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "P2-HAO operand firing: Đại Hao (大耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED (matched member 大耗; HAO-B would also exclude)."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#hao_tieu_hao",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "hao_tieu_hao",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 12,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_phu",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_loc",
+          "dai_hao",
+          "hoa_tinh"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "hi_than",
+          "tang_mon",
+          "thien_ma",
+          "da_la",
+          "quan_phu_1ee7",
+          "tue_pha",
+          "dia_khong",
+          "dia_kiep",
+          "thien_hu"
+        ],
+        "female": true,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "EXCLUDED",
+      "why": "P2-HAO operand firing: Tiểu Hao (小耗) in Phúc Đức, no malefic or Hóa Kỵ there: EXCLUDED under HAO-A (matched member 小耗); HAO-B (大耗 only) would not exclude: disclosed."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#ji_hoa_ky",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "ji_hoa_ky",
+      "input": {
+        "year": 1961,
+        "month": 8,
+        "day": 16,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_phu",
+          "van_xuong",
+          "van_khuc",
+          "dia_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "benh_phu",
+          "thai_tue",
+          "pha_toai",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "that_sat",
+          "liem_trinh",
+          "thanh_long",
+          "thien_y",
+          "tue_pha",
+          "linh_tinh",
+          "thien_hu",
+          "thien_dieu"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "an_quang",
+          "thien_phuc",
+          "thien_khoc",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "thien_quy",
+          "thien_quan",
+          "bach_ho"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "L-10 operand firing: Hóa Kỵ in Phúc Đức (birth stem not 庚, so the Kỵ carrier is undisputed) and no other tail operand there: EXCLUDED under the decided semantics. Without the D-3 hook the leaf stays UNRESOLVED (engineLiftedNoD3Hook)."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#opposite_only",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 2,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_phu",
+          "tau_thu",
+          "thieu_am",
+          "hong_loan",
+          "phong_cao",
+          "thien_tho"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "phuc_duc",
+          "van_xuong",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "thien_hinh"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "luc_si",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "thai_phu",
+          "da_la",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "truc_phu",
+          "linh_tinh"
+        ],
+        "female": true,
+        "stemNotCanh": false
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "UNRESOLVED",
+      "why": "A tail operand sits only in the opposite palace: the host gate does not fire, and HOST_PLUS_OPPOSITE is decisive. On this branch the 化忌 leaf is held UNRESOLVED by the D-3 guard (L-10 inactive), so even the lifted result is UNRESOLVED; with L-10 active and the registered tables agreeing it would be APPLIES_UNDER_CONVENTION (never served)."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#listed_cohost",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "hoa_tinh",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "trineStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha",
+          "vu_khuc",
+          "thien_hy",
+          "an_quang",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "dia_khong",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "The host shares Phúc Đức with a main star its entry reads in its own pair clause: SCOPE-1 REPLACE, the opening does not apply."
+    },
+    {
+      "id": "P2:thien_phu:phuc_duc:1#wrong_host",
+      "unitId": "P2:thien_phu:phuc_duc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "thien_dong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "hoa_tinh",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "engineLiftedNoD3Hook": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phúc Đức: the unit does not apply."
+    },
+    {
+      "id": "phuc_duc#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tham_lang",
+          "vu_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_loc",
+          "hoa_quyen",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_khoc"
+        ],
+        "trineStars": [
+          "thien_phu",
+          "luc_si",
+          "thien_ma",
+          "thien_quy",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu",
+          "thien_tuong",
+          "an_quang",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dia_khong",
+          "pha_toai"
+        ],
+        "female": false,
+        "stemNotCanh": true
+      },
+      "expected": null,
+      "registeredPathToday": null,
+      "engineLiftedNoD3Hook": null,
+      "why": "No main star in the phuc_duc palace (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

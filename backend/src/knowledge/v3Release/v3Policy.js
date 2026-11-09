@@ -2,6 +2,8 @@
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {qaFindingsFor} from './v3Revisions.js';
+import {sectionNoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
 export const V3_DEFINITION_SHA256='1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7';
 const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db06a628f432302b64ca7","a7b064d6f1bb33b1e121fdc4429a7803a004ba8229f372233cef63d5b3dcf64d","b1bfcc2d2c9ac7cd962f9d83df2be7abe167095f06da0003d147d29d2f20f1c9","57e0a72171a958cbe2dc2fcd2ffc5b53a610068e04b2cead9836281429e0d03e",
@@ -45,14 +47,47 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  "a36f7aa581b6eac6ddab96ac4d997ca4055059b57553cc331a28524959a70b5c","e7d2033771df84854369cd06ecf5f8d5781de97813df7d47c76456a2377cf0ec",
  // Tài Bạch batch 4 (tai-bach-batch4-cohort), in TAI_BACH_BATCH4_UNIT_IDS order.
  "036fa85f45b6ab681bb890d23f60835c7f8d9636c900bf259b4f0093cb2e0344","a415eeb37d68dcb1ebe05a1ad06a38c4d0fe0c5cd04eb3fb9d10f3540cdcc2c5","0f7eda15a9d3eef468d69c3c8bdbbbcc62d80355660915b31843877baafdd45c","145873cff17dfeed974a4a3b6bc2ca007afa75bd1ca5bad226825705903bc662",
- // Supporting Giải Thần contextual units: exact source definitions, WITHHELD pending independent editorial review.
- "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf","9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96",
- // Source-bound Không–Đào at Mệnh; registration only, no review or release.
- "7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746",
- // Two source-bound supporting Mệnh clauses; no review or release.
- "39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d",
- // Three source-bound Lưu Hà/Phá Toái definitions; explicit T1 calculation identity, no review or release.
- "e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4","52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c","f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d"]);
+ // Tài Bạch batch 5 (tai-bach-batch5-cohort), in TAI_BACH_BATCH5_UNIT_IDS order.
+ "83bfee95baa59d12ae506bf7fba1d21a505e4073ef81e29b0230df80d0d70fb7",
+
+ // Thiên Di batch 1 (thien-di-batch1-cohort), in THIEN_DI_BATCH1_UNIT_IDS order.
+ "9abb5c50a9598d0662c2b5ea3c48c152ebb702d911145b89f9420f6c65d47081","2e5475e8ba0d52a3713887ce4fd5f8d9fbbd170af78120f4f8b2a4be54f8d6d7","de73e88430b09a8833ffd48347528e1499ee3357d38ba722ba1a9ed2b043bb20","e2f991f65a5d0c0b96b436aaa8b2d35dfddd2d276d905d6a05d6a0f510545c27",
+ // Nô Bộc batch 1 (no-boc-batch1-cohort), in NO_BOC_BATCH1_UNIT_IDS order.
+ "7a8d73cf2453d3fc10792bad62fe9ab469163154827cc78832a5a73b2bd69023","b6d5b3ecbdd22663aeb46889232c6ba1856daea5484183847b3b54235cb5b076","cd4627653fe73a6e3ad8b3ceb72752eacefdb2fb12afb0f3db418b46512cf8f5","fef93c94b36faa1da949baea964468adc1d520c832957731bdb6492c65b7d684",
+ // Phúc Đức batch 1 (phuc-duc-batch1-cohort, palace family), in PHUC_DUC_BATCH1_UNIT_IDS order.
+ "93cdd92862cba2a4dabfeb758f3961a5e4c95f484227c5e9a2c838a6206e946e","a297d9272a841b1c42437fdc1ce2346dcf0f7d2d392ce9e227eb42d0a8e26d6f","6e73e81c695fabcfe53e3647083cf4c76f9682fcf7d34382039e29199f37ca94","f2d1e2bf5077d98919035e8a0261a92ff8ffcdd34763586edbd1551a2a3ed21a",
+ // Phu Thê batch 1 (phu-the-batch1-cohort, palace family), in PHU_THE_BATCH1_UNIT_IDS order.
+ "a8f6f0001785884ac7d978923485a2c7636477c22bec88bf85feff3517a75199","4c3753011264cb8fb24d9f10b508f78a0044e682c68d55ad4685bd1c535f6561","f5c284cd35620a133c00d4f69308271266ad283fb75653b4a77f3c096c168c57","e091221e4d88cc710a79e932e1b5ac53391466b541b1a4b1d342156c34a4ed90",
+ // Phúc Đức batch 2 (phuc-duc-batch2-cohort, palace family), in PHUC_DUC_BATCH2_UNIT_IDS order.
+ "d8c39e216a6bd3b9f2edc939501b857af1ffb555100a6f572804f3e511e60e56","1507e26ee751cfcf3c873fda0dafdd24159e10f7249eb82c95707e7291c25b90","c987ab208b13f03ea416af70acb9b8740800b6cd813984323146228c38702365","b1bfb878fd260278d19854bd3b78b807640eb65478e97dd999a3a502f0708d78",
+ // Điền Trạch batch 1 (dien-trach-batch1-cohort, palace family), in DIEN_TRACH_BATCH1_UNIT_IDS order.
+ "f6f3338e7c77ac93c8ab62e8077d8583aff6fd1f0c7f73c31b2403374c315454","9239f9233f21b888af48c0185c9c0330a069ba6aabad704921db72f400d557f8",
+ // Tử Tức batch 1 then Phụ Mẫu batch 1 (palace family, OD-H5-SCOPE-01 notice), in TU_TUC_BATCH1_UNIT_IDS / PHU_MAU_BATCH1_UNIT_IDS order.
+ "7f657657b32fce2724c1930ad34e49de9ca27b9d4ea5f01c5c3f8ffe655dc0ce","fa662826594ac289a6f4127b293ec5a83ab0dd0f69c57914bbf7748a846ef044","1b88c7be58c182bfcc74ac933307873dcfdc5f4761e6b516c243ab65532b50ed","9f39c99f40f56e4348846a058530f5e1f5c3a9bdcb17e1f5dbf7e6bf557d10de","59781037de2f1962fa0a32465f53a7b299a36cafcc57377d6e6fea904aa155e6","2a2b6e69f3ef782d55274f4172e3c1dfb606c3c85b31a6f939d60444e0f6084e","ef4b50b4e08d00ee333463bd705fd90b8afe67f6117b81250322199b271795be","edd8a134d4c8aab5446e36e5cacdfa890dd941c2865ec40d405054c7d7de51c7","7c494f16a617a3a9370feb71909d167dfebcc45bfb30f2533694de060c111ddd",
+ // Điền Trạch batch 3 (dien-trach-batch3-cohort, palace family), in DIEN_TRACH_BATCH3_UNIT_IDS order.
+ "e02fcb712678037415e7cbdca4473aa8a85cdc8059be7ddfbe62cca4590ef2cd",
+ // Huynh Đệ batch 1 (huynh-de-batch1-cohort, palace family), in HUYNH_DE_BATCH1_UNIT_IDS order.
+ "fe9437c8ac7410f0e21b1828f6137c0e62fda99b12030f2ec869e8efa3e23a30","82033a3df50f759c23ed964ddf5121876c18a214356b2ae7e66a1a03e44c2470",
+ // Thiên Di batch 2 (thien-di-batch2-cohort), in THIEN_DI_BATCH2_UNIT_IDS order.
+ "8803694276fcd5ba8fddb3e7f76441615c6c6685b46d97a85f60cc32e3db0355","bbb24ce0018392e5ebbce014b27e020fa2fe8daf678182bdc6662cae4cfe4145","55ad79d53514caed6352a6f66e83abee81b8d21f30f89d4d500b90e84d326554","bb9c93f3655ace03b223912f8da63f923118342a80d23f329a7f28e4dab183ea",
+ // Quan Lộc batch 3 (quan-loc-batch3-cohort, palace family), in QUAN_LOC_BATCH3_UNIT_IDS order.
+ "7ee3589b54c8be4344ba8fd39bc972af32b3ede0d39087cb7c79c0900816ab5f","4564f10ace755d1860e6068c06248fffad30dae354486c792046341c51449a0d",
+ // Nô Bộc batch 2 (no-boc-batch2-cohort), in NO_BOC_BATCH2_UNIT_IDS order.
+ "acf356564bfc60857c46583fb5bafe99511ee7b2183566f49ad031102585eb53",
+ // Tật Ách batch 1 (tat-ach-batch1-cohort, palace family), in TAT_ACH_BATCH1_UNIT_IDS order.
+ "316863dce598f363fea1dc226c12df5d3efd13a2bb6b49454db7ee3856f56c16","1c12367d94aea79709bfdfb44150e1d54ad0e97c6283b22946ebf1c67076d1b2","80c7f072744bf0c32fdbc725677b651ba784ec02ebe876edfd2d539576e025d2","6d4025c27d867b77dde73748b218134d8c96a697ca59bbf1485fbb2c19ffbacc","f483e221c0533757125b567e08df6843bca648e3915cc5b00b99b33ad983c1df",
+ // Phu Thê batch 2 (phu-the-batch2-cohort, palace family), in PHU_THE_BATCH2_UNIT_IDS order.
+ "3daa3be3bb25d9b4967459d333612558390a0b9cb482a131bb2e2de48aff3ef7","ad459435443c6996730e95cce3c0e570f94f12a1830ac0881a7d67d01f2889d9","250df4eadf5f42658dee79dfe3a5fbc697dd4beb615fc28610ca526109fb40db",
+ // Phụ Mẫu batch 2 (phu-mau-batch2-cohort, palace family, OD-H5-SCOPE-01 notice), in PHU_MAU_BATCH2_UNIT_IDS order.
+ "94dc5ad972c0bd527981739c0883c0b9afd9ed4fb04cb370b7362d22df0e25f1","6c900d9516ca961096e03d40479062da40a1d50ce3e6b5b96c39875fbbad066a","4c319869c8036c0942dfc4496b8f2e61d69ae1272d00b3537d3dc6fd2165e2bb",
+ // Điền Trạch batch 4 (dien-trach-batch4-cohort, palace family), in DIEN_TRACH_BATCH4_UNIT_IDS order.
+ "7cdc3a05958590688738e8de66ce3ea857f1fe60fc35a5258a5d9ec193460b49","f2211d64329ff3ecf3c6cd5d411e282ef1d06d63bb6a04523b4d9338a464f222","522eb2c80260cbf799b6c703ea20a8ccf5207ac8414b252f8fc93433bc6350f4","4ee044c1b01c93ca2becb1265af065625825880ac58cc70eacf0c2258e1c8a5f",
+ // Huynh Đệ batch 2 (huynh-de-batch2-cohort, palace family), in HUYNH_DE_BATCH2_UNIT_IDS order.
+ "1ec3ea58367b602f7661059efd84e4bac6c093969041897c22e50aab2c400859",
+ // Decisions-2 palace cohorts (*-d2-cohort), in DECISIONS2_UNIT_IDS order.
+ "a0179e183e9cd6fc81577805f7892791a641ce1e345db8174931cc4d648df8fd","bb04914f99f6a2e3b7cbad072653829fe3499a0bf3d6e996913cc9141c1626d4","f52bcfc0788acd5a08812bcb0baf321a7e3cd1388e9893804bdfc709f2a6bb7d","800f8c071f14e95c5fd6f88da3ce63e1f547902ac355faa8213862612f98ba1c","6dcdcf9c00339219f2933f44a1e55f1596a8abb764f4abe26cf24bdc6a021069","da6bc5059dc599a8b804da07d1ab5feb2b75ddb88d794e58549c2a22ffea44fe","f83896a7d28e000f3ff16abcbe62e22652f6b75f5cfdc9f5582c288d8ed2246f","321bc61806e5bd61c3b8195ed7032d20953555d0f90d08ba1a073e399801c1fa","1944b053c2aed859d1dfd3c0681741304dc6c6143239fd5b813b978244034b83","7255f7229eebc9b0a42f9bf6a1574d38143ebb14c05ea5a75f43529cb7ff662d",
+ // Supporting T1 definitions retain their reviewed source identities.
+ "ee516a62dbbe41a03562d16b7939044d58f0f6bb63e0cedccc8eabe1289b0adf","9ba9b47370f1cd2876f850fbc1067ae277a029530a28c8c994c142bf10023c96","7bba42d9a1d76ea8c6b6a706f8a5d83de9afa7cbcb11870be0f9aac0ab1fd746","39c32bf32d6758d1732025f955f56a59f12bcc9eb5eca0253a7e778a42a23cf6","98c8095a035e07d9f8a5cda85268102bb0fbea704da3ae16e3c6cfc873d8777d","e6ee59ec2c1d713e148d3535d45fb81c8b443e0a102f352a8395955a065710d4","52f996606d81c563222740f28d8bbbd949ac02cc1ff5bf0eb0bbfb040ff55c9c","f71ecee54e22e591e298125546f6823c24391c1ca1cc9da63d1ba07de2e1a10d"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -70,6 +105,8 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
     ||r.sourceRevision!==DEFINITIONS[V3_RECORD_IDS.indexOf(r.starId)]||r.definition.scope!=='STAR_PLACEMENT'||!validPublicContent(r.publicContent,r.definition.unitId))return REASONS.RECORD_MALFORMED;
    // Quan Lộc pair gate: a unit read together with its other-entry partner may not be released without the reviewed relation.
    if(requiredRelationProblem(r.definition.unitId,r.definition.lineage?.relations))return REASONS.RECORD_MALFORMED;
+   // OD-H5-SCOPE-01: a Tử Tức / Phụ Mẫu record must show its palace's attributed section notice.
+   if(sectionNoticeProblem(r.publicContent))return REASONS.RECORD_MALFORMED;
    return equal(recordOf(r.definition,r.editorialDefinition),r)?null:REASONS.CONTENT_DIGEST_INVALID;
   }catch{return REASONS.RECORD_MALFORMED;}
  }
@@ -77,6 +114,7 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
 const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
 export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
+export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 /**
  * Atomic pair release: a unit whose same-chart pair is read from two entries (Thất Sát + Liêm Trinh in Quan Lộc) is eligible only while
  * its peer is eligible at the peer's current digest too. Otherwise it is withheld with an additional reason; both-withheld records are unchanged.
@@ -87,8 +125,11 @@ function evaluate(args){
  const packet=v3Base.readPacket(args?.packet??null).value;
  // Rights status is internal and never served: a record whose served text names it is withheld, whatever its review says.
  const screened=out.records.map(r=>r.eligible&&rightsWordingIn(packet?.get(r.starId)?.publicContent)?{...r,eligible:false,reasons:[...r.reasons,RIGHTS_WORDING_SERVED]}:r);
- const byId=new Map(screened.map(r=>[r.starId,r]));
- const records=screened.map(r=>{
+ // Post-release QA hold (fail closed): a digest with a listed QA finding (RECORDED_V3_QA_FINDINGS) is withheld until a
+ // corrected successor digest replaces it. Subtractive only.
+ const held=screened.map(r=>r.eligible&&qaFindingsFor(r.starId,r.contentDigest).length?{...r,eligible:false,reasons:[...r.reasons,QA_FINDING_OPEN]}:r);
+ const byId=new Map(held.map(r=>[r.starId,r]));
+ const records=held.map(r=>{
   if(!r.eligible)return r;
   const peerUnit=requiredPairPeerOf(unitIdOf(r.starId));if(!peerUnit)return r;
   const peer=byId.get(tokenOf(peerUnit));

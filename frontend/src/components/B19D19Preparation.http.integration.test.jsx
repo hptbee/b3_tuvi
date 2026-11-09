@@ -45,9 +45,12 @@ it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpu
  expect(td).toHaveLength(0);
  // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
  // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
- const unknown=f.id==='dau_canh_not_prose';
+ // Whole-chart availability is the committed release state of feature/chinhtinh: other palaces' released readings
+ // (e.g. Thiên Lương at Thiên Di, Thất Sát at Tật Ách, Thiên Phủ at Nô Bộc) or not_evaluable cells set it, never 04a.
+ const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
+ expect(body.availability).toBe(expectedAvailability[f.id]);
+ const unknown=body.availability==='not_evaluable';
  const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
- expect(body.availability==='not_evaluable').toBe(unknown);
  if(unknown)expect(menhReadings).toEqual([]);
  expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
  expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();

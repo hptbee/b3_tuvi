@@ -1,0 +1,282 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "no-boc-batch2-cohort",
+ "about": "Private draft editorial preparation for one READY Nô Bộc unit (J2:725 Thất Sát solo opening); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json",
+  "sha256": "b6d98b8ea7cf991e021818e83579d326066d4587e6fcf0e3bc65fdd6a6bfad01"
+ },
+ "sources": [
+  {
+   "id": "J2-725",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 725,
+   "endLine": 725,
+   "sha256": "797611f0a7ffc24d0540e6da084297ee72c01a9f3e697e5fe0b448c70a6c399b",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "七殺欺主有剛強之仆，多盜家財，武曲同背主廉貞欠力，加羊陀火鈴空劫全，難招。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-728",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 728,
+   "endLine": 728,
+   "sha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-729",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 729,
+   "endLine": 729,
+   "sha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-730",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 730,
+   "endLine": 730,
+   "sha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-731",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 731,
+   "endLine": 731,
+   "sha256": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json",
+   "sha256": "b6d98b8ea7cf991e021818e83579d326066d4587e6fcf0e3bc65fdd6a6bfad01",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:that_sat:no_boc:1",
+   "editorialVersion": "no-boc-batch2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thất Sát ở cung Nô Bộc: “khi chủ, hữu cương cường chi bộc, đa đạo gia tài”, tức có kẻ dưới cứng cỏi, ngang bướng, lấn lướt người chủ, và nhiều lần lấy trộm của cải trong nhà."
+    ],
+    "conditionVi": "Thất Sát ở cung Nô Bộc và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý, Dần, Thìn, Ngọ, Thân hoặc Tuất). Khi Thất Sát đồng cung Vũ Khúc hoặc Liêm Trinh, mục Thất Sát có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Thất Sát đồng cung Tử Vi, mục Thất Sát không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về người giúp việc, kẻ dưới, người làm công; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Thất Sát, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp toàn, nan chiêu”: trong cung Nô Bộc gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khó có được người giúp việc. Đó là một lời luận bất lợi khác của cùng mục, không được gộp vào lời luận này; khi đó lời luận này không áp dụng. Lời luận cũng không được hiển thị khi cung Nô Bộc có Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn. Trong cùng phần Nô Bộc, mục Văn Khúc ghi “hãm cung vô phận” (ở cung hãm thì không có phần), mà quy ước về độ sáng của sao chưa được chấp thuận; mục Tả Phù, Hữu Bật và Lộc Tồn đều có vế bất lợi khi gặp “hao kỵ”, mà sao nào ứng với chữ “hao” và chữ “kỵ” chưa được xác định ở đây. Khi các sát tinh nói trên chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận bất lợi của sách cổ về người giúp việc và kẻ dưới; không phải lời đoán chắc chắn về những người thực tế quanh mình, và không quy kết ai là người xấu. Câu này không xóa bỏ các lời luận khác, kể cả lời luận cát lợi, trong lá số.",
+    "detailVi": "Câu “Thất Sát khi chủ hữu cương cường chi bộc, đa đạo gia tài” là câu mở đầu mục Thất Sát trong cung Nô Bộc: “khi chủ” là lấn lướt, coi thường chủ; “cương cường chi bộc” là kẻ dưới cứng cỏi, ngang bướng; “đa đạo gia tài” là hay lấy trộm của cải trong nhà. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thất Sát đứng một mình ở Nô Bộc. Khi Thất Sát đồng cung chính tinh khác, các câu riêng của từng cặp được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, phần Nô Bộc (Nô bộc cung), mục Thất Sát.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "that_sat",
+    "functionPalaceId": "no_boc",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "1fe78dff3e245f8508bf24cca9aa5502ae6b3bf071d2139867b927caa8b92364",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "071d2bf7344b8b22b5afcce863b788e348152053d4a3ca70667aaa8457be6ce8",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "dbcaba6534b60f3918e4ab96c0c9e341897d775f1a09b4d2f9cc1d5dca981f9b",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ebcf79327936a7425280a537ed910fb333222a6cbf062a1762801f75b6c7b0cf",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "511b069b79fe05fab89b8416fac40332ead16eb027f68c5a96bc54ac82be8d97",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "e65742a9808354321ca2825577968b0e142e8701264b23b1eeef4f287833ea7c",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "d18ed34020fb87264ab50c079f2694316de9cb00dc1f038ff0b042dff6f0dd71",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+     "sourceIds": [
+      "J2-725",
+      "J2-728",
+      "J2-729",
+      "J2-730",
+      "J2-731",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

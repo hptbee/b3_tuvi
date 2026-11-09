@@ -20,6 +20,7 @@ export const unitTests = [
     'test/runTestsScheduling.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/taiBachRegistration.test.mjs',
+    'test/v3SectionScopeNotices.test.mjs',
     'test/quanLocCohortPreparation.test.mjs',
     'test/quanLocBatch2CohortPreparation.test.mjs',
     'test/quanLocPublishedExecutor.test.mjs',
@@ -315,6 +316,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/releaseAudit.test.mjs',
     'test/p2CanonicalRegistration.integration.test.mjs',
     'test/b19d19Preparation.integration.test.mjs',
     'test/p3Fd06Claim.integration.test.mjs',
@@ -335,6 +337,7 @@ export const integrationTests = [
     'test/remainingMenhGuards.integration.test.mjs',
     'test/domainContracts.integration.test.mjs',
     'test/domainDecisionRecords.integration.test.mjs',
+    'test/p2DecisionHook.integration.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

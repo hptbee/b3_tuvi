@@ -82,9 +82,23 @@ export const D3_PROFILE_PINS = deepFreeze({
 export const D3_PROFILE_ORDER = Object.freeze(['quanshu-ming-w1-ai', 'quanshu-qing-ws2', 't1-tan-bien-8-23', 'iztro-nanpai-2f00e2ab', 'RUNTIME_ENGINE']);
 
 // decision = { id, statements: statement ids a record must contain TOGETHER to activate it, requires: decision ids (any contract) }
-const contract = (id, version, decisionId, adoptionName, docPath, docSha256, decisions) => deepFreeze({
-    id: `${id}/${version}`, contractId: id, version, decisionId, adoptionName, docPath, docSha256, status: CONTRACT_STATUS, decisions,
+const contract = (id, version, decisionId, adoptionName, docPath, docSha256, decisions, { spec = DECISION_SPEC, statementIds = STATEMENT_IDS } = {}) => deepFreeze({
+    id: `${id}/${version}`, contractId: id, version, decisionId, adoptionName, docPath, docSha256, status: CONTRACT_STATUS, decisions, spec, statementIds,
 });
+
+/** M3 statement ids (S1..S4). P2 contracts carry their own statementIds. */
+export const STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
+
+/**
+ * Separate, versioned decision spec for the P2 operand-set contract MDC-P2SETS/1 (P2-DFR/1). Additive: DECISION_SPEC (M3-DFR/1) and its
+ * sha256, which the M3-D8 and M3-D8A records bind, are unchanged. A record for MDC-P2SETS/1 must name THIS spec (path + LF sha256).
+ */
+export const P2_DECISION_SPEC = deepFreeze({
+    id: 'P2-DFR/1',
+    path: 'backend/src/knowledge/semantics/domainContracts/p2-domain-decisions.v1.json',
+    sha256: '864c38c6d4b2b9bff21b3682451632d086f5dcdd92bf01d14a47717ee680de95',
+});
+export const P2_STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']);
 
 export const CONTRACTS = deepFreeze([
     contract('MDC-D8', 1, 'M3-DFR-D8/1', 'M3-D8', 'docs/planning/M3_DECISION_CONTRACT_D8.md', '52340f3c030bf1875eff8b14625ca91190606f2377aae05d3c08fc7bcc5560f0', [
@@ -103,9 +117,19 @@ export const CONTRACTS = deepFreeze([
     contract('MDC-D8A', 1, 'M3-DFR-D8A/1', 'M3-D8A', 'docs/planning/M3_DECISION_CONTRACT_D8A.md', '621a8ba920d55b469914b612bcec1c1418ff4908841efe6f21acf31c81a88c29', [
         { id: 'D8A-SOLO', statements: ['S1', 'S2'], requires: [], title: 'D8a-0 with solo agreement for SCOPE-1 (SCOPE1-SOLO-AGREE/1, HOST-STARS-EXACT/2)' },
     ]),
+    // P2 operand semantics (docs/knowledge/research/chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md). Bound to P2_DECISION_SPEC, not M3-DFR/1.
+    contract('MDC-P2SETS', 1, 'P2-DFR-SETS/1', 'P2-SETS', 'backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md', 'd417c5a13670de2871cffbb7514790484316fc0870620445297d6874bf750ef5', [
+        { id: 'P2-JI', statements: ['S1'], requires: ['P2-KIAN'], title: 'JI-B′: 吉 / 吉星 member set, wider arm UNRESOLVED and disclosed' },
+        { id: 'P2-SISHA', statements: ['S2'], requires: [], title: 'SISHA-A: 四殺 = 擎羊 陀羅 火星 鈴星, presence in the palace itself' },
+        { id: 'P2-SHA', statements: ['S3'], requires: ['P2-SISHA'], title: 'SHA-A narrowed: bare 殺 after 加/見/無/有/逢 = 四殺 members' },
+        { id: 'P2-XIANGSHENG-ZHI', statements: ['S4'], requires: [], title: 'SZ-A′ + SZ-C′: 相生 only at 寅; 有製 at J2:622' },
+        { id: 'P2-HAO', statements: ['S5'], requires: [], title: 'HAO-A: bare 耗 in a malefic list = 大耗 or 小耗, disclosed' },
+        { id: 'P2-KONG', statements: ['S6'], requires: [], title: 'KONG-A narrowed: 空 / 空亡 readings, KONG-B disclosed' },
+        { id: 'P2-KIAN', statements: ['S7'], requires: [], title: 'KIAN-A modified: bare tail 見 = presence in the host palace' },
+        { id: 'P2-J2-604', statements: ['S8'], requires: [], title: 'H5-A modified: attributed J2:604 notice on Tử Tức readings' },
+        { id: 'P2-RECIPROCAL', statements: ['S9'], requires: [], title: 'RC-B: reciprocal pair conflicts shown together, CONTESTED' },
+    ], { spec: P2_DECISION_SPEC, statementIds: P2_STATEMENT_IDS }),
 ]);
-
-export const STATEMENT_IDS = Object.freeze(['S1', 'S2', 'S3', 'S4']);
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map((c) => c.id));
 export const contractById = (id) => CONTRACTS.find((c) => c.id === id) ?? null;
 /** 'MDC-D8/1#D8-REG' */
@@ -121,12 +145,29 @@ export const DK = Object.freeze({
     L10: 'MDC-D3/1#L-10',
     D3_HUA_AGREE: 'MDC-D3/1#D3-HUA-AGREE',
     D8A: 'MDC-D8A/1#D8A-SOLO',
+    P2_JI: 'MDC-P2SETS/1#P2-JI',
+    P2_SISHA: 'MDC-P2SETS/1#P2-SISHA',
+    P2_SHA: 'MDC-P2SETS/1#P2-SHA',
+    P2_XIANGSHENG_ZHI: 'MDC-P2SETS/1#P2-XIANGSHENG-ZHI',
+    P2_HAO: 'MDC-P2SETS/1#P2-HAO',
+    P2_KONG: 'MDC-P2SETS/1#P2-KONG',
+    P2_KIAN: 'MDC-P2SETS/1#P2-KIAN',
+    P2_J2_604: 'MDC-P2SETS/1#P2-J2-604',
+    P2_RECIPROCAL: 'MDC-P2SETS/1#P2-RECIPROCAL',
 });
+
+/**
+ * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). D-1 and D-3 (L-10)
+ * keys reach P2 units through their existing hooks; every MDC-P2SETS/1 key authorises an explicit member encoding.
+ */
+export const P2_REACHABLE_DECISION_KEYS = Object.freeze([DK.D1, DK.L10, ...CONTRACTS.find((c) => c.contractId === 'MDC-P2SETS').decisions.map((d) => decisionKey('MDC-P2SETS/1', d.id))].sort());
+/** Spec bound by a contract's records (M3 contracts: DECISION_SPEC). */
+export const specOf = (contract) => contract?.spec ?? DECISION_SPEC;
 
 /** Decision key -> { decisionId (spec), decision id, requires: [keys] } */
 export const DECISION_INFO = deepFreeze(Object.fromEntries(CONTRACTS.flatMap((c) => c.decisions.map((d) => [decisionKey(c.id, d.id), {
     specDecisionId: c.decisionId, contractId: c.id, id: d.id,
-    requires: d.requires.map((r) => CONTRACTS.flatMap((x) => x.decisions.map((y) => decisionKey(x.id, y.id))).find((k) => k.endsWith(`#${r}`))),
+    requires: d.requires.map((r) => CONTRACTS.flatMap((x) => x.decisions.map((y) => decisionKey(x.id, y.id))).find((k) => k.endsWith(`#${r}`)) ?? `UNKNOWN#${r}`),
 }]))));
 
 /** Drop every decision whose required decisions are not all active (fixed point). Pure. */
@@ -142,3 +183,8 @@ export function closeDecisions(keys) {
 /** Adoption record location: docs/planning/adoption/<M3-D8|M3-D1-D6|M3-D3|M3-D8A>.adoption.json (NOT the .adoption.proposed.json files). */
 export const ADOPTION_DIR = 'docs/planning/adoption';
 export const adoptionPathFor = (contractId) => `${ADOPTION_DIR}/${contractById(contractId).adoptionName}.adoption.json`;
+/** AI_DELEGATED_DOMAIN_DECISION record location (delegatedDecision.js delegatedPathFor is this function). */
+export const delegatedRecordPathFor = (contractId) => `${ADOPTION_DIR}/${contractById(contractId).adoptionName}.ai-delegated.json`;
+
+// Every decision id is unique across contracts (DECISION_INFO resolves `requires` by id); a duplicate fails at load (fail closed).
+if (new Set(ALL_DECISION_KEYS.map((k) => k.split('#')[1])).size !== ALL_DECISION_KEYS.length) throw new Error('DECISION_ID_NOT_UNIQUE');

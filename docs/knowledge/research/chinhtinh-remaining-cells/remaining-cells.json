@@ -1,0 +1,1817 @@
+{
+ "schema": "b3.chinhtinh-remaining-cells/1",
+ "scope": "RESEARCH_ONLY",
+ "recomputedAgainst": "feature/chinhtinh 643020a5 backend/src/knowledge/v3Release/v3-release.v1.json",
+ "cells": [
+  {
+   "cell": "dien_trach:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 776,
+     "verbatim": "巨門廟旺橫發置買，陷地無分",
+     "detail": "Grade-keyed opening; adverse 陷地 clause runs against every pair clause."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 779,
+     "verbatim": "耗忌全無",
+     "detail": "Entry-level end tail has 耗 (identity not adopted) and 忌 (D-3); fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 774,
+     "verbatim": "太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無",
+     "detail": "Grade-keyed opening and adverse 陷地 clause (D-1); 忌 operand (D-3)."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 768,
+     "verbatim": "太陽入廟得祖業",
+     "detail": "Opening and the 陷地 tail are grade-keyed (D-1 not adopted)."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 776,
+     "verbatim": "陷地無分",
+     "detail": "Co-host Cự Môn grade clause runs against the 巨門同在寅宮旺盛 pair clause."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 768,
+     "verbatim": "太陰同加吉星田多",
+     "detail": "吉星 is undefined."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 775,
+     "verbatim": "貪狼陷宮退祖一世田少，廟旺有祖業",
+     "detail": "Grade-keyed adverse and favourable openings govern the entry."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "NO_ENTRY",
+     "j2Line": null,
+     "verbatim": null,
+     "detail": "田宅宮 J2:766-787 has no 七殺 host entry."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:thien_co",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_co:dien_trach:1",
+   "pr": null,
+   "blockers": []
+  },
+  {
+   "cell": "dien_trach:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-3",
+     "j2Line": 771,
+     "verbatim": "加羊陀火鈴空忌全無",
+     "detail": "Entry-level end tail has 忌 (D-3) and a bare 空; cannot be dropped, fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "dien_trach:thien_luong",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_luong:dien_trach:1",
+   "pr": "#488",
+   "blockers": []
+  },
+  {
+   "cell": "dien_trach:thien_phu",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_phu:dien_trach:1",
+   "pr": null,
+   "blockers": []
+  },
+  {
+   "cell": "dien_trach:tu_vi",
+   "outcome": "RELEASED",
+   "unitId": "P2:tu_vi:dien_trach:1",
+   "pr": "#488",
+   "blockers": []
+  },
+  {
+   "cell": "dien_trach:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 769,
+     "verbatim": "武曲單居旺地，得祖父大業，陷地退後方成",
+     "detail": "Grade-keyed opening (旺地/陷地) plus 單居 SOLO-DEF governs the entry; pair clauses run against the adverse 陷地 clause."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 769,
+     "verbatim": "破軍大耗同破蕩家產",
+     "detail": "耗 identity not adopted."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 563,
+     "verbatim": "巨門廟旺二人，陷地，各胞有，宜分居",
+     "detail": "Grade-keyed host clauses."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:liem_trinh",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 559,
+     "verbatim": "廉貞入廟二人",
+     "detail": "The grade-keyed host count competes with every pair count (七殺同一人), and the host grade cannot be computed."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 564,
+     "verbatim": "見殺全無",
+     "detail": "The Thiên Tướng pair inherits bare 殺."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 562,
+     "verbatim": "貪狼廟旺二人，陷地宜各胞，廉貞同不和",
+     "detail": "The Tham Lang co-host entry is grade-keyed."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 567,
+     "verbatim": "破軍入廟三人，陷地加殺孤單",
+     "detail": "Grade-keyed host clauses with bare 殺."
+    },
+    {
+     "type": "RECIPROCAL_CONTRADICTION",
+     "j2Line": 557,
+     "verbatim": "破軍七殺同有一人",
+     "detail": "J2:567 武曲同二人 against J2:557; J2:567 紫微同二人 against J2:554 三人."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 561,
+     "verbatim": "太陰入廟兄弟五人",
+     "detail": "Grade-keyed opening; the co-host entries J2:556 and J2:555 are also grade-keyed."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 561,
+     "verbatim": "科權同四五人",
+     "detail": "The 科權 clause needs D-3."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 556,
+     "verbatim": "太陽廟旺三人…陷地，不和欠力",
+     "detail": "Grade-keyed opening and adverse clause."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 556,
+     "verbatim": "與巨門同無殺加有三人",
+     "detail": "The Cự Môn pair is conditioned on bare 殺."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 562,
+     "verbatim": "貪狼廟旺二人，陷地宜各胞",
+     "detail": "Grade-keyed host clauses."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "OTHER:FAMILY_NOT_ON_BASE",
+     "j2Line": 566,
+     "verbatim": "七殺主孤克，在子午寅申宮方有三人，也不和宜各人，加昌曲左右更好",
+     "detail": "Candidate solo unit (Tý/Ngọ/Dần/Thân, always solo) that carries the 主孤克 opening with the 三人/不和 branch reading. The #456 author excluded it as an in-entry tension. It is not authored because the huynh-de family is only on #456, which conflicts with feature/chinhtinh in 27 files; retry after #456 lands."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 555,
+     "verbatim": "天機廟旺有二人，與巨門同二人，陷地，相背不一心",
+     "detail": "The host entry is keyed to 廟旺/陷地, and the 陷地 adverse clause cannot be computed; the co-host entries J2:563 and J2:565 are also grade-keyed."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 558,
+     "verbatim": "天同入廟四五人…陷地，只二人",
+     "detail": "Grade-keyed counts."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 558,
+     "verbatim": "見羊陀火鈴空劫忌，少宜分居不和",
+     "detail": "The adverse end tail has a 忌 operand, which needs D-3."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 565,
+     "verbatim": "天梁廟旺二人和順…陷宮全無",
+     "detail": "Grade-keyed host clauses."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:thien_tuong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 564,
+     "verbatim": "天相和平有二三人，見殺全無",
+     "detail": "The bare-殺 adverse clause cannot be proven absent, so every Thiên Tướng unit fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "huynh_de:tu_vi",
+   "outcome": "RELEASED",
+   "unitId": "P2:tu_vi:huynh_de:1",
+   "pr": "#488",
+   "blockers": []
+  },
+  {
+   "cell": "huynh_de:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 557,
+     "verbatim": "武曲廟旺有二人，不合，陷宮加殺只一人",
+     "detail": "Grade-keyed host clauses, and 陷宮加殺 also has bare 殺."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 564,
+     "verbatim": "見殺全無",
+     "detail": "The Thiên Tướng pair 天相同二人 inherits the co-host's bare-殺 tail."
+    }
+   ]
+  },
+  {
+   "cell": "menh:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 164,
+     "verbatim": "廟旺終身富貴，陷地雖化權祿也兇",
+     "detail": "Best registered unit M3:menh:thai_duong:02a is READY_PENDING_DECISION on D-1 (SCH.BRIGHTNESS); 25 of 44 registered units carry D-1."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 164,
+     "verbatim": "化忌目疾",
+     "detail": "16 registered units also need D-3 (Tu Hoa), not adopted."
+    }
+   ]
+  },
+  {
+   "cell": "menh:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 349,
+     "verbatim": "七殺火金，南鬥將星，遇帝為權，其余諸宮皆殺",
+     "detail": "menh-wave1-blockers section 2: adjacent RU.MARKER 空亡 not adopted."
+    },
+    {
+     "type": "OTHER:R-PP1_RELATION",
+     "j2Line": 349,
+     "verbatim": "廟旺有謀略，遇紫微掌生殺",
+     "detail": "Unlocks 04 and 20 fail the co-live contrary-clause test (R-PP1); M3:menh:that_sat:19 rejected@cc85b099 needs a REVISIONS-n successor."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 349,
+     "verbatim": "廟旺有謀略",
+     "detail": "Grade-keyed; also D-3/DSP-65 live peer :09a."
+    }
+   ]
+  },
+  {
+   "cell": "menh:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 201,
+     "verbatim": "天同入廟肥滿清明…午宮陷",
+     "detail": "Best unit M3:menh:thien_dong:02 is READY_PENDING_DECISION on D-1; M3:menh:thien_dong:04a is withheld (approved@ffd4ac61, rights wording correction pending per menh-wave1-blockers section 1)."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 722,
+     "verbatim": "巨門入廟早年不得力，招是非，不能久居",
+     "detail": "Grade-keyed adverse opening (入廟…不得力) governs the 太陽同 / 天同同 pair seats."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:liem_trinh",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 718,
+     "verbatim": "廉貞陷地奴背主，晚年方招得，入廟一呼百諾",
+     "detail": "Grade-keyed adverse opening governs the host's seats (Liêm Trinh is 陷 in the Tham Lang pair seats)."
+    },
+    {
+     "type": "OTHER:FABRICATED_PAIR",
+     "j2Line": 718,
+     "verbatim": "天同同多奴多婢",
+     "detail": "Liêm Trinh and Thiên Đồng never share a palace; the clause cannot be a standard pair unit."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 726,
+     "verbatim": "破軍入廟得力，陷宮招怨背主",
+     "detail": "Grade-keyed adverse clause 陷宮招怨背主 governs the solo and pair seats (武曲同 / 紫微同 / 廉貞同)."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 720,
+     "verbatim": "太陰廟地得力成行…陷地全無",
+     "detail": "Grade-keyed adverse clause 陷地全無 governs every Thái Âm seat including its pairs."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 715,
+     "verbatim": "太陽入廟旺主發，陷宮無分，有也怨主",
+     "detail": "Grade-keyed adverse clause 陷宮無分 governs every Thái Dương seat including the 太陰同 / 巨門同 pairs."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 721,
+     "verbatim": "貪狼初難招敗主之奴，陷地全無",
+     "detail": "Grade-keyed adverse clause 陷地全無 governs the solo and pair seats."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 714,
+     "verbatim": "天機入廟得力，陷空怨主",
+     "detail": "Host entry is grade-keyed both ways (入廟 favourable, 陷 adverse); 陷空 also has an undefined 空 operand, and the pair clauses (太陰同欠力, 天梁同晚招) sit under the same grade split."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 717,
+     "verbatim": "天同得力旺相",
+     "detail": "Opening is keyed to 旺相 (brightness); its contrapositive governs the pair seats (天梁同助主, 太陰同得力) until D-1."
+    },
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 717,
+     "verbatim": "若見空劫怨主會走",
+     "detail": "見 zone tail: host arm excludes, zone arm UNRESOLVED (EX-2); not a sole blocker."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 720,
+     "verbatim": "太陰廟地得力成行…陷地全無",
+     "detail": "The 太陰同 pair's co-host entry carries a grade-keyed adverse clause."
+    }
+   ]
+  },
+  {
+   "cell": "no_boc:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 716,
+     "verbatim": "武曲旺宮不少，一呼百諾",
+     "detail": "The count is keyed to 旺宮 (its contrapositive is a grade-keyed adverse reading over the pair seats); batch 1 excluded the 天府同 pair for the same reason."
+    },
+    {
+     "type": "RECIPROCAL_CONTRADICTION",
+     "j2Line": 723,
+     "verbatim": "武曲同怨主",
+     "detail": "The 天相同得力 pair (J2:716) is contradicted by the Thiên Tướng entry's 武曲同怨主."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 830,
+     "verbatim": "巨門陷地傷克棄祖過房",
+     "detail": "Host entry opening is grade-keyed (陷地); co-host Thái Dương J2:822 and Thiên Cơ J2:820 entries are grade-keyed too."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:pha_quan",
+   "outcome": "RELEASED",
+   "unitId": "P2:pha_quan:phu_mau:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/478",
+   "blockers": []
+  },
+  {
+   "cell": "phu_mau:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 828,
+     "verbatim": "太陰入廟無克",
+     "detail": "Host entry grade-keyed; J2:818(b) 太陰在陷宮主先克母 applies in-palace."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 828,
+     "verbatim": "太陽同無四殺父母雙全",
+     "detail": "四殺 undefined."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 821,
+     "verbatim": "俱要無殺",
+     "detail": "Co-host Thiên Cơ clause needs bare 殺 absent."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 822,
+     "verbatim": "太陽入廟無克，陷地克父",
+     "detail": "Host entry is grade-keyed (入廟/陷地) and J2:818(b) keys 克父 to Thái Dương 陷; every pair clause sits under it."
+    },
+    {
+     "type": "RECIPROCAL_CONTRADICTION",
+     "j2Line": 833,
+     "verbatim": "太陽同克遲",
+     "detail": "Thiên Lương entry reads the Dương-Lương pair as harm while J2:823 天梁同無刑 reads no harm."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 823,
+     "verbatim": "巨門同加四殺空劫早克",
+     "detail": "四殺 is an undefined set."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 829,
+     "verbatim": "貪狼狼陷地早棄祖",
+     "detail": "Host entry opening is grade-keyed (陷地)."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 829,
+     "verbatim": "紫微同無殺加雙全",
+     "detail": "Bare 殺 undefined."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:that_sat",
+   "outcome": "RELEASED",
+   "unitId": "P2:that_sat:phu_mau:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/478",
+   "blockers": []
+  },
+  {
+   "cell": "phu_mau:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 820,
+     "verbatim": "天機廟旺無刑，陷地逢羊陀火鈴空劫",
+     "detail": "Host entry is grade-keyed (廟旺/陷地)."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 821,
+     "verbatim": "俱要無殺，加有殺，加也不免刑傷",
+     "detail": "Bare 殺 undefined for the Thái Âm / Thiên Lương pairs."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 825,
+     "verbatim": "天同獨守廟旺無刑",
+     "detail": "Host entry opening is grade-keyed (廟旺) and 獨守 is SOLO-DEF; co-host entries carry grade clauses (J2:830 巨門陷地, J2:828 太陰入廟)."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 825,
+     "verbatim": "加四殺重拜父母",
+     "detail": "四殺 undefined."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 832,
+     "verbatim": "天梁陷地",
+     "detail": "Host entry opening grade-keyed."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 833,
+     "verbatim": "加四殺空劫亦克早",
+     "detail": "Entry end tail carries 四殺 (undefined): fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "phu_mau:vu_khuc",
+   "outcome": "RELEASED",
+   "unitId": "P2:vu_khuc:phu_mau:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/478",
+   "blockers": []
+  },
+  {
+   "cell": "phu_the:cu_mon",
+   "outcome": "RELEASED",
+   "unitId": "P2:cu_mon:phu_the:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/475",
+   "blockers": []
+  },
+  {
+   "cell": "phu_the:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 585,
+     "verbatim": "太陰入廟男女皆貴美夫婦",
+     "detail": "The opening is keyed to 入廟."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 585,
+     "verbatim": "加羊陀火鈴空劫耗忌，不克主生離",
+     "detail": "The entry tail has 忌 (D-3) and 耗 (identity not adopted), so the pair clauses 太陽同/天同同/天機同 fail closed."
+    }
+   ]
+  },
+  {
+   "cell": "phu_the:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 579,
+     "verbatim": "太陽廟旺遲娶吉，早娶克",
+     "detail": "The opening and its continuation 因妻得貴 are keyed to 廟旺."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 580,
+     "verbatim": "遇耗非禮成婚",
+     "detail": "The entry-level end tail has a 耗 operand, so every unit fails closed, including the 與天梁同加左右 pair clause."
+    }
+   ]
+  },
+  {
+   "cell": "phu_the:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 586,
+     "verbatim": "入廟宜遲娶",
+     "detail": "The adverse opening 貪狼男女不得美，三次作新郎 and the 廉貞同主克 pair carry a grade-keyed favourable qualifier; the 紫微同年長方可對 pair has the co-host mitigator 貪狼同有吉星免刑 (J2:577, 吉星 undefined)."
+    }
+   ]
+  },
+  {
+   "cell": "phu_the:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 582,
+     "verbatim": "加四殺欠和生離",
+     "detail": "The entry's adverse tail uses 四殺, an undefined set, so the opening and every pair clause (巨門/太陰/天梁) fail closed."
+    }
+   ]
+  },
+  {
+   "cell": "phu_the:thien_phu",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 584,
+     "verbatim": "天府相生寵愛夫主貴",
+     "detail": "The opening is conditioned on 相生, an undefined set."
+    },
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 584,
+     "verbatim": "見羊陀火鈴空劫遲娶免刑",
+     "detail": "The only other clause is a 見-zone tail; the zone scope is UNRESOLVED (EX-2/DSP-11); no Thiên Phủ pair clause exists in the entry."
+    }
+   ]
+  },
+  {
+   "cell": "phu_the:thien_tuong",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_tuong:phu_the:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/475",
+   "blockers": []
+  },
+  {
+   "cell": "phu_the:tu_vi",
+   "outcome": "RELEASED",
+   "unitId": "P2:tu_vi:phu_the:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/475",
+   "blockers": []
+  },
+  {
+   "cell": "phu_the:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 581,
+     "verbatim": "加吉星因妻得財，兇娶因妻去產",
+     "detail": "The adverse opening 武曲背克宜遲娶 has an undefined 吉星 qualifier, and the adverse 兇 clause cannot be proven absent for the 貪狼同招遲無刑 pair."
+    }
+   ]
+  },
+  {
+   "cell": "phuc_duc:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-3",
+     "j2Line": 793,
+     "verbatim": "加羊陀火鈴空劫忌耗，終身不美之論",
+     "detail": "Entry-level tail of the Thái Dương entry (J2:792-793) names 忌 (D-3 not adopted)."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 793,
+     "verbatim": "加羊陀火鈴空劫忌耗，終身不美之論",
+     "detail": "The same tail names 耗 (identity not adopted)."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 793,
+     "verbatim": "女人會吉星，招賢明之夫，享福",
+     "detail": "吉星 is an undefined set, so the qualifier on the entry cannot be computed."
+    }
+   ]
+  },
+  {
+   "cell": "phuc_duc:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 803,
+     "verbatim": "七殺入廟享福，陷地加羊陀火鈴勞心費力",
+     "detail": "Grade-keyed opening (入廟) and grade-keyed adverse clause (陷地) make every Thất Sát unit UNRESOLVED until D-1."
+    },
+    {
+     "type": "OTHER:SOLO-DEF",
+     "j2Line": 804,
+     "verbatim": "女人單居福德，則必為娼婢",
+     "detail": "單居 needs the undefined SOLO-DEF and is a sex-keyed adverse clause that cannot be dropped."
+    }
+   ]
+  },
+  {
+   "cell": "phuc_duc:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "NO_ENTRY",
+     "j2Line": null,
+     "verbatim": "",
+     "detail": "J2:790-816 (福德宮) has no 天梁 entry; no clause exists for this cell."
+    }
+   ]
+  },
+  {
+   "cell": "phuc_duc:thien_phu",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 798,
+     "verbatim": "加羊陀火鈴空劫耗忌勞苦過日",
+     "detail": "Entry-level tail names 耗 (identity not adopted) so every Thiên Phủ unit, solo or paired, fails closed."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 798,
+     "verbatim": "加羊陀火鈴空劫耗忌勞苦過日",
+     "detail": "The same tail names 忌 (Hóa Kỵ, D-3 not adopted)."
+    }
+   ]
+  },
+  {
+   "cell": "phuc_duc:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 794,
+     "verbatim": "武曲勞心費力，入廟安然享福",
+     "detail": "The entry reverses its own polarity by grade 入廟 (D-1 not adopted), so neither the opening nor the pairs in the same entry can be served."
+    },
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 795,
+     "verbatim": "見火鈴星安逸，加羊陀操心得力",
+     "detail": "見 tail has an unencoded zone (EX-2/DSP-11: zone arms UNRESOLVED) and its scope across the pair clauses is unclear."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 749,
+     "verbatim": "陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職",
+     "detail": "Entry end tail is grade-keyed; 太陽同有進退 also carries the grade counter-arm 入廟久長 (J2:748)."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:pha_quan",
+   "outcome": "RELEASED",
+   "unitId": "P2:pha_quan:quan_loc:4",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/476",
+   "blockers": []
+  },
+  {
+   "cell": "quan_loc:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 746,
+     "verbatim": "陷地氣高橫破難顯達",
+     "detail": "Own grade-keyed adverse clause; 天同同文武皆宜 (withheld P2:thai_am:quan_loc:1) also meets J2:743 陷宮胥更論."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 746,
+     "verbatim": "太陰入廟多貴，陷地氣高橫破難顯達",
+     "detail": "太陰同貴顯 (J2:740, withheld P2:thai_duong:quan_loc:1, rejected at 925e1bd9) meets the co-host Thái Âm grade-keyed adverse clause."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 740,
+     "verbatim": "左右昌曲魁鉞同更君科祿權，定居一品之貴",
+     "detail": "The other configuration is keyed to 科祿權 (Tứ Hóa)."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 740,
+     "verbatim": "太陽入廟文武為良",
+     "detail": "The solo opening is grade-keyed."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 747,
+     "verbatim": "陷宮貪汙之官，加羊陀空劫平常",
+     "detail": "Grade-keyed adverse tail follows 紫微同文武之職權貴非小 and runs against it."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 739,
+     "verbatim": "陷宮退官失職，吏員立腳",
+     "detail": "Grade-keyed adverse tail follows 天梁同文武之材 / 太陰同名振邊夷."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 743,
+     "verbatim": "陷宮胥更論",
+     "detail": "Entry end tail is grade-keyed and runs against 巨門同先小後大 and the other clauses."
+    },
+    {
+     "type": "MID_ENTRY_TAIL",
+     "j2Line": 743,
+     "verbatim": "太陽昌曲科權祿吉美天姿，同權貴太陰同",
+     "detail": "Run-together span (CSI-D-055) with 科權祿 (D-3); 天同同 via Thái Âm is the existing withheld P2:thai_am:quan_loc:1."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 752,
+     "verbatim": "天梁廟午會左右魁鉞",
+     "detail": "Opening is grade/branch-keyed; the pairs 天同同權貴不小 / 天機同崢嶸貴顯 meet co-host grade clauses J2:743 陷宮胥更論 and J2:739 陷宮退官失職."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:thien_phu",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 745,
+     "verbatim": "天府入廟文武皆吉，無羊陀火鈴空耗全美",
+     "detail": "The entry's mitigator names 耗, whose identity is not adopted, so its absence cannot be proven."
+    },
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 745,
+     "verbatim": "見空劫平常",
+     "detail": "End tail after the pair clauses 紫微同文武聲名 / 廉貞武曲同權貴."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 742,
+     "verbatim": "陷宮及陀鈴劫忌功名無分",
+     "detail": "廉貞武曲同權貴 meets the co-host Vũ Khúc grade-keyed and 忌 tail."
+    }
+   ]
+  },
+  {
+   "cell": "quan_loc:tu_vi",
+   "outcome": "RELEASED",
+   "unitId": "P2:tu_vi:quan_loc:2",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/476",
+   "blockers": []
+  },
+  {
+   "cell": "quan_loc:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 742,
+     "verbatim": "與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分",
+     "detail": "Entry end tail is grade-keyed (陷宮) and runs against every Vũ Khúc clause."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 742,
+     "verbatim": "陀鈴劫忌",
+     "detail": "The same tail carries 忌 (Hóa Kỵ, D-3 not adopted); 會科權祿 (J2:741) is D-3 too."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:liem_trinh",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 641,
+     "verbatim": "陷宮先難後易",
+     "detail": "Grade-keyed adverse clause (L641-2)."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 642,
+     "verbatim": "如耗劫天空常在官府中破財",
+     "detail": "耗 identity (ID-HAO) in the entry tail."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 651,
+     "verbatim": "辰戌旺宮亦財盛，陷宮破不祖聚",
+     "detail": "Config 3 grade-keyed."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 652,
+     "verbatim": "加空劫極貧",
+     "detail": "L652-4 空劫 identity plus EX-1."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 644,
+     "verbatim": "太陰入廟富足倉箱，陷宮成敗不聚",
+     "detail": "Grade-keyed adverse (R-GRADE) reaches every config incl. 27 Thái Âm + Thiên Đồng."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 637,
+     "verbatim": "太陽入廟豐足，陷宮勞碌不遂",
+     "detail": "Config 5 (L637-1/-2/-4) grade-keyed; L637-4 also D-3 and D-8 set (吉星)."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 645,
+     "verbatim": "貪狼廟旺橫發，陷地貧窮",
+     "detail": "Config 6 grade-keyed; also a source VARIANT."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "OTHER:SOURCE_LIMITED",
+     "j2Line": 642,
+     "verbatim": "七殺同鬧中取…如耗劫天空常在官府中破財",
+     "detail": "No Thất Sát host entry in the Tài Bạch section; only the Liêm Trinh + Thất Sát pair clause (config 20), itself blocked by 耗 identity and EX-1."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 649,
+     "verbatim": "天梁富足入廟上等富貴，陷宮辛勤求財度日",
+     "detail": "Grade-keyed adverse; config 34 pair released atomically or not at all."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:thien_tuong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-3",
+     "j2Line": 648,
+     "verbatim": "加羊陀火鈴空劫耗忌，成敗無積聚",
+     "detail": "End tail 忌 needs D-3."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 648,
+     "verbatim": "空劫耗忌",
+     "detail": "耗 identity in the same tail; 四殺 (L648 武曲同加四殺) undefined set."
+    }
+   ]
+  },
+  {
+   "cell": "tai_bach:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 639,
+     "verbatim": "(Vũ Khúc entry tail, config 14 L638-1/-2/-3/-6, L639-3)",
+     "detail": "ID-KHONGVONG x4 per v3-p2-tai-bach-decisions-2 STATUS."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 638,
+     "verbatim": "武曲豐足化吉有巨萬家資",
+     "detail": "化吉 needs D-3."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:cu_mon",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-3",
+     "j2Line": 674,
+     "verbatim": "加忌有耳目之憂",
+     "detail": "Adverse entry tail needs Hóa Kỵ; can be neither tested nor gated."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:liem_trinh",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 670,
+     "verbatim": "入廟加吉和平，遇貪狼同，陷地眼疾災多",
+     "detail": "Grade-keyed clauses (and 吉 undefined) against the adverse opening."
+    },
+    {
+     "type": "RECIPROCAL_CONTRADICTION",
+     "j2Line": 676,
+     "verbatim": "廉貞同主目疾",
+     "detail": "Liêm 七殺同災少 (J2:670) vs co-host Thất Sát 廉貞同主目疾."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 671,
+     "verbatim": "廉貞同加劫殺空亡，半途傷殘",
+     "detail": "Liêm-Phủ pair co-host tail uses 空亡 / bare 殺."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:pha_quan",
+   "outcome": "RELEASED",
+   "unitId": "P2:pha_quan:tat_ach:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/479",
+   "blockers": []
+  },
+  {
+   "cell": "tat_ach:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 672,
+     "verbatim": "太陰廟旺無災，陷地災多",
+     "detail": "Opening is grade-keyed."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 667,
+     "verbatim": "陷宮亦主目疾欠光明",
+     "detail": "Grade-keyed adverse clause in the entry."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 667,
+     "verbatim": "太陰同加化忌",
+     "detail": "化忌 operand (Tứ Hóa not adopted)."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "NO_ENTRY",
+     "j2Line": null,
+     "verbatim": "",
+     "detail": "No Tham Lang entry in J2:663-686."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:that_sat",
+   "outcome": "RELEASED",
+   "unitId": "P2:that_sat:tat_ach:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/479",
+   "blockers": []
+  },
+  {
+   "cell": "tat_ach:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 666,
+     "verbatim": "天機繈褓多災，陷地頭面破相",
+     "detail": "Grade-keyed adverse clauses 陷地 / 陷宮 in the entry; every Thiên Cơ pair inherits them."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 669,
+     "verbatim": "天同入廟災少",
+     "detail": "Opening is grade-keyed."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 669,
+     "verbatim": "天梁同加四殺心氣疾",
+     "detail": "四殺 undefined."
+    },
+    {
+     "type": "D-3",
+     "j2Line": 674,
+     "verbatim": "加忌有耳目之憂",
+     "detail": "Co-host Cự Môn tail needs Hóa Kỵ for the Đồng-Cự pair."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:thien_luong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "NO_ENTRY",
+     "j2Line": null,
+     "verbatim": "",
+     "detail": "No Thiên Lương entry in J2:663-686."
+    }
+   ]
+  },
+  {
+   "cell": "tat_ach:thien_phu",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_phu:tat_ach:1",
+   "pr": "#488",
+   "blockers": []
+  },
+  {
+   "cell": "tat_ach:thien_tuong",
+   "outcome": "RELEASED",
+   "unitId": "P2:thien_tuong:tat_ach:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/479",
+   "blockers": []
+  },
+  {
+   "cell": "tat_ach:tu_vi",
+   "outcome": "RELEASED",
+   "unitId": "P2:tu_vi:tat_ach:1",
+   "pr": "https://github.com/hptbee/b3_tuvi/pull/479",
+   "blockers": []
+  },
+  {
+   "cell": "tat_ach:vu_khuc",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 668,
+     "verbatim": "貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡",
+     "detail": "Grade-keyed clauses in the entry."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 668,
+     "verbatim": "陷地加四殺",
+     "detail": "四殺 undefined; co-host Thất Sát J2:676 武曲同加四殺手足傷殘 also undefined."
+    }
+   ]
+  },
+  {
+   "cell": "thien_di:liem_trinh",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 693,
+     "verbatim": "加羊陀並三方有兇殺死於外道",
+     "detail": "兇殺 is undefined and the 三方 zone is not encoded, so this mortality-grade tail can never be proven absent; every Liêm Trinh unit fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "thien_di:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 701,
+     "verbatim": "破軍出外勞心不寧，入廟在外崢嶸",
+     "detail": "The entry reverses polarity by grade 入廟 (D-1 not adopted)."
+    }
+   ]
+  },
+  {
+   "cell": "thien_di:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 695,
+     "verbatim": "太陰入廟出外遇貴發財，陷宮招是非",
+     "detail": "Grade-keyed opening and adverse 陷宮 clause (D-1 not adopted) block the solo and every pair unit, including 太陽同極美."
+    }
+   ]
+  },
+  {
+   "cell": "thien_di:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "OTHER:SOLO-DEF",
+     "j2Line": 696,
+     "verbatim": "貪狼獨守在外勞碌",
+     "detail": "獨守 needs the undefined SOLO-DEF."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 696,
+     "verbatim": "廉貞同加四殺，在外艱難",
+     "detail": "四殺 is an undefined set."
+    },
+    {
+     "type": "HAO_KHONGVONG_IDENTITY",
+     "j2Line": 696,
+     "verbatim": "加羊陀火鈴空劫耗殺流年遭兵劫掠",
+     "detail": "Entry tail names 耗 and bare 殺 (both undefined) and is a 流年 clause; every Tham Lang unit fails closed."
+    }
+   ]
+  },
+  {
+   "cell": "thien_di:thien_phu",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "OTHER:CLAUSE_BOUNDARY",
+     "j2Line": 694,
+     "verbatim": "天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商",
+     "detail": "The source comma splits 扶持, so the boundary between the solo opening and the Tử Vi pair is unsafe; the entry has no own malefic tail to carry."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:pha_quan",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 622,
+     "verbatim": "破軍入廟三人",
+     "detail": "Host entry grade-keyed."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 622,
+     "verbatim": "見羊陀相生有製，無製見空劫火陀少子",
+     "detail": "End tail uses undefined 相生/製 and a 見 zone."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:thai_am",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "H5_J2_604",
+     "j2Line": 604,
+     "verbatim": "日生最怕太陰臨",
+     "detail": "J2:604 unruled; luminary in Tử Tức."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 614,
+     "verbatim": "廟旺有貴子，陷地減半",
+     "detail": "Host entry grade-keyed; J2:615 廟地無克，陷宮有克."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:thai_duong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "H5_J2_604",
+     "j2Line": 604,
+     "verbatim": "日生最怕太陰臨，夜生最怕太陽照",
+     "detail": "J2:604 is not ruled (OD-H5-SCOPE-01 excludes it); a luminary in Tử Tức depends on it."
+    },
+    {
+     "type": "D-1",
+     "j2Line": 608,
+     "verbatim": "太陽入廟男三女二晚子貴",
+     "detail": "Host entry grade-keyed (入廟/陷地)."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:tham_lang",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 616,
+     "verbatim": "貪狼廟旺二人，早有刑克",
+     "detail": "Host entry opening grade-keyed (廟旺) with an adverse rider."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:that_sat",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "H5_J2_604",
+     "j2Line": 604,
+     "verbatim": "專看刑殺守本宮無製化相生，必然絕祀",
+     "detail": "Unruled J2:604 speaks of 刑殺 holding the palace; whether Thất Sát counts is undecided and the clause contradicts 一人之分."
+    },
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 621,
+     "verbatim": "見羊陀火鈴空劫全無",
+     "detail": "End tail is a 見 zone clause."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 621,
+     "verbatim": "紫微同再吉星有三人",
+     "detail": "吉星 undefined."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:thien_co",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 607,
+     "verbatim": "天機廟旺二人",
+     "detail": "Host entry grade-keyed."
+    },
+    {
+     "type": "H5_J2_604",
+     "j2Line": 604,
+     "verbatim": "夜生最怕太陽照",
+     "detail": "Thái Âm pair (J2:607 太陰同二三人) puts a luminary in Tử Tức."
+    },
+    {
+     "type": "OTHER:BRANCH_CONTRADICTION",
+     "j2Line": 607,
+     "verbatim": "天梁同在寅宮",
+     "detail": "Thiên Cơ + Thiên Lương never sit at Dần/Thân; the clause cannot be placed."
+    },
+    {
+     "type": "OTHER:EXISTING_REF001",
+     "j2Line": 607,
+     "verbatim": "巨門一人",
+     "detail": "Already Ref001 P2:thien_co:tu_tuc:3 (not in the V3 artifact); not re-authored."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:thien_dong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 610,
+     "verbatim": "天同廟旺五子有貴",
+     "detail": "Host entry grade-keyed; also 在午宮陷地減半."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 611,
+     "verbatim": "在寅宮加吉星有三子",
+     "detail": "吉星 undefined."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:thien_tuong",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "KIEN_ZONE",
+     "j2Line": 619,
+     "verbatim": "見羊陀火鈴空劫必克",
+     "detail": "Entry end tail is a 見 zone clause."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 618,
+     "verbatim": "有殺先招祀子居長",
+     "detail": "Bare 殺 undefined inside the opening."
+    }
+   ]
+  },
+  {
+   "cell": "tu_tuc:tu_vi",
+   "outcome": "BLOCKED",
+   "unitId": null,
+   "pr": null,
+   "blockers": [
+    {
+     "type": "D-1",
+     "j2Line": 605,
+     "verbatim": "紫微廟旺男三女二",
+     "detail": "Host entry grade-keyed."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 622,
+     "verbatim": "見羊陀相生有製，無製見空劫火陀少子",
+     "detail": "Co-host Phá Quân end tail uses undefined 相生/製 (and 見 zone) for the only plain pair clause 破軍同三人."
+    },
+    {
+     "type": "UNDEFINED_SET",
+     "j2Line": 606,
+     "verbatim": "天府同加吉星四五人",
+     "detail": "吉星 undefined."
+    }
+   ]
+  }
+ ],
+ "knownDefects": {
+  "releasedUnitsWithGapsNeedingOwnerAuthorization": [
+   {
+    "unitId": "P2:tham_lang:phuc_duc:3",
+    "defect": "Missing exclusion clause in the released unit."
+   },
+   {
+    "unitId": "P2:thien_tuong:quan_loc:5",
+    "defect": "J2:742 tail not encoded."
+   },
+   {
+    "unitId": "P2:that_sat:thien_di:5",
+    "defect": "Lộc Tồn arm at J2:706 not encoded."
+   },
+   {
+    "unitId": "P2:thien_tuong:dien_trach:1",
+    "defect": "Relation notice quotes an unreleased clause."
+   },
+   {
+    "unitId": "M3:menh:thien_dong:04a",
+    "defect": "Rights wording needs correction."
+   }
+  ],
+  "withheldApprovedUnitsNeedingRevisionsSuccessors": [
+   {
+    "scope": "Tử Tức",
+    "defect": "Lineage labels cite J2:621/625; correct lines are J2:623/627."
+   }
+  ],
+  "note": "Listed for owner/lead action; no unit is demoted or changed by this packet.",
+  "resolvedBy488": "Điền Trạch Tử Vi/Thiên Lương, Huynh Đệ Tử Vi and Tật Ách Thiên Phủ released via REVISIONS-14 and corrections V3-CORR-02/03/04 (CODEOWNERS acceptance of the corrections still required)."
+ }
+}

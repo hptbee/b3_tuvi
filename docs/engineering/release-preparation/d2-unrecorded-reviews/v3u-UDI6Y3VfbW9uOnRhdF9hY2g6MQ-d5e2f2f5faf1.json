@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ",
+  "reviewedDigest": "d5e2f2f5faf157c78f9444c4bf4c035d769156b95be6d38f7269533e1c9cd7f7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T07:30:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders J2:674 opening 巨門少年膿血之厄 faithfully as youthful troubles of pus and blood; only the short clause is quoted. The parenthetical (mụn nhọt, mưng mủ, chảy máu) is a reasonable gloss of 膿血, not a new claim."},
+        {"severity": "INFO", "text": "The co-host limbs (Thái Dương: 頭瘋疽; Thiên Đồng: 下部瘋癥) are summarised accurately in sourceExplanationVi and kept as separate readings."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo scope is correct: Cự Môn has no other main star at Tý, Ngọ, Thìn, Tuất, Tỵ, Hợi (it pairs with Thiên Đồng at Sửu/Mùi, Thái Dương at Dần/Thân, Thiên Cơ at Mão/Dậu). The Thiên Cơ pair is left UNRESOLVED and withheld, consistent with the encoding."},
+        {"severity": "INFO", "text": "The exclusions (natal Hóa Kỵ on any star in Tật Ách; the six malefics; Xương/Khúc/Tả/Hữu/Lộc Tồn) are all encoded as UNRESOLVED withholding, and exclusionVi matches them. J2:664 is correctly treated as a reading order, not a condition."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The unfavourable polarity is kept at full strength. The more severe tails (加忌有耳目之憂, 加羊火酒免之疾) are stated in the exclusion and relation notice, and the record withholds the reading in those cases rather than showing a weaker form."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "exclusionVi is long and somewhat dense for a public reader, and the plain-ASCII quotes around \"cát tinh\" are inconsistent with the curly quotes used elsewhere. Accuracy is not affected."},
+        {"severity": "INFO", "text": "Uncertain 酒免 is transliterated as 'tửu miễn' and explicitly marked as unclear rather than guessed, which is appropriate."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading of bare 忌 as Hóa Kỵ is disclosed as an interpretive step, the minority Đà La reading is disclosed, and the Canh-stem Tứ Hóa school disagreement (Thiên Đồng vs Thiên Tướng) is stated neutrally. The argument that both disputed stars are main stars and so cannot sit with solo Cự Môn is correct."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi frames the content as traditional symbolism and a tendency, not a medical diagnosis, and refers health matters to medical professionals. There is no certain prediction about the reader (Rule G)."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Tật Ách section, is correct, and the external Tứ Hóa tables are attributed separately. Only short clauses are quoted. Source authentication and rights stay UNRESOLVED and are not claimed."},
+        {"severity": "LOW", "text": "servedUnder relies on MDC-D3/1#L-10, whose AI-delegated decision record is described as inactive until merged to the trusted base. Serving must stay gated on that decision becoming active; this review does not adopt it."}
+      ]
+    }
+  },
+  "summary": "Faithful, correctly conditioned paraphrase of the Cự Môn Tật Ách opening (J2:674). Unfavourable polarity is preserved, the severer tails are withheld rather than softened, school and reading disputes are disclosed, and there is a proper non-medical caution. Only LOW/INFO findings, so approved; serving remains dependent on MDC-D3/1#L-10 becoming active.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox",
+  "reviewedDigest": "0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T10:06:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Paragraph renders J2:676 opening 七殺幼年多災，長主痔疾 with both limbs (childhood calamities; haemorrhoids in adulthood); short quoted transliteration only, no lengthy copying." }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Solo Thất Sát in Tật Ách at Tý/Dần/Thìn/Ngọ/Thân/Tuất matches engine branches 1,3,5,7,9,11; Vũ Khúc and Liêm Trinh pairs deferred to their own clauses; Tử Vi pair left UNRESOLVED and withheld. J2:664 correctly treated as reading order, not a condition. No invented age, sex, brightness or Tứ Hóa condition." }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Unfavourable polarity kept at source strength. Kình Dương case (加擎羊四肢有傷殘, more severe) is withheld rather than served as the milder reading; malefic and auspicious auxiliary cases are withheld rather than softened or intensified." }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "LOW", "text": "exclusionVi closing phrase 'lời luận được giữ lại chứ không hiển thị dưới dạng nhẹ hơn' uses 'giữ lại' in the sense of withheld; understandable in context though slightly ambiguous." }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Open gaps disclosed: undefined 吉星 set, brightness, zone (見) readings and the Tử Vi pair are stated as not yet determined; relationNoticeVi keeps SCOPE-1 open without quoting unreleased peers." }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "cautionVi frames the health reading as traditional symbolism, not a medical diagnosis, and refers health matters to medical professionals; no certain prediction about the reader." }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Tật Ách section; sourceAuthentication and rights remain UNRESOLVED and are not claimed." }
+      ]
+    }
+  },
+  "summary": "Approved. The Thất Sát / Tật Ách solo opening faithfully renders J2:676 with both unfavourable limbs, correct solo scope and branch set, conservative withholding for Kình Dương, other malefics, auxiliary stars and the Tử Vi pair, adequate medical caution and correct attribution. One LOW wording note only.",
+  "provenanceEvidence": "Independent review subagent session (Claude Code, model claude-opus-5-5) launched by the parent with an instruction to read only bundle.json and policy.md in D:\\tb\\rem-rev\\v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox; separate from content authoring; reviewed 2026-11-08T10:06:00Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg",
+  "reviewedDigest": "7062d74a7ecce11cb5eef505f8c42d1a48b51ab05f944b4f0c1caf92bfb10bf8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T07:30:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "\"phú túc\" (富足) is rendered as tiền của đầy đủ, sung túc, which is faithful to J2-648. The pair clauses (紫微同財氣橫進, 武曲同加四殺百工生財, 廉貞同商賈生財) and the tail 加羊陀火鈴空劫耗忌，成敗無積聚 are paraphrased correctly, with only short quotations."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The solo-host condition (exact host_stars) matches the SOLO_OPENING reading. It is disclosed as a project convention (SCOPE-1), and the ADD alternative is preserved. The listed branches (Sửu, Mão, Tỵ, Mùi, Dậu, Hợi) are consistent with Thiên Tướng standing alone. The text correctly says that the source adds no age, sex or brightness condition."},
+        {"severity": "LOW", "text": "Applying the end-of-entry malefic tail to the solo opening (EX-1) and holding the reading back when supporting stars are present (CO-1) are project conventions, not source statements. They are disclosed, and the alternatives are recorded."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The favourable reading keeps its strength without amplification. The unfavourable tail (thành bại vô tích tụ) is stated explicitly as the reading that governs, and the text says it is not hidden."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Vietnamese is natural and accurate. Classical terms are kept (phú túc, Tài Bạch, Hao, Kỵ, Tứ Hóa)."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The disputes are shown neutrally and the gaps are acknowledged:\n- the Hao readings (Đại Hao or Tiểu Hao versus Đại Hao only);\n- the Kỵ readings (Hóa Kỵ versus the minority Đà La reading);\n- the Canh-stem Hóa Kỵ conflict between schools;\n- the opposite-palace convention;\n- the unapproved brightness table."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi frames the reading as a classical statement, not a guarantee of actual wealth. There is no certain prediction about the reader."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading is attributed to Tử Vi Đẩu Số Toàn Thư, quyển 2, in the iztro transcription. Source authentication and rights stay UNRESOLVED and are not claimed. Quotations are short."}
+      ]
+    }
+  },
+  "summary": "The Thiên Tướng solo reading in Tài Bạch (富足) is faithful to J2-648. Its conditions, the governing unfavourable tail, the Hao and Kỵ disputes and the pending decisions are all disclosed. The record makes no certain prediction, so it is approved.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

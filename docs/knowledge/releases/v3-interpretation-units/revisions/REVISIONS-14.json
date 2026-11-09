@@ -1,0 +1,844 @@
+{
+ "schema": "b3.v3-editorial-revisions/1",
+ "libraryId": "v3-interpretation-units",
+ "policy": "b3-release-policy/3",
+ "revisions": [
+  {
+   "starId": "v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox",
+   "baseDigest": "5aa671119646d2f398b2354b5508a1f67b333976329eb87d5ede80d6f07d0360",
+   "revision": 1,
+   "motivatedBy": {
+    "kind": "pre_publication_correction",
+    "correctionId": "V3-CORR-02"
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Điền Trạch: “mậu thịnh tự trí vượng tướng”, tức nhà cửa ruộng đất tươi tốt, tự mình tạo lập và hưng vượng."
+    ],
+    "conditionVi": "Tử Vi ở cung Điền Trạch và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý hoặc Ngọ). Khi Tử Vi đồng cung Phá Quân hoặc Thiên Tướng, mục Tử Vi có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tử Vi đồng cung Thiên Phủ, Tham Lang hoặc Thất Sát, mục Tử Vi không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về nhà cửa, ruộng đất (điền trạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Ngay sau câu mở đầu, mục Tử Vi ghi “gia Dương Đà Hỏa Linh Không Kiếp, hữu trí hữu khứ”: trong cung Điền Trạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có tạo lập rồi lại mất đi; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Điền Trạch (Đà La, Linh Tinh, Kình Dương, Hỏa Tinh; Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi mậu thịnh tự trí vượng tướng” là câu mở đầu mục Tử Vi trong cung Điền Trạch: “mậu thịnh” là tươi tốt, “tự trí” là tự tạo lập, “vượng tướng” là hưng vượng. Chữ “vượng” ở đây thuộc lời luận, không phải điều kiện về độ sáng của sao. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Tử Vi đứng một mình ở cung Điền Trạch. Khi Tử Vi đồng cung chính tinh khác, mục Tử Vi có các câu riêng cho từng cặp (với Phá Quân, với Thiên Tướng). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Điền Trạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "429310fea1691ebefa01f4a020043f49bc3e58749159f88ec2df1f801d416ff9",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "778f705353e13eb97173235932f43b282e50a401539cad5e73c7bbb967ed6c14",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "aea982cf28c02988ea1a23c3e66e153e420ddbaf75b0d3854ec0effcfa2d4d34",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "4d73ec372d1c670b6f302f7becc4d17fa64a7b1ff21fdaf7cef677ee4d744bcc",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "e16cde450035bb2e8d24f4ae37db807fa32449f0cdbd6f90fdf08f4ceb4b7abb",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "f07ec40ffefd44a21abe72325ef726956937fce6bea94d770b01ed2682c89924",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "ba8813895068784f917477444f431de1307f3c2e6fa31c19c645075750e4aa1f",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "0e4d447c34e8c4180cc9f3425fffa22f4b7d673c6c246d3a8da22ef8c9f82a76",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "V3-CORR-02: relationNoticeVi named the pair clauses by quoting them, and those clauses are not released (policy section 7). The notice now names the co-host stars only. No other field changes."
+  },
+  {
+   "starId": "v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDox",
+   "baseDigest": "36fbf4f1ec5bd1a9b4724d404a4220854442d0cb0a528bd5d7513e75a332caf0",
+   "revision": 1,
+   "motivatedBy": {
+    "kind": "pre_publication_correction",
+    "correctionId": "V3-CORR-03"
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Lương ở cung Điền Trạch: đồng cung Thiên Cơ mà “bất kiến Dương Đà Hỏa Linh Không Kiếp, chung hữu điền trạch”, tức không gặp các sát tinh ấy thì sau cùng cũng có nhà cửa ruộng đất."
+    ],
+    "conditionVi": "Thiên Lương và Thiên Cơ phải cùng ở cung Điền Trạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về nhà cửa, ruộng đất (điền trạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Chính câu này đặt điều kiện “bất kiến Dương Đà Hỏa Linh Không Kiếp”: trong cung Điền Trạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì lời luận không áp dụng. Các câu bất lợi của các sao phụ trong cùng phần Điền Trạch (Đà La, Linh Tinh, Kình Dương, Hỏa Tinh; Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Thiên Cơ đồng bất kiến Dương Đà Hỏa Linh Không Kiếp, chung hữu điền trạch” thuộc mục Thiên Lương. Câu mở đầu mục Thiên Lương, “nhập miếu vượng hữu tổ nghiệp”, gắn với độ sáng và nói về Thiên Lương đứng riêng; câu ấy không được gộp vào lời luận này. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Mục Thiên Cơ trong phần Điền Trạch cũng có một câu riêng cho trường hợp Thiên Cơ và Thiên Lương đồng cung. Hai câu thuộc hai mục khác nhau; chúng được trình bày riêng theo sao được chọn, không gộp hay cộng trừ với nhau.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Lương trong phần cung Điền Trạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "c31f723f166bf180f28e2bac463339b2173fcd75762a8f696d1f27a7c700b5f8",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "79f80fa703f4ec2eac430ddead57db53f6d596eff16f46a14bcf35b9df44d1d8",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "616ecfde2804be7e755233f6102690aced734f8d2bd2474174b1ed9262c0317d",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "4d73ec372d1c670b6f302f7becc4d17fa64a7b1ff21fdaf7cef677ee4d744bcc",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "fc3b6da8ef1ce1bb0b1f78be4eab366bad8d686016cac37b1ad6df044e3cfaba",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "6037d2fc7ceb9ded136b06a6e5c0ad0bee705a9d738c0d056f63a7d6e94b7f3d",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "27f463937e0d43281869204832db4a55c6ba9cfeb19edbf6bdaa0b72d5bbc3f4",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "0e4d447c34e8c4180cc9f3425fffa22f4b7d673c6c246d3a8da22ef8c9f82a76",
+     "sourceIds": [
+      "J2-766",
+      "J2-767",
+      "J2-773",
+      "J2-778",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "V3-CORR-03: relationNoticeVi quoted and characterised the unreleased Thiên Cơ entry clause for the same pair (policy section 7). The notice now says only that the other entry has its own clause. No other field changes."
+  },
+  {
+   "starId": "v3u-UDI6dHVfdmk6aHV5bmhfZGU6MQ",
+   "baseDigest": "e975b5e9f96d8a56612149ece115ccc7faca972f9bc3cedde23c0043729c994b",
+   "revision": 1,
+   "motivatedBy": {
+    "kind": "pre_publication_correction",
+    "correctionId": "V3-CORR-04"
+   },
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Tử Vi ở cung Huynh Đệ: “hữu ỷ kháo niên trưởng chi huynh”, tức có anh lớn tuổi để nương tựa."
+    ],
+    "conditionVi": "Tử Vi ở cung Huynh Đệ và là chính tinh duy nhất trong cung (theo cách an sao: ở Tý hoặc Ngọ). Khi Tử Vi đồng cung Thiên Phủ, Thiên Tướng hoặc Phá Quân, mục Tử Vi có câu riêng cho từng cặp và câu riêng ấy chi phối, nên lời luận này không áp dụng. Khi Tử Vi đồng cung Tham Lang hoặc Thất Sát, mục Tử Vi không có câu riêng, chưa xác định được câu mở đầu có áp dụng hay không, nên lời luận không được hiển thị. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Cuối mục Tử Vi, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp khắc hại, hữu tắc khiếm hòa”: trong cung Huynh Đệ gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì anh chị em có khắc hại, nếu có thì cũng thiếu hòa thuận; khi đó lời luận bất lợi này chi phối và lời luận trên không áp dụng. Khi các sát tinh này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị. Ngoài ra, khi Văn Xương, Văn Khúc, Tả Phù, Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của chính những sao này trong phần Huynh Đệ có lời luận riêng về anh chị em (số người, hòa hay khắc), chưa có quy ước được chấp nhận để phân định với lời luận này, nên lời luận không được hiển thị.",
+    "cautionVi": "Đây là lời luận của sách cổ Toàn Thư, không phải cách luận duy nhất về Tử Vi ở cung Huynh Đệ, và không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi hữu ỷ kháo niên trưởng chi huynh” là câu mở đầu mục Tử Vi trong cung Huynh Đệ: “ỷ kháo” là nương tựa, “niên trưởng chi huynh” là người anh lớn tuổi. Câu không nói số anh chị em. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Tử Vi đứng một mình ở cung Huynh Đệ. Khi Tử Vi đồng cung chính tinh khác, mục Tử Vi có các câu riêng cho từng cặp (với Thiên Phủ, Thiên Tướng, Phá Quân). Các câu ấy được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Tử Vi trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "09ebe2ee08d4889825e9769d3bad03cfd1e174452fc3b91b5e7af855a2a18478",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "2e0669bc56baa1967544dcb1fe059860eb5b4f1c6e344b78f002e5b3d51d043a",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "2e66e4f87181e3e42539871a5be73a85bb49d57895c3f92b7207132f82b7bc0a",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "ad33296252cbbbb55b64b9647b7c0773299811902b19ac9ce18cb1e155044c64",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "4f47dfcd14644eda6f06f31da1e7d37ff2288b2aa56f0d7afdecef56bf791008",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "49fa366356abf3fbe94b0c311e786a159374fcd798eb30bd43d74d61b009b783",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "8a046524d22c24c2d12419cd3c5edace9b172357f091c7ee3c386faabc2ccfcd",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "88cde041d965b81503c718a949e46d6321b2302180222fbfd072d928d3b9127c",
+     "sourceIds": [
+      "J2-554",
+      "J2-560",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "V3-CORR-04: open dispute DSP-05 requires that this image not be presented as the only reading of the cell. cautionVi now says so without naming or characterising any unregistered source. No other field changes."
+  },
+  {
+   "starId": "v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6MQ",
+   "baseDigest": "761d4cbf664e0d2b445b0e84e9e685e93050b31ee5aa62dd279f14405a7aaf5f",
+   "revision": 1,
+   "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6MQ-761d4cbf664e.json",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Phủ ở cung Tật Ách: “tai thiểu, lâm tai hữu cứu”, tức ít tai ách, bệnh tật, và khi gặp tai ách thì có cứu."
+    ],
+    "conditionVi": "Thiên Phủ đứng một mình (không có chính tinh khác) ở cung Tật Ách; Thiên Phủ đứng một mình ở cung Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi. Khi Thiên Phủ đồng cung Tử Vi hoặc Liêm Trinh, các câu riêng của mục Thiên Phủ về sao đồng cung được áp dụng thay cho câu này. Khi Thiên Phủ đồng cung Vũ Khúc, mục Thiên Phủ không có câu riêng, nên việc câu mở đầu có áp dụng hay không còn chưa xác định và lời luận không được hiển thị. Lời luận nói về tai ách, bệnh tật theo hình ảnh truyền thống của cung Tật Ách; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Thiên Phủ ghi “gia Dương Đà Hỏa Linh Không Kiếp hữu phong tật”: trong cung Tật Ách gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có “phong tật”, tức chứng điên loạn, rối loạn tâm thần (chữ “phong” ở đây là phong điên, không phải bệnh phong cùi); khi đó lời luận này không áp dụng. Câu này đứng giữa mục, trước câu về Liêm Trinh; ở đây nó được đọc là điều kiện loại trừ cho cả câu mở đầu theo quy ước của dự án. Lời luận cũng không được hiển thị khi trong cung Tật Ách có Lộc Tồn (mục Lộc Tồn ghi lúc nhỏ nhiều tai ách; câu ấy chưa được đối chiếu với lời luận này). Khi các sát tinh chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là hình ảnh truyền thống của sách cổ về tai ách, bệnh tật, không phải chẩn đoán y khoa và không dùng để đoán định sức khỏe thực tế của một người; mọi vấn đề sức khỏe cần hỏi ý kiến người có chuyên môn y tế. Câu này không xóa bỏ các lời luận khác trong lá số.",
+    "detailVi": "Câu mở đầu mục Thiên Phủ được giữ nguyên cả hai vế (ít tai ách; gặp tai có cứu). Mục này còn có câu “Liêm Trinh đồng gia Kiếp Sát Không Vong, bán đồ thương tàn” (đồng cung Liêm Trinh mà gặp các sao ấy thì giữa đời bị thương tật); câu ấy chỉ nói về Thiên Phủ đồng cung Liêm Trinh, không thuộc trường hợp Thiên Phủ đứng một mình, và không được bỏ đi: nó được nêu ở đây. Phần cung Tật Ách mở đầu bằng câu nêu cách xem: trước xét sao cung Mệnh (lạc hãm, gặp Dương Đà Hỏa Linh Không Kiếp, Hóa Kỵ), sau mới xét sao cung Tật Ách thiện ác, miếu vượng hay lạc hãm. Câu ấy là trình tự xem, không phải điều kiện của lời luận này; lời luận ở đây chỉ xét sao trong cung Tật Ách. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận chỉ nói về Thiên Phủ đứng một mình ở cung Tật Ách. Câu bất lợi của mục Thiên Phủ về “phong tật” (chứng điên loạn, rối loạn tâm thần) khi gặp sát tinh, và câu về thương tật khi đồng cung Liêm Trinh, vẫn giữ nguyên giá trị.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Phủ trong phần cung Tật Ách.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách), dựa trên bản chép iztro."
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "319e3a63507ab463c79911da970a03f67e61bed8938f8e9adeee9ec75b8305b4",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "e77964f333d2d7e3f8b528c5a26f36fe4dafb30dc0c75a4cfb321e902dc8129d",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "fa80fd5a7fe40f798e5396e00e49ca31d9a636c2fa7d3c612ea8c1c6d89b45e7",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "c1278b904da52925f0a2739951c672c85e5afb9664d40e04efe2c964b6dbfd40",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "f914c9b7234c52373859565e3f7d096f45178b5170237519fbd013c526a823bc",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "721e48c13600939e7f263c1ebb2b9e8471e7f44c66ad8e38e0366dbaa460aa17",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "64a73b87e14f186dc2e9ee1c481bae52d74d8fc44000af91dc4277623004581c",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "bc70aa0ccfbd29941686224da705a89b4e3d5e204867cee7531376ae02c9d761",
+     "sourceIds": [
+      "J2-664",
+      "J2-665",
+      "J2-671",
+      "J2-675",
+      "J2-676",
+      "J2-677",
+      "J2-678",
+      "J2-679",
+      "J2-680",
+      "J2-681",
+      "J2-682",
+      "J2-683",
+      "J2-684",
+      "J2-685",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ],
+   "rationale": "Recorded rejection (vietnamese_accuracy, MEDIUM): 瘋疾 was rendered as \"bệnh phong\", which reads as leprosy. It is now rendered as phong tật, glossed as madness or mental derangement and explicitly not leprosy; the adverse reading keeps its strength and the medical caution is unchanged. No other field changes."
+  }
+ ]
+}

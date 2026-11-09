@@ -1,0 +1,39 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "085337f183c8ae7770767c13bb984f9096a72f26ee5b4fb6cc11ae9cd82dcf7b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T07:30:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Paragraph renders J2-771 opening clause 天同先少後多，自置甚旺 faithfully ('trước ít sau nhiều, tự mình tạo lập ... rất hưng vượng'); only the short clause is quoted in Hán-Việt transliteration, no lengthy copying."},
+      {"severity": "INFO", "text": "Pair clauses (巨門同田少, 太陰同入廟大富, 天梁同先退後進) are correctly summarised in relationNoticeVi and kept separate."}
+    ]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Solo-host condition (host_stars exact) matches the opening clause scope; listed solo branches Mão, Thìn, Tỵ, Dậu, Tuất, Hợi are correct for Thiên Đồng. SCOPE-1 alternative is retained."},
+      {"severity": "LOW", "text": "exclusionVi describes the supporting-star arm only as 'cùng với Địa Kiếp'; the encoded arm lists all malefics plus Địa Kiếp, and the extra Hỏa/Kình/Đà/Linh arms, but all others are already subsumed by the tail exclusion, so the effective behaviour matches the prose."}
+    ]},
+    "polarity_preservation": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Favourable strength (甚旺 -> 'rất hưng vượng') preserved without amplification; the adverse tail 全無 is stated as governing and not hidden."}
+    ]},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": [
+      {"severity": "LOW", "text": "Phrase 'khi đó lời luận bất lợi này chi phối' is slightly awkward ('này' refers to the tail, not the displayed reading); meaning remains clear in context."}
+    ]},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Readings of 空 (Địa Không vs Tuần/Triệt) and 忌 (Hóa Kỵ vs Đà La), Tứ Hóa school variance (e.g. can Canh), and opposite-palace convention are disclosed neutrally as non-adopted recommendations with UNRESOLVED handling."}
+    ]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "cautionVi states the reading is not a guarantee about actual property and does not cancel other readings; no certain prediction."}
+    ]},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [
+      {"severity": "INFO", "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Điền Trạch, Thiên Đồng entry; sourceAuthentication and rights remain UNRESOLVED and are not claimed."}
+    ]}
+  },
+  "summary": "Approved: the solo Thiên Đồng Điền Trạch opening clause is faithfully rendered with correct solo-host scope, governing adverse tail and supporting-star exclusions, disclosed reading disputes, and proper attribution; only minor LOW wording notes.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

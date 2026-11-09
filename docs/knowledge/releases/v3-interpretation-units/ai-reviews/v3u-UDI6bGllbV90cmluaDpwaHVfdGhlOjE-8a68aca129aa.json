@@ -1,0 +1,23 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpwaHVfdGhlOjE",
+  "reviewedDigest": "8a68aca129aa45798a57ec5f0d6392849d7beaa35bf64cdc015a7cf6cffee0a3",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T03:10:34Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "The paragraph renders J2:583 七殺同亦刑，且欠和 faithfully as hình khắc and thiếu hòa thuận in the spouse palace. The related clauses (J2:583 羊陀火鈴主生離, J2:590 廉貞主生離 and 加羊陀火鈴空劫克三妻, 三度作新郎) are quoted only as short phrases and match the source lines."}]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "The condition (Liêm Trinh and Thất Sát together in Phu Thê, Sửu/Mùi) matches the source's co-host clause. The exclusions for the supporting stars in J2:592-597 are encoded as UNRESOLVED (brightness or an undefined set), and Tả Phù/Hữu Bật 諧老 is withheld rather than netted. No condition on sex, brightness or Tứ Hóa is invented. 府諧老 cannot occur alongside the Liêm-Sát pair."}]},
+    "polarity_preservation": {"verdict": "PASS", "findings": []},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": [{"severity": "LOW", "text": "Minor: the bare word 'Toàn Thư' in the paragraph relies on the attribution field for the full title. This is acceptable."}]},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": []},
+    "unsupported_assertions": {"verdict": "PASS", "findings": []},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": []}
+  },
+  "summary": "Approved. The Vietnamese faithfully renders the J2:583 Liêm Trinh + Thất Sát spouse-palace clause with its unfavourable polarity intact. The conditions are exact; the conflicting and unresolved supporting-star clauses are excluded without being netted; the same-direction adverse readings are disclosed separately; and the caution avoids any certain prediction. Attribution is correct, and authentication and rights remain unresolved.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

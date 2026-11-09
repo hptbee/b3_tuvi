@@ -1,0 +1,328 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "oracle": "UNBOUND_V3_EVALUATOR_INTRINSIC (decisions encoded explicitly; MDC-P2SETS/1 not active; alternatives not evaluated)",
+  "registeredPathToday": "UNRESOLVED for every role (pending unit: every determinate result becomes UNRESOLVED / P2_DECISION_PENDING while MDC-P2SETS/1 is inactive, by design); expected = intrinsic decided-semantics result",
+  "cases": [
+    {
+      "id": "P2:thien_tuong:huynh_de:1#positive",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "thai_phu",
+          "bat_toa",
+          "van_tinh",
+          "thien_tai",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_tho",
+          "tieu_hao",
+          "dau_quan",
+          "thien_thuong"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is alone in Huynh Đệ with no 四殺 member there or opposite, no 七殺 / 地空 / 地劫 / 劫殺 and no supporting star of the CO-1 arms: the opening 和平有二三人 applies."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#sisha_member",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "sisha_member",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "thien_giai",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "P2-SHA / P2-SISHA firing: a 四殺 member (擎羊, 陀羅, 火星 or 鈴星) is in Huynh Đệ with Thiên Tướng alone: 見殺全無 governs, EXCLUDED (the end tail also names it)."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#sisha_opposite_only",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "sisha_opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "thien_y",
+          "bat_toa",
+          "thien_dieu"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "dia_giai",
+          "thien_duc",
+          "kinh_duong",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "P2-SISHA / P2-KIAN firing: a 四殺 member sits only in the opposite palace: tail 見 is host-palace presence, and an opposite-only member is UNRESOLVED, never dropped."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#sha_wider_kiep_sat",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "sha_wider_kiep_sat",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 4,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "tam_thai",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "tieu_hao",
+          "truc_phu",
+          "thien_thuong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "P2-SHA wider arm firing: 劫殺 (Kiếp Sát) is in Huynh Đệ with no 四殺 member: bare 殺 may or may not include it (J2:601), UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#kong_kiep_end_tail",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "kong_kiep_end_tail",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "duong_phu",
+          "dia_kiep",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "long_duc",
+          "thien_viet",
+          "da_la",
+          "quan_phu_1ee7",
+          "thien_thuong"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Địa Không or Địa Kiếp is in Huynh Đệ with no 四殺 member: not a 四殺 member (wider arm UNRESOLVED), but the end tail 見羊陀火鈴空劫孤單 names it: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#unresolved_support",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thai_phu",
+          "thien_quy",
+          "thien_tai",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "van_tinh",
+          "thien_tho",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dau_quan",
+          "thien_thuong",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is alone with Văn Xương, Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Huynh Đệ: that line states its own sibling reading (J2:568-571; CO-1 not adopted): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#listed_cohost",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thien_tai",
+          "thien_tho",
+          "dau_quan",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thai_phu",
+          "phi_liem",
+          "thien_dieu",
+          "thien_thuong",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng shares Huynh Đệ with Tử Vi, Vũ Khúc or Liêm Trinh: the entry reads that pair in its own clause (SCOPE-1 REPLACE), the opening does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:huynh_de:1#wrong_host",
+      "unitId": "P2:thien_tuong:huynh_de:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredPathToday": "UNRESOLVED",
+      "why": "Thiên Tướng is not in Huynh Đệ: the unit does not apply."
+    }
+  ]
+}

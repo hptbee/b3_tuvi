@@ -1,5 +1,19 @@
 # Tử Vi current status
 
+> **LIVE STATUS — 2026-11-09 / `feature/chinhtinh` checkpoint `ec154f33` (after #489, #490, #493, #494; final PR #438 OPEN/DRAFT, not merged).** V3 counts are from the canonical `v3-release.v1.json` at this pre-documentation checkpoint, not from proposed coverage classifications.
+> - **V3 artifact:** 116 registered candidates: **104 RELEASED, 12 WITHHELD**. **77/168** distinct chính tinh × functional-palace cells released; **11/14** Mệnh stars (Thái Dương, Thiên Đồng, Thất Sát not released at Mệnh).
+> - **Runtime (derived, not executed against a deployment):** `V3_DOMAIN_AUTHORITY_BASE` = `57eee207` (D-8a + D-8 S1/S2 active). A released unit counts as runtime-authorized when every `servedUnder` decision it declares is active at that pin (`scripts/planning/build-chinhtinh-coverage.mjs`). Result: **104 units / 77 cells / 11 Mệnh stars**. Serving still needs a Git-capable trusted runtime and an evaluable real chart; Git-less images fail closed.
+> - **Per palace (released cells / released units / withheld units):** Mệnh 11/27/7, Phúc Đức 9/11/0, Thiên Di 9/10/0, Phu Thê 8/8/0, Phụ Mẫu 7/7/0, Nô Bộc 5/6/0, Quan Lộc 5/5/5, Tài Bạch 5/11/0, Tử Tức 5/5/0, Điền Trạch 6/7/0, Tật Ách 5/5/0, Huynh Đệ 2/2/0.
+> - **Unreleased cells (91):** class counts SOURCE_READY_NEEDS_IMPLEMENTATION 63, BLOCKED_OTHER_DOMAIN 12, BLOCKED_D1 9, BLOCKED_H5 2, SOURCE_LIMITED 1, NO_SOURCE 4. Blocker types in the [remaining-cells packet](../knowledge/research/chinhtinh-remaining-cells/README.md) (cells per type; a cell can carry several): D-1 69, UNDEFINED_SET 24, D-3 14, HAO_KHONGVONG_IDENTITY 13, KIEN_ZONE 6, RECIPROCAL_CONTRADICTION 4, NO_ENTRY 4, H5_J2_604 4, MID_ENTRY_TAIL 1, other 10.
+> - **Decisions:** D-8a (#391) and D-8 S1/S2 (#430) active. **OD-H5-SCOPE-01** (T-D / P-D) given by the owner in chat 2026-11-08 and recorded by an AI agent; **not pinned** in the runtime authority base. **D-1 brightness package #454: AWAITING OWNER** (not adopted). D-3, D-5 S3, 空亡/耗 identity, CO-1, EX-1 and source variants are not adopted.
+> - **Known defects (owner authorization or REVISIONS successors needed):** listed in `remaining-cells.json` `knownDefects` (five released units with gaps; Tử Tức lineage labels need a successor). #488 released Điền Trạch Tử Vi/Thiên Lương, Huynh Đệ Tử Vi and Tật Ách Thiên Phủ via REVISIONS-14 with corrections V3-CORR-02/03/04, which still need CODEOWNERS acceptance.
+> - **QA at checkpoint:** #489 synced main and #490 fixed the attributed full-suite regressions; a complete backend/frontend full-suite PASS on `ec154f33` is NOT VERIFIED. #493's chart-reading HTTP suite did not complete; hosted CI, Docker, browser E2E and deployment are NOT_VERIFIED. Environment-only symlink/attestation and historical supporting-count failures must be rechecked, not silently declared PASS.
+> - **URGENT CLASSIFICATION CONFLICT:** generated matrix still labels **63** cells `SOURCE_READY_NEEDS_IMPLEMENTATION`, but open [PR #492](https://github.com/hptbee/b3_tuvi/pull/492) audits remaining-cell blockers and proposes **0** source-ready, 30 D-1, 9 D-3, 2 H5, 41 other-domain, 5 source-limited and 4 no-source cells (77 already RELEASED). The proposal is NOT merged or a release; do not schedule 63 cells as immediately implementable before reconciliation.
+> - **D-1 (#493):** merged research-only D1-B simulation finds **0 additional released cells from brightness adoption alone** in its bounded tested path. No adoption, profile activation or public serving occurred. D-1 remains unadopted; H5 is recorded but unpinned.
+> - **Decisions-2 (#494):** merged research-only packet contains reviewed AI-delegated recommendations, **no activation**. Its modeled ceiling is **99/168 under D1-B even with all considered decisions**, and **147/168 under a hypothetical complete D-1**. These are model-dependent research ceilings, not proofs of an absolute upper bound; current 85–90% targets are NOT substantiated.
+> - **Outstanding acceptance:** #488's V3-CORR-02/03/04 require the acceptance described by the PR; known released-content gaps and latest-head full-suite still need closure.
+> - Blocks below are historical.
+
 > **Latest supporting integration checkpoint — 2026-11-08 Asia/Saigon, IN_PROGRESS.** On `feature/phutinh` at `e76bddfb25c9bfc462bc167019f1c366164b0497`, general knowledge is **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered** across79 identities. Supporting contextual records are **2 canonical /0 RELEASED**, both Giải Thần and WITHHELD. This supersedes earlier supporting-branch checkpoints below, not historical main facts. Main remains `c52fb6cddd13001a6154a490a71c4c6a2421f6ce`; final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) exists and remains DRAFT. Full backend acceptance is running on isolated `e76bddfb`; frontend full acceptance and reconciliation with major [#438](https://github.com/hptbee/b3_tuvi/pull/438) remain pending. No new editorial approval, release or deployment is claimed.
 
 > **SUPPORTING CAMPAIGN CHECKPOINT — 2026-11-08 / IN_PROGRESS, branch scope only.** The inspected `main` baseline is `c52fb6cddd13001a6154a490a71c4c6a2421f6ce` (51 canonical supporting records, 37 RELEASED, 14 WITHHELD, 28 unregistered). The supporting integration branch at `36ec85a52188f65e50a54610366d9eda305c4794` has **52 canonical, 37 RELEASED, 15 WITHHELD, 27 unregistered** after Lưu Hà #448. This is not a merged-main or deployment claim. The dated main checkpoints below remain historical evidence.
@@ -15,6 +29,32 @@
 > - **Runtime authority gap:** `V3_DOMAIN_AUTHORITY_BASE=b2fe16ff473ddc32d0e680a6d1e5101077cd2efb` still predates merged #430 D-8 S1/S2 adoption. The #431 declared Thiên Cơ 03a is **unserved** until the accepted base and corresponding witnesses/pins are reviewed and updated: **44 currently authorized V3 readings, 22 cells, 10/14 Mệnh stars** on a Git-capable trusted runtime. Git-less images intentionally fail closed.
 > - **General knowledge:** 1/14 major stars RELEASED. Supporting: **37/51 RELEASED, 14 WITHHELD, 51/79 registered (28 unregistered)**. #432 added `thien_khong` and `dao_hoa` as WITHHELD source intake, without approved public prose.
 > - **Decisions:** D-8a active (#391). D-8 S1/S2 **adopted on main** (#430) but **not yet runtime-active**; S3 not adopted. OD-PP-1 six Mệnh withdrawals remain withheld. D-1/D-6, D-3, D-5 S3 and source/rights gates remain pending.
+> - **Quality:** #433 image build and 95/95 smoke/privacy checks belong to its tested SHA. Current main-head GitHub Actions were **in progress** when checked; recent runs include failures/cancellations. No full integrated/current-main CI PASS or deployment is attested. Owner M0/M1, hosted-CI requirement and routine Docker/deployment deferrals remain scheduling constraints, not claims that no tests ran.
+> - All blocks explicitly dated as historical below this live banner are archival and do not override current measures.
+
+### Chính tinh grid (artifact checkpoint `feature/chinhtinh` ec154f33) (R released, R+W released with withheld sibling, W withheld only, c registered only, SL source limited, . none)
+
+| Palace \ Star | tu_vi | thien_phu | thai_duong | vu_khuc | thien_dong | liem_trinh | thai_am | tham_lang | cu_mon | thien_tuong | thien_co | thien_luong | that_sat | pha_quan |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| menh | R | R | c | R | W | R | R | R | R | R | R | R | W | R+W |
+| phu_mau | R | R | . | R | . | R | c | . | . | R | . | . | R | R |
+| phuc_duc | R | . | . | . | R | R | R | R | R | R | R | . | . | R |
+| dien_trach | R | R | . | . | . | R | . | . | c | R | R | R | . | . |
+| quan_loc | R+W | . | W | . | . | R+W | W | . | . | R | . | . | R+W | R |
+| no_boc | R | R | . | . | c | . | . | . | . | R | . | R | R | . |
+| thien_di | R | . | R | R | R | . | . | . | R | R | R | R | R | . |
+| tat_ach | R | R | c | . | . | . | . | . | . | R | . | . | R | R |
+| tai_bach | R | R | . | . | R | . | . | . | R | . | R | . | SL | . |
+| tu_tuc | . | R | . | R | . | R | . | . | R | . | c | R | . | . |
+| phu_the | R | . | . | . | . | R | . | . | R | R | R | R | R | R |
+| huynh_de | R | R | . | . | . | . | . | . | . | . | . | . | . | . |
+
+
+> **HISTORICAL (superseded by 2026-11-08 feature/chinhtinh) STATUS — 2026-11-07 / main `0c5622097bf9d9f6f49f0a33618eb7c6b8c2b9fe` (all PRs merged, 0 open).** The committed V3, general star and supporting-star JSONs are the source of release counts; the runtime's accepted-base pin independently governs conditional serving.
+> - **V3 artifact:** 45/59 RELEASED, 14 WITHHELD; **23/168** distinct major-star×functional-palace cells, **11/14** Mệnh stars, 27 Mệnh units and 18 non-Mệnh units. #431 added Thiên Cơ × Mệnh 03a, truly reviewed and RELEASED in JSON.
+> - **Runtime authority (branch `chinhtinh/domain-prerequisites`, pending merge to `feature/chinhtinh`):** `V3_DOMAIN_AUTHORITY_BASE` advances from `b2fe16ff` (D-8a only) to `57eee2073cd44fc8c19cfb8aad15f92f2804af3f` (merge of #430, which also contains #431), so D-8a and D-8 S1/S2 (D8-REG) are both active and Thiên Cơ 03a is served: **44 → 45 authorized V3 readings, 22 → 23 cells, 10 → 11/14 Mệnh stars** on a Git-capable trusted runtime. Git-less images intentionally fail closed.
+> - **General knowledge:** 1/14 major stars RELEASED. Supporting: **37/51 RELEASED, 14 WITHHELD, 51/79 registered (28 unregistered)**. #432 added `thien_khong` and `dao_hoa` as WITHHELD source intake, without approved public prose.
+> - **Decisions:** D-8a active (#391). D-8 S1/S2 **adopted on main** (#430), runtime-active once the authority-base advance above merges; S3 not adopted. OD-PP-1 six Mệnh withdrawals remain withheld. D-1/D-6, D-3, D-5 S3 and source/rights gates remain pending.
 > - **Quality:** #433 image build and 95/95 smoke/privacy checks belong to its tested SHA. Current main-head GitHub Actions were **in progress** when checked; recent runs include failures/cancellations. No full integrated/current-main CI PASS or deployment is attested. Owner M0/M1, hosted-CI requirement and routine Docker/deployment deferrals remain scheduling constraints, not claims that no tests ran.
 > - All blocks explicitly dated as historical below this live banner are archival and do not override current measures.
 

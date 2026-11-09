@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox",
+  "reviewedDigest": "94da3b2f08882c0dfe6dba8764f790534c8490a37cd72bcbed41e73f22fe59f7",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T10:05:23Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:675 opening clause 天相災少面皮黃腫血氣之疾 accurately (ít tai ách; da mặt vàng, phù thũng; bệnh huyết khí). Only the short clause is quoted in Hán-Việt; no lengthy reproduction."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo scope (host_stars exact) matches the opening limb; the co-host limbs (紫微同, 武曲同, 廉貞同) are correctly separated. Branches Sửu, Mão, Tỵ, Mùi, Dậu, Hợi are the correct solo positions of Thiên Tướng. No invented sex, age, brightness or Tứ Hóa condition; J2:664 correctly treated as a reading order."},
+        {"severity": "INFO", "text": "Exclusion fails closed: any of the six malefics or Xương/Khúc/Phụ/Bật/Lộc Tồn in Tật Ách yields UNRESOLVED, consistent with J2:678-685 running against or modifying the reading and with undefined 吉星 / zone / brightness operands."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Both the favourable limb (災少) and the unfavourable limb (面皮黃腫血氣之疾) are kept at source strength; polarity mixed is correct."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "exclusionVi closing phrase 'lời luận được giữ lại chứ không hiển thị dưới dạng nhẹ hơn' uses 'giữ lại' in the sense of withheld; understandable in context but could read as 'retained'. Not a fidelity defect."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Open gaps (undefined cát tinh set, brightness, tam phương zone, un-reconciled supporting-star clauses) are acknowledged neutrally in exclusionVi; SCOPE-1 relation disclosed without quoting peer readings."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi states traditional symbolism, not medical diagnosis, and refers health matters to qualified professionals; no certain prediction about the reader (Rule G)."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Tật Ách section, Thiên Tướng entry is correct. No claim of source authentication or rights clearance; both remain UNRESOLVED."}
+      ]
+    }
+  },
+  "summary": "Faithful rendering of J2:675 Thiên Tướng solo opening in Tật Ách: both limbs preserved, solo branches and co-host separation correct, malefic/auxiliary presence fails closed as UNRESOLVED, health caution present, attribution correct. One LOW wording note on 'giữ lại'. Approved.",
+  "provenanceEvidence": "Independent review in a separate Claude Code subagent session (claude-opus-5-5), reading only bundle.json and policy.md under D:\\tb\\rem-rev\\v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox at 2026-11-08T10:05:23Z; not involved in authoring.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "b3.p2-domain-decisions/1",
+  "id": "P2-DFR/1",
+  "status": "AI_DECISION_PENDING_OWNER_ADOPTION",
+  "statusNote": "Versioned decision spec for P2 palace operand sets, separate from M3-DFR/1 (docs/planning/m3-domain-decisions.v1.json, unchanged). It activates nothing. A decision here is active only through an owner adoption or AI_DELEGATED_DOMAIN_DECISION record for MDC-P2SETS/1 that is pinned and present on the trusted base (origin/main). It names no owner, reviewer or signatory, authenticates no source and clears no rights.",
+  "preparedOn": "2026-11-09",
+  "baseline": { "branch": "feature/chinhtinh", "commit": "2910c8ebd3326f077b1084d27ddee17219b348e2" },
+  "reviewsContracts": ["backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md"],
+  "recommendations": {
+    "path": "docs/knowledge/research/chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md",
+    "sha256": "6a4e68c6e1ff804fc8d292ad1c81dca5de0efabd41a64781699c617aa658fbcb"
+  },
+  "decisions": [
+    {
+      "id": "P2-DFR-SETS/1",
+      "contract": "MDC-P2SETS/1",
+      "statements": [
+        { "id": "S1", "decision": "P2-JI", "recommendation": "JI-B′", "packet": "docs/knowledge/research/chinhtinh-decisions-2/DS-JI-GUI.md", "requires": ["P2-KIAN"] },
+        { "id": "S2", "decision": "P2-SISHA", "recommendation": "SISHA-A (presence scope)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/DS-SISHA.md", "requires": [] },
+        { "id": "S3", "decision": "P2-SHA", "recommendation": "SHA-A (narrowed)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/DS-SHA.md", "requires": ["P2-SISHA"] },
+        { "id": "S4", "decision": "P2-XIANGSHENG-ZHI", "recommendation": "SZ-A′ + SZ-C′", "packet": "docs/knowledge/research/chinhtinh-decisions-2/DS-SHENGZHI.md", "requires": [] },
+        { "id": "S5", "decision": "P2-HAO", "recommendation": "HAO-A (list-member scope)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/ID-HAO-KONG.md", "requires": [] },
+        { "id": "S6", "decision": "P2-KONG", "recommendation": "KONG-A (narrowed)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/ID-HAO-KONG.md", "requires": [] },
+        { "id": "S7", "decision": "P2-KIAN", "recommendation": "KIAN-A (modified)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/KIAN-ZONE.md", "requires": [] },
+        { "id": "S8", "decision": "P2-J2-604", "recommendation": "H5-A (modified)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/H5-J2-604.md", "requires": [] },
+        { "id": "S9", "decision": "P2-RECIPROCAL", "recommendation": "RC-B (REPORT_BOTH, CONTESTED)", "packet": "docs/knowledge/research/chinhtinh-decisions-2/RC-RECIPROCALS.md", "requires": [] }
+      ],
+      "notAdopted": ["GUI (GUI-B, deferred)", "D3 Tứ Hóa operands (stay under MDC-D3/1#L-10)", "D-1 brightness (stays under MDC-D1-D6/1#D1)"]
+    }
+  ]
+}

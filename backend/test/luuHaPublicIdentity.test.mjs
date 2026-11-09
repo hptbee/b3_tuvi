@@ -30,3 +30,12 @@ test('calendar uncertainty still closes before metadata or source execution',()=
  const dto=runtime.interpret({year:1967,month:7,day:7,hour:18,gender:1},selection);
  assert.equal(dto.availability,'not_evaluable');assert.deepEqual(dto.interpretations,[]);assert.equal(calls,0);
 });
+
+test('calendar closure precedes an unavailable supporting selection without computing an interpretation',()=>{
+ let calls=0;const runtime=createV3Interpreter([pilot],{executorFactory:()=>{calls++;throw Error('NO_MATCH_MUST_NOT_EXECUTE');}});
+ const selected={starId:'luu_ha',palaceId:'menh'};
+ const uncertain=runtime.interpret({year:1967,month:7,day:20,hour:6,gender:1},selected);
+ assert.equal(uncertain.availability,'not_evaluable');assert.deepEqual(uncertain.interpretations,[]);
+ const certain=runtime.interpret({year:1984,month:3,day:10,hour:12,gender:1},selected);
+ assert.equal(certain.availability,'no_applicable');assert.deepEqual(certain.interpretations,[]);assert.equal(calls,0);
+});

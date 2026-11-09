@@ -146,6 +146,10 @@ The data-first Owner scheduling policy supersedes earlier immediate P3/P4 agent 
 
 **Use [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) for live released/withheld counts and [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) for current execution order.** The hash-pinned [interpretation phase contract V3](docs/planning/TUVI_INTERPRETATION_ROADMAP_V3.md) remains an acceptance/specification source, not the live release dashboard.
 
+## Current feature branch handoff (2026-11-09, `feature/chinhtinh`)
+
+For the active major-star campaign, read [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md), [campaign tracker](docs/planning/chinhtinh-campaign/TRACKER.md) and generated [COVERAGE_MATRIX](docs/planning/chinhtinh-campaign/COVERAGE_MATRIX.md) before using the historical merged-main snapshot below. Evidence checkpoint `ec154f33`: 104/116 released V3 readings, 77/168 cells; PR #438 Draft. #489/#490 reconciled main and test drift. #493 D1-B and #494 domain packets are **research-only, not adopted**; **open #492 challenges the generated 63 SOURCE_READY classification**. Never treat projected 85–90% goals as permission to invent or release unverified clauses. No latest-head full-suite/deployment PASS is claimed. The concurrent supporting-star campaign uses `feature/phutinh` and PR #464.
+
 ## Current merged-main handoff (2026-11-07, `0c562209`, after merged #430–#433)
 
 Use [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) for real artifact/runtime counts and [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) for current execution order. This supersedes the preceding dated handoff; preserve hash-pinned research and review bytes.
