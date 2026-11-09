@@ -1,0 +1,356 @@
+{
+  "schema": "b3.supporting-luu-pha-private-proposals/1",
+  "scope": "PRIVATE_SOURCE_READING_PROPOSALS_NOT_RUNTIME",
+  "baseline": "31f023edef8c2e375c45b53043c9743e861e7d6a",
+  "records": [
+    {
+      "proposalId": "SUP-CONTEXT:luu_ha:menh:T1-3.54-male",
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "sourceClause": "- Cung Mệnh có Lưu tọa thủ: đàn ông chết ở giữa nơi đường xá, đàn bà chết \nkhi lâm bồn. ",
+      "sourceEvidence": {
+        "source": "T1-LUU-HA",
+        "startLine": 4,
+        "endLine": 5,
+        "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+        },
+        {
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "luu_ha"
+          },
+          {
+            "op": "native_sex",
+            "sex": "male"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE",
+        "onMissingOrMismatchedCalculationIdentity": "NOT_EVALUABLE"
+      },
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated for this exact clause. Other section clauses remain independent full context; no automatic polarity cancellation.",
+      "valenceProposal": {
+        "value": "UNFAVOURABLE",
+        "authority": "SOURCE_CLAUSE_SPECIFIC_NOT_GLOBAL_RANKING"
+      },
+      "editorial": {
+        "titleVi": "Lưu Hà tại Mệnh — nam theo Tân Biên",
+        "textVi": "Theo Tân Biên, đàn ông có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết ở giữa nơi đường xá”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự báo chắc chắn về cái chết hoặc một kết luận y khoa cho người có lá số.",
+        "sourceDisclosureVi": "Dẫn theo mục 3.54 trong bản làm việc Tử Vi Đẩu Số Tân Biên quy cho Vân Đằng Thái Thứ Lang; chưa xác thực nguyên bản hoặc quyền sử dụng.",
+        "conditionsVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nam.",
+        "limitationsVi": [
+          "Chỉ là đề xuất đọc nguồn; chưa đăng ký, chưa duyệt biên tập, chưa phát hành.",
+          "Phải xác định đúng bảng an Lưu Hà Tân Biên; thiếu hoặc khác bảng không được kết luận áp dụng.",
+          "Các lời thuận lợi và bất lợi độc lập không tự triệt tiêu nhau."
+        ]
+      },
+      "editorialDigest": "a16e15796a6f5570bd7ba639f1926bd6c3e72274f42ef0a43f3a36a3f1fd33d7",
+      "unresolvedTerms": [],
+      "excludedScopes": [
+        "OTHER_PALACES",
+        "THAN_NOT_MENH",
+        "XUNG_CHIEU",
+        "GIAP",
+        "TEMPORAL_LUU_STARS",
+        "CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "proposalId": "SUP-CONTEXT:luu_ha:menh:T1-3.54-female",
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "cohostStarIds": [],
+      "sourceClause": "- Cung Mệnh có Lưu tọa thủ: đàn ông chết ở giữa nơi đường xá, đàn bà chết \nkhi lâm bồn. ",
+      "sourceEvidence": {
+        "source": "T1-LUU-HA",
+        "startLine": 4,
+        "endLine": 5,
+        "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+        },
+        {
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "luu_ha"
+          },
+          {
+            "op": "native_sex",
+            "sex": "female"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-LUU-HA",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE",
+        "onMissingOrMismatchedCalculationIdentity": "NOT_EVALUABLE"
+      },
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated for this exact clause. Other section clauses remain independent full context; no automatic polarity cancellation.",
+      "valenceProposal": {
+        "value": "UNFAVOURABLE",
+        "authority": "SOURCE_CLAUSE_SPECIFIC_NOT_GLOBAL_RANKING"
+      },
+      "editorial": {
+        "titleVi": "Lưu Hà tại Mệnh — nữ theo Tân Biên",
+        "textVi": "Theo Tân Biên, đàn bà có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết khi lâm bồn”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự báo chắc chắn về cái chết hoặc một kết luận y khoa cho người có lá số.",
+        "sourceDisclosureVi": "Dẫn theo mục 3.54 trong bản làm việc Tử Vi Đẩu Số Tân Biên quy cho Vân Đằng Thái Thứ Lang; chưa xác thực nguyên bản hoặc quyền sử dụng.",
+        "conditionsVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nữ.",
+        "limitationsVi": [
+          "Chỉ là đề xuất đọc nguồn; chưa đăng ký, chưa duyệt biên tập, chưa phát hành.",
+          "Phải xác định đúng bảng an Lưu Hà Tân Biên; thiếu hoặc khác bảng không được kết luận áp dụng.",
+          "Các lời thuận lợi và bất lợi độc lập không tự triệt tiêu nhau."
+        ]
+      },
+      "editorialDigest": "4017deb054c56f6c06237ffa8bdc923cbf29a2d1a5c4995623d73ba20deedc21",
+      "unresolvedTerms": [],
+      "excludedScopes": [
+        "OTHER_PALACES",
+        "THAN_NOT_MENH",
+        "XUNG_CHIEU",
+        "GIAP",
+        "TEMPORAL_LUU_STARS",
+        "CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "proposalId": "SUP-CONTEXT:pha_toai:menh:T1-3.55-pair",
+      "starId": "pha_toai",
+      "palaceId": "menh",
+      "cohostStarIds": [
+        "luu_ha"
+      ],
+      "sourceClause": "- Cung Mệnh có Lưu tọa thủ gặp Phá đồng cung (toán quân lưỡng phá): \ndũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy. ",
+      "sourceEvidence": {
+        "source": "T1-PHA-TOAI",
+        "startLine": 4,
+        "endLine": 5,
+        "spanLfSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+      },
+      "sourceContextEvidence": [
+        {
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c"
+        },
+        {
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "spanLfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8"
+        }
+      ],
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+      "predicateProposal": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "pha_toai"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "luu_ha"
+          }
+        ],
+        "nodeEvidence": [
+          {
+            "path": "$",
+            "evidence": {
+              "source": "T1-PHA-TOAI",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+            }
+          },
+          {
+            "path": "$.items[0]",
+            "evidence": {
+              "source": "T1-PHA-TOAI",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+            }
+          },
+          {
+            "path": "$.items[1]",
+            "evidence": {
+              "source": "T1-PHA-TOAI",
+              "startLine": 4,
+              "endLine": 5,
+              "spanLfSha256": "95e9f7a58fe4a8dabf60cd6211417d20dbe34c4730af1f6d71bc6809fd8cf422"
+            }
+          }
+        ],
+        "sourceReadingStatus": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+        "onUnknownOperand": "UNKNOWN",
+        "onUncertainNatalCalendar": "NOT_EVALUABLE",
+        "onMissingOrMismatchedCalculationIdentity": "NOT_EVALUABLE"
+      },
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "exclusion": null,
+      "exclusionEvidence": "No exclusion is stated for this exact clause. Other section clauses remain independent full context; no automatic polarity cancellation.",
+      "valenceProposal": {
+        "value": "FAVOURABLE",
+        "authority": "SOURCE_CLAUSE_SPECIFIC_NOT_GLOBAL_RANKING"
+      },
+      "editorial": {
+        "titleVi": "Phá Toái và Lưu Hà đồng cung tại Mệnh theo Tân Biên",
+        "textVi": "Theo Tân Biên, khi cung Mệnh có Lưu Hà tọa thủ và Phá Toái đồng cung, lời luận riêng của đoạn này là dũng mãnh, hiển đạt về võ nghiệp và có uy danh lừng lẫy. Tên gọi “toán quân lưỡng phá” được giữ nguyên nhưng chưa xác định nghĩa; không dùng tên gọi ấy để kích hoạt một cách cục. Luận thuận lợi này không xóa các lời bất lợi ở mục Lưu Hà hoặc Phá Toái.",
+        "sourceDisclosureVi": "Dẫn theo mục 3.55 trong bản làm việc Tử Vi Đẩu Số Tân Biên quy cho Vân Đằng Thái Thứ Lang; chưa xác thực nguyên bản hoặc quyền sử dụng.",
+        "conditionsVi": "Lưu Hà và Phá Toái cùng tọa thủ cung Mệnh; không áp dụng khi chỉ chiếu hoặc ở cung Thân.",
+        "limitationsVi": [
+          "Chỉ là đề xuất đọc nguồn; chưa đăng ký, chưa duyệt biên tập, chưa phát hành.",
+          "Phải xác định đúng bảng an Lưu Hà Tân Biên; thiếu hoặc khác bảng không được kết luận áp dụng.",
+          "Các lời thuận lợi và bất lợi độc lập không tự triệt tiêu nhau."
+        ]
+      },
+      "editorialDigest": "d4d2aa739044383386c96ca16ea2393990e7d3c02e60fea410fea34fdbaa2d27",
+      "unresolvedTerms": [
+        {
+          "term": "toán quân lưỡng phá",
+          "status": "UNRESOLVED",
+          "handling": "RETAIN_LABEL_NOT_EXECUTABLE_NO_FORMATION_ACTIVATION",
+          "ownerDecision": "D-2 OPEN"
+        }
+      ],
+      "excludedScopes": [
+        "OTHER_PALACES",
+        "THAN_NOT_MENH",
+        "XUNG_CHIEU",
+        "GIAP",
+        "TEMPORAL_LUU_STARS",
+        "CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "status": {
+        "canonicalRegistration": "NOT_REGISTERED",
+        "editorialReview": "NOT_PERFORMED",
+        "publication": "WITHHELD",
+        "runtimeAuthority": "NONE",
+        "actualInterpretationEvaluation": "NOT_IMPLEMENTED"
+      }
+    }
+  ],
+  "newCanonicalRecords": 0,
+  "newEditorialApprovals": 0,
+  "newReleased": 0
+}
