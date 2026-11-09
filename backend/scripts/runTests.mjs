@@ -42,6 +42,8 @@ export const unitTests = [
     'test/m2VuKhucFixtures.test.mjs',
     'test/p2ThienTuongQuanLoc.test.mjs',
     'test/v3RuntimeSelection.test.mjs',
+    'test/v3LazyTaiBach.test.mjs',
+    'test/v3PublishedTaiBachClosure.test.mjs',
     'test/interpretationV3WholeChart.test.mjs',
     'test/m6Evidence.test.mjs',
     'test/m6EvidenceSecurity.test.mjs',
