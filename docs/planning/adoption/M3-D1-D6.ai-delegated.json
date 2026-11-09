@@ -1,0 +1,73 @@
+{
+  "id": "M3-D1-D6.ai-delegated",
+  "schema": "b3.ai-delegated-domain-decision/1",
+  "decisionKind": "AI_DELEGATED_DOMAIN_DECISION",
+  "status": "DELEGATED_DECISION_RECORDED",
+  "decisionRef": {
+    "spec": "docs/planning/m3-domain-decisions.v1.json",
+    "specSha256": "077a0803c68204d426d4b4e78f1c922abd8ab86deb1483cea443c9cba107b67a",
+    "decisionId": "M3-DFR-D1D6/1",
+    "reviewedContract": "docs/planning/M3_DECISION_CONTRACT_D1_D6.md"
+  },
+  "statementsSelected": [
+    "S1",
+    "S2",
+    "S4"
+  ],
+  "scope": {
+    "decisionKeys": [
+      "MDC-D1-D6/1#D1",
+      "MDC-D1-D6/1#DN-COMBINED"
+    ],
+    "leftUnresolved": [
+      "Q-BR-01a overlay (OVERLAY_PENDING_QBR01A)",
+      "cross-line contest preference (BR-CONTEST cells stay CONTESTED on disagreement)",
+      "NO_REFERENT",
+      "UNKNOWN_CELL",
+      "LI_LIYI_OPEN (li vs li-yi)",
+      "WQC registration (Q-BR-03, INF-WQC-01)",
+      "DK.D1 extension to P2 palace units",
+      "D6 display labels (S3)"
+    ]
+  },
+  "delegation": {
+    "instructionId": "OWNER-DELEGATION-2026-11-09",
+    "date": "2026-11-09",
+    "channel": "chat with Claude Code session",
+    "ownerLogin": "hptbee",
+    "verbatim": "Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.",
+    "signature": null
+  },
+  "analyses": {
+    "primary": {
+      "role": "PRIMARY_ANALYSIS",
+      "agentId": "a8687825c973c9fd4",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-d1-resolution/REVIEW_D1A.md",
+      "sha256": "817ae18b0e4ebc38e54b38109e4a754a9147f24665d71c3fa47e84e7dbb54026"
+    },
+    "adversarial": {
+      "role": "INDEPENDENT_ADVERSARIAL_REVIEW",
+      "agentId": "a25a980a4da3ea07d",
+      "model": "claude-opus",
+      "path": "docs/knowledge/research/chinhtinh-d1-resolution/REVIEW_D1B.md",
+      "sha256": "7744b4b5cc30d6604920d1f2bb58983ca43740152fcac1b40dc92122cf3f38a8"
+    }
+  },
+  "leadSelection": {
+    "by": "Lead (campaign coordinator; a Claude agent, not a human reviewer), selected at PR #497 review on 2026-11-09",
+    "option": "D1-B with S1, S2, S4 (DN-COMBINED decisive only where J2:164 and J2:165-170 agree)",
+    "rationale": "Both independent AI reviews (a8687825c973c9fd4, a25a980a4da3ea07d) concur; no blocking defect; 0 released units changed in the activation regression. Q-BR-01a, cross-line contest, NO_REFERENT, UNKNOWN_CELL, li/li-yi, WQC and the P2 hook extension stay UNRESOLVED. See docs/knowledge/research/chinhtinh-d1-resolution/DECISION_RECORD.md."
+  },
+  "profileApproval": {
+    "profileId": "w2-iztro-juan2",
+    "version": 1,
+    "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555",
+    "covers": [
+      "INF-W2-FOLD-01"
+    ]
+  },
+  "reviewedCommit": "b6b31da4e029a202a813b863289a745522b1e6b4",
+  "recordedAt": "2026-11-09T00:00:00.000Z",
+  "effectiveness": "ONLY_AFTER_OWNER_MERGE_TO_MAIN"
+}
