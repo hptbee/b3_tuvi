@@ -109,7 +109,7 @@ function goodBase(rec, over = {}) {
 const codesOf = (list) => list.map((p) => p.code).sort();
 
 test('trusted base: strict JSON pins reject JS/comment/string decoys, duplicates and expressions', () => {
-    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']); // the owner D-8a and D-8 record pins, append-only
+    assert.deepEqual(parseAdoptionPins(AUTH_TEXT), ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '455b10b440c7492758d15d1706ed612cedb00aa389dfba1c05df878d614a602f']); // owner D-8a, D-8 record pins, then the AI_DELEGATED D-1 record pin (inactive until on origin/main); append-only
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
     assert.deepEqual(parseAdoptionPins(JSON.stringify([a,b])), [a,b]);
     for (const text of [null,'{}','[1]',JSON.stringify([a,a]),JSON.stringify(['A'.repeat(64)]),
