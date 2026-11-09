@@ -1,0 +1,61 @@
+{
+ "schema": "b3.chinhtinh-d1-ready-witnesses/1",
+ "status": "RESEARCH_ONLY_NOT_REGISTERED_NOT_ADOPTED",
+ "gridSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+ "witnesses": [
+  {
+   "unitId": "D1READY:cu_mon:no_boc:1",
+   "input": {
+    "day": 15,
+    "month": 12,
+    "year": 1984,
+    "hour": 12,
+    "gender": -1
+   },
+   "branchId": 12,
+   "majors": [
+    "cu_mon"
+   ],
+   "today": {
+    "leaf": "UNRESOLVED",
+    "reasons": [
+     "BINDING_NOT_ADOPTED"
+    ],
+    "unit": "UNRESOLVED"
+   },
+   "simulatedD1B": {
+    "leaf": "NO_MATCH",
+    "evaluatedGrade": {
+     "evaluatedGrade": {
+      "source": "J2",
+      "profileId": "w2-iztro-juan2",
+      "version": 1,
+      "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "starId": "cu_mon",
+      "branch": 12,
+      "grade": "旺",
+      "printedLabel": "旺宮",
+      "foldedGrade": "旺"
+     },
+     "displayedGrade": {
+      "grade": "Đ",
+      "label": "Đắc",
+      "note": "theo Tân Biên",
+      "source": "T1 Tân Biên (display only; not used for evaluation)"
+     }
+    },
+    "unit": "DOES_NOT_APPLY"
+   }
+  },
+  {
+   "unitId": "D1READY:cu_mon:no_boc:1",
+   "simulatedD1B": {
+    "leaf": "MATCH",
+    "unit": "APPLIES"
+   },
+   "unreachableInFrozenGrid": true,
+   "why": "Under W2 the host is graded 廟 only in seats it always shares with another major star; a solo-scope unit never APPLIES."
+  }
+ ]
+}
