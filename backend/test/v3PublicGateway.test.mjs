@@ -105,6 +105,8 @@ test('declared production image data supports canonical checks and real released
         'docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json',
         'docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json',
+        'docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json',
         'docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json',
         'docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json',
         'docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json',
