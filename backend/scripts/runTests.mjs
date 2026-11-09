@@ -315,6 +315,7 @@ export const integrationTests = [
     'test/remainingMenhGuards.integration.test.mjs',
     'test/domainContracts.integration.test.mjs',
     'test/domainDecisionRecords.integration.test.mjs',
+    'test/p2DecisionHook.integration.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',

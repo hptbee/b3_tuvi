@@ -39,6 +39,9 @@ export function prepareV3P2Unit(input, context, relationRegistry) {
     prepared.set(handle, freeze({ unit, plan, relations, disputes: relationsSnapshot.cellDisputes.filter(d => d.cells.includes(cell)),
         executionBlockers: [], schoolGuard: true, sourceArchive: compiled.sourceArchive, dependencies: compiled.dependencies,
         ...(compiled.wave1?{interpretationAllowed:compiled.interpretationAllowed,archive:archive(compiled.sourceArchive)}:{}),
-        ...(compiled.wave===2?{wave:2,hoaCarrierGuard:true}:{}) }));
+        ...(compiled.wave===2?{wave:2,hoaCarrierGuard:true}:{}),
+        // Palace-family unit waiting on decision keys (p2Encoding.palacePendingDecisions); absent for every READY unit.
+        ...(compiled.pendingDecisions?{pendingDecisions:[...compiled.pendingDecisions],
+            hoaLexicalAlternative:/MARKER_IN_HOST|HOST_CARRIER/.test(JSON.stringify(compiled.sourceArchive))}:{}) }));
     return freeze({ valid: true, errors: [], handle });
 }
