@@ -1,0 +1,716 @@
+{
+  "schema": "b3.p2-palace-units/1",
+  "about": "Huynh Đệ (兄弟宮) batch 2: the Thất Sát entry opening and its branch clause (J2:566, Tý/Ngọ/Dần/Thân) with the CO-1 arms of its own tail and of J2:568-574 (release precondition H4). AI domain research by Claude (claude-opus-5-5); not a human, expert or owner decision; not a release.",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "scope": "RESEARCH_ONLY",
+  "inputs": {
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "witnessInputs": "witness-inputs.json"
+  },
+  "counts": {
+    "units": 1,
+    "witnesses": 7,
+    "notAuthored": 1
+  },
+  "units": [
+    {
+      "unitId": "P2:that_sat:huynh_de:1",
+      "source": "P2_AUTHORED",
+      "coverage": "RESEARCH_ONLY",
+      "starId": "that_sat",
+      "palace": "huynh_de",
+      "supporting": false,
+      "kind": "SOLO_OPENING",
+      "locator": {
+        "source": "J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 566,
+        "lfLineSha256": "28a2c7682eb023c17792b449bb1a482c7c882960918965429eae7463f31df026"
+      },
+      "clause": "七殺主孤克，在子午寅申宮方有三人，也不和宜各人",
+      "gloss": "Thất Sát governs isolation and harm among siblings; only at Tý, Ngọ, Dần or Thân are there three siblings, and even then they are not in harmony; it is better for each to live separately.",
+      "valence": "UNFAVOURABLE",
+      "domains": [
+        "KIN"
+      ],
+      "timing": "NATAL",
+      "condition": {
+        "op": "host_stars",
+        "target": "huynh_de",
+        "stars": [
+          "that_sat"
+        ],
+        "mode": "exact"
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "branch",
+            "target": "huynh_de",
+            "branchIds": [
+              2,
+              4,
+              5,
+              6,
+              8,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "huu_bat"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
+          }
+        ]
+      },
+      "conventions": [
+        {
+          "id": "CO-1",
+          "side": "exclusion",
+          "path": "$"
+        },
+        {
+          "id": "RU.UNDEFINED_SET",
+          "side": "exclusion",
+          "path": "$.items[2].items[1]"
+        },
+        {
+          "id": "R-GRADE",
+          "side": "exclusion",
+          "path": "$.items[3].items[1]"
+        }
+      ],
+      "alternatives": [
+        {
+          "convention": "CO-1",
+          "alternative": "REPORT_BOTH (EXCLUSION_FRAGMENT_REMOVE: the supporting- and malefic-star arms; the branch scope stays)",
+          "path": "$",
+          "exclusion": {
+            "op": "branch",
+            "target": "huynh_de",
+            "branchIds": [
+              2,
+              4,
+              5,
+              6,
+              8,
+              10,
+              11,
+              12
+            ]
+          }
+        }
+      ],
+      "notComputable": [
+        "SCH.BRIGHTNESS (profile or table not approved: D-1; J2:568, 572-574)",
+        "RU.UNDEFINED_SET (bare 殺 / 相生: J2:571)",
+        "CO-1 (the entry tail 加昌曲左右更好 and the supporting-star counts J2:568-570 against the host reading: not adopted)"
+      ],
+      "nodes": [
+        {
+          "side": "condition",
+          "path": "$",
+          "op": "host_stars",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [],
+          "withinConventions": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$",
+          "op": "or",
+          "origin": "PROJECT_CONVENTION",
+          "conventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[0]",
+          "op": "branch",
+          "origin": "SOURCE_STATED",
+          "conventions": []
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[0].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[2].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "RU.UNDEFINED_SET"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[0].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[3].items[1]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "R-GRADE"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
+        }
+      ],
+      "cohostStarId": null,
+      "engineObservedBranchIds": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "exclusionArms": [
+        {
+          "path": "$",
+          "lines": [
+            {
+              "line": 566,
+              "lfLineSha256": "28a2c7682eb023c17792b449bb1a482c7c882960918965429eae7463f31df026"
+            },
+            {
+              "line": 568,
+              "lfLineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9"
+            },
+            {
+              "line": 569,
+              "lfLineSha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5"
+            },
+            {
+              "line": 570,
+              "lfLineSha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14"
+            },
+            {
+              "line": 571,
+              "lfLineSha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e"
+            },
+            {
+              "line": 572,
+              "lfLineSha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87"
+            },
+            {
+              "line": 573,
+              "lfLineSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869"
+            },
+            {
+              "line": 574,
+              "lfLineSha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8"
+            }
+          ],
+          "rule": "CO-1 arms: the own tail 加昌曲左右更好 (J2:566) with J2:568-570 (Văn Xương / Văn Khúc / Tả Phù / Hữu Bật), J2:571 (Lộc Tồn) and J2:572-574 (Kình Dương / Hỏa Tinh / Linh Tinh, grade-keyed) in Huynh Đệ -> UNRESOLVED."
+        }
+      ],
+      "notes": "Opening and branch clause of the Thất Sát entry, read together (方 = only at; 也不和 = still not harmonious). Thất Sát is alone among main stars at all four named branches. The favourable tail 加昌曲左右更好 is not served: with any of those stars present the unit is UNRESOLVED. Đà La, Địa Không and Địa Kiếp have no source modifier here.",
+      "witnesses": [
+        {
+          "id": "positive",
+          "kind": "ENGINE_CAST",
+          "role": "positive",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 16,
+            "hour": 0,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "that_sat",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "thien_quy",
+              "thien_tai",
+              "thien_tho",
+              "phi_liem",
+              "thien_dieu",
+              "dau_quan",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "thien_phu",
+              "vu_khuc",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "thai_phu",
+              "bat_toa",
+              "hoa_loc",
+              "thien_thuong",
+              "luu_ha"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát in Huynh Đệ at Tý / Ngọ / Dần / Thân with none of the stars of the CO-1 arms: the branch clause applies."
+        },
+        {
+          "id": "uncited_malefic",
+          "kind": "ENGINE_CAST",
+          "role": "uncited_malefic",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 28,
+            "hour": 14,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 7,
+            "stars": [
+              "that_sat",
+              "thien_phuc",
+              "phuc_binh",
+              "tue_pha",
+              "dia_kiep",
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeStars": [
+              "thien_phu",
+              "vu_khuc",
+              "tuong_quan",
+              "thien_quy",
+              "hoa_quyen",
+              "thai_tue",
+              "thien_thuong"
+            ]
+          },
+          "expected": "APPLIES",
+          "why": "Thất Sát at a named branch with Đà La, Địa Không or Địa Kiếp only: the source states no modifier for them in this entry or palace section, so the unit applies."
+        },
+        {
+          "id": "unresolved_support",
+          "kind": "ENGINE_CAST",
+          "role": "unresolved_support",
+          "cast": {
+            "year": 1960,
+            "month": 3,
+            "day": 28,
+            "hour": 14,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 9,
+            "stars": [
+              "that_sat",
+              "loc_ton",
+              "bac_si",
+              "huu_bat",
+              "bach_ho",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeStars": [
+              "tu_vi",
+              "thien_phu",
+              "thien_ma",
+              "thien_tru",
+              "phi_liem",
+              "tang_mon",
+              "co_than",
+              "thien_thuong"
+            ]
+          },
+          "expected": "UNRESOLVED",
+          "why": "Văn Xương, Văn Khúc, Tả Phù or Hữu Bật is present: the entry tail 加昌曲左右更好 and J2:568-570 state other readings (CO-1 not adopted): UNRESOLVED, withheld."
+        },
+        {
+          "id": "unresolved_graded",
+          "kind": "ENGINE_CAST",
+          "role": "unresolved_graded",
+          "cast": {
+            "year": 1960,
+            "month": 3,
+            "day": 4,
+            "hour": 4,
+            "gender": -1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "that_sat",
+              "benh_phu",
+              "thai_tue",
+              "hoa_tinh",
+              "linh_tinh"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "thien_phu",
+              "vu_khuc",
+              "thanh_long",
+              "van_khuc",
+              "thien_phuc",
+              "hoa_quyen",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu",
+              "thien_thuong"
+            ]
+          },
+          "expected": "UNRESOLVED",
+          "why": "Kình Dương, Hỏa Tinh or Linh Tinh is present: J2:572-574 give grade-keyed readings of their own (D-1 not adopted): UNRESOLVED, withheld."
+        },
+        {
+          "id": "other_branch",
+          "kind": "ENGINE_CAST",
+          "role": "other_branch",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 7,
+            "hour": 4,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 11,
+            "stars": [
+              "that_sat",
+              "thien_hy",
+              "thien_tai",
+              "benh_phu",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeStars": [
+              "thien_phu",
+              "liem_trinh",
+              "thanh_long",
+              "hong_loan",
+              "phong_cao",
+              "nguyet_duc",
+              "tu_phu",
+              "thien_thuong",
+              "thien_la"
+            ]
+          },
+          "expected": "EXCLUDED",
+          "why": "Thất Sát is alone in Huynh Đệ at Thìn or Tuất: the branch clause (方, only at Tý / Ngọ / Dần / Thân) does not reach that seat; the branch arm EXCLUDES it."
+        },
+        {
+          "id": "paired_seat",
+          "kind": "ENGINE_CAST",
+          "role": "paired_seat",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 13,
+            "hour": 6,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 10,
+            "stars": [
+              "vu_khuc",
+              "that_sat",
+              "thai_phu",
+              "bat_toa",
+              "van_tinh",
+              "thien_tai",
+              "thien_quan",
+              "hoa_loc",
+              "dai_hao",
+              "dieu_khach",
+              "pha_toai"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeStars": [
+              "thien_phu",
+              "quan_phu_f9",
+              "ta_phu",
+              "long_tri",
+              "thien_tho",
+              "tieu_hao",
+              "dau_quan",
+              "thien_thuong"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát shares Huynh Đệ with another main star (never at Tý / Ngọ / Dần / Thân): the solo gate fails, the unit does not apply."
+        },
+        {
+          "id": "wrong_host",
+          "kind": "ENGINE_CAST",
+          "role": "wrong_host",
+          "cast": {
+            "year": 1960,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "gender": 1
+          },
+          "facts": {
+            "branchId": 1,
+            "stars": [
+              "pha_quan",
+              "thieu_duong",
+              "thien_khoi",
+              "dao_hoa",
+              "thien_y",
+              "thien_tai",
+              "thien_tho",
+              "phi_liem",
+              "thien_dieu",
+              "dau_quan",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeStars": [
+              "thien_tuong",
+              "liem_trinh",
+              "loc_ton",
+              "bac_si",
+              "long_duc",
+              "dia_giai",
+              "thai_phu",
+              "thien_thuong",
+              "luu_ha"
+            ]
+          },
+          "expected": "DOES_NOT_APPLY",
+          "why": "Thất Sát is not in Huynh Đệ: the unit does not apply."
+        }
+      ],
+      "encodeStatus": "READY",
+      "blockers": []
+    }
+  ],
+  "notAuthored": [
+    {
+      "line": 566,
+      "clause": "加昌曲左右更好",
+      "reason": "Comparative favourable modifier (\"even better\") with no stated reading of its own; encoded as an UNRESOLVED CO-1 arm, not a unit."
+    }
+  ]
+}

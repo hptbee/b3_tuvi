@@ -18,6 +18,7 @@
     "docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json": "50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b",
     "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030",
     "docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json": "9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785",
+    "docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json": "f68e98c5b7b2bda12ec49dd7c4f93c872172e12f9ebaef39de08087ee2013537",
     "docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json": "cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558",
     "docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json": "4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd",
     "docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json": "7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af",
@@ -177,6 +178,21 @@
       "units": {
         "P2:tu_vi:huynh_de:1": "8ccbedba3842c9737139fb4b785b59886fb42e2ea2c0ceb5280fbc9e11a51e7b",
         "P2:thien_phu:huynh_de:1": "4818a3a98264de5f3297d6ed0252f0b70c3244e4b9604d0b36360d5170cea7f8"
+      }
+    },
+    {
+      "id": "huynhde2",
+      "palace": "huynh_de",
+      "packetRef": "docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json",
+      "stars": [
+        "that_sat"
+      ],
+      "packet": "b803b400fa62e22a30b68948187b201941748c1a36ad9add071c18d0dc0094b9",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:that_sat:huynh_de:1": "1d12d4dfe346027c90dc21d1daa7f45f4b2b032e91595d557b45696dd88bd11f"
       }
     },
     {
