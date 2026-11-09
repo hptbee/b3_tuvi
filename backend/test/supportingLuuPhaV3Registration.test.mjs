@@ -11,6 +11,10 @@ import {SUPPORTING_LUU_PHA_UNIT_IDS as ids,tokenOf,validPublicContent} from '../
 import {createV3ReleaseRuntime} from '../src/knowledge/v3Release/v3Runtime.js';
 import {buildV3Bundle} from '../../scripts/release/prepare-ai-review.mjs';
 import {createApp} from '../src/app.js';
+import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
+import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import {calculationIdentityFromProducer} from '../src/knowledge/semantics/interpretationV3/calculationIdentity.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const folder='docs/engineering/release-preparation/supporting-luu-pha-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
@@ -59,3 +63,40 @@ test('actual canonical WITHHELD HTTP never calls applicability or exposes prose,
  for(const p of pins.flatMap(p=>[p.cohort,p.units,...JSON.parse(read(p.cohort)).sources.map(s=>s.path),'.b3/ai-review/v3/'+tokenOf(p.unitIds[0])+'.json']))assert.equal((await fetch(url+'/'+p)).status,404);
 });
 
+test('SYNTHETIC future publication preserves actual table, sex and cohost gates with no source-family warmup',async t=>{
+ const fake=aiFixtureTexts(V3_LIBRARY,raw.packet,{approve:ids.map(tokenOf)}),derived=deriveV3Release(fake);
+ assert.deepEqual(derived.evaluation.eligibleStarIds,ids.map(tokenOf));
+ // Existing shared major preparation is outside this first-supporting-request measurement.
+ // It remains a documented cold-start cost; no supporting source is prepared here.
+ const execute=createPublishedP2Executor(root);
+ const runtime=createV3ReleaseRuntime(fake,JSON.stringify(derived.artifact,null,2)+'\n',{root,executorFactory:()=>execute});
+ const server=createApp({v3Release:runtime,publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');
+ await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const url='http://127.0.0.1:'+server.address().port;
+ let first=true;
+ for(const fixture of controls)for(const starId of ['luu_ha','pha_toai']){
+  const cast=castLocalChart(fixture.input),start=performance.now();
+  const response=await fetch(url+'/api/released-interpretations/v3',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:fixture.input,selection:{starId,palaceId:'menh'}})});
+  assert.equal(response.status,200);const body=await response.json();
+  if(first){const firstMs=performance.now()-start;assert.ok(firstMs<8000,'first supporting HTTP must fit the unchanged client deadline after shared preparation');first=false;}
+  const matching=starId==='luu_ha'?(fixture.expectedNominalConjunction.luu_male||fixture.expectedNominalConjunction.luu_female):fixture.expectedNominalConjunction.luu_pha;
+  const expected=cast.calendar.certainty!=='COMPUTED'?'not_evaluable':matching?'released':'no_applicable';
+  assert.equal(body.availability,expected,fixture.id+':'+starId);assert.equal(body.interpretations.length,expected==='released'?1:0);
+  assert.doesNotMatch(JSON.stringify(body),/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|native_sex|luuHaTable|CALCULATION_IDENTITY/u);
+  if(expected==='released'){
+   const record=records.find(r=>r.publicContent.starId===starId&&(starId!=='luu_ha'||r.definition.condition.items.some(n=>n.op==='native_sex'&&n.sex===(fixture.input.gender===1?'male':'female'))));
+   assert.deepEqual(body.interpretations[0].paragraphs,record.publicContent.paragraphs);
+  }
+ }
+ const cast=castLocalChart(controls[0].input);
+ for(const id of ids){
+  const known=execute(cast.normalizedChart,id,'COMPUTED',{calculationIdentity:calculationIdentityFromProducer(cast.tuviInfo)});
+  assert.notEqual(known.result,'NOT_EVALUABLE');
+  for(const identity of [undefined,{}, {luuHaTable:'b3-legacy-initial'}]){
+   const blocked=execute(cast.normalizedChart,id,'COMPUTED',{calculationIdentity:identity});
+   assert.equal(blocked.result,'NOT_EVALUABLE');assert.ok(blocked.errors.some(e=>e.code==='CALCULATION_IDENTITY_UNAVAILABLE'));
+  }
+  assert.equal(execute(cast.normalizedChart,id,'COMPUTED',{underDecision:true}),null);
+ }
+});

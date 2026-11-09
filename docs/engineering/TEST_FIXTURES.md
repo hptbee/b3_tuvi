@@ -606,3 +606,5 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - supportingLuuHaPhaToaiP2.test.mjs: exact source/context/profile dependencies and actual ENGINE_CAST sex/cohost/calendar controls across T1/legacy tables; synthetic missing-profile/sex mutations remain distinct from natal evidence. All earlier private/canonical identities unchanged; no editorial approval or formation adoption.
 
 - v3PublishedSupportingClosure.test.mjs: full-private versus bounded published source preparation/applicability across four fixed supporting families, exact eight-unit scope, Rule E closure mutations, 47 pinned source checks and nonregular paths. ENGINE_CAST/profile controls are not source authentication, natal or editorial approval.
+
+- supportingLuuPhaV3Registration.test.mjs: complete source/profile/current-digest registration, immutable64-record predecessor proof, canonical WITHHELD HTTP privacy and in-memory synthetic future approval through actual ENGINE_CAST sex/cohost/calendar/T1 gates. First supporting call budget starts after documented shared major initialization; no whole cold-HTTP PASS or genuine approval.

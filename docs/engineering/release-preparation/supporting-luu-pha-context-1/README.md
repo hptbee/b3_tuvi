@@ -20,3 +20,39 @@ Local validation evidence is recorded after execution below.
 - Handoff generation and all three exact bundle preparations: **PASS**, preparation only. Bundle SHA-256 (male, female, pair): `cdb8eb1e26ce8850adf012f98e904e5e7a689894d03ac6db38d8df88539b022f`, `1bac7b566dbb5eedba764fb7d5f57b36390c7441c59f57864201ed08035bb5b4`, `c6f6d65bd762a323162500f044bfa90718a1f21dabfa5ca24c6258498bb52043`.
 - `git diff --check`: **PASS**.
 - Final canonical rerun after adding explicit baseline-ancestor/count assertions: **3/3 PASS**, zero skipped, 39.28 seconds (`/tmp/phutinh-luu-pha-canonical-final.log`); handoff read-only check also **PASS** (`/tmp/phutinh-luu-pha-handoff.log`).
+
+## Parent integration receipt
+
+The parent now routes these three IDs through the existing published executor,
+using the independently reviewed fixed bounded supporting loaders from #516.
+Actual producer calculation identity reaches preparation; missing or legacy
+identity remains NOT_EVALUABLE. Current WITHHELD HTTP still makes zero
+applicability calls and returns no research prose. All 64 predecessor artifact
+and ledger rows retain their exact contents.
+
+Paired canonical/private-profile/future-HTTP and runner controls: **6/6 PASS**,
+zero skipped, 56.08 s (`/tmp/phutinh-luu-pha-canonical-paired.log`). Future approval
+is entirely synthetic and in memory. Its first supporting request checks the
+unchanged eight-second deadline without warming that supporting family; shared
+major initialization happens before this measurement. Fully cold shared startup
+remains about 11.784 s and is not a cold HTTP PASS.
+
+Corrected census **13/13 PASS**, zero skipped, 14.94 s. Its first run was12/13:
+the new canonical rows correctly became REGISTERED_UNVERIFIED while the test
+still expected UNREGISTERED. The expected status was corrected; no production
+report rule was weakened. Actual registered WITHHELD chart→HTTP→React checks
+now pass **13/13**, including both Lưu Hà sex cases and the Lưu–Phá primitive
+(`/tmp/phutinh-luu-pha-canonical-react.log`).
+
+The M2 generator preserves all four observations and changes only the executor
+fingerprint; release-builder and freeze checks pass. Current census is eight
+compiled/eight canonical supporting units, all WITHHELD; general37 releases and
+major45 artifact releases are unchanged. The literal frontend witness set still
+requires all actually authorized released identities and now records67 total
+candidates/22 withheld.
+
+Independent source/code review found no confirmed defect. The initial canonical
+test commit had a cosmetic blank line at EOF; the parent corrected it while
+adding the integration regression. Current diff check is clean. Source capture
+trailing-space bytes remain untouched. Full-suite acceptance remains pending;
+REVIEW_NOT_PERFORMED and all source/rights/owner limitations remain in force.

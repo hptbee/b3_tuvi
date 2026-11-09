@@ -14,9 +14,9 @@ import {hourBranchIndex} from '../../engine/hourBranch.js';
 import {calculationIdentityFromProducer} from '../semantics/interpretationV3/calculationIdentity.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
-import {loadP2SupportingContext,loadP2SupportingThienKhongDaoContext,loadP2SupportingTueCaiTuongContext} from '../semantics/interpretationV3/p2SupportingContext.js';
+import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext} from '../semantics/interpretationV3/p2SupportingContext.js';
 import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';
-import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS} from './v3Content.js';
+import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
 const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
@@ -104,7 +104,7 @@ function quanLocRegistry(root){
  return {registries:[loaded.registry],cells};
 }
 // Same source-pinned /3 preparation and cross-wave guard as the existing families; never a second interpreter.
-function supportingContextRegistry(root,loader=loadP2SupportingContext,unitIds=SUPPORTING_CONTEXT_UNIT_IDS){
+function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,unitIds=SUPPORTING_CONTEXT_UNIT_IDS){
  const loaded=loader(root),cells=new Map();
  for(const id of unitIds){
   const rows=loaded.inventory.filter(row=>row.unitId===id);
@@ -123,6 +123,7 @@ function supportingContextRegistry(root,loader=loadP2SupportingContext,unitIds=S
 export function createPublishedP2Executor(root,{capability=null}={}){
  const ref001=ref001Handles(root),wave=waveRegistry(root);
  // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
+ let supportingLuuPha; // actual table identity remains a required source dependency
  let supportingTueTuong; // independent fixed-source successor; no approval implied
  let supportingKhongDao; // fixed source successor, cached failure closed independently
  let supportingContext; // undefined: not built; null: failed, never retried.
@@ -155,16 +156,23 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_KHONG_DAO_UNIT_IDS.includes(unitId)){
-   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch{supportingKhongDao=null;}}
+   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch{supportingKhongDao=null;}}
    if(!supportingKhongDao)return null;
    const out=evaluateP2CrossWaveCells(supportingKhongDao.registries,prepared.handle,[supportingKhongDao.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(unitId)){
-   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch{supportingTueTuong=null;}}
+   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch{supportingTueTuong=null;}}
    if(!supportingTueTuong)return null;
    const out=evaluateP2CrossWaveCells(supportingTueTuong.registries,prepared.handle,[supportingTueTuong.cells.get(unitId)],{calendarCertainty});
+   if(!out.valid||out.state!=='evaluated')return null;
+   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  }
+  if(SUPPORTING_LUU_PHA_UNIT_IDS.includes(unitId)){
+   if(supportingLuuPha===undefined){try{supportingLuuPha=supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_UNIT_IDS);}catch{supportingLuuPha=null;}}
+   if(!supportingLuuPha)return null;
+   const out=evaluateP2CrossWaveCells(supportingLuuPha.registries,prepared.handle,[supportingLuuPha.cells.get(unitId)],{calendarCertainty});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }

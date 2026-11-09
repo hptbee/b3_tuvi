@@ -8,6 +8,7 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/supportingLuuPhaV3Registration.test.mjs',
     'test/v3PublishedSupportingClosure.test.mjs',
     'test/supportingLuuHaPhaToaiP2.test.mjs',
     'test/supportingTueCaiTuongV3Registration.test.mjs',
@@ -300,6 +301,7 @@ export const unitTests = [
 // from sibling files cannot turn a performance assertion into a flaky failure. (First CI run: semanticHardening's
 // "2000 lookups ... budget 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for new ones.
 export const serialTests = [
+    'test/supportingLuuPhaV3Registration.test.mjs',
     'test/temporalPreview.integration.test.mjs',
     // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
     'test/interpretationV3LocalPreview.test.mjs',
