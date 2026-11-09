@@ -118,3 +118,45 @@ test('the registered delegation is the Owner instruction quoted verbatim (2026-1
     assert.match(REG.verbatim, /^Complete the QA and coverage work autonomously\. .* do not repeatedly ask me for approval\.$/);
     assert.ok(!/ADOPT|D1-B|W2/.test(REG.verbatim), 'the delegation names no profile or statement set');
 });
+
+// ---- (f) through the REAL trusted-base adapter on an isolated synthetic Git history ---------------------------------------------
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
+
+function gitFixture(t) {
+    const dir = mkdtempSync(join(tmpdir(), 'b3-delegated-fixture-')); t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: 'pipe' }).trim();
+    const put = (p, text) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), text); };
+    const commit = () => { git('add', '.'); git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'SYNTHETIC'); return git('rev-parse', 'HEAD'); };
+    git('init', '-q', '-b', 'main');
+    cpSync(join(root, 'backend/src'), join(dir, 'backend/src'), { recursive: true }); put('backend/package.json', '{"type":"module"}');
+    put(ADOPTION_PINS_PATH, '[]\n');
+    for (const p of [DECISION_SPEC.path, ...CONTRACTS.map((c) => c.docPath)]) put(p, readRepo(p));
+    for (const [p, body] of Object.entries(FILES)) put(p, body);
+    const reviewed = commit();
+    git('update-ref', 'refs/remotes/origin/main', reviewed);
+    const text = `${JSON.stringify(recordOf({ reviewedCommit: reviewed }), null, 2)}\n`;
+    put(delegatedPathFor(D1D6.id), text); put(ADOPTION_PINS_PATH, JSON.stringify([sha(text)]));
+    const branchHead = commit(); // a feature-branch commit: NOT on origin/main
+    const load = async (revision) => (await import(pathToFileURL(join(dir, 'backend/src/knowledge/semantics/domainContracts/loadAuthority.js'))))
+        .loadDomainContractAuthority(dir, NOW, { trustedBase: makeTrustedBase({ repoRoot: dir, revision }) });
+    return { git, reviewed, branchHead, load, text };
+}
+
+test('(f) real adapter: inactive while only on a branch; active (D1 + DN-COMBINED, nothing else) once on origin/main', async (t) => {
+    const f = gitFixture(t);
+    const before = await f.load(f.reviewed); // main does not have the record yet
+    assert.equal(before.report.contracts[D1D6.id].adopted, false);
+    assert.ok(before.report.contracts[D1D6.id].problems.some((p) => p.code === 'ADOPTION_NOT_ON_TRUSTED_BASE'));
+    assert.throws(() => makeTrustedBase({ repoRoot: '.', revision: f.branchHead, trustedRef: 'refs/heads/feature' }), /TRUSTED_REF/);
+    f.git('update-ref', 'refs/remotes/origin/main', f.branchHead); // the Owner merged it into main
+    const after = await f.load(f.branchHead);
+    assert.deepEqual(after.report.contracts[D1D6.id].problems, []);
+    assert.deepEqual(after.report.decisions, [DK.D1, DK.DN_COMBINED].sort());
+    assert.deepEqual(after.report.delegatedDecisions, [DK.D1, DK.DN_COMBINED].sort());
+    for (const c of CONTRACTS) if (c.id !== D1D6.id) assert.equal(after.report.contracts[c.id].adopted, false);
+});

@@ -8,7 +8,8 @@
 //       questions explicitly left UNRESOLVED; (e) the record LF sha256 is pinned in adoptionPins.json (existing pin mechanism);
 //   (f) the record and its pin are on the trusted base (origin/main) with immutable history - i.e. only after the Owner
 //       (CODEOWNERS) merged the PR introducing it into main. On any other branch the runtime keeps it inactive.
-// Nothing here loosens the Owner-adoption path: an Owner record for the same contract wins, and both present closes the contract.
+// Nothing here loosens the Owner-adoption path. An Owner record and a delegated record for the same contract are never combined:
+// both present closes that contract (DELEGATED_CONFLICTS_WITH_OWNER_RECORD) until one is removed through a reviewed main merge.
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
@@ -82,7 +83,7 @@ function shapeProblem(r, contract) {
  * Returns { problems, decisions, d1ProfileApproval } (decisions only when problems is empty).
  */
 export function delegatedRecordProblems(contract, text, ctx = {}) {
-    const { readText = () => null, docText = null, specText = null, now, trusted = [] } = ctx;
+    const { readText = () => null, baseReadText = null, docText = null, specText = null, now, trusted = [] } = ctx;
     const problems = [];
     const add = (code, detail) => { if (!problems.some((p) => p.code === code && p.detail === detail)) problems.push({ code, detail }); };
     const done = () => ({ problems, decisions: [], d1ProfileApproval: null });
@@ -106,6 +107,12 @@ export function delegatedRecordProblems(contract, text, ctx = {}) {
         let body = null;
         try { body = typeof a.path === 'string' && EVIDENCE_PATH.test(a.path) && !a.path.split('/').includes('..') ? readText(a.path) : null; } catch { body = null; }
         if (typeof body !== 'string' || typeof a.sha256 !== 'string' || !SHA256.test(a.sha256) || sha256Hex(lf(body)) !== a.sha256) add('DELEGATED_ANALYSIS_DIGEST', `analyses.${k}`);
+        // The evidence must also be on the trusted base (main) with the same bytes, not only on a branch.
+        if (typeof baseReadText === 'function') {
+            let onBase = null;
+            try { onBase = typeof a.path === 'string' && EVIDENCE_PATH.test(a.path) && !a.path.split('/').includes('..') ? baseReadText(a.path) : null; } catch { onBase = null; }
+            if (typeof onBase !== 'string' || sha256Hex(lf(onBase)) !== a.sha256) add('DELEGATED_EVIDENCE_NOT_ON_TRUSTED_BASE', `analyses.${k}`);
+        }
     }
     if (r.analyses.primary.agentId === r.analyses.adversarial.agentId || r.analyses.primary.path === r.analyses.adversarial.path) add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
     // (d) exact scope: the decision keys must be exactly those the selected statements activate (no more, no less).

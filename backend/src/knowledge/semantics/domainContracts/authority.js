@@ -189,14 +189,15 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
         const delegatedText = read(delegatedPathFor(c.id));
         if (delegatedText !== null) {
             // AI_DELEGATED_DOMAIN_DECISION (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md section 'Delegated'). Same pin, same trusted
-            // base (origin/main), same immutable history. An Owner record for the same contract always wins; both present => closed.
+            // base (origin/main), same immutable history; its evidence files must be on the base too. Owner + delegated record => closed.
             const own = headText !== null ? { problems: [{ code: P.DELEGATED_CONFLICTS_WITH_OWNER_RECORD, detail: adoptionPathFor(c.id) }], decisions: [] }
-                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(DECISION_SPEC.path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256 });
+                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(DECISION_SPEC.path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
+                    baseReadText: isObj(trustedBase) && typeof trustedBase.readText === 'function' ? (rel) => trustedBase.readText(rel) : null });
             const base = trustedBaseProblems(c, delegatedText, trustedBase, delegatedPathFor(c.id));
             const problems = [...own.problems, ...base];
             const adopted = problems.length === 0 && own.decisions.length > 0;
             contracts[c.id] = { adopted, authorityKind: DELEGATED_KIND, decisions: adopted ? own.decisions : [], problems };
-            if (adopted) { for (const d of own.decisions) active.push(decisionKey(c.id, d)); if (own.d1ProfileApproval) d1ProfileApproval = own.d1ProfileApproval; }
+            if (adopted) { for (const d of own.decisions) active.push(decisionKey(c.id, d)); if (own.d1ProfileApproval) { d1ProfileApproval = d1ProfileApproval ? false : own.d1ProfileApproval; } } // a second approval source (impossible today) closes it
             continue;
         }
         const own = adoptionRecordProblems(c, headText, { docText: read(c.docPath), specText: read(DECISION_SPEC.path), now });
@@ -214,7 +215,7 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
         decisionSpecSha256: DECISION_SPEC.sha256, trustedBaseRevision: baseRevision, contracts, decisions: effective };
     report.delegatedDecisions = effective.filter((k) => contracts[DECISION_INFO[k].contractId]?.authorityKind === DELEGATED_KIND);
     // Profile approval for D-1 exists only as part of an active delegated D1 record (never from a file edit or a flag).
-    const d1Profiles = d1ProfileApproval && effective.includes(DK.D1) ? delegatedD1Profiles(d1ProfileApproval) : null;
+    const d1Profiles = d1ProfileApproval && typeof d1ProfileApproval === 'object' && effective.includes(DK.D1) ? delegatedD1Profiles(d1ProfileApproval) : null;
     const extra = d1Profiles ? { extra: Object.freeze({ profileApproval: false, d1Profiles }) } : {};
     return { capability: mint(AUTHORITY_MODES.OWNER, effective, report, extra), report: cloneReport(report) };
 }
