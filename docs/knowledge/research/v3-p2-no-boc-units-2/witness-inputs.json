@@ -1,0 +1,325 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:that_sat:no_boc:1#positive",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "thanh_long",
+          "phuc_duc",
+          "thien_viet",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "benh_phu",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Nô Bộc at a stated branch, with none of its exclusion stars there or opposite and none of the supporting stars of the CO-1 arms: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#excluded_malefic",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "tam_thai",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "linh_tinh",
+          "thien_hinh",
+          "thien_thuong",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "van_khuc",
+          "thien_tai",
+          "thien_phuc",
+          "co_than",
+          "hoa_ky"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host pattern holds and one of the unit's exclusion stars is in Nô Bộc: EXCLUDED."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#opposite_only_malefic",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "that_sat",
+          "an_quang",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "bat_toa",
+          "hoa_quyen",
+          "thai_tue",
+          "dia_kiep"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host pattern holds; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#supporting_arm",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "bat_toa",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_quy",
+          "thien_tai",
+          "thien_tho",
+          "hoa_loc",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host pattern holds with Văn Khúc, Tả Phù, Hữu Bật or Lộc Tồn in Nô Bộc and no malefic there: a CO-1 arm (J2:728 陷宮 grade, J2:729-731 耗忌) is UNRESOLVED, so the unit is withheld."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#wrong_host",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "thai_phu",
+          "thien_thuong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "thien_dieu",
+          "dau_quan",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Nô Bộc: the unit does not apply."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#wrong_cohost",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "wrong_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 10,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "that_sat",
+          "liem_trinh",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_thuong"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_phu",
+          "tau_thu",
+          "phong_cao",
+          "thien_tai",
+          "tang_mon"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Nô Bộc with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:that_sat:no_boc:1#open_cohost_tu_vi",
+      "unitId": "P2:that_sat:no_boc:1",
+      "role": "open_cohost_tu_vi",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 25,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_thuong",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "an_quang",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Nô Bộc with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "no_boc#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thanh_long",
+          "hong_loan",
+          "phong_cao",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_thuong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_co",
+          "thien_luong",
+          "thien_hy",
+          "thien_tai",
+          "hoa_khoa",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": null,
+      "why": "Nô Bộc holds no main star (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

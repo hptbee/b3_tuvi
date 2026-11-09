@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjE",
+  "reviewedDigest": "deccd03e55e81ed67ff3e1f018535451630d3180fcacfdc94bd3f06929fec150",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T03:07:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Paragraph renders J2:560 opening 天府有五人 as 'hữu ngũ nhân, tức có năm anh chị em'; faithful. The end tail 見羊陀火鈴空劫只二人 is correctly rendered in exclusionVi as 'chỉ có hai người' with the six malefics named. Only short phrases are quoted; no lengthy copying.", "locator": "publicContent.paragraphs; publicContent.exclusionVi; J2-560" },
+        { "severity": "LOW", "text": "'năm anh chị em' interprets 人 as siblings; sourceExplanationVi properly discloses that the book does not say how the count is reckoned (e.g. whether the native is included), so the gloss is acceptable.", "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi; J2-560" }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Solo scope (host_stars exact) matches the branches where Thiên Phủ has no co-main star (Sửu, Mão, Tỵ, Mùi, Dậu, Hợi). Tử Vi and Liêm Trinh pair clauses of J2:560 are correctly treated as governing; Vũ Khúc (no pair clause) is UNRESOLVED and withheld. No age, sex, brightness or Tứ Hóa condition is invented, and the text says so.", "locator": "publicContent.conditionVi; definition.condition; J2-560" },
+        { "severity": "INFO", "text": "Supporting-star arms (J2:568-571) are left UNRESOLVED and withheld rather than netted against the host reading; consistent with Rule C. Opposite-palace malefic handling is a convention alternative and is disclosed as not shown.", "locator": "publicContent.exclusionVi; definition.exclusion; J2-568..J2-572" }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Neutral polarity matches the bare count. The adverse kin reading (only two siblings with Dương Đà Hỏa Linh Không Kiếp) is stated explicitly and at full strength in exclusionVi, called 'lời luận bất lợi' and said to govern; not hidden or softened. cautionVi states the reading does not erase other adverse readings.", "locator": "publicContent.exclusionVi; publicContent.cautionVi; J2-560" }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Vietnamese is accurate and natural; classical star and palace names and short Hán-Việt quotations ('hữu ngũ nhân', 'kiến ... chỉ nhị nhân') are kept correctly.", "locator": "publicContent.paragraphs; publicContent.exclusionVi" }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Gaps are acknowledged neutrally: Vũ Khúc pairing, opposite-palace malefics, supporting-star sibling counts, and the unspecified counting method are each disclosed as unresolved.", "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.sourceExplanationVi" }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Count is framed as the old book's reading ('theo sách cổ') and cautionVi says it is not a certain prediction about the actual family; no scientific or certain personal claim.", "locator": "publicContent.cautionVi; publicContent.paragraphs" }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        { "severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Thiên Phủ entry in Huynh Đệ is correct. sourceAuthentication and rights remain UNRESOLVED and are not claimed; paraphrase with brief quotation only.", "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations" }
+      ]
+    }
+  },
+  "summary": "Approved: faithful solo-scoped rendering of J2:560 'Thiên Phủ hữu ngũ nhân', with the adverse 'only two' malefic tail shown at full strength, pair and supporting-star cases correctly withheld as UNRESOLVED, and proper caution and attribution.",
+  "provenanceEvidence": "Claude Code subagent session, fresh context, given only bundle.json and policy.md; scratchpad rev-tp",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

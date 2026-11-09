@@ -14,9 +14,9 @@ try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs')
 import {normalizedChartOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
-// Accepted main commit that carries the owner adoption records the runtime may act on (M3-D8A, merged in #391). A later adoption
+// Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
-export const V3_DOMAIN_AUTHORITY_BASE='b2fe16ff473ddc32d0e680a6d1e5101077cd2efb';
+export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are

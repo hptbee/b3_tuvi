@@ -8,6 +8,7 @@ import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {createV3ReleaseRuntime,createV3Interpreter,defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
+import {RECORDED_V3_QA_FINDINGS} from '../src/knowledge/v3Release/v3Revisions.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {V3_COMMITTED_RELEASED, V3_COMMITTED_RUNTIME_RELEASED_COUNT} from './fixtures/v3CommittedRelease.mjs';
 import {PILOT_TOKEN,PILOT_UNIT_ID,unitIdOf} from '../src/knowledge/v3Release/v3Content.js';
@@ -63,9 +64,9 @@ test('declared production image data supports canonical checks and real released
   'backend/src/knowledge/semantics/domainContracts/adoptionPins.json',
   'docs/planning/adoption/M3-D8A.adoption.json',
   'docs/planning/M3_DECISION_CONTRACT_D8A.md',
-  'docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json',
-  'docs/planning/adoption/M3-D8.adoption.json',
   'docs/planning/M3_DECISION_CONTRACT_D8.md',
+  'docs/planning/adoption/M3-D8.adoption.json',
+  'docs/knowledge/research/v3-m3-menh-thien-co-d8-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-tham-lang-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-thien-luong-d8a-editorial/candidates.authored.json',
   'docs/knowledge/research/v3-m3-menh-that-sat-d8a-editorial/candidates.authored.json',
@@ -81,6 +82,60 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',
   'docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json',
   'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',
+  'docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json',
+  'docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',
+  'docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json',
+        'docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json',
+        'docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json',
+        'docs/engineering/release-preparation/phu-the-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units/phu-the-units.json',
+        'docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json',
+        'docs/engineering/release-preparation/dien-trach-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json',
+        'docs/engineering/release-preparation/tu-tuc-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json',
+        'docs/engineering/release-preparation/phu-mau-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json',
+        'docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json',
+        'docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json',
+        'docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json',
+        'docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json',
+        'docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json',
+        'docs/engineering/release-preparation/dien-trach-batch4-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json',
+        'docs/engineering/release-preparation/dien-trach-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-dien-trach-units-d2/dien-trach-units.json',
+        'docs/engineering/release-preparation/huynh-de-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json',
+        'docs/engineering/release-preparation/phu-the-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json',
+        'docs/engineering/release-preparation/phuc-duc-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phuc-duc-units-d2/phuc-duc-units-d2.json',
+        'docs/engineering/release-preparation/tai-bach-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json',
+        'docs/engineering/release-preparation/tat-ach-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json',
+        'docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json',
+        'docs/planning/adoption/M3-D3.ai-delegated.json',
+        'docs/planning/adoption/P2-SETS.ai-delegated.json',
+        'docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json',
+        'docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json',
+        'docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json',
+  'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
+  'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',
 
   'backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json',
   'backend/src/knowledge/semantics/interpretationV3/wave2-unit-successors.v1.json',
@@ -143,14 +198,19 @@ test('declared production image data supports canonical checks and real released
  }
  // The committed revisions and review reports ship in the image (Dockerfile copies the V3 release directory), so the
  // image derives the same effective packet and serves the committed release.
- const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports)];assert.ok(shipped.length>=2);
+ // The post-release QA finding reports (RECORDED_V3_QA_FINDINGS) are read by the same derivation and ship exactly.
+ const qaFindings=['docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json'];
+ assert.deepEqual(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>e.reportPath).sort(),[...qaFindings].sort());
+ const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports),...qaFindings];assert.ok(shipped.length>=2);
  for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
  fs.mkdirSync(path.join(dir,'backend/src/knowledge/v3Release'),{recursive:true});fs.copyFileSync(path.join(root,V3_LIBRARY.paths.artifact),path.join(dir,V3_LIBRARY.paths.artifact));
  const imageInputs=readV3Inputs(V3_LIBRARY,dir);assert.equal(imageInputs.revisionProblem,null);assert.equal(imageInputs.packet,real.packet);
  const image=createV3ReleaseRuntime(imageInputs,fs.readFileSync(path.join(dir,V3_LIBRARY.paths.artifact),'utf8'),{root:dir});const declaredReleased=records.filter(r=>r.editorialDefinition.servedUnder&&V3_COMMITTED_RELEASED.includes(r.starId));
  // Pin identities, not a count copied from the runtime: the rejected That Sat :19 stays out.
  assert.deepEqual(declaredReleased.map(r=>unitIdOf(r.starId)).sort(),[
-  'M3:menh:cu_mon:08d','M3:menh:thien_co:03a','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
+  'M3:menh:cu_mon:08d','M3:menh:thai_am:02','M3:menh:tham_lang:05a',
+  'M3:menh:thien_co:03a',
   'M3:menh:thien_luong:02','M3:menh:thien_luong:07a','M3:menh:thien_tuong:02',
   'P2M3:pha_quan:menh:02','P2M3:pha_quan:menh:03','P2M3:pha_quan:menh:24a','P2M3:vu_khuc:menh:02'
  ].sort());

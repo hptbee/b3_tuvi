@@ -22,6 +22,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDU': 'd6265b876749ea4e7d48d8f79167705a0e5b229f9c889a472734ecc44776efae',
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDZh': '7a21c6c90bb13cbc3c2883f4cbd67ec5f58d79aafd3f17c31b610297e59c85e2',
     'v3u-TTM6bWVuaDp0aGllbl9waHU6MDZi': '01c03f39999a87373fb820b8fef9e4aabe3da50de639c04ebb26bf2531399d15',
+    // Thien Dong 04a: served again at its post-release-corrected digest (V3-QA-02, REVISIONS-15).
+    'v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ': '77393c5e437343d76bad48318c108f40f87366f42192186310b06d46aac77142',
     'v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh': '8f16ae437727f79ad2342ce5db8937bfb391181b495ee3c8636a35d74999a030',
     'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowMg': '811549910f93542c873f7069871ff1f92aee97803851a08fe79879d1a6c6f3dd',
     'v3u-TTM6bWVuaDp0aGllbl9sdW9uZzowN2E': 'd56d8984011bb24f8cf729c273d9230f3dc36363451c0ec7b80d403be95505d0',
@@ -40,6 +42,9 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6MQ': '56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b',
     // Thien Phu / Tai Bach 1: REVISIONS-9 successor of the rejected c96b5559 digest, approved by a fresh review.
     'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE': '348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409',
+    // Quan Lộc pair (SHOWN_TOGETHER, released atomically) on fresh reviews: Thất Sát:2 (r2 successor) and Liêm Trinh:2.
+    'v3u-UDI6dGhhdF9zYXQ6cXVhbl9sb2M6Mg': '6349d6858c27bd2050a39c4e622fce75f751467ce029af604f8f1f719fcdc59d',
+    'v3u-UDI6bGllbV90cmluaDpxdWFuX2xvYzoy': '6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d',
     // Tài Bạch batch 2 (solo openings): Tử Vi :2 (REVISIONS-10 successor), Thiên Cơ :1, Thiên Đồng :1, Cự Môn :1.
     'v3u-UDI6dHVfdmk6dGFpX2JhY2g6Mg': '19441fa07f56ab981e08db8d29d86e1a5d76c1b677fb2bab42d81d9e0b548510',
     'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6MQ': '487c4b3b13c6c22e4ad6200bb70696d3a424b46ee754c204fbba06f682a66b96',
@@ -49,12 +54,88 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhpZW5fY286dGFpX2JhY2g6Mg': 'bd339bc44dcfc85506776b2b797cb5bf9afa38fb66d9d9ebcc259a31219229ab',
     'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjI': '87e1e5eb10e2d83192b5b64a6ef950149ffe0a901deb4a1d919c315e784847ec',
     'v3u-UDI6dGhpZW5fZG9uZzp0YWlfYmFjaDoy': 'a698f0b3eabf82e376e205785a62e11b8bf19203ce91354024a8ba893ed1a69a',
-    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60'
+    'v3u-UDI6Y3VfbW9uOnRhaV9iYWNoOjM': '05ad1db22bbb5f7e9ee8799ec67d0b148aa2f20fe93391f2bd64438c91ff2c60',
+    'v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjI': 'a6a9315c88dbeb8d3b666b6227d275f03248cc708f606fe99234959c2ac64be4',
+    // Thiên Di batch 1: Tử Vi :1 (Thiên Phủ), Tử Vi :2 (Thiên Tướng), Thái Dương :1, Thiên Đồng :1.
+    'v3u-UDI6dHVfdmk6dGhpZW5fZGk6MQ': '294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a',
+    'v3u-UDI6dHVfdmk6dGhpZW5fZGk6Mg': '4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd',
+    'v3u-UDI6dGhhaV9kdW9uZzp0aGllbl9kaTox': '9ed1eecd59c6252080086f6be0b706d67a6322f51edc0cd4d9d89126a23d4daa',
+    'v3u-UDI6dGhpZW5fZG9uZzp0aGllbl9kaTox': 'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9',
+    // Nô Bộc batch 1: Tử Vi :1 (Thiên Tướng), Thiên Phủ :1 (solo), Thiên Phủ :2 (Tử Vi), Thiên Tướng :1 (Tử Vi).
+    'v3u-UDI6dHVfdmk6bm9fYm9jOjE': '776f40edc610827891e1335cc8ae4f5b51977c413090990480756df14e9f7a67',
+    'v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzox': '4e5914344a999f2bee88dd4288e4196aaf8b1c352c1525968b03498b7d9a53db',
+    'v3u-UDI6dGhpZW5fcGh1Om5vX2JvYzoy': '9a02aa1e1a9c03ec9afb61bd280e9a12c9721f4edc4b9c48aa3149c5f9eb98a2',
+    'v3u-UDI6dGhpZW5fdHVvbmc6bm9fYm9jOjE': '0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3',
+    // Phúc Đức batch 1 (palace family): Thiên Cơ :1, Thiên Đồng :1, Thiên Đồng :2, Thái Âm :1.
+    'v3u-UDI6dGhpZW5fY286cGh1Y19kdWM6MQ': 'b88b75f42574f874999d0536a04274e9589076c9cc58c3bb5e80e2fb548f09c5',
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzox': 'e3589366a7268e1f94dcffdab691ef130b1480c022e437a5e4fe7d5395587266',
+    'v3u-UDI6dGhpZW5fZG9uZzpwaHVjX2R1Yzoy': 'cfe6f5c2ef9cc51b9e4370d7256beffaca1a58301cb0fedf0a670f131a0f6623',
+    'v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzox': 'd1b1a6b6582efa9cd22f86422714e1803896026410401763b7553afc25ad1f62',
+    // Phu Thê batch 1 (palace family): Liêm Trinh :1, Thất Sát :1, Thiên Cơ :1, Thiên Lương :1.
+    'v3u-UDI6bGllbV90cmluaDpwaHVfdGhlOjE': '8a68aca129aa45798a57ec5f0d6392849d7beaa35bf64cdc015a7cf6cffee0a3',
+    'v3u-UDI6dGhhdF9zYXQ6cGh1X3RoZTox': '8ead6b48d59d780a014c5d6a4be78287ca9f9818678f3c3299f1be1d50a12100',
+    'v3u-UDI6dGhpZW5fY286cGh1X3RoZTox': 'c5b0fe3b2a71c464bf66e1b877c8b6c940b5d15b4a5c65cbae775e0ffd86d88b',
+    'v3u-UDI6dGhpZW5fbHVvbmc6cGh1X3RoZTox': '74de262e354e3ae4a288b39039d6953888575fd91a46a807c0a14bae0e6e4a9b',
+    // Phúc Đức batch 2 (palace family): Tử Vi :1, Cự Môn :1, Thiên Tướng :1, Phá Quân :1.
+    'v3u-UDI6dHVfdmk6cGh1Y19kdWM6MQ': '847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4',
+    'v3u-UDI6Y3VfbW9uOnBodWNfZHVjOjE': '70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1Y19kdWM6MQ': '0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd',
+    'v3u-UDI6cGhhX3F1YW46cGh1Y19kdWM6MQ': 'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7',
+    // Điền Trạch batch 1 (palace family): Liêm Trinh :1, :2.
+    'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjE': 'e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68',
+    'v3u-UDI6bGllbV90cmluaDpkaWVuX3RyYWNoOjI': 'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98',
+    // Tử Tức batch 1 then Phụ Mẫu batch 1 (OD-H5-SCOPE-01 section notice).
+    'v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ': '272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d',
+    'v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ': 'b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c',
+    'v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox': 'a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a',
+    'v3u-UDI6Y3VfbW9uOnR1X3R1Yzox': 'bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE': '1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9',
+    'v3u-UDI6dHVfdmk6cGh1X21hdTox': 'e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce',
+    'v3u-UDI6bGllbV90cmluaDpwaHVfbWF1OjE': '93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e',
+    'v3u-UDI6dGhpZW5fcGh1OnBodV9tYXU6MQ': '8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X21hdTox': '2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c',
+    // Điền Trạch batch 3 (palace family): Thiên Tướng :1.
+    'v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox': 'b07c011a3316c790668b045baaf26aa8b0eec536eed003c469f2ace886aeee62',
+    'v3u-UDI6dHVfdmk6aHV5bmhfZGU6MQ': '0f93f66fecf26f35a1db3e69045092100a3bf9cac7a4906a5cab8a083cf8fd39',
+    // Huynh Đệ batch 1 (palace family): Thiên Phủ :1 (solo opening). Tử Vi :1 is released as its REVISIONS-14 (V3-CORR-04) successor.
+    'v3u-UDI6dGhpZW5fcGh1Omh1eW5oX2RlOjE': 'deccd03e55e81ed67ff3e1f018535451630d3180fcacfdc94bd3f06929fec150',
+    // Thiên Di batch 2 (solo openings): Thiên Cơ :1, Cự Môn :1, Thiên Tướng :1, Thiên Lương :1.
+    'v3u-UDI6dGhpZW5fY286dGhpZW5fZGk6MQ': '4110461c304f2eab7f336ef1a5010f1748b7ffc0549f4ea36209c9f4bc069693',
+    'v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE': '111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGhpZW5fZGk6MQ': 'fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565',
+    'v3u-UDI6dGhpZW5fbHVvbmc6dGhpZW5fZGk6MQ': 'afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da',
+    // Quan Lộc batch 3 (palace family): Tử Vi :2, Phá Quân :4.
+    'v3u-UDI6dHVfdmk6cXVhbl9sb2M6Mg': '69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1',
+    'v3u-UDI6cGhhX3F1YW46cXVhbl9sb2M6NA': '1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743',
+    // Nô Bộc batch 2: Thất Sát :1 (solo opening).
+    'v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE': 'bfe98744736bd32014f92c94cf0ff1188029a916affa398b6e82ccf52865d104',
+    // Tật Ách batch 1 (palace family): Tử Vi, Thiên Tướng, Thất Sát, Phá Quân :1 (Thiên Phủ :1 released as its REVISIONS-14 successor).
+    'v3u-UDI6dHVfdmk6dGF0X2FjaDox': '1ebf5602c10670962a6a2c88b32952188bdc6fcd420f4f28104a540629a5e519',
+    'v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6MQ': 'b6e503e09edde6b8bad108d75d79f4332185639719f64bff0c04ddd532c35fa2',
+    'v3u-UDI6dGhpZW5fdHVvbmc6dGF0X2FjaDox': '94da3b2f08882c0dfe6dba8764f790534c8490a37cd72bcbed41e73f22fe59f7',
+    'v3u-UDI6dGhhdF9zYXQ6dGF0X2FjaDox': '0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e',
+    'v3u-UDI6cGhhX3F1YW46dGF0X2FjaDox': 'f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe',
+    // Phu Thê batch 2 (palace family): Tử Vi :1, Cự Môn :1, Thiên Tướng :1 (solo openings).
+    'v3u-UDI6dHVfdmk6cGh1X3RoZTox': '6b92511d12200fe8502d651d2a4fc3976433402ccb8d9c61488b708c3d23e317',
+    'v3u-UDI6Y3VfbW9uOnBodV90aGU6MQ': '31989b2d486bc9f4e685bfa042f375baebf55ffa50f85726e889968fe4447a66',
+    'v3u-UDI6dGhpZW5fdHVvbmc6cGh1X3RoZTox': '189c6babd091c2af661cc415290be1a47752463c96e1c5cbcefe7c03c638366a',
+    // Phụ Mẫu batch 2 solo openings (OD-H5-SCOPE-01 section notice).
+    'v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE': 'a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8',
+    'v3u-UDI6dGhhdF9zYXQ6cGh1X21hdTox': 'e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2',
+    'v3u-UDI6cGhhX3F1YW46cGh1X21hdTox': 'cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f',
+    'v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox': '48056e4125315f526d24eec377149d06536d8cd02b6206057038798aa18fa90e',
+    // Điền Trạch batch 4 (solo openings): Thiên Cơ :1, Thiên Phủ :1 (Tử Vi :1 and Thiên Lương :1 released as REVISIONS-14 successors).
+    'v3u-UDI6dGhpZW5fY286ZGllbl90cmFjaDox': 'f30b62de1bf329a2cab94f76ac27e7e877443bb97e7d6917a851d91329234d34',
+    'v3u-UDI6dGhpZW5fcGh1OmRpZW5fdHJhY2g6MQ': 'b0fcd0e5591ff142b8a1985df08a14ee995c51a5ddc72d208f56af22a479494c',
+    'v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDox': '6c6b0752c3066edd9e63fe73ec6299d177dba86d175c5225312cf893e534754f',
+    // Huynh Đệ batch 2 (palace family): Thất Sát :1 (J2:566 branch clause, Tý/Ngọ/Dần/Thân).
+    'v3u-UDI6dGhhdF9zYXQ6aHV5bmhfZGU6MQ': 'e6ba5eaea7f9dcf44fadd134e9f5a833f4cd39563c9eab61dec7a1b58eca8c75',
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
-// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry
-// (Thien Co 03a, MDC-D8/1#D8-REG). The real runtime serves V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
-export const V3_COMMITTED_UNSERVED = Object.freeze(['v3u-TTM6bWVuaDp0aGllbl9jbzowM2E']);
+// Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
+// Empty since the base moved to the #430 merge (D-8a and D-8 S1/S2): Thien Co 03a (MDC-D8/1#D8-REG) is served. The real runtime serves
+// V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
+export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;
 // Vu Khuc / Thien Di (the M2 pilot record) keeps its own pinned digest.
 export const V3_COMMITTED_RELEASED_DIGEST = V3_COMMITTED_RELEASED_DIGESTS['v3u-UDI6dnVfa2h1Yzp0aGllbl9kaToy'];

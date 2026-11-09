@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-editorial-candidate-preparation/1",
+  "status": "PROPOSAL_ONLY_USE_CANONICAL_BUNDLE",
+  "policy": "b3-release-policy/3",
+  "publication": "WITHHELD",
+  "releaseDecisionsWritten": 0,
+  "baselineCoverage": {
+    "releasedCells": 79,
+    "totalCells": 168,
+    "registeredRecords": 127,
+    "releasedRecords": 106,
+    "byState": null,
+    "ledgerSnapshot": {
+      "path": "docs/knowledge/research/v3-p2-cell-coverage-ledger-v7/summary.generated.json",
+      "matchesCurrentRelease": false
+    }
+  },
+  "sourcePacketSha256": "2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf",
+  "relationsSha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+  "candidates": [
+    {
+      "unitId": "P2:thien_dong:phu_the:1",
+      "token": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+      "contentDigest": "145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82",
+      "sourceRevision": "800f8c071f14e95c5fd6f88da3ce63e1f547902ac355faa8213862612f98ba1c",
+      "editorialVersion": "cd5b9a21b3b53a39cb2be6d2f028b51beb437c71b80196326d32cc3f831cecf9",
+      "registered": true,
+      "runtimePeerIds": [],
+      "cellDisputeIds": []
+    }
+  ]
+}

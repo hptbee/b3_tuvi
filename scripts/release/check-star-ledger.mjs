@@ -170,7 +170,7 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
     for (const starId of baseEntries.keys()) if (!headEntries.has(starId)) problems.push(`${ledgerPath}: entry ${starId} removed`);
     const empty = { humans: new Map(), profiles: new Map() };
     // baseRegistries defaults to empty: without a trusted base no appended decision or status change is accepted.
-    const { libraryId, records = new Map(), registries = empty, baseRegistries = empty, reports = {}, now = Date.now(), stats = { appended: 0, statusChanges: 0 }, superseded = new Map() } = context;
+    const { libraryId, records = new Map(), registries = empty, baseRegistries = empty, reports = {}, now = Date.now(), stats = { appended: 0, statusChanges: 0 }, superseded = new Map(), postReleaseApproved = new Map() } = context;
     const allProfiles = new Map([...baseRegistries.profiles, ...registries.profiles]);
     for (const [starId, entry] of headEntries) {
         const before = baseEntries.get(starId);
@@ -192,8 +192,12 @@ export function compareAiLedgers(baseText, headText, ledgerPath, context = {}) {
             }
             // A rejection may be bound to a superseded digest of the record's verified revision chain: a revision must name
             // the committed rejection of its base digest, so both can land in one change. An approval binds only the
-            // effective digest.
-            const chained = d?.decision !== 'approved' && superseded.get(starId)?.has(d?.reviewedDigest) === true;
+            // effective digest, except the recorded approval of a verified post-release-correction base (a QA finding
+            // confirmed a defect in exactly that approved digest): it stays history for that digest and is still fully
+            // validated against it (report, sha256, provenance); it never transfers to the corrected digest.
+            const chained = d?.decision === 'approved'
+                ? postReleaseApproved.get(starId)?.has(d?.reviewedDigest) === true
+                : superseded.get(starId)?.has(d?.reviewedDigest) === true;
             const ctx = { libraryId, starId, contentDigest: chained ? d.reviewedDigest : records.get(starId) ?? null, profiles: registries.profiles, reports, now };
             const problem = decisionProblem(d, { ...ctx, requireApproval: false }) ?? (d?.decision === 'approved' ? decisionProblem(d, ctx) : null)
                 ?? (i > 0 && !(Date.parse(d.reviewedAt) > Date.parse(after[i - 1]?.reviewedAt)) ? AI_REASONS.AI_DECISION_ORDER_INVALID : null);
@@ -392,13 +396,16 @@ export function checkStarLedger({
     // never a library-wide union (the shared V3 function derives it).
     const v3Superseded = v3.revisionProblem ? new Map() : v3.supersededByRecord;
     supersededByLedger.set('v3AiLedger', v3Superseded);
+    // Verified bases of post-release corrections (recorded QA finding for exactly that record and digest): only these
+    // may carry an approval bound to a digest that is no longer effective (the shared V3 function derives them).
+    const postReleaseByLedger = new Map([['v3AiLedger', v3.revisionProblem ? new Map() : v3.postReleaseBases ?? new Map()]]);
     const registries = headRegistries(head, now);
     const baseRegistries = headRegistries({ reviewers: atBase(REVIEWERS_PATH), aiReviewers: atBase(AI_REVIEWERS_PATH) }, now);
     const stats = { appended: 0, statusChanges: 0 };
     const aiProblems = AI_LIBRARIES.flatMap((lib) => {
         const evaluation = lib.evaluator.evaluate({ packet: head[lib.packetKey], aiLedger: head[lib.ledgerKey], aiReviewers: head.aiReviewers, reviewers: head.reviewers, reports, now });
         const records = new Map(evaluation.records.map((r) => [r.starId, r.contentDigest]));
-        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats, superseded: supersededByLedger.get(lib.ledgerKey) });
+        return compareAiLedgers(atBase(lib.ledgerPath), head[lib.ledgerKey], lib.ledgerPath, { libraryId: lib.evaluator.libraryId, records, registries, baseRegistries, reports, now, stats, superseded: supersededByLedger.get(lib.ledgerKey), postReleaseApproved: postReleaseByLedger.get(lib.ledgerKey) });
     });
     const added = addedProfileIds(atBase(AI_REVIEWERS_PATH), head.aiReviewers);
     // A profile added in this change must pass its registration rules (owner record by an authorized owner, or a

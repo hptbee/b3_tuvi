@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "a6b1b157bcf6ee4c8144ec2d453e248f8e94bc6036a2e9dfdd77cdff80554025",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T07:30:33Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The paragraph paraphrases 太陽忙中發福 (J2-792) accurately as being blessed amid busyness; the exclusion tail quoted in exclusionVi matches J2-793 (加羊陀火鈴空劫忌耗，終身不美之論). Quotation is short; no lengthy reproduction."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo-host condition (host_stars exact thai_duong) and the listed branches Tý, Thìn, Tỵ, Ngọ, Tuất, Hợi correctly exclude the Thái Âm, Cự Môn and Thiên Lương pairings named in J2-792; no age or brightness condition is invented."
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the supporting-star adverse clauses (J2-806..J2-814) fall under this case but does not state the brightness qualifier encoded for Văn Xương, Kình Dương and Đà La (grade H); since Kình Dương and Đà La are already excluded unconditionally, the effect is conservative."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of the opening clause is kept at source strength; the adverse 終身不美 tail is preserved and blocks display rather than being dropped."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi retains the Chinese characters 破軍 inline in Vietnamese user-facing prose; the Vietnamese name alone would read more naturally."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public sourceExplanationVi states that the hao/kỵ readings are AI-proposed, not adopted by the owner, and that until adoption the reading is not displayed. This text is part of the served content, so it is either false at the moment of display (the bundle lists adoption records under servedUnder: MDC-D3/1#L-10, MDC-P2SETS/1#P2-HAO) or contradicts the act of publishing it. The gap/dispute status shown to users must match the actual governance state, and internal gating language should not be in public prose."
+        },
+        {
+          "severity": "LOW",
+          "text": "The EX-1 convention (attaching the end-of-entry tail 加羊陀火鈴空劫忌耗 to the opening clause rather than only the 女人 clause) has a recorded PAIR_LEVEL alternative, but exclusionVi presents the attachment as settled (Vì vậy); the scope dispute is not disclosed neutrally. Conservative in effect."
+        },
+        {
+          "severity": "INFO",
+          "text": "Alternative readings of 耗 (Đại Hao only) and 忌 (Đà La minority) and the Canh-stem Tứ Hóa school difference are disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a classical statement, not a guarantee or certain prediction; no medical, mortality or scientific claim."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phúc Đức section is correct; sourceAuthentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected: the reading, conditions and polarity are faithful to J2-792/793, but the public sourceExplanationVi tells users the reading is not displayed until owner adoption of AI-proposed hao/kỵ conventions, which contradicts publication and the recorded adoption references (MEDIUM, disputes_and_gaps). Remove or correct that governance sentence; optionally disclose the EX-1 tail-scope alternative.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

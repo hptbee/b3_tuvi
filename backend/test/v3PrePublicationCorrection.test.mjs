@@ -27,7 +27,7 @@ const never=()=>{throw Error('rejection verifier must not be consulted');};
 const apply=(revs,verifyCorrection=()=>true)=>applyV3Revisions(base,revs.map(r=>fileOf([r])),{},never,verifyCorrection);
 
 test('the recorded correction binds the Vũ Khúc record and the exact base digest of the committed packet',()=>{
- assert.deepEqual(Object.keys(RECORDED_V3_CORRECTIONS),['V3-CORR-01']);
+ assert.deepEqual(Object.keys(RECORDED_V3_CORRECTIONS),['V3-CORR-01','V3-CORR-02','V3-CORR-03','V3-CORR-04']);
  assert.equal(C.starId,VU);assert.equal(C.baseDigest,vu.contentDigest);
  assert.equal(C.baseDigest,'8eb8605e1f5c60d61f2319ef2d59843fd557dd63281a641c34c82fde27e9f538');
  assert.ok(Object.isFrozen(RECORDED_V3_CORRECTIONS)&&Object.isFrozen(C));

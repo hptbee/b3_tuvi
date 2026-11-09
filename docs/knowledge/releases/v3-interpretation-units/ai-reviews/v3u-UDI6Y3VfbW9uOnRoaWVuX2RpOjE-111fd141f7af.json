@@ -1,0 +1,62 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Y3VfbW9uOnRoaWVuX2RpOjE",
+  "reviewedDigest": "111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T05:21:51Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Paragraph renders J2:697 opening clause 巨門出外勞心不安，與人不足多是非 faithfully, both limbs kept; only the short clause is quoted, no lengthy copying. Malefic tail 加羊陀火鈴空劫愈甚 and J2:706 Lộc Tồn line are correctly paraphrased in exclusionVi.", "severity": "INFO"}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Solo branches (Tý, Thìn, Tỵ, Ngọ, Tuất, Hợi) match standard placement: Cự Môn pairs with Thái Dương (Dần/Thân), Thiên Cơ (Mão/Dậu), Thiên Đồng (Sửu/Mùi). Pair cases encoded UNRESOLVED and disclosed as withheld; malefic and Lộc Tồn arms withhold rather than serve a milder reading. Encoding matches conditionVi/exclusionVi.", "severity": "INFO"},
+        {"text": "Exclusion scope is limited to malefics in Thiên Di itself; malefics in tam phương tứ chính of Thiên Di for the 加 tail are not considered. Acceptable because 加 is commonly read as same-palace, but the zone reading is a project convention rather than source-stated.", "severity": "LOW"}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Unfavourable polarity kept at source strength; intensification with malefics is disclosed and never replaced by a milder reading. Caution does not soften the reading.", "severity": "INFO"}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Minor inconsistency in glossing 與人不足: paragraph says 'có điều không vừa ý', detailVi says 'có điều không trọn'. Both are defensible readings of 不足; not misleading.", "severity": "LOW"}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Gaps acknowledged: unencoded intensified degree, unadopted brightness convention for Kình Dương/Đà La lines (J2:707/708), undetermined 會 zone for Lộc Tồn line, absent pair-specific clauses. No school disagreement is hidden.", "severity": "INFO"}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "No scientific or certain personal prediction; cautionVi explicitly frames it as a classical reading, not travel advice or a certain forecast.", "severity": "INFO"}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Thiên Di, Cự Môn entry; source-unverified disclosure present; sourceAuthentication and rights remain UNRESOLVED and are not claimed.", "severity": "INFO"}
+      ]
+    }
+  },
+  "summary": "Approved. The record faithfully renders the solo opening of the Cự Môn entry in Thiên Di (J2:697) with unfavourable polarity intact, correct solo-branch conditions, and fail-closed withholding for co-host pairs, same-palace malefics (intensified degree not encoded) and Lộc Tồn (會 zone unresolved), all disclosed in Vietnamese. Two low-severity notes: slight gloss inconsistency for 與人不足 between paragraph and detail, and the same-palace scope of the 加 malefic tail is a convention. No HIGH or MEDIUM issues.",
+  "provenanceEvidence": "Fresh Claude Code subagent (general-purpose, claude-opus-5-5) spawned by the authoring session; read only bundle.json and policy.md in its scratchpad directory",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

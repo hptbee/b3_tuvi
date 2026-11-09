@@ -1,0 +1,1484 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:tu_vi:tat_ach:1#positive",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "an_quang",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tật Ách, with none of the six malefics or the supporting stars there and none of its exclusion stars opposite: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#excluded_malefic",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 10,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and one of the stars of its own tail is in Tật Ách: EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 9,
+        "day": 25,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "tuong_quan",
+          "thai_tue",
+          "thien_su"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#supporting_arm",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1963,
+        "month": 8,
+        "day": 25,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "loc_ton",
+          "bac_si",
+          "phuc_duc",
+          "dao_hoa",
+          "hong_loan",
+          "an_quang",
+          "thien_duc",
+          "dau_quan",
+          "thien_su"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "thieu_am",
+          "thien_hy",
+          "thien_quan",
+          "phi_liem",
+          "hoa_tinh",
+          "hoa_ky"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with Lộc Tồn in Tật Ách (J2:682 少年多災, not reconciled) and no own-tail star: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#support_agrees",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "support_agrees",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 10,
+        "hour": 8,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thanh_long",
+          "van_xuong",
+          "phong_cao",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "benh_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone with Văn Xương, Văn Khúc, Tả Phù or Hữu Bật (災少 / 平和 / 逢災有救, agreeing) and no malefic or Lộc Tồn: no arm fires, APPLIES."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#unnamed_malefic",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "unnamed_malefic",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 1,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_quy",
+          "tam_thai",
+          "thien_tru",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "hoa_tinh",
+          "thien_su"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "van_tinh",
+          "thien_tai",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a malefic its own tail does not name (Đà La J2:683, Hỏa Tinh) in Tật Ách: the CO-1 arm is not reconciled: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#wrong_host",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#listed_cohost",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than",
+          "thien_su"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "phong_cao",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tật Ách with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#open_cohost_tham_lang",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "open_cohost_tham_lang",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 13,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "tu_vi",
+          "tham_lang",
+          "phi_liem",
+          "tang_mon",
+          "thien_su",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "thien_quy",
+          "thien_tai",
+          "thien_tho",
+          "thien_quan",
+          "bach_ho",
+          "hoa_tinh",
+          "thien_hinh"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tật Ách with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:tu_vi:tat_ach:1#open_cohost_that_sat",
+      "unitId": "P2:tu_vi:tat_ach:1",
+      "role": "open_cohost_that_sat",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "an_quang",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tật Ách with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#positive",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 22,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_phu",
+          "tam_thai",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_su",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tật Ách, with none of the six malefics or the supporting stars there and none of its exclusion stars opposite: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#excluded_malefic",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_phu",
+          "luc_si",
+          "thien_ma",
+          "phong_cao",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "tu_vi",
+          "that_sat",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "duong_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and one of the stars of its own tail is in Tật Ách: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_phu",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "an_quang",
+          "thien_su"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "hoa_quyen",
+          "kinh_duong",
+          "thien_hinh"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; an exclusion star sits only in the opposite palace. The host gate (B3-ADJ-v1-016) does not fire, but its HOST_PLUS_OPPOSITE alternative is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#supporting_arm",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1961,
+        "month": 3,
+        "day": 4,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_phu",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "tam_thai",
+          "thien_quan",
+          "bach_ho",
+          "thien_hinh",
+          "thien_su"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "thien_tai",
+          "thien_tho",
+          "phi_liem",
+          "tang_mon",
+          "hoa_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with Lộc Tồn in Tật Ách (J2:682 少年多災, not reconciled) and no own-tail star: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#support_agrees",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "support_agrees",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "dai_hao",
+          "thien_su"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "vu_khuc",
+          "that_sat",
+          "van_khuc",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone with Văn Xương, Văn Khúc, Tả Phù or Hữu Bật (災少 / 平和 / 逢災有救, agreeing) and no malefic or Lộc Tồn: no arm fires, APPLIES."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#wrong_host",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#listed_cohost",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "co_than",
+          "thien_su"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "phong_cao",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tật Ách with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:thien_phu:tat_ach:1#open_cohost_vu_khuc",
+      "unitId": "P2:thien_phu:tat_ach:1",
+      "role": "open_cohost_vu_khuc",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 7,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thien_phu",
+          "vu_khuc",
+          "tuong_quan",
+          "hoa_quyen",
+          "thai_tue",
+          "thien_hinh",
+          "thien_su"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "that_sat",
+          "thai_phu",
+          "thien_quy",
+          "tam_thai",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tật Ách with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#positive",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "dieu_khach",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_khuc",
+          "long_tri",
+          "dai_hao",
+          "hoa_ky"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tật Ách, with none of the six malefics or the supporting stars there: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#malefic_open",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "linh_tinh",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_khuc",
+          "long_tri",
+          "tieu_hao",
+          "hoa_ky"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with one of the six malefics in Tật Ách: the opening has no exclusion-type tail and the CO-1 malefic lines are live, so the unit is UNRESOLVED and withheld."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#supporting_arm",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "dai_hao",
+          "thien_su"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "van_khuc",
+          "an_quang",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "dieu_khach",
+          "pha_toai",
+          "hoa_ky"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star in Tật Ách and no malefic: the CO-1 lines J2:678-682 are live and not reconciled: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong",
+          "tau_thu",
+          "thai_phu",
+          "tang_mon",
+          "thien_su"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "thien_giai",
+          "an_quang",
+          "thien_quy",
+          "hoa_cai",
+          "thien_tho",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone; a malefic sits only in the opposite palace. The unit has no own malefic exclusion to extend, so it APPLIES."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#wrong_host",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:tat_ach:1#listed_cohost",
+      "unitId": "P2:thien_tuong:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "van_khuc",
+          "dia_giai",
+          "bat_toa",
+          "thien_su",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "an_quang",
+          "phi_liem",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tật Ách with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#positive",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tật Ách, with none of the six malefics or the supporting stars there: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#malefic_open",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "that_sat",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "hoa_cai",
+          "benh_phu",
+          "dia_kiep",
+          "thien_su",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "thien_phu",
+          "liem_trinh",
+          "thanh_long",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with one of the six malefics in Tật Ách: the opening has no exclusion-type tail and the CO-1 malefic lines are live, so the unit is UNRESOLVED and withheld."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#supporting_arm",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "that_sat",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "van_khuc",
+          "dia_giai",
+          "bat_toa",
+          "thien_su",
+          "luu_ha",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_phu",
+          "vu_khuc",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "an_quang",
+          "hoa_loc",
+          "phi_liem",
+          "linh_tinh",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star in Tật Ách and no malefic: the CO-1 lines J2:678-682 are live and not reconciled: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 10,
+        "day": 13,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 3,
+        "stars": [
+          "that_sat",
+          "thien_ma",
+          "dia_giai",
+          "thien_tru",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "thien_su"
+        ],
+        "oppositeBranchId": 9,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "loc_ton",
+          "bac_si",
+          "van_xuong",
+          "thien_y",
+          "thai_phu",
+          "bach_ho",
+          "linh_tinh",
+          "thien_dieu",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone; a malefic sits only in the opposite palace. The unit has no own malefic exclusion to extend, so it APPLIES."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#wrong_host",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_luong",
+          "thien_giai",
+          "thai_phu",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thien_co",
+          "tau_thu",
+          "thien_tho",
+          "tang_mon",
+          "dau_quan"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#listed_cohost",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "vu_khuc",
+          "that_sat",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "hoa_loc",
+          "dai_hao",
+          "dieu_khach",
+          "linh_tinh",
+          "thien_su",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thien_phu",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_khuc",
+          "long_tri",
+          "tieu_hao",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tật Ách with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "P2:that_sat:tat_ach:1#open_cohost_tu_vi",
+      "unitId": "P2:that_sat:tat_ach:1",
+      "role": "open_cohost_tu_vi",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "an_quang",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu",
+          "thien_su"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_phu",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Tật Ách with a main star for which its entry lists no variant: the reach of the opening is open (SCOPE-1), UNRESOLVED."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#positive",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "pha_quan",
+          "thien_hy",
+          "thien_quy",
+          "thien_tho",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dau_quan",
+          "thien_su",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "hong_loan",
+          "thai_phu",
+          "an_quang",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone among main stars in Tật Ách, with none of the six malefics or the supporting stars there: APPLIES, convention-free."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#malefic_open",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "malefic_open",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 28,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "pha_quan",
+          "loc_ton",
+          "bac_si",
+          "van_xuong",
+          "dia_giai",
+          "thai_phu",
+          "an_quang",
+          "bat_toa",
+          "bach_ho",
+          "linh_tinh",
+          "thien_su",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "vu_khuc",
+          "thien_tuong",
+          "thien_ma",
+          "thien_y",
+          "thien_tru",
+          "hoa_quyen",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "thien_dieu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with one of the six malefics in Tật Ách: the opening has no exclusion-type tail and the CO-1 malefic lines are live, so the unit is UNRESOLVED and withheld."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#supporting_arm",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "supporting_arm",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "pha_quan",
+          "thieu_duong",
+          "van_khuc",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_su",
+          "thien_khong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "thien_tuong",
+          "liem_trinh",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "linh_tinh",
+          "luu_ha"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star in Tật Ách and no malefic: the CO-1 lines J2:678-682 are live and not reconciled: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#opposite_only_malefic",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 28,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "pha_quan",
+          "thanh_long",
+          "phuong_cac",
+          "dia_giai",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "thien_su",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_tuong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_y",
+          "phong_cao",
+          "hoa_cai",
+          "benh_phu",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_la"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone; a malefic sits only in the opposite palace. The unit has no own malefic exclusion to extend, so it APPLIES."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#wrong_host",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "that_sat",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "thien_su",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tu_vi",
+          "thien_phu",
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "phong_cao",
+          "thien_phuc",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Tật Ách: the unit does not apply."
+    },
+    {
+      "id": "P2:pha_quan:tat_ach:1#listed_cohost",
+      "unitId": "P2:pha_quan:tat_ach:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "vu_khuc",
+          "pha_quan",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "phong_cao",
+          "duong_phu",
+          "hoa_loc",
+          "thai_tue",
+          "thien_su"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_tuong",
+          "luc_si",
+          "thien_ma",
+          "an_quang",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Tật Ách with a main star for which its entry lists a pair clause: that clause governs (SCOPE-1 REPLACE), so the opening does not apply."
+    },
+    {
+      "id": "tat_ach#vcd",
+      "unitId": null,
+      "role": "vcd",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_giai",
+          "thai_phu",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "thien_su"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "thai_am",
+          "thai_duong",
+          "tau_thu",
+          "an_quang",
+          "thien_quy",
+          "thien_tho",
+          "tang_mon",
+          "dau_quan"
+        ]
+      },
+      "expected": null,
+      "why": "Tật Ách holds no main star (vô chính diệu): no unit of this packet can apply."
+    }
+  ]
+}

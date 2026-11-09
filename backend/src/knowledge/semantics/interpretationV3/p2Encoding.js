@@ -8,6 +8,7 @@ import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
+import { P2_REACHABLE_DECISION_KEYS } from '../domainContracts/contracts.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
 // private Wave1 filesystem loader or research packets, even without calling it.
@@ -25,6 +26,11 @@ export function wave2RelationDigest(){return wave2Pins.relationSuccessors.relati
 const taiBachPins = JSON.parse(readFileSync(new URL('./tai-bach-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(taiBachPins);
 export function taiBachFamily(unitId){return taiBachPins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
+// P2 palace families (non-Menh palaces other than Tài Bạch / Quan Lộc: Phúc Đức, Điền Trạch, ...): an additive, separately pinned
+// registration (palace-registry-pins.v1.json, wave 5). Each family names its one palace; no existing unit digest changes.
+const palacePins = JSON.parse(readFileSync(new URL('./palace-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(palacePins);
+export function palaceFamily(unitId){return palacePins.families.find(f=>Object.hasOwn(f.units,unitId))??null;}
 // Quan Lộc (non-Menh) source families: an additive, separately pinned registration (quan-loc-registry-pins.v1.json). It never
 // widens the Menh-only wave1/wave2 anchors above and changes no Ref001/Menh unit digest. The Ref001 P1 relation registry is used as is.
 const quanLocPins = JSON.parse(readFileSync(new URL('./quan-loc-registry-pins.v1.json', import.meta.url), 'utf8'));
@@ -61,7 +67,7 @@ function checkedContext(input) {
     // A Quan Lộc r2 successor carries a batch-1 id under its own pinned digest (quan-loc-r2-registry-pins.v1.json): matched by id AND digest,
     // so the batch-1 bytes still resolve to the batch-1 registration.
     const familyR2=raw&&!family?quanLocR2Family(raw.unitId,reviewedDigest(raw)):null;
-    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, registration=family??family3??family4??{...pins,packetRef};
+    const family3=raw&&!family?(familyR2??quanLocFamily(raw.unitId)):null, family4=raw&&!family?taiBachFamily(raw.unitId):null, family5=raw&&!family&&!family3&&!family4?palaceFamily(raw.unitId):null, registration=family??family3??family4??family5??{...pins,packetRef};
     if (!raw || reviewedDigest(raw) !== registration.units[raw.unitId] || reviewedDigest(source) !== registration.source
         || reviewedDigest(c.p1Conventions) !== registration.p1Conventions || reviewedDigest(c.p2Conventions) !== registration.p2Conventions) fail('P2_REGISTRY_MISMATCH');
     const text = typeof c.sourceText === 'string' ? c.sourceText.replace(/\r\n/g, '\n') : null;
@@ -71,9 +77,23 @@ function checkedContext(input) {
     if(family1 && (raw.palace!=='menh' || !['pha_quan','vu_khuc','cu_mon','thien_tuong'].includes(raw.starId)))fail('WAVE1_INVALID_ANCHOR');
     if(family2 && (raw.palace!=='menh' || !family2.stars.includes(raw.starId)))fail('WAVE2_INVALID_ANCHOR');
     if(family3 && (raw.palace!=='quan_loc' || !family3.stars.includes(raw.starId)))fail('QUAN_LOC_INVALID_ANCHOR');
-    if(family4 && (raw.palace!=='tai_bach' || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
-    // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach).
-    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:0,quanLocR2:!!familyR2};
+    if(family4 && (raw.palace!==(family4.palace??'tai_bach') || !family4.stars.includes(raw.starId)))fail('TAI_BACH_INVALID_ANCHOR');
+    if(family5 && (raw.palace!==family5.palace || !family5.stars.includes(raw.starId)))fail('PALACE_INVALID_ANCHOR');
+    // `wave1` marks the shared M3 packet layout; `wave` distinguishes the registration family (3 = Quan Loc, 4 = Tai Bach, 5 = palace families).
+    return {...c,registration,wave1:!!family,wave:family1?1:family2?2:family3?3:family4?4:family5?5:0,quanLocR2:!!familyR2};
+}
+/**
+ * Decision keys a palace-family (wave 5) source unit waits on. READY with no blockers -> []. READY_PENDING_DECISION -> its blockers, which
+ * must be a non-empty, duplicate-free list of P2_REACHABLE_DECISION_KEYS (sorted copy). Any other wave-5 unit with blockers, or a pending unit
+ * with an unknown key, is not executable (fail closed). The keys never activate anything: domainContractBatch.js lifts the pending
+ * downgrade only when every key is active in an authority capability resolved from the trusted base.
+ */
+export function palacePendingDecisions(raw){
+    const b=raw?.blockers;
+    if(!Array.isArray(b))fail('PALACE_BLOCKERS_INVALID');
+    if(raw.encodeStatus!=='READY_PENDING_DECISION'){if(b.length)fail('PALACE_BLOCKERS_NOT_EXECUTABLE');return [];}
+    if(!b.length||new Set(b).size!==b.length||b.some(k=>typeof k!=='string'||!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('PALACE_DECISION_BLOCKER_INVALID');
+    return [...b].sort();
 }
 export function validateP2SourceRecord(input){
     try{const c=checkedContext(input);return freeze({valid:true,raw:c.raw,wave1:c.wave1,errors:[]});}
@@ -133,17 +153,18 @@ function compile(c) {
     }
     inspect(r.condition, 'condition'); inspect(r.exclusion, 'exclusion');
     r.alternatives.forEach((alternative, i) => { if (Object.hasOwn(alternative, 'condition')) inspect(alternative.condition, 'condition', '$', i); if (Object.hasOwn(alternative, 'exclusion')) inspect(alternative.exclusion, 'exclusion', '$', i); });
+    const pendingDecisions = c.wave===5 ? palacePendingDecisions(r) : [];
     const unit = { schemaVersion: 'b3.interpretation-v3/3', unitId: r.unitId, scope: 'STAR_PLACEMENT', executionStatus: 'STAGED_NOT_EXECUTABLE', calculationLayer: 'NATAL',
         anchors: { stars: [{ starId: r.starId, role: 'host' }], palace: { functionPalaceId: r.palace } },
         binding: { school: null, schoolBindingStatus: 'UNSPECIFIED_IN_PACKET', sources: [{ sourceId: source.sourceId, editionId: source.editionId, locator, role: 'primary', witnessFamily: source.sourceId }], witnessIndependence: 'UNKNOWN' },
         statement: { clause: r.clause, gloss: c.wave1?(r.glossVi??r.gloss):r.gloss, valence: r.valence, domains: r.domains, kinRole: r.kinRole ?? null,
             sourceStrength: { wording: null, gloss: null }, timing: r.timing === 'NATAL' ? 'UNSPECIFIED' : r.timing,
-            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
+            nature: 'TRADITIONAL_SYMBOLIC', editorialRefs: [c.wave1||c.wave===3||c.wave===4||c.wave===5?registration.packetRef.split('/').at(-2):'v3-p2-ref001-star-specs'], notes: r.notes }, condition, exclusion,
         status: { sourceFidelity: 'NOT_REVIEWED', editorialRelease: { state: 'WITHHELD' }, traditionalValidation: 'NONE', sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED' },
         provenance: { packetRef:registration.packetRef, unitDigest: registration.units[r.unitId], packetDigest: registration.packet, sourceArchiveId: `archive:${r.unitId}`,
             encodeStatus: r.encodeStatus, blockers: r.blockers, unresolvedFields: ['binding.school', 'statement.sourceStrength', 'alternativePlan'],
             alternativePlanStatus: 'NOT_IMPLEMENTED', dependencyDigest: reviewedDigest(dependencies) } };
-    return { unit, dependencies };
+    return { unit, dependencies, ...(pendingDecisions.length ? { pendingDecisions } : {}) };
 }
 export function validateP2EncodedUnit(input, context) {
     try {
@@ -158,7 +179,7 @@ export function compileP2Placement(context) {
         const c = checkedContext(context), output = compile(c);
         if (!schema(output.unit)) fail(`SCHEMA_VIOLATION:${JSON.stringify(schema.errors)}`);
         return freeze({ valid: true, errors: [], ...output, sourceArchive: c.raw,
-            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}) });
+            ...(c.wave1?{wave1:true,interpretationAllowed:c.registration.positiveUnitIds.includes(c.raw.unitId)}:{}),...(c.wave===2?{wave:2}:{}),...(c.wave===3?{wave:3}:{}),...(c.wave===4?{wave:4}:{}),...(c.wave===5?{wave:5}:{}) });
     } catch (e) { return freeze({ valid: false, errors: [{ path: '/', code: e.message }], unit: null, dependencies: [], sourceArchive: null }); }
 }
 export function loadP2EncodingInputs(root) {

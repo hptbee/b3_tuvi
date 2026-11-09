@@ -278,8 +278,11 @@ try {
             // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
             "import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
             "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';"
-        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the pinned Quan Loc and Tai Bach cohort loaders');
+            "import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
+            // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
+            // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
+            "import {loadP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';"
+        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the pinned Quan Loc, Tai Bach and palace-family cohort loaders');
         // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
         const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';
         assert.deepEqual(semanticsLines(V3_INPUTS), [

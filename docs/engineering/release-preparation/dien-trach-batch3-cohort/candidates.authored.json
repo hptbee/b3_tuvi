@@ -1,0 +1,384 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/1",
+ "cohortId": "dien-trach-batch3-cohort",
+ "about": "Private draft editorial preparation for one READY Điền Trạch Thiên Tướng + Tử Vi pair unit (J2:777); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json",
+  "sha256": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030"
+ },
+ "sources": [
+  {
+   "id": "J2-766",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 766,
+   "endLine": 766,
+   "sha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "紫微茂盛自置旺相，加羊陀火鈴空劫，有置有去，破軍同退祖，天相同有見成家業，得左右昌曲。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-777",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 777,
+   "endLine": 777,
+   "sha256": "78556d2a754f1853d4aa38b184ef2f65073a7ecb3e7a6c23834ec0ff5876acb7",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相廟旺有分，紫微同自置，武曲同無分，廉貞加羊陀火鈴空劫飄零祖業。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-780",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 780,
+   "endLine": 780,
+   "sha256": "7c91da373c43368c091f5237eb66e994f7f99293e9af00e948742ff612385892",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-781",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 781,
+   "endLine": 781,
+   "sha256": "a24612606d4fbb19b28749ace96eb197cac82187d97a8d31a5c725272fc264c5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文曲旺地有分，守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-782",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 782,
+   "endLine": 782,
+   "sha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-783",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 783,
+   "endLine": 783,
+   "sha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-784",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 784,
+   "endLine": 784,
+   "sha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "擎羊入廟先破後成陷地加空劫退祖業。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-785",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 785,
+   "endLine": 785,
+   "sha256": "e1c49993be2b533778ebb5a4c2d06cb15a4246f0d9c437fff584b2b751f57966",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-786",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 786,
+   "endLine": 786,
+   "sha256": "3d1923adf69562cabf23f003904427f12bc9df073eedf8538311cc6c8715115c",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "火星獨守，退祖業，會吉星先無後有，加空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-787",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 787,
+   "endLine": 787,
+   "sha256": "d2dac86892e100a4f716cb08546d74e2ba8a69ef4ead0db053c8f72f611e2410",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "鈴星退祖，入廟加吉星自有置，見空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json",
+   "sha256": "1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_tuong:dien_trach:1",
+   "editorialVersion": "dien-trach-batch3-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Điền Trạch: đồng cung Tử Vi thì “tự trí”, tức tự mình tạo lập nhà cửa ruộng đất."
+    ],
+    "conditionVi": "Thiên Tướng và Tử Vi phải cùng ở cung Điền Trạch (hai sao này chỉ đồng cung ở Thìn hoặc Tuất). Lời luận nói về nhà cửa, ruộng đất (điền trạch); không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Mục Tử Vi, sao đồng cung, ghi “gia Dương Đà Hỏa Linh Không Kiếp, hữu trí hữu khứ”: trong cung Điền Trạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có tạo lập rồi lại mất đi; khi đó lời luận này không áp dụng. Câu của mục Thiên Tướng “Liêm Trinh gia Dương Đà Hỏa Linh Không Kiếp phiêu linh tổ nghiệp” cũng nêu đúng sáu sao này, và các câu bất lợi của các sao phụ trong cùng phần Điền Trạch (Đà La, Linh Tinh, Kình Dương, Hỏa Tinh; Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu “Tử Vi đồng tự trí” trong mục Thiên Tướng nói Thiên Tướng gặp Tử Vi ở cung Điền Trạch thì tự tạo dựng điền sản. Câu mở đầu mục Thiên Tướng, “miếu vượng hữu phận”, gắn với độ sáng và nói về Thiên Tướng đứng riêng; câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh Không Kiếp” của mục Tử Vi đứng giữa mục, trước các câu về sao đồng cung; ở đây câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Mục Tử Vi trong phần Điền Trạch luận cùng cặp sao này theo cách khác: “Thiên Tướng đồng hữu kiến thành gia nghiệp, đắc Tả Hữu Xương Khúc”, tức có sẵn cơ nghiệp, kèm việc được Tả Phù, Hữu Bật, Văn Xương, Văn Khúc. Hai câu thuộc hai mục khác nhau, cùng là lời luận cát lợi nhưng nói khác nhau (tự tạo lập so với có sẵn cơ nghiệp); chúng được nêu song song, không gộp hay cộng trừ với nhau. Vế “đắc Tả Hữu Xương Khúc” chưa được xác định là điều kiện hay lời nói thêm, nên không được dùng làm điều kiện ở đây.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Điền Trạch.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "dien_trach",
+    "cohostStarIds": [
+     "tu_vi"
+    ],
+    "cohostMode": "ALL_OF"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "48b83228ec940649889c715fbed1c8138679ab20d56d49255faae673f9578878",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "d1a8f6c96ee4a9a2c049f991871560c41c5b5dc4d2f7f3a67ea601abfadef5ee",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "f954189fb0a43a1ad062bd8538dc04c3063cda49a635a792e2f44b076a45ca3c",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "4d73ec372d1c670b6f302f7becc4d17fa64a7b1ff21fdaf7cef677ee4d744bcc",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "ec3c48e99854764f7f77c868f1d1c1e33a9c72bc078440b76a8e984571d5bcd2",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "380679da58e3ba69274131207806f4c33a611404c4994fdac2066a73d453366c",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "6ca0c91e6666cb18356de50ab98275b48aae729a098b160df6c8fdef76f9866a",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "0e4d447c34e8c4180cc9f3425fffa22f4b7d673c6c246d3a8da22ef8c9f82a76",
+     "sourceIds": [
+      "J2-766",
+      "J2-777",
+      "J2-780",
+      "J2-781",
+      "J2-782",
+      "J2-783",
+      "J2-784",
+      "J2-785",
+      "J2-786",
+      "J2-787",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION"
+     ]
+    }
+   ]
+  }
+ ]
+}

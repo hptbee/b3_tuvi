@@ -84,7 +84,8 @@ test('blocked and unregistered Quan Lộc ids are never executed, on any witness
   assert.equal(execute(chartOf(w.cast),id,'COMPUTED'),null,`${id} ${w.role}`);
  }
  const chart=chartOf(witness('P2:that_sat:quan_loc:2','positive_a').cast);
- for(const id of ['P2:that_sat:quan_loc:3','P2:tu_vi:quan_loc:2','P2:thien_cu:quan_loc:1'])assert.equal(execute(chart,id,'COMPUTED'),null,id);
+ // P2:tu_vi:quan_loc:2 was registered and RELEASED in batch 3 (a475670f), so it is no longer an unregistered id; :3 is.
+ for(const id of ['P2:that_sat:quan_loc:3','P2:tu_vi:quan_loc:3','P2:thien_cu:quan_loc:1'])assert.equal(execute(chart,id,'COMPUTED'),null,id);
 });
 
 test('a hypothetical released candidate is served through the real runtime only on a chart where it applies', () => {

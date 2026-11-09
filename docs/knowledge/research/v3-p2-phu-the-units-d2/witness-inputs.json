@@ -1,0 +1,841 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "state": "`expected` = the intrinsic result of the unit as encoded with the decided P2-SISHA members (compiled READY in memory). `registeredTodayExpected` = the registered READY_PENDING_DECISION unit with P2-SISHA NOT active: UNRESOLVED for every role, determinate ones with P2_DECISION_PENDING (verified per case in a child process).",
+  "cases": [
+    {
+      "id": "P2:thien_dong:phu_the:1#positive",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 13,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_dong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "hoa_cai",
+          "benh_phu",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "cu_mon",
+          "thanh_long",
+          "phuong_cac",
+          "giai_than",
+          "dieu_khach",
+          "qua_tu",
+          "thien_hinh",
+          "dia_vong"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thai_am",
+          "loc_ton",
+          "bac_si",
+          "dia_giai",
+          "tam_thai",
+          "hoa_khoa",
+          "bach_ho",
+          "dia_kiep",
+          "dau_quan",
+          "luu_ha",
+          "thien_luong",
+          "tuong_quan",
+          "thien_tho",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Thiên Đồng is the only main star in Phu Thê, no 四殺 member is in Phu Thê, its opposite palace or 三方, and no CO-1 supporting star is in Phu Thê: APPLIES once P2-SISHA is active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_kinh_duong",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_kinh_duong",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thai_phu",
+          "thien_duc",
+          "kinh_duong",
+          "thien_hinh",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "hi_than",
+          "thieu_am",
+          "hong_loan",
+          "hoa_khoa",
+          "dau_quan"
+        ],
+        "trineStars": [
+          "thien_co",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "duong_phu",
+          "thien_dieu",
+          "thien_khong",
+          "cu_mon",
+          "phong_cao",
+          "thien_tho",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "hoa_tinh",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "P2-SISHA member 擎羊 (Kình Dương) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_da_la",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_da_la",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 19,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_dong",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "dia_khong",
+          "dia_kiep",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_luong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "tam_thai",
+          "duong_phu",
+          "hoa_khoa",
+          "thai_tue"
+        ],
+        "trineStars": [
+          "thien_co",
+          "cu_mon",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai",
+          "tau_thu",
+          "tang_mon"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "P2-SISHA member 陀羅 (Đà La) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_hoa_tinh",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_hoa_tinh",
+      "input": {
+        "year": 1960,
+        "month": 4,
+        "day": 4,
+        "hour": 10,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "phuc_duc",
+          "van_khuc",
+          "dao_hoa",
+          "thien_hy",
+          "dia_giai",
+          "thien_tho",
+          "thien_duc",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "hoa_tinh",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "tau_thu",
+          "thieu_am",
+          "hong_loan",
+          "thien_y",
+          "hoa_khoa",
+          "linh_tinh",
+          "thien_dieu",
+          "dau_quan"
+        ],
+        "trineStars": [
+          "thien_co",
+          "hi_than",
+          "thieu_duong",
+          "thien_khoi",
+          "duong_phu",
+          "thien_khong",
+          "cu_mon",
+          "van_xuong",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "P2-SISHA member 火星 (Hỏa Tinh) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_linh_tinh",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_linh_tinh",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 19,
+        "hour": 2,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "truc_phu",
+          "linh_tinh",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "van_khuc",
+          "nguyet_duc",
+          "tieu_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "trineStars": [
+          "thien_co",
+          "cu_mon",
+          "tau_thu",
+          "thieu_am",
+          "hong_loan",
+          "phong_cao",
+          "thien_tho",
+          "luc_si",
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "thai_phu",
+          "da_la"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "P2-SISHA member 鈴星 (Linh Tinh) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_opposite_only",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_opposite_only",
+      "input": {
+        "year": 1960,
+        "month": 11,
+        "day": 4,
+        "hour": 8,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_dong",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "thien_giai",
+          "hoa_cai",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "cu_mon",
+          "phuong_cac",
+          "giai_than",
+          "thai_phu",
+          "phuc_binh",
+          "dieu_khach",
+          "hoa_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thai_am",
+          "loc_ton",
+          "bac_si",
+          "van_khuc",
+          "an_quang",
+          "hoa_khoa",
+          "bach_ho",
+          "dau_quan",
+          "luu_ha",
+          "thien_luong",
+          "ta_phu",
+          "benh_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "A 四殺 member sits only in the opposite palace (P2-SISHA presence scope, EX-2 zone arm): UNRESOLVED, never dropped."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#sisha_trine_only",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "sisha_trine_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 4,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dia_khong",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao"
+        ],
+        "trineStars": [
+          "thien_co",
+          "tau_thu",
+          "tang_mon",
+          "dia_kiep",
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "A 四殺 member sits only in the 三方 (tam hợp) palaces (P2-SISHA presence scope, EX-2 zone arm): UNRESOLVED, never dropped."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#khong_kiep_not_member",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "khong_kiep_not_member",
+      "input": {
+        "year": 1960,
+        "month": 12,
+        "day": 4,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "thien_dong",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "dia_giai",
+          "hoa_cai",
+          "tam_thai",
+          "thien_tho",
+          "benh_phu",
+          "dia_kiep",
+          "thien_la",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "cu_mon",
+          "thanh_long",
+          "phuong_cac",
+          "thien_y",
+          "giai_than",
+          "bat_toa",
+          "dieu_khach",
+          "qua_tu",
+          "thien_dieu",
+          "dia_vong"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thai_am",
+          "loc_ton",
+          "bac_si",
+          "hoa_khoa",
+          "bach_ho",
+          "dau_quan",
+          "luu_ha",
+          "thien_luong",
+          "tuong_quan",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Only Địa Không / Địa Kiếp among the malefics in Phu Thê: 空劫 are not 四殺 members (P2-SISHA), and no CO-1 arm is open: APPLIES once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#unresolved_support",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1961,
+        "month": 2,
+        "day": 19,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_dong",
+          "loc_ton",
+          "bac_si",
+          "phuong_cac",
+          "giai_than",
+          "thai_phu",
+          "thien_quan",
+          "bach_ho",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "thai_am",
+          "phi_liem",
+          "tang_mon",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "thien_co",
+          "tuong_quan",
+          "thien_y",
+          "hoa_cai",
+          "thai_tue",
+          "thien_dieu",
+          "pha_toai",
+          "cu_mon",
+          "quoc_an",
+          "quan_phu_f9",
+          "long_tri",
+          "phong_cao",
+          "thien_phuc",
+          "hoa_loc",
+          "benh_phu",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Văn Xương, Văn Khúc or Lộc Tồn in Phu Thê: a CO-1 arm of J2:592-594 is open: UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#ta_huu_only",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "ta_huu_only",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 13,
+        "hour": 4,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "thien_dong",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "phuc_binh",
+          "dieu_khach",
+          "qua_tu",
+          "dia_vong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "cu_mon",
+          "tuong_quan",
+          "quoc_an",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "phong_cao",
+          "hoa_cai",
+          "thien_tho",
+          "thien_la"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thai_am",
+          "thien_ma",
+          "thien_tru",
+          "hoa_khoa",
+          "phi_liem",
+          "tang_mon",
+          "co_than",
+          "dau_quan",
+          "thien_luong",
+          "thanh_long",
+          "van_khuc",
+          "bat_toa",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Tả Phù / Hữu Bật in Phu Thê without Không / Kiếp: J2:595 諧老 runs the same way: APPLIES once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#ta_huu_khong_kiep",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "ta_huu_khong_kiep",
+      "input": {
+        "year": 1969,
+        "month": 1,
+        "day": 19,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_dong",
+          "thieu_am",
+          "huu_bat",
+          "hoa_khoa",
+          "phi_liem",
+          "dia_khong",
+          "dia_kiep",
+          "co_than"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "thien_luong",
+          "loc_ton",
+          "bac_si",
+          "phuc_duc",
+          "thien_duc",
+          "luu_ha",
+          "kiep_sat"
+        ],
+        "trineStars": [
+          "thien_co",
+          "cu_mon",
+          "long_duc",
+          "ta_phu",
+          "thien_quan",
+          "thien_phuc",
+          "phuc_binh",
+          "hoa_ky",
+          "thanh_long",
+          "thien_viet",
+          "hong_loan",
+          "thien_giai",
+          "truc_phu",
+          "qua_tu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Tả Phù / Hữu Bật with Địa Không / Địa Kiếp in Phu Thê: the J2:595 malefic limb is open: UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#wrong_host",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ],
+        "trineStars": [
+          "thai_am",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "thien_quy",
+          "tieu_hao",
+          "thien_luong",
+          "thien_giai",
+          "hoa_cai",
+          "hoa_khoa",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Thiên Đồng is not in Phu Thê: DOES_NOT_APPLY once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#listed_cohost_thai_am",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "listed_cohost_thai_am",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "thai_am",
+          "thien_dong",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "bat_toa",
+          "phi_liem",
+          "dia_khong",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "luu_ha"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thien_luong",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_khoa",
+          "tu_phu",
+          "thien_la",
+          "phuc_duc",
+          "thien_viet",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "thien_hinh",
+          "kiep_sat"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Thiên Đồng with Thái Âm: the entry pair clause 太陰同助美容 governs: DOES_NOT_APPLY once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#listed_cohost_cu_mon",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "listed_cohost_cu_mon",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "cu_mon",
+          "thien_dong",
+          "tau_thu",
+          "thieu_duong",
+          "thien_khoi",
+          "thien_y",
+          "phong_cao",
+          "duong_phu",
+          "thien_tho",
+          "hoa_tinh",
+          "thien_dieu",
+          "thien_khong",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "long_duc",
+          "thien_viet",
+          "dia_giai",
+          "da_la",
+          "quan_phu_1ee7"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thai_phu",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai",
+          "luc_si",
+          "phuc_duc",
+          "dao_hoa",
+          "thien_hy",
+          "thien_duc",
+          "kinh_duong",
+          "thien_hinh"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Thiên Đồng with Cự Môn: the entry pair clause 巨門同加四殺亦克 governs: DOES_NOT_APPLY once the decisions are active."
+    },
+    {
+      "id": "P2:thien_dong:phu_the:1#listed_cohost_thien_luong",
+      "unitId": "P2:thien_dong:phu_the:1",
+      "role": "listed_cohost_thien_luong",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thien_dong",
+          "thien_luong",
+          "phuc_duc",
+          "thien_viet",
+          "an_quang",
+          "thien_tru",
+          "thien_duc",
+          "hoa_khoa",
+          "phuc_binh",
+          "dia_khong",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "dia_kiep",
+          "co_than"
+        ],
+        "trineStars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong",
+          "thai_am",
+          "thanh_long",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "thien_la"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredTodayExpected": "UNRESOLVED",
+      "why": "Thiên Đồng with Thiên Lương: the entry pair clause 天梁同極美夫婦 governs: DOES_NOT_APPLY once the decisions are active."
+    }
+  ]
+}
