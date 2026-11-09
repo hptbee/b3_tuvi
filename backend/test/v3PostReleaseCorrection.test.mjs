@@ -62,7 +62,10 @@ test('the path cannot be used without a recorded, matching QA finding',()=>{
 
 test('a listed finding withholds its digest (fail closed) and nothing else',()=>{
  const pre=readV3Inputs(V3_LIBRARY,root,{revisions:preQa});
- const inputs={...pre,aiLedger:serialize(syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger))};
+ // The ledger as it stood before the corrected digests were reviewed: drop decisions bound to a corrected digest.
+ const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.starId,e.reviewedDigest]));
+ for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
+ const inputs={...pre,aiLedger:serialize(synced)};
  const {evaluation}=deriveV3Release(inputs);
  for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
   const r=evaluation.records.find(x=>x.starId===e.starId);assert.equal(r.eligible,false);
