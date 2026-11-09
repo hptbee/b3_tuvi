@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {committedJSON} from './fixtures/supportingRegistrationHistory.mjs';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {loadP2SupportingLuuHaPhaToaiContext,loadSupportingLuuHaPhaToaiSources,loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources} from '../src/knowledge/semantics/interpretationV3/p2SupportingContext.js';
@@ -90,15 +91,17 @@ test('source, identity, sex, cohost, adverse wording and technical-dependency mu
  for(const c of contexts)assert.equal(compileP2Placement({...c,sourceText:c.sourceText.replaceAll('\n','\r\n')}).valid,true);
 });
 
-test('all five earlier private supporting definitions and all 64 canonical publication rows remain unchanged',async t=>{
- const relative='backend/src/knowledge/semantics/interpretationV3/p2Encoding.js',url=pathToFileURL(root+relative),require=createRequire(url);let previous=execFileSync('git',['show',`e413d074:${relative}`],{cwd:root,encoding:'utf8'});
+test('all five earlier private definitions retain compiler parity and original private registration preserved 64 canonical rows',async t=>{
+ const relative='backend/src/knowledge/semantics/interpretationV3/p2Encoding.js',url=pathToFileURL(root+relative),require=createRequire(url);let previous=execFileSync('git',['show',`e413d0745f31a366fd27bb4a00c7cc63cf200dc2:${relative}`],{cwd:root,encoding:'utf8'});
  previous=previous.replace(/from (['"])([^'"]+)\1/g,(match,quote,specifier)=>specifier.startsWith('.')?`from ${JSON.stringify(new URL(specifier,url).href)}`:specifier==='ajv'?`from ${JSON.stringify(pathToFileURL(require.resolve('ajv')).href)}`:match).replaceAll('import.meta.url',JSON.stringify(url.href));
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'b3-support-before-luu-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));const filename=path.join(directory,'baseline.mjs');fs.writeFileSync(filename,previous);const baseline=await import(pathToFileURL(filename).href);let count=0;
  for(const load of [loadSupportingContextSources,loadSupportingThienKhongDaoSources,loadSupportingTueCaiTuongSources])for(const entry of load(root).contexts)for(const raw of entry.packet.units){const c={...entry.context,raw};assert.deepEqual(compileP2Placement(c),baseline.compileP2Placement(c),raw.unitId);count++;}assert.equal(count,5);
+ execFileSync('git',['merge-base','--is-ancestor','e413d0745f31a366fd27bb4a00c7cc63cf200dc2','783d7a1d7e0cd33cdf563fd9468c9c4a2819df02'],{cwd:root});
+ execFileSync('git',['merge-base','--is-ancestor','783d7a1d7e0cd33cdf563fd9468c9c4a2819df02','HEAD'],{cwd:root});
  const artifactFile='backend/src/knowledge/v3Release/v3-release.v1.json',ledgerFile='docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
  for(const [file,key,id]of [[artifactFile,'candidates','candidateId'],[ledgerFile,'entries','starId']]){
-  const before=JSON.parse(execFileSync('git',['show',`e413d074:${file}`],{cwd:root,encoding:'utf8'})),after=JSON.parse(read(file));
-  assert.equal(before[key].length,64);for(const old of before[key]){const current=after[key].filter(row=>row[id]===old[id]);assert.equal(current.length,1);assert.deepEqual(current[0],old,old[id]);}
+  const before=JSON.parse(execFileSync('git',['show',`e413d0745f31a366fd27bb4a00c7cc63cf200dc2:${file}`],{cwd:root,encoding:'utf8'})),after=committedJSON(root,'783d7a1d7e0cd33cdf563fd9468c9c4a2819df02',file);
+  assert.equal(before[key].length,64);assert.equal(after[key].length,64);for(const old of before[key]){const current=after[key].filter(row=>row[id]===old[id]);assert.equal(current.length,1);assert.deepEqual(current[0],old,old[id]);}
  }
- const artifact=JSON.parse(read(artifactFile));assert.equal(artifact.candidates.length,67);assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
+ const artifact=committedJSON(root,'783d7a1d7e0cd33cdf563fd9468c9c4a2819df02',artifactFile);assert.equal(artifact.candidates.length,64);assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
 });

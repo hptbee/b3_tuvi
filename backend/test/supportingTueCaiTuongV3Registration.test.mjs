@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {execFileSync} from 'node:child_process';
+import {assertHistoricalRegistration,assertCurrentSupportingMerge} from './fixtures/supportingRegistrationHistory.mjs';
 import {readV3Inputs,V3_LIBRARY,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {deriveSupportingTueCaiTuongRecords,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS as pins} from '../src/knowledge/v3Release/v3Inputs.js';
 import {SUPPORTING_TUE_CAI_TUONG_UNIT_IDS as ids,tokenOf,validPublicContent} from '../src/knowledge/v3Release/v3Content.js';
@@ -21,18 +21,14 @@ import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const folder='docs/engineering/release-preparation/supporting-tue-cai-tuong-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
-const packet=JSON.parse(raw.packet),{artifact,evaluation}=deriveV3Release(raw),records=deriveSupportingTueCaiTuongRecords(read);
-const baseline=JSON.parse(read(folder+'baseline.json')),atBase=p=>execFileSync('git',['show',baseline.base+':'+p],{cwd:root,encoding:'utf8'});
+const {artifact,evaluation}=deriveV3Release(raw),records=deriveSupportingTueCaiTuongRecords(read);
 const controls=JSON.parse(read('docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine-controls.json')).observations;
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|native_sex|ăn nói kiêu kỳ|hay ghen tuông|lấn át chồng/u;
 
-test('two additive source-bound registrations preserve all62 predecessor identities, digests, ledger rows and publication states',()=>{
- assert.equal(packet.records.length,67);assert.deepEqual(evaluation.fileReasons,[]);
- assert.equal(artifact.candidates.filter(c=>c.publication==='released').length,45);
- for(const old of baseline.records){const r=packet.records.find(r=>r.starId===old.starId);assert.deepEqual(Object.fromEntries(Object.keys(old).map(k=>[k,r[k]])),old);}
- const oldArtifact=JSON.parse(atBase(V3_LIBRARY.paths.artifact));for(const old of oldArtifact.candidates)assert.deepEqual(artifact.candidates.find(c=>c.candidateId===old.candidateId),old);
- const ledger=JSON.parse(raw.aiLedger),oldLedger=JSON.parse(atBase(V3_LIBRARY.paths.aiLedger));
- assert.equal(ledger.entries.length,oldLedger.entries.length+2);for(const old of oldLedger.entries)assert.deepEqual(ledger.entries.find(e=>e.starId===old.starId),old);
+test('original 2 registrations preserve all 62 predecessor identities, digests, ledger rows and publication states',()=>{
+ assertHistoricalRegistration(root,{commit:'36373b79a72bd934a8a10ad0fb52a139ffe1014b',folder,predecessors:62,added:2,starIds:records.map(r=>r.starId)});
+ assert.deepEqual(evaluation.fileReasons,[]);
+ const ledger=JSON.parse(raw.aiLedger);
  for(const [i,r]of records.entries()){
   assert.equal(r.definition.unitId,ids[i]);assert.equal(validPublicContent(r.publicContent,ids[i]),true);assert.equal(r.publicContent.polarity,'unfavourable');
   assert.equal(r.definition.exclusion,null);assert.deepEqual(r.definition.conventions,[]);assert.deepEqual(r.definition.alternatives,[]);
@@ -43,6 +39,10 @@ test('two additive source-bound registrations preserve all62 predecessor identit
  assert.deepEqual(records[1].definition.anchors,{hostStarId:'tuong_quan',functionPalaceId:'menh',cohostStarIds:[],cohostMode:'NAMED_IN_CONDITION'});
  assert.deepEqual(records[0].definition.condition.items.map(n=>[n.op,n.target,n.starId]),[['star_present','menh','thai_tue'],['star_present','menh','hoa_cai']]);
  assert.deepEqual(records[1].definition.condition.items.map(n=>[n.op,n.target??null,n.starId??null,n.sex??null]),[['star_present','menh','tuong_quan',null],['native_sex',null,null,'female']]);
+});
+
+test('accepted main 127 rows and eight source-bound WITHHELD additions retain exact current merge parity',()=>{
+ assertCurrentSupportingMerge(root,raw,artifact);
 });
 
 test('complete source contexts, scoped identities and current-digest review bundles reject changed or missing evidence',()=>{
