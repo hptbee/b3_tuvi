@@ -12,6 +12,7 @@ import {isKnownLuuHaTable} from './calculationIdentity.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
+import {missingCalculationDependencies, absenceCalculationBlocked, calculationBlockedResult} from './calculationDependencies.js';
 import { resolveRuleE } from './peers.js';
 import { preparedP2Data } from './p2Preparation.js';
 import { transformedDependency, hoaCarrierDependency } from './p2ExecutionPlan.js';
@@ -312,6 +313,8 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
         chartRef: chart?.chartRef ?? null, alternativeChecks: [], uncomputableAlternatives: [], errors: [] };
     if (!data || !chart) return freeze({ ...base, errors: [fault('/', 'UNPREPARED_INPUT')] });
     const { unit } = data;
+    const missingCalculation = missingCalculationDependencies(data.dependencies, chart.chartRef);
+    if (missingCalculation.length) return freeze({...base, errors: missingCalculation.map(d => fault(`/chartRef/${d.key}`, 'CALCULATION_IDENTITY_UNAVAILABLE'))});
     const blockers = data.executionBlockers ?? unit.provenance.migration.blockers;
     if (blockers.length || unit.provenance.migration?.disposition === 'BLOCKED_SOURCE_OR_DOMAIN') return freeze({ ...base, errors: blockers.map(code => fault('/provenance/migration/blockers', code)) });
     const leafHook = overlay?.leafHook ?? null;
@@ -443,13 +446,14 @@ function evaluateBatch(handles, chartHandle, intrinsicFor) {
             const peerId = relation.left === data.unit.unitId ? relation.right : relation.left;
             const other = byId.get(peerId), palace = data.unit.anchors.palace.functionPalaceId;
             if (relation.anchors.functionPalace !== palace || other && other.data.unit.anchors.palace.functionPalaceId !== palace) return fail('RELATION_ANCHOR_MISMATCH');
-            let result = other?.intrinsic.result ?? 'UNRESOLVED';
+            // A calculation-blocked unit remains NE itself, but is unknown to peers, never absent.
+            let result = calculationBlockedResult(other?.intrinsic) ? 'UNRESOLVED' : other?.intrinsic.result ?? 'UNRESOLVED';
             // A pinned source condition may prove that a missing migration/external
             // peer is absent. MATCH never grants a new interpretation: it stays
             // UNKNOWN until that peer's canonical unit has adoption authority.
             let absenceProof=null;
             const absenceGuard=relation.absenceGuards?.[peerId];
-            if(!other&&absenceGuard){
+            if(!other&&absenceGuard&&!absenceCalculationBlocked(absenceGuard,charts.get(chartHandle).chartRef)){
                 const guard=runTree(absenceGuard.condition,'condition',charts.get(chartHandle),{schoolGuard:true,hoaCarrierGuard:absenceGuard.hoaCarrierGuard===true,unitId:peerId});
                 absenceProof={source:absenceGuard.source,status:guard.status,trace:guard.trace};
                 if(!guard.invalid&&!guard.requiredInputMissing&&guard.status===N)result='DOES_NOT_APPLY';

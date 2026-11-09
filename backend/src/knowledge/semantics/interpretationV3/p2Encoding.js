@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { snapshotData } from '../plainSnapshot.js';
 import { reviewedDigest, REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { getStarById } from '../../../engine/starCatalog.js';
+import {calculationDependencies} from './calculationDependencies.js';
 import { quanLocR2Family } from './quanLocSuccessors.js';
 const pins = JSON.parse(readFileSync(new URL('./p2-registry-pins.v1.json', import.meta.url), 'utf8'));
 // Intrinsic compiler metadata only. The public gateway must never import the
@@ -134,7 +135,7 @@ function compile(c) {
     }
     const condition = annotate(r.condition, 'condition'), exclusion = annotate(r.exclusion, 'exclusion');
     if (visited.size !== r.nodes.length) fail('INVALID_NODE_MAPPING');
-    const dependencies = [];
+    const dependencies = calculationDependencies(r);
     function inspect(node, side, path = '$', alternativeOrdinal = null) {
         if (!node) return;
         const ids = [node.starId, node.star, ...(node.starIds ?? []), ...(node.stars ?? [])].filter(Boolean);

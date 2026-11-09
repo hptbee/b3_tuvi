@@ -11,6 +11,7 @@ import {createP2Integration} from '../semantics/interpretationV3/p2Integration.j
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
+import {calculationIdentityFromProducer} from '../semantics/interpretationV3/calculationIdentity.js';
 import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
 import {loadP2SupportingContext,loadP2SupportingThienKhongDaoContext} from '../semantics/interpretationV3/p2SupportingContext.js';
@@ -18,7 +19,7 @@ import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js
 import {PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,TAI_BACH_UNIT_IDS,QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,QUAN_LOC_REQUIRED_RELATION_PAIRS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS} from './v3Content.js';
 const REF001_EXECUTED_IDS=Object.freeze([...REF001_UNIT_IDS,...REF001_COHORT_UNIT_IDS,...PREPARED_PALACE_UNIT_IDS]);
 import {V3_WAVE_COHORTS} from './v3Inputs.js';
-const prepareChart=chart=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour)});
+const prepareChart=(chart,calculationIdentity)=>prepareV3Chart(chart,{engineVersion:'b3-normalized-natal-v1',schoolId:DEFAULT_SCHOOL.id,calendarConvention:'b3-vietnamese-utc7/v1',brightnessProfile:null,tuHoaTable:'RUNTIME_ENGINE',chuMenhBy:DEFAULT_SCHOOL.chuMenhBy,hourBranch:hourBranchIndex(chart.input.hour),...calculationIdentityFromProducer(calculationIdentity)});
 const closure=(seed,relations)=>{const ids=new Set(seed);let changed=true;while(changed){changed=false;for(const r of relations)if(ids.has(r.left)||ids.has(r.right)){for(const id of [r.left,r.right])if(!ids.has(id)){ids.add(id);changed=true;}}}return ids;};
 function ref001Handles(root){
  const {packet,...context}=loadP2EncodingInputs(root);
@@ -113,7 +114,7 @@ function supportingContextRegistry(root,loader=loadP2SupportingContext,unitIds=S
  return {registries:[loaded.registry],cells};
 }
 /**
- * executor(chart, unitId, calendarCertainty, {underDecision}) -> applicability row for one released unit, or null. The runtime
+ * executor(chart, unitId, calendarCertainty, {underDecision, calculationIdentity}) -> applicability row for one released unit, or null. The runtime
  * passes the certainty of its own calendar conversion; the wave path hands it to the cross-wave guard, which yields NOT_EVALUABLE
  * for anything but 'COMPUTED' (the runtime has already refused such charts before calling).
  * `underDecision` (wave units only): evaluate under the owner domain-contract `capability` given at construction. Without that
@@ -126,8 +127,8 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  let supportingContext; // undefined: not built; null: failed, never retried.
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
  let taiBach; // undefined: not built; null: failed, never retried.
- return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false}={})=>{
-  const prepared=prepareChart(chart);if(!prepared.valid)return null;
+ return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity}={})=>{
+  const prepared=prepareChart(chart,calculationIdentity);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;

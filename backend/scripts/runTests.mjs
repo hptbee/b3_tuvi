@@ -8,6 +8,11 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/luuHaCalculationDependency.test.mjs',
+    'test/luuHaPublishedIdentity.test.mjs',
+    'test/luuHaCalculationIdentity.test.mjs',
+    'test/luuHaPublicIdentity.test.mjs',
+
     'test/runTestsScheduling.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/taiBachRegistration.test.mjs',
@@ -294,8 +299,6 @@ export const unitTests = [
 export const serialTests = [
     'test/temporalPreview.integration.test.mjs',
     // Worker bootstrap and response deadlines are real transport limits; avoid sibling CPU contention.
-    'test/luuHaCalculationIdentity.test.mjs',
-    'test/luuHaPublicIdentity.test.mjs',
     'test/interpretationV3LocalPreview.test.mjs',
     'test/interpretationV3PalacePreview.test.mjs',
     'test/interpretationV3ChartPreview.test.mjs',
