@@ -171,8 +171,9 @@ test('trusted base: a head-only unpinned record and a perfect injected base stil
         assert.equal(activeDecisions(real.capability).size, 0);
         assert.equal(real.report.contracts['MDC-D8A/1'].adopted, false);
         assert.equal(real.report.contracts['MDC-D8/1'].adopted, false);
+        assert.equal(real.report.contracts['MDC-D1-D6/1'].adopted, false, 'the AI_DELEGATED D-1 record is closed without main');
     }
-    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3']);
+    assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], ['b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21', '6508046bcb5d804df1484e788991f0a24b8a4e1dca6e4ae2ab1a93356c6b97e3', '455b10b440c7492758d15d1706ed612cedb00aa389dfba1c05df878d614a602f']);
     for (const c of CONTRACTS) assert.equal(existsSync(join(root, adoptionPathFor(c.id))), ['MDC-D8A/1', 'MDC-D8/1'].includes(c.id), adoptionPathFor(c.id));
 });
 
