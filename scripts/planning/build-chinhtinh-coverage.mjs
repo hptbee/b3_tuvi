@@ -42,7 +42,7 @@ function parseUnit(u) {
 }
 // servedUnder declarations -> unit id -> decisions
 const served = new Map();
-const tracked = execFileSync('git', ['ls-files', 'docs/knowledge/research'], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }).split('\n');
+const tracked = execFileSync('git', ['ls-files', 'docs/knowledge/research', 'docs/engineering/release-preparation'], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }).split('\n');
 for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
   const walk = (o) => {
     if (o && typeof o === 'object') {
@@ -56,7 +56,9 @@ const D8A_ACTIVE = true;  // MDC-D8A/1 adopted in #391; the pin carries it (CURR
 // MDC-D8/1 (#430) is active only when the pin is an accepted base carrying its adoption record (the #430 merge 57eee207 or a reviewed later one).
 const D8_BASES = new Set(['57eee2073cd44fc8c19cfb8aad15f92f2804af3f']);
 const D8_ACTIVE = D8_BASES.has(pin);
-const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : null);
+// MDC-D3/1 and MDC-P2SETS/1 AI-delegated records (#501) are later than the #430 pin: inactive at that pin.
+const LATER_THAN_D8_PIN = (d) => (d.startsWith('MDC-D3/') || d.startsWith('MDC-P2SETS/')) && D8_BASES.has(pin);
+const decisionActive = (d) => (d.startsWith('MDC-D8A/') ? D8A_ACTIVE : d.startsWith('MDC-D8/') ? D8_ACTIVE : LATER_THAN_D8_PIN(d) ? false : null);
 
 const lastAi = (id) => {
   const e = aiLedger.entries.find((x) => x.starId === id);
