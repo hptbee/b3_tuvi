@@ -42,7 +42,9 @@ const supportingKhongPins = JSON.parse(readFileSync(new URL('./supporting-thien-
 freeze(supportingKhongPins);
 const supportingTueTuongPins = JSON.parse(readFileSync(new URL('./supporting-tue-cai-tuong-context-registry-pins.v1.json', import.meta.url), 'utf8'));
 freeze(supportingTueTuongPins);
-export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
+const supportingLuuPhaPins = JSON.parse(readFileSync(new URL('./supporting-luu-ha-pha-toai-context-registry-pins.v1.json', import.meta.url), 'utf8'));
+freeze(supportingLuuPhaPins);
+export function supportingContextFamily(unitId){return [...supportingContextPins.families,...supportingKhongPins.families,...supportingTueTuongPins.families,...supportingLuuPhaPins.families].find(f=>Object.hasOwn(f.units,unitId))??null;}
 export function wave1Blocked(raw){return ['MIGRATION_PENDING','BLOCKED_RESEARCH'].includes(raw.encodeStatus);}
 export function wave1RelationDigest(){return wave1Pins.relations;}
 const ajv = new Ajv({ strict: true, allErrors: true, ownProperties: true });
