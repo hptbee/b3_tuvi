@@ -640,3 +640,25 @@ test('invalid V3 revision chain never authorizes a superseded rejection', () => 
     file.revisions[1].baseDigest = records[0].contentDigest;
     assert.match(harness(base)({...head, [revisionPath]: serialize(file)}).join('\n'), /V3_REVISION_BASE_OR_PATCH_INVALID/);
 });
+
+test('V3 revision files apply in numeric order whatever order the caller lists them', () => {
+    assert.ok(real.postReleaseBases.size > 0, 'the committed post-release corrections are verified bases');
+    const reversed = Object.fromEntries(Object.entries(real.revisions).reverse());
+    const shuffled = readV3Inputs(V3_LIBRARY, process.cwd(), {revisions: reversed});
+    assert.equal(shuffled.revisionProblem, null);
+    assert.equal(shuffled.packet, real.packet);
+    assert.deepEqual(shuffled.postReleaseBases, real.postReleaseBases);
+});
+
+test('a V3 revision-chain problem empties postReleaseBases, so no non-effective approval is accepted', () => {
+    const first = `${V3_LIBRARY.revisionsDir}/REVISIONS-1.json`;
+    assert.ok(Object.hasOwn(real.revisions, first));
+    const broken = JSON.parse(real.revisions[first]);
+    broken.revisions[0].baseDigest = 'e'.repeat(64);
+    const inputs = readV3Inputs(V3_LIBRARY, process.cwd(), {revisions: {...real.revisions, [first]: serialize(broken)}});
+    assert.match(String(inputs.revisionProblem), /V3_REVISION_BASE_OR_PATCH_INVALID/);
+    assert.equal(inputs.postReleaseBases.size, 0);
+    // The complete checker reports the chain problem (and, with the set empty, compareAiLedgers gets no exemption).
+    const problems = harness()({[first]: serialize(broken)}).join('\n');
+    assert.match(problems, /V3 effective packet: V3_REVISION_BASE_OR_PATCH_INVALID/);
+});
