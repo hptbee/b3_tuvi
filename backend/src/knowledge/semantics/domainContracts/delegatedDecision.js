@@ -1,0 +1,140 @@
+// AI_DELEGATED_DOMAIN_DECISION (decision kind, schema b3.ai-delegated-domain-decision/1). Pure validator; no fs, no clock.
+//
+// A delegated record lets a domain decision be prepared by AI agents under a RECORDED Owner delegation instruction. It is not an
+// Owner adoption and never claims to be one. It is active only when ALL of these hold (authority.js enforces the last three):
+//   (a) the delegation quotes a registered Owner instruction verbatim (date, channel, no signature, no GitHub comment invented);
+//   (b) a primary AI analysis and an independent adversarial AI review are attached: distinct agent ids, files whose LF sha256 match;
+//   (c) the Lead's selection with rationale; (d) the exact scope = the decisions the selected statements activate, plus the
+//       questions explicitly left UNRESOLVED; (e) the record LF sha256 is pinned in adoptionPins.json (existing pin mechanism);
+//   (f) the record and its pin are on the trusted base (origin/main) with immutable history - i.e. only after the Owner
+//       (CODEOWNERS) merged the PR introducing it into main. On any other branch the runtime keeps it inactive.
+// Nothing here loosens the Owner-adoption path: an Owner record for the same contract wins, and both present closes the contract.
+import { sha256Hex } from '../../stars/starContent.js';
+import { lf } from '../../stars/aiReleasePolicy.js';
+import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
+import { DECISION_SPEC, STATEMENT_IDS, D1_PROFILE_PIN, DK, ADOPTION_DIR, contractById, decisionKey, closeDecisions } from './contracts.js';
+import { loadSourceProfiles } from '../sourceBrightness/sourceBrightness.js';
+import { profileContentSha256 } from '../brightnessProfiles.js';
+
+export const DELEGATED_KIND = 'AI_DELEGATED_DOMAIN_DECISION';
+export const DELEGATED_SCHEMA = 'b3.ai-delegated-domain-decision/1';
+export const DELEGATED_STATUS = 'DELEGATED_DECISION_RECORDED';
+export const DELEGATED_EFFECTIVENESS = 'ONLY_AFTER_OWNER_MERGE_TO_MAIN';
+export const DELEGATION_CHANNEL = 'chat with Claude Code session';
+export const delegatedPathFor = (contractId) => `${ADOPTION_DIR}/${contractById(contractId).adoptionName}.ai-delegated.json`;
+
+/**
+ * Registered Owner delegation instructions, quoted verbatim. Adding one is a reviewed code change that itself only takes effect on
+ * main. The text is a general delegation; it is NOT an Owner adoption of any specific profile or statement set.
+ */
+export const DELEGATION_INSTRUCTIONS = Object.freeze([Object.freeze({
+    id: 'OWNER-DELEGATION-2026-11-09',
+    date: '2026-11-09',
+    channel: DELEGATION_CHANNEL,
+    ownerLogin: BOOTSTRAP_OWNER,
+    verbatim: 'Complete the QA and coverage work autonomously. I do not have sufficient Tử Vi domain expertise to personally adjudicate classical interpretations. Delegate specialist analysis and review to independent Claude sub-agents, make evidence-based recommendations and decisions, and do not repeatedly ask me for approval.',
+})]);
+
+export const DELEGATED_KEYS = Object.freeze(['id', 'schema', 'decisionKind', 'status', 'decisionRef', 'statementsSelected', 'scope', 'delegation',
+    'analyses', 'leadSelection', 'profileApproval', 'reviewedCommit', 'recordedAt', 'effectiveness']);
+const REF_KEYS = ['spec', 'specSha256', 'decisionId', 'reviewedContract'];
+const DELEGATION_KEYS = ['instructionId', 'date', 'channel', 'ownerLogin', 'verbatim', 'signature'];
+const ANALYSIS_KEYS = ['role', 'agentId', 'model', 'path', 'sha256'];
+const LEAD_KEYS = ['by', 'option', 'rationale'];
+const PROFILE_APPROVAL_KEYS = ['profileId', 'version', 'contentSha256', 'covers'];
+const AGENT_ID = /^a[0-9a-f]{16}$/;
+const SHA256 = /^[a-f0-9]{64}$/;
+const COMMIT = /^[a-f0-9]{40}$/;
+const EVIDENCE_PATH = /^docs\/[A-Za-z0-9._/-]+\.md$/;
+const PLACEHOLDER = /\b(?:TODO|TBD|FIXME|PLACEHOLDER|LEAD_TO_FILL\w*)\b/i;
+
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const exactKeys = (v, keys) => isObject(v) && Object.keys(v).length === keys.length && keys.every((k) => Object.hasOwn(v, k));
+const strings = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string' && x.trim()) && new Set(v).size === v.length;
+const placeholders = (v, at = '', out = []) => {
+    if (typeof v === 'string') { if (v.trim().startsWith('<') || PLACEHOLDER.test(v)) out.push(at); }
+    else if (Array.isArray(v)) v.forEach((x, i) => placeholders(x, `${at}[${i}]`, out));
+    else if (isObject(v)) for (const k of Object.keys(v)) placeholders(v[k], at ? `${at}.${k}` : k, out);
+    return out;
+};
+
+function shapeProblem(r, contract) {
+    if (!exactKeys(r, DELEGATED_KEYS)) return 'keys';
+    if (r.id !== `${contract.adoptionName}.ai-delegated`) return 'id';
+    if (r.decisionKind !== DELEGATED_KIND) return 'decisionKind';
+    if (r.status !== DELEGATED_STATUS) return 'status';
+    if (r.effectiveness !== DELEGATED_EFFECTIVENESS) return 'effectiveness';
+    if (!exactKeys(r.decisionRef, REF_KEYS) || r.decisionRef.spec !== DECISION_SPEC.path || r.decisionRef.decisionId !== contract.decisionId
+        || r.decisionRef.reviewedContract !== contract.docPath || r.decisionRef.specSha256 !== DECISION_SPEC.sha256) return 'decisionRef';
+    if (!strings(r.statementsSelected) || !r.statementsSelected.length || r.statementsSelected.some((s) => !STATEMENT_IDS.includes(s))) return 'statementsSelected';
+    if (!exactKeys(r.scope, ['decisionKeys', 'leftUnresolved']) || !strings(r.scope.decisionKeys) || !strings(r.scope.leftUnresolved)) return 'scope';
+    if (!exactKeys(r.delegation, DELEGATION_KEYS)) return 'delegation keys';
+    if (!exactKeys(r.analyses, ['primary', 'adversarial']) || !exactKeys(r.analyses.primary, ANALYSIS_KEYS) || !exactKeys(r.analyses.adversarial, ANALYSIS_KEYS)) return 'analyses keys';
+    if (!exactKeys(r.leadSelection, LEAD_KEYS) || LEAD_KEYS.some((k) => typeof r.leadSelection[k] !== 'string' || !r.leadSelection[k].trim())) return 'leadSelection';
+    if (!(r.profileApproval === null || exactKeys(r.profileApproval, PROFILE_APPROVAL_KEYS))) return 'profileApproval keys';
+    if (typeof r.reviewedCommit !== 'string' || !COMMIT.test(r.reviewedCommit)) return 'reviewedCommit';
+    if (!isIsoTimestamp(r.recordedAt)) return 'recordedAt';
+    return null;
+}
+
+/**
+ * Problems of one delegated record. ctx: { readText(rel), docText, specText, now, trusted: pinned record sha256 list }.
+ * Returns { problems, decisions, d1ProfileApproval } (decisions only when problems is empty).
+ */
+export function delegatedRecordProblems(contract, text, ctx = {}) {
+    const { readText = () => null, docText = null, specText = null, now, trusted = [] } = ctx;
+    const problems = [];
+    const add = (code, detail) => { if (!problems.some((p) => p.code === code && p.detail === detail)) problems.push({ code, detail }); };
+    const done = () => ({ problems, decisions: [], d1ProfileApproval: null });
+    let r;
+    try { r = parseStrictJson(lf(text)); } catch { add('DELEGATED_MALFORMED', 'not strict JSON'); return done(); }
+    if (!isObject(r) || r.schema !== DELEGATED_SCHEMA) { add('DELEGATED_SCHEMA_UNKNOWN', 'schema'); return done(); }
+    const shape = shapeProblem(r, contract);
+    if (shape) { add('DELEGATED_MALFORMED', shape); return done(); }
+    for (const at of placeholders(r)) add('DELEGATED_PLACEHOLDER', at);
+    // (a) the Owner instruction, verbatim, exactly as registered; no signature and no invented GitHub evidence.
+    const d = r.delegation;
+    const reg = DELEGATION_INSTRUCTIONS.find((x) => x.id === d.instructionId);
+    if (!reg || d.date !== reg.date || d.channel !== reg.channel || d.verbatim !== reg.verbatim || typeof d.ownerLogin !== 'string'
+        || d.ownerLogin.toLowerCase() !== reg.ownerLogin.toLowerCase()) add('DELEGATION_NOT_REGISTERED', 'delegation');
+    if (d.signature !== null) add('DELEGATION_SIGNATURE_FORBIDDEN', 'delegation.signature');
+    // (b) primary analysis + independent adversarial review: distinct agents, attached files with matching LF sha256.
+    const roles = { primary: 'PRIMARY_ANALYSIS', adversarial: 'INDEPENDENT_ADVERSARIAL_REVIEW' };
+    for (const [k, role] of Object.entries(roles)) {
+        const a = r.analyses[k];
+        if (a.role !== role || typeof a.agentId !== 'string' || !AGENT_ID.test(a.agentId) || typeof a.model !== 'string' || !a.model.trim()) add('DELEGATED_ANALYSIS_INVALID', `analyses.${k}`);
+        let body = null;
+        try { body = typeof a.path === 'string' && EVIDENCE_PATH.test(a.path) && !a.path.split('/').includes('..') ? readText(a.path) : null; } catch { body = null; }
+        if (typeof body !== 'string' || typeof a.sha256 !== 'string' || !SHA256.test(a.sha256) || sha256Hex(lf(body)) !== a.sha256) add('DELEGATED_ANALYSIS_DIGEST', `analyses.${k}`);
+    }
+    if (r.analyses.primary.agentId === r.analyses.adversarial.agentId || r.analyses.primary.path === r.analyses.adversarial.path) add('DELEGATED_REVIEW_NOT_INDEPENDENT', 'analyses');
+    // (d) exact scope: the decision keys must be exactly those the selected statements activate (no more, no less).
+    const keys = [...closeDecisions(contract.decisions.filter((x) => x.statements.every((s) => r.statementsSelected.includes(s))).map((x) => decisionKey(contract.id, x.id)))].sort();
+    if (!keys.length) add('DELEGATED_SCOPE_INVALID', 'no decision has all of its statements');
+    if (JSON.stringify([...r.scope.decisionKeys].sort()) !== JSON.stringify(keys)) add('DELEGATED_SCOPE_INVALID', 'scope.decisionKeys');
+    // A D-1 delegation must carry the exact pinned W2 profile approval covering INF-W2-FOLD-01; every other record carries none.
+    let d1ProfileApproval = null;
+    if (keys.includes(DK.D1)) {
+        const p = r.profileApproval;
+        if (!p || p.profileId !== D1_PROFILE_PIN.profileId || p.version !== D1_PROFILE_PIN.profileVersion || p.contentSha256 !== D1_PROFILE_PIN.profileContentSha256
+            || JSON.stringify(p.covers) !== JSON.stringify([D1_PROFILE_PIN.foldInferenceId])) add('DELEGATED_PROFILE_APPROVAL_INVALID', 'profileApproval');
+        else d1ProfileApproval = Object.freeze({ recordId: r.id, reviewers: Object.freeze([r.analyses.primary.agentId, r.analyses.adversarial.agentId]) });
+    } else if (r.profileApproval !== null) add('DELEGATED_PROFILE_APPROVAL_INVALID', 'profileApproval must be null');
+    if (typeof now !== 'number' || !Number.isFinite(now) || Date.parse(r.recordedAt) > now) add('DELEGATED_TIMESTAMP_IN_FUTURE', 'recordedAt');
+    if (typeof specText !== 'string' || sha256Hex(lf(specText)) !== DECISION_SPEC.sha256) add('DECISION_SPEC_CHANGED', DECISION_SPEC.path);
+    if (typeof docText !== 'string' || sha256Hex(lf(docText)) !== contract.docSha256) add('CONTRACT_TEXT_CHANGED', contract.docPath);
+    // (e) existing pin mechanism.
+    if (!trusted.includes(sha256Hex(lf(text)))) add('ADOPTION_RECORD_NOT_TRUSTED', 'record sha256 is not pinned in adoptionPins.json');
+    if (problems.length) return done();
+    return { problems, decisions: keys.map((k) => k.slice(contract.id.length + 1)).sort(), d1ProfileApproval };
+}
+
+/** The source profile set with w2-iztro-juan2 approved by an ACTIVE delegated D-1 record (in memory; the profile file is unchanged). */
+export function delegatedD1Profiles({ recordId, reviewers }) {
+    const all = loadSourceProfiles();
+    const copy = structuredClone(all[D1_PROFILE_PIN.profileId]);
+    copy.approval = { status: 'approved', ref: recordId, decisionRef: 'Q-BR-01', reviewers: [...reviewers], version: copy.version,
+        contentSha256: profileContentSha256(copy), covers: [D1_PROFILE_PIN.foldInferenceId], note: `${DELEGATED_KIND}: not an Owner approval` };
+    const freeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(freeze); Object.freeze(v); } return v; };
+    return freeze({ ...all, [D1_PROFILE_PIN.profileId]: copy });
+}
