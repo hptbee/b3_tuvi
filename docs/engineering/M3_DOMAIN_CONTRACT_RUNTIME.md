@@ -209,3 +209,20 @@ Executable source: `d252672eb219627ccea2cca0a02df13861a9d1c0`; fixture-classific
 - Research validator/freeze, three release builders in check mode, ledger consistency, 18 trust-root/attestation compatibility cases, head-only conformance and documentation links/checker exit 0. A separate temporary D-8a fixture grants only `D8A-SOLO`; actual repository adoption stays false for all four contracts and all four V3 records remain WITHHELD.
 
 No browser E2E or hosted Actions were run. Detailed local inventories/logs remain ignored under `.b3/verification/domain-decision-record/`; the initial incomplete run is retained. M0/M1 are deferred and are not prerequisites. No canonical Owner decision, key, signature, registered editorial review report or publication grant was created.
+
+## Delegated decisions (`AI_DELEGATED_DOMAIN_DECISION`, schema `b3.ai-delegated-domain-decision/1`)
+
+**Policy finding (2026-11-09).** Before this section the runtime accepted only `b3.owner-adoption/1` records with an exact Owner
+statement. A general Owner delegation ("make evidence-based recommendations and decisions") is not such a statement and could not
+activate any decision. This section adds one explicit, separate decision kind; it does not change the Owner-adoption path.
+
+A delegated record lives at `docs/planning/adoption/<adoptionName>.ai-delegated.json` (`delegatedDecision.js`). It is active only when all hold:
+
+- (a) `delegation` quotes a registered Owner instruction verbatim (`DELEGATION_INSTRUCTIONS`: id, date, channel `chat with Claude Code session`, owner login), with `signature: null`. No GitHub comment or signature is invented. The registered instruction is a general delegation, not an Owner adoption of any profile.
+- (b) `analyses.primary` (PRIMARY_ANALYSIS) and `analyses.adversarial` (INDEPENDENT_ADVERSARIAL_REVIEW): distinct AI agent ids, models, and attached `docs/**.md` files whose LF sha256 match.
+- (c) `leadSelection` {by, option, rationale}.
+- (d) `scope.decisionKeys` equals exactly the decisions the selected statements activate; `scope.leftUnresolved` lists what stays UNRESOLVED. A D-1 record must carry `profileApproval` for the pinned `w2-iztro-juan2` v1 covering exactly `INF-W2-FOLD-01`; the runtime then approves the profile in memory only (`delegatedD1Profiles`, reviewers = the two agent ids). Any other contract carries `profileApproval: null`.
+- (e) the record LF sha256 is in `adoptionPins.json` (the existing append-only pin list).
+- (f) the record and pin are on the trusted base (`origin/main`, `scripts/trust/oa1-adapter.mjs`) with immutable history, i.e. only after the Owner (CODEOWNERS) merges the PR that introduces it into main. On `feature/*` the runtime keeps it inactive; tests there inject a base.
+
+An Owner record for the same contract always wins: if both exist the contract is closed (`DELEGATED_CONFLICTS_WITH_OWNER_RECORD`). Report fields: `contracts[id].authorityKind`, `delegatedDecisions`. Tests: `backend/test/domainContractsDelegated.test.mjs`.

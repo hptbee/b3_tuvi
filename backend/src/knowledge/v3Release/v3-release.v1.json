@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "a7be2b5693a7bbe4732e581c741614dbbd592be82a0a6ef991a5bca10debd6a4",
-    "aiLedgerSha256": "64f7caef2b5a12977cd9399bc35b94a29343465af2368c0ba424c38dd057a0fb",
+    "packetSha256": "50b598ea643b220a3558eb99d8ac34fa0df5c8c42139bc290ea8083c20cf7c63",
+    "aiLedgerSha256": "1fa2de72c7669af67977ff20b312c7b9083903d6acddc7ca764208453582138f",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "5c18155187a507eebf99e315aee8698a37f0f2368f195edfa3ef763b11ce0598"
+    "reportsSha256": "de2886fb59e4e0926f1034d60e8f606c3534efc90b9c2e80eeee6bafa7531923"
   },
   "candidates": [
     {
@@ -551,7 +551,28 @@
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "77393c5e437343d76bad48318c108f40f87366f42192186310b06d46aac77142",
+      "publicContent": {
+        "starId": "thien_dong",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo lời văn của Tử Vi Đẩu Số Toàn Thư, khi Thiên Đồng tọa cung Mệnh ở Hợi và người sinh năm Canh, trường hợp này được xếp là “hạ cục”, tức bậc thấp trong cách xếp hạng cách cục truyền thống. Đây là lời đánh giá bất lợi trong cách phân loại của đoạn nguồn, không phải kết luận chắc chắn về phẩm giá hay toàn bộ cuộc đời của người xem."
+        ],
+        "conditionVi": "Chỉ xét Thiên Đồng tọa cung Mệnh tại Hợi, người sinh năm Canh. Câu này không đặt thêm điều kiện về giới tính hoặc độ sáng của sao.",
+        "exclusionVi": "Câu này không nêu điều kiện loại trừ riêng. Nếu không đủ cả sao, cung, chi Hợi và can Canh thì không áp dụng; thiếu dữ liệu thì chưa xác định.",
+        "cautionVi": "Không đồng nhất “hạ cục” với độ sáng hãm; đây là phân loại truyền thống của đoạn nguồn, không phải lời tiên đoán về người xem.",
+        "sourceExplanationVi": "Lời văn xuôi nói riêng Hợi và Canh. Phần hỏi đáp của cùng bộ Toàn Thư có một câu nói về Dậu và Canh với kết luận khác; đó là một ngữ cảnh riêng, không đổi Hợi thành Dậu và không ghép hai kết luận. Câu hỏi đáp ấy chưa được đưa vào lời diễn giải này.",
+        "relationNoticeVi": "Câu này còn có phần tiếp theo, nói về trường hợp gặp thêm sao bất lợi, cũng mang nghĩa bất lợi; ngoài ra có một lời khác dành cho nam mệnh mang nghĩa thuận lợi. Hai lời ấy còn những điều kiện chưa được xác định đầy đủ, nên được giữ là chưa thể kết luận, không coi là không có, và không cộng trừ để đổi sắc thái của câu này.",
+        "attributionVi": "Theo lớp văn xuôi mục Thiên Đồng trong bản phiên chép Tử Vi Đẩu Số Toàn Thư. Câu về Hợi và Canh đã được đối chiếu bằng cách đọc ảnh chụp một bản in khắc, theo mô tả của Lưu trữ Quốc gia Nhật Bản là bản in thời Minh; việc đọc ảnh do AI thực hiện, chưa có chuyên gia thẩm định, và không phải xác thực tác giả hay toàn bộ bản sách.",
+        "sourceDisclosureVi": "Đây là diễn giải quy thuộc một đoạn nguồn truyền thống, chưa phải kết quả dự đoán được kiểm chứng. Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-TTM6bWVuaDp0aGFtX2xhbmc6MDVh",
@@ -2137,7 +2158,7 @@
     {
       "candidateId": "v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox",
       "publication": "released",
-      "contentDigest": "31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5",
+      "contentDigest": "b07c011a3316c790668b045baaf26aa8b0eec536eed003c469f2ace886aeee62",
       "publicContent": {
         "starId": "thien_tuong",
         "palace": "dien_trach",
@@ -2152,7 +2173,7 @@
         "exclusionVi": "Mục Tử Vi, sao đồng cung, ghi “gia Dương Đà Hỏa Linh Không Kiếp, hữu trí hữu khứ”: trong cung Điền Trạch gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì có tạo lập rồi lại mất đi; khi đó lời luận này không áp dụng. Câu của mục Thiên Tướng “Liêm Trinh gia Dương Đà Hỏa Linh Không Kiếp phiêu linh tổ nghiệp” cũng nêu đúng sáu sao này, và các câu bất lợi của các sao phụ trong cùng phần Điền Trạch (Đà La, Linh Tinh, Kình Dương, Hỏa Tinh; Văn Xương, Văn Khúc, Tả Phù hoặc Lộc Tồn khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
         "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về tài sản, nhà đất thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
         "sourceExplanationVi": "Câu “Tử Vi đồng tự trí” trong mục Thiên Tướng nói Thiên Tướng gặp Tử Vi ở cung Điền Trạch thì tự tạo dựng điền sản. Câu mở đầu mục Thiên Tướng, “miếu vượng hữu phận”, gắn với độ sáng và nói về Thiên Tướng đứng riêng; câu ấy không được gộp vào lời luận này. Câu “gia Dương Đà Hỏa Linh Không Kiếp” của mục Tử Vi đứng giữa mục, trước các câu về sao đồng cung; ở đây câu ấy được đọc là điều kiện loại trừ theo quy ước của dự án. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
-        "relationNoticeVi": "Mục Tử Vi trong phần Điền Trạch luận cùng cặp sao này theo cách khác: “Thiên Tướng đồng hữu kiến thành gia nghiệp, đắc Tả Hữu Xương Khúc”, tức có sẵn cơ nghiệp, kèm việc được Tả Phù, Hữu Bật, Văn Xương, Văn Khúc. Hai câu thuộc hai mục khác nhau, cùng là lời luận cát lợi nhưng nói khác nhau (tự tạo lập so với có sẵn cơ nghiệp); chúng được nêu song song, không gộp hay cộng trừ với nhau. Vế “đắc Tả Hữu Xương Khúc” chưa được xác định là điều kiện hay lời nói thêm, nên không được dùng làm điều kiện ở đây.",
+        "relationNoticeVi": "Mục Tử Vi trong phần Điền Trạch cũng có một câu riêng cho trường hợp Tử Vi và Thiên Tướng đồng cung, với cách nói khác. Hai câu thuộc hai mục khác nhau; chúng được trình bày riêng theo sao được chọn, không gộp hay cộng trừ với nhau.",
         "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Điền Trạch.",
         "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), dựa trên bản chép iztro."
       },

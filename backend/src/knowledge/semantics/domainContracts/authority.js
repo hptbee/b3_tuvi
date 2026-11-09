@@ -7,7 +7,8 @@ import adoptionPins from './adoptionPins.json' with { type: 'json' };
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { BOOTSTRAP_OWNER, isIsoTimestamp, parseStrictJson } from '../../stars/starReleaseGates.js';
-import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, STATEMENT_IDS, adoptionPathFor, decisionKey, closeDecisions } from './contracts.js';
+import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, STATEMENT_IDS, DECISION_INFO, DK, adoptionPathFor, decisionKey, closeDecisions } from './contracts.js';
+import { DELEGATED_KIND, delegatedPathFor, delegatedRecordProblems, delegatedD1Profiles } from './delegatedDecision.js';
 
 export const ADOPTION_SCHEMA = 'b3.owner-adoption/1';
 export const PROPOSAL_SCHEMA = 'b3.owner-adoption-proposal/1';
@@ -22,7 +23,7 @@ export const ADOPTION_PROBLEM = Object.freeze(Object.fromEntries(['ADOPTION_RECO
     'DECISION_SPEC_CHANGED', 'ADOPTION_NOT_PLAIN_ADOPT', 'ADOPTION_STATEMENTS_INVALID', 'ADOPTION_RECORD_NOT_TRUSTED',
     // trusted-base problems (only reported for a record that exists in the evaluated tree)
     'TRUSTED_BASE_UNAVAILABLE', 'ADOPTION_NOT_ON_TRUSTED_BASE', 'ADOPTION_BASE_HEAD_DIFFER', 'TRUSTED_BASE_SPEC_CHANGED', 'TRUSTED_BASE_CONTRACT_CHANGED',
-    'TRUSTED_BASE_PIN_UNPARSEABLE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED', 'ADOPTION_HISTORY_INVALID'].map((c) => [c, c])));
+    'TRUSTED_BASE_PIN_UNPARSEABLE', 'ADOPTION_PIN_NOT_ON_TRUSTED_BASE', 'REVIEWED_COMMIT_NOT_ON_TRUSTED_BASE', 'REVIEWED_CONTENT_CHANGED', 'ADOPTION_HISTORY_INVALID', 'DELEGATED_CONFLICTS_WITH_OWNER_RECORD'].map((c) => [c, c])));
 const P = ADOPTION_PROBLEM;
 
 /** Strict data file, never a JavaScript-source search or executable pin expression. */
@@ -37,14 +38,13 @@ const COMMIT40 = /^[a-f0-9]{40}$/;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 /** Trusted-base problems of one present head record. Pure (all reads go through the injected trustedBase). */
-export function trustedBaseProblems(contract, headText, trustedBase) {
+export function trustedBaseProblems(contract, headText, trustedBase, recordPath = adoptionPathFor(contract.id)) {
     const out = [];
     const add = (code, detail) => out.push({ code, detail });
     if (!isObj(trustedBase) || typeof trustedBase.revision !== 'string' || !COMMIT40.test(trustedBase.revision) || typeof trustedBase.readText !== 'function') {
         add(P.TRUSTED_BASE_UNAVAILABLE, 'no trusted base revision reader'); return out;
     }
     const read = (rel) => { try { const t = trustedBase.readText(rel); return typeof t === 'string' ? t : null; } catch { return null; } };
-    const recordPath = adoptionPathFor(contract.id);
     const baseRecord = read(recordPath);
     if (baseRecord === null) add(P.ADOPTION_NOT_ON_TRUSTED_BASE, recordPath);
     else if (lf(baseRecord) !== lf(headText)) add(P.ADOPTION_BASE_HEAD_DIFFER, recordPath);
@@ -182,9 +182,24 @@ function mint(mode, decisions, report, extra = {}) {
 export function resolveDomainContractAuthority({ readText, now, trustedBase = null } = {}) {
     const contracts = {};
     const active = [];
+    let d1ProfileApproval = null;
     const read = (rel) => { try { const t = typeof readText === 'function' ? readText(rel) : null; return typeof t === 'string' ? t : null; } catch { return null; } };
     for (const c of CONTRACTS) {
         const headText = read(adoptionPathFor(c.id));
+        const delegatedText = read(delegatedPathFor(c.id));
+        if (delegatedText !== null) {
+            // AI_DELEGATED_DOMAIN_DECISION (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md section 'Delegated'). Same pin, same trusted
+            // base (origin/main), same immutable history; its evidence files must be on the base too. Owner + delegated record => closed.
+            const own = headText !== null ? { problems: [{ code: P.DELEGATED_CONFLICTS_WITH_OWNER_RECORD, detail: adoptionPathFor(c.id) }], decisions: [] }
+                : delegatedRecordProblems(c, delegatedText, { readText: read, docText: read(c.docPath), specText: read(DECISION_SPEC.path), now, trusted: TRUSTED_ADOPTION_RECORD_SHA256,
+                    baseReadText: isObj(trustedBase) && typeof trustedBase.readText === 'function' ? (rel) => trustedBase.readText(rel) : null });
+            const base = trustedBaseProblems(c, delegatedText, trustedBase, delegatedPathFor(c.id));
+            const problems = [...own.problems, ...base];
+            const adopted = problems.length === 0 && own.decisions.length > 0;
+            contracts[c.id] = { adopted, authorityKind: DELEGATED_KIND, decisions: adopted ? own.decisions : [], problems };
+            if (adopted) { for (const d of own.decisions) active.push(decisionKey(c.id, d)); if (own.d1ProfileApproval) { d1ProfileApproval = d1ProfileApproval ? false : own.d1ProfileApproval; } } // a second approval source (impossible today) closes it
+            continue;
+        }
         const own = adoptionRecordProblems(c, headText, { docText: read(c.docPath), specText: read(DECISION_SPEC.path), now });
         // Trusted base (condition 5): checked for every record that exists in the evaluated tree, whatever its other problems.
         const base = typeof headText === 'string' ? trustedBaseProblems(c, headText, trustedBase) : [];
@@ -198,7 +213,11 @@ export function resolveDomainContractAuthority({ readText, now, trustedBase = nu
     const baseRevision = isObj(trustedBase) && typeof trustedBase.revision === 'string' && COMMIT40.test(trustedBase.revision) ? trustedBase.revision : null;
     const report = { mode: AUTHORITY_MODES.OWNER, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
         decisionSpecSha256: DECISION_SPEC.sha256, trustedBaseRevision: baseRevision, contracts, decisions: effective };
-    return { capability: mint(AUTHORITY_MODES.OWNER, effective, report), report: cloneReport(report) };
+    report.delegatedDecisions = effective.filter((k) => contracts[DECISION_INFO[k].contractId]?.authorityKind === DELEGATED_KIND);
+    // Profile approval for D-1 exists only as part of an active delegated D1 record (never from a file edit or a flag).
+    const d1Profiles = d1ProfileApproval && typeof d1ProfileApproval === 'object' && effective.includes(DK.D1) ? delegatedD1Profiles(d1ProfileApproval) : null;
+    const extra = d1Profiles ? { extra: Object.freeze({ profileApproval: false, d1Profiles }) } : {};
+    return { capability: mint(AUTHORITY_MODES.OWNER, effective, report, extra), report: cloneReport(report) };
 }
 const cloneReport = (report) => deepFreeze(structuredClone(report));
 

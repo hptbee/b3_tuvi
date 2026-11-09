@@ -8,9 +8,11 @@ import { join } from 'node:path';
 import { SHA_RE, makeGit, repoIntegrityProblem } from './verify-owner-range.mjs';
 import { CONTRACTS, adoptionPathFor } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { parseAdoptionPins, ADOPTION_PINS_PATH } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { delegatedPathFor } from '../../backend/src/knowledge/semantics/domainContracts/delegatedDecision.js';
 
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
-const paths = new Set(CONTRACTS.map(c => adoptionPathFor(c.id)));
+// Owner adoption records and AI_DELEGATED_DOMAIN_DECISION records share the same immutable-history and append-only pin rules.
+const paths = new Set(CONTRACTS.flatMap(c => [adoptionPathFor(c.id), delegatedPathFor(c.id)]));
 const safeRel = p => typeof p === 'string' && p !== '' && !p.includes('\\') && !p.includes('\0') && !p.startsWith('/') && !/^[A-Za-z]:/.test(p)
     && p.split('/').every(s => s !== '' && s !== '.' && s !== '..');
 const fail = code => { throw new Error(`DECISION_BASE_${code}`); };
