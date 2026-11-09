@@ -27,9 +27,11 @@ and results are not cached or logged.
 
 ## Public contract
 
-`b3.v3-public-interpretations/1` has exactly `schema`, `availability`, `selection`
-and `interpretations`. Availability is `none_released`, `no_applicable`,
-`not_evaluable` or `released`. Empty states carry no interpretation metadata.
+`b3.v3-public-interpretations/2` has exactly `schema`, `availability`, `selection`,
+`interpretations`, and `undetermined` (boolean). Availability is `none_released`, `no_applicable`,
+`not_evaluable` or `released`. Empty states carry no interpretation metadata;
+`undetermined` may be true only alongside released interpretations if another
+authorized candidate remains unresolved. This does not expose private content.
 A released item carries canonical public star/palace/cohost identities, source
 polarity, paragraphs, complete Vietnamese conditions/exclusions/cautions,
 source explanation and attribution, relation/source disclosure, actual
