@@ -1,0 +1,327 @@
+{
+ "schema": "b3.v3-wave-editorial-candidates/2",
+ "cohortId": "huynh-de-d2-cohort",
+ "about": "Private draft editorial preparation for one READY_PENDING_DECISION Huynh Đệ unit (J2:564 Thiên Tướng, solo; blockers P2-KIAN, P2-SHA, P2-SISHA, not active); no editorial approval or release decision.",
+ "author": {
+  "kind": "ai-agent",
+  "agent": "claude",
+  "role": "editorial-preparation",
+  "registeredEditorialReview": false
+ },
+ "unitsRef": {
+  "path": "docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json",
+  "sha256": "c2d85965269931113b0532487f4e29945986cdbeedaa164a0ad059bd803ba26f"
+ },
+ "sources": [
+  {
+   "id": "J2-564",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 564,
+   "endLine": 564,
+   "sha256": "12873d5b0aff78afa4adb182124f7f81c2f804392715f8e35034c03f690c5759",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "天相和平有二三人，見殺全無紫微同有三四人，武曲同二人，廉貞同二人，見羊陀火鈴空劫孤單。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-568",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 568,
+   "endLine": 568,
+   "sha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-569",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 569,
+   "endLine": 569,
+   "sha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-570",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 570,
+   "endLine": 570,
+   "sha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-571",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 571,
+   "endLine": 571,
+   "sha256": "97f5e553accf35972c74ba1e90e13fd27426e909e87305218ac09009b622cc5e",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "祿存相生有兄弟見殺克害招怨。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "J2-572",
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "startLine": 572,
+   "endLine": 572,
+   "sha256": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87",
+   "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+   "original": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+   "sourceAuthentication": "UNRESOLVED",
+   "rights": "UNRESOLVED"
+  },
+  {
+   "id": "P2-PACKET",
+   "path": "docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json",
+   "sha256": "c2d85965269931113b0532487f4e29945986cdbeedaa164a0ad059bd803ba26f",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen source unit"
+  },
+  {
+   "id": "P1-RELATIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/relations.json",
+   "sha256": "e269428566242f34d469e6458be1e81ea3ca4ec361c8fd656acd69d2323fb362",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "runtime relations and separate cell-dispute signals"
+  },
+  {
+   "id": "P1-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-domain-rulings-p1/conventions.json",
+   "sha256": "87c7cae61c1ce10893e2a4267258360215a43a98f4476c89522d6a10245d9bbe",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "source convention registry"
+  },
+  {
+   "id": "P2-CONVENTIONS",
+   "path": "docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json",
+   "sha256": "57157f09ce3b0bac15ed7284660f4360adfdb143a92a6d16e2e27e30c6f2354e",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "frozen P2 alternatives"
+  },
+  {
+   "id": "EDITORIAL-POLICY",
+   "path": "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md",
+   "sha256": "cf165d06b829a9a2f1efc2f9c47597e72ecd1704e7cce9824959a75b70f35624",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "editorial qualifications"
+  },
+  {
+   "id": "P6-PRESENTATION",
+   "path": "docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json",
+   "sha256": "ec54d07a5c660ee1a585ec0bccdcae2b6db0a033142dc4acd7a3f73b72b949f7",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "presentation contract"
+  },
+  {
+   "id": "DECISION-RECORD:P2-SETS",
+   "path": "docs/planning/adoption/P2-SETS.ai-delegated.json",
+   "sha256": "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb",
+   "hashMethod": "FULL_FILE_BYTES",
+   "role": "AI-delegated adoption record for MDC-P2SETS/1"
+  }
+ ],
+ "candidates": [
+  {
+   "unitId": "P2:thien_tuong:huynh_de:1",
+   "editorialVersion": "huynh-de-d2-vi/1",
+   "editorial": {
+    "paragraphs": [
+     "Toàn Thư luận Thiên Tướng ở cung Huynh Đệ: anh chị em hòa bình, có hai ba người. Sách nói ngay sau đó: “kiến sát toàn vô”, tức gặp sát tinh thì không có anh chị em nào. Đây là lời luận bất lợi của chính câu này và được trình bày đầy đủ."
+    ],
+    "conditionVi": "Thiên Tướng là chính tinh duy nhất ở cung Huynh Đệ (cung này ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Tướng đồng cung Tử Vi, Vũ Khúc hay Liêm Trinh, sách có câu riêng cho từng cặp sao ấy, nên lời luận này không áp dụng. Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
+    "exclusionVi": "Khi Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh (tứ sát) ở ngay cung Huynh Đệ, câu “kiến sát toàn vô” (không có anh chị em) được áp dụng thay cho lời luận hai ba người. Khi một sao tứ sát chỉ ở cung xung chiếu (đối cung), sách không nói rõ chữ “kiến” có gồm đối cung hay không, nên lời luận không được hiển thị và sao ấy được nêu ra, không bị bỏ qua. Khi Thất Sát, Địa Không, Địa Kiếp hoặc Kiếp Sát ở cung Huynh Đệ, chưa xác định được chữ “sát” có gồm các sao này hay không, nên lời luận không được hiển thị. Cuối mục, sách còn ghi “kiến Dương Đà Hỏa Linh Không Kiếp cô đơn”: khi Địa Không hoặc Địa Kiếp ở cung Huynh Đệ, anh chị em cô đơn, và lời luận hai ba người không áp dụng. Khi Văn Xương, Văn Khúc, Tả Phù hoặc Hữu Bật hoặc Lộc Tồn ở cung Huynh Đệ, các mục của những sao này có lời luận riêng về anh chị em (có câu tùy độ sáng, có câu nói “kiến sát” mà không rõ sao nào), nên lời luận không được hiển thị. Cách đọc chữ “sát” ở đây theo khuyến nghị quyết định MDC-P2SETS/1 (P2-SHA, P2-SISHA, P2-KIAN) do AI đề xuất, hiện chưa được kích hoạt; khi chưa kích hoạt, lời luận vẫn bị giữ lại.",
+    "cautionVi": "Đây là lời luận của sách cổ, không phải lời đoán chắc chắn về gia đình thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
+    "detailVi": "Câu gốc “Thiên Tướng hòa bình hữu nhị tam nhân, kiến sát toàn vô”: “hòa bình” ở đây được hiểu là anh chị em êm thuận, không phải mức sáng “bình” của sao; “kiến sát” là gặp sát tinh; “toàn vô” là không có ai. Theo khuyến nghị P2-SHA, chữ “sát” đứng một mình sau “kiến” là tứ sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) ở ngay cung này; câu “kiến sát toàn vô” chỉ gắn với vế Thiên Tướng, không mở rộng sang các vế Tử Vi, Vũ Khúc, Liêm Trinh đồng cung, vì ranh giới câu không chắc chắn. Có cách đọc khác cho chữ “sát” (chỉ Thất Sát, hoặc gồm cả Không Kiếp) chưa được chọn. Câu gốc không nêu điều kiện về tuổi, giới tính, độ sáng hay Tứ Hóa.",
+    "relationNoticeVi": "Lời luận này chỉ dành cho Thiên Tướng đứng một mình ở cung Huynh Đệ. Các câu về sao khác trong cung Huynh Đệ được trình bày riêng theo sao được chọn và không được gộp hay cộng trừ với lời luận này.",
+    "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Tướng trong phần cung Huynh Đệ.",
+    "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro."
+   },
+   "scope": "STAR_PLACEMENT",
+   "servedUnder": {
+    "decisions": [
+     "MDC-P2SETS/1#P2-KIAN",
+     "MDC-P2SETS/1#P2-SHA",
+     "MDC-P2SETS/1#P2-SISHA"
+    ],
+    "adoptionRecordSha256s": [
+     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+    ]
+   },
+   "anchors": {
+    "hostStarId": "thien_tuong",
+    "functionPalaceId": "huynh_de",
+    "cohostStarIds": [],
+    "cohostMode": "NAMED_IN_CONDITION"
+   },
+   "sentenceMap": [
+    {
+     "field": "paragraphs",
+     "sha256": "a1bc428249248b7e3a5f0ef4d4a5e0c4981aab52e81bfc736d3bf600a9ba26b3",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "conditionVi",
+     "sha256": "c60438ba627d1d2348da3a2cb6ee210b7dc8c549e5ffbc0690bccf8ef633b792",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "exclusionVi",
+     "sha256": "40e892aed7137d2558fc7a3133e8bf623305afd594b32955bd18420ad761e372",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "cautionVi",
+     "sha256": "930d787782cc1912e7163e11a9a3a4522a9587411215a90cf8de6941873a0fc7",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "detailVi",
+     "sha256": "ec1dfbeeaa027f366cbc520cbe54205b1063d2d762b70f139c0d7ada228a31f9",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "relationNoticeVi",
+     "sha256": "dd6252d8cef389bc2e22bdce730fd0806817a308e914a5e7d761d3cf78e46e49",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "attributionVi",
+     "sha256": "105dd87445bf1b059399fb10a109af60d4360474c5e1de80edeb7fdfb5eb8432",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    },
+    {
+     "field": "sourceDisclosureVi",
+     "sha256": "88cde041d965b81503c718a949e46d6321b2302180222fbfd072d928d3b9127c",
+     "sourceIds": [
+      "J2-564",
+      "J2-568",
+      "J2-569",
+      "J2-570",
+      "J2-571",
+      "J2-572",
+      "P2-PACKET",
+      "P1-RELATIONS",
+      "P1-CONVENTIONS",
+      "P2-CONVENTIONS",
+      "EDITORIAL-POLICY",
+      "P6-PRESENTATION",
+      "DECISION-RECORD:P2-SETS"
+     ]
+    }
+   ]
+  }
+ ]
+}
