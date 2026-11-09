@@ -1,0 +1,208 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/1",
+  "cohortId": "supporting-thai-tue-context-1",
+  "about": "Source-scoped supporting Mệnh clause with complete edition context and scoped identity mapping; no registered editorial review or publication.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex-supporting-tue-tuong-context",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json",
+    "sha256": "5ad55aae81c3d507c1ce9814d82e054922ba3f43a922ca23b9667300b84088b9"
+  },
+  "sources": [
+    {
+      "id": "T1-TUE-CAI-CLAUSE",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+      "startLine": 14,
+      "endLine": 14,
+      "sha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5",
+      "fullFileSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "- Cung Mệnh có Tuế, Cái tọa thủ đồng cung: ăn nói kiêu kỳ. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-THAI-TUE-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.58.txt",
+      "startLine": 1,
+      "endLine": 14,
+      "sha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+      "fullFileSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.58. Thái Tuế (Hỏa) \n- Khinh người, lạnh lùng, không thích giao thiệp, ít cảm tình. Biết xét đoán, \nhay lý luận. \n- Gặp nhiều sao sáng sủa tốt đẹp: nói năng đanh thép, hùng hồn. Chủ phú \nqúy, uy quyền. \n- Gặp Xương, Khúc, Khôi, Việt: kết hợp thành bộ Văn tinh: lợi ích cho \nviệc làm ăn, học hành, thi cử, cầu công danh. \n- Gặp Đà, Kỵ: ngăn trở mọi công việc, gây rắc rối, tổn hại đến công danh, \nquyền thế, tài lộc. Chủ thị phi, kiện cáo, tranh chấp, giam cầm, bệnh tật, tang \nthương. \n- Gặp Sát tinh: chiết giảm phúc thọ, tổn hại đến công danh, quyền thế, tài \nlộc. Gây ra nhiều sự chẳng lành. Chủ thị phi, kiện cáo, tù tội, bệnh tật, tai nạn, \ntang thương. \n- Cung Mệnh có Tuế, Cái tọa thủ đồng cung: ăn nói kiêu kỳ. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-HOA-CAI-CONTEXT",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/evidence/t1-section-3.44.txt",
+      "startLine": 1,
+      "endLine": 7,
+      "sha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+      "fullFileSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "3.44. Hoa Cái (Kim) \n- Đẹp đẽ, bên ngoài có vẻ uy nghi. Chủ phú qúy, quyền thế. \n- Lợi ích cho việc cầu công danh. \n- Gặp Hổ, Long, Phượng: kết hợp thành bộ sao Tứ Linh. Chủ công danh, \nchức vị, uy quyền. \n- Gặp Mộc, Riêu hội hợp: có tính dâm đãng. \n- Cung Mệnh có Cái, Tấn tọa thủ đồng cung: người thanh cao. ",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "thai-thu-lang-tan-bien",
+      "editionId": "tan-bien-retypeset-277-cover-1956",
+      "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION"
+    },
+    {
+      "id": "T1-TUE-CAI-MAPPING",
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+      "sha256": "8000085317df2b3e3cf116454aa157ab7d3a1f7dde00dc93f7923c0933e84fca",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+      "path": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/sources.json",
+      "sha256": "2ba5f3577e4bb65ae878f6846d8c03dc08f6dcbd7b6d2af02b99fc13edceb39f",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_descriptor"
+    },
+    {
+      "id": "T1-TUE-CAI-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-tue-cai-tuong/thai-tue-units.json",
+      "sha256": "5ad55aae81c3d507c1ce9814d82e054922ba3f43a922ca23b9667300b84088b9",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:thai_tue:menh:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_tue",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "hoa_cai"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-tue-cai-tuong-context.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Thái Tuế của Tân Biên, khi Thái Tuế và Hoa Cái cùng tọa thủ cung Mệnh, nguồn luận là ăn nói kiêu kỳ."
+        ],
+        "conditionVi": "Thái Tuế và Hoa Cái cùng tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét hai sao cùng tọa Mệnh; không chuyển lời luận sang Thân, cung khác, hội chiếu hoặc thời vận.",
+        "detailVi": "Mục 3.58 có tiêu đề Thái Tuế; mục 3.44 có tiêu đề Hoa Cái và dùng tên Cái trong cùng đoạn. Tuế và Cái được hiểu riêng trong phạm vi câu nguồn này.",
+        "relationNoticeVi": "Hoa Cái là sao đồng cung được nêu trong câu này. Những câu khác về cát tinh, sáng sủa hoặc Sát tinh trong mục Thái Tuế không được thêm làm điều kiện hay loại trừ cho câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.58 và 3.44, trang 47 và 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tuế và Cái đồng cung tại Mệnh ở mục 3.58; giữ trọn mục 3.58 và 3.44 để đối chiếu phạm vi và tên gọi trong cùng nguồn."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "fb090832bd432a1aae78f95e3c9dc6dda861dd45746c28bc30ea837081097903",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "471577bb3f1d3458857a7e9faab75b9ed1e424a53c0cd6ac9bccceee890570bc",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "13ee4becbd29d8690799bb3ed08c657fa462586bf010bb27b0dba29d08407bca",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "fab4003226b9d5dbbb8703db6862f38aad910151ff2dbf9c4bf26dc1db8ee9f9",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "29eb31886caebd47dd0e243901f5c45861292957759e6b83f05de78c2557dce5",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "dcda48b4e18ffa311b9c117245d73cc1b3a6cb1d3a4fbbd2b893e9c846faac05",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "540f99edef3996dc2b28c888edc828bd333e83d118450f46918d639f24827f6e",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b8fefc180adc53cd0ddcce210db436ed45daa5ae58bb83985ac9086ed55eeec1",
+          "sourceIds": [
+            "T1-TUE-CAI-CLAUSE",
+            "T1-THAI-TUE-CONTEXT",
+            "T1-HOA-CAI-CONTEXT",
+            "T1-TUE-CAI-MAPPING",
+            "T1-TUE-CAI-SOURCE-DESCRIPTOR",
+            "T1-TUE-CAI-UNITS"
+          ]
+        }
+      ]
+    }
+  ]
+}
