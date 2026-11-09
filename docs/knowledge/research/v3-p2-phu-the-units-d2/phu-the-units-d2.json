@@ -282,6 +282,55 @@
                     "operand": "formation"
                   }
                 ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "linh_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "dia_kiep"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
               }
             ]
           }
@@ -377,6 +426,11 @@
           "id": "RU.UNDEFINED_SET",
           "side": "exclusion",
           "path": "$.items[1].items[7].items[2]"
+        },
+        {
+          "id": "SCH.BRIGHTNESS",
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[2]"
         }
       ],
       "alternatives": [
@@ -536,6 +590,55 @@
                   {
                     "op": "or",
                     "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "dia_khong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "dia_kiep"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_the",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "kinh_duong"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "da_la"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "hoa_tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "linh_tinh"
+                      },
                       {
                         "op": "star_present",
                         "target": "phu_the",
@@ -736,6 +839,55 @@
                       {
                         "op": "or",
                         "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
                           {
                             "op": "star_present",
                             "target": "phu_the",
@@ -1056,6 +1208,55 @@
                         "operand": "formation"
                       }
                     ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1265,6 +1466,55 @@
                       {
                         "op": "or",
                         "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
                           {
                             "op": "star_present",
                             "target": "phu_the",
@@ -1508,6 +1758,55 @@
                         "operand": "formation"
                       }
                     ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1734,6 +2033,55 @@
                         "operand": "formation"
                       }
                     ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1943,6 +2291,55 @@
                       {
                         "op": "or",
                         "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_khong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "dia_kiep"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "unresolved",
+                        "operand": "formation"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "phu_the",
+                        "starId": "van_xuong"
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "kinh_duong"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "da_la"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "hoa_tinh"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "phu_the",
+                            "starId": "linh_tinh"
+                          },
                           {
                             "op": "star_present",
                             "target": "phu_the",
@@ -2455,6 +2852,108 @@
           "withinConventions": [
             "CO-1"
           ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8]",
+          "op": "and",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1]",
+          "op": "or",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[0]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[1]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[2]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[3]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[4]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[1].items[5]",
+          "op": "star_present",
+          "origin": "SOURCE_STATED",
+          "conventions": [],
+          "withinConventions": [
+            "CO-1"
+          ]
+        },
+        {
+          "side": "exclusion",
+          "path": "$.items[1].items[8].items[2]",
+          "op": "unresolved",
+          "origin": "RESEARCH_UNRESOLVED",
+          "conventions": [
+            "SCH.BRIGHTNESS"
+          ],
+          "withinConventions": [
+            "CO-1"
+          ]
         }
       ],
       "cohostStarId": null,
@@ -2505,7 +3004,7 @@
               "lfLineSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811"
             }
           ],
-          "rule": "CO-1 supporting-star arms (J2:592-597), each UNRESOLVED when the star is in Phu Thê: J2:592 Văn Xương 不宜陷地 (R-GRADE, D-1); J2:593 Văn Khúc 忌星 / 相生 (D-3, undefined set); J2:594 Lộc Tồn 截路空亡 / 相生 (空亡 not adopted, undefined set); J2:596 Kình Dương / Đà La 入廟…陷地早克 and J2:597 Hỏa Tinh / Linh Tinh 入廟…陷地刑克 (R-GRADE, D-1). J2:598 魁鉞 has no 刑克 verdict; J2:599 鬥君 is annual. J2:595 Tả Phù / Hữu Bật 諧老 runs the same way; its malefic limb 加羊陀火鈴空劫…宜年長剛強之妻 is open only for Không / Kiếp (the four 四殺 are already excluded): Tả / Hữu with Không / Kiếp in Phu Thê is UNRESOLVED."
+          "rule": "CO-1 supporting-star arms (J2:592-597), each UNRESOLVED when the star is in Phu Thê: J2:592 Văn Xương 不宜陷地 (R-GRADE, D-1) and 加羊陀火鈴空劫深忌 (any grade, with one of the six malefics: UNRESOLVED pending D-1); J2:593 Văn Khúc 忌星 / 相生 (D-3, undefined set); J2:594 Lộc Tồn 截路空亡 / 相生 (空亡 not adopted, undefined set); J2:596 Kình Dương / Đà La 入廟…陷地早克 and J2:597 Hỏa Tinh / Linh Tinh 入廟…陷地刑克 (R-GRADE, D-1). J2:598 魁鉞 has no 刑克 verdict; J2:599 鬥君 is annual. J2:595 Tả Phù / Hữu Bật 諧老 runs the same way; its malefic limb 加羊陀火鈴空劫…宜年長剛強之妻 is open only for Không / Kiếp (the four 四殺 are already excluded): Tả / Hữu with Không / Kiếp in Phu Thê is UNRESOLVED."
         }
       ],
       "notes": "Opening of the Thiên Đồng entry, kept whole with 夫宜長妻宜少. The tail 加四殺欠和生離 excludes it under P2-SISHA (four members in Phu Thê; opposite / 三方 only: UNRESOLVED); its adverse reading 欠和生離 is disclosed, never dropped or netted. The pair clauses 巨門同加四殺亦克, 太陰同助美容 and 天梁同極美夫婦 are separate readings. Solo-scoped (SCOPE-1 under D-8a): the entry names every possible co-host (thai_am, cu_mon, thien_luong), so each pair DOES_NOT_APPLY here. Decision-gated: READY_PENDING_DECISION on MDC-P2SETS/1#P2-SISHA only (recommended, not activated). P2-KIAN is not needed: the verb is 加, not 見, and the opposite / 三方 UNRESOLVED arm is the SISHA presence scope (independent of, and identical to, the KIAN host rule).",

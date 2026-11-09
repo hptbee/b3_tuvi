@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "05de6eed13e9b66c1286cd33f0f6c81a01ee9556a48f07f19a956723562f3011",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:22:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph and source explanation match J2:618 (天相無羊陀火鈴同有二子成器); the following tail 有殺先招祀子居長，親生一二子 and the end tail 見羊陀火鈴空劫必克，宜偏室生 are paraphrased accurately in exclusionVi. Quotations are short clause-level."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo gate (host_stars exact) matches conditionVi; Tử Vi/Vũ Khúc pairs excluded by their own clauses; Liêm Trinh pairing left UNRESOLVED. Exclusion arms (four sát in palace, opposite-palace arms UNRESOLVED, Thất Sát/Không/Kiếp/Kiếp Sát UNRESOLVED, end-tail six stars, Tả Phù/Lộc Tồn UNRESOLVED) all correspond to the prose. No invented brightness, stem, sex or Tứ Hóa condition; explanation states none exist."},
+        {"severity": "LOW", "text": "Alternatives SCOPE-1 and EX-1 (end tail binding only the 武曲同 clause) remain encoded as open alternatives; the default choice is conservative (more exclusion), acceptable."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Favourable reading kept at source strength ('hai con nên người'); adverse readings (adoption-first, 必克 hình khắc, palace-level 必然絕祀 and 方恐無兒) are stated in full with the source's differing certainty levels preserved, not softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is accurate and natural; 'thành khí' glossed as 'nên người, thành đạt'; 'tiên chiêu tự tử cư trưởng' rendered as adopting an heir as eldest son, correct."},
+        {"severity": "LOW", "text": "relationNoticeVi embeds Han characters (必然絕祀, 方恐無兒) inside Vietnamese prose; meaning is explained alongside, but presentation may be denser than needed for users."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Undefined sets ('sát', 'kỵ', 'phá sát', 'chư sát') and the Liêm Trinh case are disclosed as undetermined; sourceDisclosureVi states the interpretations follow AI-proposed recommendations (MDC-P2SETS/1), not an owner decision."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Child count is explicitly framed as a traditional expression; cautionVi and exclusionVi state 'tất' and the favourable reading are not certain predictions; no fertility claim about the reader (Rule G)."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Tức section; source authentication and rights disclosed as unresolved, not claimed; only short clause quotations used."}
+      ]
+    }
+  },
+  "summary": "Approved: the Thiên Tướng solo Tử Tức reading faithfully renders J2:618 with its conditions, all adjacent adverse clauses and undefined sets disclosed or left UNRESOLVED, polarity and certainty levels preserved, and no certain fertility prediction; only LOW/INFO notes (embedded Han characters, open conservative alternatives).",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

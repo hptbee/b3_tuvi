@@ -1,0 +1,90 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE",
+  "reviewedDigest": "ac65b35314268fd3aea38d325bb3394e45769ec2e395fce26e364338753f29b5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:17:56.296Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph renders J2:798 opening 天府安靜享福 as \"an tĩnh hưởng phúc\" (sống yên ổn và hưởng phúc); exclusion paraphrases the same line tail 加羊陀火鈴空劫耗忌勞苦過日 faithfully; supporting-star arms trace to J2:806-814. Quotation is short."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo gate (exact host_stars thien_phu) matches the entry structure where pair clauses with Tử Vi, Liêm Trinh, Vũ Khúc are separate; the listed branches Sửu, Mão, Tỵ, Mùi, Dậu, Hợi match engineObservedBranchIds. No sex, stem or brightness condition is invented for the host clause."
+        },
+        {
+          "severity": "LOW",
+          "text": "SCOPE-1 solo gate is a project convention (directional, not computable per owner D-8a); disclosed in conditionVi and relationNoticeVi."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable reading kept at source strength; the unfavourable tail (lao khổ quá nhật) is explicitly retained, not dropped, and caution says other adverse readings stay."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; classical star names and terms (sát tinh, Hóa Kỵ, Đại Hao, Tiểu Hao) preserved."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "HAO-B (Đại Hao only), 忌 = Đà La minority reading, disputed Tứ Hóa stems (e.g. Canh), and opposite-palace convention are all disclosed neutrally with UNRESOLVED outcomes."
+        },
+        {
+          "severity": "LOW",
+          "text": "Unit encodeStatus is READY_PENDING_DECISION with blockers MDC-D3/1#L-10 and MDC-P2SETS/1#P2-HAO; the chosen readings are disclosed with alternatives, so this is acceptable but the pending decisions should be tracked."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No scientific, medical or certain personal prediction; cautionVi states it is a classical reading, not a guarantee."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription juan 2, Phúc Đức section, Thiên Phủ entry; sourceAuthentication and rights remain UNRESOLVED and are not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Faithful, correctly conditioned paraphrase of J2:798 opening clause with the full adverse tail kept as exclusion and all school/convention disputes disclosed; approved.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

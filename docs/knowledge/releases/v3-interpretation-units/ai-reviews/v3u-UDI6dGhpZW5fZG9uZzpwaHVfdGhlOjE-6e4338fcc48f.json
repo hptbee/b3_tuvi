@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "6e4338fcc48f09677ed9d884fff08aa62d09226b25ae26cd33b3ce1f049c5ec8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:17:56Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph faithfully paraphrases J2-582 天同遲娶諧老，夫宜長妻宜少 (late marriage, harmony to old age, elder husband / younger wife). Supporting-star exclusions trace to J2-592..J2-597; quotations are short."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo host condition (exact) matches the entry naming Cự Môn, Thái Âm, Thiên Lương pairs separately. 加四殺 in-palace exclusion, opposite/三方 as UNRESOLVED, and supporting-star arms with UNRESOLVED brightness/formation operands are encoded without inventing sex, stem or Tứ Hóa conditions."},
+        {"severity": "LOW", "text": "The Kình Dương/Đà La/Hỏa Tinh/Linh Tinh brightness arms in CO-1 are subsumed by the EX-1 in-palace presence arm; harmless redundancy."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Favourable opening kept at source strength; the adverse tail 加四殺欠和生離 is disclosed in exclusionVi and sourceExplanationVi, not dropped, softened or netted."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "In sourceExplanationVi the pair clauses 'Thái Âm đồng trợ mỹ dung' and 'Thiên Lương đồng cực mỹ phu phụ' are left in Hán-Việt without gloss, unlike the Cự Môn clause."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The undefined 三方/opposite scope, brightness-table gap, and AI-proposed P2-SISHA interpretation of 四殺 are acknowledged neutrally."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi denies certainty about spouse, age or marital happiness; 生離 is explicitly not a certain prediction."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "text": "Public exclusionVi and sourceExplanationVi state that P2-SISHA is 'chưa được kích hoạt' and that 'khi chưa kích hoạt, lời luận này không được hiển thị', while the record is servedUnder MDC-P2SETS/1#P2-SISHA with an adoption record. Any served copy therefore displays a provenance/decision-status claim that is false at serving time and self-contradictory to the reader. The decision-status wording must reflect the adopted state (or be removed from public text) before release."},
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư (iztro transcription, juan 2, Phu Thê) is correct; sourceAuthentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Rejected: interpretation, conditions and polarity are faithful to J2-582 and related clauses, but public text asserts the governing P2-SISHA decision is not activated and that the reading is then not shown, which contradicts the record's served-under adoption and would be false whenever displayed.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

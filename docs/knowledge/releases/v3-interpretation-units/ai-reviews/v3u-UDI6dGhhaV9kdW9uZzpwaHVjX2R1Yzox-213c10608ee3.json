@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "213c10608ee3cb1fc046d4fc9b91880547414876db652bb9a39bbf656f381467",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:18:27Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The paragraph renders J2-792 太陽忙中發福 faithfully as 'mang trung phát phúc', blessed while busy. Only the four-character clause is quoted. The exclusion quote of J2-793 is short and correctly glossed."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The solo-host condition (host_stars exact [thai_duong]) matches the listed solo branches Tý, Thìn, Tỵ, Ngọ, Tuất and Hợi; the paired branches (Thái Âm Sửu/Mùi, Cự Môn Dần/Thân, Thiên Lương Mão/Dậu) are correctly excluded. No age, brightness or sex condition is invented."},
+        {"severity": "LOW", "text": "exclusionVi says the Văn Xương adverse clause applies 'khi gặp các sát tinh ấy', but the encoding (and J2-806 陷地遇…) also requires Văn Xương to be hãm (grade H). The prose is slightly broader than the encoded predicate. It does not change who receives the reading."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The favourable reading is not amplified. The adverse tail 終身不美 is kept verbatim in the exclusion with its meaning, and cautionVi states that other adverse readings are not cancelled."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The Vietnamese is natural and accurate. Classical terms (sát tinh, Hóa Kỵ, Đại Hao/Tiểu Hao, chính tinh) are kept."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The disputes over the 'hao' reading (Đại+Tiểu Hao vs only Đại Hao; Phá Quân excluded), the 'kỵ' reading (Hóa Kỵ vs Đà La minority), Tứ Hóa stem disagreements (e.g. Canh) and the opposite-palace convention are disclosed neutrally and left UNRESOLVED."},
+        {"severity": "LOW", "text": "The EX-1 alternative (the end tail 加羊陀火鈴空劫忌耗 may attach only at pair level and not reach the solo opening clause) and the SCOPE-1 alternative (the opening applying whenever Thái Dương is present) are not stated explicitly in the public text. The adopted conventions are the stricter, fail-closed choices, and relationNoticeVi signals the separate pair readings, so the omission is minor."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "There is no medical, mortality or certain personal prediction. cautionVi frames the reading as a classical statement, not a guarantee, and conditionVi limits it to fortune and wellbeing without generalising to the whole chart."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phúc Đức, Thái Dương entry is correct. sourceAuthentication and rights remain UNRESOLVED and are not claimed. The quotation is limited to short clauses, with the rest paraphrased."}
+      ]
+    }
+  },
+  "summary": "Approved. The solo-Thái Dương Phúc Đức opening clause is faithfully rendered with correct solo-branch scope, preserved adverse exclusions and disclosed hao/kỵ/Tứ Hóa/opposite-palace disputes. Two LOW notes: the Văn Xương prose omits the hãm qualifier present in the encoding, and the EX-1/SCOPE-1 alternatives are not spelled out publicly (the stricter conventions are adopted).",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

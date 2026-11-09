@@ -86,13 +86,15 @@ export const ROLES = {
     unresolved_support: [f => solo(f) && has(f.stars, VVL) && !has(f.stars, SISHA) && zoneClear(f), U, U],
     ta_huu_only: [f => solo(f) && has(f.stars, TH) && !has(f.stars, [...VVL, ...SISHA, ...KK]) && zoneClear(f), 'APPLIES', U],
     ta_huu_khong_kiep: [f => solo(f) && has(f.stars, TH) && has(f.stars, KK) && !has(f.stars, [...VVL, ...SISHA]) && zoneClear(f), U, U],
+    vx_khong_kiep: [f => solo(f) && f.stars.includes('van_xuong') && has(f.stars, KK) && !has(f.stars, SISHA) && zoneClear(f), U, U],
     wrong_host: [f => !f.stars.includes(HOST) && mains(f).length > 0, 'DOES_NOT_APPLY', U],
     listed_cohost_thai_am: [f => mains(f).includes(HOST) && mains(f).includes('thai_am'), 'DOES_NOT_APPLY', U],
     listed_cohost_cu_mon: [f => mains(f).includes(HOST) && mains(f).includes('cu_mon'), 'DOES_NOT_APPLY', U],
     listed_cohost_thien_luong: [f => mains(f).includes(HOST) && mains(f).includes('thien_luong'), 'DOES_NOT_APPLY', U],
 };
-const OPTIONAL = new Set(['ta_huu_khong_kiep']);
+const OPTIONAL = new Set(['ta_huu_khong_kiep', 'vx_khong_kiep']);
 export const WHY = {
+    vx_khong_kiep: 'Văn Xương with Địa Không or Địa Kiếp in Phu Thê beside a solo Thiên Đồng (J2:592 加羊陀火鈴空劫深忌, any grade): the arm is UNRESOLVED pending D-1, so the reading is never served.',
     positive: 'Thiên Đồng is the only main star in Phu Thê, no 四殺 member is in Phu Thê, its opposite palace or 三方, and no CO-1 supporting star is in Phu Thê: APPLIES once P2-SISHA is active.',
     sisha_kinh_duong: 'P2-SISHA member 擎羊 (Kình Dương) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active.',
     sisha_da_la: 'P2-SISHA member 陀羅 (Đà La) in Phu Thê beside a solo Thiên Đồng: 加四殺 fires: EXCLUDED once the decisions are active.',

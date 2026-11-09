@@ -1,0 +1,86 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "80e6e3732912015522d3450bef3c5507527f1c8b7156821b43cb12a1ca260c30",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:21:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph faithfully renders J2-582 opening clause (trì thú giai lão, phu nghi trưởng thê nghi thiếu); supporting-star clauses J2-592..597 are paraphrased accurately in exclusionVi; quotation is limited to short clause fragments."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition host_stars exact [thien_dong] in phu_the matches solo scope; pair clauses (Cự Môn, Thái Âm, Thiên Lương) are excluded and disclosed. Tứ sát in palace excludes; tam phương/xung chiếu arm is UNRESOLVED and disclosed; supporting-star arms fail closed with UNRESOLVED or hãm-địa brightness gates consistent with the prose."
+        },
+        {
+          "severity": "LOW",
+          "text": "Gloss \"lấy vợ (kết hôn) muộn\" plus the statement that the source gives no sex condition slightly broadens 娶, which is husband-perspective wording; the paragraph still says người chồng/người vợ, so the effect is minor."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable opening kept at source strength; the adverse tail 加四殺欠和生離 is stated in full (thiếu hòa thuận, có thể chia lìa khi còn sống), not softened and not netted against the favourable reading."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; classical terms (trì thú, giai lão, tứ sát, hãm địa, miếu địa, tiệt lộ không vong) are retained with glosses."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The AI-proposed P2-SISHA set reading and the unresolved zone scope and brightness table are acknowledged openly; the zone alternative is recorded, not hidden."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi explicitly denies any guarantee or certain prediction about spouse, age or marital happiness; no scientific or diagnostic claims."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Phu Thê; all citations carry sourceAuthentication and rights UNRESOLVED, and no authentication or rights clearance is claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Approved: the Thiên Đồng solo in Phu Thê reading faithfully renders the Toàn Thư clause, keeps the adverse tứ sát tail at full strength, encodes source-supported conditions with fail-closed UNRESOLVED arms that the prose discloses, and makes no certain prediction; one LOW note on the sex-neutral gloss of 娶.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

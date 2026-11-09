@@ -30,6 +30,9 @@ export const DECISIONS = { SISHA: 'MDC-P2SETS/1#P2-SISHA' };
 const gradeArm = s => and([sp(s, W), bright(s, GR)], 'PROJECT_CONVENTION', ['R-GRADE'], W);
 const openArm = (stars, conv) => and([stars.length === 1 ? sp(stars[0], W) : or(stars.map(s => sp(s, W)), 'SOURCE_STATED', [], W), unresolved(conv, W)], 'SOURCE_STATED', [], W);
 const taHuuKK = () => and([or(['ta_phu', 'huu_bat'].map(s => sp(s, W)), 'SOURCE_STATED', [], W), or(KK.map(s => sp(s, W)), 'SOURCE_STATED', [], W), unresolved(['RU.UNDEFINED_SET'], W)], 'SOURCE_STATED', [], W);
+// J2:592 加羊陀火鈴空劫深忌: Văn Xương with any of the six malefics in Phu Thê, at any grade. Its strength (深忌) and grade interplay
+// (不宜陷地) need D-1, so the arm is UNRESOLVED (review a9ca1fa20307ac425: the arm was gated only at hãm địa).
+const vxSat6 = () => and([sp('van_xuong', W), or(SAT6.map(s => sp(s, W)), 'SOURCE_STATED', [], W), unresolved(['SCH.BRIGHTNESS'], W)], 'SOURCE_STATED', [], W);
 const GRADE_ARMS = [0, 3, 4, 5, 6];
 const TAIL_C = ['EX-1'], ZONE_C = ['EX-2'];
 /** 加四殺 under P2-SISHA presence scope: a member in Phu Thê EXCLUDES; a member only elsewhere in tam phương tứ chính is UNRESOLVED. */
@@ -42,7 +45,7 @@ function sishaTail({ dropZone = false } = {}) {
 function exclusion({ dropCo1 = false, dropTail = false, dropArm = null, dropZone = false } = {}) {
     const arms = [
         gradeArm('van_xuong'), openArm(['van_khuc'], ['RU.UNDEFINED_SET']), openArm(['loc_ton'], ['RU.UNDEFINED_SET']),
-        gradeArm('kinh_duong'), gradeArm('da_la'), gradeArm('hoa_tinh'), gradeArm('linh_tinh'), taHuuKK(),
+        gradeArm('kinh_duong'), gradeArm('da_la'), gradeArm('hoa_tinh'), gradeArm('linh_tinh'), taHuuKK(), vxSat6(),
     ].filter((_, i) => i !== dropArm);
     const co1 = dropCo1 ? null : or(arms, 'PROJECT_CONVENTION', ['CO-1']);
     const items = [dropTail ? null : sishaTail({ dropZone }), co1].filter(Boolean);
@@ -61,7 +64,7 @@ export const LISTED_COHOSTS = ['thai_am', 'cu_mon', 'thien_luong'];
 const NOT_COMPUTABLE = ['SCOPE-1 (DIRECTIONAL, owner D-8a: not computable)', 'SCH.BRIGHTNESS (profile or table not approved: D-1; J2:592, 596, 597)', 'RU.UNDEFINED_SET (忌星 needs D-3; 截路空亡 not adopted; 相生 / 吉星 undefined: J2:593, 594, 595)',
     'EX-2 (P2-SISHA presence scope: a 四殺 member only in the opposite palace or 三方 is UNRESOLVED, never dropped)', 'EX-1 (J2:506 四殺 count gradation not collapsed: no count-graded reading is encoded; EXCLUDED states no count)'];
 const ARM_LINES = [592, 593, 594, 595, 596, 597];
-const ARM_RULE = 'CO-1 supporting-star arms (J2:592-597), each UNRESOLVED when the star is in Phu Thê: J2:592 Văn Xương 不宜陷地 (R-GRADE, D-1); J2:593 Văn Khúc 忌星 / 相生 (D-3, undefined set); J2:594 Lộc Tồn 截路空亡 / 相生 (空亡 not adopted, undefined set); J2:596 Kình Dương / Đà La 入廟…陷地早克 and J2:597 Hỏa Tinh / Linh Tinh 入廟…陷地刑克 (R-GRADE, D-1). J2:598 魁鉞 has no 刑克 verdict; J2:599 鬥君 is annual. J2:595 Tả Phù / Hữu Bật 諧老 runs the same way; its malefic limb 加羊陀火鈴空劫…宜年長剛強之妻 is open only for Không / Kiếp (the four 四殺 are already excluded): Tả / Hữu with Không / Kiếp in Phu Thê is UNRESOLVED.';
+const ARM_RULE = 'CO-1 supporting-star arms (J2:592-597), each UNRESOLVED when the star is in Phu Thê: J2:592 Văn Xương 不宜陷地 (R-GRADE, D-1) and 加羊陀火鈴空劫深忌 (any grade, with one of the six malefics: UNRESOLVED pending D-1); J2:593 Văn Khúc 忌星 / 相生 (D-3, undefined set); J2:594 Lộc Tồn 截路空亡 / 相生 (空亡 not adopted, undefined set); J2:596 Kình Dương / Đà La 入廟…陷地早克 and J2:597 Hỏa Tinh / Linh Tinh 入廟…陷地刑克 (R-GRADE, D-1). J2:598 魁鉞 has no 刑克 verdict; J2:599 鬥君 is annual. J2:595 Tả Phù / Hữu Bật 諧老 runs the same way; its malefic limb 加羊陀火鈴空劫…宜年長剛強之妻 is open only for Không / Kiếp (the four 四殺 are already excluded): Tả / Hữu with Không / Kiếp in Phu Thê is UNRESOLVED.';
 const TAIL_RULE = 'EX-1 entry-level tail 加四殺欠和生離 (J2:582, directly after the opening). P2-SISHA (SISHA-A, presence scope): members 擎羊 陀羅 火星 鈴星; at least one in Phu Thê EXCLUDES; a member only in the opposite palace or 三方 is UNRESOLVED (EX-2 zone arm; this is the P2-SISHA presence rule for the verb 加, independent of the 見 ruling P2-KIAN, which is therefore not a blocker); 空劫 / 忌 / 諸殺 are not members.';
 export const UNITS = [{
     id: 'P2:thien_dong:phu_the:1', host: 'thien_dong', cohost: null, palace: PALACE, line: 582, clause: '天同遲娶諧老，夫宜長妻宜少',

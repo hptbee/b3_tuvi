@@ -1,0 +1,86 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "7d69d3dfb210357c6f823339c5c8c6c1286587c9691c3ca9ef2c771e02485395",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T09:18:06Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "relationNoticeVi quotes J2:604 as containing 恐無子, but the cited source line reads 方恐無兒. A parenthetical presented as the source's own wording must match the cited text exactly; the meaning is equivalent but the quotation is misattributed wording."
+        },
+        {
+          "severity": "INFO",
+          "text": "The main clause, the following 有殺先招祀子居長親生一二子 clause and the J2:619 tail 見羊陀火鈴空劫必克宜偏室生 are rendered faithfully; J2:623 and J2:627 are summarised accurately."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Solo gate (Sửu, Mão, Tỵ, Mùi, Dậu, Hợi), Tử Vi/Vũ Khúc pair clauses, Liêm Trinh UNRESOLVED, four-malefic exclusion, undefined 殺 set, opposite-palace UNRESOLVED and Tả Phù/Lộc Tồn UNRESOLVED arms match the encoded definition; no age, sex, brightness or Tứ Hóa condition invented."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable reading kept at source strength; adverse adoption, 必克 and J2:604 絕祀/恐無兒 readings disclosed without softening, with 必然 vs 恐 strength difference preserved."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'thành khí' glossed as 'nên người, thành đạt' and 'thiên thất' as 'vợ lẽ' are acceptable; Vietnamese is natural and keeps classical terms."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Undefined 殺/忌/破殺/諸殺 sets and the AI-recommended (not owner-decided) readings MDC-P2SETS/1 are disclosed."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Child counts framed as traditional wording; cautionVi denies certainty; no medical or fertility prediction about the reader."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attributed to Toàn Thư quyển 2 (iztro copy); source authentication and rights stated as unresolved, not claimed."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected: the record is otherwise faithful, correctly conditioned and polarity-preserving, but relationNoticeVi misquotes J2:604 (恐無子 instead of the source's 方恐無兒); correct the quoted Han wording and resubmit.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
