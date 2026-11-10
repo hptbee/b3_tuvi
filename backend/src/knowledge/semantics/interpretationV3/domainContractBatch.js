@@ -263,6 +263,74 @@ function m3Intrinsic(handle, view, info, ctx) {
 }
 
 /**
+ * Palace-family (wave 5) unit whose source is READY_PENDING_DECISION with decision keys in `blockers` (p2Encoding.palacePendingDecisions).
+ * Gate: every listed key must be active in this capability (resolved from the trusted base, like M3); otherwise the result is exactly the
+ * default evaluation (UNRESOLVED, P2_DECISION_PENDING). With every key active:
+ *   * D-1 (MDC-D1-D6/1#D1) evaluates brightness leaves with the bound J2 profile hook; L-10 (MDC-D3/1#L-10) evaluates Hoa leaves under every
+ *     registered complete profile and is determinate only when all agree (natal only, the D3-AM2/AM3 guards, the runtime casting check);
+ *   * an MDC-P2SETS/1 key authorises the unit's explicit member encoding; it adds no hook;
+ *   * a listed D-1 / L-10 key whose leaves the unit does not have is refused (P2_DECISION_NOT_USED), never silently accepted;
+ *   * the chart guards of the open gate apply (calendar certainty COMPUTED, complete host_stars inventory, L-10 casting).
+ * A positive is lifted to APPLIES_UNDER_CONVENTION (meta.lifted, meta.decisions = the listed keys); a negative is restored. UNRESOLVED,
+ * CONTESTED and NOT_EVALUABLE are never changed. Every failure leaves the unit UNRESOLVED with its reason.
+ */
+function p2Intrinsic(handle, info, ctx) {
+    const { chartHandle, capability } = ctx;
+    return p2PendingOutcome(info, ctx, {
+        baseline: () => evaluateV3Applicability(handle, chartHandle),
+        overlay: (leafHook) => channel.evaluateWithOverlay(handle, chartHandle, { leafHook, deferAuthority: true }, capability),
+    });
+}
+
+/**
+ * The decision logic of p2Intrinsic over injected evaluations (pure; exported for tests). It grants nothing: its inputs are the
+ * results of the capability-checked evaluator, and `ctx.active` is the capability's active set.
+ */
+export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
+    const active = ctx.active;
+    const unit = info.unit, pending = [...info.pendingDecisions].sort();
+    const missing = pending.filter((k) => !active.has(k));
+    if (missing.length) {
+        const meta = metaOf(ctx, { reasons: missing.map((k) => `P2_DECISION_NOT_ACTIVE:${k}`) });
+        return { ...baseline(), domainContracts: meta };
+    }
+    const failures = [];
+    const brightness = hasOp(unit.condition, 'brightness') || hasOp(unit.exclusion, 'brightness');
+    const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
+    if (pending.includes(DK.D1) && !brightness) failures.push(`P2_DECISION_NOT_USED:${DK.D1}`);
+    if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
+    const d1 = pending.includes(DK.D1) && brightness ? ctx.d1Hook : null;
+    const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
+    const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
+    let base, merge = null, hoaGuards = [];
+    if (l10) {
+        const lexical = lexicalGuardKinds(unit.statement.clause);
+        const guards = { huaX: info.hoaLexicalAlternative === true, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
+        hoaGuards = hoaGuardReasons(unit, guards);
+        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), d1)));
+        merge = mergeProfiles(runs, ctx.natalStem, slots);
+        base = merge.merged;
+    } else base = overlay(d1);
+    const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
+    finishDecisions(meta, pending);
+    meta.details.p2Pending = pending;
+    if (!base.domainOverlay?.authorityError) return { ...strip(base), domainContracts: meta }; // not determinate: unchanged
+    if (pinProblem) failures.push(pinProblem);
+    failures.push(...hoaGuards);
+    if (merge && !merge.agree) { failures.push('TU_HOA_PROFILE_DEPENDENT'); meta.details.tuHoa = { byProfile: merge.byProfile, cells: merge.cells }; }
+    failures.push(...domainContractChartGuards([unit.condition, unit.exclusion], ctx, l10));
+    if (failures.length) {
+        meta.reasons = [...new Set([...meta.reasons, ...failures])];
+        return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
+    }
+    const d1Rows = contractRows(base).filter((r) => r.contract.contract === D1_CONTRACT && r.contract.attribution);
+    if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
+    if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
+    meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;
+    return { ...strip(base), result: POSITIVE.has(base.result) ? 'APPLIES_UNDER_CONVENTION' : base.result, domainContracts: meta };
+}
+
+/**
  * Relationship-resolved internal corpus evaluation under the M3 domain decisions. Never a publication permission.
  * `capability` must be minted by domainContracts/authority.js (owner adoption) or simulation.js (tests/scripts); a forged object
  * fails the batch with CONTRACT_AUTHORITY_INVALID. With no active decision the result is exactly evaluateV3Batch's.
@@ -305,7 +373,8 @@ function evaluateUnderCapability(handles, chartHandle, capability, options) {
     return channel.evaluateBatchWithIntrinsic(handles, chartHandle, (handle) => {
         const info = inspectPreparedP2Unit(handle);
         const view = info ? m3.units.get(info.unit.unitId) : null;
-        if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 units: untouched
+        if (info?.pendingDecisions?.length) return p2Intrinsic(handle, info, ctx); // palace-family unit waiting on decision keys (checked first)
+        if (!view) return evaluateV3Applicability(handle, chartHandle); // legacy P2 / Ref001 / P3 / P4 / READY palace units: untouched
         return m3Intrinsic(handle, view, info, ctx);
     }, capability);
 }

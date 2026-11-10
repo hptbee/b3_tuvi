@@ -137,9 +137,9 @@ const otherCases=[
  // Thái Âm sole: only the D-8a 02 applies (was no_applicable).
  ['Thái Âm conditions absent',birth(10,9,1991,12,-1),['02'],false,'released','thai_am'],
  ['Thái Âm 02 solo (D-8a)',birth(22,4,2018,22,-1),['02'],false,'released','thai_am'],
- // Thiên Đồng 04a is WITHHELD on main (V3_PUBLIC_RIGHTS_WORDING gate): nothing is served and it is no longer a witness.
- ['Thiên Đồng 04a Hợi Canh (withheld)',birth(23,2,2000,5,-1),[],false,'no_applicable','thien_dong'],
- ['Thiên Đồng 04a male peer (withheld)',birth(23,2,2000,5,1),[],false,'no_applicable','thien_dong'],
+ // Thiên Đồng 04a is served again at its post-release-corrected digest (V3-QA-02, REVISIONS-15).
+ ['Thiên Đồng 04a Hợi Canh',birth(23,2,2000,5,-1),['04a'],false,'released','thien_dong'],
+ ['Thiên Đồng 04a male peer',birth(23,2,2000,5,1),['04a'],false,'released','thien_dong'],
  ['Thiên Đồng 04a wrong stem',birth(11,9,2016,20,-1),[],false,'no_applicable','thien_dong'],
  ['Thiên Đồng Dậu Canh Q&A context only',birth(14,9,2020,21,1),[],false,'no_applicable','thien_dong'],
  ['Tử Vi 09',birth(5,2,2013,2,-1),['09'],false,'released','tu_vi'],
@@ -166,7 +166,12 @@ const otherCases=[
  // Thất Sát 19 is withheld by its OD-PP-1 commissioned rejection: Thất Sát has no released Mệnh reading.
  ['Thất Sát 19 solo female, withheld',birth(28,12,1978,16,-1),[],false,'no_applicable','that_sat'],
  ['Thất Sát 19 co-hosted, withheld',birth(20,12,1988,18,-1),[],false,'no_applicable','that_sat'],
- ['Thất Sát 19 male',birth(18,9,1982,9,1),[],false,'no_applicable','that_sat']
+ ['Thất Sát 19 male',birth(18,9,1982,9,1),[],false,'no_applicable','that_sat'],
+ // Served under the owner-adopted D-8 S1/S2 (D8-REG) decision, active from the #430 accepted base: literal engine-cast witnesses of Thiên Cơ 03a.
+ ['Thiên Cơ 03a positive (D-8)',birth(9,4,1989,0,1),['03a'],false,'released','thien_co'],
+ ['Thiên Cơ 03a UNRESOLVED',birth(9,5,1970,10,-1),[],false,'not_evaluable','thien_co'],
+ ['Thiên Cơ 03a negative',birth(17,11,1975,16,1),[],false,'no_applicable','thien_co'],
+ ['Thiên Cơ 03a negative (female)',birth(12,10,1981,14,-1),[],false,'no_applicable','thien_co']
 ];
 // Released Ref001 co-host units outside Mệnh, engine casts checked by the backend wave regression
 // (Tham Lang / Phúc Đức :2 and Liêm Trinh / Mệnh 09 above are engine casts found against the committed runtime).
@@ -180,7 +185,7 @@ const palaceCases=[
  ['Thất Sát + Tử Vi at Thiên Di',birth(1,6,1960,14,1),['P2:that_sat:thien_di:5'],false,'released','that_sat','thien_di'],
  // Undetermined since batch 2: the solo opening P2:tu_vi:tai_bach:2 does not apply here, but its SCOPE-1 ADD alternative would.
  ['Tử Vi + Thiên Phủ at Tài Bạch',birth(7,1,1960,14,-1),['P2:tu_vi:tai_bach:1'],true,'released','tu_vi','tai_bach'],
- ['Thiên Phủ + Tử Vi at Tài Bạch (REVISIONS-9 successor)',birth(7,1,1960,14,-1),['P2:thien_phu:tai_bach:1'],false,'released','thien_phu','tai_bach'],
+ ['Thiên Phủ + Tử Vi at Tài Bạch (REVISIONS-9 successor; undetermined since batch 5: SCOPE-1 ADD of P2:thien_phu:tai_bach:2)',birth(7,1,1960,14,-1),['P2:thien_phu:tai_bach:1'],true,'released','thien_phu','tai_bach'],
  // Tài Bạch batch 2 (solo openings; engine-cast witnesses of docs/knowledge/research/v3-p2-tai-bach-units-2).
  ['Tử Vi alone at Tài Bạch',birth(28,6,1960,6,1),['P2:tu_vi:tai_bach:2'],false,'released','tu_vi','tai_bach'],
  ['Thiên Cơ alone at Tài Bạch',birth(4,4,1960,0,1),['P2:thien_co:tai_bach:1'],false,'released','thien_co','tai_bach'],
@@ -191,20 +196,105 @@ const palaceCases=[
  ['Cự Môn + Thiên Cơ at Tài Bạch',birth(16,4,1961,18,1),['P2:cu_mon:tai_bach:2'],true,'released','cu_mon','tai_bach'],
  ['Thiên Đồng + Cự Môn at Tài Bạch',birth(25,4,1961,22,1),['P2:thien_dong:tai_bach:2'],true,'released','thien_dong','tai_bach'],
  ['Cự Môn + Thiên Đồng at Tài Bạch',birth(25,4,1961,22,1),['P2:cu_mon:tai_bach:3'],true,'released','cu_mon','tai_bach'],
+ // Tài Bạch batch 5 (engine-cast witness of docs/knowledge/research/v3-p2-tai-bach-units-5).
+ ['Thiên Phủ alone at Tài Bạch',birth(16,4,1960,14,1),['P2:thien_phu:tai_bach:2'],false,'released','thien_phu','tai_bach'],
+ // Thiên Di batch 1 (engine-cast witnesses of docs/knowledge/research/v3-p2-thien-di-units).
+ ['Tử Vi + Thiên Phủ at Thiên Di',birth(28,2,1960,14,1),['P2:tu_vi:thien_di:1'],false,'released','tu_vi','thien_di'],
+ ['Tử Vi + Thiên Tướng at Thiên Di',birth(16,1,1960,6,1),['P2:tu_vi:thien_di:2'],false,'released','tu_vi','thien_di'],
+ ['Thái Dương alone at Thiên Di',birth(1,3,1960,20,1),['P2:thai_duong:thien_di:1'],false,'released','thai_duong','thien_di'],
+ ['Thiên Đồng alone at Thiên Di',birth(4,1,1960,18,1),['P2:thien_dong:thien_di:1'],false,'released','thien_dong','thien_di'],
+ // Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair (r2 packet positive_a: clean of CO-1 supporting-star arms).
+ ['Thất Sát + Liêm Trinh at Quan Lộc',birth(13,2,1960,10,1),['P2:that_sat:quan_loc:2'],false,'released','that_sat','quan_loc'],
+ ['Liêm Trinh + Thất Sát at Quan Lộc',birth(13,2,1960,10,1),['P2:liem_trinh:quan_loc:2'],false,'released','liem_trinh','quan_loc'],
+ // Nô Bộc batch 1 (engine-cast witnesses of docs/knowledge/research/v3-p2-no-boc-units).
+ ['Tử Vi + Thiên Tướng at Nô Bộc',birth(16,1,1960,4,1),['P2:tu_vi:no_boc:1'],false,'released','tu_vi','no_boc'],
+ ['Thiên Phủ alone at Nô Bộc',birth(16,1,1960,18,1),['P2:thien_phu:no_boc:1'],false,'released','thien_phu','no_boc'],
+ // undetermined: the solo opening P2:thien_phu:no_boc:1 is DOES_NOT_APPLY here only under SCOPE-1 (its SOLO_GATE_REMOVE alternative applies).
+ ['Thiên Phủ + Tử Vi at Nô Bộc',birth(22,2,1960,10,1),['P2:thien_phu:no_boc:2'],true,'released','thien_phu','no_boc'],
+ ['Thiên Tướng + Tử Vi at Nô Bộc',birth(16,1,1960,4,1),['P2:thien_tuong:no_boc:1'],false,'released','thien_tuong','no_boc'],
+ // Phúc Đức batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units).
+ ['Thiên Cơ + Thiên Lương at Phúc Đức',birth(16,4,1960,16,-1),['P2:thien_co:phuc_duc:1'],false,'released','thien_co','phuc_duc'],
+ ['Thiên Đồng + Thiên Lương at Phúc Đức',birth(10,1,1960,2,-1),['P2:thien_dong:phuc_duc:1'],false,'released','thien_dong','phuc_duc'],
+ ['Thiên Đồng + Thái Âm at Phúc Đức',birth(28,1,1960,20,-1),['P2:thien_dong:phuc_duc:2'],false,'released','thien_dong','phuc_duc'],
+ ['Thái Âm + Thiên Đồng at Phúc Đức',birth(28,1,1960,20,-1),['P2:thai_am:phuc_duc:1'],false,'released','thai_am','phuc_duc'],
+ // Phu Thê batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units).
+ ['Liêm Trinh + Thất Sát at Phu Thê',birth(10,3,1961,22,1),['P2:liem_trinh:phu_the:1'],false,'released','liem_trinh','phu_the'],
+ ['Thất Sát + Liêm Trinh at Phu Thê',birth(10,3,1961,22,1),['P2:that_sat:phu_the:1'],false,'released','that_sat','phu_the'],
+ ['Thiên Cơ + Thiên Lương at Phu Thê',birth(1,3,1960,18,1),['P2:thien_co:phu_the:1'],false,'released','thien_co','phu_the'],
+ ['Thiên Lương + Thiên Cơ at Phu Thê',birth(1,3,1960,18,1),['P2:thien_luong:phu_the:1'],false,'released','thien_luong','phu_the'],
+ // Phúc Đức batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phuc-duc-units-2).
+ ['Tử Vi + Phá Quân at Phúc Đức',birth(16,4,1961,10,1),['P2:tu_vi:phuc_duc:1'],false,'released','tu_vi','phuc_duc'],
+ ['Cự Môn + Thiên Cơ at Phúc Đức',birth(1,3,1961,2,1),['P2:cu_mon:phuc_duc:1'],false,'released','cu_mon','phuc_duc'],
+ ['Thiên Tướng + Tử Vi at Phúc Đức',birth(10,4,1960,4,-1),['P2:thien_tuong:phuc_duc:1'],false,'released','thien_tuong','phuc_duc'],
+ ['Phá Quân + Liêm Trinh at Phúc Đức',birth(16,2,1961,2,1),['P2:pha_quan:phuc_duc:1'],false,'released','pha_quan','phuc_duc'],
+ // Điền Trạch batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-dien-trach-units).
+ ['Liêm Trinh + Thất Sát at Điền Trạch',birth(1,4,1961,10,1),['P2:liem_trinh:dien_trach:1'],false,'released','liem_trinh','dien_trach'],
+ ['Liêm Trinh + Thiên Tướng at Điền Trạch',birth(16,1,1960,8,1),['P2:liem_trinh:dien_trach:2'],false,'released','liem_trinh','dien_trach'],
+ // Tử Tức / Phụ Mẫu batch 1 (engine-cast positives; OD-H5-SCOPE-01 section notice).
+ ['Vũ Khúc + Tham Lang at Tử Tức',birth(25,3,1961,22,1),['P2:vu_khuc:tu_tuc:1'],false,'released','vu_khuc','tu_tuc'],
+ ['Liêm Trinh + Thiên Phủ at Tử Tức',birth(28,2,1960,4,-1),['P2:liem_trinh:tu_tuc:1'],false,'released','liem_trinh','tu_tuc'],
+ ['Thiên Phủ + Vũ Khúc at Tử Tức',birth(16,1,1960,20,1),['P2:thien_phu:tu_tuc:1'],false,'released','thien_phu','tu_tuc'],
+ ['Cự Môn + Thiên Cơ at Tử Tức',birth(16,1,1960,2,1),['P2:cu_mon:tu_tuc:1'],false,'released','cu_mon','tu_tuc'],
+ ['Thiên Lương + Thiên Cơ at Tử Tức',birth(1,3,1960,16,-1),['P2:thien_luong:tu_tuc:1'],false,'released','thien_luong','tu_tuc'],
+ ['Tử Vi + Thiên Tướng at Phụ Mẫu',birth(16,1,1960,20,1),['P2:tu_vi:phu_mau:1'],false,'released','tu_vi','phu_mau'],
+ ['Liêm Trinh + Thiên Phủ at Phụ Mẫu',birth(7,1,1960,20,1),['P2:liem_trinh:phu_mau:1'],false,'released','liem_trinh','phu_mau'],
+ ['Thiên Phủ + Tử Vi at Phụ Mẫu',birth(1,1,1960,0,1),['P2:thien_phu:phu_mau:1'],false,'released','thien_phu','phu_mau'],
+ ['Thiên Tướng + Tử Vi at Phụ Mẫu',birth(16,1,1960,20,1),['P2:thien_tuong:phu_mau:1'],false,'released','thien_tuong','phu_mau'],
+ // Phụ Mẫu batch 2 solo openings (engine-cast positives; OD-H5-SCOPE-01 section notice).
+ ['Vũ Khúc alone at Phụ Mẫu',birth(28,4,1960,16,-1),['P2:vu_khuc:phu_mau:1'],false,'released','vu_khuc','phu_mau'],
+ ['Thất Sát alone at Phụ Mẫu',birth(13,1,1960,0,1),['P2:that_sat:phu_mau:1'],false,'released','that_sat','phu_mau'],
+ ['Phá Quân alone at Phụ Mẫu',birth(10,1,1960,8,1),['P2:pha_quan:phu_mau:1'],false,'released','pha_quan','phu_mau'],
+ // Điền Trạch batch 3 (engine-cast positive of docs/knowledge/research/v3-p2-dien-trach-units-3).
+ ['Thiên Tướng + Tử Vi at Điền Trạch',birth(1,3,1960,4,-1),['P2:thien_tuong:dien_trach:1'],false,'released','thien_tuong','dien_trach'],
+ // Huynh Đệ batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-huynh-de-units).
+ ['Thiên Phủ alone at Huynh Đệ',birth(25,2,1960,4,1),['P2:thien_phu:huynh_de:1'],false,'released','thien_phu','huynh_de'],
+ // Huynh Đệ batch 2 (engine-cast positive of docs/knowledge/research/v3-p2-huynh-de-units-2).
+ ['Thất Sát at Huynh Đệ (Tý/Ngọ/Dần/Thân)',birth(16,1,1960,0,1),['P2:that_sat:huynh_de:1'],false,'released','that_sat','huynh_de'],
+ // Tật Ách batch 1 (engine-cast positives of docs/knowledge/research/v3-p2-tat-ach-units); Thiên Phủ :1 is released below as its REVISIONS-14 successor.
+ ['Tử Vi alone at Tật Ách',birth(28,1,1960,6,1),['P2:tu_vi:tat_ach:1'],false,'released','tu_vi','tat_ach'],
+ ['Thiên Tướng alone at Tật Ách',birth(1,1,1960,22,-1),['P2:thien_tuong:tat_ach:1'],false,'released','thien_tuong','tat_ach'],
+ ['Thất Sát alone at Tật Ách',birth(1,1,1960,0,1),['P2:that_sat:tat_ach:1'],false,'released','that_sat','tat_ach'],
+ ['Phá Quân alone at Tật Ách',birth(16,1,1960,20,1),['P2:pha_quan:tat_ach:1'],false,'released','pha_quan','tat_ach'],
+ // Thiên Di batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-thien-di-units-2).
+ ['Thiên Cơ alone at Thiên Di',birth(10,1,1960,14,1),['P2:thien_co:thien_di:1'],false,'released','thien_co','thien_di'],
+ ['Cự Môn alone at Thiên Di',birth(10,1,1960,6,1),['P2:cu_mon:thien_di:1'],false,'released','cu_mon','thien_di'],
+ ['Thiên Tướng alone at Thiên Di',birth(19,3,1960,20,1),['P2:thien_tuong:thien_di:1'],false,'released','thien_tuong','thien_di'],
+ ['Thiên Lương alone at Thiên Di',birth(13,3,1960,18,1),['P2:thien_luong:thien_di:1'],false,'released','thien_luong','thien_di'],
+ // Quan Lộc batch 3 (engine-cast positive of docs/knowledge/research/v3-p2-quan-loc-units-3).
+ ['Tử Vi + Phá Quân at Quan Lộc',birth(19,2,1961,10,1),['P2:tu_vi:quan_loc:2'],false,'released','tu_vi','quan_loc'],
+ ['Phá Quân + Tử Vi at Quan Lộc',birth(19,2,1961,10,1),['P2:pha_quan:quan_loc:4'],false,'released','pha_quan','quan_loc'],
+ // Nô Bộc batch 2 (engine-cast positive of docs/knowledge/research/v3-p2-no-boc-units-2).
+ ['Thất Sát alone at Nô Bộc',birth(4,1,1960,20,-1),['P2:that_sat:no_boc:1'],false,'released','that_sat','no_boc'],
+ // Phu Thê batch 2 (engine-cast positives of docs/knowledge/research/v3-p2-phu-the-units-2).
+ ['Tử Vi alone at Phu Thê',birth(7,2,1960,12,1),['P2:tu_vi:phu_the:1'],false,'released','tu_vi','phu_the'],
+ ['Cự Môn alone at Phu Thê',birth(28,1,1960,12,1),['P2:cu_mon:phu_the:1'],false,'released','cu_mon','phu_the'],
+ ['Thiên Tướng alone at Phu Thê',birth(28,1,1960,2,1),['P2:thien_tuong:phu_the:1'],false,'released','thien_tuong','phu_the'],
+ // Điền Trạch batch 4 (engine-cast positives of docs/knowledge/research/v3-p2-dien-trach-units-4).
+ ['Thiên Cơ alone at Điền Trạch',birth(1,1,1960,8,1),['P2:thien_co:dien_trach:1'],false,'released','thien_co','dien_trach'],
+ ['Thiên Phủ alone at Điền Trạch',birth(4,1,1960,14,1),['P2:thien_phu:dien_trach:1'],false,'released','thien_phu','dien_trach'],
+ // Withheld-unit fixes (REVISIONS-14; engine-cast positives of the units' own witness files).
+ ['Tử Vi alone at Điền Trạch',birth(10,3,1960,0,1),['P2:tu_vi:dien_trach:1'],false,'released','tu_vi','dien_trach'],
+ ['Thiên Lương + Thiên Cơ at Điền Trạch',birth(7,3,1960,4,-1),['P2:thien_luong:dien_trach:1'],false,'released','thien_luong','dien_trach'],
+ ['Tử Vi alone at Huynh Đệ',birth(4,3,1960,16,1),['P2:tu_vi:huynh_de:1'],false,'released','tu_vi','huynh_de'],
+ ['Thiên Phủ alone at Tật Ách',birth(22,2,1960,8,1),['P2:thien_phu:tat_ach:1'],false,'released','thien_phu','tat_ach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id)))];
- expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));// Thiên Cơ 03a (D8-REG) is released but not served, so it has no rendering witness yet.
- expect(artifact.candidates).toHaveLength(67);expect(committedReleasedCount).toBe(45);
- // Exact held cohort: historical withdrawals/rights/Quan Lộc plus eight source-bound supporting records without reviews.
- expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:thien_dong:04a','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1']);
+ expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
+ expect(artifact.candidates).toHaveLength(135);expect(committedReleasedCount).toBe(106);
+ // Preserve main's held cohort plus eight source-bound supporting records without editorial approvals.
+ expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:pha_quan:dien_trach:1','P2:thien_dong:dien_trach:1','P2:thien_tuong:huynh_de:1','P2:thien_dong:phu_the:1','P2:thai_duong:phuc_duc:1','P2:thien_phu:phuc_duc:1','P2:thien_tuong:tai_bach:2','P2:thien_tuong:tai_bach:3','P2:cu_mon:tat_ach:1','P2:thien_tuong:tu_tuc:1','P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1']);
 });
-it.each([['Hợi Canh',birth(23,2,2000,5,-1)],['male peer',birth(23,2,2000,5,1)]])('Thiên Đồng 04a %s: held by the rights-wording gate, so no Thiên Đồng reading is served',async(label,input)=>{
+// Post-release corrections (REVISIONS-15): the corrected text is served on real charts, the defective text is not.
+it.each([
+ ['Thiên Đồng 04a Hợi Canh','thien_dong',birth(23,2,2000,5,-1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
+ ['Thiên Đồng 04a male peer','thien_dong',birth(23,2,2000,5,1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
+ ['Thiên Tướng + Tử Vi at Điền Trạch','thien_tuong',birth(1,3,1960,4,-1),'với cách nói khác','hữu kiến thành gia nghiệp']
+])('post-release correction %s: corrected text served, defective text absent',async(label,starId,input,present,absent)=>{
  const response=await remote('/api/released-interpretations/v3/chart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input})});
- expect(response.status).toBe(200);const batch=await response.json();
- const thienDong=batch.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong');
- expect(thienDong.some(r=>r.availability==='released')).toBe(false);
+ expect(response.status).toBe(200);const text=JSON.stringify(await response.json());
+ expect(text).toContain(present);expect(text).not.toContain(absent);
 });
 it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s',async(label,input,ids,undetermined,availability,starId,palaceId='menh')=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};

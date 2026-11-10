@@ -1,0 +1,23 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox",
+  "reviewedDigest": "793b906be3353ff7aedf31ca32fc0b193848bfc532b31cf1177986eff19d67e5",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-09T07:31:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Paragraph renders J2-779 opening clause 破軍在子午宮守祖業榮昌，但見有進退 faithfully (thu to nghiep, vinh xuong, tien thoai); quotations of the tail clauses and Tu Vi/Liem Trinh co-host clauses match the source line; quotes are short."}]},
+    "conditional_applicability": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Condition keeps Pha Quan solo in Dien Trach at Ty/Ngo (branch exclusion of all other branches); no age, sex or brightness condition invented. Tail exclusions (Duong Da Hoa Linh, hao/ky) and supporting-star Khong/Kiep arms are encoded; open conventions (SCOPE-1, EX-1, B3-ADJ-v1-016, DSP-12, SCH.TU_HOA, CO-1, R-GRADE) are carried as disclosed alternatives."}, {"severity": "LOW", "text": "Exclusion items[3] contains arms (da_la, linh_tinh, kinh_duong at H) already subsumed by items[1]; logically harmless redundancy."}]},
+    "polarity_preservation": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Mixed polarity kept: both the favourable (giu to nghiep, vinh xuong) and unfavourable (luc tien luc lui) halves, plus the adverse tails (thoai to dien thieu, toan vo) disclosed without softening."}]},
+    "vietnamese_accuracy": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Vietnamese is accurate and natural; classical terms (to nghiep, dien trach, hao, ky) preserved with glosses."}]},
+    "disputes_and_gaps": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Hao (Dai+Tieu vs Dai only), ky (Hoa Ky vs Da La), Tu Hoa stem variants (e.g. Canh), opposite-palace convention and pending owner decisions are all disclosed neutrally as UNRESOLVED/recommended."}]},
+    "unsupported_assertions": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "cautionVi states it is a classical reading and not a certain prediction about actual property; no scientific or certain personal claim."}]},
+    "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Attributed to Tu Vi Dau So Toan Thu, iztro transcription, quyen 2, Dien Trach section; source authentication and rights remain UNRESOLVED and are not claimed."}]}
+  },
+  "summary": "Faithful, correctly conditioned, mixed-polarity rendering of the Pha Quan Ty/Ngo Dien Trach opening clause with all adverse tails and open conventions disclosed; approved with one LOW redundancy note.",
+  "provenanceEvidence": "Claude Code subagent session (independent editorial review, given only bundle.json and policy.md)",
+  "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

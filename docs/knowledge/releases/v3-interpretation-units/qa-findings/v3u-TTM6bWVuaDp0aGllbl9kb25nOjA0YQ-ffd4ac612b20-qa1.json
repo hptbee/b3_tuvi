@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "M3:menh:thien_dong:04a",
+  "starId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+  "reviewedDigest": "ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b",
+  "bundleSha256": "14e4578563cadae5320632fe4a1e0ea17213a38e1c6b26fab79c374939910739",
+  "allegedDefect": "Alleged: sourceDisclosureVi tells readers that source authentication and usage rights are unresolved (\"Xác thực nguồn và quyền sử dụng vẫn chưa được giải quyết.\"). Internal rights status must never be served to readers (release regression gate V3_PUBLIC_RIGHTS_WORDING); the canonical reader disclosure is \"Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.\"",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "sourceDisclosureVi tells readers that usage rights are unresolved. Policy §4 (OD-REL-03) says unresolved rights are recorded internally only, and projectRules[3] says internal rights status is never served. Only unresolved source authentication may be disclosed, in one short sentence (OD-REL-04).",
+      "evidence": "servedPublicContent.sourceDisclosureVi: \"Xác thực nguồn và quyền sử dụng vẫn chưa được giải quyết.\" policy.md §4: 'Unresolved rights are recorded internally (OD-REL-03).'",
+      "severity": "HIGH",
+      "servingUnsafe": true
+    },
+    {
+      "defect": "The fix needs care. The canonical disclosure in the allegation says the transcription has not been checked against the original woodblock print. attributionVi says the Hợi/Canh sentence was checked against photos of a Ming-era woodblock print. If the canonical sentence is dropped in unchanged, the two fields contradict each other.",
+      "evidence": "attributionVi: 'đã được đối chiếu bằng cách đọc ảnh chụp một bản in khắc ... bản in thời Minh' vs canonical: 'bản chép nguồn chưa được đối chiếu với bản khắc gốc'",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Remove the rights clause from sourceDisclosureVi. Replace it with one short sentence on source authentication only, worded so it agrees with attributionVi. For example, use the canonical reader disclosure and qualify the attribution's collation claim as an unverified AI reading. Then re-run AI editorial verification at the new digest and the V3_PUBLIC_RIGHTS_WORDING regression gate. The paragraph, conditions (J2:201 亥地庚生人下局, the Mệnh context from 安命), polarity and relation notice match the source and need no change.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "aa03f882de7fd6e76"
+  },
+  "reviewedAt": "2026-11-09T05:11:09Z"
+}

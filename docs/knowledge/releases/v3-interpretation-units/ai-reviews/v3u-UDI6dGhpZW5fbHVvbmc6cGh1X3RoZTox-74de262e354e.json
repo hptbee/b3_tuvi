@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X3RoZTox",
+  "reviewedDigest": "74de262e354e3ae4a288b39039d6953888575fd91a46a807c0a14bae0e6e4a9b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T03:13:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paraphrase of J2-589 天機招美淑 is accurate; only the short phrase is quoted. Exclusions match J2-589 and J2-578 (加羊陀火鈴主生離); relation notice matches J2-578 天梁同宜年長.",
+          "locator": "publicContent.paragraphs; J2-589, J2-578"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Co-host Thien Co in Phu The palace (Thin/Tuat) is kept; no sex, brightness or Tu Hoa condition invented; unresolved auxiliary-star clauses (J2-592..597) withhold display conservatively. The definition field matches the public text: the condition is star_present plus same_palace with Thien Co (observed branches 5 and 11, i.e. Thin and Tuat); the exclusion lists the six malefics in Phu The (EX-1, B3-ADJ-v1-016); the opposite-palace variant is UNRESOLVED; the supporting-star arms are brightness or unresolved-set gates with origins recorded.",
+          "locator": "definition.condition, definition.exclusion; J2-592..597"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Per policy Rules A, E and H, the favourable clause keeps its strength and the adverse readings (bat hoa thuan; chu sinh ly) are disclosed unsoftened as exclusions rather than omitted.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical, not a certain prediction about the spouse or marriage (Rule G).",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. The favourable reading of Thien Luong with Thien Co in Phu The faithfully renders J2-589, keeps the adverse sat-tinh exclusions from J2-589 and J2-578 unsoftened, separates the opening clause and the Thien Co peer clause without netting, includes a non-certain caution, and attributes to Toan Thu juan 2 (iztro copy) without claiming authentication or rights. Re-judged after reading policy.md and the full bundle including the definition field; the encoded condition and exclusion match the public text, and the record is consistent with policy Rules A-H and section 4.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json (in full, including the definition field on the final pass) and policy.md (in full) in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

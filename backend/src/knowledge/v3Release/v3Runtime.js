@@ -14,9 +14,9 @@ try{({makeTrustedBase}=await import('../../../../scripts/trust/oa1-adapter.mjs')
 import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
-// Accepted main commit that carries the owner adoption records the runtime may act on (M3-D8A, merged in #391). A later adoption
+// Accepted main commit that carries the owner adoption records the runtime may act on: M3-D8A (#391) and M3-DFR-D8/1 S1/S2 (D8-REG, #430; merge 57eee207). A later adoption
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
-export const V3_DOMAIN_AUTHORITY_BASE='b2fe16ff473ddc32d0e680a6d1e5101077cd2efb';
+export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,
  * origin/main missing, base not an ancestor of origin/main or of HEAD, record or pin problems) yields null: declared records are
@@ -88,11 +88,11 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
   releasedCount:()=>authorized.length,
   interpret(input,selection){
    if(!authorized.length)return response('none_released',selection);
-   const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
-   if(!matches.length)return response('no_applicable',selection);
    try{
     const conversion=convertB3(input);
     if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
+    const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
+    if(!matches.length)return response('no_applicable',selection);
     const cast=normalizedChartCastOf({...input,name:''}),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);

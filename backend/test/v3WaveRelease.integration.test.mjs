@@ -8,7 +8,7 @@ import {createApp} from '../src/app.js';
 import {createV3Interpreter, defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
 import {readV3Inputs} from '../scripts/buildV3Release.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, WAVE_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf, WAVE_UNIT_IDS, V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {loadP2Wave1} from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
 import {loadP2Wave2} from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
@@ -155,8 +155,9 @@ const privacy = (text, label) => {
     for (const digest of digests) assert.ok(!text.includes(digest), `${label}: committed digest`);
 };
 
-test('committed artifact: every earlier release preserved except the six OD-PP-1 rejections; That Sat / Thien Di 5, the D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), Pha Quan 04a/05/07/12/14, That Sat 19 and every Quan Loc candidate withheld', () => {
-    assert.equal(artifact.candidates.length, 59, '36 candidates, the seven Quan Loc batch-1 candidates (none released) the seven D-8a Menh cohort-2 records and the Tai Bach batches on main, plus Thien Co 03a (declared under D8-REG)');
+test('committed artifact: every earlier release preserved except the six OD-PP-1 rejections; That Sat / Thien Di 5, the D-8a units and Thien Phu / Tai Bach 1 (REVISIONS-9) released; Thien Dong 04a (rights-wording gate), Pha Quan 04a/05/07/12/14, That Sat 19 and five Quan Loc batch-1 candidates withheld (the That Sat:2 / Liem Trinh:2 pair released)', () => {
+    assert.deepEqual(artifact.candidates.map(c => c.candidateId).sort(), [...V3_RECORD_IDS].sort());
+    assert.equal(new Set(artifact.candidates.map(c => c.candidateId)).size, V3_RECORD_IDS.length);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
     assert.equal(artifact.candidates.filter(c => c.publication === 'withheld').length, artifact.candidates.length - V3_COMMITTED_RELEASED.length);
     // Thien Co 03a (declared under D-8, not yet on the pinned base) is released in the artifact but not authorized at runtime.
@@ -167,10 +168,10 @@ test('committed artifact: every earlier release preserved except the six OD-PP-1
     // 35 once Thien Phu / Tai Bach 1 is released at its REVISIONS-9 successor digest after a fresh review.
     // 42 with the seven D-8a Menh cohort-2 records served under decision; 36 once the six commissioned post-publication
     // rejections (OD-PP-1: Pha Quan 04a, 05, 07, 12, 14 and That Sat 19) withhold their records (AI_REJECTED).
-    assert.equal(V3_COMMITTED_RELEASED.length, 45, '42 less the six OD-PP-1 rejections plus the eight Tai Bach releases on main, plus Thien Co 03a (REVISIONS-12, D8-REG)');
+    assert.equal(V3_COMMITTED_RELEASED.length, 106, 'plus the Huynh De batch-2 That Sat:1 release; plus Thien Dong 04a at its REVISIONS-15 post-release-corrected digest; plus the four REVISIONS-14 successors (Tu Vi and Thien Luong Dien Trach :1, Tu Vi Huynh De :1, Thien Phu Tat Ach :1); plus the four Tat Ach batch-1 releases (Thien Phu :1 AI_REJECTED, withheld); plus the No Boc batch-2 release; plus the two Quan Loc batch-3 releases; plus the four Thien Di batch-2 releases; plus the Huynh De Thien Phu:1 release (Tu Vi:1 withheld); plus the Dien Trach batch-3 release; plus the nine Tu Tuc / Phu Mau batch-1 releases; plus the two Dien Trach batch-1 releases; plus the four Phuc Duc batch-2 releases; plus the four Phu The batch-1 releases; plus the Quan Loc That Sat:2 / Liem Trinh:2 pair, the four No Boc and the four Thien Di batch-1 releases; Thien Phu / Tai Bach 2 (batch 5) plus 42 less the six OD-PP-1 rejections plus the eight Tai Bach releases on main, plus Thien Co 03a (REVISIONS-12, D8-REG)');
     const PP1_WITHHELD = ['P2M3:pha_quan:menh:04a', 'P2M3:pha_quan:menh:05', 'P2M3:pha_quan:menh:07', 'P2M3:pha_quan:menh:12', 'P2M3:pha_quan:menh:14', 'M3:menh:that_sat:19'];
     for (const id of PP1_WITHHELD) assert.equal(candidate(id).publication, 'withheld', id);
-    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, id === 'M3:menh:thien_dong:04a' || PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
+    for (const id of WAVE_UNIT_IDS) assert.equal(candidate(id).publication, PP1_WITHHELD.includes(id) ? 'withheld' : 'released', id);
 });
 
 test('real HTTP: Pha Quan / Menh serves each applicable released unit in artifact order; undetermined and uncertain cases fail closed', async t => {

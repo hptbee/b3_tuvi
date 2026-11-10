@@ -1,0 +1,61 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE",
+  "reviewedDigest": "a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T10:06:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph renders J2:824 opening 武曲克早，退祖業不刑 accurately (early harm to parents; leaving the ancestral estate avoids harm). Only the short clause is quoted; pair clauses are kept separate. Supporting-star quotes (J2:836/839/840/845) and the J2:818 section notice match the cited lines."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Solo scope (host_stars exact) with Thiên Phủ / Phá Quân pairs UNRESOLVED matches conditionVi; Tham Lang / Thất Sát / Thiên Tướng excluded as governed by own pair clauses. Entry-level reading of the malefic tail and any-one-suffices are disclosed as app conventions (EX-1). Opposite-palace malefics are disclosed as convention-dependent (B3-ADJ-v1-016 alternative HOST_PLUS_OPPOSITE), consistent with alternative-divergence evaluating UNRESOLVED. Supporting-star arm is AND-UNRESOLVED (吉星 undefined), so it withholds without netting, as stated. No age, sex, brightness or Tứ Hóa condition invented."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Unfavourable kin reading kept at source strength; the source's own mitigating clause (退祖業不刑) is kept verbatim alongside, not used to soften. Favourable supporting-star clauses are disclosed, not netted."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "text": "exclusionVi attaches the 'cát tinh chưa được xác định' rationale to all five supporting stars although only the Văn Xương and Hữu Bật clauses mention 吉星; Lộc Tồn and Khôi Việt are withheld by the same CO-1 UNRESOLVED arm. Wording is slightly compressed but not misleading. Classical terms (khắc tảo, thoái tổ nghiệp, hình khắc, ác sát, phản bối) retained."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Undefined sets (吉星, 惡殺), unresolved pairs, opposite-palace convention and the uncomputed brightness/day-night rule of J2:818 are all acknowledged neutrally."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "cautionVi frames the reading as traditional, not a certain prediction about the parents; the J2:818 notice is explicitly non-predictive. No mortality or medical certainty."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attributed to Tử Vi Đẩu Số Toàn Thư, iztro transcription quyển 2, Phụ Mẫu section, Vũ Khúc entry. Quotation is brief; source authentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved. Faithful, attributed rendering of the J2:824 Vũ Khúc solo opening in Phụ Mẫu with its source-stated avoidance clause; conventions, undefined sets and unresolved pairs are disclosed and not netted; caution avoids certain prediction. One LOW wording note on the 'cát tinh' rationale spanning all five supporting stars.",
+  "provenanceEvidence": "Independent review session separate from authoring; Claude Code subagent reviewing only bundle.json and policy.md at D:\\tb\\rem-rev\\v3u-UDI6dnVfa2h1YzpwaHVfbWF1OjE, requested by parent agent, 2026-11-08T10:06:00Z.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -24,16 +24,84 @@ export const RECORDED_V3_CORRECTIONS=Object.freeze({
   unrecordedReviewReportSha256:'30a2be6345eca107791fa3785419f3b2c1e78552fa1e47b1ca8ab85a98e2d007',
   statement:'The unrecorded Sprint AB approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
   recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-02':Object.freeze({
+  starId:'v3u-UDI6dHVfdmk6ZGllbl90cmFjaDox',
+  baseDigest:'5aa671119646d2f398b2354b5508a1f67b333976329eb87d5ede80d6f07d0360',
+  basis:'Bundle serving rule and editorial policy section 7: a relation disclosure must not quote an unreleased peer clause. The base digest was approved, but the approval was not recorded because of this defect (docs/engineering/release-preparation/dien-trach-batch4-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['relationNoticeVi quotes the unreleased pair clauses of the Tu Vi entry (with Pha Quan; with Thien Tuong)']),
+  unrecordedReviewReportSha256:'eb8c7ac94f9fee127ee6ccba27a8aa4c589faa0d538ee2ec32a0a0b9e0baca90',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-03':Object.freeze({
+  starId:'v3u-UDI6dGhpZW5fbHVvbmc6ZGllbl90cmFjaDox',
+  baseDigest:'36fbf4f1ec5bd1a9b4724d404a4220854442d0cb0a528bd5d7513e75a332caf0',
+  basis:'Bundle serving rule and editorial policy section 7: a relation disclosure must not quote an unreleased peer clause. The base digest was approved, but the approval was not recorded because of this defect (docs/engineering/release-preparation/dien-trach-batch4-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['relationNoticeVi quotes the unreleased Thien Co entry clause J2:767 for the same pair']),
+  unrecordedReviewReportSha256:'6c09c9f495697297b155ec69d11da63cb71538dd73b208ae894c221b3697c0f3',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
+ }),
+ 'V3-CORR-04':Object.freeze({
+  starId:'v3u-UDI6dHVfdmk6aHV5bmhfZGU6MQ',
+  baseDigest:'e975b5e9f96d8a56612149ece115ccc7faca972f9bc3cedde23c0043729c994b',
+  basis:'Open CROSS_TEXT dispute DSP-05 (docs/knowledge/research/contextual-stars-v1/PILOT.md) says the J2 image must not be presented as the only reading. The base digest was approved, but that approval was not recorded (docs/engineering/release-preparation/huynh-de-batch1-cohort/RELEASE_RECORD.md); the ledger holds no decision for it.',
+  defects:Object.freeze(['the reading does not disclose that it is not the only reading of this cell (DSP-05)']),
+  unrecordedReviewReportSha256:'116441a7dfe97fc215d9ad3668aa2b186680cfe48e2d21514ab4ce0ecd92e1f9',
+  statement:'The unrecorded approval of the base digest is history only: it is never recorded as a release decision and never transfers to the corrected digest.',
+  recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})
  })
 });
+/**
+ * Post-release corrections (AI-delegated QA authority, docs/planning/adoption/AI-QA-POST-RELEASE-01.decision.md). A
+ * revision may cite `motivatedBy: { kind: 'post_release_correction', findingId }` when the base digest HAS a recorded
+ * decision (typically an approval) and an independent, fresh QA review of that exact digest confirmed a defect. Each entry
+ * binds one record, the reviewed (base) digest, the committed QA report path and the LF sha256 of its bytes; the report must
+ * parse as `b3.v3-qa-finding/1` with verdict `defect_confirmed` for that record and digest, by a registered AI model. A QA
+ * finding is not an editorial rejection: it is never written to the AI ledger and never shops a verdict on the approved
+ * digest. The base approval stays as history for the base digest only; the corrected digest is withheld until its own
+ * fresh editorial review is recorded. While the base digest is current, a listed finding withholds it (V3_QA_FINDING_OPEN,
+ * purely subtractive). Adding an entry is a code change under CODEOWNERS.
+ */
+export const V3_POST_RELEASE_KIND='post_release_correction';
+export const V3_QA_FINDING_SCHEMA='b3.v3-qa-finding/1';
+export const V3_QA_FINDING_BASIS='docs/planning/adoption/AI-QA-POST-RELEASE-01.decision.md';
+export const qaFindingReportPath=(starId,digest)=>`docs/knowledge/releases/${V3_LIBRARY_ID}/qa-findings/${starId}-${digest.slice(0,12)}-qa1.json`;
+const qaEntry=(starId,reviewedDigest,reportSha256,defects)=>Object.freeze({starId,reviewedDigest,reportPath:qaFindingReportPath(starId,reviewedDigest),reportSha256,
+ defects:Object.freeze(defects),basis:V3_QA_FINDING_BASIS,recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'})});
+export const RECORDED_V3_QA_FINDINGS=Object.freeze({
+ // P2:thien_tuong:dien_trach:1 (released, approved digest 31e58f5b…)
+ 'V3-QA-01':qaEntry('v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox','31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5','1fd2b2e2cc141ee94118b5b24a15f3ca52b32a275b0c2507d4ed6f9ec0b5970b',
+  ['relationNoticeVi quotes and glosses the unreleased Tu Vi entry pair clause J2:766 (with Thien Tuong)']),
+ // M3:menh:thien_dong:04a (approved digest ffd4ac61…, already withheld by V3_PUBLIC_RIGHTS_WORDING)
+ 'V3-QA-02':qaEntry('v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ','ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b','ed203795a79606160c73154138506531c7a6a93bd818e8c5d6fa965caf65e879',
+  ['sourceDisclosureVi serves internal rights status to readers (V3_PUBLIC_RIGHTS_WORDING)'])
+});
+const QA_MODELS=['claude-opus-5-5','claude-fable-5-1'];
+/** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */
+export const qaFindingsFor=(starId,digest)=>Object.entries(RECORDED_V3_QA_FINDINGS).filter(([,e])=>e.starId===starId&&e.reviewedDigest===digest).map(([id])=>id);
+/** null when finding `id` is listed and its committed report (reports[path]) confirms the defect for its record and digest; else a reason. */
+export function qaFindingProblem(id,reports){
+ if(typeof id!=='string'||!Object.hasOwn(RECORDED_V3_QA_FINDINGS,id))return 'V3_QA_FINDING_UNKNOWN';
+ const e=RECORDED_V3_QA_FINDINGS[id];const text=reports&&Object.hasOwn(reports,e.reportPath)?reports[e.reportPath]:undefined;
+ if(typeof text!=='string')return 'V3_QA_FINDING_REPORT_MISSING';
+ if(reportSha256Of(text)!==e.reportSha256)return 'V3_QA_FINDING_REPORT_MISMATCH';
+ let r;try{r=parseStrictJson(text);}catch{return 'V3_QA_FINDING_REPORT_MISMATCH';}
+ if(r?.schema!==V3_QA_FINDING_SCHEMA||r.libraryId!==V3_LIBRARY_ID||r.starId!==e.starId||r.reviewedDigest!==e.reviewedDigest||r.verdict!=='defect_confirmed'
+  ||!Array.isArray(r.findings)||!r.findings.length||r.reviewer?.kind!=='ai-agent'||!QA_MODELS.includes(r.reviewer?.model)||typeof r.reviewer?.agentId!=='string'||!r.reviewer.agentId
+  ||!(Date.parse(r.reviewedAt)>0)||Date.parse(r.reviewedAt)>Date.now())return 'V3_QA_FINDING_REPORT_MISMATCH';
+ return null;
+}
+const isPostRelease=m=>exact(m,['kind','findingId'])&&m.kind===V3_POST_RELEASE_KIND&&typeof m.findingId==='string';
 const isCorrection=m=>exact(m,['kind','correctionId'])&&m.kind===V3_CORRECTION_KIND&&typeof m.correctionId==='string'&&Object.hasOwn(RECORDED_V3_CORRECTIONS,m.correctionId);
 /**
  * `verifyMotivation(reportPath, digest, starId)` confirms a recorded rejection (for a listed `-pp` path: a recorded
  * commissioned post-publication rejection, OD-PP-1); `verifyCorrection(digest, starId)` confirms
  * that the AI ledger records no decision for `digest`. Both default to refusal.
  */
-export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection){
- const records=new Map(packet.records.map(r=>[r.starId,r])),counts=new Map();const superseded=new Set(),supersededByRecord=new Map(),usedCorrections=new Set();
+export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCorrection,hasDecision){
+ const records=new Map(packet.records.map(r=>[r.starId,r])),counts=new Map();const superseded=new Set(),supersededByRecord=new Map(),usedCorrections=new Set(),usedFindings=new Set(),postReleaseBases=new Map();
  for(const text of files){
   const f=parseStrictJson(text);
   if(!exact(f,['schema','libraryId','policy','revisions'])||f.schema!==V3_REVISIONS_SCHEMA||f.libraryId!==V3_LIBRARY_ID||f.policy!==RELEASE_POLICY||!Array.isArray(f.revisions)||!f.revisions.length)throw Error('V3_REVISION_MALFORMED');
@@ -42,7 +110,16 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
    if(!exact(rev,['starId','baseDigest','revision','motivatedBy','editorial','sentenceMap','rationale'])||!V3_RECORD_IDS.includes(rev.starId)||!record||rev.baseDigest!==record.contentDigest
     ||!Number.isInteger(rev.revision)||rev.revision!==(counts.get(rev.starId)??0)+1||typeof rev.rationale!=='string'||!rev.rationale.trim()||!validEditorial(rev.editorial))throw Error('V3_REVISION_BASE_OR_PATCH_INVALID');
    const correction=typeof rev.motivatedBy==='object'&&rev.motivatedBy!==null;
-   if(correction){
+   if(correction&&isPostRelease(rev.motivatedBy)){
+    const id=rev.motivatedBy.findingId,problem=qaFindingProblem(id,reports);if(problem)throw Error(problem);
+    const e=RECORDED_V3_QA_FINDINGS[id];
+    if(e.starId!==rev.starId||e.reviewedDigest!==record.contentDigest||usedFindings.has(id))throw Error('V3_QA_FINDING_MISMATCH');
+    // Only a digest with a recorded ledger decision takes this path (an unreviewed one uses pre_publication_correction).
+    if(typeof hasDecision!=='function'||hasDecision(record.contentDigest,rev.starId)!==true)throw Error('V3_QA_FINDING_BASE_UNREVIEWED');
+    usedFindings.add(id);
+    // The verified base of a post-release correction keeps its recorded decision as history (check-star-ledger).
+    if(!postReleaseBases.has(rev.starId))postReleaseBases.set(rev.starId,new Set());postReleaseBases.get(rev.starId).add(record.contentDigest);
+   }else if(correction){
     if(!isCorrection(rev.motivatedBy))throw Error('V3_REVISION_CORRECTION_UNKNOWN');
     const c=RECORDED_V3_CORRECTIONS[rev.motivatedBy.correctionId];
     if(c.starId!==rev.starId||c.baseDigest!==record.contentDigest||usedCorrections.has(rev.motivatedBy.correctionId))throw Error('V3_REVISION_CORRECTION_MISMATCH');
@@ -75,5 +152,5 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
    records.set(rev.starId,record);counts.set(rev.starId,rev.revision);
   }
  }
- return {packet:{...packet,records:packet.records.map(r=>records.get(r.starId))},superseded,supersededByRecord};
+ return {packet:{...packet,records:packet.records.map(r=>records.get(r.starId))},superseded,supersededByRecord,postReleaseBases};
 }

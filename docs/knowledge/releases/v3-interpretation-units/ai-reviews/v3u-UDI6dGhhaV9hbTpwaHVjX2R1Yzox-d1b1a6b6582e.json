@@ -1,0 +1,23 @@
+{
+ "schema": "b3.ai-review-report/1",
+ "libraryId": "v3-interpretation-units",
+ "starId": "v3u-UDI6dGhhaV9hbTpwaHVjX2R1Yzox",
+ "reviewedDigest": "d1b1a6b6582efa9cd22f86422714e1803896026410401763b7553afc25ad1f62",
+ "profileId": "claude-opus-editorial",
+ "model": "claude-opus-5-5",
+ "rubricVersion": "b3-ai-editorial-rubric/1",
+ "reviewedAt": "2026-11-07T12:04:40Z",
+ "decision": "approved",
+ "dimensions": {
+  "source_fidelity": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Paragraph renders J2-799 clause 天同同安靜無憂 accurately as 'an tĩnh vô ưu' (yên ổn, không lo âu); the tail 加羊陀火鈴空劫，有憂有喜，不得安靜 is rendered correctly; only short phrases are quoted."}]},
+  "conditional_applicability": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Condition (Thái Âm and Thiên Đồng same palace in Phúc Đức) matches definition; Tý/Ngọ note is correct; 入廟 brightness clause is explicitly separated and no age/sex/brightness/Tứ Hóa condition is invented."}, {"severity": "LOW", "text": "exclusionVi describes the Văn Xương clause as 'khi gặp các sát tinh ấy' without the 陷地 qualifier encoded in the definition; harmless because any listed malefic in the palace already triggers the main exclusion."}]},
+  "polarity_preservation": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Favourable reading kept at source strength; adverse tail and adverse supporting-star clauses are disclosed as exclusions rather than omitted."}]},
+  "vietnamese_accuracy": {"verdict": "PASS", "findings": []},
+  "disputes_and_gaps": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Opposite-palace convention uncertainty is acknowledged and fails closed; relation to the Thiên Đồng entry's own clause is disclosed without quoting an unreleased peer."}, {"severity": "LOW", "text": "The EX-1 alternative (end tail may not reach the pair clause) is not described in public text; the public text adopts the broader exclusion, which is the conservative reading."}]},
+  "unsupported_assertions": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "cautionVi states it is a classical reading, not a guarantee or certain prediction; no medical or scientific claim."}]},
+  "provenance_and_rights_constraints": {"verdict": "PASS", "findings": [{"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2, iztro transcription, is consistent with citations; authentication and rights remain UNRESOLVED and are not claimed."}]}
+ },
+ "summary": "Approved. The Thái Âm + Thiên Đồng in Phúc Đức reading faithfully renders 天同同安靜無憂 from J2-799 with correct favourable polarity, exact co-host condition, and the source's malefic tail plus adverse supporting-star clauses disclosed as exclusions. Only LOW findings: the Văn Xương exclusion omits the hãm qualifier (no effect), and the EX-1 tail-scope alternative is not described publicly though the broader, fail-closed exclusion is used.",
+ "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+ "unresolved": {"sourceAuthentication": "UNRESOLVED", "rights": "UNRESOLVED"}
+}

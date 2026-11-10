@@ -1,0 +1,4000 @@
+{
+ "schema": "b3.chinhtinh-d1-ready-simulation/1",
+ "status": "RESEARCH_ONLY_SIMULATED_NOT_ADOPTED",
+ "gridSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+ "charts": 1152,
+ "option": "D1-B (W2 + INF-W2-FOLD-01 covered, BR-BIND/1, BR-CONTEST/1, BR-ATTRIBUTION/1). d1bPlusDnCombined (DN-COMBINED, Thai Duong) is shown for information only; it is not part of D1-B.",
+ "pass": [
+  "no_boc:cu_mon"
+ ],
+ "fail": [
+  "dien_trach:cu_mon",
+  "dien_trach:thai_am",
+  "dien_trach:tham_lang",
+  "huynh_de:cu_mon",
+  "huynh_de:tham_lang",
+  "huynh_de:thien_co",
+  "huynh_de:thien_luong",
+  "menh:thien_dong",
+  "no_boc:pha_quan",
+  "no_boc:thai_am",
+  "no_boc:thai_duong",
+  "no_boc:tham_lang",
+  "no_boc:thien_co",
+  "phu_mau:cu_mon",
+  "phu_the:tham_lang",
+  "quan_loc:cu_mon",
+  "quan_loc:thai_am",
+  "quan_loc:tham_lang",
+  "quan_loc:thien_co",
+  "quan_loc:thien_luong",
+  "tai_bach:thai_am",
+  "tai_bach:thai_duong",
+  "tai_bach:tham_lang",
+  "tai_bach:thien_luong",
+  "tat_ach:thai_am",
+  "tat_ach:thien_co",
+  "thien_di:pha_quan",
+  "thien_di:thai_am",
+  "tu_tuc:tham_lang"
+ ],
+ "rows": [
+  {
+   "cell": "dien_trach:cu_mon",
+   "j2Line": 776,
+   "recordedVerbatim": [
+    "巨門廟旺橫發置買，陷地無分"
+   ],
+   "j2EntryLine": "巨門廟旺橫發置買，陷地無分，因田產招非，太陽同先無後有，加羊陀火鈴空劫田宅全無。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 92,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:M:NO_MATCH": 52,
+    "d1bPlusDnCombined:M:NO_MATCH": 52,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:V:NO_MATCH": 74,
+    "d1bPlusDnCombined:V:NO_MATCH": 74,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:H:UNRESOLVED(NO_REFERENT)": 92,
+    "d1bPlusDnCombined:H:UNRESOLVED(NO_REFERENT)": 92,
+    "d1b:M:MATCH": 40,
+    "d1bPlusDnCombined:M:MATCH": 40,
+    "d1b:V:MATCH": 18,
+    "d1bPlusDnCombined:V:MATCH": 18
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 12,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 12,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 7
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "dien_trach:thai_am",
+   "j2Line": 774,
+   "recordedVerbatim": [
+    "太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無"
+   ],
+   "j2EntryLine": "太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無，天機同自創置，天同同白手自置，同左右權祿及祿存主多田產。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 84,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 84,
+    "d1b:M:NO_MATCH": 32,
+    "d1bPlusDnCombined:M:NO_MATCH": 32,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 84,
+    "d1b:H:MATCH": 24,
+    "d1bPlusDnCombined:H:MATCH": 24,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1b:H:NO_MATCH": 60,
+    "d1bPlusDnCombined:H:NO_MATCH": 60,
+    "d1b:M:MATCH": 24,
+    "d1bPlusDnCombined:M:MATCH": 24
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 11,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 11,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1986,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 2
+    }
+   },
+   "otherOperands": [
+    "D-3: 忌 = Hóa Kỵ is not adopted"
+   ],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "dien_trach:tham_lang",
+   "j2Line": 775,
+   "recordedVerbatim": [
+    "貪狼陷宮退祖一世田少，廟旺有祖業"
+   ],
+   "j2EntryLine": "貪狼陷宮退祖一世田少，廟旺有祖業，也去中未自有置，廉貞同無分，紫微同有祖業，武曲同晚置，見火鈴星守祖業，有自創，但恐火焚屋宅。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 96,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1bPlusDnCombined:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 26,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 26,
+    "d1b:M:NO_MATCH": 64,
+    "d1bPlusDnCombined:M:NO_MATCH": 64,
+    "d1b:V:NO_MATCH": 54,
+    "d1bPlusDnCombined:V:NO_MATCH": 54,
+    "d1b:H:MATCH": 20,
+    "d1bPlusDnCombined:H:MATCH": 20,
+    "d1b:H:NO_MATCH": 50,
+    "d1bPlusDnCombined:H:NO_MATCH": 50,
+    "d1b:V:MATCH": 10,
+    "d1bPlusDnCombined:V:MATCH": 10
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 9,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 1
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "huynh_de:cu_mon",
+   "j2Line": 563,
+   "recordedVerbatim": [
+    "巨門廟旺二人，陷地，各胞有，宜分居"
+   ],
+   "j2EntryLine": "巨門廟旺二人，陷地，各胞有，宜分居，太陽同加左右昌曲有三人，天機同有二人，更乖違不一心，天同二三人，加羊陀火鈴空劫孤克。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 80,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:M:NO_MATCH": 52,
+    "d1bPlusDnCombined:M:NO_MATCH": 52,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:V:MATCH": 32,
+    "d1bPlusDnCombined:V:MATCH": 32,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:H:UNRESOLVED(NO_REFERENT)": 80,
+    "d1bPlusDnCombined:H:UNRESOLVED(NO_REFERENT)": 80,
+    "d1b:M:MATCH": 28,
+    "d1bPlusDnCombined:M:MATCH": 28,
+    "d1b:V:NO_MATCH": 48,
+    "d1bPlusDnCombined:V:NO_MATCH": 48
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 3
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "huynh_de:tham_lang",
+   "j2Line": 562,
+   "recordedVerbatim": [
+    "貪狼廟旺二人，陷地宜各胞"
+   ],
+   "j2EntryLine": "貪狼廟旺二人，陷地宜各胞，廉貞同不和，紫微同有三人，加羊陀火鈴空劫孤單。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 102,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 102,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 34,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 34,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 102,
+    "d1b:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 34,
+    "d1bPlusDnCombined:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 34,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 102,
+    "d1b:H:NO_MATCH": 52,
+    "d1bPlusDnCombined:H:NO_MATCH": 52,
+    "d1b:M:NO_MATCH": 68,
+    "d1bPlusDnCombined:M:NO_MATCH": 68,
+    "d1b:V:NO_MATCH": 52,
+    "d1bPlusDnCombined:V:NO_MATCH": 52,
+    "d1b:H:MATCH": 20,
+    "d1bPlusDnCombined:H:MATCH": 20,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 30,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 30,
+    "d1b:V:MATCH": 16,
+    "d1bPlusDnCombined:V:MATCH": 16
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 12,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "huynh_de:thien_co",
+   "j2Line": 555,
+   "recordedVerbatim": [
+    "天機廟旺有二人，與巨門同二人，陷地，相背不一心"
+   ],
+   "j2EntryLine": "天機廟旺有二人，與巨門同二人，陷地，相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而克害。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 90,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 90,
+    "d1b:M:NO_MATCH": 72,
+    "d1bPlusDnCombined:M:NO_MATCH": 72,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 90,
+    "d1b:V:NO_MATCH": 78,
+    "d1bPlusDnCombined:V:NO_MATCH": 78,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 90,
+    "d1b:H:NO_MATCH": 66,
+    "d1bPlusDnCombined:H:NO_MATCH": 66,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10,
+    "d1b:M:MATCH": 18,
+    "d1bPlusDnCombined:M:MATCH": 18,
+    "d1b:V:MATCH": 12,
+    "d1bPlusDnCombined:V:MATCH": 12,
+    "d1b:H:MATCH": 14,
+    "d1bPlusDnCombined:H:MATCH": 14
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "7": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 11,
+      "year": 1986,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 8
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "huynh_de:thien_luong",
+   "j2Line": 565,
+   "recordedVerbatim": [
+    "天梁廟旺二人和順…陷宮全無"
+   ],
+   "j2EntryLine": "天梁廟旺二人和順，或多不同胞且不和，陷宮全無，天同同三人，天機同二人，見羊陀火鈴空劫少。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 114,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:M:MATCH": 88,
+    "d1bPlusDnCombined:M:MATCH": 88,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:V:UNRESOLVED(NO_REFERENT)": 114,
+    "d1bPlusDnCombined:V:UNRESOLVED(NO_REFERENT)": 114,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:H:NO_MATCH": 88,
+    "d1bPlusDnCombined:H:NO_MATCH": 88,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 10,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 10,
+    "d1b:H:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 10,
+    "d1bPlusDnCombined:H:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 10,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 8,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 8,
+    "d1b:H:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 8,
+    "d1bPlusDnCombined:H:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 8,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1b:H:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1bPlusDnCombined:H:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1b:M:NO_MATCH": 2,
+    "d1bPlusDnCombined:M:NO_MATCH": 2,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 2,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 2
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)"
+    },
+    "7": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "11": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1990,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "menh:thien_dong",
+   "j2Line": 201,
+   "recordedVerbatim": [
+    "天同入廟肥滿清明…午宮陷"
+   ],
+   "j2EntryLine": "天同水，南鬥化福，為福德主。天同入廟肥滿清明，仁慈耿直。 與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美，福非小可，未宮次之，午宮陷，丁生人宜之。 若在亥地庚生人下局，更遇羊陀火鈴忌沖合，則孤單破相目疾。 女命會吉星作命婦，旺夫益子極賢能，若居巳亥雖美而淫。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 108,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:M:NO_MATCH": 86,
+    "d1bPlusDnCombined:M:NO_MATCH": 86,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:V:NO_MATCH": 90,
+    "d1bPlusDnCombined:V:NO_MATCH": 90,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:H:NO_MATCH": 102,
+    "d1bPlusDnCombined:H:NO_MATCH": 102,
+    "d1b:M:MATCH": 22,
+    "d1bPlusDnCombined:M:MATCH": 22,
+    "d1b:V:MATCH": 18,
+    "d1bPlusDnCombined:V:MATCH": 18,
+    "d1b:H:MATCH": 6,
+    "d1bPlusDnCombined:H:MATCH": 6
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1987,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 7
+    }
+   },
+   "otherOperands": [
+    "GEOMETRY_沖合: opposition/trine operand outside D-1",
+    "BIRTH_STEM qualifier (computable; recorded)",
+    "D-3: 忌 = Hóa Kỵ is not adopted",
+    "BRANCH_QUALIFIER: 午宮陷 names a seat by branch; W2 grade at 午 must agree"
+   ],
+   "gradeDecidedEverywhereUnderD1B": true,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "no_boc:cu_mon",
+   "j2Line": 722,
+   "recordedVerbatim": [
+    "巨門入廟早年不得力，招是非，不能久居"
+   ],
+   "j2EntryLine": "巨門入廟早年不得力，招是非，不能久居，太陽同助主衛家，天同天一心，天同同末年招得。",
+   "letters": [
+    "M"
+   ],
+   "hostCharts": 84,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 84,
+    "d1b:M:MATCH": 24,
+    "d1bPlusDnCombined:M:MATCH": 24,
+    "d1b:M:NO_MATCH": 60,
+    "d1bPlusDnCombined:M:NO_MATCH": 60
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH"
+    },
+    "4": {
+     "M": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH"
+    },
+    "9": {
+     "M": "MATCH"
+    },
+    "10": {
+     "M": "MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 8
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": true,
+   "sourceReadyUnderD1B": true
+  },
+  {
+   "cell": "no_boc:pha_quan",
+   "j2Line": 726,
+   "recordedVerbatim": [
+    "破軍入廟得力，陷宮招怨背主"
+   ],
+   "j2EntryLine": "破軍入廟得力，陷宮招怨背主，武曲同違背，紫微同得力，廉貞同欠力，加羊陀火鈴空劫難招。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 108,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:M:MATCH": 20,
+    "d1bPlusDnCombined:M:MATCH": 20,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:H:NO_MATCH": 58,
+    "d1bPlusDnCombined:H:NO_MATCH": 58,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 14,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 14,
+    "d1b:H:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 14,
+    "d1bPlusDnCombined:H:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 14,
+    "d1b:M:NO_MATCH": 74,
+    "d1bPlusDnCombined:M:NO_MATCH": 74,
+    "d1b:H:MATCH": 24,
+    "d1bPlusDnCombined:H:MATCH": 24,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 12,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 12
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)"
+    },
+    "7": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "no_boc:thai_am",
+   "j2Line": 720,
+   "recordedVerbatim": [
+    "太陰廟地得力成行…陷地全無"
+   ],
+   "j2EntryLine": "太陰廟地得力成行，太陽同多奴多婢，天機同欠力，天同同旺主，加羊陀火鈴空劫，雖有而走，陷地全無。",
+   "letters": [
+    "M",
+    "H",
+    "V"
+   ],
+   "hostCharts": 92,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:H:NO_MATCH": 58,
+    "d1bPlusDnCombined:H:NO_MATCH": 58,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 92,
+    "d1b:V:UNRESOLVED(NO_REFERENT)": 92,
+    "d1bPlusDnCombined:V:UNRESOLVED(NO_REFERENT)": 92,
+    "d1b:M:NO_MATCH": 44,
+    "d1bPlusDnCombined:M:NO_MATCH": 44,
+    "d1b:H:MATCH": 34,
+    "d1bPlusDnCombined:H:MATCH": 34,
+    "d1b:M:MATCH": 20,
+    "d1bPlusDnCombined:M:MATCH": 20
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 5,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 5,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 5,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 2
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "no_boc:thai_duong",
+   "j2Line": 715,
+   "recordedVerbatim": [
+    "太陽入廟旺主發，陷宮無分，有也怨主"
+   ],
+   "j2EntryLine": "太陽入廟旺主發，陷宮無分，有也怨主，會走，太陰同多招，巨門同有多招怨，加羊陀火鈴奴則背主。",
+   "letters": [
+    "M",
+    "H",
+    "V"
+   ],
+   "hostCharts": 80,
+   "tally": {
+    "today:M:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1b:M:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1bPlusDnCombined:M:UNRESOLVED(HOUR_UNKNOWN)": 80,
+    "today:H:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1b:H:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1bPlusDnCombined:H:UNRESOLVED(HOUR_UNKNOWN)": 80,
+    "today:V:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1b:V:UNRESOLVED(DN_GRADE_OPEN)": 80,
+    "d1bPlusDnCombined:V:UNRESOLVED(HOUR_UNKNOWN)": 80
+   },
+   "byBranch": {
+    "1": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "2": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "3": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "4": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "5": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "6": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "7": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "8": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "9": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "10": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "11": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "12": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)",
+     "V": "UNRESOLVED(DN_GRADE_OPEN)"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 9
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "no_boc:tham_lang",
+   "j2Line": 721,
+   "recordedVerbatim": [
+    "貪狼初難招敗主之奴，陷地全無"
+   ],
+   "j2EntryLine": "貪狼初難招敗主之奴，陷地全無，廉貞同亦少，紫微同之奴婢加羊陀火鈴空劫雖有難育。",
+   "letters": [
+    "H"
+   ],
+   "hostCharts": 98,
+   "tally": {
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 98,
+    "d1b:H:NO_MATCH": 64,
+    "d1bPlusDnCombined:H:NO_MATCH": 64,
+    "d1b:H:MATCH": 14,
+    "d1bPlusDnCombined:H:MATCH": 14,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 20,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 20
+   },
+   "byBranch": {
+    "1": {
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "4": {
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "6": {
+     "H": "MATCH"
+    },
+    "7": {
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "H": "MATCH"
+    }
+   },
+   "witnesses": {
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 9,
+      "year": 1986,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 5,
+      "year": 1989,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "no_boc:thien_co",
+   "j2Line": 714,
+   "recordedVerbatim": [
+    "天機入廟得力，陷空怨主"
+   ],
+   "j2EntryLine": "天機入廟得力，陷空怨主，天梁同晚招，太陰同欠力，巨門加吉星有奴婢，加擎陀火鈴空劫全難。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 106,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 106,
+    "d1b:M:NO_MATCH": 86,
+    "d1bPlusDnCombined:M:NO_MATCH": 86,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 106,
+    "d1b:H:MATCH": 18,
+    "d1bPlusDnCombined:H:MATCH": 18,
+    "d1b:H:NO_MATCH": 78,
+    "d1bPlusDnCombined:H:NO_MATCH": 78,
+    "d1b:M:MATCH": 20,
+    "d1bPlusDnCombined:M:MATCH": 20,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "7": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1985,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1988,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 6
+    }
+   },
+   "otherOperands": [
+    "IDENTITY_空: the 空 operand is undefined"
+   ],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "phu_mau:cu_mon",
+   "j2Line": 830,
+   "recordedVerbatim": [
+    "巨門陷地傷克棄祖過房"
+   ],
+   "j2EntryLine": "巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。",
+   "letters": [
+    "H"
+   ],
+   "hostCharts": 100,
+   "tally": {
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 100,
+    "d1b:H:UNRESOLVED(NO_REFERENT)": 100,
+    "d1bPlusDnCombined:H:UNRESOLVED(NO_REFERENT)": 100
+   },
+   "byBranch": {
+    "1": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 9
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "phu_the:tham_lang",
+   "j2Line": 586,
+   "recordedVerbatim": [
+    "入廟宜遲娶"
+   ],
+   "j2EntryLine": "貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克，加羊陀火鈴主生離，紫微同年長方可對。",
+   "letters": [
+    "M"
+   ],
+   "hostCharts": 80,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1b:M:NO_MATCH": 52,
+    "d1bPlusDnCombined:M:NO_MATCH": 52
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "3": {
+     "M": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "6": {
+     "M": "NO_MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "9": {
+     "M": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "12": {
+     "M": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1985,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 6
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "quan_loc:cu_mon",
+   "j2Line": 749,
+   "recordedVerbatim": [
+    "陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職"
+   ],
+   "j2EntryLine": "陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。",
+   "letters": [
+    "H"
+   ],
+   "hostCharts": 96,
+   "tally": {
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:H:UNRESOLVED(NO_REFERENT)": 96,
+    "d1bPlusDnCombined:H:UNRESOLVED(NO_REFERENT)": 96
+   },
+   "byBranch": {
+    "1": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "H": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 6
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "quan_loc:thai_am",
+   "j2Line": 746,
+   "recordedVerbatim": [
+    "陷地氣高橫破難顯達"
+   ],
+   "j2EntryLine": "太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 98,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 98,
+    "d1b:M:MATCH": 34,
+    "d1bPlusDnCombined:M:MATCH": 34,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 98,
+    "d1b:H:NO_MATCH": 72,
+    "d1bPlusDnCombined:H:NO_MATCH": 72,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 20,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 20,
+    "d1b:M:NO_MATCH": 44,
+    "d1bPlusDnCombined:M:NO_MATCH": 44,
+    "d1b:H:MATCH": 26,
+    "d1bPlusDnCombined:H:MATCH": 26
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 11,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 7
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "quan_loc:tham_lang",
+   "j2Line": 747,
+   "recordedVerbatim": [
+    "陷宮貪汙之官，加羊陀空劫平常"
+   ],
+   "j2EntryLine": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 84,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 84,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 24,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 24,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 84,
+    "d1b:H:NO_MATCH": 52,
+    "d1bPlusDnCombined:H:NO_MATCH": 52,
+    "d1b:M:NO_MATCH": 60,
+    "d1bPlusDnCombined:M:NO_MATCH": 60,
+    "d1b:H:MATCH": 18,
+    "d1bPlusDnCombined:H:MATCH": 18,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 14,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 14
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 8
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1986,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "quan_loc:thien_co",
+   "j2Line": 739,
+   "recordedVerbatim": [
+    "陷宮退官失職，吏員立腳"
+   ],
+   "j2EntryLine": "天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜，天梁同文武之材，太陰同名振邊夷，陷宮退官失職，吏員立腳。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 108,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:M:NO_MATCH": 94,
+    "d1bPlusDnCombined:M:NO_MATCH": 94,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:H:MATCH": 18,
+    "d1bPlusDnCombined:H:MATCH": 18,
+    "d1b:H:NO_MATCH": 80,
+    "d1bPlusDnCombined:H:NO_MATCH": 80,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 10,
+    "d1b:M:MATCH": 14,
+    "d1bPlusDnCombined:M:MATCH": 14
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "7": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 2
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 2
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 6
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1986,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 7
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "quan_loc:thien_luong",
+   "j2Line": 752,
+   "recordedVerbatim": [
+    "天梁廟午會左右魁鉞"
+   ],
+   "j2EntryLine": "天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。",
+   "letters": [
+    "M"
+   ],
+   "hostCharts": 90,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 90,
+    "d1b:M:MATCH": 66,
+    "d1bPlusDnCombined:M:MATCH": 66,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 8,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 8,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10,
+    "d1b:M:NO_MATCH": 2,
+    "d1bPlusDnCombined:M:NO_MATCH": 2,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 4,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 4
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH"
+    },
+    "2": {
+     "M": "MATCH"
+    },
+    "3": {
+     "M": "MATCH"
+    },
+    "4": {
+     "M": "MATCH"
+    },
+    "5": {
+     "M": "MATCH"
+    },
+    "6": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)"
+    },
+    "7": {
+     "M": "MATCH"
+    },
+    "8": {
+     "M": "MATCH"
+    },
+    "9": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "10": {
+     "M": "NO_MATCH"
+    },
+    "11": {
+     "M": "MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 3
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 10,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 11,
+      "year": 1988,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tai_bach:thai_am",
+   "j2Line": 644,
+   "recordedVerbatim": [
+    "太陰入廟富足倉箱，陷宮成敗不聚"
+   ],
+   "j2EntryLine": "太陰入廟富足倉箱，陷宮成敗不聚，太陽同先少後多，天機同白手生財成家，天同同財旺生身，祿存兼左右同主大富。",
+   "letters": [
+    "M",
+    "H",
+    "V"
+   ],
+   "hostCharts": 108,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 28,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:H:NO_MATCH": 78,
+    "d1bPlusDnCombined:H:NO_MATCH": 78,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:V:UNRESOLVED(NO_REFERENT)": 108,
+    "d1bPlusDnCombined:V:UNRESOLVED(NO_REFERENT)": 108,
+    "d1b:M:NO_MATCH": 44,
+    "d1bPlusDnCombined:M:NO_MATCH": 44,
+    "d1b:H:MATCH": 30,
+    "d1bPlusDnCombined:H:MATCH": 30,
+    "d1b:M:MATCH": 36,
+    "d1bPlusDnCombined:M:MATCH": 36
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "2": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "3": {
+     "M": "MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "H": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1986,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tai_bach:thai_duong",
+   "j2Line": 637,
+   "recordedVerbatim": [
+    "太陽入廟豐足，陷宮勞碌不遂"
+   ],
+   "j2EntryLine": "太陽入廟豐足，陷宮勞碌不遂，太陰同加左右吉星發財不小，祿存同操心得財玫大富，巨門同早年成敗中未充盈。",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 88,
+   "tally": {
+    "today:M:UNRESOLVED(DN_GRADE_OPEN)": 88,
+    "d1b:M:UNRESOLVED(DN_GRADE_OPEN)": 88,
+    "d1bPlusDnCombined:M:UNRESOLVED(HOUR_UNKNOWN)": 88,
+    "today:H:UNRESOLVED(DN_GRADE_OPEN)": 88,
+    "d1b:H:UNRESOLVED(DN_GRADE_OPEN)": 88,
+    "d1bPlusDnCombined:H:UNRESOLVED(HOUR_UNKNOWN)": 88
+   },
+   "byBranch": {
+    "1": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "2": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "3": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "4": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "5": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "6": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "7": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "8": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "9": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "10": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "11": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    },
+    "12": {
+     "M": "UNRESOLVED(DN_GRADE_OPEN)",
+     "H": "UNRESOLVED(DN_GRADE_OPEN)"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tai_bach:tham_lang",
+   "j2Line": 645,
+   "recordedVerbatim": [
+    "貪狼廟旺橫發，陷地貧窮"
+   ],
+   "j2EntryLine": "貪狼廟旺橫發，陷地貧窮，紫微同守現成，家計自後更豐盈，見火星三十年前成敗，三十年後橫發。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 114,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:M:NO_MATCH": 82,
+    "d1bPlusDnCombined:M:NO_MATCH": 82,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:V:MATCH": 28,
+    "d1bPlusDnCombined:V:MATCH": 28,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:H:NO_MATCH": 76,
+    "d1bPlusDnCombined:H:NO_MATCH": 76,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1b:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1bPlusDnCombined:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 32,
+    "d1b:V:NO_MATCH": 54,
+    "d1bPlusDnCombined:V:NO_MATCH": 54,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 20,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 20,
+    "d1b:H:MATCH": 18,
+    "d1bPlusDnCombined:H:MATCH": 18
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH",
+     "H": "MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 5
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 6
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tai_bach:thien_luong",
+   "j2Line": 649,
+   "recordedVerbatim": [
+    "天梁富足入廟上等富貴，陷宮辛勤求財度日"
+   ],
+   "j2EntryLine": "天梁富足入廟上等富貴，陷宮辛勤求財度日，天同同白手生財勝祖，",
+   "letters": [
+    "M",
+    "H"
+   ],
+   "hostCharts": 98,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 98,
+    "d1b:M:MATCH": 70,
+    "d1bPlusDnCombined:M:MATCH": 70,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 98,
+    "d1b:H:NO_MATCH": 70,
+    "d1bPlusDnCombined:H:NO_MATCH": 70,
+    "d1b:M:NO_MATCH": 4,
+    "d1bPlusDnCombined:M:NO_MATCH": 4,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 4,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 4,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 8,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 8,
+    "d1b:H:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 8,
+    "d1bPlusDnCombined:H:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 8,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1b:H:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1bPlusDnCombined:H:UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)": 6,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10,
+    "d1b:H:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10,
+    "d1bPlusDnCombined:H:UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)": 10
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,OVERLAY_ONLY)"
+    },
+    "7": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "H": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "11": {
+     "M": "MATCH",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)",
+     "H": "UNRESOLVED(UNKNOWN_CELL,NOT_LISTED)"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 7
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1986,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1986,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 9,
+      "year": 1986,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 9
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tat_ach:thai_am",
+   "j2Line": 672,
+   "recordedVerbatim": [
+    "太陰廟旺無災，陷地災多"
+   ],
+   "j2EntryLine": "太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 114,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 40,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 40,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:V:UNRESOLVED(NO_REFERENT)": 114,
+    "d1bPlusDnCombined:V:UNRESOLVED(NO_REFERENT)": 114,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 114,
+    "d1b:H:NO_MATCH": 86,
+    "d1bPlusDnCombined:H:NO_MATCH": 86,
+    "d1b:M:MATCH": 28,
+    "d1bPlusDnCombined:M:MATCH": 28,
+    "d1b:M:NO_MATCH": 46,
+    "d1bPlusDnCombined:M:NO_MATCH": 46,
+    "d1b:H:MATCH": 28,
+    "d1bPlusDnCombined:H:MATCH": 28
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 1,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 7,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 9
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1985,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 7
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tat_ach:thien_co",
+   "j2Line": 666,
+   "recordedVerbatim": [
+    "天機繈褓多災，陷地頭面破相"
+   ],
+   "j2EntryLine": "天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。",
+   "letters": [
+    "H"
+   ],
+   "hostCharts": 80,
+   "tally": {
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:H:NO_MATCH": 52,
+    "d1bPlusDnCombined:H:NO_MATCH": 52,
+    "d1b:H:MATCH": 12,
+    "d1bPlusDnCombined:H:MATCH": 12,
+    "d1b:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 16,
+    "d1bPlusDnCombined:H:UNRESOLVED(OVERLAY_PENDING_QBR01A)": 16
+   },
+   "byBranch": {
+    "1": {
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "H": "MATCH"
+    },
+    "3": {
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "H": "NO_MATCH"
+    },
+    "5": {
+     "H": "NO_MATCH"
+    },
+    "6": {
+     "H": "UNRESOLVED(OVERLAY_PENDING_QBR01A)"
+    },
+    "7": {
+     "H": "NO_MATCH"
+    },
+    "8": {
+     "H": "MATCH"
+    },
+    "9": {
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 2
+    },
+    "H:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1985,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 6
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "thien_di:pha_quan",
+   "j2Line": 701,
+   "recordedVerbatim": [
+    "破軍出外勞心不寧，入廟在外崢嶸"
+   ],
+   "j2EntryLine": "破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。",
+   "letters": [
+    "M"
+   ],
+   "hostCharts": 80,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 80,
+    "d1b:M:MATCH": 12,
+    "d1bPlusDnCombined:M:MATCH": 12,
+    "d1b:M:NO_MATCH": 56,
+    "d1bPlusDnCombined:M:NO_MATCH": 56,
+    "d1b:M:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 12,
+    "d1bPlusDnCombined:M:UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)": 12
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH"
+    },
+    "2": {
+     "M": "NO_MATCH"
+    },
+    "3": {
+     "M": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH"
+    },
+    "6": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)"
+    },
+    "7": {
+     "M": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH"
+    },
+    "11": {
+     "M": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(UNKNOWN_CELL,UNMARKED_IN_SOURCE)"
+    }
+   },
+   "witnesses": {
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 1
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1985,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1991,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 12
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "thien_di:thai_am",
+   "j2Line": 695,
+   "recordedVerbatim": [
+    "太陰入廟出外遇貴發財，陷宮招是非"
+   ],
+   "j2EntryLine": "太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。",
+   "letters": [
+    "M",
+    "V",
+    "H"
+   ],
+   "hostCharts": 96,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:M:NO_MATCH": 46,
+    "d1bPlusDnCombined:M:NO_MATCH": 46,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:V:UNRESOLVED(NO_REFERENT)": 96,
+    "d1bPlusDnCombined:V:UNRESOLVED(NO_REFERENT)": 96,
+    "today:H:UNRESOLVED(BINDING_NOT_ADOPTED)": 96,
+    "d1b:H:MATCH": 36,
+    "d1bPlusDnCombined:H:MATCH": 36,
+    "d1b:M:MATCH": 26,
+    "d1bPlusDnCombined:M:MATCH": 26,
+    "d1b:H:NO_MATCH": 60,
+    "d1bPlusDnCombined:H:NO_MATCH": 60,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 24,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 24
+   },
+   "byBranch": {
+    "1": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "2": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "3": {
+     "M": "MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "5": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "MATCH"
+    },
+    "8": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "10": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    },
+    "12": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(NO_REFERENT)",
+     "H": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "H:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 3,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 4
+    },
+    "M:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 2
+    },
+    "H:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 18,
+      "gender": -1
+     },
+     "branchId": 2
+    },
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 5,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "branchId": 12
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  },
+  {
+   "cell": "tu_tuc:tham_lang",
+   "j2Line": 616,
+   "recordedVerbatim": [
+    "貪狼廟旺二人，早有刑克"
+   ],
+   "j2EntryLine": "貪狼廟旺二人，早有刑克，紫微同二人，廉貞同子少，如占星二人，武曲同三人，先難後易。",
+   "letters": [
+    "M",
+    "V"
+   ],
+   "hostCharts": 108,
+   "tally": {
+    "today:M:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 44,
+    "d1bPlusDnCombined:M:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 44,
+    "today:V:UNRESOLVED(BINDING_NOT_ADOPTED)": 108,
+    "d1b:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 44,
+    "d1bPlusDnCombined:V:UNRESOLVED(CROSS_LINE_GRADE_CONTEST)": 44,
+    "d1b:M:NO_MATCH": 64,
+    "d1bPlusDnCombined:M:NO_MATCH": 64,
+    "d1b:V:NO_MATCH": 48,
+    "d1bPlusDnCombined:V:NO_MATCH": 48,
+    "d1b:V:MATCH": 16,
+    "d1bPlusDnCombined:V:MATCH": 16
+   },
+   "byBranch": {
+    "1": {
+     "M": "NO_MATCH",
+     "V": "MATCH"
+    },
+    "2": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "3": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    },
+    "4": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    },
+    "5": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "6": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    },
+    "7": {
+     "M": "NO_MATCH",
+     "V": "MATCH"
+    },
+    "8": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "9": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    },
+    "10": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    },
+    "11": {
+     "M": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)",
+     "V": "UNRESOLVED(CROSS_LINE_GRADE_CONTEST)"
+    },
+    "12": {
+     "M": "NO_MATCH",
+     "V": "NO_MATCH"
+    }
+   },
+   "witnesses": {
+    "M:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "V:UNRESOLVED": {
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "branchId": 11
+    },
+    "M:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "V:NO_MATCH": {
+     "input": {
+      "day": 15,
+      "month": 6,
+      "year": 1984,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 10
+    },
+    "V:MATCH": {
+     "input": {
+      "day": 15,
+      "month": 9,
+      "year": 1985,
+      "hour": 12,
+      "gender": -1
+     },
+     "branchId": 1
+    }
+   },
+   "otherOperands": [],
+   "gradeDecidedEverywhereUnderD1B": false,
+   "sourceReadyUnderD1B": false
+  }
+ ]
+}

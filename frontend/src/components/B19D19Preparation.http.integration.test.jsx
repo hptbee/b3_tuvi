@@ -26,31 +26,47 @@ beforeAll(async()=>{
 },35000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
-it.each(fixture.cases)('B19D19: the reviewed Hợi/Canh prose reading stays unpublished while 04a is held by the rights-wording gate: $id',async f=>{
+it.each(fixture.cases)('B19D19: canonical 04a follows the pinned Hợi/Canh source witnesses without publishing the Dậu/Canh context: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json();expect(chart.calendar.certainty).toBe('COMPUTED');const menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
  expect(menh.branchId).toBe(f.branchId);expect(menh.stars.some(s=>s.starId==='thien_dong')).toBe(true);
+ expect(chart.normalizedChart.lunar.canName).toBe(f.birthStem);
+ expect(menh.branchId===12&&chart.normalizedChart.lunar.canName==='Canh').toBe(f.proseNecessaryMatch);
+ expect(menh.branchId===10&&chart.normalizedChart.lunar.canName==='Canh').toBe(f.qaNecessaryMatch);
  const calls=[];let body;
  vi.stubGlobal('fetch',async(url,options)=>{
   calls.push(url);const result=await remote(new URL(url,'http://localhost').pathname,options);body=await result.clone().json();return result;
  });
  const resource=await loadChartReadings(f.input);expect(resource.status).toBe('available');
  expect(calls).toEqual([`${API_BASE}/api/released-interpretations/v3/chart`]);
- const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.availability==='released');
+ const td=body.palaces.flatMap(p=>p.readings).filter(r=>r.selection.starId==='thien_dong'&&r.selection.palaceId==='menh'&&r.availability==='released');
  render(<ChartReadings resource={resource}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
- // M3:menh:thien_dong:04a is approved but held by the V3_PUBLIC_RIGHTS_WORDING gate (#387): until its text is corrected and re-reviewed
- // nothing is served, including on the Hoi/Canh prose charts.
- if(f.proseNecessaryMatch)expect(released04a.publication).toBe('withheld');
- expect(td).toHaveLength(0);
- // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
- // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
- const unknown=f.id==='dau_canh_not_prose';
+ // The pinned source witnesses distinguish the released Hợi/Canh prose from the separate Dậu/Canh Q&A context.
+ expect(released04a.publication).toBe('released');
+ if(f.proseNecessaryMatch){
+  expect(td).toHaveLength(1);
+  expect(td[0].interpretations).toEqual([{...released04a.publicContent,applicability:'APPLIES',provenance:released04a.provenance}]);
+  const reading=within(panel).getByRole('region',{name:/Thiên Đồng tại cung Mệnh.*diễn giải đã phát hành/});
+  for(const paragraph of released04a.publicContent.paragraphs)expect(within(reading).getByText(paragraph)).toBeVisible();
+  for(const field of ['conditionVi','exclusionVi','cautionVi','attributionVi','relationNoticeVi','sourceDisclosureVi'])expect(reading.textContent).toContain(released04a.publicContent[field]);
+  expect(within(reading).getByText(released04a.publicContent.sourceExplanationVi)).toBeInTheDocument();
+  for(const label of ['Điều kiện:','Loại trừ:','Lưu ý:'])expect(within(reading).getByText(label)).toBeVisible();
+ }else{
+  expect(td).toEqual([]);
+  for(const paragraph of released04a.publicContent.paragraphs)expect(within(panel).queryByText(paragraph)).not.toBeInTheDocument();
+  expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung Mệnh/})).not.toBeInTheDocument();
+ }
+ // Other palaces retain their canonical released/unknown state independently of the 04a source witness.
+ const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
+ expect(body.availability).toBe(expectedAvailability[f.id]);
+ const unknown=body.availability==='not_evaluable';
  const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
- expect(body.availability==='not_evaluable').toBe(unknown);
  if(unknown)expect(menhReadings).toEqual([]);
- expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
- expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
- expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
+ if(!f.proseNecessaryMatch){
+  expect(menhReadings.filter(r=>r.availability==='released')).toEqual([]);
+  expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+ }
+ expect(JSON.stringify(body)).not.toMatch(/sourceRevision|reviewerId|contentDigest|"input"|"name"/u);
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);
 },15000);

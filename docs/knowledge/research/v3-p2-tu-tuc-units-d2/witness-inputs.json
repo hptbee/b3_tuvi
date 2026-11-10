@@ -1,0 +1,352 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "state": "expected = intrinsic (decided-semantics) result of the encoded tree, verified with a READY overlay; registeredToday = what the registered path computes today with no MDC-P2SETS/1 key active (UNRESOLVED, P2_DECISION_PENDING, for every role by design)",
+  "cases": [
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#positive",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 19,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "van_xuong",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "phong_cao",
+          "bat_toa",
+          "tieu_hao"
+        ]
+      },
+      "expected": "APPLIES",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Tướng alone in Tử Tức, none of the six malefics there or opposite, no Kiếp Sát, Tả Phù or Lộc Tồn: the encoded tree APPLIES. Encoded tree: APPLIES; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#excluded_sisha_member",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "excluded_sisha_member",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 13,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 8,
+        "stars": [
+          "thien_tuong",
+          "van_xuong",
+          "van_khuc",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "thien_khoc",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 2,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "tau_thu",
+          "tang_mon",
+          "linh_tinh"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Decided operand firing (P2-SISHA / P2-SHA): a 四殺 member (Kình Dương, Đà La, Hỏa Tinh or Linh Tinh) in Tử Tức: 無羊陀火鈴 fails and the 有殺 limb governs: EXCLUDED. Encoded tree: EXCLUDED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#excluded_khong_kiep",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "excluded_khong_kiep",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "dia_khong",
+          "dia_kiep",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Decided operand firing (P2-KIAN, bare tail 見 = host presence): Địa Không or Địa Kiếp in Tử Tức with no 四殺 member: the end tail 見…空劫必克 governs: EXCLUDED (the 有殺 UNRESOLVED arm for 地空/地劫 is dominated). Encoded tree: EXCLUDED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#unresolved_kiep_sat",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "unresolved_kiep_sat",
+      "input": {
+        "year": 1960,
+        "month": 5,
+        "day": 28,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "thien_tuong",
+          "thien_y",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "thien_dieu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "dia_giai",
+          "tam_thai",
+          "van_tinh",
+          "thien_quan",
+          "hoa_quyen",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Decided operand firing (P2-SHA, UNRESOLVED arm): Kiếp Sát (劫殺) in Tử Tức and no excluding star: whether it is the 殺 of 有殺 is not decided: UNRESOLVED. Encoded tree: UNRESOLVED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 16,
+        "hour": 18,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 2,
+        "stars": [
+          "thien_tuong",
+          "tau_thu",
+          "van_xuong",
+          "van_khuc",
+          "tang_mon",
+          "hoa_ky"
+        ],
+        "oppositeBranchId": 8,
+        "oppositeStars": [
+          "tu_vi",
+          "pha_quan",
+          "thien_giai",
+          "hoa_cai",
+          "kinh_duong",
+          "quan_phu_1ee7",
+          "bach_ho",
+          "linh_tinh",
+          "thien_khoc"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Decided operand firing (P2-KIAN with the J2:601 對宮 named zone; P2-SISHA presence scope): a listed malefic only in the opposite palace is never dropped: UNRESOLVED. Encoded tree: UNRESOLVED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#unresolved_support",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 22,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "quan_phu_f9",
+          "ta_phu",
+          "van_xuong",
+          "long_tri",
+          "tieu_hao"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "phong_cao",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Tả Phù or Lộc Tồn in Tử Tức (CO-1 arms J2:623 破殺, J2:627 主孤…諸殺 cannot be evaluated): UNRESOLVED. Encoded tree: UNRESOLVED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#listed_cohost",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "van_xuong",
+          "hong_loan",
+          "nguyet_duc",
+          "tu_phu",
+          "linh_tinh",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "van_khuc",
+          "thien_hy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Tướng shares Tử Tức with Tử Vi or Vũ Khúc, which the entry reads in its own pair clauses: SCOPE-1 REPLACE, the opening does not apply. Encoded tree: DOES_NOT_APPLY; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#open_cohost",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "open_cohost",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 28,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "thien_tuong",
+          "liem_trinh",
+          "tam_thai",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "pha_quan",
+          "tuong_quan",
+          "thai_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Tướng shares Tử Tức with Liêm Trinh, which the entry does not read: SCOPE-1 (D-8a) leaves that seat UNRESOLVED. Encoded tree: UNRESOLVED; repository today (decisions not active): UNRESOLVED."
+    },
+    {
+      "id": "P2:thien_tuong:tu_tuc:1#wrong_host",
+      "unitId": "P2:thien_tuong:tu_tuc:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 11,
+        "stars": [
+          "vu_khuc",
+          "van_xuong",
+          "thien_hy",
+          "hoa_loc",
+          "benh_phu",
+          "truc_phu",
+          "linh_tinh",
+          "qua_tu",
+          "dia_vong"
+        ],
+        "oppositeBranchId": 5,
+        "oppositeStars": [
+          "tham_lang",
+          "thanh_long",
+          "van_khuc",
+          "hong_loan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "tu_phu",
+          "thien_la",
+          "hoa_ky"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "registeredToday": "UNRESOLVED",
+      "why": "Thiên Tướng is not in Tử Tức: the unit does not apply. Encoded tree: DOES_NOT_APPLY; repository today (decisions not active): UNRESOLVED."
+    }
+  ]
+}

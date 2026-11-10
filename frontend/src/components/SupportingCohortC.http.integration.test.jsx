@@ -10,7 +10,8 @@ import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
 let host,url;
-beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;});
+// Cold start of the real backend loads the committed V3 release (~11 s on feature/chinhtinh); same deadline as B19D19Preparation.
+beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;},35000);
 afterAll(async()=>{await host?.close();});
 // The committed canonical artifact decides which of these stars are released; nothing here grants publication.
 const ARTIFACT=JSON.parse(readFileSync(fileURLToPath(new NodeURL('../../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url)),'utf8'));

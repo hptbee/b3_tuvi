@@ -8,7 +8,7 @@ import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { evaluateSemanticCondition, factsForChart } from '../condition.js';
 import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
-import {isKnownLuuHaTable} from './calculationIdentity.js';
+import {isKnownLuuHaTable} from '../../../engine/calculationIdentity.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
@@ -275,6 +275,7 @@ export function inspectPreparedP2Unit(handle) {
             || data.unit.schemaVersion === 'b3.interpretation-v3/3' && data.unit.calculationLayer === 'NATAL')) return null;
     return freeze({unit: data.unit, relations: data.relations, disputes: data.disputes,
         ...(data.archive?{archive:data.archive}:{}),
+        ...(data.pendingDecisions?{pendingDecisions:[...data.pendingDecisions],hoaLexicalAlternative:data.hoaLexicalAlternative===true}:{}),
         executionBlockers: [...(data.executionBlockers ?? data.unit.provenance.migration.blockers)]});
 }
 
@@ -359,6 +360,13 @@ function evaluateApplicability(unitHandle, chartHandle, overlay) {
         }else{
             base.result='UNRESOLVED';base.errors.push(fault('/provenance/encodeStatus',`WAVE${data.wave===2?2:1}_AUTHORITY_PENDING:${unit.provenance.encodeStatus}`));
         }
+    }
+    // Palace-family unit waiting on decision keys: no determinate result (positive or negative) without them. The default path is
+    // UNRESOLVED; the domain-contract path keeps the would-be result for domainContractBatch.js, which lifts it only when every key is active.
+    if(data.pendingDecisions?.length&&['APPLIES','APPLIES_UNDER_CONVENTION','DOES_NOT_APPLY','EXCLUDED'].includes(base.result)&&!base.domainOverlay){
+        const pendingError=fault('/provenance/blockers',`P2_DECISION_PENDING:${data.pendingDecisions.join(',')}`);
+        if(overlay?.deferAuthority)base.domainOverlay={interpretationAllowed:false,downgradeWouldApply:true,wave:5,encodeStatus:unit.provenance.encodeStatus,authorityError:pendingError};
+        else{base.result='UNRESOLVED';base.errors.push(pendingError);}
     }
     if(overlay?.deferAuthority&&!base.domainOverlay)base.domainOverlay={interpretationAllowed:data.interpretationAllowed!==false,downgradeWouldApply:false,wave:data.wave===2?2:1,encodeStatus:unit.provenance.encodeStatus,authorityError:null};
     return freeze(base);

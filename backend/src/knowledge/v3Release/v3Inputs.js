@@ -4,7 +4,9 @@ import {sha256Hex,canonicalJson} from '../stars/starContent.js';
 import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';
 import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';
 import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS} from './v3Content.js';
+// Pure, frozen decision registry data only (no authority, no fs): which decision keys a palace unit may name and where their records live.
+import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,THIEN_DI_BATCH2_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,NO_BOC_BATCH2_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,PHU_MAU_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH3_UNIT_IDS,PHU_THE_BATCH2_UNIT_IDS,QUAN_LOC_BATCH3_UNIT_IDS,HUYNH_DE_BATCH1_UNIT_IDS,HUYNH_DE_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,TAT_ACH_BATCH1_UNIT_IDS,DIEN_TRACH_D2_UNIT_IDS,HUYNH_DE_D2_UNIT_IDS,PHU_THE_D2_UNIT_IDS,PHUC_DUC_D2_UNIT_IDS,TAI_BACH_D2_UNIT_IDS,TAT_ACH_D2_UNIT_IDS,TU_TUC_D2_UNIT_IDS,SUPPORTING_CONTEXT_UNIT_IDS,SUPPORTING_KHONG_DAO_UNIT_IDS,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,SUPPORTING_LUU_PHA_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
 const R='docs/knowledge/research/',W1A=`${R}v3-m3-menh-wave1a-units/menh-wave1a-units.json`,W1B=`${R}v3-m3-menh-wave1b-units/wave1b-units.json`;
@@ -162,7 +164,78 @@ const PREPARED_PALACE_SOURCES=Object.freeze({
   units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-2/tai-bach-units-2.json',sha256:'fb45f55a561ad3f5c8a0548208562b86663a780823331e7ecd1251cdaa00aac5'}},
  // Tài Bạch batch 4: own frozen packet; all pair units (soloIds empty).
  'tai-bach-batch4-cohort':{ids:TAI_BACH_BATCH4_UNIT_IDS,lines:[636,640,647,653,654,655,656],soloIds:[],
-  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',sha256:'a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf'}}
+  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-4/tai-bach-units-4.json',sha256:'a5f5551dc64b7faf3a7f2f4752bb7cee8339929179f7cb2212762936afc979cf'}},
+ // Tài Bạch batch 5: own frozen packet; one solo opening (Thiên Phủ). Lines: clause and qualifier, CO-1 arms.
+ 'tai-bach-batch5-cohort':{ids:TAI_BACH_BATCH5_UNIT_IDS,lines:[643,653,654,655,656],soloIds:TAI_BACH_BATCH5_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-5/tai-bach-units-5.json',sha256:'480f0e4bf45caa105e49f5008a0ae694a3cd3979f1b3b55154f5436a96d902aa'}},
+ // Thiên Di batch 1: own frozen packet (registered as Tài Bạch-registry family thiendi1); two pair units and two solo openings.
+ 'thien-di-batch1-cohort':{ids:THIEN_DI_BATCH1_UNIT_IDS,lines:[688,690,692,694,698,702,706],soloIds:['P2:thai_duong:thien_di:1','P2:thien_dong:thien_di:1'],
+  units:{path:'docs/knowledge/research/v3-p2-thien-di-units/thien-di-units.json',sha256:'a93eb4ea2fec458f308353c1e751148bea7e553a6428cd2ae16b3c0bda914c6b'}},
+ // Nô Bộc batch 1: own frozen packet (registered as Tài Bạch-registry family noboc1); three pair units and one solo opening.
+ 'no-boc-batch1-cohort':{ids:NO_BOC_BATCH1_UNIT_IDS,lines:[713,719,723,728,729,730,731],soloIds:['P2:thien_phu:no_boc:1'],
+  units:{path:'docs/knowledge/research/v3-p2-no-boc-units/no-boc-units.json',sha256:'05dac8f1df3bbb50709e7710c9382a7a9a5256a1bdceec34c59e166adc76d400'}},
+ // Thiên Di batch 2: own frozen packet (registered as Tài Bạch-registry family thiendi2); four solo openings.
+ 'thien-di-batch2-cohort':{ids:THIEN_DI_BATCH2_UNIT_IDS,lines:[689,697,698,699,702,705,706,707,708],soloIds:THIEN_DI_BATCH2_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-thien-di-units-2/thien-di-units-2.json',sha256:'ce89cf8a246b53739a76a4dffb32dd8a38a4f26755797e6004c35db9789fcfbf'}},
+ // Nô Bộc batch 2: own frozen packet (registered as Tài Bạch-registry family noboc2); one solo opening.
+ 'no-boc-batch2-cohort':{ids:NO_BOC_BATCH2_UNIT_IDS,lines:[725,728,729,730,731],soloIds:['P2:that_sat:no_boc:1'],
+  units:{path:'docs/knowledge/research/v3-p2-no-boc-units-2/no-boc-units-2.json',sha256:'b6d98b8ea7cf991e021818e83579d326066d4587e6fcf0e3bc65fdd6a6bfad01'}},
+ // Phúc Đức batch 1 (palace family, wave 5): own frozen packet; all pair units. Lines: clauses, end tails, CO-1 supporting-star arms.
+ 'phuc-duc-batch1-cohort':{ids:PHUC_DUC_BATCH1_UNIT_IDS,lines:[791,796,799,806,807,808,809,811,812,813,814],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-phuc-duc-units/phuc-duc-units.json',sha256:'7b0b8f4c0a3080c2680fb84c54dbbb8953bd900af6c84f63393f85c70c272308'}},
+ // Phu Thê batch 1 (palace family, wave 5): own frozen packet; all pair units. Lines: clauses, end tails, CO-1 supporting-star arms.
+ 'phu-the-batch1-cohort':{ids:PHU_THE_BATCH1_UNIT_IDS,lines:[578,583,589,590,592,593,594,595,596,597],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-phu-the-units/phu-the-units.json',sha256:'d1e2c359047b905f68a197626e48d5ac7974ac3ae076157561b0ff24005793e4'}},
+ // Phúc Đức batch 2 (palace family, wave 5): own frozen packet; all pair units. Lines: clauses, own and co-host tails, CO-1 supporting-star arms.
+ 'phuc-duc-batch2-cohort':{ids:PHUC_DUC_BATCH2_UNIT_IDS,lines:[790,791,797,801,802,805,806,807,808,809,811,812,813,814],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-phuc-duc-units-2/phuc-duc-units-2.json',sha256:'616f21413c076ff643af9f2e9e1835fac3aa1458089b532fe59277a54fa27665'}},
+ // Điền Trạch batch 1 (palace family, wave 5): own frozen packet; all pair units.
+ 'dien-trach-batch1-cohort':{ids:DIEN_TRACH_BATCH1_UNIT_IDS,lines:[772,777,780,781,782,783,784,785,786,787],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-dien-trach-units/dien-trach-units.json',sha256:'39d68f4b3772e39efdec1072694015e660b03a8136c73672e3603e9607d3c7c1'}},
+ // Tử Tức / Phụ Mẫu batch 1 (palace family, wave 5; OD-H5-SCOPE-01 section notice). Lines: section clause, clauses, tails, CO-1 lines.
+ 'tu-tuc-batch1-cohort':{ids:TU_TUC_BATCH1_UNIT_IDS,lines:[601,607,609,612,613,616,617,620,621,622,623,624,625,626,627,628],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-tu-tuc-units/tu-tuc-units.json',sha256:'f1a362c5fa73f4157b65baa0e898f7dbcd101d303448a0cae4b3eb037c1e696f'}},
+ 'phu-mau-batch1-cohort':{ids:PHU_MAU_BATCH1_UNIT_IDS,lines:[818,819,826,827,831,836,837,838,839,840,841,842,843,844],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-phu-mau-units/phu-mau-units.json',sha256:'50baf819f06b0538e345370c99336ebb9c26d9750a36370d08149fe00214a16b'}},
+ // Phụ Mẫu batch 2 (palace family, wave 5): own frozen packet; three solo openings. Lines: section clause, clauses, tails, CO-1 arms.
+ 'phu-mau-batch2-cohort':{ids:PHU_MAU_BATCH2_UNIT_IDS,lines:[818,824,834,835,836,839,840,841,843,845],soloIds:PHU_MAU_BATCH2_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-phu-mau-units-2/phu-mau-units-2.json',sha256:'203bcc94cdedaadf77fd9563296e45e035dfcba2f0d54eaa60843c68251ff88e'}},
+ // Điền Trạch batch 3 (palace family, wave 5): own frozen packet; one pair unit.
+ 'dien-trach-batch3-cohort':{ids:DIEN_TRACH_BATCH3_UNIT_IDS,lines:[766,777,780,781,782,783,784,785,786,787],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-dien-trach-units-3/dien-trach-units.json',sha256:'1a7947dc3be15067ac525d2c27d8300bf7a3a3712615993d6d86bd2407962030'}},
+ // Quan Lộc batch 3 (palace family, wave 5): own frozen packet; two reciprocal pair units.
+ 'quan-loc-batch3-cohort':{ids:QUAN_LOC_BATCH3_UNIT_IDS,lines:[738,754,756,757,758,760,761,762,763],soloIds:[],
+  units:{path:'docs/knowledge/research/v3-p2-quan-loc-units-3/quan-loc-units.json',sha256:'cf34157dcded549078597a9031acdf1f780f8d5baf25463e47d59e886a95e558'}},
+ // Huynh Đệ batch 1 (palace family, wave 5): own frozen packet; both units are solo openings (SCOPE-1, D-8a S1).
+ // Huynh Đệ batch 2 (palace family, wave 5): own frozen packet; Thất Sát opening + branch clause. Lines: clause, own tail, CO-1 arms.
+ 'huynh-de-batch2-cohort':{ids:HUYNH_DE_BATCH2_UNIT_IDS,lines:[566,568,569,570,571,572,573,574],soloIds:HUYNH_DE_BATCH2_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-huynh-de-units-2/huynh-de-units-2.json',sha256:'f68e98c5b7b2bda12ec49dd7c4f93c872172e12f9ebaef39de08087ee2013537'}},
+ 'huynh-de-batch1-cohort':{ids:HUYNH_DE_BATCH1_UNIT_IDS,lines:[554,560,568,569,570,571,572],soloIds:HUYNH_DE_BATCH1_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-huynh-de-units/huynh-de-units.json',sha256:'9b3d692b0979067fafaa2046bd53601e836be9bdf664f921a5eb26ad4b381785'}},
+ // Tật Ách batch 1 (palace family, wave 5): own frozen packet; five solo openings. Lines: method line, clauses, CO-1 supporting-star arms.
+ 'tat-ach-batch1-cohort':{ids:TAT_ACH_BATCH1_UNIT_IDS,lines:[664,665,671,675,676,677,678,679,680,681,682,683,684,685],soloIds:TAT_ACH_BATCH1_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-tat-ach-units/tat-ach-units.json',sha256:'4747e3a06ef8ccb0328affecc09f5cd316580bcd6cad194f6147e24cb486b5bd'}},
+ // Phu Thê batch 2 (palace family, wave 5): own frozen packet; three solo openings.
+ 'phu-the-batch2-cohort':{ids:PHU_THE_BATCH2_UNIT_IDS,lines:[577,587,588,592,593,594,595,596,597],soloIds:PHU_THE_BATCH2_UNIT_IDS,
+  units:{path:'docs/knowledge/research/v3-p2-phu-the-units-2/phu-the-units-2.json',sha256:'7bca194d3a8f3e7a710017b2ef6c975901f73a8cfaf1e5931c9d3fc693a492af'}},
+ // Điền Trạch batch 4 (palace family, wave 5): own frozen packet; three solo openings and one pair unit.
+ 'dien-trach-batch4-cohort':{ids:DIEN_TRACH_BATCH4_UNIT_IDS,lines:[766,767,773,778,780,781,782,783,784,785,786,787],soloIds:['P2:tu_vi:dien_trach:1','P2:thien_co:dien_trach:1','P2:thien_phu:dien_trach:1'],
+  units:{path:'docs/knowledge/research/v3-p2-dien-trach-units-4/dien-trach-units.json',sha256:'6b0134eca3d8cf96ee0f334c5108313d1751994fed1cc62beae54373f5b923b8'}},
+ // Decisions-2 palace cohorts (cohort /2, READY_PENDING_DECISION; servedUnder MDC-D3/1 / MDC-P2SETS/1).
+ 'dien-trach-d2-cohort':{ids:DIEN_TRACH_D2_UNIT_IDS,lines:[771,779,780,781,782,783,784,785,786,787],soloIds:['P2:pha_quan:dien_trach:1','P2:thien_dong:dien_trach:1'],
+  units:{path:'docs/knowledge/research/v3-p2-dien-trach-units-d2/dien-trach-units.json',sha256:'d620e64f797cdb6741b00746a7e532ad50f67c844e1343b4de29ebf908f60c6f'}},
+ 'huynh-de-d2-cohort':{ids:HUYNH_DE_D2_UNIT_IDS,lines:[564,568,569,570,571,572],soloIds:['P2:thien_tuong:huynh_de:1'],
+  units:{path:'docs/knowledge/research/v3-p2-huynh-de-units-d2/huynh-de-units-d2.json',sha256:'c2d85965269931113b0532487f4e29945986cdbeedaa164a0ad059bd803ba26f'}},
+ 'phu-the-d2-cohort':{ids:PHU_THE_D2_UNIT_IDS,lines:[582,592,593,594,595,596,597],soloIds:['P2:thien_dong:phu_the:1'],
+  units:{path:'docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json',sha256:'2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf'}},
+ 'phuc-duc-d2-cohort':{ids:PHUC_DUC_D2_UNIT_IDS,lines:[792,793,798,806,807,808,809,811,812,813,814],soloIds:['P2:thai_duong:phuc_duc:1','P2:thien_phu:phuc_duc:1'],
+  units:{path:'docs/knowledge/research/v3-p2-phuc-duc-units-d2/phuc-duc-units-d2.json',sha256:'0f1fdae103c8f07d8273db8020593f5eacc8306c3c121ab63f220500e66a074e'}},
+ 'tai-bach-d2-cohort':{ids:TAI_BACH_D2_UNIT_IDS,lines:[634,648,653,654,655,656],soloIds:['P2:thien_tuong:tai_bach:2'],
+  units:{path:'docs/knowledge/research/v3-p2-tai-bach-units-d2/tai-bach-units-d2.json',sha256:'3925c9e7a0dba1a6234cb3a9ec4f0a7333646f0928871a01d768d72b841724fa'}},
+ 'tat-ach-d2-cohort':{ids:TAT_ACH_D2_UNIT_IDS,lines:[664,674,678,679,680,681,682,683,684,685],soloIds:['P2:cu_mon:tat_ach:1'],
+  units:{path:'docs/knowledge/research/v3-p2-tat-ach-units-d2/tat-ach-units.json',sha256:'0c67d5a83f34c8bb129d03cd687762a001d1509474389deeaaa380b076a0bf72'}},
+ 'tu-tuc-d2-cohort':{ids:TU_TUC_D2_UNIT_IDS,lines:[601,604,618,619,623,624,625,626,627,628,629,630],soloIds:['P2:thien_tuong:tu_tuc:1'],
+  units:{path:'docs/knowledge/research/v3-p2-tu-tuc-units-d2/tu-tuc-units.json',sha256:'04a79324f100bfda86d0dd67bf720fc784fbbd53db588a9f56350a7ef6d82b95'}}
 });
 // One independently registerable record. The complete proposal file is pinned; neither its sibling nor arbitrary ids activate.
 export const V3_PREPARED_PALACE_REGISTRATION=Object.freeze({
@@ -313,6 +386,328 @@ export function deriveTaiBachBatch4Records(read){
  if(!equal(records.map(r=>r.definition.unitId),TAI_BACH_BATCH4_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_TAI_BACH_RECORD_IDENTITY');
  return records;
 }
+// Tài Bạch batch 5, registered and pinned the same way.
+export const V3_TAI_BACH_BATCH5_REGISTRATION=Object.freeze({
+ cohortId:'tai-bach-batch5-cohort',
+ cohort:'docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json',
+ cohortSha256:'5f9dc9c3c8d4a63c99ffefe36ae15a897ca431178886c3a6b692ef0f7d6b403d',
+ contentDigests:Object.freeze({'P2:thien_phu:tai_bach:2':'a6a9315c88dbeb8d3b666b6227d275f03248cc708f606fe99234959c2ac64be4'})
+});
+export function deriveTaiBachBatch5Records(read){
+ const pin=V3_TAI_BACH_BATCH5_REGISTRATION;
+ if(!equal(TAI_BACH_BATCH5_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_TAI_BACH_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_TAI_BACH_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),TAI_BACH_BATCH5_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_TAI_BACH_RECORD_IDENTITY');
+ return records;
+}
+
+// Thiên Di batch 1, registered together and pinned the same way.
+export const V3_THIEN_DI_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'thien-di-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json',
+ cohortSha256:'3edb6b9f1ff69a478a999f6ad725a3fdd7c60367f51313bb3659bca4a95d779c',
+ contentDigests:Object.freeze({'P2:tu_vi:thien_di:1':'294803bfd13edb632ab4c8438fdd90152e5a280171a55d460a513c0542f0d97a','P2:tu_vi:thien_di:2':'4d7817605715525cb32f751bedddbf653cdd3aef6bc7be085807276eee8becbd','P2:thai_duong:thien_di:1':'9ed1eecd59c6252080086f6be0b706d67a6322f51edc0cd4d9d89126a23d4daa','P2:thien_dong:thien_di:1':'c6aaf61bec4ecfd763da8133d93265c5b85737ad5bd116140355b04346986ff9'})
+});
+export function deriveThienDiBatch1Records(read){
+ const pin=V3_THIEN_DI_BATCH1_REGISTRATION;
+ if(!equal(THIEN_DI_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_THIEN_DI_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_THIEN_DI_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),THIEN_DI_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_THIEN_DI_RECORD_IDENTITY');
+ return records;
+}
+
+// Nô Bộc batch 1, registered together and pinned the same way.
+export const V3_NO_BOC_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'no-boc-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json',
+ cohortSha256:'3dbedfcbf75297f0badbae3e44839e603f11b1b2c00b87f8258c5c737386c549',
+ contentDigests:Object.freeze({"P2:tu_vi:no_boc:1":"776f40edc610827891e1335cc8ae4f5b51977c413090990480756df14e9f7a67","P2:thien_phu:no_boc:1":"4e5914344a999f2bee88dd4288e4196aaf8b1c352c1525968b03498b7d9a53db","P2:thien_phu:no_boc:2":"9a02aa1e1a9c03ec9afb61bd280e9a12c9721f4edc4b9c48aa3149c5f9eb98a2","P2:thien_tuong:no_boc:1":"0e45b323bad1cccbfdf9bc17f8ec2ff07f764dee570bcee5fe2fd06f3656fff3"})
+});
+export function deriveNoBocBatch1Records(read){
+ const pin=V3_NO_BOC_BATCH1_REGISTRATION;
+ if(!equal(NO_BOC_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_NO_BOC_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_NO_BOC_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),NO_BOC_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_NO_BOC_RECORD_IDENTITY');
+ return records;
+}
+
+// Thiên Di batch 2, registered together and pinned the same way.
+export const V3_THIEN_DI_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'thien-di-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json',
+ cohortSha256:'9f88fc7848f49435931ae1bd600cf80b29a1003d7de43f1226afe1d7f8a1dd94',
+ contentDigests:Object.freeze({"P2:thien_co:thien_di:1":"4110461c304f2eab7f336ef1a5010f1748b7ffc0549f4ea36209c9f4bc069693","P2:cu_mon:thien_di:1":"111fd141f7af72788aebd4e1315244534cac009e47c4b6e27e30426aba6fbe7a","P2:thien_tuong:thien_di:1":"fd7eccfa45ac14e429ed1fcdf8ff140e32412d7e7a40c0b9fd166d3487b21565","P2:thien_luong:thien_di:1":"afceaa4c2e5dcac5d644e22625f2e8265b4ff96008b3c6c5fb4a73686a93e5da"})
+});
+export function deriveThienDiBatch2Records(read){
+ const pin=V3_THIEN_DI_BATCH2_REGISTRATION;
+ if(!equal(THIEN_DI_BATCH2_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_THIEN_DI_2_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_THIEN_DI_2_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),THIEN_DI_BATCH2_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_THIEN_DI_2_RECORD_IDENTITY');
+ return records;
+}
+// Nô Bộc batch 2, registered and pinned the same way.
+export const V3_NO_BOC_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'no-boc-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json',
+ cohortSha256:'1a85cbab123b9cebf1eeec57c2fe9d64bf03044f8cee7c30ab7c24967108e601',
+ contentDigests:Object.freeze({"P2:that_sat:no_boc:1":"2cc4f7719d5287f5453bcdb7359ba67f82d468f34919fe21e968de82d765f813"})
+});
+export function deriveNoBocBatch2Records(read){
+ const pin=V3_NO_BOC_BATCH2_REGISTRATION;
+ if(!equal(NO_BOC_BATCH2_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_NO_BOC_2_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_NO_BOC_2_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),NO_BOC_BATCH2_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_NO_BOC_2_RECORD_IDENTITY');
+ return records;
+}
+
+// Phúc Đức batch 1 (palace family), registered together and pinned the same way.
+export const V3_PHUC_DUC_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'phuc-duc-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json',
+ cohortSha256:'491a53c0c7ab4e2feda48222d6eecabfd31feaf6f91efc57c53f8283e77d684b',
+ contentDigests:Object.freeze({'P2:thien_co:phuc_duc:1':'b88b75f42574f874999d0536a04274e9589076c9cc58c3bb5e80e2fb548f09c5','P2:thien_dong:phuc_duc:1':'e3589366a7268e1f94dcffdab691ef130b1480c022e437a5e4fe7d5395587266','P2:thien_dong:phuc_duc:2':'cfe6f5c2ef9cc51b9e4370d7256beffaca1a58301cb0fedf0a670f131a0f6623','P2:thai_am:phuc_duc:1':'d1b1a6b6582efa9cd22f86422714e1803896026410401763b7553afc25ad1f62'})
+});
+export function derivePhucDucBatch1Records(read){
+ const pin=V3_PHUC_DUC_BATCH1_REGISTRATION;
+ if(!equal(PHUC_DUC_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_PHUC_DUC_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_PHUC_DUC_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),PHUC_DUC_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_PHUC_DUC_RECORD_IDENTITY');
+ return records;
+}
+// Tử Tức and Phụ Mẫu batch 1 (palace family), registered together and pinned the same way.
+export const V3_TU_TUC_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'tu-tuc-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/tu-tuc-batch1-cohort/candidates.authored.json',
+ cohortSha256:'a8eb5cf194d2c0293cf9afd4e53d7a00cb1cabca30eb866b23465d10fcc23da0',
+ contentDigests:Object.freeze({"P2:vu_khuc:tu_tuc:1":"272899f654a6cc93a137b576d6754fb7de8a92653234b362d4f064a51b0c433d","P2:liem_trinh:tu_tuc:1":"b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c","P2:thien_phu:tu_tuc:1":"a760081b9a2811321fc7d6bf7c506b26355e6ea27aa1abf299906df69414932a","P2:cu_mon:tu_tuc:1":"bca52482c77c64efa5049492094d33cf18a7b8af3d2e101f2b929022fe5dc289","P2:thien_luong:tu_tuc:1":"1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9"})
+});
+export const V3_PHU_MAU_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'phu-mau-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/phu-mau-batch1-cohort/candidates.authored.json',
+ cohortSha256:'c4b4c19bf8fbd051fe02825dd3ee59dc28d451a0b3cb426d85bc24affcc52223',
+ contentDigests:Object.freeze({"P2:tu_vi:phu_mau:1":"e01e73893b4658fb5e2646942095d76bc26d453b2fb95bc81da3bc185056ddce","P2:liem_trinh:phu_mau:1":"93baf0811bb8760977d4ec708cc31732bad3933902562de47ce6ddd13f086a9e","P2:thien_phu:phu_mau:1":"8612976d939be7a5578d5f4b88954f77c2ffae4c33ecd93f787e4db6650707e5","P2:thien_tuong:phu_mau:1":"2a7e38374f73c8d08532a4c5d47cd0fa86387cf924342694dc4b81663c9b625c"})
+});
+function derivePinnedPalaceCohort(read,pin,ids,code){
+ if(!equal(ids,Object.keys(pin.contentDigests)))throw Error(`V3_${code}_REGISTRY_SCOPE`);
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error(`V3_${code}_COHORT_PIN`);
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),ids)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error(`V3_${code}_RECORD_IDENTITY`);
+ return records;
+}
+export const deriveTuTucBatch1Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_BATCH1_REGISTRATION,TU_TUC_BATCH1_UNIT_IDS,'TU_TUC');
+export const V3_PHU_MAU_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'phu-mau-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json',
+ cohortSha256:'ad72d0131f4d93f8c670eab4067b822f99b96c8118c8522db4ac219e4219358f',
+ contentDigests:Object.freeze({"P2:vu_khuc:phu_mau:1":"a09b204fff4d1367fc9885021bc4d20995627e568ebcd31a2456ee473a4605b8","P2:that_sat:phu_mau:1":"e084f7eeaa82e8da94ca1e0677bcd3e2ea5ed3d9f097489482240175cc8d0fa2","P2:pha_quan:phu_mau:1":"cc72efa68e5afa7b701ac4198aa11fc5d19b04b6d8c57329de67df2c8c281b4f"})
+});
+export const derivePhuMauBatch2Records=read=>derivePinnedPalaceCohort(read,V3_PHU_MAU_BATCH2_REGISTRATION,PHU_MAU_BATCH2_UNIT_IDS,'PHU_MAU_2');
+export const derivePhuMauBatch1Records=read=>derivePinnedPalaceCohort(read,V3_PHU_MAU_BATCH1_REGISTRATION,PHU_MAU_BATCH1_UNIT_IDS,'PHU_MAU');
+
+// Phu Thê batch 1 (palace family), registered together and pinned the same way.
+export const V3_PHU_THE_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'phu-the-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/phu-the-batch1-cohort/candidates.authored.json',
+ cohortSha256:'314aac18660e5b37ba9a6be0005e1164a4e8da67d6dc2ef94045047d3963d62d',
+ contentDigests:Object.freeze({'P2:liem_trinh:phu_the:1':'8a68aca129aa45798a57ec5f0d6392849d7beaa35bf64cdc015a7cf6cffee0a3','P2:that_sat:phu_the:1':'8ead6b48d59d780a014c5d6a4be78287ca9f9818678f3c3299f1be1d50a12100','P2:thien_co:phu_the:1':'c5b0fe3b2a71c464bf66e1b877c8b6c940b5d15b4a5c65cbae775e0ffd86d88b','P2:thien_luong:phu_the:1':'74de262e354e3ae4a288b39039d6953888575fd91a46a807c0a14bae0e6e4a9b'})
+});
+export function derivePhuTheBatch1Records(read){
+ const pin=V3_PHU_THE_BATCH1_REGISTRATION;
+ if(!equal(PHU_THE_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_PHU_THE_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_PHU_THE_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),PHU_THE_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_PHU_THE_RECORD_IDENTITY');
+ return records;
+}
+// Phúc Đức batch 2 (palace family), registered together and pinned the same way.
+export const V3_PHUC_DUC_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'phuc-duc-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json',
+ cohortSha256:'8c8565cbd5b6beeb7728c4e7a95f1f2cd3ac97e8859644f1ed68c94ae09e260b',
+ contentDigests:Object.freeze({'P2:tu_vi:phuc_duc:1':'847098e10b3a229f233088293d3bec76b16afa0300ffc89ca30b7798df8b76e4','P2:cu_mon:phuc_duc:1':'70f5c007c2db305b31eeb2a4f1994cf7e7383a77a52835b53b9a1caceaef88ce','P2:thien_tuong:phuc_duc:1':'0b17e84c0d98e49917c8db1ce3833da52a0d7a32d1d2029cc3a062dc457ab3cd','P2:pha_quan:phuc_duc:1':'c9a3a99f734a0f7ad944a2ebe37873911a567f0ec229cd1442fb3f399d417fb7'})
+});
+export function derivePhucDucBatch2Records(read){
+ const pin=V3_PHUC_DUC_BATCH2_REGISTRATION;
+ if(!equal(PHUC_DUC_BATCH2_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_PHUC_DUC_2_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_PHUC_DUC_2_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),PHUC_DUC_BATCH2_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_PHUC_DUC_2_RECORD_IDENTITY');
+ return records;
+}
+// Điền Trạch batch 1 (palace family), registered together and pinned the same way.
+export const V3_DIEN_TRACH_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'dien-trach-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/dien-trach-batch1-cohort/candidates.authored.json',
+ cohortSha256:'f50946e50268f71cab248f850652410ba5ee664377a3e9a9b3bf325a8a05f16f',
+ contentDigests:Object.freeze({'P2:liem_trinh:dien_trach:1':'e0e5f749806e6e5b8760e412a1da7ef86c640f43acfce54a7c1a8082ea041f68','P2:liem_trinh:dien_trach:2':'a914c2c057bcf43ee42e3570698efb5d9081badc4131b5bc8635d402c463af98'})
+});
+export function deriveDienTrachBatch1Records(read){
+ const pin=V3_DIEN_TRACH_BATCH1_REGISTRATION;
+ if(!equal(DIEN_TRACH_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_DIEN_TRACH_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_DIEN_TRACH_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),DIEN_TRACH_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_DIEN_TRACH_RECORD_IDENTITY');
+ return records;
+}
+
+// Điền Trạch batch 3 (palace family), registered and pinned the same way.
+export const V3_DIEN_TRACH_BATCH3_REGISTRATION=Object.freeze({
+ cohortId:'dien-trach-batch3-cohort',
+ cohort:'docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.authored.json',
+ cohortSha256:'c5989528e6c44fe79e5dd14f2b3efa6a165ea8f9744e3e8fd672e54e5439a219',
+ contentDigests:Object.freeze({'P2:thien_tuong:dien_trach:1':'31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5'})
+});
+export function deriveDienTrachBatch3Records(read){
+ const pin=V3_DIEN_TRACH_BATCH3_REGISTRATION;
+ if(!equal(DIEN_TRACH_BATCH3_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_DIEN_TRACH_3_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_DIEN_TRACH_3_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),DIEN_TRACH_BATCH3_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_DIEN_TRACH_3_RECORD_IDENTITY');
+ return records;
+}
+
+// Quan Lộc batch 3 (palace family), registered and pinned the same way.
+export const V3_QUAN_LOC_BATCH3_REGISTRATION=Object.freeze({
+ cohortId:'quan-loc-batch3-cohort',
+ cohort:'docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json',
+ cohortSha256:'f364d1116ce3bdb1d80ced8dbe35640f9f87b161ee67e6d93b31463a5d27c9bf',
+ contentDigests:Object.freeze({'P2:tu_vi:quan_loc:2':'69ac921bf415725023e26a0335085cc6e8369464d2754b9e5899d761a8d15bd1','P2:pha_quan:quan_loc:4':'1f9f254a737b11772dfc9ca61ed9cbb68ccbf2a2c641ff6898b07c6beaa7e743'})
+});
+export function deriveQuanLocBatch3Records(read){
+ const pin=V3_QUAN_LOC_BATCH3_REGISTRATION;
+ if(!equal(QUAN_LOC_BATCH3_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_QUAN_LOC_3_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_QUAN_LOC_3_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),QUAN_LOC_BATCH3_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_QUAN_LOC_3_RECORD_IDENTITY');
+ return records;
+}
+
+// Huynh Đệ batch 1 (palace family), registered together and pinned the same way.
+export const V3_HUYNH_DE_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'huynh-de-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json',
+ cohortSha256:'e52ae13c9b5aec594a7bf82f6e8dca107e4cf38f363ddeb2a882532323459894',
+ contentDigests:Object.freeze({'P2:tu_vi:huynh_de:1':'e975b5e9f96d8a56612149ece115ccc7faca972f9bc3cedde23c0043729c994b','P2:thien_phu:huynh_de:1':'deccd03e55e81ed67ff3e1f018535451630d3180fcacfdc94bd3f06929fec150'})
+});
+export function deriveHuynhDeBatch1Records(read){
+ const pin=V3_HUYNH_DE_BATCH1_REGISTRATION;
+ if(!equal(HUYNH_DE_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_HUYNH_DE_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_HUYNH_DE_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),HUYNH_DE_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_HUYNH_DE_RECORD_IDENTITY');
+ return records;
+}
+// Huynh Đệ batch 2 (palace family), registered and pinned the same way.
+export const V3_HUYNH_DE_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'huynh-de-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json',
+ cohortSha256:'b0755db1d12e76441478642ca401dc51dd2925a0fdd04d7ad7dc770e96eea3c3',
+ contentDigests:Object.freeze({'P2:that_sat:huynh_de:1':'e6ba5eaea7f9dcf44fadd134e9f5a833f4cd39563c9eab61dec7a1b58eca8c75'})
+});
+export const deriveHuynhDeBatch2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_BATCH2_REGISTRATION,HUYNH_DE_BATCH2_UNIT_IDS,'HUYNH_DE_2');
+// Điền Trạch batch 4 (palace family), registered and pinned the same way.
+export const V3_DIEN_TRACH_BATCH4_REGISTRATION=Object.freeze({
+ cohortId:'dien-trach-batch4-cohort',
+ cohort:'docs/engineering/release-preparation/dien-trach-batch4-cohort/candidates.authored.json',
+ cohortSha256:'746ded8787ecf7f6c7351fc5cb5490f0761401eb1f5bc82671ed161ca2af27cf',
+ contentDigests:Object.freeze({'P2:tu_vi:dien_trach:1':'5aa671119646d2f398b2354b5508a1f67b333976329eb87d5ede80d6f07d0360','P2:thien_co:dien_trach:1':'f30b62de1bf329a2cab94f76ac27e7e877443bb97e7d6917a851d91329234d34','P2:thien_phu:dien_trach:1':'b0fcd0e5591ff142b8a1985df08a14ee995c51a5ddc72d208f56af22a479494c','P2:thien_luong:dien_trach:1':'36fbf4f1ec5bd1a9b4724d404a4220854442d0cb0a528bd5d7513e75a332caf0'})
+});
+export function deriveDienTrachBatch4Records(read){
+ const pin=V3_DIEN_TRACH_BATCH4_REGISTRATION;
+ if(!equal(DIEN_TRACH_BATCH4_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_DIEN_TRACH_4_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_DIEN_TRACH_4_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),DIEN_TRACH_BATCH4_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_DIEN_TRACH_4_RECORD_IDENTITY');
+ return records;
+}
+
+// Decisions-2 palace cohorts, registered and pinned the same way (WITHHELD until their decisions are active and each is reviewed).
+export const V3_DIEN_TRACH_D2_REGISTRATION=Object.freeze({
+ cohortId:'dien-trach-d2-cohort',
+ cohort:'docs/engineering/release-preparation/dien-trach-d2-cohort/candidates.authored.json',
+ cohortSha256:'dcd2a9f8f5c885d0e77907c81df8af92a72a2f99ed6671a29dc827cc144455c5',
+ contentDigests:Object.freeze({"P2:pha_quan:dien_trach:1":"793b906be3353ff7aedf31ca32fc0b193848bfc532b31cf1177986eff19d67e5","P2:thien_dong:dien_trach:1":"085337f183c8ae7770767c13bb984f9096a72f26ee5b4fb6cc11ae9cd82dcf7b"})
+});
+export const deriveDienTrachD2Records=read=>derivePinnedPalaceCohort(read,V3_DIEN_TRACH_D2_REGISTRATION,DIEN_TRACH_D2_UNIT_IDS,'DIEN_TRACH_D2');
+export const V3_HUYNH_DE_D2_REGISTRATION=Object.freeze({
+ cohortId:'huynh-de-d2-cohort',
+ cohort:'docs/engineering/release-preparation/huynh-de-d2-cohort/candidates.authored.json',
+ cohortSha256:'47a6683df5c826eaecd433bf69e4a00ea390bf3bf9fb5b0574a05177c3b1d503',
+ contentDigests:Object.freeze({"P2:thien_tuong:huynh_de:1":"2dbf70397d70d538050d5092d1006b9a7da60fabf6a159b898c535252d922184"})
+});
+export const deriveHuynhDeD2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_D2_REGISTRATION,HUYNH_DE_D2_UNIT_IDS,'HUYNH_DE_D2');
+export const V3_PHU_THE_D2_REGISTRATION=Object.freeze({
+ cohortId:'phu-the-d2-cohort',
+ cohort:'docs/engineering/release-preparation/phu-the-d2-cohort/candidates.authored.json',
+ cohortSha256:'ee5fbaccd4d9cc26801b9b63401b5e459d9bd980d1c4b64efd82e7f663331df4',
+ contentDigests:Object.freeze({"P2:thien_dong:phu_the:1":"145e7882e1c27c756d53176b8ddf2dd64db99f67fadc1871de56b505711b2f82"})
+});
+export const derivePhuTheD2Records=read=>derivePinnedPalaceCohort(read,V3_PHU_THE_D2_REGISTRATION,PHU_THE_D2_UNIT_IDS,'PHU_THE_D2');
+export const V3_PHUC_DUC_D2_REGISTRATION=Object.freeze({
+ cohortId:'phuc-duc-d2-cohort',
+ cohort:'docs/engineering/release-preparation/phuc-duc-d2-cohort/candidates.authored.json',
+ cohortSha256:'1589ebaad5683d5055f4fe2a52d3a74101e657fbd545db7963afa0b3495df73b',
+ contentDigests:Object.freeze({"P2:thai_duong:phuc_duc:1":"d70bbd1e2406021ad37d1c8a50b85d775eaed63de7228cbffdf1277288d2c1ef","P2:thien_phu:phuc_duc:1":"c4acfcb042c8ee5a172a1381a288b2b9ae89ac5997ae357eb922ca52f3c752be"})
+});
+export const derivePhucDucD2Records=read=>derivePinnedPalaceCohort(read,V3_PHUC_DUC_D2_REGISTRATION,PHUC_DUC_D2_UNIT_IDS,'PHUC_DUC_D2');
+export const V3_TAI_BACH_D2_REGISTRATION=Object.freeze({
+ cohortId:'tai-bach-d2-cohort',
+ cohort:'docs/engineering/release-preparation/tai-bach-d2-cohort/candidates.authored.json',
+ cohortSha256:'98e62b6e512967dc96123fa3eaa28df97995bbf0fcaeeec5fbc106350816d1ff',
+ contentDigests:Object.freeze({"P2:thien_tuong:tai_bach:2":"7062d74a7ecce11cb5eef505f8c42d1a48b51ab05f944b4f0c1caf92bfb10bf8","P2:thien_tuong:tai_bach:3":"29a4f17fc1c7a6bd374453139898516f8f509c4638bfc411ef6958923a4b09fe"})
+});
+export const deriveTaiBachD2Records=read=>derivePinnedPalaceCohort(read,V3_TAI_BACH_D2_REGISTRATION,TAI_BACH_D2_UNIT_IDS,'TAI_BACH_D2');
+export const V3_TAT_ACH_D2_REGISTRATION=Object.freeze({
+ cohortId:'tat-ach-d2-cohort',
+ cohort:'docs/engineering/release-preparation/tat-ach-d2-cohort/candidates.authored.json',
+ cohortSha256:'537103d7d02f3e6aafea3d692d48069ae05f6852f03d087711678707c3f56941',
+ contentDigests:Object.freeze({"P2:cu_mon:tat_ach:1":"d5e2f2f5faf157c78f9444c4bf4c035d769156b95be6d38f7269533e1c9cd7f7"})
+});
+export const deriveTatAchD2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_D2_REGISTRATION,TAT_ACH_D2_UNIT_IDS,'TAT_ACH_D2');
+export const V3_TU_TUC_D2_REGISTRATION=Object.freeze({
+ cohortId:'tu-tuc-d2-cohort',
+ cohort:'docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json',
+ cohortSha256:'19139379077fab17e6d7047ac992a154f616553cdf76bb643821540c64e2b299',
+ contentDigests:Object.freeze({"P2:thien_tuong:tu_tuc:1":"6ffbf2d040c1f422d52c780f87619428ce09bcdd1d2f80360f44f4f7ddc38255"})
+});
+export const deriveTuTucD2Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_D2_REGISTRATION,TU_TUC_D2_UNIT_IDS,'TU_TUC_D2');
+
+// Tật Ách batch 1 (palace family), registered and pinned the same way.
+export const V3_TAT_ACH_BATCH1_REGISTRATION=Object.freeze({
+ cohortId:'tat-ach-batch1-cohort',
+ cohort:'docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json',
+ cohortSha256:'75d11d4dc97d28420561dbd60a232d6b0747cab16ad7138c1e5ffaee087f89bb',
+ contentDigests:Object.freeze({'P2:tu_vi:tat_ach:1':'1ebf5602c10670962a6a2c88b32952188bdc6fcd420f4f28104a540629a5e519','P2:thien_phu:tat_ach:1':'761d4cbf664e0d2b445b0e84e9e685e93050b31ee5aa62dd279f14405a7aaf5f','P2:thien_tuong:tat_ach:1':'94da3b2f08882c0dfe6dba8764f790534c8490a37cd72bcbed41e73f22fe59f7','P2:that_sat:tat_ach:1':'0e6e8235dfe64b157e77025e9e9a4de16c5c9c301deb23525368ed5837db4f3e','P2:pha_quan:tat_ach:1':'f4100f067ab11dfe6ca8c3244bf14f1cdf4dd6ada4566e73eb21a549d015defe'})
+});
+export function deriveTatAchBatch1Records(read){
+ const pin=V3_TAT_ACH_BATCH1_REGISTRATION;
+ if(!equal(TAT_ACH_BATCH1_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_TAT_ACH_1_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_TAT_ACH_1_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),TAT_ACH_BATCH1_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_TAT_ACH_1_RECORD_IDENTITY');
+ return records;
+}
+// Phu Thê batch 2 (palace family), registered and pinned the same way.
+export const V3_PHU_THE_BATCH2_REGISTRATION=Object.freeze({
+ cohortId:'phu-the-batch2-cohort',
+ cohort:'docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json',
+ cohortSha256:'dff52e7f81d9faa513f1074ab9c5eec43e7c566a719c5e45e200bbabc7e2149f',
+ contentDigests:Object.freeze({'P2:tu_vi:phu_the:1':'6b92511d12200fe8502d651d2a4fc3976433402ccb8d9c61488b708c3d23e317','P2:cu_mon:phu_the:1':'31989b2d486bc9f4e685bfa042f375baebf55ffa50f85726e889968fe4447a66','P2:thien_tuong:phu_the:1':'189c6babd091c2af661cc415290be1a47752463c96e1c5cbcefe7c03c638366a'})
+});
+export function derivePhuTheBatch2Records(read){
+ const pin=V3_PHU_THE_BATCH2_REGISTRATION;
+ if(!equal(PHU_THE_BATCH2_UNIT_IDS,Object.keys(pin.contentDigests)))throw Error('V3_PHU_THE_2_REGISTRY_SCOPE');
+ if(sha256Hex(lfRead(read,pin.cohort))!==pin.cohortSha256)throw Error('V3_PHU_THE_2_COHORT_PIN');
+ const {records}=derivePreparedPalaceCohort(read,pin.cohortId);
+ if(!equal(records.map(r=>r.definition.unitId),PHU_THE_BATCH2_UNIT_IDS)||records.some(r=>r.contentDigest!==pin.contentDigests[r.definition.unitId]))throw Error('V3_PHU_THE_2_RECORD_IDENTITY');
+ return records;
+}
 
 export function deriveQuanLocBatch1BaseRecords(read){
  const pin=V3_QUAN_LOC_BATCH1_REGISTRATION;
@@ -335,6 +730,29 @@ export function deriveQuanLocBatch1Records(read){
  return records;
 }
 
+// Palace cohort /2: decision-record sources 'DECISION-RECORD:<adoptionName>' (one per contract, the owner adoption or the AI-delegated record).
+const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>{
+ const contract=CONTRACTS.find(x=>`DECISION-RECORD:${x.adoptionName}`===r.id);
+ const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id)]:[];
+ return [r.id,paths.includes(r.path)?r.path:null];
+}));
+/**
+ * servedUnder of a READY_PENDING_DECISION palace unit (cohort /2). The declaration names exactly the unit's pending keys and, per contract
+ * they belong to (CONTRACTS order), the full-file sha256 of that contract's cited decision record, which must be pinned in adoptionPins.json.
+ * It grants nothing by itself: the runtime still needs every key active from the accepted base and the unit lifted by exactly those keys.
+ */
+function palaceServedUnder(readRaw,candidate,pending,sources){
+ const d=candidate.servedUnder,fail=m=>{throw Error('P2_COHORT_'+m);};
+ if(!exact(d,['decisions','adoptionRecordSha256s'])||!Array.isArray(d.decisions)||!equal(d.decisions,[...pending].sort())||pending.some(k=>!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('SERVED_UNDER');
+ const contracts=CONTRACTS.filter(x=>pending.some(k=>DECISION_INFO[k]?.contractId===x.id));
+ const pins=(()=>{const t=lfRead(readRaw,ADOPTION_PINS);try{return t===null?null:parseStrictJson(t);}catch{return null;}})();
+ if(!Array.isArray(pins)||!Array.isArray(d.adoptionRecordSha256s)||d.adoptionRecordSha256s.length!==contracts.length)fail('SERVED_UNDER');
+ contracts.forEach((x,i)=>{
+  const sha=d.adoptionRecordSha256s[i],ref=sources.find(r=>r.id===`DECISION-RECORD:${x.adoptionName}`);
+  if(typeof sha!=='string'||!pins.includes(sha)||!ref||ref.hashMethod!=='FULL_FILE_BYTES'||ref.sha256!==sha)fail('SERVED_UNDER');
+ });
+ return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
+}
 export function derivePreparedPalaceCohort(readRaw,cohort){
  const read=p=>{const text=readRaw(p);if(typeof text!=='string')throw Error('P2_COHORT_MISSING_SOURCE');return text.replaceAll('\r\n','\n');};
 
@@ -349,7 +767,8 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  const source=parseStrictJson(read(V3_SOURCE_PATHS.sourceDescriptor)).sources.J2;
  if(source.path!==sourcePath)fail('SOURCE_SCOPE');
  const context={source,sourceText:read(source.path),p1Conventions:parseStrictJson(read('docs/knowledge/research/v3-domain-rulings-p1/conventions.json')),p2Conventions:parseStrictJson(read('docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json'))};
- if(c.schema!=='b3.v3-wave-editorial-candidates/1'||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
+ const v2=c.schema==='b3.v3-wave-editorial-candidates/2';
+ if(!['b3.v3-wave-editorial-candidates/1','b3.v3-wave-editorial-candidates/2'].includes(c.schema)||c.cohortId!==cohort||canonicalJson(c.candidates.map(x=>x.unitId))!==canonicalJson(selected.ids))fail('IDENTITY');
  if(c.unitsRef.sha256!==unitsPin.sha256||c.unitsRef.path!==unitsPin.path||sha256Hex(read(c.unitsRef.path))!==c.unitsRef.sha256)fail('PACKET_PIN');
  if(new Set(c.sources.map(s=>s.id)).size!==c.sources.length)fail('DUPLICATE_SOURCE');
  const allowedSources={'P2-PACKET':c.unitsRef.path,'P1-RELATIONS':relationPath,
@@ -358,7 +777,9 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
   'EDITORIAL-POLICY':'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md',
   'P6-PRESENTATION':'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
   ...(selected.relationSuccessors?{'QUAN-LOC-RELATIONS':selected.relationSuccessors.path}:{}),
-  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath]))};
+  ...Object.fromEntries(selected.lines.map(n=>['J2-'+n,sourcePath])),
+  // Cohort /2 only: the decision record (owner adoption or AI-delegated) of each contract a READY_PENDING_DECISION unit waits on.
+  ...(v2?decisionRecordSources(c.sources):{})};
  if(c.sources.length!==Object.keys(allowedSources).length)fail('SOURCE_SCOPE');
  for(const ref of c.sources){
   if(!Object.hasOwn(allowedSources,ref.id)||allowedSources[ref.id]!==ref.path)fail('SOURCE_SCOPE');
@@ -383,7 +804,11 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
  }
  const records=c.candidates.map(candidate=>{
   const found=packet.units.filter(x=>x.unitId===candidate.unitId);if(found.length!==1)fail('SOURCE_IDENTITY');const u=found[0];
-  const compiled=compileP2Placement({...context,raw:u});if(!compiled.valid||u.encodeStatus!=='READY'||u.blockers.length)fail('NOT_PREPARED');
+  const compiled=compileP2Placement({...context,raw:u});
+  const pending=u.encodeStatus==='READY_PENDING_DECISION';
+  if(!compiled.valid||(pending?!(v2&&compiled.pendingDecisions?.length):(u.encodeStatus!=='READY'||u.blockers.length)))fail('NOT_PREPARED');
+  if(!pending&&Object.hasOwn(candidate,'servedUnder'))fail('SERVED_UNDER');
+  const servedUnder=pending?palaceServedUnder(readRaw,candidate,compiled.pendingDecisions,c.sources):null;
   const pair=u.condition?.items?.find(n=>n.op==='same_palace');
   // A solo-cohort unit names no co-host (cohostStarId null) and is anchored NAMED_IN_CONDITION with no cohost; pair units are unchanged.
   // A cohort names its solo units explicitly (soloIds); every other unit is an ordinary pair unit. A unit whose co-host presence
@@ -413,8 +838,12 @@ export function derivePreparedPalaceCohort(readRaw,cohort){
    sourceAuthentication:'UNRESOLVED',rights:'UNRESOLVED',lineage:{unit:semantic(u),sourceDescriptor:context.source,sourceRefs:refs,
     relations:effectiveRelations.filter(r=>r.left===u.unitId||r.right===u.unitId),cellDisputes:cellDisputes.length?cellDisputes:signals}};
   const sentenceMap=candidate.sentenceMap;
-  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap});
+  return recordOf(definition,{candidateVersion:candidate.editorialVersion,editorial:candidate.editorial,sentenceMap,...(servedUnder?{servedUnder}:{})});
  });
+ // Exactly one DECISION-RECORD source per contract a pending unit waits on: no extra, none missing.
+ const usedContracts=new Set(records.flatMap(r=>(r.editorialDefinition?.servedUnder?.decisions??[]).map(k=>DECISION_INFO[k].contractId)));
+ const cited=c.sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>r.id).sort();
+ if(!equal(cited,CONTRACTS.filter(x=>usedContracts.has(x.id)).map(x=>`DECISION-RECORD:${x.adoptionName}`).sort()))fail('SOURCE_SCOPE');
  return {records,sourcePacketSha256:c.unitsRef.sha256,relationsSha256:relationRef.sha256};
 }
 
@@ -467,7 +896,7 @@ export function deriveV3Packet(read){
    const definition={schema:'b3.v3-publication-definition/1',unitId:id,scope:c.scope,clause:c.clause,clauseSha256:c.clauseSha256,anchors:c.anchors,condition:c.condition,exclusion:c.exclusion,conventions:c.conventions,alternatives:c.alternatives,attributes:c.attributes,sourceAuthentication:c.sourceAuthentication,rights:c.rights,lineage:{unit:semanticUnit(u),sourceRefs:refs,relations:relations.relations.filter(r=>[r.left,r.right].includes(id)),rulings:relevantRulings,relationships:c.relationships}};
    return recordOf(definition,{candidateVersion:c.editorialVersion,editorial:c.editorial,statementMap:c.statementMap,sentenceMap:map,schoolLimitations:c.schoolLimitations});
   });
-  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read)]};
+  const packet={schema:V3_PACKET_SCHEMA,libraryId:V3_LIBRARY_ID,records:[record,...added,...deriveWaveRecords(read),...deriveRef001CohortRecords(read),...deriveRegisteredPalaceRecords(read),...deriveTaiBachBatch1Records(read),...deriveQuanLocBatch1Records(read),...deriveTaiBachBatch2Records(read),...deriveTaiBachBatch4Records(read),...deriveTaiBachBatch5Records(read),...deriveThienDiBatch1Records(read),...deriveNoBocBatch1Records(read),...derivePhucDucBatch1Records(read),...derivePhuTheBatch1Records(read),...derivePhucDucBatch2Records(read),...deriveDienTrachBatch1Records(read),...deriveTuTucBatch1Records(read),...derivePhuMauBatch1Records(read),...deriveDienTrachBatch3Records(read),...deriveHuynhDeBatch1Records(read),...deriveThienDiBatch2Records(read),...deriveQuanLocBatch3Records(read),...deriveNoBocBatch2Records(read),...deriveTatAchBatch1Records(read),...derivePhuTheBatch2Records(read),...derivePhuMauBatch2Records(read),...deriveDienTrachBatch4Records(read),...deriveHuynhDeBatch2Records(read),...deriveDienTrachD2Records(read),...deriveHuynhDeD2Records(read),...derivePhuTheD2Records(read),...derivePhucDucD2Records(read),...deriveTaiBachD2Records(read),...deriveTatAchD2Records(read),...deriveTuTucD2Records(read),...deriveSupportingContextRecords(read),...deriveSupportingKhongDaoRecords(read),...deriveSupportingTueCaiTuongRecords(read),...deriveSupportingLuuPhaRecords(read)]};
   return {packet,packetText:JSON.stringify(packet),problem:null};
  }catch{return {packet:null,packetText:'{}',problem:'V3_SOURCE_OR_DEFINITION_INVALID'};}
 }

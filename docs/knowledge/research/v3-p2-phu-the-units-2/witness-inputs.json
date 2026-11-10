@@ -1,0 +1,788 @@
+{
+  "schema": "b3.p2-engine-cast-witnesses/1",
+  "evidenceClass": "ENGINE_CAST_NOT_INDEPENDENT_GOLDEN",
+  "cases": [
+    {
+      "id": "P2:tu_vi:phu_the:1#positive",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "thai_phu",
+          "bat_toa",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is the only main star in Phu Thê at a stated seat, with no malefic there or opposite and no supporting star of the CO-1 arms: APPLIES."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#excluded_malefic",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 12,
+        "day": 28,
+        "hour": 8,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "van_xuong",
+          "thien_giai",
+          "phong_cao",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "hoa_tinh",
+          "linh_tinh",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "tuong_quan",
+          "huu_bat",
+          "tam_thai",
+          "thai_tue"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and a malefic named by the entry tail sits in Phu Thê: EXCLUDED."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#opposite_only_malefic",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1961,
+        "month": 6,
+        "day": 7,
+        "hour": 6,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "van_tinh",
+          "tieu_hao",
+          "truc_phu",
+          "thien_hinh"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "thien_khoi",
+          "dao_hoa",
+          "an_quang",
+          "thien_tru",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "hoa_tinh"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; a malefic of the tail sits only in the opposite palace. HOST_PLUS_OPPOSITE (B3-ADJ-v1-016) is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#unresolved_support",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 12,
+        "day": 28,
+        "hour": 8,
+        "gender": -1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "tu_vi",
+          "thanh_long",
+          "van_xuong",
+          "thien_giai",
+          "phong_cao",
+          "thien_phuc",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "tham_lang",
+          "huu_bat",
+          "tam_thai",
+          "benh_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star of the J2:592-595 lines in Phu Thê (grade, 忌星, 空亡 / 相生 open, or a contrary 諧老 verdict): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#khong_kiep_only",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "khong_kiep_only",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 22,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 1,
+        "stars": [
+          "tu_vi",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "dia_khong",
+          "thien_dieu",
+          "thien_khong"
+        ],
+        "oppositeBranchId": 7,
+        "oppositeStars": [
+          "tham_lang",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "hoa_quyen",
+          "luu_ha"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone with only Địa Không / Địa Kiếp among the malefics and no supporting star: the entry names no such exclusion for this clause: APPLIES."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#wrong_host",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phu Thê: the unit does not apply."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#listed_cohost",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "hong_loan",
+          "an_quang",
+          "nguyet_duc",
+          "tu_phu",
+          "dia_khong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_hy",
+          "thien_quy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Phu Thê with a co-host its entry names: that pair clause governs, the solo opening does not apply."
+    },
+    {
+      "id": "P2:tu_vi:phu_the:1#open_cohost",
+      "unitId": "P2:tu_vi:phu_the:1",
+      "role": "open_cohost",
+      "input": {
+        "year": 1960,
+        "month": 2,
+        "day": 10,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "tu_vi",
+          "that_sat",
+          "tam_thai",
+          "nguyet_duc",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thien_phu",
+          "van_khuc",
+          "thien_quy",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host shares Phu Thê with a co-host its entry does not name (SCOPE-1 under D-8a): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#positive",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "tuong_quan",
+          "thai_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is the only main star in Phu Thê at a stated seat, with no malefic there or opposite and no supporting star of the CO-1 arms: APPLIES."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#unresolved_grade",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "unresolved_grade",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 6,
+        "stars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "da_la",
+          "tue_pha",
+          "dia_khong",
+          "dia_kiep",
+          "thien_hu"
+        ],
+        "oppositeBranchId": 12,
+        "oppositeStars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "tam_thai",
+          "duong_phu",
+          "thai_tue"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with Kình Dương, Đà La, Hỏa Tinh or Linh Tinh in Phu Thê: the 入廟 / 陷地 clauses of J2:596-597 need D-1: UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#unresolved_support",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 10,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "loc_ton",
+          "bac_si",
+          "long_duc",
+          "dia_giai",
+          "an_quang",
+          "dia_khong",
+          "luu_ha"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "thieu_duong",
+          "thien_khoi",
+          "dao_hoa",
+          "thien_y",
+          "phi_liem",
+          "thien_dieu",
+          "thien_khong"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star of the J2:592-595 lines in Phu Thê (grade, 忌星, 空亡 / 相生 open, or a contrary 諧老 verdict): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#khong_kiep_only",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "khong_kiep_only",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 22,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 7,
+        "stars": [
+          "cu_mon",
+          "thien_phuc",
+          "phuc_binh",
+          "tue_pha",
+          "dia_kiep",
+          "thien_khoc",
+          "thien_hu",
+          "dau_quan"
+        ],
+        "oppositeBranchId": 1,
+        "oppositeStars": [
+          "thien_co",
+          "tuong_quan",
+          "thien_quy",
+          "thai_tue"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone with only Địa Không / Địa Kiếp among the malefics and no supporting star: the entry names no such exclusion for this clause: APPLIES."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#wrong_host",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phu Thê: the unit does not apply."
+    },
+    {
+      "id": "P2:cu_mon:phu_the:1#listed_cohost",
+      "unitId": "P2:cu_mon:phu_the:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 6,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 9,
+        "stars": [
+          "thai_duong",
+          "cu_mon",
+          "phuc_duc",
+          "thien_viet",
+          "an_quang",
+          "thien_tru",
+          "thien_duc",
+          "phuc_binh",
+          "dia_khong",
+          "thien_hinh",
+          "kiep_sat"
+        ],
+        "oppositeBranchId": 3,
+        "oppositeStars": [
+          "tuong_quan",
+          "quoc_an",
+          "thieu_am",
+          "thien_phuc",
+          "dia_kiep",
+          "co_than"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Phu Thê with a co-host its entry names: that pair clause governs, the solo opening does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#positive",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "positive",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 28,
+        "hour": 2,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_tuong",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "van_khuc",
+          "nguyet_duc",
+          "hoa_quyen",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is the only main star in Phu Thê at a stated seat, with no malefic there or opposite and no supporting star of the CO-1 arms: APPLIES."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#excluded_malefic",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "excluded_malefic",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 4,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 10,
+        "stars": [
+          "thien_tuong",
+          "an_quang",
+          "bat_toa",
+          "van_tinh",
+          "thien_quan",
+          "dai_hao",
+          "dieu_khach",
+          "dia_khong",
+          "pha_toai"
+        ],
+        "oppositeBranchId": 4,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "quan_phu_f9",
+          "ta_phu",
+          "long_tri",
+          "tieu_hao"
+        ]
+      },
+      "expected": "EXCLUDED",
+      "why": "The host is alone and a malefic named by the entry tail sits in Phu Thê: EXCLUDED."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#opposite_only_malefic",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "opposite_only_malefic",
+      "input": {
+        "year": 1960,
+        "month": 3,
+        "day": 13,
+        "hour": 20,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 4,
+        "stars": [
+          "thien_tuong",
+          "hi_than",
+          "thieu_am",
+          "hong_loan"
+        ],
+        "oppositeBranchId": 10,
+        "oppositeStars": [
+          "liem_trinh",
+          "pha_quan",
+          "luc_si",
+          "phuc_duc",
+          "huu_bat",
+          "dao_hoa",
+          "thien_hy",
+          "thien_giai",
+          "thien_duc",
+          "kinh_duong",
+          "dia_kiep",
+          "dau_quan"
+        ]
+      },
+      "expected": "APPLIES_UNDER_CONVENTION",
+      "why": "The host is alone; a malefic of the tail sits only in the opposite palace. HOST_PLUS_OPPOSITE (B3-ADJ-v1-016) is decisive: APPLIES_UNDER_CONVENTION, never served."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#unresolved_support",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "unresolved_support",
+      "input": {
+        "year": 1960,
+        "month": 8,
+        "day": 22,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_tuong",
+          "van_khuc",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "nguyet_duc",
+          "hoa_quyen",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "UNRESOLVED",
+      "why": "The host is alone with a supporting star of the J2:592-595 lines in Phu Thê (grade, 忌星, 空亡 / 相生 open, or a contrary 諧老 verdict): UNRESOLVED, withheld."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#ta_huu_only",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "ta_huu_only",
+      "input": {
+        "year": 1960,
+        "month": 10,
+        "day": 10,
+        "hour": 16,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thien_tuong",
+          "ta_phu",
+          "van_tinh",
+          "thien_quan",
+          "tieu_hao",
+          "truc_phu"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "vu_khuc",
+          "pha_quan",
+          "thien_tho",
+          "nguyet_duc",
+          "hoa_quyen",
+          "dai_hao",
+          "tu_phu",
+          "kiep_sat",
+          "pha_toai"
+        ]
+      },
+      "expected": "APPLIES",
+      "why": "The host is alone with only Tả Phù / Hữu Bật among the arm stars and no malefic: 諧老 runs the same way: APPLIES."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#wrong_host",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "wrong_host",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 12,
+        "stars": [
+          "thai_duong",
+          "hi_than",
+          "huu_bat",
+          "phuong_cac",
+          "giai_than",
+          "an_quang",
+          "duong_phu",
+          "thai_tue",
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "oppositeBranchId": 6,
+        "oppositeStars": [
+          "cu_mon",
+          "luc_si",
+          "thien_ma",
+          "tam_thai",
+          "da_la",
+          "tue_pha",
+          "thien_hu"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host star is not in Phu Thê: the unit does not apply."
+    },
+    {
+      "id": "P2:thien_tuong:phu_the:1#listed_cohost",
+      "unitId": "P2:thien_tuong:phu_the:1",
+      "role": "listed_cohost",
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "facts": {
+        "branchId": 5,
+        "stars": [
+          "tu_vi",
+          "thien_tuong",
+          "thanh_long",
+          "hong_loan",
+          "an_quang",
+          "nguyet_duc",
+          "tu_phu",
+          "dia_khong",
+          "thien_la"
+        ],
+        "oppositeBranchId": 11,
+        "oppositeStars": [
+          "pha_quan",
+          "thien_hy",
+          "thien_quy",
+          "benh_phu",
+          "truc_phu",
+          "qua_tu",
+          "dia_vong"
+        ]
+      },
+      "expected": "DOES_NOT_APPLY",
+      "why": "The host shares Phu Thê with a co-host its entry names: that pair clause governs, the solo opening does not apply."
+    }
+  ]
+}

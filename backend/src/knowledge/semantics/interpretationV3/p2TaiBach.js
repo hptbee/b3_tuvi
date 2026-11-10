@@ -7,12 +7,26 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {compileP2Placement} from './p2Encoding.js';
 import {prepareV3P2Unit} from './p2Preparation.js';
+import {reviewedDigest} from './reviewedPacket.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
 import {createP2Integration,createP2IntegrationFromCorpus} from './p2Integration.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const fail=code=>{throw Error(code);};
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
 const pins=freeze(JSON.parse(readFileSync(new URL('./tai-bach-registry-pins.v1.json',import.meta.url),'utf8')));
+
+// Reviewed whole disclosure records for the eight pinned families. Updating this
+// closure requires reviewing every cell and kind, including cells outside the batch.
+const publishedDisputes=freeze({
+    'CSI-D-033':'d0aeea93cd8a1282f390b38271adf0876895359327dbf8dc75b5ac1d43a0da1a', // reciprocal_divergence
+    'CSI-D-034':'9a9e749ef6c00c9aa429036165252c8089271aa5c396f1897eadbd5260e44b98', // reciprocal_divergence
+    'CSI-D-035':'f72670062f369d007ab201368773a714fbadb15555e9fe3da3b5fd701546d0e6', // reciprocal_divergence
+    'CSI-D-037':'33872c438c5f7f6edc24d392d73dc05b46a7cdb2966567cd13d8d174040d8990', // structural_parse_note
+    'CSI-D-043':'abc4ef4206b36022fcd638d5e9c8a715d7be70c9f494867cdaa5461c5bcf565b', // reciprocal_divergence
+    'CSI-D-044':'61c15583b6045710bbe98d5a21a0ac76d933dded8597750a794d90700975c873', // reciprocal_divergence
+    'CSI-D-046':'2c64a222f4381a2f1b334bb561bf0def5bcc7d73d51ac85fc45ae7b2688bdbf0', // witness_wording_variant
+    'CSI-D-048':'9b26ba69aa2edc104ab7a1ce72365c3804270ee0c70806e1e3b9eabbacd8ca88', // reciprocal_contradiction
+});
 
 function loadPinnedSources(root){
     const data={};
@@ -54,32 +68,31 @@ export function loadP2TaiBach(root){
 /** Pure closure check, not a source-registration capability. Any new peer dependency requires a reviewed closure adapter. */
 export function verifyTaiBachPublishedClosure(relations,rawUnits){
     const ids=new Set(rawUnits.map(u=>u.unitId)),cells=new Set(rawUnits.map(u=>`${u.starId}:${u.palace}`));
-    const expected=new Set(pins.families.flatMap(f=>Object.keys(f.units)));
-    if(ids.size!==rawUnits.length||ids.size!==expected.size||[...ids].some(id=>!expected.has(id)))fail('TAI_BACH_PUBLISHED_UNIT_SCOPE');
+    const expected=new Map(pins.families.flatMap(f=>Object.keys(f.units).map(id=>[id,f])));
+    if(ids.size!==rawUnits.length||ids.size!==expected.size||rawUnits.some(u=>{
+        const family=expected.get(u.unitId);
+        return !family||u.palace!==(family.palace??'tai_bach')||!family.stars.includes(u.starId)
+            ||u.unitId.split(':')[1]!==u.starId||u.unitId.split(':')[2]!==u.palace;
+    }))fail('TAI_BACH_PUBLISHED_UNIT_SCOPE');
     // Batch applicability can look up other units only through prepared relations.
     // Check every key/value, including absenceGuards and externalIdentity.resolvesTo,
     // so an incoming or unfamiliar reference cannot hide outside left/right.
     const referencesUnit=value=>typeof value==='string'?ids.has(value):!!value&&typeof value==='object'&&Object.entries(value).some(([key,child])=>ids.has(key)||referencesUnit(child));
     if(relations.relations.some(referencesUnit))fail('TAI_BACH_PUBLISHED_PEER_CLOSURE_REQUIRED');
-    // These existing dispute forms are copied whole into every prepared result.
-    // evaluateBatch does not resolve their other cells through batch members:
-    // they are disclosure metadata, never a peer or an intrinsic operand.
-    const keys=new Set(['id','kind','severity','cells','summary','locators','proposedHandling']);
-    const locatorKeys=new Set(['source','startLine','endLine','lfSha256']);
-    const disputes=relations.cellDisputes.filter(d=>d.cells.some(cell=>cells.has(cell)));
-    for(const dispute of disputes){
-        if(!['reciprocal_divergence','structural_parse_note'].includes(dispute.kind)
-            ||Object.keys(dispute).some(key=>!keys.has(key))||referencesUnit(dispute)
-            ||['id','severity','summary','proposedHandling'].some(key=>typeof dispute[key]!=='string')
-            ||dispute.cells.some(cell=>typeof cell!=='string'||!/^\w+:\w+$/.test(cell))
-            ||!Array.isArray(dispute.locators)||dispute.locators.some(locator=>!locator||typeof locator!=='object'
-                ||Object.keys(locator).some(key=>!locatorKeys.has(key))||typeof locator.source!=='string'
-                ||typeof locator.lfSha256!=='string'||!Number.isInteger(locator.startLine)||!Number.isInteger(locator.endLine)))fail('TAI_BACH_PUBLISHED_DISPUTE_CLOSURE_REQUIRED');
-    }
+    // The complete fixed records are disclosure metadata, including hard
+    // reciprocal contradictions; evaluateBatch never resolves their cells as peers.
+    // Hash every field so missing/extra records, kinds, cells or future operands
+    // cannot silently broaden the bounded adapter's reviewed closure.
+    const disputes=relations.cellDisputes.filter(d=>Array.isArray(d.cells)&&d.cells.some(cell=>cells.has(cell)));
+    if(disputes.length!==Object.keys(publishedDisputes).length
+        ||new Set(disputes.map(d=>d.id)).size!==disputes.length
+        ||disputes.some(d=>!Object.hasOwn(publishedDisputes,d.id)||referencesUnit(d)
+            ||reviewedDigest(d)!==publishedDisputes[d.id]))fail('TAI_BACH_PUBLISHED_DISPUTE_CLOSURE_REQUIRED');
     return freeze({unitIds:[...ids],relationCount:0,cellDisputeIds:disputes.map(d=>d.id)});
 }
-/** Published family only: all eight source inputs and the full P1 registry remain pinned and checked.
- * The frozen P1 snapshot gives these ten units no Rule E peer edges. Compile every
+/** Published registration only: all thirteen source inputs and the full P1 registry remain pinned and checked.
+ * The eight families span Tài Bạch, Thiên Di and Nô Bộc. The frozen P1 snapshot
+ * gives these twenty-four units no Rule E peer edges. Compile every
  * family member with the unchanged compiler/preparation; retain complete dispute
  * metadata and alternative plans, without migrating unrelated legacy units.
  */

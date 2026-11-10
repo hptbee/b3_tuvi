@@ -1,0 +1,63 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
+  "reviewedDigest": "b197e47257aba73bf5944b77a8e7b9484e7cfe5d2779316b40c0af4fbd4cca7c",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T04:46:10Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Paragraph faithfully renders J2:612 天府同主貴子三人 (three children, of distinction); the separate opening clause 廉貞一人 is correctly kept apart. Quotations are short."},
+        {"severity": "LOW", "text": "Internal lineage notes cite the Tả Phù (破殺) and Lộc Tồn (諸殺) clauses as J2:621 and J2:625, while the bundled source texts place them at J2:623 and J2:627. Not public-facing; the line set 621-628 covered by the exclusion arm still includes both, so the encoded exclusion is unaffected."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Condition is exactly Liêm Trinh + Thiên Phủ co-located in Tử Tức (Thìn/Tuất); no stem, sex, brightness or Tứ Hóa condition is invented, and the text says the source states none."},
+        {"severity": "INFO", "text": "Entry-level six-malefic exclusion (EX-1) is the wider reading, with the PAIR_LEVEL and HOST_PLUS_OPPOSITE alternatives recorded; opposite-palace and undefined-set (破殺, 諸殺) cases are withheld as UNRESOLVED rather than guessed."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Favourable reading is not amplified; the adverse readings (toàn vô with malefics, Thiên Phủ 止三人, Lộc Tồn 主孤, section-level 刑克 notice) are disclosed at their strength, not softened."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Vietnamese is accurate and natural; classical terms (chủ quý tử tam nhân, toàn vô, chủ cô, sát, kỵ) are kept with glosses."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The convention-dependence of the opposite-palace case and the undefined 破殺/諸殺/殺/忌 sets are acknowledged openly; the agreeing Thiên Phủ entry (廉貞同三人) is shown separately without merging or netting."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The child count is framed as traditional wording of the book, with an explicit caution that it is not a guarantee or certain prediction, satisfying Rule G."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Tử Vi Đẩu Số Toàn Thư, iztro transcription, quyển 2, Tử Tức, Liêm Trinh entry is correct; source authentication and rights remain UNRESOLVED and are not claimed."}
+      ]
+    }
+  },
+  "summary": "Approved: the Liêm Trinh + Thiên Phủ in Tử Tức reading faithfully renders J2:612 with exact co-host conditions, a disclosed wider exclusion with alternatives, UNRESOLVED withholding for undefined sets, attributed adverse companions and a Rule G caution; only a low-severity internal line-number mismatch in lineage notes was observed.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

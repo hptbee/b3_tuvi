@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhdF9zYXQ6bm9fYm9jOjE",
+  "reviewedDigest": "2cc4f7719d5287f5453bcdb7359ba67f82d468f34919fe21e968de82d765f813",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-08T06:11:02Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "text": "exclusionVi renders the J2:725 tail 加羊陀火鈴空劫全，難招 as meeting Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không 'hoặc' Địa Kiếp makes servants hard to obtain. 全 means the full set (gặp đủ/toàn cả), so attributing an any-one reading to the book misstates the source. Suppressing display on any single malefic can remain a disclosed project convention (EX-1), but the text must not attribute that disjunction to Toàn Thư."},
+        {"severity": "INFO", "text": "The main paragraph faithfully renders 欺主有剛強之仆，多盜家財 (khi chủ, cương cường chi bộc, đa đạo gia tài). The quotation is short and paraphrased."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "text": "The exclusion description implies the source's condition is any single malefic, while the source states the complete set (全). The public explanation of the condition is therefore stronger and broader than the source, and it does not separate the source condition from the project convention."},
+        {"severity": "INFO", "text": "The solo scope is correct: Thất Sát is the only main star at Tý, Dần, Thìn, Ngọ, Thân and Tuất. The Vũ Khúc and Liêm Trinh pair clauses govern their own pairs, and the Tử Vi pair is left unresolved. This is consistent with the encoding."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The reading stays unfavourable at the source's strength. The adverse tail clause is disclosed separately and not merged, and the caution does not soften the reading."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "text": "'toàn' is quoted in exclusionVi but then glossed with 'hoặc', which contradicts the quoted term. The Vietnamese should say 'gặp đủ' (or equivalent) if it describes the source."},
+        {"severity": "LOW", "text": "'nhiều lần lấy trộm' for 多盜 is acceptable; 'hay lấy trộm' (used in sourceExplanationVi) is slightly more natural, and the two fields should be made consistent."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "The open items are disclosed neutrally: the Tử Vi pair, Văn Khúc brightness (陷宮無分, D-1), the undefined 耗/忌 set and the opposite-palace convention."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "No certain prediction about real people is made. The caution explicitly disclaims judging actual individuals."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "text": "Attribution to Toàn Thư (iztro transcription, juan 2, Nô Bộc, Thất Sát) is correct. Source authentication and rights stay UNRESOLVED and are disclosed, not claimed."}
+      ]
+    }
+  },
+  "summary": "Rejected. The core reading of J2:725 (headstrong servants who bully the master and often steal household wealth) is faithful, unfavourable and correctly solo-scoped. Disputes and open operands are disclosed, and provenance is correct. However, exclusionVi quotes the tail 加羊陀火鈴空劫全，難招 and then attributes to the book an any-one-malefic condition ('hoặc'), although 全 denotes the full set. This misstates the source condition and contradicts the quoted term. The display convention may stay, but the text must separate the source's 'gặp đủ' wording from the project's conservative any-one suppression.",
+  "provenanceEvidence": "Independent Claude Code subagent review; read only bundle.json and policy.md in its own scratchpad review directory; transcript and request ids recorded by the parent session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

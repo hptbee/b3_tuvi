@@ -5,12 +5,14 @@
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {compileP2Placement} from './p2Encoding.js';
-import {prepareV3P2Unit} from './p2Preparation.js';
+import {compileP2Placement,loadP2EncodingInputs} from './p2Encoding.js';
+import {preparedP2Data,prepareV3P2Unit} from './p2Preparation.js';
 import {loadP2ExecutionCorpus} from './p2Corpus.js';
-import {createP2IntegrationFromCorpus} from './p2Integration.js';
+import {createP2Integration,createP2IntegrationFromCorpus} from './p2Integration.js';
 import {effectiveQuanLocRelations,QUAN_LOC_RELATION_SUCCESSORS_PATH} from './quanLocRelations.js';
 import {applyQuanLocUnitSuccessors,quanLocR2Pins,QUAN_LOC_BASE_PINS_PATH} from './quanLocSuccessors.js';
+import {loadMigrationInputs} from './migration.js';
+import {reviewedDigest} from './reviewedPacket.js';
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
 const fail=code=>{throw Error(code);};
 const sha=text=>createHash('sha256').update(text,'utf8').digest('hex');
@@ -43,9 +45,11 @@ export function loadQuanLocR2Packets(root){
  * options.unitSuccessors (default false): replace each superseded batch-1 unit, in place and under the same id, by its pinned r2
  * successor encoding (quanLocSuccessors.js). The default keeps the batch-1 encodings exactly as the frozen batch-1 witness
  * verification observed them; the published executor and the r2 verification request the successors.
+ * options.corpus: an already-loaded execution corpus of the same root (read-only, frozen); loaded here when absent.
  */
-export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=false}={}){
-    const base=loadQuanLocSources(root),corpus=loadP2ExecutionCorpus(root);
+export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=false,corpus:shared}={}){
+    // `corpus`: an already-loaded execution corpus of the same root may be shared (read-only, frozen), as loadP2Palaces does.
+    const base=loadQuanLocSources(root),corpus=shared??loadP2ExecutionCorpus(root);
     const sources=unitSuccessors?freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root),pins)}):base;
     const known=new Set(corpus.entries.map(e=>e.id)),handles=[],inventory=[];
     // Frozen P1 relations plus the reviewed additive Quan Lộc successor (pinned file and effective digest). Ref001/legacy handles keep the frozen registry.
@@ -65,4 +69,52 @@ export function loadP2QuanLoc(root,{relationSuccessors=false,unitSuccessors=fals
     }
     // One registry: the complete Ref001/legacy corpus plus these handles, so cross-unit and legacy peer effects stay intact.
     return freeze({sources,corpus,handles,inventory,relations,registry:createP2IntegrationFromCorpus(corpus,handles)});
+}
+
+/** Fixed published family: all seven batch-1 definitions, the r2 replacement and the required pair.
+ * The private loader above retains its full corpus/options contract. This adapter never selects by chart,
+ * star or polarity; any foreign peer dependency refuses the bounded registration instead of dropping it.
+ */
+export function loadPublishedP2QuanLoc(root){
+    const base=loadQuanLocSources(root);
+    // Keep every existing source input required, without compiling/preparing the unrelated migration corpus.
+    const inputs=loadMigrationInputs(root),original=loadP2EncodingInputs(root);
+    const sources=freeze({...base,packets:applyQuanLocUnitSuccessors(base.packets,loadQuanLocR2Packets(root),pins)});
+    const ids=new Set(sources.packets.flatMap(p=>p.units.map(u=>u.unitId)));
+    if(ids.size!==7||original.packet.units.some(u=>ids.has(u.unitId))||inputs.documents.register.rows.some(r=>ids.has(r.unit)))fail('QUAN_LOC_PUBLISHED_ID_CLOSURE');
+    const baseRelations=inputs.documents.relations;
+    if(reviewedDigest(baseRelations)!==pins.relationSuccessors.baseRelations)fail('QUAN_LOC_BASE_RELATIONS_MISMATCH');
+    const successorText=readFileSync(resolve(root,QUAN_LOC_RELATION_SUCCESSORS_PATH),'utf8').replaceAll('\r\n','\n');
+    if(sha(successorText)!==pins.relationSuccessors.fileSha256)fail('QUAN_LOC_RELATION_SUCCESSOR_FILE_HASH_MISMATCH');
+    const relations=effectiveQuanLocRelations(baseRelations,JSON.parse(successorText),ids,pins.relationSuccessors.relations);
+    // Scan both endpoints and nested metadata (including absenceGuards keys and resolvesTo) before preparation.
+    const references=value=>{
+        const found=new Set(),walk=(x,reference=false)=>{
+            if(typeof x==='string'&&(reference||/^(?:P2:|CSI-|B3-DC-)/.test(x)))found.add(x);
+            else if(x&&typeof x==='object')for(const [key,child] of Object.entries(x)){
+                if(/^(?:P2:|CSI-|B3-DC-)/.test(key))found.add(key);
+                if(key==='absenceGuards'&&child&&typeof child==='object')Object.keys(child).forEach(id=>found.add(id));
+                walk(child,['unitId','left','right','resolvesTo'].includes(key));
+            }
+        };walk(value);return [...found];
+    };
+    for(const row of relations.relations){
+        const refs=references(row);
+        if(refs.some(id=>ids.has(id))&&refs.some(id=>!ids.has(id)))fail('QUAN_LOC_FOREIGN_PEER_DEPENDENCY');
+    }
+    const handles=[],inventory=[];
+    for(const packet of sources.packets)for(const raw of packet.units){
+        if(references(raw).some(id=>!ids.has(id)))fail('QUAN_LOC_FOREIGN_UNIT_DEPENDENCY');
+        const input={...sources.context,raw},compiled=compileP2Placement(input);
+        if(!compiled.valid||compiled.wave!==3)fail(`QUAN_LOC_ENCODING_FAILED:${raw.unitId}:${compiled.errors.map(e=>e.code).join(',')}`);
+        if(references(compiled.dependencies).some(id=>!ids.has(id)))fail('QUAN_LOC_FOREIGN_COMPILED_DEPENDENCY');
+        const prepared=prepareV3P2Unit(compiled.unit,input,relations);
+        if(!prepared.valid)fail(`QUAN_LOC_PREPARATION_FAILED:${raw.unitId}:${prepared.errors.map(e=>e.code).join(',')}`);
+        // Prepared metadata is the evaluator's actual boundary; retain complete touching disputes and relations.
+        if(references(preparedP2Data(prepared.handle).relations).some(id=>!ids.has(id)))fail('QUAN_LOC_FOREIGN_PREPARED_DEPENDENCY');
+        handles.push(prepared.handle);
+        inventory.push({unitId:raw.unitId,starId:raw.starId,palaceId:raw.palace,encodeStatus:raw.encodeStatus,source:raw.locator,compiled:true,...(raw.supersedes?{supersedes:raw.supersedes.unitDigest}:{}),
+            interpretationAllowed:false,blockers:raw.blockers,dependencies:compiled.dependencies.length,witnessCount:raw.witnesses.length,publication:'WITHHELD'});
+    }
+    return freeze({sources,handles,inventory,relations,registry:createP2Integration(handles)});
 }

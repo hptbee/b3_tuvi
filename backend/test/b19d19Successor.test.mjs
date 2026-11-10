@@ -6,6 +6,7 @@ import {loadWave2Sources,applyWave2UnitSuccessors,WAVE2_UNIT_SUCCESSOR_PATH} fro
 import {wave2Pins} from '../src/knowledge/semantics/interpretationV3/wave2Sources.js';
 import {readV3Inputs,deriveV3Release} from '../scripts/buildV3Release.mjs';
 import {V3_COMMITTED_RELEASED} from './fixtures/v3CommittedRelease.mjs';
+import {V3_RECORD_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {compileP2Placement} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const original=read('docs/knowledge/research/v3-m3-menh-wave2e-thien-dong-units/wave2e-units.json');
@@ -34,12 +35,18 @@ test('canonical release serves the revised digest only after a recorded rejectio
  const inputs=readV3Inputs(),{artifact,evaluation}=deriveV3Release(inputs);
  assert.equal(inputs.revisionProblem,null);assert.equal(inputs.derivation.problem,null);
  // 30 on main before the Tai Bach batch, 36 on main with it; 43 with the seven withheld Quan Loc batch-1 records; 50 with the seven D-8a Menh cohort-2 records; 58 with the Tai Bach batch-2 and batch-4 records on main. The released set follows the committed fixture.
- assert.equal(artifact.candidates.length,59); // plus Thien Co 03a (D8-REG)
+ // Bind the full current canonical identity set, including independently WITHHELD additions.
+ assert.equal(artifact.candidates.length,V3_RECORD_IDS.length);
+ assert.equal(new Set(artifact.candidates.map(c=>c.candidateId)).size,V3_RECORD_IDS.length);
+ assert.deepEqual(artifact.candidates.map(c=>c.candidateId).sort(),[...V3_RECORD_IDS].sort());
  const target=artifact.candidates.find(c=>c.candidateId==='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ');
- assert.equal(target.publication,'withheld'); // main released it; the V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withholds it until its public wording is fixed
- assert.deepEqual(evaluation.records.find(r=>r.starId===target.candidateId).reasons,['V3_PUBLIC_RIGHTS_WORDING']);
+ // The V3_PUBLIC_RIGHTS_WORDING gate (OD-REL-03) withheld the approved ffd4ac61 digest; post-release correction V3-QA-02
+ // (REVISIONS-15) fixed its public wording, and the corrected 77393c5e digest is served only after its own fresh approval.
+ assert.equal(target.publication,'released');
+ const record=evaluation.records.find(r=>r.starId===target.candidateId);
+ assert.deepEqual(record.reasons,[]);assert.equal(record.contentDigest.slice(0,12),'77393c5e4373');
  const ledger=JSON.parse(inputs.aiLedger).entries.find(e=>e.starId===target.candidateId);
  assert.deepEqual(ledger.aiVerification.map(d=>[d.decision,d.profileId,d.reviewedDigest.slice(0,12)]),
-  [['rejected','claude-opus-editorial','231e8db46fc2'],['approved','claude-opus-editorial','ffd4ac612b20']]);
+  [['rejected','claude-opus-editorial','231e8db46fc2'],['approved','claude-opus-editorial','ffd4ac612b20'],['approved','claude-opus-editorial','77393c5e4373']]);
  assert.deepEqual(artifact.candidates.filter(c=>c.publication==='released').map(c=>c.candidateId),[...V3_COMMITTED_RELEASED]);
 });

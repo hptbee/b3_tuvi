@@ -39,10 +39,11 @@ async function host(t){
  };
 }
 
-test('all seven Quan Lộc batch-1 units are withheld: thai_duong:1 has no decision for its revised digest and the Thất Sát:2 / Liêm Trinh:2 pair is held',()=>{
+test('five Quan Lộc batch-1 units are withheld (thai_duong:1 has no decision for its revised digest); the Thất Sát:2 / Liêm Trinh:2 pair is released',()=>{
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
- for(const id of [UNIT,'P2:that_sat:quan_loc:1','P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:1','P2:liem_trinh:quan_loc:2','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ for(const id of [UNIT,'P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ for(const id of ['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'])assert.equal(state(id),'released',id);
  // The stale approval of the pre-revision digest was removed from this unmerged branch: no decision is on file for the revised digest.
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8')),entry=ledger.entries.find(e=>e.starId===tokenOf(UNIT));
  assert.equal(entry.contentDigest,record.contentDigest);
@@ -70,6 +71,6 @@ test('real POST /api/released-interpretations/v3: Thái Dương + Thái Âm in Q
  // The co-host's own Quan Lộc selection serves nothing (its Thái Âm record is withheld).
  const cohost=await post(witness('positive_a'),{starId:'thai_am',palaceId:'quan_loc'});
  assert.deepEqual(cohost.dto.interpretations,[]);assert.notEqual(cohost.dto.availability,'released');
- // The Thất Sát / Liêm Trinh records are withheld (and this chart has no such pair in Quan Lộc): nothing is served.
+ // This chart has no Thất Sát / Liêm Trinh pair in Quan Lộc, so those released readings are not served on it.
  for(const starId of ['that_sat','liem_trinh']){const o=await post(witness('positive_a'),{starId,palaceId:'quan_loc'});assert.deepEqual(o.dto.interpretations,[]);}
 });

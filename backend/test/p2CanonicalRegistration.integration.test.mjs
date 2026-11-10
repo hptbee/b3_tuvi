@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs, V3_LIBRARY, deriveV3Release, readV3Text} from '../scripts/buildV3Release.mjs';
 import {deriveV3Packet, derivePreparedPalaceCohort} from '../src/knowledge/v3Release/v3Inputs.js';
-import {V3_UNIT_IDS, PREPARED_PALACE_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
+import {V3_UNIT_IDS, V3_RECORD_IDS, PREPARED_PALACE_UNIT_IDS, tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {defaultV3Release, createV3ReleaseRuntime} from '../src/knowledge/v3Release/v3Runtime.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -40,7 +40,11 @@ test('exactly one prepared record registers; all four prepared digests and exist
     assert.equal(prepared[3].sourceRevision, '747dc7fb497bc3e639efe81e75b57383314281a3ed1edf94a09f9bf6f08ee460');
     assert.deepEqual(prepared.slice(0, 3).map(r => V3_UNIT_IDS.includes(r.definition.unitId)), [false, false, false]);
     const {artifact, evaluation} = deriveV3Release(inputs);
-    assert.equal(artifact.candidates.length, 59); // plus Thien Co 03a (D8-REG)
+    // Bind the current canonical identity set; additional WITHHELD records do not revise prior releases.
+    assert.equal(artifact.candidates.length, V3_RECORD_IDS.length);
+    assert.equal(new Set(artifact.candidates.map(c => c.candidateId)).size, V3_RECORD_IDS.length);
+    assert.deepEqual(artifact.candidates.map(c => c.candidateId).sort(), [...V3_RECORD_IDS].sort());
+    assert.deepEqual(records.map(r => r.starId).sort(), [...V3_RECORD_IDS].sort());
     assert.deepEqual(Object.fromEntries(artifact.candidates.filter(c => c.publication === 'released').map(c => [c.candidateId, c.contentDigest])), V3_COMMITTED_RELEASED_DIGESTS);
     assert.deepEqual(evaluation.records.find(r => r.starId === token).reasons, []);
     assert.deepEqual(JSON.parse(inputs.aiLedger).entries.find(e => e.starId === token).aiVerification.map(d => [d.decision, d.profileId, d.reviewedDigest]),

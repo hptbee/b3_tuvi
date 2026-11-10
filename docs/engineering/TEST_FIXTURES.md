@@ -182,6 +182,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 ## Synthetic test case
 
 - `domainDecisionRecords.integration.test.mjs`: unsigned temporary Git repositories for accepted and rejected domain-decision records, reviewed contract/spec hashes, ancestry, immutable records, append-only JSON pins, ordinary merges, stale/head-only/conflicting evidence and path/history integrity. Engineering authorization fixtures only; no genuine Owner adoption, source verification or publication.
+- `p2DecisionHook.integration.test.mjs`: unsigned temporary Git repositories holding a synthetic AI-delegated `MDC-P2SETS/1` record; it is inactive on a branch and activates only after the fixture's `origin/main` carries it. The record exists only in the fixture.
 
 - `formationsV3Peers.test.mjs`: M5 Rule E over synthetic definitions and relations (a 6 x 6 x 3 literal matrix copied from the V3 oracle, same-anchor and cross-palace relations, unknown and silenced anchors) plus the one real-chart FREL-01 case. Synthetic relations are test seams, not source relations.
 - `httpSecuritySmoke.integration.test.mjs`: synthetic birth and exception sentinels, standalone smoke CLI, and loopback socket rate-limit boundaries; engineering security coverage, not release authorization.
@@ -406,6 +407,8 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `v3PrePublicationCorrection.test.mjs`: in-memory synthetic revisions over the committed V3 packet proving the code-recorded pre-publication correction `V3-CORR-01` binds one record and base digest, is usable once, never yields a superseded digest, and is refused once any decision or report exists for its base digest or the ledger is unreadable; the rejection path stays unchanged. Committed files are read, never written. Shared fixture `fixtures/v3CommittedRelease.mjs` names the committed released V3 set that other tests compare against.
 
 - `v3WaveRelease.integration.test.mjs`: actual public HTTP against the committed release for the six Phá Quân × Mệnh records, the two Vũ Khúc × Mệnh records (03a, 04a), the three Cự Môn × Mệnh records (04, 05, 06), the Thiên Tướng × Mệnh record (04c), the two Liêm Trinh × Mệnh records (08a, 09) and the two Thái Âm × Mệnh records (05a, 05b), on real engine-cast charts (positive, multi-item, undetermined, no_applicable and uncertain-calendar cases found by sweeping engine casts, not an independent oracle), a differential check of the published wave executor against the full Wave 1 + Wave 2 cross-registry evaluation on every unit witness cast, and literal privacy checks. No report, ledger or artifact is written.
+- `v3SectionScopeNotices.test.mjs`: synthetic records proving OD-H5-SCOPE-01 Tử Tức and Phụ Mẫu section-scope notices are always present and attributed (engineering regression; no new classical meaning).
+- `quanLocSharedCorpus.test.mjs`: engineering regression that the published executor builds Quan Lộc on the shared, frozen Tài Bạch execution corpus with an inventory and effective relations identical to a stand-alone load.
 - `v3PublicGateway.test.mjs`: actual public HTTP and source-pinned cohort execution with synthetic per-record approvals, approval isolation, source-derived positive and negative witnesses, and an inherited P2 `ENGINE_CAST` comparison for the Phá Quân branch. The inherited cast is an engine comparison, not a new independent natal golden. Synthetic cohost moves test predicate behavior, not reachable charts. Malformed requests and missing inputs are engineering regression controls. No canonical review or publication decision.
 
 - `RealV3PublicPresentation.integration.test.jsx` and `v3PublicHost.mjs`: real loopback HTTP and chart casts with synthetic approvals exercise the four selected-star panels, source disclosures and stale-selection clearing. Synthetic approval fixtures are not registered editorial reviews.
@@ -592,7 +595,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - v3LazyTaiBach.test.mjs: real source/corpus and ENGINE_CAST positive/negative/unknown controls; missing/tampered Tài Bạch inputs do not affect other families, failures remain cached per executor and a fresh repaired-root executor can recover. No publication authorization is fabricated.
 
-- v3PublishedTaiBachClosure.test.mjs: pinned source closure, complete cell-dispute retention and full-private versus bounded published applicability parity across 35 real ENGINE_CAST inputs; missing/tampered sources and new relation dependencies fail closed. No editorial authorization.
+- v3PublishedTaiBachClosure.test.mjs: pinned 24-unit Tài Bạch/Thiên Di/Nô Bộc source closure, eight complete disputes and full-private versus bounded applicability parity across 95 real ENGINE_CAST inputs/160 source witness expectations; 13 source-byte pins, identity/dispute mutations and new relation dependencies fail closed. No editorial authorization.
 - supportingTueCaiTuongP2.test.mjs: source-bound Thái Tuế/Hoa Cái and female Tướng Quân predicates, actual ENGINE_CAST positive/negative/uncertain controls, synthetic missing/inconsistent native-sex UNRESOLVED versus missing-date NOT_EVALUABLE, and exact frozen Giải Thần/Không–Đào/legacy compatibility. No editorial approval or general-record repair.
 
 - luuHaCalculationIdentity.test.mjs: real ENGINE_CAST T1/legacy table comparisons, producer metadata and strict optional identity schema; synthetic missing/getter/proxy and unknown metadata controls are not natal proof.
@@ -608,3 +611,19 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - v3PublishedSupportingClosure.test.mjs: full-private versus bounded published source preparation/applicability across four fixed supporting families, exact eight-unit scope, Rule E closure mutations, 47 pinned source checks and nonregular paths. ENGINE_CAST/profile controls are not source authentication, natal or editorial approval.
 
 - supportingLuuPhaV3Registration.test.mjs: complete source/profile/current-digest registration, immutable64-record predecessor proof, canonical WITHHELD HTTP privacy and in-memory synthetic future approval through actual ENGINE_CAST sex/cohost/calendar/T1 gates. First supporting call budget starts after documented shared major initialization; no whole cold-HTTP PASS or genuine approval.
+
+- v3PalaceRegistryLifetime.test.mjs: real source-bound executor construction and cached palace selection after isolated temporary-source removal; detects accidental per-selection registry rebuilding, plus lazy Quan Lộc source failure isolation/cached closure/fresh-executor recovery, without changing source or publication authority.
+
+- releaseAudit.test.mjs: Live source/digest/release-policy regression checks plus committed ENGINE_CAST HTTP audit receipts; not independent natal or source authentication.
+
+- domainContractsD1Delegated.test.mjs: Pinned delegated-record and authority-base contract checks with synthetic activation/invalid-capability controls; not a new owner decision or human approval.
+
+- domainContractsDelegated.test.mjs: Synthetic in-memory delegated-record/capability validation against source-bound contracts; no owner statement or publication permission created.
+
+- v3PostReleaseCorrection.test.mjs: Read-only source-bound QA-report and in-memory post-release revision/ledger controls; no committed review, decision or source byte rewritten.
+
+- p2Decisions2Served.integration.test.mjs: Actual ENGINE_CAST/runtime/HTTP under an isolated simulated main authority base and synthetic in-memory permissions; not genuine review or canonical publication.
+
+- v3PublishedPalacesClosure.test.mjs: All55 prepared palace units and26 full disputes match the full private registry; eight real casts/440 applicability rows plus strict source/closure mutations. No new decision or approval.
+
+- quanLocPublishedBounded.test.mjs: All seven current/r2 source definitions and full disputes/SHOWN peer match the private registry on24 real casts, with missing/hash/stale/foreign-peer controls; no publication authority.

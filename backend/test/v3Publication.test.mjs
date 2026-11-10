@@ -6,8 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
-import {REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {DECISIONS2_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -36,12 +36,15 @@ test('canonical V3 token is exact and separate from same-line CSI/general/P3 ide
  assert.deepEqual(artifact.candidates.map(c=>c.publication==='released'?[c.candidateId,c.contentDigest]:c),V3_RECORD_IDS.map(candidateId=>V3_COMMITTED_RELEASED.includes(candidateId)?[candidateId,V3_COMMITTED_RELEASED_DIGESTS[candidateId]]:{candidateId,publication:'withheld'}));
  // Thiên Phủ × Tài Bạch :1 carries a recorded rejection (no re-review); every other withheld record has no decision.
  const REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhaV9iYWNoOjE';
+ // Thiên Phủ × Tật Ách :1 carries a recorded rejection (MEDIUM: 瘋疾 rendering); withheld until a REVISIONS-n successor.
+ const TA_REJECTED='v3u-UDI6dGhpZW5fcGh1OnRhdF9hY2g6MQ';
  // M3:menh:thien_dong:04a is approved but held by the public rights-wording gate (its sourceDisclosureVi states a rights status).
  const RIGHTS_HELD='v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ';
  // The six OD-PP-1 commissioned post-publication rejections withhold their approved digests with AI_REJECTED.
  const PP1_REJECTED=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19'].map(tokenOf);
- assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':r.starId===REJECTED?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
- // The Quan Lộc Thất Sát:2 / Liêm Trinh:2 pair is held: its approvals were removed from this branch (CO-1 supporting-star arms missing), so both are AI_NO_DECISION.
+const DECISIONS2_TOKENS=DECISIONS2_UNIT_IDS.map(tokenOf); // decisions-2 palace units: WITHHELD (rejected, no decision, or regression gate)
+ assert.ok(evaluation.records.every(r=>V3_COMMITTED_RELEASED.includes(r.starId)?r.eligible&&r.reasons.length===0:PP1_REJECTED.includes(r.starId)?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='AI_REJECTED':[REJECTED,TA_REJECTED].includes(r.starId)||DECISIONS2_TOKENS.includes(r.starId)?!r.eligible&&r.reasons.length>0:r.starId===RIGHTS_HELD?!r.eligible&&r.reasons.length===1&&r.reasons[0]==='V3_PUBLIC_RIGHTS_WORDING':r.reasons.length===1&&r.reasons[0]==='AI_NO_DECISION'));
+ // The Quan Lộc Thất Sát:2 (r2 successor) / Liêm Trinh:2 pair is released on fresh reviews of its current digests.
  // P2:thai_duong:quan_loc:1 was revised and its stale pre-revision approval dropped from this branch: it has no decision and stays withheld (AI_NO_DECISION).
  assert.equal(v3CheckProblems(real,artifact,read(V3_PATHS.artifact),{root}).length,0);
  assert.equal(record.definition.lineage.relations.length,2);assert.ok(JSON.stringify(record.definition.lineage.relations).includes('SHOWN_TOGETHER'));
@@ -86,7 +89,7 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
  assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'released');
 });
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
- const rec0=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet).records[0];
+ const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet,rec0=JSON.parse(unrevised).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
@@ -107,13 +110,67 @@ test('existing report recorder and revision lifecycle work only in a scratch rep
  // Its r2 successor cohort (P2:that_sat:quan_loc:2) and every cited source are mandatory derivation inputs as well.
  for(const pin of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){put(pin.cohort,read(pin.cohort));for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));}
  // Tài Bạch batch 4 (B3) (Cự Môn pairs): Thiên Cơ :2, Cự Môn :2, Thiên Đồng :2, Cự Môn :3.: its pinned cohort file and every cited source.
+ const tb5Cohort='docs/engineering/release-preparation/tai-bach-batch5-cohort/candidates.authored.json';put(tb5Cohort,read(tb5Cohort));
+ for(const ref of JSON.parse(read(tb5Cohort)).sources)put(ref.path,read(ref.path));
  const tb4Cohort='docs/engineering/release-preparation/tai-bach-batch4-cohort/candidates.authored.json';put(tb4Cohort,read(tb4Cohort));
  for(const ref of JSON.parse(read(tb4Cohort)).sources)put(ref.path,read(ref.path));
+ // Thiên Di batch 1: its pinned cohort file and every cited source.
+ const td1Cohort='docs/engineering/release-preparation/thien-di-batch1-cohort/candidates.authored.json';put(td1Cohort,read(td1Cohort));
+ for(const ref of JSON.parse(read(td1Cohort)).sources)put(ref.path,read(ref.path));
+ // Nô Bộc batch 1: its pinned cohort file and every cited source.
+ const nb1Cohort='docs/engineering/release-preparation/no-boc-batch1-cohort/candidates.authored.json';put(nb1Cohort,read(nb1Cohort));
+ for(const ref of JSON.parse(read(nb1Cohort)).sources)put(ref.path,read(ref.path));
+ // Thiên Di batch 2: its pinned cohort file and every cited source.
+ const td2Cohort='docs/engineering/release-preparation/thien-di-batch2-cohort/candidates.authored.json';put(td2Cohort,read(td2Cohort));
+ for(const ref of JSON.parse(read(td2Cohort)).sources)put(ref.path,read(ref.path));
+ // Phu Thê batch 1: its pinned cohort file and every cited source.
+ const pt1Cohort='docs/engineering/release-preparation/phu-the-batch1-cohort/candidates.authored.json';put(pt1Cohort,read(pt1Cohort));
+ for(const ref of JSON.parse(read(pt1Cohort)).sources)put(ref.path,read(ref.path));
+ const dt1Cohort='docs/engineering/release-preparation/dien-trach-batch1-cohort/candidates.authored.json';put(dt1Cohort,read(dt1Cohort));
+ for(const ref of JSON.parse(read(dt1Cohort)).sources)put(ref.path,read(ref.path));
+ const dt3Cohort='docs/engineering/release-preparation/dien-trach-batch3-cohort/candidates.authored.json';put(dt3Cohort,read(dt3Cohort));
+ for(const ref of JSON.parse(read(dt3Cohort)).sources)put(ref.path,read(ref.path));
+ const ta1Cohort='docs/engineering/release-preparation/tat-ach-batch1-cohort/candidates.authored.json';put(ta1Cohort,read(ta1Cohort));
+ for(const ref of JSON.parse(read(ta1Cohort)).sources)put(ref.path,read(ref.path));
+ const ql3Cohort='docs/engineering/release-preparation/quan-loc-batch3-cohort/candidates.authored.json';put(ql3Cohort,read(ql3Cohort));
+ for(const ref of JSON.parse(read(ql3Cohort)).sources)put(ref.path,read(ref.path));
+ const dt4Cohort='docs/engineering/release-preparation/dien-trach-batch4-cohort/candidates.authored.json';put(dt4Cohort,read(dt4Cohort));
+ for(const ref of JSON.parse(read(dt4Cohort)).sources)put(ref.path,read(ref.path));
+ for(const c of ["dien-trach","huynh-de","phu-the","phuc-duc","tai-bach","tat-ach","tu-tuc"]){const p=`docs/engineering/release-preparation/${c}-d2-cohort/candidates.authored.json`;put(p,read(p));for(const ref of JSON.parse(read(p)).sources)put(ref.path,read(ref.path));put(JSON.parse(read(p)).unitsRef.path,read(JSON.parse(read(p)).unitsRef.path));}
+const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/candidates.authored.json';put(hd1Cohort,read(hd1Cohort));
+ for(const ref of JSON.parse(read(hd1Cohort)).sources)put(ref.path,read(ref.path));
+ {const f='docs/engineering/release-preparation/huynh-de-batch2-cohort/candidates.authored.json';put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
+ const pt2Cohort='docs/engineering/release-preparation/phu-the-batch2-cohort/candidates.authored.json';put(pt2Cohort,read(pt2Cohort));
+ for(const ref of JSON.parse(read(pt2Cohort)).sources)put(ref.path,read(ref.path));
+ const pd1Cohort='docs/engineering/release-preparation/phuc-duc-batch1-cohort/candidates.authored.json';put(pd1Cohort,read(pd1Cohort));
+ for(const ref of JSON.parse(read(pd1Cohort)).sources)put(ref.path,read(ref.path));
+ const pd2Cohort='docs/engineering/release-preparation/phuc-duc-batch2-cohort/candidates.authored.json';put(pd2Cohort,read(pd2Cohort));
+ for(const ref of JSON.parse(read(pd2Cohort)).sources)put(ref.path,read(ref.path));
+ {const f='docs/engineering/release-preparation/phu-mau-batch2-cohort/candidates.authored.json';put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
+ for(const c of ['tu-tuc','phu-mau']){const f=`docs/engineering/release-preparation/${c}-batch1-cohort/candidates.authored.json`;put(f,read(f));for(const ref of JSON.parse(read(f)).sources)put(ref.path,read(ref.path));}
+ // Nô Bộc batch 2: its pinned cohort file and every cited source.
+ const nb2Cohort='docs/engineering/release-preparation/no-boc-batch2-cohort/candidates.authored.json';put(nb2Cohort,read(nb2Cohort));
+ for(const ref of JSON.parse(read(nb2Cohort)).sources)put(ref.path,read(ref.path));
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
+ // Registered supporting records are mandatory inputs even when their publication is WITHHELD.
+ const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS];
+ for(const pin of supportingPins){
+  put(pin.cohort,read(pin.cohort));put(pin.units,read(pin.units));
+  for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));
+ }
+ const scratchRead=p=>{try{return fs.readFileSync(path.join(dir,p),'utf8');}catch{return undefined;}};
+ const complete=deriveV3Packet(scratchRead);
+ assert.equal(complete.problem,null,'scratch input closure derives the complete canonical unrevised packet');
+ assert.equal(complete.packetText,unrevised);
+ const supportingSource=JSON.parse(read(V3_SUPPORTING_LUU_PHA_REGISTRATIONS[0].cohort)).sources[0].path;
+ let missingSourceRead=false;
+ const incomplete=deriveV3Packet(p=>{if(p===supportingSource){missingSourceRead=true;return undefined;}return scratchRead(p);});
+ assert.equal(missingSourceRead,true,'derivation verifies the registered supporting source');
+ assert.equal(incomplete.packet,null);assert.equal(incomplete.problem,'V3_SOURCE_OR_DEFINITION_INVALID');
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
- const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const initial=aiFixtureTexts(V3_LIBRARY,unrevised);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');
