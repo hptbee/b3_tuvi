@@ -9,7 +9,7 @@ import { convertB3 } from '../calendar/b3Calendar.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
 import { invalidChartInputBody, validateChartInput } from '../engine/chartInput.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
-import {calculationIdentityFromProducer} from '../knowledge/semantics/interpretationV3/calculationIdentity.js';
+import {calculationIdentityFromProducer} from '../engine/calculationIdentity.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { logSafeError } from '../http/safeErrorLog.js';
 import { defaultContextualRelease } from '../knowledge/contextualRelease/contextualReleaseRuntime.js';

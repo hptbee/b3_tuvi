@@ -276,20 +276,22 @@ try {
             "import {createP2Integration} from '../semantics/interpretationV3/p2Integration.js';",
             "import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';",
             // The Quan Loc and Tai Bach cohort loaders (2026-11): each compiles its own pinned units packet and registers it with the same cross-wave evaluator.
-            "import {loadP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
+            "import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';",
             "import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {loadP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
+            "import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext} from '../semantics/interpretationV3/p2SupportingContext.js';",
+            "import {loadPublishedP2TaiBach} from '../semantics/interpretationV3/p2TaiBach.js';",
             // The palace-family loader (Phúc Đức, Điền Trạch, ...; d7e03d7d/baa07f21) has the same import graph as p2TaiBach.js and
             // registers digest-pinned packets from palace-registry-pins.v1.json with the same cross-wave evaluator.
-            "import {loadP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';"
-        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the pinned Quan Loc, Tai Bach and palace-family cohort loaders');
+            "import {loadPublishedP2Palaces} from '../semantics/interpretationV3/p2Palaces.js';"
+        ], 'the governed V3 executor imports only reviewed P2 preparation, intrinsic/Rule E evaluation, the pinned Wave 1 and Wave 2 cross-wave cell evaluation and the exact pinned Quan Loc, managed Tai Bach, supporting P2 and palace-family published cohort loaders');
         // Build-time V3 source derivation compiles the frozen units it registers (never served by itself).
         const V3_INPUTS = 'knowledge/v3Release/v3Inputs.js';
         assert.deepEqual(semanticsLines(V3_INPUTS), [
             "import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';",
             "import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';"
-        ], 'v3Inputs.js compiles frozen units and derives the pinned Quan Loc relation successor and reviewed digests only');
+            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';",
+            "import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';"
+        ], 'v3Inputs.js compiles frozen units and binds reviewed digests/declared decisions using the exact pure contract registry');
         // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
         assert.deepEqual(semanticsLines(V3_RUNTIME), [

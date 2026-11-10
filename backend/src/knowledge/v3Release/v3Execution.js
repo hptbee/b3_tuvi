@@ -11,7 +11,7 @@ import {createP2Integration} from '../semantics/interpretationV3/p2Integration.j
 import {evaluateP2CrossWaveCells} from '../semantics/interpretationV3/crossWave.js';
 import {DEFAULT_SCHOOL} from '../../engine/schoolProfile.js';
 import {hourBranchIndex} from '../../engine/hourBranch.js';
-import {calculationIdentityFromProducer} from '../semantics/interpretationV3/calculationIdentity.js';
+import {calculationIdentityFromProducer} from '../../engine/calculationIdentity.js';
 import {loadPublishedP2QuanLoc} from '../semantics/interpretationV3/p2QuanLoc.js';
 import {hasShownTogether} from '../semantics/interpretationV3/quanLocRelations.js';
 import {loadPublishedP2SupportingContext,loadPublishedP2SupportingThienKhongDaoContext,loadPublishedP2SupportingTueCaiTuongContext,loadPublishedP2SupportingLuuHaPhaToaiContext} from '../semantics/interpretationV3/p2SupportingContext.js';

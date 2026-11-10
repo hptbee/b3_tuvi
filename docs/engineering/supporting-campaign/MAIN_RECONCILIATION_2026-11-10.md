@@ -99,6 +99,28 @@ Independent read-only review of the entire five-file correction found no confirm
 
 An execution-environment restart interrupted backend acceptance after **49 completed PASS files**, four running and 307 pending, with no failures. The completed child exit results are preserved. The remaining 311 files require resumed validation; no full backend PASS is claimed. The local resume plan explicitly accounts for all 360 unique IDs and labels interrupted/resumed per-file evidence instead of fabricating an uninterrupted runner result.
 
+## Resumed backend acceptance and producer-boundary correction
+
+The resumed acceptance baseline is immutable `3922ed3f28c5f41f8a5f7b79c284c860a8e5668b`. Its local controller accounts for all 360 registered files: 49 completed passes from `e011056f`, with unchanged production/source/policy bytes, and 311 explicitly resumed files. At this checkpoint, 307 resumed files completed: **300 passed /7 failed**, while four long files were still running. This is neither a completed backend run nor a current-working-tree PASS.
+
+The seven observed failures have separate dispositions:
+
+| File | Cause and disposition |
+| --- | --- |
+| `contextualResolver.test.mjs` | Confirmed public import-boundary defect: the route imported a private V3 calculation helper that also imported natal-cast research preparation. The unchanged pure producer-identity functions now live under `engine/calculationIdentity.js`; private cast consumers retain compatible re-exports. The exact governed P2 closure explicitly includes only the existing calculation-dependency and supporting-context modules. The isolation guard, including its direct-evaluator-bypass mutation, passes **1/1**. |
+| `p2CanonicalRegistration.integration.test.mjs` | Stale 127-record count after eight canonical WITHHELD additions. The test now checks the complete canonical identity set and uniqueness while retaining the four literal prepared digests and existing review/release assertions. Its affected case passes. |
+| `b19d19Successor.test.mjs` | Same stale global count. Exact identity-set/uniqueness assertions replace it; all three historical review digests and the genuinely released R15 digest remain unchanged. Its affected case passes. Together, the two count cases pass **2/2**, not a full rerun of both files. |
+| `backendHardening.test.mjs` | Stale literal import expectations for bounded published loaders, registered supporting P2 preparation and main's existing pure contract registry. The final guard keeps exact named imports, namespace restrictions and environment constraints; it passes **1/1**. An intermediate rerun failed on the second stale expectation before this correction. |
+| `v3PublicGateway.test.mjs` | **FAIL — deployment-input blocker.** The container-admitted file set omits registered supporting source evidence, including Giải Thần `t1-section-3.47.txt`. Docker/deployment is deferred; no image rules or test expectations were changed. |
+| `starRuntimePackaging.test.mjs` | **FAIL — same deployment-input blocker.** Image-only canonical derivation reports `V3_SOURCE_OR_DEFINITION_INVALID`. This remains an actual failed test. |
+| `interpretationV3ChartPreview.test.mjs` | **FAIL — private-preview startup blocker.** Its fresh P5 worker missed the unchanged 30-second readiness deadline in the quiet serial phase. Independent diagnosis found no duplicated P2 preparation inside the evaluator or public-runtime import in that worker graph. No safe setup-only correction was established; P3/P4/P5 semantics, source packets and the deadline remain unchanged. |
+
+The moved helper preserves the exact known-table validation, missing-identity behavior, proxy/accessor rejection and privacy boundary. Full producer-identity tests pass **7/7**, including actual ten-stem source-comparative casts, seven coincident placements, client-selector rejection and uncertain-calendar closure. All four complete M2 ENGINE_CAST fixture observations are unchanged; the generator refreshed only the executor implementation fingerprint.
+
+Independent read-only engineering/security review of the final ten-file implementation/test scope found no confirmed HIGH/MEDIUM issue. The reviewer independently verified the LF UTF-8 implementation fingerprint and inspected the exact import guards; it did not run the heavy tests or perform editorial/source authentication. No source, approval, reviewer registration, ledger, owner record or public release artifact was changed. The current release builder, supplementary freeze and trusted-base ledger checks pass; the ledger base is `5bd73fd9deff2c33ec8e1e59680786f94ed4c44d`.
+
+The four long baseline files are `v3Publication.test.mjs`, `v3DomainServed.integration.test.mjs`, `v3WaveRelease.integration.test.mjs` and `domainContracts.integration.test.mjs`. Their pending results must be collected before replacing this checkpoint. Test-runner process state and per-file terminal results, rather than stale `RUNNING` rows, determine completion.
+
 ## Remaining gates
 
 The registered editorial workflow is unavailable in this session: `REVIEW_NOT_PERFORMED`. Exact-current private review bundles remain handoffs, not approvals. Thiếu Âm/Tướng Quân general-source reproduction, malformed general Tướng Quân Han/motivation, whole-chapter Khốc/Hư Tật Ách, Tuế Phá punctuation and Đẩu Quân's undefined bright-star set remain explicit blockers. Source-dependent Lưu/Pha formation wording does not resolve owner D-2. Keep final PR #464 draft while final acceptance/reconciliation is incomplete; do not activate unmerged main proposals or infer a release from a merge.

@@ -8,7 +8,7 @@ import { REVIEWED_TREE_LIMITS } from './reviewedPacket.js';
 import { evaluateSemanticCondition, factsForChart } from '../condition.js';
 import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';
 import { hourBranchIndex } from '../../../engine/hourBranch.js';
-import {isKnownLuuHaTable} from './calculationIdentity.js';
+import {isKnownLuuHaTable} from '../../../engine/calculationIdentity.js';
 import { DEFAULT_SCHOOL } from '../../../engine/schoolProfile.js';
 import { listCatalogStars } from '../../../engine/starCatalog.js';
 import { conventionAlternatives } from './alternatives.js';
