@@ -85,6 +85,20 @@ The successor guard verifies the canonical anchors of every fixed unit, zero inc
 
 Correction-head HTTP/React passed **8/8, zero skipped**. Release builder, trusted-base ledger, supplementary freeze, fixture classification and documentation links passed again. Full backend/frontend acceptance remains to be assessed; no full-suite PASS follows from these focused results.
 
+## Frontend full acceptance and current-main test corrections
+
+At immutable `e011056ff584a0c549cd8e837a552d20fced137e`, the full frontend invocation completed all **95 files**: **92 passed /3 failed**, with **1,458 passed /2 failed /15 skipped tests**. This was a failed full run, not PASS. Its JSON report and terminal exit were captured locally.
+
+The three affected files were corrected without production, source, approval, ledger or owner-record edits:
+
+- `SupportingCampaign.http.integration.test.jsx`: its implicit ten-second setup hook expired before canonical startup. Setup now uses the same explicit bounded **35-second** window as neighboring canonical HTTP fixtures. Request/client, test-case and cleanup deadlines remain unchanged. This setup adjustment is not a public startup SLA.
+- `RealV3PublicPresentation.integration.test.jsx` and its sole-use host: the four tested records are already genuinely released. The fixture now uses the actual canonical runtime instead of constructing synthetic approvals for all 135 records and repeating canonical packet derivation. Its existing **30-second** readiness bound and four real casts remain; the existing M2 major warmup is unchanged, with no supporting warmup. Tests compare exact current canonical public content/provenance and clear the prior selected source without suppressing another legitimate reading.
+- Frontend and backend B19/D19 tests: main's genuine R15 correction re-released 04a. Old WITHHELD assertions were stale. Existing pinned Hợi/Canh positive, non-Canh/Dậu negative, unresolved-peer, uncertain-calendar and privacy controls now verify the exact current canonical public DTO. They confer no approval, rights clearance or new publication.
+
+Independent read-only review of the entire five-file correction found no confirmed HIGH/MEDIUM issue. Scope ESLint, syntax and whitespace checks passed. Corrected frontend files passed **19/19 tests, zero skipped**; the matching backend B19 integration passed **3/3, zero skipped**. These focused results replace the failed/stale expectations but are not described as a second uninterrupted 95-file run. Original full-run results belong to `e011056f`; corrected working-tree bytes are committed separately.
+
+An execution-environment restart interrupted backend acceptance after **49 completed PASS files**, four running and 307 pending, with no failures. The completed child exit results are preserved. The remaining 311 files require resumed validation; no full backend PASS is claimed. The local resume plan explicitly accounts for all 360 unique IDs and labels interrupted/resumed per-file evidence instead of fabricating an uninterrupted runner result.
+
 ## Remaining gates
 
 The registered editorial workflow is unavailable in this session: `REVIEW_NOT_PERFORMED`. Exact-current private review bundles remain handoffs, not approvals. Thiếu Âm/Tướng Quân general-source reproduction, malformed general Tướng Quân Han/motivation, whole-chapter Khốc/Hư Tật Ách, Tuế Phá punctuation and Đẩu Quân's undefined bright-star set remain explicit blockers. Source-dependent Lưu/Pha formation wording does not resolve owner D-2. Keep final PR #464 draft while final acceptance/reconciliation is incomplete; do not activate unmerged main proposals or infer a release from a merge.

@@ -47,7 +47,7 @@ function selected(raw,starId) {
 beforeAll(async()=>{
  host=startSupportingHost();url=(await host.ready).url;
  chart=await cast(birth);uncertainChart=await cast(uncertainBirth);
-});
+},35000);
 afterAll(async()=>{await host?.close();});
 afterEach(()=>{vi.unstubAllGlobals();exchanges.length=0;});
 
