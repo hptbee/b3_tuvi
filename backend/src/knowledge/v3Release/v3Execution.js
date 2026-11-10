@@ -73,7 +73,7 @@ function waveRegistry(root){
  return {registries:families.map(f=>f.registry),cells};
 }
 /**
- * Tài Bạch (non-Menh) pinned families. The loader compiles and prepares all ten units after verifying their complete reviewed peer
+ * Tài Bạch (non-Menh) pinned families. The loader compiles and prepares all 24 managed Tài Bạch / Thiên Di / Nô Bộc units after verifying their complete reviewed peer
  * closure, evaluated through the same cross-wave evaluator as the wave path (no second evaluator). The cell of
  * each unit is read from its own source unit. Built lazily once per executor so the Ref001 and Menh paths pay nothing.
  */

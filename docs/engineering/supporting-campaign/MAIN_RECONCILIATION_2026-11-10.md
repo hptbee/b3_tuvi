@@ -69,6 +69,22 @@ The UI cohort fixture now reuses its verified canonical process to start a **sep
 
 This amortizes existing module/bootstrap work only. Each phase keeps its 30-second readiness limit; per-test and eight-second client deadlines are unchanged. Existing M2 major preparation remains explicit, with no supporting-selection warmup. Independent implementation review found no confirmed issue. The final eight-case run passed in 37.92 seconds overall. It proves these fixture phases and HTTP/React behavior, **not** fresh synthetic-child readiness under 30 seconds, whole cold-production latency, genuine editorial approval or deployment.
 
+## Full-acceptance follow-up: expanded managed Tài Bạch family
+
+The first full attempt stopped without a completion result after two passed files. A second attempt also stopped without completion, recording 17 passed files, one failed file and 342 incomplete files. Neither attempt is full acceptance evidence; the 95-file frontend acceptance had not started. In this execution environment, ending a turn did not preserve the test processes; stale `RUNNING` rows must not be reported as active jobs.
+
+The confirmed failure was `taiBachRegistration.test.mjs`: the old bounded adapter recognized ten units/eight source files/four disputes, while merged main already registered **24 units across eight families**, with **13 pinned source files and eight whole disputes**. The managed wave-4 family now includes 11 Tài Bạch, eight Thiên Di and five Nô Bộc units. Rejecting the additional disclosure kinds disabled the complete family.
+
+The successor guard verifies the canonical anchors of every fixed unit, zero incoming/outgoing/nested peer references, and exact digests of all eight whole dispute records. It preserves `witness_wording_variant` and `reciprocal_contradiction` records as unchanged disclosure metadata; it does not create executable contradictions or permit arbitrary future kinds. The full private API, source bytes/pins, evaluator, release artifacts and decision/reviewer ledgers remain unchanged.
+
+- Focused registration and closure suite: **7/7 PASS, zero skipped**; all 160 existing ENGINE_CAST witness expectations across 95 distinct casts, complete prepared-data and evaluator parity, identity/peer/dispute mutations, and all 13 source-byte pins.
+- Lazy-family isolation, cached failure, repaired fresh-executor and unknown/exclusion controls: **3/3 PASS, zero skipped**.
+- The first strengthened test run was 6/7 because a new assertion used a legacy-only blocker property. It was corrected to the actual wave-4 `provenance.blockers` path; the final serial rerun passed.
+- Independent fresh code/security review of both changed files found no remaining HIGH/MEDIUM issues. It checked the final diff and parent test log; it did not independently rerun heavy tests.
+- All four complete M2 fixture records remain unchanged; only the executor-comment fingerprint was refreshed to accurately describe the expanded managed family.
+
+Correction-head HTTP/React passed **8/8, zero skipped**. Release builder, trusted-base ledger, supplementary freeze, fixture classification and documentation links passed again. Full backend/frontend acceptance remains to be assessed; no full-suite PASS follows from these focused results.
+
 ## Remaining gates
 
 The registered editorial workflow is unavailable in this session: `REVIEW_NOT_PERFORMED`. Exact-current private review bundles remain handoffs, not approvals. Thiếu Âm/Tướng Quân general-source reproduction, malformed general Tướng Quân Han/motivation, whole-chapter Khốc/Hư Tật Ách, Tuế Phá punctuation and Đẩu Quân's undefined bright-star set remain explicit blockers. Source-dependent Lưu/Pha formation wording does not resolve owner D-2. Keep final PR #464 draft while final acceptance/reconciliation is incomplete; do not activate unmerged main proposals or infer a release from a merge.
