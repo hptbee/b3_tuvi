@@ -13,11 +13,19 @@ async function serve(runtime) {
     return `http://127.0.0.1:${server.address().port}`;
 }
 async function close() {await Promise.all(servers.map(s => new Promise(resolve => s.close(resolve)))); process.exit(0);}
-process.on('message', message => {if (message === 'close') close();});
+let startingSupportingFixture = false;
+process.on('message', message => {
+    if (message === 'close') close();
+    // Explicit test-only IPC; canonical app/runtime and its capability are never changed.
+    if (message === 'start-supporting-selection-fixture' && process.argv.includes('--supporting-selection-cohort') && !startingSupportingFixture) {
+        startingSupportingFixture = true;
+        start(true).catch(async error => {console.error(error); await close();});
+    }
+});
 process.on('disconnect', close);
-try {
+async function start(synthetic = false) {
     let runtime = defaultV3Release, syntheticItems;
-    if (process.argv.includes('--synthetic-supporting-selection')) {
+    if (synthetic) {
         // UI integration boundary only: full release-policy gates are tested in the backend.
         // These exact pinned source records still use the production applicability executor.
         const {readFileSync} = await import('node:fs');
@@ -46,5 +54,6 @@ try {
     }
     // Keep the existing M2 major-star warmup; never warm a supporting selection.
     runtime.interpret({...m2VuKhucCases[0].input, name: ''}, {starId: 'vu_khuc', palaceId: 'thien_di'});
-    process.send({url, charts, cases: m2VuKhucCases, realReleased: defaultV3Release.releasedCount(), ...(syntheticItems ? {syntheticItems, fixtureMode: 'SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL'} : {})});
-} catch (error) {console.error(error); await close();}
+    process.send({url, charts, cases: m2VuKhucCases, ...(process.argv.includes('--supporting-selection-cohort') ? {fixturePhase: synthetic ? 'synthetic-supporting' : 'canonical'} : {}), realReleased: defaultV3Release.releasedCount(), ...(syntheticItems ? {syntheticItems, fixtureMode: 'SYNTHETIC_SERVER_PERMISSION_NOT_EDITORIAL'} : {})});
+}
+try {await start();} catch (error) {console.error(error); await close();}

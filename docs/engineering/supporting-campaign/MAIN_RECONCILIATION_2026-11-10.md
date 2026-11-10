@@ -1,0 +1,74 @@
+# Supporting campaign: merged-main reconciliation
+
+Status: engineering verification in progress. This is not editorial approval, source authentication, rights clearance, publication authority or deployment evidence.
+
+## Inputs and preserved authority
+
+- Supporting integration: `55cd70786942a04ac0ed3e02da26ccdc98d32fca` (internal PR #517).
+- Incoming merged main: `5bd73fd9deff2c33ec8e1e59680786f94ed4c44d` (PR #438).
+- Reconciliation merge: `0f0b8029`; subsequent focused compatibility, bounded-loader and selection fixes are in the same topic branch.
+- Runtime accepted authority remains main's `57eee2073cd44fc8c19cfb8aad15f92f2804af3f`. Unmerged #506 is excluded.
+- The combined derived packet contains **135 records: 106 RELEASED /29 WITHHELD**. All 127 complete incoming-main records and all eight supporting records are preserved; all 135 AI-ledger rows retain their source-branch bytes/values. No new review decision is created.
+- The 34 merged internal supporting PRs remain preserved in feature history. The supplementary frozen manifest is the union of both branches: **1,934 entries**, with identical digests for every shared path. Historical source/report bytes are preserved.
+
+## Supporting scope
+
+General supporting knowledge remains **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered**, across 79 identities. The eight contextual units are canonical, technically compiled and **WITHHELD**, with **zero contextual releases**:
+
+- Giải Thần at Điền Trạch and Tài Bạch.
+- Thiên Không–Đào Hoa at Mệnh.
+- Thái Tuế–Hoa Cái and female Tướng Quân at Mệnh.
+- Male/female Lưu Hà and Lưu Hà–Phá Toái at Mệnh, under the exact source-bound Tân Biên table prerequisite.
+
+The census retains nine original private source proposals and 11 precise source-located cells. Heading discovery is a bounded edition search: 54 individual heading cells, 27 group-only cells and 867 bounded absences among 948 potential cells. Group passages do not authorize individual meanings. Placement evidence remains 68 finite comparisons plus 11 written-formula categories; this is not 79 independently verified complete natal charts.
+
+## Integration corrections
+
+1. Preserve major palace-family wave 5 and the separate `SUPPORTING_T1` source family. Keep unit, canonical-record and definition-pin indexes aligned.
+2. Preserve historical registration proofs at their immutable original commits, while separately checking the exact accepted incoming-main inventory and all eight current supporting digest-bound handoffs. Legitimate later main revisions must not fail a historical assertion about unchanged contemporary content.
+3. Prepare the fixed published palace/Quan Lộc families through existing compilers/evaluators without preparing unrelated private legacy handles. All 55 palace definitions, 26 whole palace disputes, seven Quan Lộc definitions/r2 replacements and complete required peer relationships remain intact. Missing/tampered source and foreign peer dependencies fail closed. Full private loader APIs remain available.
+4. Reuse the existing single-selection public hook when a supporting selection is absent from the main-only chart batch. Main-star uncertainty does not imply supporting-star uncertainty. General knowledge remains collapsed and optional. Canonical WITHHELD content remains unavailable.
+5. Carry the server calendar into the actual selected-star resource while preserving the grid's chart interaction identity. A genuinely uncertain natal date disables the supporting fallback and clears stale content.
+
+## Independent engineering review
+
+Two isolated read-only reviewers examined the defined runtime/source-loader and UI/history scopes. Initial attempts hit a service limit and were incomplete; retried reviews completed. These are engineering reviews, not eligible editorial decisions.
+
+- **Runtime R001, HIGH:** manual reconciliation declared `quanLoc` without initializing it, disabling all batch-1 candidates. Existing Thất Sát r2 executor regression reproduced the failure (null result, 1/1 FAIL). Fixed by bounded lazy initialization with cached-null failure. Independent reinspection found no remaining confirmed HIGH/MEDIUM issue in that scope.
+- **UI R001, MEDIUM:** raw-component tests retained calendar, but actual `TuViChart` passed only the mapped geometry. New actual-inspector regression reproduced the missing uncertain state (one failure, one pass; other tests filtered out). Fixed by a memoized selected-resource wrapper carrying the existing calendar. Independent re-review verified invalidation, cancellation, unchanged grid identity and no new persistence/state manager; no new findings.
+- Parent self-review also corrected palace initialization accidentally placed in the per-selection callback. Its temporary-source lifetime regression failed before the fix and passes afterward.
+
+Review limitations: reviewers did not certify source authenticity, editorial meaning, rights or deployment. They did not execute heavy HTTP/performance suites; parent verification is recorded separately. Lightweight reviewer identity probes confirmed 135 unique units, exact unit-to-record token/index alignment and 135 definition-pin entries; the UI reviewer independently ran 29 tests and both immutable historical-registration helper probes.
+
+## Executed verification
+
+Node v22.23.4; local Linux, lock-equal dependencies. No hosted-CI, native Windows, Docker, deployment or browser-E2E PASS is claimed.
+
+| Check | Observed result |
+| --- | --- |
+| Bounded palace/Quan Lộc parity, source mutations, initial palace lifetime, fixture classification and test pool | 9/9 PASS, 0 skipped |
+| Quan Lộc public executor, source peer/release gates and both registry lifetime cases after R001 | 13/13 PASS, 0 skipped |
+| Selected supporting fallback, client/privacy/hooks and actual HTTP/React on combined packet, before review corrections | 54/54 PASS, including 8 HTTP/React cases; 0 skipped |
+| Actual inspector calendar propagation, supporting fallback and hook after UI R001 | 45/45 PASS, 0 skipped |
+| M2 evidence regeneration | Four complete ENGINE_CAST observations unchanged; executor source fingerprint only refreshed |
+| Supporting census regeneration | 79 identities, 52/37/15 general, eight compiled/canonical contextual units, zero contextual releases |
+| Registration, historical/current digest parity, complete source scopes, producer identity/privacy, M2 and census regressions | 36/36 PASS, 0 skipped |
+| V3 release builder and trusted-base ledger | PASS; trusted base `5bd73fd9deff2c33ec8e1e59680786f94ed4c44d` |
+| Research integrity | PASS; eight packet checks, zero problems, no policy changes, exact accepted main base |
+| Supplementary freeze integrity | PASS; zero additions, changed existing entries, pin/blob mismatches or unauthorized overrides |
+| Documentation links / frontend lint / production build | PASS / PASS / PASS |
+| Final corrected-runtime HTTP/React, canonical WITHHELD and synthetic permission isolation | 8/8 PASS, 0 skipped; unchanged deadlines, documented shared fixture bootstrap |
+
+Full-suite acceptance must be recorded before declaring final integration complete. Earlier interrupted or different-head full runs are not current PASS evidence.
+
+## Fixture startup failure and correction
+
+The first correction-head HTTP rerun **failed**: three canonical cases passed; five synthetic cases were skipped because the separate synthetic child missed its unchanged 30-second startup deadline. A CPU-profile diagnostic observed a fresh synthetic child ready after **31.68 seconds**, including about 16.15 seconds of canonical-runtime bootstrap and 10.43 seconds of executor construction. This diagnostic is not a passing latency test.
+
+The UI cohort fixture now reuses its verified canonical process to start a **separate** synthetic loopback application via a fixed, explicit test-only IPC command guarded by `--supporting-selection-cohort`. Both interpreters retain their own capabilities, executors and URLs; canonical permissions are never mutated. Readiness waiters require the exact canonical/synthetic phase tag and remove listeners on completion/failure. The one process lifecycle closes both servers. Other default helper consumers retain their original behavior.
+
+This amortizes existing module/bootstrap work only. Each phase keeps its 30-second readiness limit; per-test and eight-second client deadlines are unchanged. Existing M2 major preparation remains explicit, with no supporting-selection warmup. Independent implementation review found no confirmed issue. The final eight-case run passed in 37.92 seconds overall. It proves these fixture phases and HTTP/React behavior, **not** fresh synthetic-child readiness under 30 seconds, whole cold-production latency, genuine editorial approval or deployment.
+
+## Remaining gates
+
+The registered editorial workflow is unavailable in this session: `REVIEW_NOT_PERFORMED`. Exact-current private review bundles remain handoffs, not approvals. Thiếu Âm/Tướng Quân general-source reproduction, malformed general Tướng Quân Han/motivation, whole-chapter Khốc/Hư Tật Ách, Tuế Phá punctuation and Đẩu Quân's undefined bright-star set remain explicit blockers. Source-dependent Lưu/Pha formation wording does not resolve owner D-2. Keep final PR #464 draft while final acceptance/reconciliation is incomplete; do not activate unmerged main proposals or infer a release from a merge.

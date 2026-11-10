@@ -42,12 +42,19 @@ function start(mode) {
  const fixture={};
  beforeAll(async()=>{
   fixture.host=await new Promise((resolve,reject)=>{
-   fixture.child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),mode ? ['--synthetic-supporting-selection'] : [],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
-   const timer=setTimeout(()=>{fixture.child.kill();reject(Error('Supporting selection fixture host deadline'));},30000);
-   fixture.child.once('message',value=>{clearTimeout(timer);resolve(value);});fixture.child.once('exit',code=>{clearTimeout(timer);reject(Error(`Supporting selection fixture exit ${code}`));});
+   // Reuse only the verified module bootstrap. Each server keeps its own runtime,
+   // permission set, capability and executor; no supporting source is warmed here.
+   fixture.child=mode ? canonical.child : fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),['--supporting-selection-cohort'],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
+   const phase=mode ? 'synthetic-supporting' : 'canonical';
+   const cleanup=()=>{clearTimeout(timer);fixture.child.off('message',onMessage);fixture.child.off('exit',onExit);};
+   const onExit=code=>{cleanup();reject(Error(`Supporting selection fixture exit ${code}`));};
+   const onMessage=value=>{if(value?.fixturePhase!==phase)return;cleanup();resolve(value);};
+   const timer=setTimeout(()=>{cleanup();fixture.child.kill();reject(Error('Supporting selection fixture host deadline'));},30000);
+   fixture.child.on('message',onMessage);fixture.child.once('exit',onExit);
+   if(mode)fixture.child.send('start-supporting-selection-fixture');
   });
  },35000);
- afterAll(async()=>{if(fixture.child?.connected){const exited=new Promise(resolve=>fixture.child.once('exit',resolve));fixture.child.send('close');await exited;}});
+ afterAll(async()=>{if(!mode&&fixture.child?.connected){const exited=new Promise(resolve=>fixture.child.once('exit',resolve));fixture.child.send('close');await exited;}});
  return fixture;
 }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();paths.length=0;});

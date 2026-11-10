@@ -611,3 +611,19 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - v3PublishedSupportingClosure.test.mjs: full-private versus bounded published source preparation/applicability across four fixed supporting families, exact eight-unit scope, Rule E closure mutations, 47 pinned source checks and nonregular paths. ENGINE_CAST/profile controls are not source authentication, natal or editorial approval.
 
 - supportingLuuPhaV3Registration.test.mjs: complete source/profile/current-digest registration, immutable64-record predecessor proof, canonical WITHHELD HTTP privacy and in-memory synthetic future approval through actual ENGINE_CAST sex/cohost/calendar/T1 gates. First supporting call budget starts after documented shared major initialization; no whole cold-HTTP PASS or genuine approval.
+
+- v3PalaceRegistryLifetime.test.mjs: real source-bound executor construction and cached palace selection after isolated temporary-source removal; detects accidental per-selection registry rebuilding, plus lazy Quan Lộc source failure isolation/cached closure/fresh-executor recovery, without changing source or publication authority.
+
+- releaseAudit.test.mjs: Live source/digest/release-policy regression checks plus committed ENGINE_CAST HTTP audit receipts; not independent natal or source authentication.
+
+- domainContractsD1Delegated.test.mjs: Pinned delegated-record and authority-base contract checks with synthetic activation/invalid-capability controls; not a new owner decision or human approval.
+
+- domainContractsDelegated.test.mjs: Synthetic in-memory delegated-record/capability validation against source-bound contracts; no owner statement or publication permission created.
+
+- v3PostReleaseCorrection.test.mjs: Read-only source-bound QA-report and in-memory post-release revision/ledger controls; no committed review, decision or source byte rewritten.
+
+- p2Decisions2Served.integration.test.mjs: Actual ENGINE_CAST/runtime/HTTP under an isolated simulated main authority base and synthetic in-memory permissions; not genuine review or canonical publication.
+
+- v3PublishedPalacesClosure.test.mjs: All55 prepared palace units and26 full disputes match the full private registry; eight real casts/440 applicability rows plus strict source/closure mutations. No new decision or approval.
+
+- quanLocPublishedBounded.test.mjs: All seven current/r2 source definitions and full disputes/SHOWN peer match the private registry on24 real casts, with missing/hash/stale/foreign-peer controls; no publication authority.
