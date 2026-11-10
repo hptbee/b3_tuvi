@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,V3_PATHS,readV3Inputs,deriveV3Release,v3CheckProblems} from '../scripts/buildV3Release.mjs';
 import {DECISIONS2_UNIT_IDS,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,PREPARED_PALACE_UNIT_IDS,WAVE_UNIT_IDS,PILOT_TOKEN,PILOT_UNIT_ID,V3_RECORD_IDS,V3_LIBRARY_ID,tokenOf,unitIdOf,recordOf,EDITORIAL_FIELDS,PUBLIC_FIELDS,digestOf,validEditorial,validPublicContent,rightsWordingIn} from '../src/knowledge/v3Release/v3Content.js';
-import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
+import {deriveV3Packet,V3_SOURCE_PATHS,V3_WAVE_COHORTS,V3_REF001_COHORTS,V3_PREPARED_PALACE_REGISTRATION,V3_QUAN_LOC_BATCH1_REGISTRATION,V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS,V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,V3_SUPPORTING_LUU_PHA_REGISTRATIONS} from '../src/knowledge/v3Release/v3Inputs.js';
 import {personalPredictionHits} from '../src/knowledge/semantics/personalPrediction.js';
 import {releasePredictionFindings} from '../src/knowledge/stars/aiReleasePolicy.js';
 import {v3AiReleaseEvaluator} from '../src/knowledge/v3Release/v3Policy.js';
@@ -89,7 +89,7 @@ test('one canonical policy evaluator rejects missing/rejected/stale/malformed/re
  assert.equal(deriveV3Release(real).artifact.candidates[0].publication,'released');
 });
 test('existing report recorder and revision lifecycle work only in a scratch repository; stale report and unregistered motivation denied',t=>{
- const rec0=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet).records[0];
+ const unrevised=readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet,rec0=JSON.parse(unrevised).records[0];
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'b3-v3-review-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const put=(p,text)=>{const file=path.join(dir,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
  const pilot=JSON.parse(read(V3_SOURCE_PATHS.pilot));for(const p of [...Object.values(V3_SOURCE_PATHS),...pilot.sourceRefs.map(s=>s.path),...['candidates','sources','identity-proposals','statement-map'].map(n=>`docs/knowledge/research/v3-p6-editorial-cohort/${n}.authored.json`)])put(p,read(p));
@@ -154,8 +154,23 @@ const hd1Cohort='docs/engineering/release-preparation/huynh-de-batch1-cohort/can
  // Tài Bạch batch 2 (solo openings): its pinned cohort file and every cited source.
  const taiBach2Cohort='docs/engineering/release-preparation/tai-bach-batch2-cohort/candidates.authored.json';put(taiBach2Cohort,read(taiBach2Cohort));
  for(const ref of JSON.parse(read(taiBach2Cohort)).sources)put(ref.path,read(ref.path));
+ // Registered supporting records are mandatory inputs even when their publication is WITHHELD.
+ const supportingPins=[V3_SUPPORTING_CONTEXT_REGISTRATION,V3_SUPPORTING_KHONG_DAO_REGISTRATION,...V3_SUPPORTING_TUE_CAI_TUONG_REGISTRATIONS,...V3_SUPPORTING_LUU_PHA_REGISTRATIONS];
+ for(const pin of supportingPins){
+  put(pin.cohort,read(pin.cohort));put(pin.units,read(pin.units));
+  for(const ref of JSON.parse(read(pin.cohort)).sources)put(ref.path,read(ref.path));
+ }
+ const scratchRead=p=>{try{return fs.readFileSync(path.join(dir,p),'utf8');}catch{return undefined;}};
+ const complete=deriveV3Packet(scratchRead);
+ assert.equal(complete.problem,null,'scratch input closure derives the complete canonical unrevised packet');
+ assert.equal(complete.packetText,unrevised);
+ const supportingSource=JSON.parse(read(V3_SUPPORTING_LUU_PHA_REGISTRATIONS[0].cohort)).sources[0].path;
+ let missingSourceRead=false;
+ const incomplete=deriveV3Packet(p=>{if(p===supportingSource){missingSourceRead=true;return undefined;}return scratchRead(p);});
+ assert.equal(missingSourceRead,true,'derivation verifies the registered supporting source');
+ assert.equal(incomplete.packet,null);assert.equal(incomplete.problem,'V3_SOURCE_OR_DEFINITION_INVALID');
  // The scratch repository carries no committed revision file, so its packet is the unrevised one.
- const initial=aiFixtureTexts(V3_LIBRARY,readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
+ const initial=aiFixtureTexts(V3_LIBRARY,unrevised);put(V3_PATHS.aiLedger,initial.aiLedger);put(V3_PATHS.aiReviewers,initial.aiReviewers);put(V3_PATHS.reviewers,initial.reviewers);
  const rejected=fixtureReview(V3_LIBRARY_ID,PILOT_TOKEN,rec0.contentDigest,{decision:'rejected'}),reportFile=put('.b3/rejected.json',rejected.text);
  assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'recorded');assert.equal(recordReview(V3_LIBRARY,reportFile,{root:dir,now:NOW}).status,'already-recorded');
  const before=fs.readFileSync(path.join(dir,V3_PATHS.aiLedger),'utf8');

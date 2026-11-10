@@ -121,6 +121,12 @@ Independent read-only engineering/security review of the final ten-file implemen
 
 The four long baseline files are `v3Publication.test.mjs`, `v3DomainServed.integration.test.mjs`, `v3WaveRelease.integration.test.mjs` and `domainContracts.integration.test.mjs`. Their pending results must be collected before replacing this checkpoint. Test-runner process state and per-file terminal results, rather than stale `RUNNING` rows, determine completion.
 
+## Completed resumed backend results
+
+The interrupted/resumed per-file run completed all 360 registered files: **351 PASS /9 FAIL**, across the documented `e011056f` and `3922ed3f` lineage. This is not a clean full-suite result. The domain-authority and domain-contract files passed. The wave release file passed 13 of 14 tests, including its real HTTP and full differential checks; its remaining failure was a stale 127-record count against 135 canonical records.
+
+The publication lifecycle scratch fixture also failed because it omitted the six supporting registration inputs. Its corrected targeted test passes 1/1, including exact unrevised packet parity and missing-source fail-closed behavior. The wave artifact assertion now checks the exact canonical identity set and uniqueness while retaining release digest controls. Independent review of these final test-only changes was unavailable; they do not establish editorial approval. Packaging and private P5 startup failures remain open.
+
 ## Remaining gates
 
 The registered editorial workflow is unavailable in this session: `REVIEW_NOT_PERFORMED`. Exact-current private review bundles remain handoffs, not approvals. Thiếu Âm/Tướng Quân general-source reproduction, malformed general Tướng Quân Han/motivation, whole-chapter Khốc/Hư Tật Ách, Tuế Phá punctuation and Đẩu Quân's undefined bright-star set remain explicit blockers. Source-dependent Lưu/Pha formation wording does not resolve owner D-2. Keep final PR #464 draft while final acceptance/reconciliation is incomplete; do not activate unmerged main proposals or infer a release from a merge.
