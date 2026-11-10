@@ -1,0 +1,164 @@
+{
+  "mode": "SIMULATED_ADOPTION_TEST_ONLY",
+  "sourceUnitSha256": "68fa4b15dd68e29b2e254cf13ec1628badcf494f93edc5f1571d84f3ee9ca064",
+  "observations": [
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "witness": "positive",
+      "cast": {
+        "day": 27,
+        "month": 12,
+        "year": 1986,
+        "hour": 22,
+        "gender": 1
+      },
+      "simulationOnly": true,
+      "result": "UNRESOLVED",
+      "unresolvedReasons": [],
+      "contractReasons": [
+        "CONVENTION_NOT_ADOPTED:RU.READING_OPEN/HUA_AUSPICIOUS_ONLY"
+      ],
+      "peerStates": [
+        {
+          "unitId": "M3:menh:thai_am:05a",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "UNREACHABLE"
+        },
+        {
+          "unitId": "M3:menh:thai_am:07",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:19a",
+          "result": "UNRESOLVED",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "ENCODED_AS_EXCLUSION"
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "witness": "negative_seat",
+      "cast": {
+        "day": 15,
+        "month": 11,
+        "year": 2012,
+        "hour": 6,
+        "gender": 1
+      },
+      "simulationOnly": true,
+      "result": "DOES_NOT_APPLY",
+      "unresolvedReasons": [],
+      "contractReasons": [],
+      "peerStates": [
+        {
+          "unitId": "M3:menh:thai_am:05a",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "UNREACHABLE"
+        },
+        {
+          "unitId": "M3:menh:thai_am:07",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:19a",
+          "result": "UNRESOLVED",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "ENCODED_AS_EXCLUSION"
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "witness": "negative_host_absent",
+      "cast": {
+        "day": 10,
+        "month": 7,
+        "year": 1969,
+        "hour": 10,
+        "gender": 1
+      },
+      "simulationOnly": true,
+      "result": "DOES_NOT_APPLY",
+      "unresolvedReasons": [],
+      "contractReasons": [],
+      "peerStates": [
+        {
+          "unitId": "M3:menh:thai_am:05a",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "UNREACHABLE"
+        },
+        {
+          "unitId": "M3:menh:thai_am:07",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:19a",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "ENCODED_AS_EXCLUSION"
+        }
+      ]
+    },
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "witness": "d3_profiles_agree",
+      "cast": {
+        "day": 24,
+        "month": 2,
+        "year": 2009,
+        "hour": 2,
+        "gender": 1
+      },
+      "simulationOnly": true,
+      "result": "DOES_NOT_APPLY",
+      "unresolvedReasons": [],
+      "contractReasons": [],
+      "peerStates": [
+        {
+          "unitId": "M3:menh:thai_am:05a",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "UNREACHABLE"
+        },
+        {
+          "unitId": "M3:menh:thai_am:07",
+          "result": "DOES_NOT_APPLY",
+          "live": false,
+          "peerEffect": "SHOWN_TOGETHER",
+          "relationStatus": "COMPATIBLE_NO_RELATION"
+        },
+        {
+          "unitId": "M3:menh:thai_duong:19a",
+          "result": "UNRESOLVED",
+          "live": false,
+          "peerEffect": "NONE",
+          "relationStatus": "ENCODED_AS_EXCLUSION"
+        }
+      ]
+    }
+  ],
+  "unknownCalendarDiagnostic": {
+    "kind": "CALENDAR_CERTAINTY_REMOVED_FROM_REAL_POSITIVE_CAST",
+    "result": "UNRESOLVED"
+  }
+}

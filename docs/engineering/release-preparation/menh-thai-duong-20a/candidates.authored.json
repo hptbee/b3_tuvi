@@ -1,0 +1,440 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "menh-thai-duong-20a",
+  "about": "PRIVATE, UNREGISTERED proposal. Existing wave publication declaration validator does not map D3. No canonical digest or release/authority is claimed.",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "codex"
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+    "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194"
+  },
+  "sources": [
+    {
+      "id": "J2-163",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 163,
+      "endLine": 163,
+      "original": "太陽",
+      "sha256": "c11aab85ea0369c2b58cce757c3dd96e28ba3286f5ca2e5a8435ffd8b1af9a10",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-164",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 164,
+      "endLine": 164,
+      "original": "太陽火，南北鬥化貴，為官祿主。太陽入廟形貌堂堂，雄壯面方圓滿，夜生陷日生廟旺，心慈面紫色，好濟施。 若會左右昌曲魁鉞太陰祿存守照官祿，財官昭著，極品之論，文武皆宜之。 身逢吉聚貴人門下客，否則公卿走卒，六庚生人命坐卯宮，第一廟所，六壬次之。 命在亥，申生人下局，否則夭壽貧窮，雖發不耐久。 廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶，成敗不一，出外離祖可吉。 與羊陀沖破又陷下局，橫發橫破不耐久，若經商巧藝，辛苦勞力而禍輕延生矣，加兇殺帶疾，化忌目疾。 女命入廟旺夫益子，若陷地又見羊陀火鈴忌劫，貧賤殘疾，亦為貞潔之婦，僧道亦清潔。",
+      "sha256": "0f273aed82bde6120ea5f705d4471857df0807f63858e595deb8d3694a06fbb5",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-165",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 165,
+      "endLine": 165,
+      "original": "子宮陷午宮旺，丁己生人財官格，壬丙戊生人悔吝。",
+      "sha256": "17b3d2fdafa6a38412062c7fc3f39042a313f1fe48c2c71eacd3e131a13c9daf",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-166",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 166,
+      "endLine": 166,
+      "original": "卯宮廟酉宮和平，乙辛生人財官格，甲庚生人困。",
+      "sha256": "7b1a17ddd75b7e402837c93a0c735cfa26d57fe8539323ebff44d445fb9fd285",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-167",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 167,
+      "endLine": 167,
+      "original": "寅宮旺申宮得地與巨門同度，丁己甲庚生人財官格。",
+      "sha256": "2cb046b9072496d23e4e40e0188249699c431fa81a84b65281b2f407b05a7993",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-168",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 168,
+      "endLine": 168,
+      "original": "巳宮旺財官格。亥宮陷逢殺孤寡貧窮。",
+      "sha256": "c0807f9d1bd20702095784a49e77c2bff6c41fca179c8287b5ccddab7a331550",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-169",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 169,
+      "endLine": 169,
+      "original": "辰宮旺財官格。戌宮陷反背孤寡。",
+      "sha256": "a058b2e947705a8a07c21f4b9ed8468112a176957f92e991578eacc8fb69a3a3",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-170",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 170,
+      "endLine": 170,
+      "original": "丑宮陷未宮得地與太陰同度，加吉星財官格。",
+      "sha256": "9a28f8ea9d6212e7173b763e9786ec18ea9fb20c2b2f6acc0fa1c930b42ff3bd",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-171",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 171,
+      "endLine": 171,
+      "original": "太陽入男命吉兇訣",
+      "sha256": "da0852000db3b24501f1366fc82d0220aeae07b4db61f20c452a7d4d624828eb",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-172",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 172,
+      "endLine": 172,
+      "original": "命裏逢陽福壽濃，更兼權祿兩相逢，魁昌左右來相湊，富貴雙全比石崇。",
+      "sha256": "a71cfc58530ef70e7e6ae16dc7d2c0b9a5f11106efb68889741e088c0b9fc8ef",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-173",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 173,
+      "endLine": 173,
+      "original": "日月丑未命中逢，三方無化福難豐，更有吉星終不美，若逢殺湊一生窮。",
+      "sha256": "f945991c45a84f8c2214f13bc913f59c01b6674c5042aede787869ec7495db4c",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-174",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 174,
+      "endLine": 174,
+      "original": "失陷太陽居反背，化忌逢之多蹇昧，又遭橫事破家財，命強化祿也無益。",
+      "sha256": "0982b360755345f4a68ba97adb338d0d497231b20762ee032e5c964f1eac5b43",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "J2-175",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 175,
+      "endLine": 175,
+      "original": "太陽入女命吉兇訣",
+      "sha256": "982953929c4fb68ec85c794fab5e9085dc9411077d5d8756822d12314f843757",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "role": "complete Sun opening, seat table and male-verse context",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "witnessFamily": "QING_IZTRO",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "id": "W2C-UNITS",
+      "path": "docs/knowledge/research/v3-m3-menh-wave2c-units/wave2c-units.json",
+      "sha256": "477e823108d79b5e9b829aaac1e066f55c9afda9bda99ddaedbddd89a7de8194",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "unchanged frozen source encoding"
+    },
+    {
+      "id": "D3-RECORD",
+      "path": "docs/planning/adoption/M3-D3.ai-delegated.json",
+      "sha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "recorded delegated D3 semantics; not runtime authority"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "M3:menh:thai_duong:20a",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "thai_duong",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [
+          "thai_am"
+        ],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "menh-thai-duong-20a-vi/1",
+      "editorial": {
+        "paragraphs": [
+          "Toàn Thư viết trong bài quyết nam mệnh của sao Thái Dương: Nhật Nguyệt gặp nhau tại Sửu hoặc Mùi ở cung Mệnh, tam phương không có Hóa thì phúc khó đầy đặn. Đây là lời bất lợi có điều kiện trong cách luận truyền thống."
+        ],
+        "conditionVi": "Nam mệnh, Thái Dương và Thái Âm cùng ở cung Mệnh tại Sửu hoặc Mùi. Theo cách đọc chính coi Hóa gồm cả bốn Hóa, ba cung Mệnh, Tài Bạch, Quan Lộc không có Hóa Lộc, Hóa Quyền, Hóa Khoa hoặc Hóa Kỵ theo bảng Tứ Hóa được đối chiếu. Cách đọc khác chỉ tính ba Hóa Lộc, Quyền, Khoa còn để ngỏ; chưa thể coi hai cách là một điều kiện đã thống nhất.",
+        "exclusionVi": "Câu này không nêu một ngoại lệ độc lập. Theo cách đọc chính gồm cả bốn Hóa, khi có ít nhất một trong bốn Hóa ở ba cung trên thì điều kiện “vô Hóa” không thỏa mãn. Nếu chỉ có Hóa Kỵ, cách đọc chỉ ba Hóa cát lại cho kết quả khác, nên trường hợp đó vẫn chưa xác định giữa hai cách đọc. Thiếu điều kiện nam mệnh, đồng cung hoặc Sửu/Mùi thì câu này không áp dụng. Một kết quả không áp dụng không có nghĩa lá số đương nhiên có phúc đầy đặn.",
+        "cautionVi": "“Phúc khó đầy đặn” là lời luận truyền thống của nguồn, không phải kết luận chắc chắn về hạnh phúc hay cuộc đời. Bản điều kiện chính đọc Hóa gồm cả Hóa Kỵ; cách đọc chỉ ba Hóa Lộc, Quyền, Khoa là một khả năng khác còn để ngỏ. Không thay thế tranh luận chữ nghĩa này bằng độ sáng sao hoặc tự chọn một trường phái.",
+        "detailVi": "Nguyên câu là 日月丑未命中逢，三方無化福難豐. Câu nằm dưới tiêu đề quyết cát hung Thái Dương nhập nam mệnh. Tam phương ở đây là Mệnh và hai cung tam hợp Tài Bạch, Quan Lộc; không tự cộng cung Thiên Di xung chiếu.",
+        "relationNoticeVi": "Cùng dòng, nguồn còn nói thêm có cát tinh vẫn không đẹp trọn vẹn, nếu gặp sát tinh tụ lại thì cả đời nghèo. Hai vế ấy là các điều kiện riêng, không tự coi đã thỏa mãn trên lá số đang xét. Bảng vị trí trước đó nêu Sửu hãm, Mùi đắc địa và đồng độ với Thái Âm; câu này không thêm điều kiện độ sáng. Những lời tốt và bất lợi khác trong mục Thái Dương không được dùng để triệt tiêu nhau hay đưa ra kết luận tổng hợp.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục Thái Dương, bài quyết nam mệnh; bản chép iztro, dòng 173.",
+        "sourceDisclosureVi": "Lời này được diễn đạt lại bằng tiếng Việt từ bản chép Hán văn đã dẫn. Các cách đọc và bảng Tứ Hóa có thể khác nhau giữa các truyền thống; khi điều kiện chưa xác định thì chưa đưa ra lời luận."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "bd118e02f7079ff56f644caa340189f685fb876100cb159ee8d43846be2e8170",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1f988b8876a434d840a82d2c3513eae76197d083b05dc98a6867c2080ea57837",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "f635bf40650f4bebfef359b9b0216b5002021b70036495b9f34fe5d401413ad7",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "36036c640e4b2e8398b8648b02813d10e4f98b0aeaa46d37f19e36b1c0d4285b",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "58083e0ad9e50105810414848d18b047bd865f958ebdc9ce1cf14d964710201b",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "1ca09a6c0d98ce187d1231112f30a190ceeeb10a361f8899185d257cab22fd89",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a0a05651177a028fd55dbd0ace4c86d4b5c089474cf336187aad321a33a5eccd",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "446670065bc505fb59cd1b917d67cd1f1afc3c275ce77589feb704ea1146aa1b",
+          "sourceIds": [
+            "J2-163",
+            "J2-164",
+            "J2-165",
+            "J2-166",
+            "J2-167",
+            "J2-168",
+            "J2-169",
+            "J2-170",
+            "J2-171",
+            "J2-172",
+            "J2-173",
+            "J2-174",
+            "J2-175",
+            "W2C-UNITS",
+            "D3-RECORD"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-D3/1#L-10"
+        ],
+        "adoptionRecordSha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2"
+      }
+    }
+  ]
+}
