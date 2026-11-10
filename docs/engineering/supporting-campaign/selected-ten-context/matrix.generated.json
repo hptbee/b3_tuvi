@@ -1,0 +1,2890 @@
+{
+  "authority": "DISCOVERY_AND_EXISTING_REGISTRATION_ONLY_NOT_APPLICABILITY_OR_RELEASE",
+  "selectedStarIds": [
+    "dao_hoa",
+    "thien_khong",
+    "phuong_cac",
+    "long_tri",
+    "thien_quan",
+    "thien_phuc",
+    "thien_tai",
+    "giai_than",
+    "luu_ha",
+    "thai_tue"
+  ],
+  "cellStatusDefinitions": {
+    "source": {
+      "LOCATED": "LOCATED_STRUCTURED_SOURCE_CLAUSE",
+      "UNASSESSED": "NOT_ASSESSED_BEYOND_BOUNDED_CANONICAL_AND_PRIVATE_SOURCE_PACKETS"
+    },
+    "execution": {
+      "UNREGISTERED": {
+        "predicate": "NO_REGISTERED_SUPPORTING_UNIT",
+        "runtimeAuthorization": "NO_REGISTERED_SUPPORTING_UNIT",
+        "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
+      },
+      "REGISTERED_UNVERIFIED": {
+        "predicate": "REQUIRES_EXECUTOR_VERIFICATION",
+        "runtimeAuthorization": "NOT_EVALUATED_BY_INVENTORY",
+        "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
+      }
+    }
+  },
+  "cells": [
+    {
+      "starId": "dao_hoa",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:172:35:9.2.10"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:205:15:13.3.43"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:216:18:14.49"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "dao_hoa",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "menh",
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "thien_khong:conditions:0",
+        "thien_khong:conditions:1",
+        "SUP-CONTEXT:thien_khong:menh:T1-3.22-3",
+        "SUP-CONTEXT:thien_khong:menh:T1-3.22-4"
+      ],
+      "privateCompiledUnitIds": [
+        "P2:thien_khong:menh:1"
+      ],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:thien_khong:menh:1"
+      ],
+      "releasedUnitIds": [],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:197:16:12.55"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_khong",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "phuong_cac",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:155:25:7.36",
+          "T1:155:27:7.37",
+          "T1:156:33:7.56"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:187:26:11.2.27"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "long_tri",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:142:16:6.1.55"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_quan",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:142:16:6.1.55"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_phuc",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thien_tai",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "menh",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "dien_trach",
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "giai_than:conditions:0"
+      ],
+      "privateCompiledUnitIds": [
+        "P2:giai_than:dien_trach:1"
+      ],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:giai_than:dien_trach:1"
+      ],
+      "releasedUnitIds": [],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:181:30:11.1.3"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "tai_bach",
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "giai_than:conditions:0"
+      ],
+      "privateCompiledUnitIds": [
+        "P2:giai_than:tai_bach:1"
+      ],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:giai_than:tai_bach:1"
+      ],
+      "releasedUnitIds": [],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "giai_than",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "menh",
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "pha_toai:conditions:0",
+        "luu_ha:conditions:1",
+        "luu_ha:conditions:2",
+        "SUP-CONTEXT:luu_ha:menh:T1-3.54-male",
+        "SUP-CONTEXT:luu_ha:menh:T1-3.54-female"
+      ],
+      "privateCompiledUnitIds": [
+        "P2:luu_ha:menh:1",
+        "P2:luu_ha:menh:2"
+      ],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:luu_ha:menh:1",
+        "P2:luu_ha:menh:2"
+      ],
+      "releasedUnitIds": [],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:180:3:10.35"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:188:24:11.3.36"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:197:14:12.54"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "luu_ha",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "menh",
+      "sourceStatus": "LOCATED",
+      "sourceClaimIds": [
+        "thai_tue:conditions:4",
+        "SUP-CONTEXT:thai_tue:menh:T1-3.58-14"
+      ],
+      "privateCompiledUnitIds": [
+        "P2:thai_tue:menh:1"
+      ],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:thai_tue:menh:1"
+      ],
+      "releasedUnitIds": [],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:131:15:5.2.27"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:139:25:6.1.30"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "dien_trach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:186:32:11.2.20"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "INDIVIDUAL_HEADING_LOCATED",
+        "individualHeadingIds": [
+          "T1:214:28:14.25"
+        ],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "thai_tue",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    }
+  ],
+  "referencedSourceClaims": [
+    {
+      "id": "SUP-CONTEXT:luu_ha:menh:T1-3.54-female",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "pointer": "/records/1"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 4,
+          "endLine": 5,
+          "lfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:luu_ha:menh:T1-3.54-male",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "requiredCalculationIdentity": {
+        "luuHaTable": "t1-tan-bien-8-31"
+      },
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 4,
+          "endLine": 5,
+          "lfSha256": "fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
+          "source": "T1-LUU-HA",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt",
+          "source": "T1-PHA-TOAI",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:thai_tue:menh:T1-3.58-14",
+      "starIds": [
+        "thai_tue"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [
+        "hoa_cai"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED",
+      "evidence": [
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+          "source": "T1-THAI-TUE",
+          "startLine": 14,
+          "endLine": 14,
+          "lfSha256": "c75d5bf229814194230250bbe17f282599e3d31bb3f59d92e00aa80f14194ab5",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.58.txt",
+          "source": "T1-THAI-TUE",
+          "startLine": 1,
+          "endLine": 14,
+          "lfSha256": "55416e6d27dceb53d70a4d889eb9a95a84b991afb20e9e5a381053eadd0b76aa",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt",
+          "source": "T1-HOA-CAI",
+          "startLine": 1,
+          "endLine": 7,
+          "lfSha256": "9559cc218437df4cc5156274f90b6b59db09952f86bb7883dadd71459f1c471a",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:thien_khong:menh:T1-3.22-3",
+      "starIds": [
+        "thien_khong"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [
+        "dao_hoa"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
+        "pointer": "/records/0"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SCOPED_SOURCE_READING_NOT_REGISTERED",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "T1-KHONG",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "T1-KHONG",
+          "startLine": 1,
+          "endLine": 4,
+          "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/thien-khong-menh/evidence/t1-section-3.36.txt",
+          "source": "T1-DAO-HONG-CONTEXT",
+          "startLine": 1,
+          "endLine": 15,
+          "lfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "SUP-CONTEXT:thien_khong:menh:T1-3.22-4",
+      "starIds": [
+        "thien_khong"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "cohostStarIds": [
+        "hong_loan"
+      ],
+      "privateProposalPointer": {
+        "file": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
+        "pointer": "/records/1"
+      },
+      "scope": "PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED",
+      "operandBinding": "SOURCE_PROFILE_AMBIGUOUS",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "T1-KHONG",
+          "startLine": 4,
+          "endLine": 4,
+          "lfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "T1-KHONG",
+          "startLine": 1,
+          "endLine": 4,
+          "lfSha256": "513ed9bdc91b35a43dd61067ab3828bcc0f808e45d1c4459609f54f9b511eb4c",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        },
+        {
+          "file": "docs/engineering/supporting-campaign/thien-khong-menh/evidence/t1-section-3.36.txt",
+          "source": "T1-DAO-HONG-CONTEXT",
+          "startLine": 1,
+          "endLine": 15,
+          "lfSha256": "7be3ba1908e03e6ae0fa285f9ddecb387a5a7c994c95821b8cead91c3cb61199",
+          "sourceFamily": "VN_TAN_BIEN_SINGLE_WORKING_EDITION",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "giai_than:conditions:0",
+      "starIds": [
+        "giai_than"
+      ],
+      "palaceIds": [
+        "dien_trach",
+        "tai_bach"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.giai_than",
+      "effectivePacketPointer": "/records/38/conditions/0",
+      "kind": "SOURCE_PROSE_ONLY",
+      "scope": null,
+      "operandBinding": "NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
+          "source": "T1_GIAI_C3",
+          "startLine": 4,
+          "endLine": 4,
+          "lfSha256": "0351087047837e66ebdc710e6037e6f5916bea0899f0405901478528b00b59d5",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "luu_ha:conditions:1",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.luu_ha",
+      "effectivePacketPointer": "/records/51/conditions/1",
+      "scope": null,
+      "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/luu-ha.txt",
+          "source": "LH1-T1-MEANING",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "0f8d684d6eb27d347a5d1616c793c97a21cd36d84f5d86d0ff81d89b07ebc895",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "luu_ha:conditions:2",
+      "starIds": [
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.luu_ha",
+      "effectivePacketPointer": "/records/51/conditions/2",
+      "scope": null,
+      "operandBinding": "SOURCE_PROSE_ONLY_NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-luu-ha-1/evidence/pha-toai-context.txt",
+          "source": "LH1-T1-EXCEPTION",
+          "startLine": 1,
+          "endLine": 5,
+          "lfSha256": "5c52e805b854ef90e6f1caebf21880117a35ec078b8a5df49a5d158a4c759da1",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "pha_toai:conditions:0",
+      "starIds": [
+        "pha_toai",
+        "luu_ha"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.pha_toai",
+      "effectivePacketPointer": "/records/44/conditions/0",
+      "kind": "SOURCE_PROSE_ONLY",
+      "scope": "PAIR_ONLY",
+      "operandBinding": "LUU_HA_PROFILE_UNRESOLVED_NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-individual-successors/evidence/pha_toai-anchors.txt",
+          "source": "IS-PHA-2",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "e91f26c04ae902feb4349638f8054d4465d77fe968d87aeacdcbb19193f83a31",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "thai_tue:conditions:4",
+      "starIds": [
+        "thai_tue"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.thai_tue",
+      "effectivePacketPointer": "/records/39/conditions/4",
+      "kind": "SOURCE_PROSE_ONLY_CONTEXTUAL",
+      "scope": null,
+      "operandBinding": "NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-d-canonical-completion/evidence/thai_tue-anchors.txt",
+          "source": "D4-TUE-6",
+          "startLine": 7,
+          "endLine": 7,
+          "lfSha256": "4dd338240debf0c6c6cf3c2994c1bf597565891fad8988bc1e794b8b5cb47032",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "thien_khong:conditions:0",
+      "starIds": [
+        "thien_khong"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.thien_khong",
+      "effectivePacketPointer": "/records/49/conditions/0",
+      "kind": "SOURCE_PROSE_ONLY",
+      "scope": null,
+      "operandBinding": "NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "SC2-T1-KHONG",
+          "startLine": 3,
+          "endLine": 3,
+          "lfSha256": "9612690e5bacd87ebdc4af572d02392d462e57d6cb87a5315c11d265abb9850e",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    },
+    {
+      "id": "thien_khong:conditions:1",
+      "starIds": [
+        "thien_khong"
+      ],
+      "palaceIds": [
+        "menh"
+      ],
+      "canonicalRecordId": "supporting-stars-v1.thien_khong",
+      "effectivePacketPointer": "/records/49/conditions/1",
+      "kind": "SOURCE_PROSE_ONLY",
+      "scope": null,
+      "operandBinding": "NOT_EXECUTABLE",
+      "evidence": [
+        {
+          "file": "docs/engineering/release-preparation/supporting-source-closure-2/evidence/t1-khong.txt",
+          "source": "SC2-T1-KHONG",
+          "startLine": 4,
+          "endLine": 4,
+          "lfSha256": "85ecf4d6209e3f7dab4f253f205cbd4cc82111f78294edfecfe699a7ba97e2ba",
+          "sourceFamily": "VN_TAN_BIEN",
+          "editionId": "tan-bien-retypeset-277-cover-1956"
+        }
+      ]
+    }
+  ],
+  "referencedHeadings": [
+    {
+      "id": "T1:131:15:5.2.27",
+      "palaceId": "phu_mau",
+      "section": "5.2.27",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 131,
+      "line": 15,
+      "rawHeading": "5.2.27. Thái Tuế ",
+      "lfHeadingSha256": "5ef1bf8869d8a92692a328b012b8800b398f92154cbdc0a8f1229064e1c6eda6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 131,
+          "startLine": 15,
+          "endLine": 19,
+          "lfSpanSha256": "98d78c3f6e4bd4a92b0adde4268517a2a2a84c5208a77c07f71ad182208a5067"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:125:10:5.2"
+      ]
+    },
+    {
+      "id": "T1:139:25:6.1.30",
+      "palaceId": "phuc_duc",
+      "section": "6.1.30",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 139,
+      "line": 25,
+      "rawHeading": "6.1.30. Thái Tuế ",
+      "lfHeadingSha256": "5e1dbb37520a2e001a02f015f454b34105fe11f5a51748c0da9308b8187e7914",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 139,
+          "startLine": 25,
+          "endLine": 27,
+          "lfSpanSha256": "69a68dca32d5e3f5de4336235ff87b4e8be68f6ba1790a81e5e3013aa31b211f"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:142:16:6.1.55",
+      "palaceId": "phuc_duc",
+      "section": "6.1.55",
+      "title": "Cô (hay Qủa), Thiên Quan (hay Thiên Phúc) đồng cung",
+      "pdfPage1Based": 142,
+      "line": 16,
+      "rawHeading": "6.1.55. Cô (hay Qủa), Thiên Quan (hay Thiên Phúc) đồng cung ",
+      "lfHeadingSha256": "8320ae8a1bf470ade483a435c7692406731cc9ef1bd803220588719ff324a84d",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "thien_phuc",
+        "thien_quan"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 142,
+          "startLine": 16,
+          "endLine": 18,
+          "lfSpanSha256": "168efdf5e68b0eeb736e873e9f6459bebcb7cf7d2bfd7ca5a6e3b1327962eee5"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:132:8:6.1"
+      ]
+    },
+    {
+      "id": "T1:155:25:7.36",
+      "palaceId": "dien_trach",
+      "section": "7.36",
+      "title": "Nhật, Hổ, Long Trì",
+      "pdfPage1Based": 155,
+      "line": 25,
+      "rawHeading": "7.36. Nhật, Hổ, Long Trì ",
+      "lfHeadingSha256": "b5b582ac5090ef0d7c3baf729b53c6dc8404e762f9fc97501280b93a48ef2828",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 155,
+          "startLine": 25,
+          "endLine": 26,
+          "lfSpanSha256": "6b9e26cb374a1eeb3462d042f131d502226e4d68e1c03802fa70ff7f362210cd"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:155:27:7.37",
+      "palaceId": "dien_trach",
+      "section": "7.37",
+      "title": "Nhật mờ ám, Thanh Long, Long Trì",
+      "pdfPage1Based": 155,
+      "line": 27,
+      "rawHeading": "7.37. Nhật mờ ám, Thanh Long, Long Trì ",
+      "lfHeadingSha256": "7a6fd37eab876c3ae701573ff4d5aa6ac08ffbd1f2d798a58cabef6d7abb2639",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri",
+        "thanh_long"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 155,
+          "startLine": 27,
+          "endLine": 28,
+          "lfSpanSha256": "f196ca9d6a68ea508d1f61b0d3658c9dd3c2d85535da08a07009aff1b8ae749e"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:156:33:7.56",
+      "palaceId": "dien_trach",
+      "section": "7.56",
+      "title": "Thanh Long, Long Trì",
+      "pdfPage1Based": 156,
+      "line": 33,
+      "rawHeading": "7.56. Thanh Long, Long Trì ",
+      "lfHeadingSha256": "f52d9fa3e0c3625fd19bb43c108586ef71d662999fbdfd5b32d9cf9b42448000",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "long_tri",
+        "thanh_long"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 156,
+          "startLine": 33,
+          "endLine": 34,
+          "lfSpanSha256": "1c750e229aa1fb31d7508b61ea170d0a03c2be2bb8d861133e6964056fc29e7b"
+        },
+        {
+          "pdfPage1Based": 157,
+          "startLine": 1,
+          "endLine": 3,
+          "lfSpanSha256": "997907e9f7489e2a89918f660d5ce9f82f34100318b75c25828780556e67d2fa"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:172:35:9.2.10",
+      "palaceId": "no_boc",
+      "section": "9.2.10",
+      "title": "Đào Hoa",
+      "pdfPage1Based": 172,
+      "line": 35,
+      "rawHeading": "9.2.10. Đào Hoa ",
+      "lfHeadingSha256": "f567da35de49a05e4edaa29c57ef01bf563317dc72a071793f17140b4a8864ca",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 172,
+          "startLine": 35,
+          "endLine": 37,
+          "lfSpanSha256": "58942a617f44340b02ec1456af775a9854654ec2d6c36e71917115e16dd548d4"
+        },
+        {
+          "pdfPage1Based": 173,
+          "startLine": 1,
+          "endLine": 2,
+          "lfSpanSha256": "f50856e7baa7a6cc1dfc646571f04e9f737640dc24d220a2a09fb07f2439b889"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:172:3:9.2"
+      ]
+    },
+    {
+      "id": "T1:180:3:10.35",
+      "palaceId": "thien_di",
+      "section": "10.35",
+      "title": "Lưu Hà, Kiếp Sát",
+      "pdfPage1Based": 180,
+      "line": 3,
+      "rawHeading": "10.35. Lưu Hà, Kiếp Sát ",
+      "lfHeadingSha256": "e69d32506f5c61e3bc3651b8a14a65fd51a247ea0bdeba95952aca17d716502d",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "kiep_sat",
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 180,
+          "startLine": 3,
+          "endLine": 4,
+          "lfSpanSha256": "630dcb2502b2ddfd3ef814357e55905e9174c7f1dd889750ef2b2a0511f41ca8"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:181:30:11.1.3",
+      "palaceId": "tat_ach",
+      "section": "11.1.3",
+      "title": "Thiên Giải, Địa Giải, Giải Thần",
+      "pdfPage1Based": 181,
+      "line": 30,
+      "rawHeading": "11.1.3. Thiên Giải, Địa Giải, Giải Thần ",
+      "lfHeadingSha256": "5b26dbcdd3f2561eaaf270e043e40c1660b4aa22fae78a611735df67b8e9934f",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "dia_giai",
+        "giai_than",
+        "thien_giai"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 181,
+          "startLine": 30,
+          "endLine": 31,
+          "lfSpanSha256": "1ee4f41602719fc7cff091cf3521ec860e3ac39dcec4781b831ed922b8fe99b9"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:181:23:11.1"
+      ]
+    },
+    {
+      "id": "T1:186:32:11.2.20",
+      "palaceId": "tat_ach",
+      "section": "11.2.20",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 186,
+      "line": 32,
+      "rawHeading": "11.2.20. Thái Tuế ",
+      "lfHeadingSha256": "511fbb6f3255b00061d69392b5ec183de2b6f6d4d0678af831adbb1bfad4502a",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 186,
+          "startLine": 32,
+          "endLine": 34,
+          "lfSpanSha256": "a107cf2db3377502155a84cd9623c162ae4eedd6c2ecfb3690c6944a05a20d20"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:187:26:11.2.27",
+      "palaceId": "tat_ach",
+      "section": "11.2.27",
+      "title": "Long Trì",
+      "pdfPage1Based": 187,
+      "line": 26,
+      "rawHeading": "11.2.27. Long Trì ",
+      "lfHeadingSha256": "25b55bc0f5217428cf9de21257077c5852d41b7fa4a207355ec399e3eaa3bf0e",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "long_tri"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 187,
+          "startLine": 26,
+          "endLine": 30,
+          "lfSpanSha256": "adec0627e22026d9d1242e7e644fbd6129e4f97f687543cac9de8ef19b907a21"
+        }
+      ],
+      "ancestorHeadings": [
+        "T1:182:13:11.2"
+      ]
+    },
+    {
+      "id": "T1:188:24:11.3.36",
+      "palaceId": "tat_ach",
+      "section": "11.3.36",
+      "title": "Lưu Hà",
+      "pdfPage1Based": 188,
+      "line": 24,
+      "rawHeading": "11.3.36. Lưu Hà ",
+      "lfHeadingSha256": "6741f8a62756ebe1d74ea34152d4e5b7fe6694d4e3660a29eedf672c867835d6",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 188,
+          "startLine": 24,
+          "endLine": 28,
+          "lfSpanSha256": "09d6e16e0e58ed75de6d3107ae04c641df17d0ef58ca750248e3e5c77d004837"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:197:14:12.54",
+      "palaceId": "tai_bach",
+      "section": "12.54",
+      "title": "Lưu Hà, Kiếp Sát, Hình",
+      "pdfPage1Based": 197,
+      "line": 14,
+      "rawHeading": "12.54. Lưu Hà, Kiếp Sát, Hình ",
+      "lfHeadingSha256": "c197f2ccce95c423b41334170b829bc3394cdae48c6323e562431633be1cc76a",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "kiep_sat",
+        "luu_ha"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 197,
+          "startLine": 14,
+          "endLine": 15,
+          "lfSpanSha256": "ba3ede4bafecf17f4b721fd748b9c960e87e30213b0d7710568d63b88783839c"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:197:16:12.55",
+      "palaceId": "tai_bach",
+      "section": "12.55",
+      "title": "Thiên Không, Kiếp đồng cung",
+      "pdfPage1Based": 197,
+      "line": 16,
+      "rawHeading": "12.55. Thiên Không, Kiếp đồng cung ",
+      "lfHeadingSha256": "ada1df868e31820dcf1b580dfeb678eba193c55c9bb139d1cd157d663d7408af",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "thien_khong"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 197,
+          "startLine": 16,
+          "endLine": 17,
+          "lfSpanSha256": "70730e135334a473de51884a34cf43822d1c368ba7d07a292fa1bbdcd84345e0"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:205:15:13.3.43",
+      "palaceId": "tu_tuc",
+      "section": "13.3.43",
+      "title": "Đào Hoa",
+      "pdfPage1Based": 205,
+      "line": 15,
+      "rawHeading": "13.3.43. Đào Hoa ",
+      "lfHeadingSha256": "5b1bf34fb8e69a2c0e59ec58730cd34c6907d77837e8d9fc05b501efac871842",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 205,
+          "startLine": 15,
+          "endLine": 16,
+          "lfSpanSha256": "4db9f54a1fc4f249393bba9862f8591f39d3a7e5369262a2acc3e9ae395bd55d"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:214:28:14.25",
+      "palaceId": "phu_the",
+      "section": "14.25",
+      "title": "Thái Tuế",
+      "pdfPage1Based": 214,
+      "line": 28,
+      "rawHeading": "14.25. Thái Tuế ",
+      "lfHeadingSha256": "48a0154ae605514a322529af1b9e2d650c39020e20b1b48b8a8a44bfa50fd807",
+      "kind": "INDIVIDUAL",
+      "exactSupportingIds": [
+        "thai_tue"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 214,
+          "startLine": 28,
+          "endLine": 29,
+          "lfSpanSha256": "ff659e2ba6c1cdc05e91488b481469d4be8a22cb86b7cbeeb88f7b299f9e6ac7"
+        }
+      ],
+      "ancestorHeadings": []
+    },
+    {
+      "id": "T1:216:18:14.49",
+      "palaceId": "phu_the",
+      "section": "14.49",
+      "title": "Đào Hoa, Thai đồng cung hay xung chiếu",
+      "pdfPage1Based": 216,
+      "line": 18,
+      "rawHeading": "14.49. Đào Hoa, Thai đồng cung hay xung chiếu ",
+      "lfHeadingSha256": "32e48067ecd7f0800ea0b1cbe2662b928260157ba24b4f5b0929da4c7e95c5a3",
+      "kind": "GROUP",
+      "exactSupportingIds": [
+        "dao_hoa"
+      ],
+      "chapterScope": "FUNCTIONAL_PALACE_CHAPTER",
+      "sectionSpans": [
+        {
+          "pdfPage1Based": 216,
+          "startLine": 18,
+          "endLine": 19,
+          "lfSpanSha256": "f3ab75e14a2327713b9d5e9a02443485c3a222e5eeb738c01c26c69a9b22a1a3"
+        }
+      ],
+      "ancestorHeadings": []
+    }
+  ],
+  "inputPins": {
+    "docs/engineering/supporting-campaign/inventory.generated.json": "8ea6bd4c1a8c50f735c60692c770ee33d0dbc27ad0fe2cbaca536c58f42c2137",
+    "docs/engineering/supporting-campaign/palace-source-index/census.generated.json": "61bcf5c6bac4a175bc69e09f0c8ae6ea98b34b91d2c4938162dc8ee943a6206f"
+  }
+}
