@@ -1,6 +1,6 @@
 // AUTHORITY_V2: a separately versioned, forward-only domain-authority lane (owner decision OD-AUTH-HIST-1, option B;
-// docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: nothing imports this module at
-// runtime (v3Runtime.js still loads v1 only), no v2 record or pin exists, and this file adopts nothing.
+// docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: v3Runtime.js loads this lane only when
+// V3_DOMAIN_AUTHORITY_V2_BASE is set by a reviewed change (it is null), and this file adopts nothing.
 //
 // Rules: a hash-pinned genesis must be present at head and on the accepted base; v2 records live at their own immutable paths and
 // are pinned only in adoptionPins.v2.json; record semantics reuse the v1 validators (adoptionRecordProblems /
@@ -10,7 +10,7 @@
 import { sha256Hex } from '../../stars/starContent.js';
 import { lf } from '../../stars/aiReleasePolicy.js';
 import { parseStrictJson } from '../../stars/starReleaseGates.js';
-import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, closeDecisions, decisionKey, specOf } from './contracts.js';
+import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, DK, closeDecisions, decisionKey, specOf } from './contracts.js';
 import { ADOPTION_PINS_PATH, adoptionRecordProblems, parseAdoptionPins, trustedBaseProblems, inspectAuthority, activeDecisions, authorityMode } from './authority.js';
 import { isMintedTrustedBaseV2 } from './trustedBaseV2Registry.js';
 import { DELEGATED_KIND, DELEGATED_SCHEMA, delegatedRecordProblems } from './delegatedDecision.js';
@@ -65,15 +65,20 @@ export function parseV2Genesis(text) {
 }
 
 const registry = new WeakMap();
-function mint(decisions, report) {
+function mint(decisions, report, d1ProfileApproval = null) {
     const capability = Object.freeze({ kind: 'b3-domain-contract-authority-v2' });
-    registry.set(capability, Object.freeze({ mode: AUTHORITY_V2_MODE, decisions: Object.freeze([...closeDecisions(decisions)].sort()), report: deepFreeze(report) }));
+    registry.set(capability, Object.freeze({ mode: AUTHORITY_V2_MODE, decisions: Object.freeze([...closeDecisions(decisions)].sort()), report: deepFreeze(report), d1ProfileApproval }));
     return capability;
 }
 /** Same semantics as authority.js inspectAuthority / activeDecisions / authorityMode, for v2 capabilities only. v1 helpers return null for v2. */
 export const inspectAuthorityV2 = (capability) => (isObj(capability) ? registry.get(capability)?.report ?? null : null);
 export const activeDecisionsV2 = (capability) => new Set(isObj(capability) ? registry.get(capability)?.decisions ?? [] : []);
 export const authorityModeV2 = (capability) => (isObj(capability) ? registry.get(capability)?.mode ?? null : null);
+/**
+ * The D-1 profile approval ({recordId, reviewers}) of the ACTIVE v2 delegated D-1 record, validated by delegatedRecordProblems exactly as
+ * in v1; null when D-1 is not active in v2, for a forged object, or when more than one source carried one. Data only: it mints nothing.
+ */
+export const profileApprovalV2 = (capability) => (isObj(capability) ? registry.get(capability)?.d1ProfileApproval ?? null : null);
 
 const OPERANDS = ['readText', 'now', 'trustedBase', 'v1Capability'];
 
@@ -113,6 +118,7 @@ export function resolveDomainContractAuthorityV2(options) {
 
     const contracts = {};
     const active = [];
+    let d1ProfileApproval = null;
     for (const c of CONTRACTS) {
         const ownerPath = v2AdoptionPathFor(c.id), delegatedPath = v2DelegatedPathFor(c.id);
         const ownerText = read(ownerPath), delegatedText = read(delegatedPath);
@@ -136,11 +142,16 @@ export function resolveDomainContractAuthorityV2(options) {
         if (v1Active.some((k) => k.startsWith(`${c.id}#`))) add(P.V2_AMBIGUOUS_WITH_V1, c.id);
         const adopted = problems.length === 0 && own.decisions.length > 0;
         contracts[c.id] = { lane: AUTHORITY_V2_LANE, adopted, ...(isDelegated ? { authorityKind: DELEGATED_KIND } : {}), decisions: adopted ? own.decisions : [], problems };
-        if (adopted) for (const d of own.decisions) active.push(decisionKey(c.id, d));
+        if (adopted) {
+            for (const d of own.decisions) active.push(decisionKey(c.id, d));
+            // Same rule as v1 resolveDomainContractAuthority: a second approval source closes it.
+            if (own.d1ProfileApproval) d1ProfileApproval = d1ProfileApproval ? false : own.d1ProfileApproval;
+        }
     }
     const effective = [...closeDecisions(active)].sort();
     const report = { mode: AUTHORITY_V2_MODE, lane: AUTHORITY_V2_LANE, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
         decisionSpecSha256: DECISION_SPEC.sha256, genesisSha256: V2_GENESIS_SHA256, trustedBaseRevision: v2Base ? trustedBase.revision : null, problems: global, contracts, decisions: effective };
     report.delegatedDecisions = effective.filter((k) => contracts[k.slice(0, k.indexOf('#'))]?.authorityKind === DELEGATED_KIND);
-    return { capability: mint(effective, report), report: deepFreeze(structuredClone(report)) };
+    const approval = d1ProfileApproval && typeof d1ProfileApproval === 'object' && effective.includes(DK.D1) ? d1ProfileApproval : null;
+    return { capability: mint(effective, report, approval), report: deepFreeze(structuredClone(report)) };
 }

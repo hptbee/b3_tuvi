@@ -316,7 +316,25 @@ test('static guard: only the v2 adapter claims the trusted-base minter', () => {
     assert.ok(readFileSync(join(repo, 'scripts/trust/authority-v2-adapter.mjs'), 'utf8').includes('__claimTrustedBaseV2Minter()'));
 });
 
-test('v2 is not wired: v3Runtime does not import it and the v1 public wrapper is unchanged', () => {
+// Same defence for the combined (v1+v2) minter: whoever claims it first can mint a combined owner capability, so only
+// authorityCombined.js may reference the claim (authority.js defines it; this test and the wiring test exercise it).
+test('static guard: only authorityCombined.js claims the combined-authority minter', () => {
+    const repo = fileURLToPath(new URL('../../', import.meta.url));
+    const allowed = new Set(['backend/src/knowledge/semantics/domainContracts/authority.js',
+        'backend/src/knowledge/semantics/domainContracts/authorityCombined.js',
+        'backend/test/domainAuthorityV2.test.mjs', 'backend/test/domainAuthorityV2Wiring.test.mjs']);
+    const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.js', '*.mjs', '*.cjs', '*.jsx'],
+        { cwd: repo, encoding: 'utf8' }).split('\0').filter(Boolean);
+    assert.ok(files.length > 500, 'scanned the whole repository');
+    const offenders = files.filter(f => !allowed.has(f) && !f.includes('node_modules/')
+        && readFileSync(join(repo, f), 'utf8').includes('__claimCombinedAuthorityMinter'));
+    assert.deepEqual(offenders, []);
+    assert.ok(readFileSync(join(repo, 'backend/src/knowledge/semantics/domainContracts/authorityCombined.js'), 'utf8').includes('__claimCombinedAuthorityMinter()'));
+});
+
+test('v2 is wired switched off: v3Runtime pins V3_DOMAIN_AUTHORITY_V2_BASE to null and loads v2 only through the reviewed loader/combiner', () => {
     const runtime = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
-    assert.equal(/authorityV2|loadAuthorityV2|authority-v2-adapter/.test(runtime), false);
+    assert.match(runtime, /^export const V3_DOMAIN_AUTHORITY_V2_BASE=null;$/m);
+    assert.deepEqual(runtime.match(/authorityV2[A-Za-z.]*|loadAuthorityV2[A-Za-z.]*|authority-v2-adapter[A-Za-z.]*/g).filter((x) => x.endsWith('.js') || x.endsWith('.mjs')).sort(),
+        ['authority-v2-adapter.mjs', 'loadAuthorityV2.js']);
 });
