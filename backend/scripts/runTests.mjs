@@ -10,6 +10,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const unitTests = [
     'test/fiveMajorQuanTaiControls.test.mjs',
     '../docs/engineering/major-remaining/five-cell-phu-no/verify.test.mjs',
+    '../docs/engineering/release-preparation/phu-the-d2-source-successor/vx-khong-kiep-reachability.test.mjs',
     'test/runTestsScheduling.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
