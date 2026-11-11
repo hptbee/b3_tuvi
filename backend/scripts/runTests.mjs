@@ -13,6 +13,7 @@ export const unitTests = [
     '../docs/engineering/release-preparation/phu-the-d2-source-successor/vx-khong-kiep-reachability.test.mjs',
     'test/runTestsScheduling.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
+    'test/domainAuthorityV2.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/taiBachRegistration.test.mjs',
     'test/v3SectionScopeNotices.test.mjs',

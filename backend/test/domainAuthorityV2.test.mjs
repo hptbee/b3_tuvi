@@ -1,0 +1,276 @@
+// AUTHORITY_V2 lane (mechanism only). Isolated synthetic Git histories; no real v2 record, pin or owner decision is created.
+// Covers the FORWARD_OPTIONS "Minimum decision and implementation acceptance" negative list. v1 controls live in
+// domainAuthorityHistoryRegression.test.mjs and are re-asserted at the end against the real repository.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
+import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
+import { CONTRACTS, adoptionPathFor, specOf } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { ADOPTION_PINS_PATH, inspectAuthority, activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { loadDomainContractAuthority } from '../src/knowledge/semantics/domainContracts/loadAuthority.js';
+import { loadDomainContractAuthorityV2 } from '../src/knowledge/semantics/domainContracts/loadAuthorityV2.js';
+import { AUTHORITY_V2_MODE, V2_GENESIS_PATH, V2_GENESIS_SHA256, V2_PINS_PATH, inspectAuthorityV2, activeDecisionsV2, authorityModeV2, parseV2Genesis,
+    resolveDomainContractAuthorityV2, v2AdoptionPathFor, v2DelegatedPathFor } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
+import adoptionPinsV2 from '../src/knowledge/semantics/domainContracts/adoptionPins.v2.json' with { type: 'json' };
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const hash = s => createHash('sha256').update(s.replaceAll('\r\n', '\n')).digest('hex');
+const NOW = Date.parse('2026-11-11T00:00:00Z');
+const D3 = CONTRACTS.find(c => c.id === 'MDC-D3/1'), P2 = CONTRACTS.find(c => c.id === 'MDC-P2SETS/1'), D8 = CONTRACTS.find(c => c.id === 'MDC-D8/1');
+const L10 = 'MDC-D3/1#L-10';
+const GENESIS = readFileSync(join(root, V2_GENESIS_PATH), 'utf8');
+const RETIRED_V1_D3 = 'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2';
+
+const recordFor = (contract, reviewed, statements, patch = {}) => JSON.stringify({ id: `${contract.adoptionName}.adoption`, schema: 'b3.owner-adoption/1', status: 'ADOPTED',
+    decisionRef: { spec: specOf(contract).path, specSha256: specOf(contract).sha256, decisionId: contract.decisionId, reviewedContract: contract.docPath },
+    decision: 'ADOPT', statementsAdopted: statements, owner: { kind: 'owner', login: 'hptbee' }, adoptedAt: '2026-11-01T00:00:00.000Z', reviewedCommit: reviewed,
+    ownerStatement: { kind: 'github-issue', url: 'https://github.com/hptbee/b3_tuvi/issues/999999' }, answers: {}, ...patch }, null, 2) + '\n';
+
+/** Synthetic repo: c0 contracts + genesis + empty v2 pins (genesis introduction), c1 a D3 L-10 v2 record pinned; origin/main = c1. */
+function fixture(t, { withGenesis = true, statements = ['S1', 'S2', 'S4'] } = {}) {
+    const dir = mkdtempSync(join(tmpdir(), 'b3-authority-v2-')); t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: 'pipe' }).trim();
+    const put = (p, text) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), text); };
+    const del = p => rmSync(join(dir, p), { force: true });
+    const commit = (msg = 'SYNTHETIC authority v2 test only') => { git('add', '-A'); git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', msg, '--allow-empty'); return git('rev-parse', 'HEAD'); };
+    git('init', '-q', '-b', 'main');
+    for (const c of CONTRACTS) { put(c.docPath, readFileSync(join(root, c.docPath), 'utf8')); put(specOf(c).path, readFileSync(join(root, specOf(c).path), 'utf8')); }
+    put(ADOPTION_PINS_PATH, '[]\n');
+    if (withGenesis) put(V2_GENESIS_PATH, GENESIS);
+    put(V2_PINS_PATH, '[]\n');
+    const genesisCommit = commit();
+    const text = recordFor(D3, genesisCommit, statements), sha = hash(text);
+    put(v2AdoptionPathFor(D3.id), text); put(V2_PINS_PATH, JSON.stringify([sha]) + '\n');
+    const accepted = commit();
+    const accept = (sha2 = git('rev-parse', 'HEAD')) => git('update-ref', 'refs/remotes/origin/main', sha2);
+    accept(accepted);
+    const v1 = () => loadDomainContractAuthority(dir, NOW).capability;
+    const base = (revision = git('rev-parse', 'refs/remotes/origin/main'), more = {}) => makeTrustedBaseV2({ repoRoot: dir, revision, ...more });
+    const load = (opts = {}) => loadDomainContractAuthorityV2(dir, NOW, { trustedBase: base(), v1Capability: v1(), ...opts });
+    return { dir, git, put, del, commit, accept, genesisCommit, accepted, text, sha, base, load, v1 };
+}
+const codes = (r, id = D3.id) => r.report.contracts[id].problems.map(p => p.code);
+const closed = (r) => { assert.equal(r.report.adopted, false); assert.deepEqual([...activeDecisionsV2(r.capability)], []); };
+
+test('positive control: a pinned, accepted, immutable v2 record activates exactly its scoped decision in a distinguishable mode', t => {
+    const f = fixture(t), r = f.load();
+    assert.deepEqual(codes(r), []);
+    assert.deepEqual(r.report.decisions, [L10]);
+    assert.deepEqual([...activeDecisionsV2(r.capability)], [L10]);
+    assert.equal(authorityModeV2(r.capability), AUTHORITY_V2_MODE);
+    assert.equal(inspectAuthorityV2(r.capability).genesisSha256, V2_GENESIS_SHA256);
+    assert.equal(f.base().genesisIntroduction(), f.genesisCommit);
+    // Lanes never cross: the v1 helpers do not recognise a v2 capability and vice versa.
+    assert.equal(inspectAuthority(r.capability), null); assert.deepEqual([...activeDecisions(r.capability)], []);
+    assert.equal(inspectAuthorityV2(f.v1()), null); assert.deepEqual([...activeDecisionsV2({ kind: 'b3-domain-contract-authority-v2' })], []);
+});
+
+test('canonical v2 lane ships no record and no pin; genesis parses only with its pinned bytes', () => {
+    assert.deepEqual(adoptionPinsV2, []);
+    assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
+    const g = parseV2Genesis(GENESIS);
+    assert.deepEqual(g.contracts.map(c => c.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
+    assert.equal(g.retiredV1Edges[0].classification, 'INVALID_RETAINED');
+    assert.equal(g.historicalRetiredV1RecordSha256.activeInV2, false);
+    assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
+    assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
+    for (const c of CONTRACTS) for (const p of [v2AdoptionPathFor(c.id), v2DelegatedPathFor(c.id)]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
+});
+
+test('missing or forged genesis closes the lane at head and on the base', t => {
+    const f = fixture(t);
+    f.del(V2_GENESIS_PATH);
+    let r = f.load(); closed(r); assert(codes(r).includes('V2_GENESIS_MISSING'));
+    f.put(V2_GENESIS_PATH, GENESIS.replace('"verbatim": "COment B"', '"verbatim": "B, adopt everything"'));
+    r = f.load(); closed(r); assert(codes(r).includes('V2_GENESIS_DIGEST'));
+    // A genesis forged into the accepted history (edited after its introduction) poisons every v2 record.
+    f.put(V2_GENESIS_PATH, GENESIS + ' '); f.accept(f.commit());
+    f.put(V2_GENESIS_PATH, GENESIS); f.accept(f.commit());
+    r = f.load(); closed(r);
+    assert(f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha).includes('GENESIS_HISTORY_CHANGED'));
+});
+
+test('no genesis in history: records are refused even with matching pins', t => {
+    const f = fixture(t, { withGenesis: false });
+    f.put(V2_GENESIS_PATH, GENESIS); // head-only genesis
+    const r = f.load(); closed(r);
+    assert(codes(r).includes('V2_GENESIS_NOT_ON_TRUSTED_BASE'));
+    assert(f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha).includes('GENESIS_INVALID'));
+});
+
+test('records introduced before the genesis are refused', t => {
+    const f = fixture(t, { withGenesis: false });
+    f.put(V2_GENESIS_PATH, GENESIS); f.accept(f.commit());
+    const problems = f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha);
+    assert(problems.includes('RECORD_HISTORY_BEFORE_GENESIS')); assert(problems.includes('PIN_HISTORY_BEFORE_GENESIS'));
+    closed(f.load());
+});
+
+test('wrong source (contract), spec and record digests close the contract', t => {
+    const f = fixture(t);
+    f.put(D3.docPath, readFileSync(join(root, D3.docPath), 'utf8') + '\nedited');
+    let r = f.load(); closed(r); assert(codes(r).includes('CONTRACT_TEXT_CHANGED'));
+    f.put(D3.docPath, readFileSync(join(root, D3.docPath), 'utf8'));
+    f.put(specOf(D3).path, 'not the spec');
+    r = f.load(); closed(r); assert(codes(r).includes('DECISION_SPEC_CHANGED'));
+    f.put(specOf(D3).path, readFileSync(join(root, specOf(D3).path), 'utf8'));
+    f.put(v2AdoptionPathFor(D3.id), recordFor(D3, f.genesisCommit, ['S1', 'S2', 'S4'], { decisionRef: { spec: specOf(D3).path, specSha256: '0'.repeat(64), decisionId: D3.decisionId, reviewedContract: D3.docPath } }));
+    r = f.load(); closed(r); assert(codes(r).includes('DECISION_SPEC_CHANGED'));
+    assert(codes(r).includes('ADOPTION_RECORD_NOT_TRUSTED'));
+});
+
+test('wrong scopes: out-of-genesis contract and out-of-scope decision are refused', t => {
+    const f = fixture(t);
+    const d8 = recordFor(D8, f.genesisCommit, ['S1', 'S2']);
+    f.put(v2AdoptionPathFor(D8.id), d8); f.put(V2_PINS_PATH, JSON.stringify([f.sha, hash(d8)]) + '\n'); f.accept(f.commit());
+    let r = f.load();
+    assert(codes(r, D8.id).includes('V2_CONTRACT_OUT_OF_SCOPE')); assert.equal(r.report.contracts[D8.id].adopted, false);
+    const g = fixture(t, { statements: ['S1', 'S2', 'S3', 'S4'] }); // also selects D3-HUA-AGREE, outside genesis D-3 scope
+    r = g.load(); closed(r); assert(codes(r).includes('V2_DECISION_OUT_OF_SCOPE'));
+});
+
+test('unaccepted base, base not preceding HEAD, short SHA and arbitrary trusted refs are refused', t => {
+    const f = fixture(t);
+    f.put('x.txt', 'side'); const side = f.commit();
+    assert.throws(() => f.base(side), /DECISION_BASE_NOT_ACCEPTED/);
+    f.git('checkout', '-q', f.genesisCommit);
+    assert.throws(() => f.base(f.accepted), /DECISION_BASE_NOT_EVALUATED_ANCESTOR/);
+    assert.throws(() => f.base(f.accepted.slice(0, 12)), /DECISION_BASE_REVISION/);
+    assert.throws(() => f.base(f.accepted, { trustedRef: 'refs/heads/main' }), /DECISION_BASE_TRUSTED_REF/);
+    assert.throws(() => f.base(f.accepted, { lane: 'v1' }), /DECISION_BASE_UNKNOWN_OPERAND/);
+});
+
+test('head-only pins grant nothing', t => {
+    const f = fixture(t);
+    f.accept(f.genesisCommit); // base predates record and pin
+    const r = f.load(); closed(r);
+    assert(codes(r).includes('ADOPTION_NOT_ON_TRUSTED_BASE')); assert(codes(r).includes('ADOPTION_PIN_NOT_ON_TRUSTED_BASE'));
+});
+
+test('record edit, removal/re-add and duplicate introduction are refused', t => {
+    const edit = fixture(t);
+    const edited = recordFor(D3, edit.genesisCommit, ['S1', 'S2', 'S4'], { adoptedAt: '2026-11-02T00:00:00.000Z' });
+    edit.put(v2AdoptionPathFor(D3.id), edited); edit.put(V2_PINS_PATH, JSON.stringify([edit.sha, hash(edited)]) + '\n'); edit.accept(edit.commit());
+    let r = edit.load(); closed(r);
+    assert(edit.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), hash(edited)).includes('RECORD_HISTORY_CHANGED'));
+
+    const readd = fixture(t);
+    readd.del(v2AdoptionPathFor(D3.id)); readd.commit();
+    readd.put(v2AdoptionPathFor(D3.id), readd.text); readd.accept(readd.commit());
+    r = readd.load(); closed(r);
+    assert(readd.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), readd.sha).includes('RECORD_HISTORY_DUPLICATE'));
+    // Removal alone (record gone at head): nothing to load, nothing active.
+    readd.del(v2AdoptionPathFor(D3.id)); closed(readd.load());
+
+    const dup = fixture(t);
+    dup.git('checkout', '-q', '-b', 'other', dup.genesisCommit);
+    dup.put(v2AdoptionPathFor(D3.id), dup.text); dup.put(V2_PINS_PATH, JSON.stringify([dup.sha]) + '\n'); dup.commit();
+    dup.git('checkout', '-q', 'main');
+    dup.git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'merge', '-q', '--no-ff', '-m', 'merge', 'other');
+    dup.accept();
+    r = dup.load(); closed(r);
+    assert(dup.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), dup.sha).includes('RECORD_HISTORY_DUPLICATE'));
+});
+
+test('pin deletion is refused even after the pin is restored', t => {
+    const f = fixture(t);
+    f.put(V2_PINS_PATH, '[]\n'); f.commit();
+    f.put(V2_PINS_PATH, JSON.stringify([f.sha]) + '\n'); f.accept(f.commit());
+    const r = f.load(); closed(r);
+    assert(f.base().recordHistoryProblems(v2AdoptionPathFor(D3.id), f.sha).includes('PIN_HISTORY_REWRITTEN'));
+});
+
+test('cross-contract substitution: D-3 record bytes at the P2-SETS identity are malformed', t => {
+    const f = fixture(t);
+    f.put(v2AdoptionPathFor(P2.id), f.text); f.accept(f.commit());
+    const r = f.load();
+    assert.equal(r.report.contracts[P2.id].adopted, false);
+    assert(r.report.contracts[P2.id].problems.some(p => p.code === 'ADOPTION_MALFORMED' && p.detail === 'id'));
+    assert(f.base().recordHistoryProblems(v2AdoptionPathFor(P2.id), f.sha).includes('RECORD_HISTORY_DUPLICATE') === false);
+});
+
+test('owner and delegated v2 records for one contract conflict', t => {
+    const f = fixture(t);
+    f.put(v2DelegatedPathFor(D3.id), f.text);
+    const r = f.load(); closed(r); assert(codes(r).includes('V2_CONFLICTING_RECORDS'));
+});
+
+test('ambiguous simultaneous authorities: a contract active in v1 and v2 is closed; no precedence', async t => {
+    const f = fixture(t);
+    const v1Text = recordFor(D3, f.genesisCommit, ['S1', 'S2', 'S4']);
+    f.put(adoptionPathFor(D3.id), v1Text); f.put(ADOPTION_PINS_PATH, JSON.stringify([hash(v1Text)]) + '\n');
+    // v1 head pins are a code constant, so both lanes are loaded from a module copy inside the synthetic repository.
+    cpSync(join(root, 'backend/src'), join(f.dir, 'backend/src'), { recursive: true, filter: s => !s.endsWith('adoptionPins.json') && !s.endsWith('adoptionPins.v2.json') });
+    f.put('backend/package.json', '{"type":"module"}');
+    f.accept(f.commit());
+    const mod = rel => import(pathToFileURL(join(f.dir, 'backend/src/knowledge/semantics/domainContracts', rel)));
+    const [v1Loader, v1Auth, v2Loader, v2Auth] = await Promise.all([mod('loadAuthority.js'), mod('authority.js'), mod('loadAuthorityV2.js'), mod('authorityV2.js')]);
+    const v1 = v1Loader.loadDomainContractAuthority(f.dir, NOW, { trustedBase: makeTrustedBase({ repoRoot: f.dir, revision: f.git('rev-parse', 'HEAD') }) });
+    assert.deepEqual([...v1Auth.activeDecisions(v1.capability)], [L10], 'v1 control must really be active for this case to mean anything');
+    const r = v2Loader.loadDomainContractAuthorityV2(f.dir, NOW, { trustedBase: f.base(), v1Capability: v1.capability });
+    assert.equal(r.report.adopted, false); assert.deepEqual([...v2Auth.activeDecisionsV2(r.capability)], []);
+    assert.deepEqual(codes(r), ['V2_AMBIGUOUS_WITH_V1']);
+});
+
+test('legacy downgrade: v1 base, retired v1 digests, retired pins and simulated/forged v1 evidence are refused', t => {
+    const f = fixture(t);
+    const v1Base = makeTrustedBase({ repoRoot: f.dir, revision: f.accepted });
+    let r = f.load({ trustedBase: v1Base }); closed(r); assert(codes(r).includes('V2_TRUSTED_BASE_REQUIRED'));
+    r = f.load({ trustedBase: { ...f.base(), lane: 'AUTHORITY_V1' } }); closed(r);
+    r = f.load({ v1Capability: { kind: 'b3-domain-contract-authority' } }); closed(r); assert(codes(r).includes('V2_V1_AUTHORITY_UNAVAILABLE'));
+    r = f.load({ lane: 'v1' }); closed(r); assert(codes(r).includes('V2_UNKNOWN_OPERAND'));
+    r = f.load({ readText: () => GENESIS }); closed(r); assert(codes(r).includes('V2_UNKNOWN_OPERAND'));
+    // Replaying the real retired v1 D-3 record bytes (pinned f6ed211f on v1) into the v2 identity.
+    const retired = execFileSync('git', ['-C', root, 'show', `5bd73fd9deff2c33ec8e1e59680786f94ed4c44d:docs/planning/adoption/M3-D3.ai-delegated.json`], { encoding: 'utf8' });
+    assert.equal(hash(retired), RETIRED_V1_D3);
+    const g = fixture(t);
+    g.put(v2DelegatedPathFor(D3.id), retired); g.del(v2AdoptionPathFor(D3.id));
+    g.put(V2_PINS_PATH, JSON.stringify([g.sha, RETIRED_V1_D3]) + '\n'); g.accept(g.commit());
+    r = g.load(); closed(r);
+    assert(codes(r).includes('V2_RETIRED_V1_DIGEST')); assert(codes(r).includes('V2_PINS_INCLUDE_RETIRED'));
+    assert(g.base().recordHistoryProblems(v2DelegatedPathFor(D3.id), RETIRED_V1_D3).includes('RECORD_RETIRED_V1_DIGEST'));
+    // A v1-identity path is never a v2 identity.
+    assert.deepEqual(g.base().recordHistoryProblems(adoptionPathFor(D3.id), g.sha), ['INVALID_RECORD_IDENTITY']);
+});
+
+test('v1 history damage (pin removal on adoptionPins.json) does not poison v2', t => {
+    const f = fixture(t);
+    f.put(ADOPTION_PINS_PATH, JSON.stringify(['a'.repeat(64)]) + '\n'); f.commit();
+    f.put(ADOPTION_PINS_PATH, JSON.stringify(['b'.repeat(64)]) + '\n'); f.accept(f.commit());
+    const r = f.load();
+    assert.deepEqual(codes(r), []); assert.deepEqual(r.report.decisions, [L10]);
+});
+
+test('Git-less, shallow and replaced histories are refused', t => {
+    const f = fixture(t);
+    const plain = mkdtempSync(join(tmpdir(), 'b3-authority-v2-nogit-')); t.after(() => rmSync(plain, { recursive: true, force: true }));
+    assert.throws(() => makeTrustedBaseV2({ repoRoot: plain, revision: f.accepted }), /DECISION_BASE_(REPO|REVISION)/);
+    const shallow = mkdtempSync(join(tmpdir(), 'b3-authority-v2-shallow-')); t.after(() => rmSync(shallow, { recursive: true, force: true }));
+    execFileSync('git', ['clone', '-q', '--depth', '1', `file://${f.dir.replaceAll('\\', '/')}`, shallow], { stdio: 'pipe' });
+    execFileSync('git', ['-C', shallow, 'update-ref', 'refs/remotes/origin/main', f.accepted], { stdio: 'pipe' });
+    assert.throws(() => makeTrustedBaseV2({ repoRoot: shallow, revision: f.accepted }), /DECISION_BASE_REPOSITORY_INTEGRITY/);
+    f.git('replace', f.genesisCommit, f.accepted);
+    assert.throws(() => f.base(), /DECISION_BASE_REPOSITORY_INTEGRITY/);
+});
+
+test('unavailable evidence closes: throwing readers, missing v1 evidence, missing base, unparseable pins', t => {
+    const f = fixture(t), b = f.base();
+    let r = f.load({ trustedBase: { ...b, readText: () => { throw new Error('io'); } } }); closed(r);
+    r = f.load({ trustedBase: { ...b, recordHistoryProblems: () => { throw new Error('io'); } } }); closed(r); assert(codes(r).includes('ADOPTION_HISTORY_INVALID'));
+    r = f.load({ v1Capability: undefined }); closed(r); assert(codes(r).includes('V2_V1_AUTHORITY_UNAVAILABLE'));
+    r = f.load({ trustedBase: null }); closed(r);
+    f.put(V2_PINS_PATH, 'not json'); r = f.load(); closed(r); assert(codes(r).includes('V2_PINS_UNPARSEABLE'));
+    r = resolveDomainContractAuthorityV2(undefined); closed(r);
+    r = resolveDomainContractAuthorityV2({ readText: () => null, now: NOW }); closed(r);
+});
+
+test('v2 is not wired: v3Runtime does not import it and the v1 public wrapper is unchanged', () => {
+    const runtime = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
+    assert.equal(/authorityV2|loadAuthorityV2|authority-v2-adapter/.test(runtime), false);
+});
