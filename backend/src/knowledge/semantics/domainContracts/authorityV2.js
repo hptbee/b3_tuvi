@@ -12,6 +12,7 @@ import { lf } from '../../stars/aiReleasePolicy.js';
 import { parseStrictJson } from '../../stars/starReleaseGates.js';
 import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, closeDecisions, decisionKey, specOf } from './contracts.js';
 import { ADOPTION_PINS_PATH, adoptionRecordProblems, parseAdoptionPins, trustedBaseProblems, inspectAuthority, activeDecisions, authorityMode } from './authority.js';
+import { isMintedTrustedBaseV2 } from './trustedBaseV2Registry.js';
 import { DELEGATED_KIND, DELEGATED_SCHEMA, delegatedRecordProblems } from './delegatedDecision.js';
 
 export const AUTHORITY_V2_LANE = 'AUTHORITY_V2';
@@ -91,9 +92,10 @@ export function resolveDomainContractAuthorityV2(options) {
     if (genesisText === null) addG(P.V2_GENESIS_MISSING, V2_GENESIS_PATH);
     else if (sha256Hex(lf(genesisText)) !== V2_GENESIS_SHA256) addG(P.V2_GENESIS_DIGEST, V2_GENESIS_PATH);
     else if (!genesis) addG(P.V2_GENESIS_INVALID, V2_GENESIS_PATH);
-    const v2Base = isObj(trustedBase) && trustedBase.lane === AUTHORITY_V2_LANE && typeof trustedBase.revision === 'string' && COMMIT40.test(trustedBase.revision)
+    // Only a base minted by makeTrustedBaseV2 counts; a hand-built object with the same shape is refused.
+    const v2Base = isMintedTrustedBaseV2(trustedBase) && trustedBase.lane === AUTHORITY_V2_LANE && typeof trustedBase.revision === 'string' && COMMIT40.test(trustedBase.revision)
         && ['readText', 'readTextAt', 'isAncestor', 'recordHistoryProblems'].every((k) => typeof trustedBase[k] === 'function');
-    if (!v2Base) addG(P.V2_TRUSTED_BASE_REQUIRED, 'a v2 trusted base (scripts/trust/authority-v2-adapter.mjs); a v1 base is refused');
+    if (!v2Base) addG(P.V2_TRUSTED_BASE_REQUIRED, 'a minted v2 trusted base (scripts/trust/authority-v2-adapter.mjs); v1 or hand-built bases are refused');
     const baseRead = (rel) => { try { const t = v2Base ? trustedBase.readText(rel) : null; return typeof t === 'string' ? t : null; } catch { return null; } };
     if (v2Base) { const g = baseRead(V2_GENESIS_PATH); if (g === null || sha256Hex(lf(g)) !== V2_GENESIS_SHA256) addG(P.V2_GENESIS_NOT_ON_TRUSTED_BASE, V2_GENESIS_PATH); }
     const pins = parseAdoptionPins(read(V2_PINS_PATH));

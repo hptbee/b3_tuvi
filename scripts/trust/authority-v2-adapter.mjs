@@ -9,10 +9,13 @@ import { join } from 'node:path';
 import { SHA_RE, makeGit } from './verify-owner-range.mjs';
 import { makeTrustedBase } from './oa1-adapter.mjs';
 import { parseAdoptionPins } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { __claimTrustedBaseV2Minter } from '../../backend/src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js';
 import { AUTHORITY_V2_LANE, V2_GENESIS_PATH, V2_PINS_PATH, V2_RECORD_PATHS, parseV2Genesis } from '../../backend/src/knowledge/semantics/domainContracts/authorityV2.js';
 
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
 const paths = new Set(V2_RECORD_PATHS);
+// One-shot claim at import: the only module that can mint a v2 trusted base.
+const mintTrustedBaseV2 = __claimTrustedBaseV2Minter();
 let privateDir;
 function configDir() {
     if (!privateDir) {
@@ -86,6 +89,7 @@ export function makeTrustedBaseV2({ repoRoot, revision, trustedRef = 'refs/remot
             for (const parent of ps) {
                 const old = blobAt(parent, V2_PINS_PATH);
                 if (old === null) continue;
+                if (!afterGenesis(parent)) errors.push('PIN_HISTORY_BEFORE_GENESIS');
                 const pins = parseAdoptionPins(old);
                 if (pins === null || pins.some(p => !list.includes(p))) errors.push('PIN_HISTORY_REWRITTEN');
             }
@@ -97,6 +101,6 @@ export function makeTrustedBaseV2({ repoRoot, revision, trustedRef = 'refs/remot
         historyCache.set(cacheKey, result);
         return [...result];
     };
-    return Object.freeze({ lane: AUTHORITY_V2_LANE, revision: base.revision, evaluatedRevision: base.evaluatedRevision, readText: base.readText,
+    return mintTrustedBaseV2({ lane: AUTHORITY_V2_LANE, revision: base.revision, evaluatedRevision: base.evaluatedRevision, readText: base.readText,
         readTextAt: base.readTextAt, isAncestor: base.isAncestor, recordHistoryProblems, genesisIntroduction: () => genesisState().intro });
 }

@@ -207,13 +207,17 @@ test('ambiguous simultaneous authorities: a contract active in v1 and v2 is clos
     f.put(adoptionPathFor(D3.id), v1Text); f.put(ADOPTION_PINS_PATH, JSON.stringify([hash(v1Text)]) + '\n');
     // v1 head pins are a code constant, so both lanes are loaded from a module copy inside the synthetic repository.
     cpSync(join(root, 'backend/src'), join(f.dir, 'backend/src'), { recursive: true, filter: s => !s.endsWith('adoptionPins.json') && !s.endsWith('adoptionPins.v2.json') });
-    f.put('backend/package.json', '{"type":"module"}');
+    for (const m of ['oa1-adapter.mjs', 'verify-owner-range.mjs', 'authority-v2-adapter.mjs']) f.put(`scripts/trust/${m}`, readFileSync(join(root, 'scripts/trust', m), 'utf8'));
+    f.put('backend/package.json', '{"type":"module"}'); f.put('package.json', '{"type":"module"}');
     f.accept(f.commit());
     const mod = rel => import(pathToFileURL(join(f.dir, 'backend/src/knowledge/semantics/domainContracts', rel)));
     const [v1Loader, v1Auth, v2Loader, v2Auth] = await Promise.all([mod('loadAuthority.js'), mod('authority.js'), mod('loadAuthorityV2.js'), mod('authorityV2.js')]);
     const v1 = v1Loader.loadDomainContractAuthority(f.dir, NOW, { trustedBase: makeTrustedBase({ repoRoot: f.dir, revision: f.git('rev-parse', 'HEAD') }) });
     assert.deepEqual([...v1Auth.activeDecisions(v1.capability)], [L10], 'v1 control must really be active for this case to mean anything');
-    const r = v2Loader.loadDomainContractAuthorityV2(f.dir, NOW, { trustedBase: f.base(), v1Capability: v1.capability });
+    // The copy's adapter mints with the copy's registry; a base minted by another module instance is not accepted.
+    const copyAdapter = await import(pathToFileURL(join(f.dir, 'scripts/trust/authority-v2-adapter.mjs')));
+    const trustedBase = copyAdapter.makeTrustedBaseV2({ repoRoot: f.dir, revision: f.git('rev-parse', 'HEAD') });
+    const r = v2Loader.loadDomainContractAuthorityV2(f.dir, NOW, { trustedBase, v1Capability: v1.capability });
     assert.equal(r.report.adopted, false); assert.deepEqual([...v2Auth.activeDecisionsV2(r.capability)], []);
     assert.deepEqual(codes(r), ['V2_AMBIGUOUS_WITH_V1']);
 });
@@ -261,13 +265,35 @@ test('Git-less, shallow and replaced histories are refused', t => {
 
 test('unavailable evidence closes: throwing readers, missing v1 evidence, missing base, unparseable pins', t => {
     const f = fixture(t), b = f.base();
-    let r = f.load({ trustedBase: { ...b, readText: () => { throw new Error('io'); } } }); closed(r);
-    r = f.load({ trustedBase: { ...b, recordHistoryProblems: () => { throw new Error('io'); } } }); closed(r); assert(codes(r).includes('ADOPTION_HISTORY_INVALID'));
+    assert.deepEqual(codes(f.load({ trustedBase: b })), []);
+    // Evidence removed from the working tree after the base was taken: the record's contract text is unavailable.
+    f.del(D3.docPath);
+    let r = f.load({ trustedBase: b }); closed(r); assert(codes(r).includes('CONTRACT_TEXT_CHANGED'));
     r = f.load({ v1Capability: undefined }); closed(r); assert(codes(r).includes('V2_V1_AUTHORITY_UNAVAILABLE'));
     r = f.load({ trustedBase: null }); closed(r);
     f.put(V2_PINS_PATH, 'not json'); r = f.load(); closed(r); assert(codes(r).includes('V2_PINS_UNPARSEABLE'));
     r = resolveDomainContractAuthorityV2(undefined); closed(r);
     r = resolveDomainContractAuthorityV2({ readText: () => null, now: NOW }); closed(r);
+});
+
+test('trusted base is an unforgeable capability: hand-built, copied, mutated and v1 bases are refused', t => {
+    const f = fixture(t), b = f.base();
+    assert.deepEqual(codes(f.load({ trustedBase: b })), [], 'minted base is the positive control');
+    assert.equal(Object.isFrozen(b), true);
+    const realRead = rel => readFileSync(join(f.dir, rel), 'utf8');
+    const forged = { lane: 'AUTHORITY_V2', revision: '0'.repeat(40), readText: realRead, readTextAt: (_s, rel) => realRead(rel), isAncestor: () => true, recordHistoryProblems: () => [] };
+    for (const tb of [forged, { ...b }, { ...b, recordHistoryProblems: () => [] }, Object.freeze({ ...b }), makeTrustedBase({ repoRoot: f.dir, revision: f.accepted })]) {
+        const r = f.load({ trustedBase: tb }); closed(r); assert(codes(r).includes('V2_TRUSTED_BASE_REQUIRED'));
+    }
+    assert.throws(() => { 'use strict'; b.recordHistoryProblems = () => []; }, TypeError);
+    assert.throws(() => { b.revision = '0'.repeat(40); }, TypeError);
+    assert.deepEqual(codes(f.load({ trustedBase: b })), []);
+});
+
+test('v2 trusted-base minter is claimed once by the adapter; no other module can mint', async () => {
+    const registry = await import('../src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js');
+    assert.deepEqual(Object.keys(registry).sort(), ['__claimTrustedBaseV2Minter', 'isMintedTrustedBaseV2']);
+    assert.throws(() => registry.__claimTrustedBaseV2Minter(), /ALREADY_CLAIMED/);
 });
 
 test('v2 is not wired: v3Runtime does not import it and the v1 public wrapper is unchanged', () => {
