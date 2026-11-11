@@ -296,6 +296,22 @@ test('v2 trusted-base minter is claimed once by the adapter; no other module can
     assert.throws(() => registry.__claimTrustedBaseV2Minter(), /ALREADY_CLAIMED/);
 });
 
+// The claim-once lock only protects a process that has already loaded the adapter. In any other process, the first claimer
+// wins, so the only defence is that no other code calls the claim. Every reference outside the registry itself, the adapter
+// and this test is an offender.
+test('static guard: only the v2 adapter claims the trusted-base minter', () => {
+    const repo = fileURLToPath(new URL('../../', import.meta.url));
+    const allowed = new Set(['backend/src/knowledge/semantics/domainContracts/trustedBaseV2Registry.js',
+        'scripts/trust/authority-v2-adapter.mjs', 'backend/test/domainAuthorityV2.test.mjs']);
+    const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.js', '*.mjs', '*.cjs', '*.jsx'],
+        { cwd: repo, encoding: 'utf8' }).split('\0').filter(Boolean);
+    assert.ok(files.length > 500, 'scanned the whole repository');
+    const offenders = files.filter(f => !allowed.has(f) && !f.includes('node_modules/')
+        && readFileSync(join(repo, f), 'utf8').includes('__claimTrustedBaseV2Minter'));
+    assert.deepEqual(offenders, []);
+    assert.ok(readFileSync(join(repo, 'scripts/trust/authority-v2-adapter.mjs'), 'utf8').includes('__claimTrustedBaseV2Minter()'));
+});
+
 test('v2 is not wired: v3Runtime does not import it and the v1 public wrapper is unchanged', () => {
     const runtime = readFileSync(join(root, 'backend/src/knowledge/v3Release/v3Runtime.js'), 'utf8');
     assert.equal(/authorityV2|loadAuthorityV2|authority-v2-adapter/.test(runtime), false);
