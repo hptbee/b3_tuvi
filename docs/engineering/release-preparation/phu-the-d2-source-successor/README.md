@@ -44,3 +44,24 @@ node --test docs/engineering/release-preparation/phu-the-d2-source-successor/ver
 ```
 
 The verifier uses exact historical bytes, current unchanged predecessor bytes, the established `reviewedDigest` algorithm, original J2 source bytes and exact source text. The tests reject altered source successor identity, wrong predecessor, changed condition/witnesses, arm widening and publication/authority promotion. They perform no chart execution or editorial review. The packet and provenance are intentionally held outside the frozen research directories until an accepted registration amendment is ready; they do not amend any existing frozen entry.
+
+## Witness search result (2026-11-11): the Không/Kiếp limb is unreachable in this engine
+
+Blocker 3 above asked for real ENGINE_CAST coverage of Văn Xương with Địa Không or Địa Kiếp outside the 四殺 tail. **No such chart exists in this engine.** All three stars depend only on the birth hour branch h (1..12), in `backend/src/engine/tuviRules.mjs`:
+
+- Văn Xương = fixChi(12 − h)
+- Địa Không = fixChi(13 − h), so it is always one palace from Văn Xương.
+- Địa Kiếp = fixChi(11 + h). Sharing a palace with Văn Xương would need 2h ≡ 1 (mod 12), and that has no solution.
+
+So Văn Xương never shares any palace with Không or Kiếp, Phu Thê included. [`vx-khong-kiep-reachability.test.mjs`](vx-khong-kiep-reachability.test.mjs) pins this two ways:
+
+- It checks the exact placement source lines.
+- It runs 72 real `castLocalChart` casts covering every hour branch, both sexes, and charts with Văn Xương in Phu Thê.
+
+If the placement rule ever changes, the test fails, and the witness search must be re-run.
+
+**Consequences.** This is engineering evidence, not a source ruling.
+
+- The proposed limb can never be reached on a cast chart. It can neither exclude nor withhold any real result.
+- Adding it changes no runtime outcome. It still changes the unit definition, and with it the digest that a review is bound to.
+- Whether to keep it as a faithful encoding of 空劫 in J2:592, or drop it as unreachable, is a source-encoding choice. That choice belongs to the successor's editorial review and does not justify reusing #506's approvals.
