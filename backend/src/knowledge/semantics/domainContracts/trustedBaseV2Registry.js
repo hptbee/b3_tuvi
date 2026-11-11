@@ -1,5 +1,5 @@
 // Unforgeable AUTHORITY_V2 trusted-base capability. Pure: no fs, env or git. The WeakSet is module-private.
-// The minter is handed out once (same precedent as authority.js __claimSimulationMinter): scripts/trust/authority-v2-adapter.mjs
+// The minter is handed out once (same claim-once precedent as the test-only minter in authority.js): scripts/trust/authority-v2-adapter.mjs
 // claims it at import, so after that no other module can mint. authorityV2.js accepts only minted (frozen) bases.
 const minted = new WeakSet();
 let claimed = false;

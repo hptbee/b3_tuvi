@@ -15,6 +15,7 @@ export const unitTests = [
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/domainAuthorityV2.test.mjs',
     'test/domainAuthorityV2Records.test.mjs',
+    'test/domainAuthorityV2Wiring.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
     'test/taiBachRegistration.test.mjs',
     'test/v3SectionScopeNotices.test.mjs',

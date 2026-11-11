@@ -18,7 +18,7 @@
 //     use evaluateV3BatchUnderDomainContractsForSimulation;
 //   * Rule E (resolveRuleE, relations, absence guards) is the unchanged batch machinery and sees the adjusted intrinsic results.
 import { evaluateV3Batch, evaluateV3Applicability, inspectPreparedP2Unit, inspectV3Chart, __registerDomainContractChannel } from './applicability.js';
-import { inspectAuthority, activeDecisions, authorityMode, simulationExtras } from '../domainContracts/authority.js';
+import { inspectAuthority, activeDecisions, authorityMode, simulationExtras, COMBINED_AUTHORITY_MODE } from '../domainContracts/authority.js';
 import { DK, AUTHORITY_MODES, D3_PROFILE_ORDER, DECISION_SPEC, DECISION_INFO } from '../domainContracts/contracts.js';
 import { loadM3Units } from '../domainContracts/m3Units.js';
 import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
@@ -57,7 +57,7 @@ const leafReasons = (result) => [...new Set(contractRows(result).filter((r) => r
 
 function metaOf(ctx, extra = {}) {
     return {
-        authorityMode: ctx.mode, adopted: ctx.mode === AUTHORITY_MODES.OWNER, simulated: ctx.mode === AUTHORITY_MODES.SIMULATED,
+        authorityMode: ctx.mode, adopted: ctx.mode === AUTHORITY_MODES.OWNER || ctx.mode === COMBINED_AUTHORITY_MODE, simulated: ctx.mode === AUTHORITY_MODES.SIMULATED,
         decisionSpec: DECISION_SPEC.id, decisionIds: [],
         lifted: false, contracts: [], decisions: [], flags: [], reasons: [], groups: [], attribution: null, disputes: [], details: {}, ...extra,
     };
