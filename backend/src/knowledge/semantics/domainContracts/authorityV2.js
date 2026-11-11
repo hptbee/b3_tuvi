@@ -1,0 +1,146 @@
+// AUTHORITY_V2: a separately versioned, forward-only domain-authority lane (owner decision OD-AUTH-HIST-1, option B;
+// docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: nothing imports this module at
+// runtime (v3Runtime.js still loads v1 only), no v2 record or pin exists, and this file adopts nothing.
+//
+// Rules: a hash-pinned genesis must be present at head and on the accepted base; v2 records live at their own immutable paths and
+// are pinned only in adoptionPins.v2.json; record semantics reuse the v1 validators (adoptionRecordProblems /
+// delegatedRecordProblems) unchanged; history is checked by scripts/trust/authority-v2-adapter.mjs starting at the genesis
+// introduction. v1 digests are HISTORICAL_RETIRED here. A contract active in both lanes is closed (no precedence) and there is no
+// fallback from one lane to the other. Every unknown operand closes the gate. Pure: all reads go through injected readers.
+import { sha256Hex } from '../../stars/starContent.js';
+import { lf } from '../../stars/aiReleasePolicy.js';
+import { parseStrictJson } from '../../stars/starReleaseGates.js';
+import { CONTRACTS, CONTRACT_STATUS, AUTHORITY_MODES, DECISION_SPEC, closeDecisions, decisionKey, specOf } from './contracts.js';
+import { ADOPTION_PINS_PATH, adoptionRecordProblems, parseAdoptionPins, trustedBaseProblems, inspectAuthority, activeDecisions, authorityMode } from './authority.js';
+import { isMintedTrustedBaseV2 } from './trustedBaseV2Registry.js';
+import { DELEGATED_KIND, DELEGATED_SCHEMA, delegatedRecordProblems } from './delegatedDecision.js';
+
+export const AUTHORITY_V2_LANE = 'AUTHORITY_V2';
+export const AUTHORITY_V2_MODE = 'OWNER_ADOPTION_V2';
+export const V2_GENESIS_SCHEMA = 'b3.domain-authority-v2-genesis/1';
+export const V2_RECORD_DIR = 'docs/planning/adoption/v2';
+export const V2_GENESIS_PATH = `${V2_RECORD_DIR}/AUTHORITY_V2.genesis.json`;
+/** LF sha256 of the genesis file. Changing the genesis requires a reviewed code change; a forged or edited genesis closes the lane. */
+export const V2_GENESIS_SHA256 = 'a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e';
+export const V2_PINS_PATH = 'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json';
+const RETIRED_EDGE = Object.freeze({ classification: 'INVALID_RETAINED', commit: '4bff42f06779692a8271aeeeec254842f983ba50', parent: 'a308a979199c185172c22283c2a78bf894998516',
+    record: 'docs/planning/adoption/M3-D1-D6.ai-delegated.json', removedPin: '455b10b440c7492758d15d1706ed612cedb00aa389dfba1c05df878d614a602f',
+    addedPin: '77007cff8a4465b34e863a0d296c10d5c60df397e9c4ec803126e5a5bcfdda51' });
+
+const byId = new Map(CONTRACTS.map((c) => [c.id, c]));
+export const v2AdoptionPathFor = (contractId) => `${V2_RECORD_DIR}/${byId.get(contractId).adoptionName}.adoption.v2.json`;
+export const v2DelegatedPathFor = (contractId) => `${V2_RECORD_DIR}/${byId.get(contractId).adoptionName}.ai-delegated.v2.json`;
+/** Every v2 record identity. The v2 history checker accepts no other path. */
+export const V2_RECORD_PATHS = Object.freeze(CONTRACTS.flatMap((c) => [v2AdoptionPathFor(c.id), v2DelegatedPathFor(c.id)]));
+
+export const V2_PROBLEM = Object.freeze(Object.fromEntries(['V2_UNKNOWN_OPERAND', 'V2_GENESIS_MISSING', 'V2_GENESIS_DIGEST', 'V2_GENESIS_INVALID',
+    'V2_GENESIS_NOT_ON_TRUSTED_BASE', 'V2_TRUSTED_BASE_REQUIRED', 'V2_PINS_UNPARSEABLE', 'V2_PINS_INCLUDE_RETIRED', 'V2_CONTRACT_OUT_OF_SCOPE',
+    'V2_DECISION_OUT_OF_SCOPE', 'V2_CONFLICTING_RECORDS', 'V2_RETIRED_V1_DIGEST', 'V2_V1_AUTHORITY_UNAVAILABLE', 'V2_AMBIGUOUS_WITH_V1'].map((c) => [c, c])));
+const P = V2_PROBLEM;
+const COMMIT40 = /^[a-f0-9]{40}$/;
+const SHA256 = /^[a-f0-9]{64}$/;
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const exactKeys = (v, keys) => isObj(v) && Object.keys(v).length === keys.length && keys.every((k) => Object.hasOwn(v, k));
+const deepFreeze = (v) => { if (v !== null && typeof v === 'object' && !Object.isFrozen(v)) { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; };
+
+/** Parsed genesis, or null. Requires the pinned bytes AND a structurally exact declaration (defence in depth). */
+export function parseV2Genesis(text) {
+    if (typeof text !== 'string' || sha256Hex(lf(text)) !== V2_GENESIS_SHA256) return null;
+    let g;
+    try { g = parseStrictJson(lf(text)); } catch { return null; }
+    if (!exactKeys(g, ['schema', 'lane', 'purpose', 'ownerInstruction', 'historicalBase', 'retiredV1Edges', 'contracts', 'historicalRetiredV1RecordSha256', 'records', 'precedence'])) return null;
+    if (g.schema !== V2_GENESIS_SCHEMA || g.lane !== AUTHORITY_V2_LANE || !COMMIT40.test(g.historicalBase)) return null;
+    if (!Array.isArray(g.retiredV1Edges) || g.retiredV1Edges.length !== 1 || JSON.stringify(g.retiredV1Edges[0]) !== JSON.stringify(RETIRED_EDGE)) return null;
+    const retired = g.historicalRetiredV1RecordSha256;
+    if (!exactKeys(retired, ['classification', 'activeInV2', 'digests']) || retired.classification !== 'HISTORICAL_RETIRED' || retired.activeInV2 !== false
+        || parseAdoptionPins(JSON.stringify(retired.digests)) === null || !retired.digests.includes(RETIRED_EDGE.removedPin) || !retired.digests.includes(RETIRED_EDGE.addedPin)) return null;
+    if (!Array.isArray(g.contracts) || !g.contracts.length || new Set(g.contracts.map((c) => c?.contractId)).size !== g.contracts.length) return null;
+    for (const s of g.contracts) {
+        const c = byId.get(s?.contractId);
+        if (!c || !exactKeys(s, ['contractId', 'decisions']) || !Array.isArray(s.decisions) || !s.decisions.length || new Set(s.decisions).size !== s.decisions.length
+            || s.decisions.some((d) => !c.decisions.some((x) => x.id === d))) return null;
+    }
+    if (!exactKeys(g.records, ['directory', 'pins', 'recordSchemas']) || g.records.directory !== `${V2_RECORD_DIR}/` || g.records.pins !== V2_PINS_PATH) return null;
+    return deepFreeze(g);
+}
+
+const registry = new WeakMap();
+function mint(decisions, report) {
+    const capability = Object.freeze({ kind: 'b3-domain-contract-authority-v2' });
+    registry.set(capability, Object.freeze({ mode: AUTHORITY_V2_MODE, decisions: Object.freeze([...closeDecisions(decisions)].sort()), report: deepFreeze(report) }));
+    return capability;
+}
+/** Same semantics as authority.js inspectAuthority / activeDecisions / authorityMode, for v2 capabilities only. v1 helpers return null for v2. */
+export const inspectAuthorityV2 = (capability) => (isObj(capability) ? registry.get(capability)?.report ?? null : null);
+export const activeDecisionsV2 = (capability) => new Set(isObj(capability) ? registry.get(capability)?.decisions ?? [] : []);
+export const authorityModeV2 = (capability) => (isObj(capability) ? registry.get(capability)?.mode ?? null : null);
+
+const OPERANDS = ['readText', 'now', 'trustedBase', 'v1Capability'];
+
+/**
+ * Resolve the v2 authority. options: { readText(rel), now, trustedBase (from makeTrustedBaseV2), v1Capability (a genuine v1
+ * capability, for the ambiguity rule) }. Any other key, a missing operand or a v1 trusted base closes every contract.
+ */
+export function resolveDomainContractAuthorityV2(options) {
+    const global = [];
+    const addG = (code, detail) => global.push({ code, detail });
+    if (!isObj(options) || Object.keys(options).some((k) => !OPERANDS.includes(k))) addG(P.V2_UNKNOWN_OPERAND, 'options');
+    const { readText, now, trustedBase = null, v1Capability = null } = isObj(options) ? options : {};
+    const read = (rel) => { try { const t = typeof readText === 'function' ? readText(rel) : null; return typeof t === 'string' ? t : null; } catch { return null; } };
+    const genesisText = read(V2_GENESIS_PATH);
+    const genesis = parseV2Genesis(genesisText);
+    if (genesisText === null) addG(P.V2_GENESIS_MISSING, V2_GENESIS_PATH);
+    else if (sha256Hex(lf(genesisText)) !== V2_GENESIS_SHA256) addG(P.V2_GENESIS_DIGEST, V2_GENESIS_PATH);
+    else if (!genesis) addG(P.V2_GENESIS_INVALID, V2_GENESIS_PATH);
+    // Only a base minted by makeTrustedBaseV2 counts; a hand-built object with the same shape is refused.
+    const v2Base = isMintedTrustedBaseV2(trustedBase) && trustedBase.lane === AUTHORITY_V2_LANE && typeof trustedBase.revision === 'string' && COMMIT40.test(trustedBase.revision)
+        && ['readText', 'readTextAt', 'isAncestor', 'recordHistoryProblems'].every((k) => typeof trustedBase[k] === 'function');
+    if (!v2Base) addG(P.V2_TRUSTED_BASE_REQUIRED, 'a minted v2 trusted base (scripts/trust/authority-v2-adapter.mjs); v1 or hand-built bases are refused');
+    const baseRead = (rel) => { try { const t = v2Base ? trustedBase.readText(rel) : null; return typeof t === 'string' ? t : null; } catch { return null; } };
+    if (v2Base) { const g = baseRead(V2_GENESIS_PATH); if (g === null || sha256Hex(lf(g)) !== V2_GENESIS_SHA256) addG(P.V2_GENESIS_NOT_ON_TRUSTED_BASE, V2_GENESIS_PATH); }
+    const pins = parseAdoptionPins(read(V2_PINS_PATH));
+    const retired = new Set(genesis?.historicalRetiredV1RecordSha256.digests ?? []);
+    if (pins === null) addG(P.V2_PINS_UNPARSEABLE, V2_PINS_PATH);
+    else if (pins.some((p) => retired.has(p))) addG(P.V2_PINS_INCLUDE_RETIRED, V2_PINS_PATH);
+    // The ambiguity rule needs genuine v1 evidence: a forged, simulated or missing v1 capability is unavailable evidence.
+    const v1Report = inspectAuthority(v1Capability);
+    const v1Ok = v1Report !== null && authorityMode(v1Capability) === AUTHORITY_MODES.OWNER && v1Report.simulated === false;
+    if (!v1Ok) addG(P.V2_V1_AUTHORITY_UNAVAILABLE, 'v1Capability');
+    const v1Active = v1Ok ? [...activeDecisions(v1Capability)] : [];
+    // The base view redirects the shared trusted-base checks to the v2 pin file; v1 pins are never consulted for v2 records.
+    const view = v2Base ? Object.freeze({ revision: trustedBase.revision, readText: (rel) => trustedBase.readText(rel === ADOPTION_PINS_PATH ? V2_PINS_PATH : rel),
+        readTextAt: trustedBase.readTextAt, isAncestor: trustedBase.isAncestor, recordHistoryProblems: trustedBase.recordHistoryProblems }) : null;
+
+    const contracts = {};
+    const active = [];
+    for (const c of CONTRACTS) {
+        const ownerPath = v2AdoptionPathFor(c.id), delegatedPath = v2DelegatedPathFor(c.id);
+        const ownerText = read(ownerPath), delegatedText = read(delegatedPath);
+        if (ownerText === null && delegatedText === null) { contracts[c.id] = { lane: AUTHORITY_V2_LANE, adopted: false, decisions: [], problems: global.map((p) => ({ ...p })) }; continue; }
+        const problems = global.map((p) => ({ ...p }));
+        const add = (code, detail) => problems.push({ code, detail });
+        const scope = genesis?.contracts.find((s) => s.contractId === c.id) ?? null;
+        if (genesis && !scope) add(P.V2_CONTRACT_OUT_OF_SCOPE, c.id);
+        if (ownerText !== null && delegatedText !== null) add(P.V2_CONFLICTING_RECORDS, `${ownerPath} + ${delegatedPath}`);
+        const [path, text] = delegatedText !== null ? [delegatedPath, delegatedText] : [ownerPath, ownerText];
+        if (retired.has(sha256Hex(lf(text)))) add(P.V2_RETIRED_V1_DIGEST, path);
+        let schema = null;
+        try { schema = parseStrictJson(lf(text))?.schema ?? null; } catch { schema = null; }
+        const isDelegated = delegatedText !== null;
+        if (isDelegated && schema !== DELEGATED_SCHEMA) add('DELEGATED_SCHEMA_UNKNOWN', path);
+        const ctx = { docText: read(c.docPath), specText: read(specOf(c).path), now, trusted: pins ?? [] };
+        const own = isDelegated ? delegatedRecordProblems(c, text, { ...ctx, readText: read, baseReadText: v2Base ? baseRead : () => null }) : adoptionRecordProblems(c, text, ctx);
+        problems.push(...own.problems.map((p) => (p.code === 'ADOPTION_RECORD_NOT_TRUSTED' ? { ...p, detail: V2_PINS_PATH } : p)));
+        if (view) problems.push(...trustedBaseProblems(c, text, view, path).map((p) => (p.detail === ADOPTION_PINS_PATH ? { ...p, detail: V2_PINS_PATH } : p)));
+        if (scope && own.decisions.some((d) => !scope.decisions.includes(d))) add(P.V2_DECISION_OUT_OF_SCOPE, c.id);
+        if (v1Active.some((k) => k.startsWith(`${c.id}#`))) add(P.V2_AMBIGUOUS_WITH_V1, c.id);
+        const adopted = problems.length === 0 && own.decisions.length > 0;
+        contracts[c.id] = { lane: AUTHORITY_V2_LANE, adopted, ...(isDelegated ? { authorityKind: DELEGATED_KIND } : {}), decisions: adopted ? own.decisions : [], problems };
+        if (adopted) for (const d of own.decisions) active.push(decisionKey(c.id, d));
+    }
+    const effective = [...closeDecisions(active)].sort();
+    const report = { mode: AUTHORITY_V2_MODE, lane: AUTHORITY_V2_LANE, adopted: effective.length > 0, simulated: false, status: CONTRACT_STATUS, decisionSpec: DECISION_SPEC.id,
+        decisionSpecSha256: DECISION_SPEC.sha256, genesisSha256: V2_GENESIS_SHA256, trustedBaseRevision: v2Base ? trustedBase.revision : null, problems: global, contracts, decisions: effective };
+    report.delegatedDecisions = effective.filter((k) => contracts[k.slice(0, k.indexOf('#'))]?.authorityKind === DELEGATED_KIND);
+    return { capability: mint(effective, report), report: deepFreeze(structuredClone(report)) };
+}

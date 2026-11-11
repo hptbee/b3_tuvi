@@ -261,3 +261,14 @@ A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to 
 **Publication.** The executor evaluates palace units under the capability only for records that declare `servedUnder`. A palace cohort declares it with schema `b3.v3-wave-editorial-candidates/2`: `servedUnder: { decisions, adoptionRecordSha256s }`, with one cited `DECISION-RECORD:<adoptionName>` source per contract, each pinned in `adoptionPins.json`.
 
 No palace unit waits on a decision today, so nothing evaluated or released changes (`backend/test/p2DecisionHook.integration.test.mjs`).
+
+## AUTHORITY_V2 lane (mechanism only; not wired, adopts nothing)
+
+Owner decision OD-AUTH-HIST-1 selected option B of [FORWARD_OPTIONS](major-remaining/authority-history/FORWARD_OPTIONS.md) (instruction relayed at https://github.com/hptbee/b3_tuvi/pull/506#issuecomment-6800649518). This section describes the forward-only lane mechanism only:
+
+- Genesis `docs/planning/adoption/v2/AUTHORITY_V2.genesis.json`, LF sha256 pinned as `V2_GENESIS_SHA256` in `domainContracts/authorityV2.js`. It names the owner instruction, keeps edge `4bff42f0` as `INVALID_RETAINED`, declares the in-scope contracts (MDC-D1-D6/1, MDC-D3/1 L-10 only, MDC-P2SETS/1) and marks every prior v1 record digest `HISTORICAL_RETIRED`. Missing, edited or forged genesis closes the lane.
+- Records use separate identities `docs/planning/adoption/v2/<name>.adoption.v2.json` / `.ai-delegated.v2.json`, validated by the unchanged v1 validators, pinned only in `adoptionPins.v2.json` (empty).
+- `scripts/trust/authority-v2-adapter.mjs` `makeTrustedBaseV2` reuses the v1 acceptance checks (origin/main ancestry, base precedes HEAD, full SHAs, no shallow/replaced/Git-less history) and applies immutable-record / append-only-pin history to v2 paths only, starting at the single genesis introduction. v1 paths and `adoptionPins.json` are never consulted, so the v1 edge neither validates nor poisons v2.
+- `resolveDomainContractAuthorityV2` / `loadDomainContractAuthorityV2` mint a capability in mode `OWNER_ADOPTION_V2`, inspected with `inspectAuthorityV2` / `activeDecisionsV2` (the v1 helpers return nothing for it). Unknown operands, a v1 base, retired digests or missing v1 evidence close it. A contract active in both lanes is closed; there is no precedence or fallback.
+
+`v3Runtime.js` does not import the lane. No v2 record or pin exists; creating the D-1/D-6, D-3 L-10 and P2-SETS records and any runtime wiring are separate reviewed PRs.
