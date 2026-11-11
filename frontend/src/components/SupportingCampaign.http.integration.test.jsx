@@ -65,7 +65,7 @@ it('preserves the complete committed supporting publication index through canoni
 });
 
 it.each([
- ['loc_ton','released'],['thien_quan','withheld'],['luu_ha','withheld'],['tam_thai','unregistered'],
+ ['loc_ton','released'],['thien_quan','released'],['luu_ha','released'],['tam_thai','unregistered'],
  ['giai_than','withheld']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
@@ -94,8 +94,23 @@ it.each([
   await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
   if(state==='withheld')expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
   else{
-   const paragraph=rows.get(starId).publicContent.sections[0].paragraphs[0];
+   const record=rows.get(starId),paragraph=record.publicContent.sections[0].paragraphs[0];
    expect(await screen.findByText(paragraph)).toBeVisible();expect(within(context).queryByText(paragraph)).not.toBeInTheDocument();
+   // Every released section is general knowledge only: shown in the disclosure, never substituted into the palace reading.
+   for(const section of record.publicContent.sections){
+    expect(screen.getAllByText(section.paragraphs[0]).length).toBeGreaterThan(0);
+    for(const text of section.paragraphs)expect(within(context).queryByText(text)).not.toBeInTheDocument();
+   }
+   for(const theme of record.publicContent.facts.themes)expect(within(context).queryByText(theme.labelVi,{exact:false})).not.toBeInTheDocument();
+   expect(within(context).getByText(missingContext)).toBeVisible();
+   expect(screen.queryByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeNull();
+   const served=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`).response;
+   expect(served.content).toEqual(record.publicContent);expect(served.provenance).toEqual(record.provenance);
+   expect(served.publication).toEqual({state:'released',audience:'public'});
+   const text=view.container.textContent;expect(text).not.toContain(record.contentDigest);
+   if(record.provenance.sourceAuthentication==='unverified'){const notes=screen.getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
+   // Only the platform's canonical provenance disclosure may speak about the source; no rights/review/status wording.
+   expect(text.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(/review|rights|bản quyền|duyệt|xác thực|xác minh|authentic|draft|bản nháp|withheld|released|đã phát hành/i);
   }
   const general=exchanges.find(e=>e.path===`/api/supporting-stars/${starId}`);
   expect(general.request).toBeNull();expect(general.response.publication.state).toBe(state);

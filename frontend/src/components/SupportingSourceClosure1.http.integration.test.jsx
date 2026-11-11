@@ -1,25 +1,117 @@
 /* global Buffer */
-// Actual canonical HTTP -> strict supporting client -> existing React selected-star disclosure.
-import {beforeAll,afterAll,it,expect} from 'vitest';
+// Actual canonical HTTP -> chart -> selected function palace -> strict supporting client -> existing React selected-star disclosure.
+// The committed canonical artifact decides publication; nothing here grants editorial or source approval.
+import {beforeAll,afterAll,afterEach,it,expect,vi} from 'vitest';
 import http from 'node:http';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {startSupportingHost} from '../test/supportingHost';
-import {render,screen} from '@testing-library/react';
+import {render,screen,waitFor,within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
-let host,url;
+import {mapChart,palaceTitle} from '../tuvi/chartModel';
+import {functionPalaceId} from '../tuvi/contextualInterpretations';
+const ARTIFACT=JSON.parse(readFileSync(fileURLToPath(new NodeURL('../../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url)),'utf8'));
+const RECORDS=new Map(ARTIFACT.stars.map(record=>[record.starId,record]));
+const PLACEHOLDER='Nội dung ý nghĩa sao này đang được hoàn thiện.';
+const MISSING_CONTEXT='Chưa có diễn giải theo sách cổ cho sao này tại cung này.';
+// Pre-release content probes: absent from the page unless the released public content itself contains them.
+const CONTENT_PROBES=['phúc nguyên','cát thần','Tước lộc','Tân Biên'];
+const INTERNALS=/reviewer|contentDigest|sourceRevision|sourcePath|locator|predicate|privateAst|reviewReport/;
+const PRIVATE_FIELDS=/reviewer|contentDigest|sourceRevision|sourcePath|rights|locator|authenticationStatus|draft|predicate|privateAst|reviewReport/i;
+// Status/rights/review wording that must not appear outside the platform's canonical provenance disclosure.
+const STATUS_WORDING=/review|rights|bản quyền|duyệt|xác thực|xác minh|authentic|draft|bản nháp|withheld|released|đã phát hành/i;
+const HAN=/\p{Script=Han}/u;
+const birth={day:10,month:3,year:1993,hour:12,gender:1,name:'PRIVATE_CLOSURE_NAME'};
+let host,url,chart;
+const exchanges=[];
+function fetchHttp(endpoint,options={}) {
+ const target=new NodeURL(endpoint,url);target.hostname='127.0.0.1';target.port=new NodeURL(url).port;target.protocol='http:';
+ return new Promise((resolve,reject)=>{
+  const request=http.request(target,{method:options.method,headers:options.headers,signal:options.signal},response=>{
+   const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>{
+    const text=Buffer.concat(chunks).toString();exchanges.push({path:target.pathname,url:target.href,request:options.body?JSON.parse(options.body):null,body:text,response:JSON.parse(text)});
+    resolve(new Response(text,{status:response.statusCode,headers:response.headers}));
+   });
+  });request.on('error',reject);if(options.body)request.write(options.body);request.end();
+ });
+}
+function selected(raw,starId) {
+ const palace=Object.values(mapChart(raw).palaces).find(p=>p.stars.some(s=>s.starId===starId));
+ expect(palace,`${starId} is actually placed`).toBeDefined();
+ return {star:palace.stars.find(s=>s.starId===starId),palace};
+}
+const client=()=>createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
 // Cold start of the real backend loads the committed V3 release (~11 s on feature/chinhtinh); same deadline as B19D19Preparation.
-beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;},35000);
+beforeAll(async()=>{
+ host=startSupportingHost();url=(await host.ready).url;
+ const response=await fetchHttp(`${url}/api/charts/generate`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(birth)});
+ expect(response.ok).toBe(true);chart=await response.json();exchanges.length=0;
+},35000);
 afterAll(async()=>{await host?.close();});
-it.each([['thien_quan','Thiên Quan'],['phuong_cac','Phượng Các'],['long_tri','Long Trì'],['thien_phuc','Thiên Phúc']])('keeps canonical %s withheld through real HTTP and React',async(starId,name)=>{
- const responses=[];
- const client=createStarKnowledgeClient({fetcher:(endpoint,options)=>new Promise((resolve,reject)=>{const request=http.request(endpoint,{method:options.method,headers:options.headers,signal:options.signal},response=>{const chunks=[];response.on('data',part=>chunks.push(part));response.on('end',()=>{const text=Buffer.concat(chunks).toString();responses.push(JSON.parse(text));resolve(new Response(text,{status:response.statusCode,headers:response.headers}));});});request.on('error',reject);request.end();}),endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
- const star={key:'1:'+starId,starId,name,list:'minor',category:'phu_tinh'};
- const view=render(<StarQuickView star={star} palace={{id:1,cungName:'MỆNH',branchName:'Tý'}} client={client}/>);
+afterEach(()=>{vi.unstubAllGlobals();exchanges.length=0;});
+function expectNoLeaks(view) {
+ const text=view.container.textContent;
+ expect(text).not.toMatch(INTERNALS);expect(text).not.toMatch(HAN);
+ for(const exchange of exchanges){expect(exchange.body).not.toMatch(PRIVATE_FIELDS);expect(exchange.body).not.toMatch(HAN);}
+ expect(exchanges.map(e=>{const parsed=new NodeURL(e.url);return parsed.pathname+parsed.search;}).join('\n')).not.toMatch(/PRIVATE_CLOSURE_NAME|1993/);
+}
+async function renderSelected(starId) {
+ vi.stubGlobal('fetch',fetchHttp);
+ const {star,palace}=selected(chart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
+ expect(selection.palaceId).not.toBeNull();
+ const view=render(<StarQuickView star={star} palace={palace} committedChart={chart} committedBirth={birth} client={client()}/>);
+ await waitFor(()=>expect(exchanges.some(e=>e.path==='/api/released-interpretations/v3'&&e.request.selection.starId===starId)).toBe(true));
+ await waitFor(()=>expect(screen.getByText(MISSING_CONTEXT)).toBeVisible());
+ const exchange=exchanges.find(e=>e.path==='/api/released-interpretations/v3');
+ expect(exchange.request.selection).toEqual(selection);expect(exchange.request.input).not.toHaveProperty('name');
+ expect(exchange.response).toEqual({schema:'b3.v3-public-interpretations/2',availability:'no_applicable',selection,interpretations:[],undetermined:false});
+ // General knowledge is loaded only on request, never as a contextual substitute.
+ expect(exchanges.some(e=>e.path.startsWith('/api/supporting-stars/'))).toBe(false);
+ const context=screen.getByRole('region',{name:`${star.name} tại cung ${palaceTitle(palace)}`});
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
  await userEvent.click(screen.getByRole('button',{name:/Kiến thức chung về sao/}));
- expect(await screen.findByText('Nội dung ý nghĩa sao này đang được hoàn thiện.')).toBeVisible();
- expect(responses).toHaveLength(1);expect(responses[0].publication.state).toBe('withheld');
- expect(Object.keys(responses[0]).sort()).toEqual(['displayName','publication','schema','scope','starId']);
- expect(view.container.textContent).not.toMatch(/phúc nguyên|cát thần|Tước lộc|Tân Biên|reviewer|contentDigest|sourceRevision/);
- view.unmount();
+ return {view,star,context};
+}
+it.each(['thien_quan','phuong_cac','long_tri','thien_phuc'])('serves canonical %s general knowledge through real HTTP and React while its function-palace reading stays unavailable',async starId=>{
+ const record=RECORDS.get(starId);expect(record).toBeDefined();expect(record.publication).toBe('released');
+ const {view,star,context}=await renderSelected(starId);
+ const {sections}=record.publicContent;
+ expect(await screen.findByText(sections.find(section=>section.key==='overview').paragraphs[0])).toBeVisible();
+ const general=exchanges.filter(e=>e.path===`/api/supporting-stars/${starId}`);
+ expect(general).toHaveLength(1);expect(general[0].request).toBeNull();
+ expect(general[0].response).toEqual({schema:'b3.public-supporting-star-knowledge/1',starId,displayName:star.name,scope:'general',
+  publication:{state:'released',audience:'public'},contentVersion:ARTIFACT.contentVersion,provenance:record.provenance,content:record.publicContent});
+ for(const section of sections){
+  expect(screen.getAllByText(section.paragraphs[0]).length).toBeGreaterThan(0);
+  for(const paragraph of section.paragraphs)expect(within(context).queryByText(paragraph)).not.toBeInTheDocument();
+ }
+ for(const theme of record.publicContent.facts.themes){
+  expect(screen.getAllByText(theme.labelVi,{exact:false}).length).toBeGreaterThan(0);
+  expect(within(context).queryByText(theme.labelVi,{exact:false})).not.toBeInTheDocument();
+ }
+ expect(within(context).getByText(MISSING_CONTEXT)).toBeVisible();
+ const text=view.container.textContent;
+ if(record.provenance.sourceAuthentication==='unverified'){const notes=screen.getAllByText(record.provenance.noteVi);expect(notes).toHaveLength(1);expect(notes[0]).toBeVisible();}
+ expect(text.split(record.provenance.noteVi??'\u0000').join('')).not.toMatch(STATUS_WORDING);
+ expect(screen.queryByText(PLACEHOLDER)).toBeNull();
+ expect(general[0].body).not.toContain(record.contentDigest);expect(text).not.toContain(record.contentDigest);
+ const publicText=JSON.stringify(record.publicContent);
+ for(const probe of CONTENT_PROBES)if(!publicText.includes(probe))expect(text).not.toContain(probe);
+ expectNoLeaks(view);view.unmount();
+});
+it('keeps a genuinely withheld artifact star withheld through real HTTP and React',async()=>{
+ const placed=new Set(Object.values(mapChart(chart).palaces).flatMap(p=>p.stars.map(s=>s.starId)));
+ const record=ARTIFACT.stars.find(row=>row.publication==='withheld'&&placed.has(row.starId));
+ expect(record,'a withheld artifact star is placed on the chart').toBeDefined();expect(record.publicContent).toBeUndefined();
+ const {view,context}=await renderSelected(record.starId);
+ expect(await screen.findByText(PLACEHOLDER)).toBeVisible();expect(within(context).queryByText(PLACEHOLDER)).not.toBeInTheDocument();
+ const general=exchanges.filter(e=>e.path===`/api/supporting-stars/${record.starId}`);
+ expect(general).toHaveLength(1);expect(general[0].response.publication.state).toBe('withheld');
+ expect(Object.keys(general[0].response).sort()).toEqual(['displayName','publication','schema','scope','starId']);
+ const text=view.container.textContent;
+ for(const probe of CONTENT_PROBES)expect(text).not.toContain(probe);
+ expect(text).not.toMatch(STATUS_WORDING);
+ expectNoLeaks(view);view.unmount();
 });
