@@ -1,0 +1,41 @@
+{
+  "schema": "b3.phu-the-d2-successor-provenance/1",
+  "scope": "RESEARCH_ONLY",
+  "method": "NONE",
+  "releaseAuthority": "NONE",
+  "registration": "NOT_REGISTERED",
+  "publication": "WITHHELD",
+  "predecessorCommit": "5bd73fd9deff2c33ec8e1e59680786f94ed4c44d",
+  "proposalCommit": "83ff3b1d648b9961e762f1e0491f78afe72c2bab",
+  "files": [
+    {
+      "path": "docs/knowledge/research/v3-p2-phu-the-units-d2/phu-the-units-d2.json",
+      "sha256": "2a06cc2631e10e6cd5c34332e10a0dedaf61bf0b12347a24b71368b8f50b06bf",
+      "proposedSha256": "1cd97f223677551133031a226be96b70414caa3e343096e4ed2641a5b8c713cd"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-phu-the-units-d2/units.src.mjs",
+      "sha256": "14b85d6397352be86f8c24f9a0a1b854a1cc7797a76449150d3fa62da28a2e1a",
+      "proposedSha256": "2fbf08ea9dd667dd63fee8a8f38d8d289e084f74da52328e40cd197559576d5c"
+    },
+    {
+      "path": "docs/knowledge/research/v3-p2-phu-the-units-d2/tools/search-witnesses.mjs",
+      "sha256": "62e03190d65e715551a71dfc5a84df73277e4444bdd435cf0964b160b05f6263",
+      "proposedSha256": "83bc90900188c9276c6f14996efa61033c643d38bb06bb63ddb17d2dc4a77ff5"
+    }
+  ],
+  "successorUnitDigest": "66eb3b99b1034395748e6d80d5df8765d09238e4063c3780aaa25c1ef23c0867",
+  "allowedChangedFields": [
+    "exclusion",
+    "conventions",
+    "alternatives",
+    "nodes",
+    "exclusionArms"
+  ],
+  "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 592,
+    "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+    "original": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。"
+  }
+}
