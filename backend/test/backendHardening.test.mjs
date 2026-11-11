@@ -288,7 +288,9 @@ try {
         assert.deepEqual(semanticsLines(V3_INPUTS), [
             "import {compileP2Placement,quanLocRelationDigest} from '../semantics/interpretationV3/p2Encoding.js';",
             "import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '../semantics/interpretationV3/quanLocRelations.js';",
-            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';"
+            "import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';",
+            // Pure contract metadata (no imports, env or I/O); added by the reviewed P2-SETS decision hook (954b2ac4) to validate servedUnder.
+            "import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';"
         ], 'v3Inputs.js compiles frozen units and derives the pinned Quan Loc relation successor and reviewed digests only');
         // The V3 gateway takes only the owner-capability loader and its inspectors (gateway amendment of 2026-11-05).
         const V3_RUNTIME = 'knowledge/v3Release/v3Runtime.js';
