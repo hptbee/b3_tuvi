@@ -8,6 +8,8 @@ import { createExecutionEvidence } from './testExecutionEvidence.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/fiveMajorQuanTaiControls.test.mjs',
+    '../docs/engineering/major-remaining/five-cell-phu-no/verify.test.mjs',
     'test/runTestsScheduling.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/p2TravelCohortPreparation.test.mjs',
@@ -295,6 +297,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/thaiDuongMenhCalendar.integration.test.mjs',
     'test/releaseAudit.test.mjs',
     'test/p2CanonicalRegistration.integration.test.mjs',
     'test/b19d19Preparation.integration.test.mjs',
