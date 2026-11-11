@@ -1,6 +1,6 @@
 {
   "schema": "b3.supporting-campaign-inventory/1",
-  "evaluationAsOf": "2026-11-07T16:21:19.000Z",
+  "evaluationAsOf": "2026-11-11T12:00:00.000Z",
   "authority": "ENGINEERING_INVENTORY_NOT_EDITORIAL_OR_SOURCE_AUTHENTICATION",
   "scope": {
     "general": "Actual canonical packet, governed artifact and runtime projection",
@@ -10,10 +10,10 @@
   "totals": {
     "identities": 79,
     "canonical": 52,
-    "generalReleased": 37,
-    "generalWithheld": 15,
+    "generalReleased": 44,
+    "generalWithheld": 8,
     "unregistered": 27,
-    "generalRuntimeProjectedReleased": 37,
+    "generalRuntimeProjectedReleased": 44,
     "contextualPotentialCells": 948,
     "contextualSourceLocatedCells": 11,
     "contextualHeadingDiscovery": {
@@ -336,14 +336,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thien_khong",
-        "sourceRevision": "a2757bf421c1fd5104d3bf24066443641a9cdc32bdfec5201113455837dba35b",
-        "contentDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
-        "editorialVersion": "supporting-source-closure-2.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "ce02ebd7fbb48ff0d8e48fc2623ff7f22fe0522b46d033e42235f7e8cc38bee6",
+        "contentDigest": "1c32eb4b36e4d3aa779c675a994a38c157b0b3408b3fc46682f6635e6c6346a6",
+        "editorialVersion": "supporting-source-closure-2.1+thien_khong.r8",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -2068,14 +2066,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.dao_hoa",
-        "sourceRevision": "8a979b3944a244359d9934a3004e34e9a507b54462c491434cdafaf9712d7981",
-        "contentDigest": "edcd144aefe4d65375eb13881e2226436344fdaa7003298f2907abb0682f7e9e",
-        "editorialVersion": "supporting-source-closure-2.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "0091bbb40909ddb19b8b8a86f4263ccdb76bbc1614e9951fc388a261d5eece8e",
+        "contentDigest": "4e3d76201f96b22c13edf74d7d61f7f34508404ed3f2a5be77b3958dd71d542c",
+        "editorialVersion": "supporting-source-closure-2.1+dao_hoa.r8+dao_hoa.r9",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -2713,14 +2709,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.long_tri",
-        "sourceRevision": "61a2d6aded78ed92fe5cbead0fb720d5936c9cbb5f75b16b4191e80c27c0224f",
-        "contentDigest": "a4ecc44850b49416ea9764f08d4b91f0fdad5f0b493ea4eef57660aa6bee5ea9",
-        "editorialVersion": "supporting-source-closure-1.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "962cd9f9a6e5e72fa33a187275d701339cc636c86ed65803e050d80bb8b35b31",
+        "contentDigest": "8a32b94e314970221997f3dde9557a6527106aa0fa8eb7c34f14347dce7a3bb2",
+        "editorialVersion": "supporting-source-closure-1.1+long_tri.r8",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -2767,14 +2761,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.phuong_cac",
-        "sourceRevision": "84a78e1bdc2bb32e188e974f5500666c7103ef077954a321d1c03cbe5e68b12f",
-        "contentDigest": "489db2653938589ae54ae8e587a60c5999fee8ea87768210e10940df991da3e4",
-        "editorialVersion": "supporting-source-closure-1.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "935b8e1daee71f7d7df54f418469268c3e1e76996378a033b80302d4c9ac384c",
+        "contentDigest": "866bd78d1193185b751000981da99f316f03d73777bc5f18f6f615bac247f9e7",
+        "editorialVersion": "supporting-source-closure-1.1+phuong_cac.r8",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3186,14 +3178,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thien_quan",
-        "sourceRevision": "bfced811258c0a75122e707acaa88c16be301cdf3e08fe2ee5d0b76fa85e86e9",
-        "contentDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
-        "editorialVersion": "supporting-source-closure-1.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "498692e54b594dc88d1f25ffae8d0c80eca210a3be285a3f6254ede79a41045d",
+        "contentDigest": "c9d25cf6a38d34f8ea5c39ac59ba3028f6aff6ed2578fb54284d547f5fbc3d55",
+        "editorialVersion": "supporting-source-closure-1.1+thien_quan.r8",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3238,14 +3228,12 @@
       "general": {
         "canonical": true,
         "recordId": "supporting-stars-v1.thien_phuc",
-        "sourceRevision": "48ad2f341f5f72e8fdccd78840abac4c04d797955dd38e7034e5596874666dd2",
-        "contentDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
-        "editorialVersion": "supporting-source-closure-1.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "sourceRevision": "c3e78e28e48975bed77ab36fe98077e0214fa745e35db3ca79e55007b1cd19d2",
+        "contentDigest": "13be7cc98ae02c11907825b34846ace813ee7bdeb63f62220aec96735eededb6",
+        "editorialVersion": "supporting-source-closure-1.1+thien_phuc.r8",
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -3387,11 +3375,9 @@
         "sourceRevision": "21f3f04b330f25588e9a207fc26274a6c8db19a0fb79504847b0bed12695cd86",
         "contentDigest": "6f3e7b51dffb4b699b38657329192d2cead5bdba5538e20b02ab6ff071249fdf",
         "editorialVersion": "supporting-luu-ha.1",
-        "publication": "WITHHELD",
-        "runtimeProjection": "WITHHELD",
-        "releaseReasons": [
-          "AI_NO_DECISION"
-        ],
+        "publication": "RELEASED",
+        "runtimeProjection": "RELEASED",
+        "releaseReasons": [],
         "sourceAuthentication": "unverified",
         "rights": "UNRESOLVED",
         "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -20238,7 +20224,7 @@
     }
   ],
   "pins": {
-    "effectiveSupportingPacketSha256": "3a3c7472629a6b6190eb63d8f2b2ffa32d0f5e889cd9093097525bfd3181da6f",
+    "effectiveSupportingPacketSha256": "63517fbda5a42373a5c928bf9b5fd142ffd29dfbaac77e75b1d64e898a7d9260",
     "effectiveV3PacketSha256": "75c979ad82e7dcb2de3d6c532cfb0ae070182adee65d24e5f147e5e433f7a6ed",
     "files": [
       {
@@ -20295,7 +20281,7 @@
       },
       {
         "file": "backend/src/knowledge/stars/supporting-star-release.v1.json",
-        "sha256": "c943ef240fa0f5010e1e8267cb7d55c4dc6bb77b6629462ae9fa7e11451f80f9"
+        "sha256": "9fbb0adf86b2fc25e3271aac3b643d6e3dad1d263409181c1d0c1fce78dd3e1d"
       },
       {
         "file": "backend/src/knowledge/stars/supportingRegistrations.js",

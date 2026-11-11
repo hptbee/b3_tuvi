@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_phuc",
+  "reviewedDigest": "13be7cc98ae02c11907825b34846ace813ee7bdeb63f62220aec96735eededb6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:04Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Placement table checked against SC1-PHUC:2 animal tokens: Giap-Dau (kim ke), At-Than (hau), Dinh-Hoi (tru), Binh-Ty (thu), Ky-Dan, Mau-Mao (ngoc tho), Canh/Nham-Ngo (ma), Tan/Quy-Ty (xa). All eight mappings correct. 'Lay can nam sinh lam goc' matches SC1-PHUC:3; 'sao quy nhan' matches the heading SC1-PHUC:1.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Source has only 'tuoc loc uu' (one character for the quality); 'uu hau' adds 'hau'. It is a standard Sino-Vietnamese compound with the same sense and does not materially amplify, but a literal 'tuoc loc tot dep' would be marginally closer.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition kept exactly: birth-year stem Tan or Quy with the star at branch Ty; explicitly not palace stem, functional palace or viewing year; explicitly not extended to the other eight stems (count of eight is correct). The statement that the two conditions always co-occur follows from the placement rule.",
+          "locator": "sections[3].paragraphs[0-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source contains only one favourable clause and no adverse, sex-specific or period reading; nothing omitted. The unfavourable section correctly states the absence and refuses to infer adverse meaning for the other stems.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is natural and accurate; classical term 'tuoc loc' kept and glossed ('chuc tuoc va bong loc'). No Han characters in public text or theme label.",
+          "locator": "sections[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The scope ambiguity of the final verse clause (Tan/Quy only vs. closing for the whole star) is disclosed neutrally and the narrow reading is labelled as not chosen as standard. The remark that the heading 'quy nhan' may lean toward the broad reading is an editorial observation rather than a source statement; acceptable as it is framed tentatively. The overview's 'Cau noi ve y nghia ... gan voi nguoi sinh nam can Tan hoac Quy' states the narrow reading without a pointer to the limitation; consider adding 'theo cach hieu hep, xem phan Gioi han'.",
+          "locator": "sections[0].paragraphs[1]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; the reading is framed with 'Theo sach ghi' and an explicit non-guarantee. No medical, mortality, fertility or kin claims. No meaning inferred from the star name or placement; placement-is-not-meaning is stated.",
+          "locator": "sections[1].paragraphs[1]; sections[4].paragraphs[2]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to the self-titled online transcription of Toan Tap vol. 3 matches attributedTitle; no claim of authentication, rights clearance, review, release or approval status in public text. The AI-translation statement is supported (source is Chinese). Verse is paraphrased, not reproduced. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and the theme label against SC1-PHUC lines 1-3 (heading, placement verse, explanatory line). The eight-stem placement table, the Tan/Quy-at-Ty condition, the single favourable clause 'tuoc loc uu' and its framing are faithful; no conditions were invented or generalised, no adverse reading exists in the source to omit, no Han characters or status claims appear, and the scope ambiguity of the final clause is disclosed neutrally. Only LOW/INFO findings remain (minor 'uu hau' wording, optional cross-reference from the overview to the limitation). Approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

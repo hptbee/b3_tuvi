@@ -165,3 +165,21 @@ node docs/engineering/release-preparation/supporting-luu-ha-1/verify.mjs
 ```
 
 Pending held-workstream commands and current digest bindings live in its own source/handoff successor; they must be integrated and checked before this tracker treats them as branch acceptance. Final verification must separately record source/freeze/release/ledger checks, relevant backend and frontend acceptance, privacy/main-star compatibility, failures/unrun checks, actual final branch/main SHAs and the single final PR's merge state. Do not turn a local test into a hosted or deployment claim.
+
+---
+
+## Checkpoint 2026-11-11 — seven general records released after real two-reviewer approvals
+
+On `feature/phutinh` at `982812e5`, seven private exact-current review bundles were prepared (the other eight WITHHELD records need the pinned private Tân Biên PDF, which is not on this machine). Each was reviewed by independent registered `claude-opus-editorial` reviewers (model identity self-reported; no API request id). Six first-pass reviews were rejections and are recorded; wording revisions `REVISIONS-8.json` (six records) and `REVISIONS-9.json` (Đào Hoa, after a second-round disagreement) produced new digests that each received two independent approvals. Lưu Hà was approved twice at its original digest.
+
+| Record | Released digest (first 12) |
+| --- | --- |
+| `luu_ha` | `6f3e7b51dffb` |
+| `thien_quan` | `c9d25cf6a38d` |
+| `long_tri` | `8a32b94e3149` |
+| `phuong_cac` | `866bd78d1193` |
+| `thien_phuc` | `13be7cc98ae0` |
+| `thien_khong` | `1c32eb4b36e4` |
+| `dao_hoa` | `4e3d76201f96` |
+
+General supporting records: 52 canonical, **44 RELEASED**, 8 WITHHELD, 27 unregistered. The campaign inventory clock (`EVALUATION_AS_OF`) was advanced to `2026-11-11T12:00:00Z` so these reports count. Source authentication and rights stay UNRESOLVED. Reviewer model identity is self-reported and unverifiable from the repository; the owner must read the reports before merge. Still open: the eight held records (complete Tân Biên context), the 27 unregistered identities, the eight WITHHELD contextual units, frontend startup instability, and full backend/frontend runs.
