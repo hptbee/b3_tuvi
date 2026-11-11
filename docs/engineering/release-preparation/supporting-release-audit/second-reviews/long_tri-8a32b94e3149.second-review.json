@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "long_tri",
+  "reviewedDigest": "8a32b94e314970221997f3dde9557a6527106aa0fa8eb7c34f14347dce7a3bb2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:58:51Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The 'phúc nguyên (gốc phúc)' reading matches the Long Trì half of SC1-LP line 2 (the birth-year position is truly 福元). The theme's subjectUtf8Span (bytes 0-48) covers exactly those first 16 characters, up to and including the second full-width comma, so the Phượng Các half is not attributed to Long Trì. The placement worked example (Giáp Tý at Thìn; Ất Sửu counted from Thìn to Tỵ) and 'cả nam và nữ' match line 3. No copying at length.",
+          "locator": "SC1-LP:2-3; sections[0], sections[1], sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Glossing 'phúc nguyên' as 'mang tính chất phúc lành theo truyền thống' is a light paraphrase rather than a literal rendering. It stays within the source's favourable sense and does not amplify it.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The placement rule is kept exactly: start at Thìn as Tý and count forward to the birth-year branch. The source's statement that the rule applies to all charts regardless of sex (凡命不拘男女) is preserved. No palace, co-star, brightness or Tứ Hóa condition is invented. The theme is correctly marked conditional:false.",
+          "locator": "sections[3].paragraphs[0]; SC1-LP:3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The exclusion of other flying-star systems and annual (lưu niên) stars is a scope restriction the cited lines do not state. It narrows scope and adds no meaning, which is consistent with excludedScopes ANNUAL_AND_EIGHTEEN_FLYING_STAR_PROFILES_NOT_SUBSTITUTED, so it is not a defect.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source half for Long Trì contains only a favourable statement. It has no adverse, sex-specific or period reading, so nothing is omitted or softened. The emphatic 真 is carried as 'chính là'. The unfavourable section honestly says no adverse reading is given, and it warns against over-generalising the favourable one.",
+          "locator": "sections[1], sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is accurate and natural. The classical term 'phúc nguyên' is kept and glossed, the placement terms are correct ('đếm thuận', 'chi năm sinh', 'lá số gốc'), and there are no Han characters in the public text or facts.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited material shows no school disagreement, so an empty disputes list is appropriate. The limitations section acknowledges the gaps: a single online transcription, an AI-written Vietnamese rendering, and the narrow scope (no element, transformation, alias or shared group meanings).",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no claim about wealth, examinations, property or marriage, and the text explicitly declines to infer them. There is no medical, mortality, fertility or kin prediction and no certainty language. The text does not claim to be scientific, and it is framed as traditional knowledge rather than a personal conclusion.",
+          "locator": "sections[1].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The overview's remark that pair descriptions of Long Trì and Phượng Các found in other sources are not attributed to Long Trì refers to sources outside this bundle. It is a scope disclaimer, not a claim of meaning, so it is acceptable.",
+          "locator": "sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution is hedged correctly: 'một bản chép trên mạng ghi là Toàn Tập quyển ba' matches the attributedTitle and the destiny.to posting, with printEditionIdentification UNVERIFIED. The public text claims no authentication, rights, image check, review, release or approval status. The 'do AI soạn' statement describes the Vietnamese rendering only, which is accurate. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "sections[4].paragraphs[0]; citations[*].sourceDefinition"
+        }
+      ]
+    }
+  },
+  "summary": "I checked every public paragraph, the facts and the claims against SC1-LP lines 1-3 (the Long Trì and Phượng Các placement verse and its natal explanation). The only meaning statement, that the birth-year position is 'phúc nguyên', is confined to the Long Trì half of line 2 and is rendered at the source's strength. The placement rule, the worked example and the 'applies to men and women' scope match line 3 exactly. Neither the unfavourable section nor the limitations section invents meaning, there are no Han characters in the public text, no certain predictions, and no status claims. Provenance is correctly hedged. There are no HIGH or MEDIUM findings, and every dimension passes. Source authentication and rights remain unresolved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

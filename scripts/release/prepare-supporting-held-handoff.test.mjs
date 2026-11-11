@@ -1,18 +1,53 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {HELD_IDS,heldHandoff} from './prepare-supporting-held-handoff.mjs';
+import {readSupportingInputs,deriveSupportingStarRelease} from '../../backend/scripts/buildStarRelease.mjs';
+import {revisionFileNumber} from '../../backend/src/knowledge/stars/recordRevisions.js';
+import {sha256Hex} from '../../backend/src/knowledge/stars/starContent.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const generated=read('docs/engineering/supporting-campaign/held-review/handoff.generated.json');
+const inputs=readSupportingInputs(fileURLToPath(new URL('../../',import.meta.url)));
 const audit={...generated,records:generated.records.map(r=>({...r,release:r.publication,handoff:r.defaultHandoff}))};
+// The handoff file is the committed metadata snapshot taken while these records were held. Records may since have
+// advanced only through committed, rejection-motivated revisions and report-backed decisions; publication follows the
+// evaluator. No literal release counts or post-review digests.
+const revisions=Object.entries(inputs.revisions).sort(([a],[b])=>revisionFileNumber(a)-revisionFileNumber(b)).flatMap(([,x])=>JSON.parse(x).revisions);
+const identityOf=r=>({recordId:r.recordId,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion});
 test('held handoff binds exact current canonical ledger identities without publishing review input',()=>{
- const result=heldHandoff(audit),ledger=read('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json');
- const artifact=read('backend/src/knowledge/stars/supporting-star-release.v1.json');
+ const result=heldHandoff(audit),ledger=JSON.parse(inputs.aiLedger),packet=JSON.parse(inputs.packet);
+ const artifact=read('backend/src/knowledge/stars/supporting-star-release.v1.json'),derived=deriveSupportingStarRelease(inputs);
+ assert.deepEqual(artifact,derived.artifact);
+ assert.deepEqual(ledger,read('docs/knowledge/releases/supporting-stars-v1/ai-release-ledger.json'));
  assert.deepEqual(result.records.map(r=>r.starId),HELD_IDS);
- assert.deepEqual(artifact.stars.filter(r=>HELD_IDS.includes(r.starId)&&r.publication==='withheld').map(r=>r.starId).sort(),[...HELD_IDS].sort());
  for(const row of result.records){
-  const entry=ledger.entries.find(r=>r.starId===row.starId);
-  for(const key of ['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],entry[key],row.starId+':'+key);
+  const entry=ledger.entries.find(r=>r.starId===row.starId),record=packet.records.find(r=>r.starId===row.starId);
+  const ev=derived.evaluation.records.find(r=>r.starId===row.starId),item=artifact.stars.find(r=>r.starId===row.starId);
+  assert.deepEqual(identityOf(entry),identityOf(record),row.starId);
+  // Identity at handoff, then any later identity only through a contiguous committed revision chain from it.
+  const own=revisions.filter(r=>r.starId===row.starId),k=own.findIndex(r=>JSON.stringify(r.base)===JSON.stringify(identityOf(row)));
+  if(k<0)assert.deepEqual(identityOf(entry),identityOf(row),row.starId);
+  else{
+   const chain=own.slice(k);
+   for(let i=1;i<chain.length;i++)assert.equal(chain[i].base.editorialVersion,chain[i-1].editorialVersion,row.starId);
+   assert.equal(entry.editorialVersion,chain.at(-1).editorialVersion,row.starId);assert.equal(entry.recordId,row.recordId);
+   for(const rev of chain){
+    const text=inputs.reports[rev.motivatedBy.reportPath];assert.equal(typeof text,'string',rev.motivatedBy.reportPath);
+    const rep=JSON.parse(text);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[row.starId,rev.base.contentDigest,'rejected']);
+    assert.ok(entry.aiVerification.some(d=>d.reportPath===rev.motivatedBy.reportPath&&d.reviewedDigest===rev.base.contentDigest&&d.decision==='rejected'),row.starId);
+   }
+  }
+  // Decisions at handoff are preserved; every decision is a committed report with the pinned sha256.
+  assert.deepEqual(entry.aiVerification.slice(0,row.currentDecisions.length),row.currentDecisions,row.starId);
+  for(const d of entry.aiVerification){const text=inputs.reports[d.reportPath];assert.equal(typeof text,'string',d.reportPath);assert.equal(sha256Hex(text),d.reportSha256,d.reportPath);
+   const rep=JSON.parse(text);assert.deepEqual([rep.starId,rep.reviewedDigest,rep.decision],[row.starId,d.reviewedDigest,d.decision]);}
+  assert.deepEqual(entry.sourceAuthentication,{status:'UNRESOLVED'});assert.deepEqual(entry.rights,{status:'UNRESOLVED'});
+  // Publication only by the evaluator: release requires an approval of the exact current digest.
+  assert.equal(item.publication,ev.eligible?'released':'withheld',row.starId);
+  if(ev.eligible){assert.ok(entry.aiVerification.some(d=>d.decision==='approved'&&d.reviewedDigest===record.contentDigest),row.starId);assert.equal(item.contentDigest,record.contentDigest);}
+  else assert.deepEqual(item,{starId:row.starId,publication:'withheld'});
+  // The handoff itself never carries review input or publishes anything.
   assert.equal(row.publication,'withheld');assert.equal(row.source.authentication,'UNRESOLVED');assert.equal(row.source.rights,'UNRESOLVED');
   assert.equal(Object.hasOwn(row,'publicContent'),false);assert.equal(Object.hasOwn(row,'citations'),false);
  }

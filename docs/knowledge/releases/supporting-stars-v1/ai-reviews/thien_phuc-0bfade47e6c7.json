@@ -1,0 +1,123 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_phuc",
+  "reviewedDigest": "0bfade47e6c7222aa73a53b5de5e959b4fff377907e36f5ea7e6673906606a73",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:47:23Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Line 1 heading names the star a 'quý nhân tinh' (noble-person star) in the placement formula title. Public text never mentions this source designation. Not a fidelity error, but consider disclosing it as heading wording only (no classification adopted).",
+          "locator": "SC1-PHUC:1-1; publicContent.sections[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Placement rule checked against line 2: Giáp-Dậu, Ất-Thân, Đinh-Hợi, Bính-Tý, Kỷ-Dần, Mậu-Mão, Canh/Nhâm-Ngọ, Tân/Quý-Tỵ. Line 3 confirms the birth-year stem basis. The Tân/Quý-at-Tỵ tước lộc clause is a literal reading of line 2 ('Tân Quý gặp Rắn, tước lộc ưu'). No verse text is reproduced in public content.",
+          "locator": "SC1-PHUC:2-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The conditions (birth-year stem Tân or Quý; physical branch Tỵ; not palace stem, functional palace or viewing year) are kept as the source states and not generalised. For these two stems the placement rule always puts the star at Tỵ, so the two conditions always occur together. That is correct but redundant.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Strength is softened. The source says 爵祿優, i.e. rank and emolument are excellent or abundant ('ưu'). The public text says only 'lời tước lộc thuận', and 'thuận' (smooth, favourable) is weaker than 'ưu'. The degree word is lost. Fix: replace 'câu nguồn dùng lời tước lộc thuận: biểu tượng địa vị và bổng lộc theo truyền thống' with 'câu nguồn ghi tước lộc ưu hậu, tức chức tước và bổng lộc tốt đẹp, theo cách nói truyền thống'. Apply the same change to the theme label: 'Tước lộc ưu hậu khi sinh năm Tân hoặc Quý, Thiên Phúc tại Tỵ'.",
+          "locator": "publicContent.sections[1].paragraphs[0]; facts.themes[0].labelVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "The source section has no adverse, women-only, men-only or period (hạn / lưu niên) reading. The unfavourable section correctly says none is stated, so nothing is silently omitted.",
+          "locator": "publicContent.sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "English and internal jargon appears in public Vietnamese: 'profile natal', 'review editorial', 'Hồ sơ ... chỉ biên soạn', and 'mệnh đề diễn giải tự động'. Fix: replace 'Đối chiếu an sao giúp xác định chủ thể và profile natal; an đúng vị trí không tự chứng minh nghĩa sao.' with 'Quy tắc an sao chỉ cho biết sao nằm ở đâu trong lá số gốc; vị trí an sao tự nó không nói lên ý nghĩa của sao.' Delete 'Điều kiện chỉ được lưu như lời nguồn, chưa phải mệnh đề diễn giải tự động.' (see provenance finding).",
+          "locator": "publicContent.sections[4].paragraphs[1]; sections[3].paragraphs[0]; sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "'nhánh Tân hoặc Quý' is a misleading term. In Tử Vi 'nhánh' reads as 'chi' (earthly branch), but Tân and Quý are heavenly stems (can), and Tỵ is the branch in the same sentence. Fix: replace every 'nhánh Tân hoặc Quý' / 'nhánh này' with 'người sinh năm can Tân hoặc Quý' / 'trường hợp này'.",
+          "locator": "publicContent.sections[0..2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Toàn Tập quyển ba' should name the work: 'Tử Vi Đẩu Số Toàn Tập, quyển ba (theo tiêu đề bản chép)'.",
+          "locator": "publicContent.sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The classical Chinese is ambiguous and the record does not say so. In this 7-character placement quatrain, the closing words '爵祿優' can be read narrowly (only Tân/Quý at Tỵ, the record's reading) or as a closing tag for the whole verse, i.e. for Thiên Phúc in general. The heading calling the star a 'quý nhân tinh' supports the second reading. Public text asserts the narrow reading ('Các can khác ... chưa có nghĩa riêng') without saying another reading exists. Fix: add to Giới hạn: 'Câu cuối của bài phú có thể hiểu là chỉ nói riêng về can Tân, Quý, hoặc là lời kết chung cho cả sao; hồ sơ này theo cách hiểu hẹp và chưa chọn cách hiểu nào là chuẩn.' Alternatively, escalate on this span (criterion: ambiguous classical Chinese).",
+          "locator": "SC1-PHUC:2-2; publicContent.sections[0], sections[2]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal authentication and review status, which is beyond the source and is the platform's job: 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.' and 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất.' Fix: delete both sentences. Keep only something like 'Nội dung dựa trên một bản chép trên mạng, tự ghi là Tử Vi Đẩu Số Toàn Tập quyển ba; phần chữ Hán do AI chép và chuyển ý.'",
+          "locator": "publicContent.sections[4].paragraphs[0]; sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "No certain prediction is made, and the disclaimer against guaranteeing rank or income is appropriate.",
+          "locator": "publicContent.sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public content states rights, authentication and review status ('kiểm ảnh bản in', 'nguyên bản đã xác thực', 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất'). These statuses are internal, and the platform appends the single canonical disclosure. Fix: delete these phrases (see unsupported_assertions). Attribution to the self-described Toàn Tập vol. 3 web transcription may stay.",
+          "locator": "publicContent.sections[4]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Internal pipeline status leaks into the conditions section: 'Điều kiện chỉ được lưu như lời nguồn, chưa phải mệnh đề diễn giải tự động.' Fix: delete the sentence.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han (CJK) characters appear in publicContent. The source verse is not reproduced, only paraphrased. sourceAuthentication and rights remain UNRESOLVED and are not claimed.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of supporting-stars-v1.thien_phuc against SC1-PHUC lines 1-3 (Toàn Tập vol. 3 working transcription, section 'An Thiên Phúc quý nhân tinh quyết'). The placement rule and the Tân/Quý-at-Tỵ conditions are reproduced faithfully. There is no Han in public text and no certain prediction. The record is rejected. Public text states internal authentication, rights and review status, and leaks pipeline status (HIGH). It weakens 爵祿優 ('ưu', excellent) to 'thuận' (MEDIUM). It uses English and internal jargon and the misleading term 'nhánh' for heavenly stems (MEDIUM). It asserts a narrow reading of an ambiguous verse ending, possibly a general closing tag for the star, without disclosing the alternative (MEDIUM).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

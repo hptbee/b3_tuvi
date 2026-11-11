@@ -1,0 +1,138 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_khong",
+  "reviewedDigest": "acb66276942ec2d406c685466072a91e6993045dae02646a0ce170cd1a7a619b",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:47:30Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The cited Tân Biên heading (SC2-T1-KHONG line 1) reads '3.22. Thiên Không (Hỏa)', but facts.attributes is empty and the public text says 'Không tạo ... hành ... từ mục này'. That implies the section gives no element, when the source does state Hỏa. Either render it as a source-attributed attribute ('Tân Biên ghi hành Hỏa ở tiêu đề mục 3.22') or disclose it explicitly ('Tiêu đề mục ghi hành Hỏa; hồ sơ này chưa dùng hành đó làm thuộc tính chung'). Do not withhold it silently.",
+          "locator": "sections[5].paragraphs[1]; SC2-T1-KHONG:1-1"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Calling the Toàn Tập passage 'chỉ hỗ trợ định danh theo phép an' misstates the cited lines. SC2-Q-KHONG line 2 also carries interpretive verse: Thân and Mệnh should not meet the star, plus the Lộc Tồn/two-chủ clause. Line 3 itself explains that 'hai chủ' means Mệnh chủ and Thân chủ. Only the combination rule is unresolved, not the whole passage.",
+          "locator": "sections[5].paragraphs[1]; SC2-Q-KHONG:2-3"
+        },
+        {
+          "severity": "INFO",
+          "text": "Tân Biên lines 2-4 are paraphrased faithfully: hoang hủy, phá tán, gian hùng, quỷ quyệt, chẳng làm nên việc gì; Mệnh with Không–Đào gives xảo trá, đa mưu, túc trí; Mệnh with Không–Hồng gives thích ẩn dật, tu hành. Placement before Thái Tuế is supported by SC2-P-KHONG:2-3 and SC2-Q-KHONG:3.",
+          "locator": "sections[0..3]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both conditional tails are kept limited to cung Mệnh with the named co-host (Đào, Hồng) in the same palace. They are explicitly not generalised to other palaces or applied automatically. Placement by year branch rather than hour or current year matches SC2-Q-KHONG:3. Source names Đào/Hồng are kept unexpanded, which is acceptable.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Adverse Toàn Tập readings are silently omitted. SC2-Q-KHONG line 2 says Thân and Mệnh by nature should not meet Thiên Không. It then says that if the two chủ (Mệnh chủ, Thân chủ) and Lộc Tồn meet it, the King of Hell does not fear your heroism, a strongly adverse, mortality-flavoured reading. The public text discloses only that a compound clause exists and gives no polarity. It does not mention the Thân/Mệnh warning at all. Add, for example: 'Bản chép Toàn Tập (quyển 3) có câu thơ cho rằng cung Thân, cung Mệnh vốn không nên gặp Thiên Không; lại ghi nếu hai chủ (Mệnh chủ, Thân chủ) và Lộc Tồn gặp sao này thì theo sách ghi là điềm rất xấu, câu thơ nói Diêm Vương chẳng sợ người anh hùng. Phép kết hợp chưa được phân giải nên chưa biên soạn thành điều kiện áp dụng, và đây không phải lời đoán chắc chắn về thọ yểu của ai.'",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]; SC2-Q-KHONG:2-2"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Đây là mô tả truyền thống ..., không xác định phẩm hạnh hoặc sự kiện của một người' risks reading as a weakening of the morality reading (OD-INTERP-02). Prefer a neutral traditional frame such as 'Theo sách ghi, ...' instead of a disclaimer that negates the reading.",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The Tân Biên adverse readings keep their full strength, and the mixed Không–Đào sentence is not split to drop xảo trá. The source has no women-only, men-only or period readings.",
+          "locator": "sections[1..2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text contains internal engineering jargon that readers cannot understand: 'mệnh đề P2/P3', 'biệt danh toàn cục' and 'review editorial' (English). Remove these, or rewrite as plain Vietnamese, e.g. 'Hồ sơ này không suy rộng thêm tên gọi khác hay thuộc tính từ mục này.'",
+          "locator": "sections[5].paragraphs[0]; sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'kèm giới hạn nhưng chẳng làm nên việc gì' is awkward. 'Chẳng làm nên việc gì' is itself an adverse reading, not a limitation. Rewrite as '..., quỷ quyệt, nhưng chẳng làm nên việc gì.'",
+          "locator": "sections[2].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Giữ nguyên chữ trong chứng cứ, kể cả cách chép tọa chủ ở câu Không–Hồng' is an internal transcription note. It does not belong in reader-facing text, or it should be phrased as 'Bản chép ghi \"tọa chủ\" ở câu Không–Hồng.'",
+          "locator": "sections[5].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The Toàn Tập gap is mis-scoped. The text calls the passage identity-only and leaves the compound clause 'chưa được phân giải'. It does not acknowledge that the passage contains adverse natal readings which are deliberately not compiled. State what the passage says, as in the polarity fix, and that it comes from one working transcription whose print edition is unidentified.",
+          "locator": "sections[4].paragraphs[0]; sections[5].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The year-based versus hour-based identity distinction is shown neutrally. However, the hour-based 'truyền thống Địa Không' is asserted without any cited line in this bundle. Keep the statement hedged, or attribute it.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "claims.disputes[].descriptionVi contains Han characters (天空, 二主祿存). They are not in publicContent, but they must never be surfaced publicly as written.",
+          "locator": "$.disputes[0..1].descriptionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal authentication, rights and review status: 'chưa kiểm ảnh hoặc xác thực bản in, quyền sử dụng và review editorial còn thiếu'. That is internal status, and the platform appends the canonical disclosure. Delete the clause. Acceptable replacement: 'Tân Biên ở đây là bản điện tử chép lại.'",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'không gọi đó là bảo đảm phúc lộc' is an editorial gloss with no counterpart in SC2-T1-KHONG:4. Drop it, or keep strictly to 'nguồn ghi thích ẩn dật, tu hành'.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Rights, authentication and editorial-review status are declared in public content ('chưa kiểm ảnh hoặc xác thực bản in, quyền sử dụng và review editorial còn thiếu'). Status belongs only in the internal record and the platform disclosure. Remove it from sections[5].paragraphs[0].",
+          "locator": "sections[5].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tân Biên mục 3.22 and the placement sections is correct, with no lengthy reproduction. unresolved.sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "citations"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of supporting-stars-v1.thien_khong (digest acb66276...a619b) against SC2-T1-KHONG:1-4, SC2-Q-KHONG:1-3 and SC2-P-KHONG:1-3. The public content has no Han characters, and the Tân Biên paraphrase and Mệnh-only conditions are faithful. The record is rejected for four reasons. (1) Public limitations text states rights, authentication and review status. (2) The adverse Toàn Tập readings (Thân/Mệnh should not meet the star; the two-chủ plus Lộc Tồn clause, a mortality-flavoured reading) are omitted without any polarity disclosure, and the passage is mischaracterised as identity-only. (3) The Hỏa element in the cited heading is withheld without disclosure. (4) Internal jargon (P2/P3, review editorial) appears in reader-facing text.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

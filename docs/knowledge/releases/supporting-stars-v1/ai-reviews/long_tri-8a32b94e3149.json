@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "long_tri",
+  "reviewedDigest": "8a32b94e314970221997f3dde9557a6527106aa0fa8eb7c34f14347dce7a3bb2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:05Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable reading ('vị trí Long Trì an theo năm sinh chính là \"phúc nguyên\"') matches SC1-LP:2 '生年便是福元真'. The placement rule (start Tý at Thìn, count forward to the birth-year branch), the Giáp Tý -> Thìn and Ất Sửu -> Tỵ examples, and 'cả nam và nữ' ('凡命不拘男女') all match SC1-LP:3. No Phượng Các clause has been given to Long Trì. Nothing is quoted at length.",
+          "locator": "sections[1].paragraphs[0]; sections[3].paragraphs[0]; SC1-LP:2-3"
+        },
+        {
+          "severity": "LOW",
+          "text": "The gloss 'tức mang tính chất phúc lành theo truyền thống' interprets '福元' slightly; it is mild and labelled traditional. The word '真' ('thật') is carried by 'chính là'. Acceptable.",
+          "locator": "sections[1].paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The theme is unconditional, as the source states it. The counting rule and the sex-neutral scope are kept exactly. No palace, star or Tứ Hóa condition is invented. The natal-only scope is framed as this section's own limit ('Phần này chỉ dùng...'), not as a source claim.",
+          "locator": "sections[3].paragraphs[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source gives only the favourable 'phúc nguyên' for Long Trì. It has no unfavourable, women-only, men-only or period reading for Long Trì, so nothing was omitted. The unfavourable section correctly says that none is stated and warns against over-generalising the favourable reading. Nothing is amplified: specific wealth, examination, property or marriage outcomes are explicitly not inferred.",
+          "locator": "sections[1]; sections[2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The Vietnamese is natural and accurate. The classical term 'phúc nguyên' is kept with the gloss 'gốc phúc'. The palace and year names (Thìn, Tỵ, Tý, Sửu, Giáp Tý, Ất Sửu) are correct. 'Đếm thuận' correctly renders '順行/順數'.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There are no disputes. The gaps are acknowledged in public text: a single web transcription, an AI-authored Vietnamese rendering, a narrow core that is not the full corpus, and shared pair/group meanings and other flying-star systems or annual stars that are excluded rather than substituted.",
+          "locator": "sections[0]; sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The cautionary sentence 'Không nên suy từ đó rằng có Long Trì thì lá số chỉ còn điều tốt...' is an editorial caution, not a source claim. It is appropriate and asserts no meaning. There is no certain prediction, no scientific claim and no medical, mortality or kin content. No meaning is inferred from the star name or from placement; this is stated explicitly in limitations.",
+          "locator": "sections[2].paragraphs[0]; sections[4].paragraphs[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution matches the source definition: an online transcription attributed to Toàn Tập quyển ba, with the print edition unidentified. The public text makes no rights, authentication, image-check, review, release or approval claim. The AI-rendering statement is supported. The public text contains no Han characters; nameHan exists only in internal claims. Rights and authentication remain UNRESOLVED.",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public sentence and the theme fact against SC1-LP lines 1-3: the Long Trì half of the verse, '福元', and the natal placement explanation with its examples and sex-neutral scope. The favourable 'phúc nguyên' reading is faithful and not amplified. The placement rule and examples are exact. The source has no adverse, sex-specific or period reading for Long Trì, so nothing was omitted. The public text has no Han and no status claims, and the gaps and excluded scopes are disclosed. All seven dimensions PASS; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

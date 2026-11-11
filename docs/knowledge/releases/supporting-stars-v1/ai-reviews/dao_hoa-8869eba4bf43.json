@@ -1,0 +1,108 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "dao_hoa",
+  "reviewedDigest": "8869eba4bf43d5d9e9b875f92e1f9573cecca2a1b9487246d90300f05a61fc3a",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:59:30Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The rendering 'phạm điều kỵ ngay trước mặt' adds the verb 'phạm' (to commit or violate), which makes the person the one who breaks a taboo. The clause 亥卯未鼠當頭忌 has no such verb. It only says that at Tý there is a taboo (忌) qualified by 當頭. It also fixes 當頭 to the single gloss 'ngay trước mặt' and does not disclose that the phrase is terse and ambiguous: it can also be read as positional, since Tý heads the twelve branches. Suggested fix: 'Theo sách ghi, người sinh năm Hợi, Mão hoặc Mùi có Đào Hoa Sát an tại Tý thì gặp điều kỵ \"đương đầu\" (đương đầu kỵ; có thể hiểu là điều kỵ ngay trước mặt); sách không nói rõ kỵ việc gì.'",
+          "locator": "publicContent.sections[2].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Placements check out against SC2-Q-DAO:2: Dần/Ngọ/Tuất at Mão (兔), Thân/Tý/Thìn at Dậu (雞), Hợi/Mão/Mùi at Tý (鼠), Tỵ/Dậu/Sửu at Ngọ (馬). The birth-year basis matches line 3 (以生年為主). 'làm loạn nhân luân' faithfully renders 亂人倫.",
+          "locator": "SC2-Q-DAO:2-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Conditions are kept exactly: the birth-year branch group is paired with the physical branch palace, which is supported by 以生年為主 and 卯宮. The text gives no day-branch, viewing-year or functional-palace substitution, and invents no condition.",
+          "locator": "publicContent.sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both adverse readings appear at full strength under 'Theo sách ghi', and 'làm loạn nhân luân' is kept verbatim alongside its gloss. No favourable reading is invented. The source has no women-only, men-only or period reading. The omission of lưu niên stars is disclosed in the limitations.",
+          "locator": "publicContent.sections[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "The limitations line lists only 'nghĩa tốt của cặp Đào–Hồng' as excluded. The exclusion (SHARED_DAO_HONG_MEANINGS_NOT_DISTRIBUTED) covers shared readings of both polarities, so this line could suggest that only favourable shared readings were left out. The overview already states the full exclusion ('không lấy nghĩa chung của cặp Đào–Hồng'). Suggested wording: 'nghĩa chung (tốt và xấu) của cặp Đào–Hồng'.",
+          "locator": "publicContent.sections[5].paragraphs[1]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In 'phạm điều kỵ ngay trước mặt (đương đầu kỵ)', the verb 'phạm' carries an active-violation sense that is absent from 忌. Also, 'đương đầu' in modern Vietnamese usually means 'to confront', so the parenthetical term may mislead readers unless it is glossed as a classical term. Replace 'phạm' with a neutral verb ('gặp' or 'có') and gloss 'đương đầu' explicitly as the classical 當頭 (see the source_fidelity fix).",
+          "locator": "publicContent.sections[2].paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The text says flatly that 'Sách không luận tốt hay xấu cho hai nhóm này' (Dần/Ngọ/Tuất and Tỵ/Dậu/Sửu). The verse does attach imagery to those groups (兔茅裡出 'thỏ ra từ trong cỏ tranh', 馬南方走 'ngựa chạy về phương nam'). Treating that imagery as a placement mnemonic only, while treating 當頭 in the same verse as meaningful, is an editorial interpretation, and the disputes section does not disclose it. Add to 'Khác biệt nguồn': 'Câu thơ còn có hình ảnh cho hai nhóm kia (thỏ ra từ cỏ tranh; ngựa chạy về phương nam); ở đây coi đó là lời chỉ nơi an sao (Mão, Ngọ), sách không giải thích thêm nên không suy ra nghĩa tốt hay xấu.' Also soften the favourable-section sentence to 'Sách không giải thích nghĩa tốt hay xấu cho hai nhóm này.'",
+          "locator": "publicContent.sections[1].paragraphs[0]; publicContent.sections[4].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The text keeps 亂人倫 broad and does not invent an object or outcome for 忌, which matches the recorded TERSE_SOURCE_SCOPE dispute. The single-transcription basis is disclosed.",
+          "locator": "publicContent.sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no medical, mortality, fertility or kin-harm prediction. The certainty disclaimer ('không phải lời đoán chắc chắn') is present. The only over-specification ('phạm') is recorded under source_fidelity.",
+          "locator": "publicContent.sections[2].paragraphs[2]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The record identifies the 桃花殺 of this section with the dao_hoa star. This is consistent: the placement table is identical to the standard Đào Hoa placement. The public text calls it 'Đào Hoa Sát' throughout and draws no meaning from the name.",
+          "locator": "publicContent.sections[0].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is accurate: 'một bản chép mạng tự ghi là Toàn Tập quyển ba' matches the attributedTitle and the UNVERIFIED print-edition status. The AI-translation statement is supported. No Han characters appear in public text. The text states no rights, authentication, image-check, review or release status. Quotation is limited to short transliterated terms.",
+          "locator": "publicContent.sections[5].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked all public sections and facts against SC2-Q-DAO lines 1-3 (安桃花殺訣 verse and its birth-year note). The placements, the birth-year condition, the 亂人倫 reading, the death/certainty framing, the absence of Han characters and the provenance wording are all correct. The record is rejected on two MEDIUM issues. First, the Hợi/Mão/Mùi reading adds the verb 'phạm' and fixes the ambiguous 當頭 to one gloss without disclosure (source_fidelity, vietnamese_accuracy). Second, the claim that the book gives no reading for the Dần/Ngọ/Tuất and Tỵ/Dậu/Sửu groups silently discards the verse's imagery for those groups instead of disclosing that interpretive choice (disputes_and_gaps). A LOW wording issue in the limitations (only the 'nghĩa tốt' of the Đào–Hồng pair is named as excluded) should also be fixed.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

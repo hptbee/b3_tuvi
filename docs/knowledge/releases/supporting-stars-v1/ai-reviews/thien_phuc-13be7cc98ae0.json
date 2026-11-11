@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_phuc",
+  "reviewedDigest": "13be7cc98ae02c11907825b34846ace813ee7bdeb63f62220aec96735eededb6",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:58:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'tước lộc ưu hậu' renders 爵祿優; 優 alone means excellent/abundant and 'hậu' is an idiomatic Vietnamese addition. The gloss 'chức tước và bổng lộc tốt đẹp' keeps the strength; no amplification of substance. Optional: 'tước lộc ưu (tốt đẹp)'.",
+          "locator": "sections[1].paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "Placement table checked against SC1-PHUC:2: Giáp-Dậu (金雞), Ất-Thân (猴), Bính-Tý (鼠), Đinh-Hợi (豬), Mậu-Mão (玉兔), Kỷ-Dần, Canh/Nhâm-Ngọ (馬), Tân/Quý-Tỵ (蛇). All correct. Line 3 (生年十干為主, 甲→酉, 乙→申) supports 'can năm sinh làm gốc'.",
+          "locator": "sections[3].paragraphs[2]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Bài quyết lấy can năm sinh làm gốc' attributes line 3 (a prose explanation following the verse) to the verse itself; acceptable as the section as a whole, but 'Lời giải kèm bài quyết' would be more exact.",
+          "locator": "sections[3].paragraphs[2]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The meaning clause is kept to birth-year stem Tân or Quý with Thiên Phúc at physical branch Tỵ; explicitly not extended to other stems, not functional palace, not palace stem, not viewing year. The observation that the two conditions always co-occur follows from the placement rule and is correct.",
+          "locator": "sections[3].paragraphs[0-1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited lines contain only one favourable reading and no adverse, sex-specific or period reading; the unfavourable section correctly states none is given and does not invent a negative reading for the other eight stems. The favourable reading is neither softened nor amplified; the non-guarantee caveat does not weaken the classical statement.",
+          "locator": "sections[2].paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Natural Vietnamese, classical terms (tước lộc, can, chi, an sao, bài quyết, sao quý nhân) kept. No Han characters in public text.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The scope ambiguity of 辛癸逢蛇爵祿優 (Tân/Quý only vs. a general closing line for the star) is disclosed neutrally. Minor tension in 'Phần này theo cách hiểu hẹp và chưa chọn cách hiểu nào là chuẩn'; it reads as: the narrow reading is applied in practice while neither reading is adopted as correct. Acceptable; could say 'tạm áp dụng cách hiểu hẹp'.",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The limits (single online transcription, AI translation, no five-element/transformation/alias/combination content) are acknowledged.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No certain prediction; the reading is framed 'Theo sách ghi' and 'theo cách nói truyền thống' and disclaims any personal guarantee. The 'sao quý nhân' wording comes from the title and is explicitly not used to classify the star. No meaning is inferred from the star name or placement.",
+          "locator": "sections[0].paragraphs[0]; sections[1]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution is hedged ('theo tiêu đề bản chép', 'bản chép trên mạng, tự ghi là ... quyển ba'). The public text makes no claim about rights, authentication, image checks, review or release. The AI-translation statement is consistent with the bundle. The source is paraphrased, not reproduced.",
+          "locator": "sections[0].paragraphs[0]; sections[4].paragraphs[0]"
+        }
+      ]
+    }
+  },
+  "summary": "Checked every public statement against SC1-PHUC lines 1-3 (title 安天福貴人星訣, the placement verse and its natal explanation). The ten-stem placement table, the single favourable clause for Tân/Quý at Tỵ, the condition binding (birth-year stem, physical branch, not functional palace or viewing year), the absence of adverse or sex/period readings, and the scope ambiguity of the final clause are all rendered faithfully and with appropriate hedging. There is no Han text and no status claim in public text, and nothing is inferred from the star name or placement. Only LOW/INFO wording notes remain; approved.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

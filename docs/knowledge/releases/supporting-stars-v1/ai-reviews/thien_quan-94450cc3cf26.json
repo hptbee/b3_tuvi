@@ -1,0 +1,114 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "supporting-stars-v1",
+  "starId": "thien_quan",
+  "reviewedDigest": "94450cc3cf26615de08f392f5cbf2e28124626a561e1537ca75e2ab96a72c128",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T10:47:28Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The overview asserts that Tan Bien has a shared Thien Quan-Thien Phuc reading ('không lấy cả lời chung Thiên Quan–Thiên Phúc trong Tân Biên'). No cited line supports the existence or content of that Tan Bien text. Either remove the clause or keep only a neutral scope statement such as 'Không gộp lời luận chung của Thiên Quan với sao khác.'",
+          "locator": "sections[0].paragraphs[0]"
+        },
+        {
+          "severity": "LOW",
+          "text": "Line 2 ends with '其人貴顯可先知' ('that person's nobility and eminence can be foreknown'). The 'can be foreknown' (khả tiên tri) nuance is not rendered. This is acceptable given the no-certain-prediction rule, but you could add 'theo lời sách, có thể biết trước người ấy quý hiển' with the traditional frame.",
+          "locator": "SC1-QUAN:2-2"
+        },
+        {
+          "severity": "INFO",
+          "text": "The rest is consistent with the cited lines. The heading 安天官貴人星訣 matches 'mục an Thiên Quan quý nhân'. 貴顯 matches 'quý hiển'. Line 3 (placement by the birth-year Heavenly Stem, 本命生年十干) matches the conditions paragraph. Nothing is copied at length.",
+          "locator": "SC1-QUAN:1-3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source attaches 其人貴顯 to the star as placed by the birth-year stem, with no palace, co-star, sex, brightness or Tu Hoa condition. The record states this correctly and invents no condition. The stem-to-branch mapping is not reproduced, which is acceptable.",
+          "locator": "sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited section gives only a favourable reading (貴顯). It has no adverse, women-only, men-only or period (han / luu nien) reading to render or disclose. The unfavourable section says this neutrally and does not overgeneralise. 'không bảo đảm một người sẽ có chức tước' is a non-certainty frame, not a softening of the polarity.",
+          "locator": "sections[1-2]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Public text mixes in untranslated English or internal jargon: 'profile natal' and 'review editorial'. 'nghĩa cặp/nhóm' uses slash shorthand, and 'hồ sơ' and 'chủ thể' read as internal pipeline vocabulary. Rewrite in natural Vietnamese, for example: 'Việc đối chiếu cách an sao chỉ giúp xác định đúng sao và lá số gốc; an đúng vị trí không tự chứng minh nghĩa sao. Không thêm ngũ hành, hóa khí, tên gọi khác, nghĩa theo cặp hay nhóm sao, hoặc kết luận cho riêng một người.'",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "LOW",
+          "text": "'Hồ sơ chỉ giữ nghĩa hẹp' and 'hồ sơ không tự thêm' use 'hồ sơ' (record) as a narrator. Prefer 'Phần này chỉ trình bày...' / 'không thêm...'.",
+          "locator": "sections[0].paragraphs[0]; sections[3].paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No school disputes exist in the bundle. The narrow scope (single working transcription, no full star corpus) is acknowledged. How the provenance status is worded is a defect under provenance_and_rights_constraints, not a missing-gap problem.",
+          "locator": "sections[4]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Public text states internal review/authentication/rights status: 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất.' Review and rights status is internal; the platform appends the canonical disclosure. Delete this sentence entirely.",
+          "locator": "sections[4].paragraphs[1]"
+        },
+        {
+          "severity": "HIGH",
+          "text": "Public text states image/authentication status: 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực hoặc nhân chứng độc lập với mọi bản sao khác.' This is equivalent to 'chưa đối chiếu ảnh gốc / chưa xác thực'. Replace the paragraph with a provenance-only statement, for example: 'Chỉ biên soạn câu riêng trong bài an Thiên Quan của một bản chép điện tử ghi là Toàn Tập quyển ba (bản chép do AI phiên lại từ bản đăng trên mạng).'",
+          "locator": "sections[4].paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Same two sentences as above. 'Xác thực lịch sử, quyền và review editorial chưa hoàn tất' and 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực...' put rights, authentication and review status in public content, which this record must not do. Remove both. The attribution itself ('bản chép ... Toàn Tập quyển ba', matching attributedTitle 紫微斗數全集卷三) is correct and can stay. Open statuses stay UNRESOLVED in the internal record only.",
+          "locator": "sections[4].paragraphs[0-1]"
+        },
+        {
+          "severity": "INFO",
+          "text": "No Han (CJK) characters appear in publicContent (sections or facts). The Han name appears only in claims.nameHan, which is internal.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Reviewed the single Thien Quan record against cited lines SC1-QUAN:1-3 (heading 安天官貴人星訣, the placement verse ending 其人貴顯可先知, and the birth-year-stem explanation). The favourable 'quý hiển' reading, the birth-stem placement basis, the absence of extra conditions, and the neutral statement that no adverse reading is given are faithful. The text contains no Han characters and makes no certain prediction. The record is rejected because the limitations section states authentication, image-verification, rights and editorial-review status in public text ('Xác thực lịch sử, quyền và review editorial chưa hoàn tất'; 'Chưa xác định hoặc kiểm ảnh bản in; không gọi đây là nguyên bản đã xác thực...'). It also mixes English and internal jargon ('profile natal', 'review editorial', 'hồ sơ', 'nghĩa cặp/nhóm') into the Vietnamese. Minor: the uncited reference to a Tan Bien shared Thien Quan-Thien Phuc reading should be removed or neutralised.",
+  "provenanceEvidence": "Independent Claude Code subagent review, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
