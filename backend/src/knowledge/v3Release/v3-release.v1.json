@@ -5,10 +5,10 @@
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
     "packetSha256": "75c979ad82e7dcb2de3d6c532cfb0ae070182adee65d24e5f147e5e433f7a6ed",
-    "aiLedgerSha256": "8da845191bc1397fd77640c1b4b035ab83d7c3291252856a1d2999e24e9e5585",
+    "aiLedgerSha256": "025181d44a0ebe1932c3454667ae6e5efdcb2bc7dafece138dc610c1bb969fd6",
     "aiReviewersSha256": "daeab684ad7f7722517e54b3e980c82296b1b4872cc78c87d762b1fc5c485eef",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "7c827ecd44b4b16fde0c222867e198d3504c98a0e193e9e43f333fdd1dc80eb7"
+    "reportsSha256": "1e8c146a03265e4da4f55817f9225cc5230b8ada8ba3b8ba0c340f7991169f8f"
   },
   "candidates": [
     {
@@ -2855,31 +2855,182 @@
     },
     {
       "candidateId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32",
+      "publicContent": {
+        "starId": "giai_than",
+        "palace": "dien_trach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Với Giải Thần tọa thủ tại cung Điền Trạch, Tân Biên luận rằng không thể giàu có lớn, của cải hay bị hao hụt."
+        ],
+        "conditionVi": "Xét Giải Thần tọa thủ tại cung Điền Trạch, theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ đúng lời luận về Giải Thần tại cung được nêu; không chuyển thành lời luận chung cho sao này ở mọi cung.",
+        "sourceExplanationVi": "Đoạn trước trong cùng mục nói chung về Thiên Giải, Địa Giải và Giải Thần; câu về giới hạn giàu có và hao hụt của cải nêu riêng Giải Thần tại Điền Trạch hoặc Tài Bạch.",
+        "relationNoticeVi": "Giữ riêng câu nói về Giải Thần; không chuyển lời luận chung của nhóm ba sao thành một lời luận riêng khác.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.47, trang 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo mục 3.47 của Tử Vi đẩu số tân biên, giữ điều kiện Giải Thần tọa Điền Trạch hoặc Tài Bạch."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f",
+      "publicContent": {
+        "starId": "giai_than",
+        "palace": "tai_bach",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Với Giải Thần tọa thủ tại cung Tài Bạch, Tân Biên luận rằng không thể giàu có lớn, của cải hay bị hao hụt."
+        ],
+        "conditionVi": "Xét Giải Thần tọa thủ tại cung Tài Bạch, theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ đúng lời luận về Giải Thần tại cung được nêu; không chuyển thành lời luận chung cho sao này ở mọi cung.",
+        "sourceExplanationVi": "Đoạn trước trong cùng mục nói chung về Thiên Giải, Địa Giải và Giải Thần; câu về giới hạn giàu có và hao hụt của cải nêu riêng Giải Thần tại Điền Trạch hoặc Tài Bạch.",
+        "relationNoticeVi": "Giữ riêng câu nói về Giải Thần; không chuyển lời luận chung của nhóm ba sao thành một lời luận riêng khác.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.47, trang 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo mục 3.47 của Tử Vi đẩu số tân biên, giữ điều kiện Giải Thần tọa Điền Trạch hoặc Tài Bạch."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+      "publicContent": {
+        "starId": "thien_khong",
+        "palace": "menh",
+        "cohostStarIds": [
+          "dao_hoa"
+        ],
+        "polarity": "mixed",
+        "paragraphs": [
+          "Theo Tân Biên, khi Thiên Không và Đào Hoa cùng tọa thủ cung Mệnh, nguồn mô tả tính xảo trá, đa mưu, túc trí."
+        ],
+        "conditionVi": "Thiên Không và Đào Hoa cùng tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét hai sao cùng tọa Mệnh; không chuyển lời luận sang Thân, cung khác hoặc trường hợp chỉ hội chiếu.",
+        "sourceExplanationVi": "Mục 3.22 có tiêu đề Thiên Không; mục 3.36 viết đầy đủ Đào Hoa và Hồng Loan rồi dùng tên Đào, Hồng trong cùng đoạn. Tên Đào trong câu tại Mệnh được hiểu riêng theo phạm vi nguồn này.",
+        "relationNoticeVi": "Đào Hoa là sao đồng cung được nêu trong câu này; câu Không và Hồng thuộc trường hợp riêng.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.22 và 3.36, trang 40 và 44 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải theo câu Không và Đào tại Mệnh ở mục 3.22; mục 3.36 được giữ để làm rõ tên gọi trong cùng nguồn."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+      "publicContent": {
+        "starId": "thai_tue",
+        "palace": "menh",
+        "cohostStarIds": [
+          "hoa_cai"
+        ],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Thái Tuế của Tân Biên, khi Thái Tuế và Hoa Cái cùng tọa thủ cung Mệnh, nguồn luận là ăn nói kiêu kỳ."
+        ],
+        "conditionVi": "Thái Tuế và Hoa Cái cùng tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét hai sao cùng tọa Mệnh; không chuyển lời luận sang Thân, cung khác, hội chiếu hoặc thời vận.",
+        "sourceExplanationVi": "Mục 3.58 có tiêu đề Thái Tuế; mục 3.44 có tiêu đề Hoa Cái và dùng tên Cái trong cùng đoạn. Tuế và Cái được hiểu riêng trong phạm vi câu nguồn này.",
+        "relationNoticeVi": "Hoa Cái là sao đồng cung được nêu trong câu này. Những câu khác về cát tinh, sáng sủa hoặc Sát tinh trong mục Thái Tuế không được thêm làm điều kiện hay loại trừ cho câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.58 và 3.44, trang 47 và 45 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tuế và Cái đồng cung tại Mệnh ở mục 3.58; giữ trọn mục 3.58 và 3.44 để đối chiếu phạm vi và tên gọi trong cùng nguồn."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+      "publicContent": {
+        "starId": "tuong_quan",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo mục Tướng Quân của Tân Biên, đàn bà có Tướng Quân tọa thủ cung Mệnh được nguồn mô tả là hay ghen tuông, hay lấn át chồng."
+        ],
+        "conditionVi": "Đàn bà có Tướng Quân tọa thủ tại cung Mệnh.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Chỉ xét trường hợp đàn bà có sao tọa Mệnh; không mở rộng lời luận cho nam, Thân, cung khác hoặc trường hợp chỉ hội chiếu.",
+        "sourceExplanationVi": "Tên tướng trong câu cuối mục 3.67 được hiểu riêng theo tiêu đề Tướng Quân của mục ấy, không phải sao Thiên Tướng.",
+        "relationNoticeVi": "Những câu trước về quân sự, Thiên, Tướng hoặc Tuần, Triệt được giữ trong ngữ cảnh nguồn; không tự thêm chúng làm điều kiện hay loại trừ cho câu cuối dành cho đàn bà.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.67, trang 48 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu cuối mục Tướng Quân 3.67; giữ trọn mục để đối chiếu điều kiện đàn bà có sao tọa Mệnh và phạm vi tên gọi."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+      "publicContent": {
+        "starId": "luu_ha",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tân Biên, đàn ông có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết ở giữa nơi đường xá”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa."
+        ],
+        "conditionVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nam.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ nguyên lời luận bất lợi của nguồn theo giới tính và cung Mệnh; không xem đây là dự đoán cá nhân hay kết luận y khoa.",
+        "sourceExplanationVi": "Tên Lưu trong mục 3.54 được hiểu là Lưu Hà theo tiêu đề của chính mục này; câu nguồn nêu riêng nam và nữ. Không gán điều kiện Kiếp Sát ở câu trước cho lời luận này.",
+        "relationNoticeVi": "Giữ các lời thuận lợi và bất lợi ở hai mục riêng theo điều kiện của từng câu; chúng không tự triệt tiêu nhau và không tạo thêm điều kiện hay loại trừ cho câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu nam hoặc nữ có Lưu Hà tại Mệnh trong mục 3.54; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
-      "publication": "withheld"
+      "publication": "released",
+      "contentDigest": "a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322",
+      "publicContent": {
+        "starId": "luu_ha",
+        "palace": "menh",
+        "cohostStarIds": [],
+        "polarity": "unfavourable",
+        "paragraphs": [
+          "Theo Tân Biên, đàn bà có Lưu Hà tọa thủ cung Mệnh được luận bằng lời bất lợi “chết khi lâm bồn”. Đây là lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa."
+        ],
+        "conditionVi": "Lưu Hà tọa thủ cung Mệnh và mệnh tạo là nữ.",
+        "exclusionVi": "Câu nguồn này không nêu thêm điều kiện loại trừ.",
+        "cautionVi": "Giữ nguyên lời luận bất lợi của nguồn theo giới tính và cung Mệnh; không xem đây là dự đoán cá nhân hay kết luận y khoa.",
+        "sourceExplanationVi": "Tên Lưu trong mục 3.54 được hiểu là Lưu Hà theo tiêu đề của chính mục này; câu nguồn nêu riêng nam và nữ. Không gán điều kiện Kiếp Sát ở câu trước cho lời luận này.",
+        "relationNoticeVi": "Giữ các lời thuận lợi và bất lợi ở hai mục riêng theo điều kiện của từng câu; chúng không tự triệt tiêu nhau và không tạo thêm điều kiện hay loại trừ cho câu này.",
+        "attributionVi": "Theo Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.54 và 3.55, trang 46 của bản số hóa 277 trang.",
+        "sourceDisclosureVi": "Diễn giải riêng câu nam hoặc nữ có Lưu Hà tại Mệnh trong mục 3.54; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận."
+      },
+      "provenance": {
+        "sourceAuthentication": "unverified",
+        "noteVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+      }
     },
     {
       "candidateId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",

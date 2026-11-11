@@ -13,6 +13,8 @@ import {createV3ReleaseRuntime} from '../src/knowledge/v3Release/v3Runtime.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {createApp} from '../src/app.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {assertGenuinelyReleased,INTERNALS,HAN} from './fixtures/supportingContextualRelease.mjs';
+import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
@@ -23,7 +25,7 @@ const controls=JSON.parse(read('docs/engineering/supporting-campaign/thien-khong
 controls.push({id:'uncertain-nominal-dao-positive',input:{year:2031,month:5,day:1,hour:8,gender:1},expected:'NOT_EVALUABLE'});
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|7be3ba19/u;
 
-test('one bounded canonical successor preserves committed candidates and ledger entries and remains WITHHELD',()=>{
+test('one bounded canonical successor preserves committed candidates and ledger entries and is RELEASED only by its genuine committed approvals',()=>{
  assert.deepEqual(SUPPORTING_KHONG_DAO_UNIT_IDS,['P2:thien_khong:menh:1']);
  assert.deepEqual(SUPPORTING_CONTEXT_UNIT_IDS,['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1']);
  assert.equal(packet.records.filter(r=>r.starId===token).length,1);assert.deepEqual(derived.evaluation.fileReasons,[]);
@@ -39,10 +41,9 @@ test('one bounded canonical successor preserves committed candidates and ledger 
  const refs=record.definition.lineage.sourceRefs;assert.deepEqual(refs.map(r=>r.id),['T1-DAO-HONG-CONTEXT','T1-KHONG-CLAUSE','T1-KHONG-CONTEXT','T1-KHONG-MAPPING','T1-KHONG-SOURCE-DESCRIPTOR','T1-KHONG-UNITS']);
  assert.deepEqual(refs.filter(r=>r.id==='T1-KHONG-CONTEXT'||r.id==='T1-DAO-HONG-CONTEXT').map(r=>[r.startLine,r.endLine]),[[1,15],[1,4]]);
  for(const map of record.editorialDefinition.sentenceMap)assert.deepEqual(map.sourceIds,[...JSON.parse(read(pin.cohort)).sources.map(r=>r.id)]);
- const evaluated=derived.evaluation.records.find(r=>r.starId===token);assert.deepEqual(evaluated.reasons,['AI_NO_DECISION']);
- assert.deepEqual(evaluated.checks,{integrity:true,regression:true,aiVerification:false});
- assert.deepEqual(next.entries.find(r=>r.starId===token).aiVerification,[]);
- assert.deepEqual(derived.artifact.candidates.find(r=>r.candidateId===token),{candidateId:token,publication:'withheld'});
+  // Released after two independent approvals: every committed decision approves exactly this digest.
+ assertGenuinelyReleased({record,evaluation:derived.evaluation,ledger:next,artifact:derived.artifact});
+ assertGenuinelyReleased({record,ledger:next,artifact:committed});
 });
 
 test('exact complete scope and record identity reject missing or changed clauses, shorthand context, mapping and source-unit pins',()=>{
@@ -73,11 +74,20 @@ async function host(t,runtime){
  return{url,post:(input,selection,suffix='')=>fetch(url+'/api/released-interpretations/v3'+suffix,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,selection})})};
 }
 
-test('actual unreviewed canonical HTTP cannot expose clause, source mappings, AST or reviewer data through query flags or private paths',async t=>{
+test('actual released canonical HTTP serves only matching computed charts and cannot expose clause, source mappings, AST or reviewer data through query flags or private paths',async t=>{
  const h=await host(t,createV3ReleaseRuntime(inputs,serialize(derived.artifact),{root}));
  for(const fixture of controls){const response=await h.post(fixture.input,{starId:'thien_khong',palaceId:'menh'},'?approved=1&includeDraft=1&source=1');
-  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.json();
-  assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);assert.doesNotMatch(JSON.stringify(body),/xảo trá|túc trí/u);
+  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.json(),text=JSON.stringify(body);
+  assert.doesNotMatch(text,privatePattern);assert.doesNotMatch(text,INTERNALS);
+  const expected=fixture.expected==='NOT_EVALUABLE'?'not_evaluable':fixture.expected==='APPLIES'?'released':'no_applicable';
+  assert.equal(body.availability,expected,fixture.id);assert.equal(body.interpretations.length,expected==='released'?1:0,fixture.id);
+  if(expected==='released'){const [item]=body.interpretations;assert.equal(item.starId,'thien_khong');assert.equal(item.palace,'menh');assert.deepEqual(item.cohostStarIds,['dao_hoa']);
+   assert.deepEqual(item.paragraphs,record.publicContent.paragraphs);assert.doesNotMatch(item.paragraphs.join(' '),HAN);assert.equal(text.split(PROVENANCE_NOTE_VI).length-1,1,fixture.id);}
+  else assert.doesNotMatch(text,/xảo trá|túc trí/u,fixture.id);
+ }
+ // Wrong star or wrong palace on the matching chart serves nothing of this unit.
+ for(const selection of [{starId:'dao_hoa',palaceId:'menh'},{starId:'thien_khong',palaceId:'phu_mau'}]){
+  const body=await(await h.post(controls[0].input,selection,'?approved=1&includeDraft=1&source=1')).json();assert.doesNotMatch(JSON.stringify(body),/xảo trá|túc trí/u,JSON.stringify(selection));
  }
  for(const file of [pin.cohort,pin.units,...JSON.parse(read(pin.cohort)).sources.map(r=>r.path),'.b3/ai-review/v3/'+token+'.json'])assert.equal((await fetch(h.url+'/'+file)).status,404);
 });

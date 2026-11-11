@@ -1,0 +1,88 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:25:27Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited span (lines 4-5) checked against the evidence file and matches the bundle verbatim. The star is named in full as 'Giải Thần'; it is not an abbreviation and it is not Thiên Giải or Địa Giải. The paragraph is a close paraphrase of both source sentences (no great wealth; wealth liable to depletion), with nothing added and nothing copied at length.",
+          "locator": "evidence/t1-section-3.47.txt:4-5; publicContent.paragraphs[0]"
+        },
+        {
+          "severity": "INFO",
+          "text": "The page number (trang 45 of the 277-page digitised copy) cannot be checked from the cited excerpt. The section number 3.47 is confirmed by line 1.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The source states 'Điền Trạch hay Tài Bạch có Giải Thần tọa thủ'. The predicate star_present(giai_than, dien_trach) anchors one branch of the disjunction, which is the occupancy case. It invents no extra condition: the source names no brightness, cohost, sex or branch. conditionVi discloses that the source also names Tài Bạch. A sibling anchor for Tài Bạch is expected and does not widen this unit.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source's intensifier 'tất' ('tất không thể giàu có lớn được') is rendered as 'luận rằng không thể giàu có lớn'. Because 'không thể' is still categorical, the reading stays unfavourable at near-full strength and is attributed. Optional wording if exact strength is wanted: 'Tân Biên luận rằng tất không thể giàu có lớn, của cải hay bị hao hụt.' This is a wealth reading, not health or kin, so keeping 'tất' would not breach the certainty rule.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi 'theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu' is slightly awkward but accurate. Optional smoother wording: 'Xét Giải Thần tọa thủ tại cung Điền Trạch; nguồn nêu chung trường hợp cung Điền Trạch hoặc cung Tài Bạch.'",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Only one working edition is cited, and that attribution is explicit. The favourable group text for the three Giải stars (lines 2-3) is disclosed in sourceExplanationVi and relationNoticeVi without being merged into this reading or used to offset it. No school dispute is concealed.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public text contains no Han characters and makes no claim about rights, authentication, review, release or approval. Attribution names the author, work and section. Both sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully and conditionally renders the Tân Biên §3.47 sentence on Giải Thần occupying Điền Trạch (no great wealth; wealth liable to depletion). Its unfavourable polarity is preserved and attributed, the predicate matches the source's occupancy condition for the Điền Trạch branch of the stated disjunction, and the public text is free of Han characters and status claims. There are only two LOW optional wording notes: restoring 'tất', and smoothing conditionVi.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ at digest e3d4a74a8041, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:23:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited span lines 4-5 of the evidence file were read directly; the file's full SHA-256 matches fullFileSha256 (05316a7e...). The span names 'Giải Thần' in full (not an abbreviation), so the star identity is unambiguous. The paragraph paraphrases both source sentences (no great wealth; wealth liable to depletion) without additions. Page 45 in the attribution matches pdfPage1Based in units.json.",
+          "locator": "evidence/t1-section-3.47.txt:4-5; publicContent.paragraphs[0]; publicContent.attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source condition is 'Điền Trạch hay Tài Bạch có Giải Thần tọa thủ' (disjunction). This unit anchors only the Điền Trạch branch, as a function palace, with predicate star_present(dien_trach, giai_than). That is narrower than or equal to the source and does not generalise. No brightness, sex, cohost or branch condition is stated in the source, and none is invented.",
+          "locator": "definition.condition; publicContent.conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi mentions the Tài Bạch alternative ('theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu') but reads a little awkwardly. An optional clearer wording: 'Xét Giải Thần tọa thủ tại cung Điền Trạch; nguồn nêu cùng lời luận cho trường hợp Giải Thần tọa Điền Trạch hoặc Tài Bạch.'",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The source has 'tất không thể giàu có lớn được'. The paragraph drops the intensifier 'tất' but keeps the categorical 'không thể', inside an attributed frame ('Tân Biên luận rằng'). The adverse wealth reading keeps its unfavourable polarity and nearly all of its strength, so this is not a material softening. The favourable group lines (đức độ, giải trừ bệnh tật) are correctly not imported as a counterclaim, and sourceExplanationVi discloses them.",
+          "locator": "publicContent.paragraphs[0]; publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The unit is single-source (Tân Biên working edition). The relation notice and source explanation neutrally disclose the shared three-star heading. No conflicting school is cited in the bundle.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public text has no Han characters, and its attribution to the author, work, section and page is correct. It states no rights, authentication, review or release status. Source authentication and rights stay UNRESOLVED. The text is a paraphrase, not a lengthy copy.",
+          "locator": "publicContent.*"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully paraphrases Tân Biên 3.47 lines 4-5: Giải Thần occupying Điền Trạch prevents great wealth and wealth is liable to depletion. The adverse polarity is kept and the predicate is anchored to the Điền Trạch function palace only. There are no invented conditions and no Han characters or status claims. Only LOW findings remain: the dropped intensifier 'tất', and the awkward wording of conditionVi.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ at digest e3d4a74a8041, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

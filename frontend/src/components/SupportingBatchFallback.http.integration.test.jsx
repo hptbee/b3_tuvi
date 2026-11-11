@@ -11,6 +11,9 @@ import StarQuickView from './StarQuickView';
 import {mapChart} from '../tuvi/chartModel';
 import {functionPalaceId} from '../tuvi/contextualInterpretations';
 import {normalizeChartReadings} from '../tuvi/chartReadings';
+import {readFileSync} from 'node:fs';
+const v3Artifact=JSON.parse(readFileSync(new NodeURL('../../../backend/src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8'));
+const v3Candidate=unitId=>v3Artifact.candidates.find(c=>c.candidateId==='v3u-'+Buffer.from(unitId).toString('base64url'));
 let canonicalTuong;
 const paths=[];
 const remote=(base,path,options={})=>new Promise((resolve,reject)=>{
@@ -59,25 +62,39 @@ function start(mode) {
 }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();paths.length=0;});
 const cases=[
- ['female Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:16,gender:-1}],
- ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1}],
- ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1}]
+ ['female Tướng Quân','tuong_quan',{year:1985,month:3,day:10,hour:16,gender:-1},'P2:tuong_quan:menh:1'],
+ ['male Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:1},'P2:luu_ha:menh:1'],
+ ['female Lưu Hà','luu_ha',{year:1984,month:3,day:10,hour:12,gender:-1},'P2:luu_ha:menh:2']
 ];
 // Keep the actual canonical batch available independently of test filtering/order.
 const canonical=start(false);
 beforeAll(async()=>{canonicalTuong=await castAndBatch(canonical.host.url,cases[0][2],'tuong_quan');});
-describe('canonical withheld selection through actual major-only batch',()=>{
-it.each(cases)('canonical WITHHELD %s stays neutral with the actual main-only batch',async(_label,starId,input)=>{
- const host=canonical.host;
+describe('canonical released selection through actual major-only batch',()=>{
+it.each(cases)('canonical RELEASED %s displays exactly its committed reading through the missing batch selection path',async(_label,starId,input,unitId)=>{
+ const host=canonical.host,candidate=v3Candidate(unitId);
+ expect(candidate.publication).toBe('released');
  const props=starId==='tuong_quan'?canonicalTuong:await castAndBatch(host.url,input,starId);transport(host.url);render(<StarQuickView {...props}/>);
  if(starId==='tuong_quan'){
-  // ENGINE_CAST counterexample: natal date is COMPUTED, while all main readings are unresolved.
+  // ENGINE_CAST counterexample: natal date is COMPUTED, while all main readings are unresolved; the supporting selection is still served.
   expect(props.releasedChartResource.availability).toBe('not_evaluable');
  }
- await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
+ await waitFor(()=>expect(screen.getByRole('region',{name:/diễn giải đã phát hành/})).toBeVisible(),{timeout:10000});
+ for(const paragraph of candidate.publicContent.paragraphs)expect(screen.getByText(paragraph)).toBeVisible();
+ // The other-sex Lưu Hà reading is never shown.
+ for(const other of cases.filter(c=>c[1]===starId&&c[3]!==unitId))for(const p of v3Candidate(other[3]).publicContent.paragraphs)expect(screen.queryByText(p)).not.toBeInTheDocument();
+ expect(screen.getAllByText(candidate.provenance.noteVi)).toHaveLength(1);
+ expect(document.body.textContent).not.toMatch(/contentDigest|sourceRevision|reviewerId|P2:|v3u-|\p{Script=Han}/u);
+ expect(screen.queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+ expect(paths).toEqual([{path:'/api/released-interpretations/v3',body:{input,selection:{starId,palaceId:'menh'}}}]);
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+});
+it('canonical male Tướng Quân chart (same star and function palace, wrong sex) serves no contextual reading',async()=>{
+ const host=canonical.host,negativeInput={year:1985,month:3,day:10,hour:8,gender:1};
+ const negative=await castAndBatch(host.url,negativeInput,'tuong_quan');transport(host.url);render(<StarQuickView {...negative}/>);
+ await screen.findByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.',{},{timeout:10000});
  expect(screen.queryByRole('region',{name:/diễn giải đã phát hành/})).not.toBeInTheDocument();
- expect(document.body.textContent).not.toMatch(/hay ghen tuông|chết ở giữa nơi đường xá|chết khi lâm bồn/);
- expect(paths).toHaveLength(1);expect(paths[0].body.selection).toEqual({starId,palaceId:'menh'});
+ for(const p of v3Candidate('P2:tuong_quan:menh:1').publicContent.paragraphs)expect(screen.queryByText(p)).not.toBeInTheDocument();
+ expect(paths).toEqual([{path:'/api/released-interpretations/v3',body:{input:negativeInput,selection:{starId:'tuong_quan',palaceId:'menh'}}}]);
 });
 });
 

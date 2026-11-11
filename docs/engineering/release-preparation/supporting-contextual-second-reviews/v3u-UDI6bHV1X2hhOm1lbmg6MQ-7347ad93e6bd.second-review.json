@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+  "reviewedDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:24:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited files t1-section-3.54.txt (sha256 9e271d9e...) and t1-section-3.55.txt (sha256 f770d38e...) match the bundle hashes. Lines 4-5 of §3.54 read 'Cung Mệnh có Lưu tọa thủ: đàn ông chết ở giữa nơi đường xá, đàn bà chết khi lâm bồn.' The public paragraph reproduces only the male half, with a short quote of the reading. 'Lưu' sits under the §3.54 heading 'Lưu Hà (Thủy)', so it denotes Lưu Hà. sources.json records PDF page 46 of 277, matching attributionVi.",
+          "locator": "publicContent.paragraphs[0]; citations T1-LUU-HA-CLAUSE, T1-LUU-HA-CONTEXT"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The predicate and(star_present(menh, luu_ha), native_sex(male)) matches the source condition: Lưu tọa thủ in the Mệnh function palace, plus the male clause. The predicate does not import the Kiếp Sát condition from line 3, and detailVi says so explicitly. It adds no brightness, cohost or exclusion condition. The §3.55 Lưu+Phá clause is a separate condition and is correctly not merged.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse mortality reading is kept at full strength in the source's own words ('chết ở giữa nơi đường xá') and labelled unfavourable. It is not softened or euphemised. The female childbirth-death half belongs to the sibling sex-specific unit, and detailVi discloses that the source states the men's and women's readings separately.",
+          "locator": "publicContent.paragraphs[0]; publicContent.polarity"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceDisclosureVi says 'Diễn giải riêng câu nam hoặc nữ có Lưu Hà tại Mệnh', but this unit covers only the men's reading, so 'nam hoặc nữ' is imprecise. Suggested wording: 'Diễn giải riêng câu dành cho nam có Lưu Hà tại Mệnh trong mục 3.54; ...'. This is non-blocking because conditionVi and the paragraph clearly state the male scope.",
+          "locator": "publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "In §3.55, Lưu Hà in Mệnh with Phá Toái in the same palace gets a favourable reading. relationNoticeVi presents that reading neutrally as a separate statement that neither cancels nor conditions this one. It does not activate a named formation.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The death reading has an attributed traditional frame ('Theo Tân Biên ... lời luận truyền thống được quy cho nguồn') and an explicit disclaimer that it is not a personal prediction or medical conclusion. Words of certainty (ắt/sẽ/chắc chắn) are not used.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The public text has no Han characters. It states no rights, authentication, review, release or approval status. Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.54/3.55, page 46 is correct. The quote is short. Source authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; citations[*].rights"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully renders the men's half of T1 §3.54 lines 4-5 (Lưu Hà sitting in Mệnh: death on the road) with the exact source condition (Lưu Hà in Mệnh, male). It keeps full adverse polarity under an attributed traditional frame with a non-prediction disclaimer. It does not import Kiếp Sát and keeps the §3.55 favourable Lưu+Phá reading neutral and separate. The one LOW finding is the imprecise 'câu nam hoặc nữ' wording in sourceDisclosureVi.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6bHV1X2hhOm1lbmg6MQ at digest 7347ad93e6bd, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

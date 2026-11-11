@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
+  "reviewedDigest": "037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:23:48Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph paraphrases T1 lines 4-5 ('tất không thể giàu có lớn được. Của cải hay bị hao hụt') accurately; Giải Thần is named in full in the source, not abbreviated. Evidence file sha256 05316a7e... matches the bundle's fullFileSha256. No content from the favourable group lines 2-3 is imported.",
+          "locator": "publicContent.paragraphs[0]; T1-GIAI-CLAUSE lines 4-5"
+        },
+        {
+          "severity": "LOW",
+          "text": "The source intensifier 'tất' is dropped; 'không thể giàu có lớn' already carries the categorical force, so strength is effectively preserved. Optional: 'tất không thể giàu có lớn'.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Predicate star_present(tai_bach, giai_than) matches the source condition 'cung ... Tài Bạch có Giải Thần tọa thủ' (function palace, no brightness, sex, branch or cohost condition stated). The Điền Trạch OR Tài Bạch disjunction is split into separate function-palace anchors without inventing combined geometry; no condition invented.",
+          "locator": "definition.condition; definition.anchors"
+        },
+        {
+          "severity": "LOW",
+          "text": "conditionVi wording 'theo trường hợp Điền Trạch hoặc Tài Bạch được nguồn nêu' is slightly awkward; clearer: 'Xét Giải Thần tọa thủ tại cung Tài Bạch (nguồn nêu chung cho cung Điền Trạch hoặc Tài Bạch).'",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable wealth reading kept as unfavourable with both parts (no great wealth; wealth liable to depletion). Not softened or amplified. The favourable group text is correctly not netted against it and is disclosed neutrally in sourceExplanationVi.",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Natural and accurate overall; only the conditionVi phrasing noted under conditional_applicability is somewhat stilted.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Single-source reading attributed to Tân Biên; relation to the shared three-star heading is disclosed neutrally; no school dispute is asserted or hidden. exclusionVi correctly states no further exclusion in the source.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Reading is framed as 'Tân Biên luận rằng'; it concerns wealth only, with no medical, mortality, fertility or kin claim and no certainty marker applied to the reader.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, mục 3.47, trang 45 is consistent with the cited evidence and units.json (pdfPage1Based 45). Public text has no Han characters and states no rights, authentication, review, release or approval status. Paraphrase, not lengthy reproduction. Authentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The unit faithfully paraphrases the single adverse Tân Biên 3.47 sentence for Giải Thần occupying Tài Bạch (no great wealth, wealth liable to depletion), keeps unfavourable polarity, encodes exactly the source condition as star_present in the Tài Bạch function palace, keeps the favourable group text separate, and carries correct attribution with no Han text or status claims. Only LOW notes: the dropped intensifier 'tất' and slightly awkward conditionVi phrasing.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE at digest 037cfebc56cc, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
