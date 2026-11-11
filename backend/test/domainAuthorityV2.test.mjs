@@ -71,8 +71,9 @@ test('positive control: a pinned, accepted, immutable v2 record activates exactl
     assert.equal(inspectAuthorityV2(f.v1()), null); assert.deepEqual([...activeDecisionsV2({ kind: 'b3-domain-contract-authority-v2' })], []);
 });
 
-test('canonical v2 lane ships no record and no pin; genesis parses only with its pinned bytes', () => {
-    assert.deepEqual(adoptionPinsV2, []);
+test('canonical v2 lane ships exactly the three genesis-scope delegated records and their pins; genesis parses only with its pinned bytes', () => {
+    const shipped = ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].map(id => hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
+    assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
     assert.deepEqual(g.contracts.map(c => c.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
@@ -80,7 +81,7 @@ test('canonical v2 lane ships no record and no pin; genesis parses only with its
     assert.equal(g.historicalRetiredV1RecordSha256.activeInV2, false);
     assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
     assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
-    for (const c of CONTRACTS) for (const p of [v2AdoptionPathFor(c.id), v2DelegatedPathFor(c.id)]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
+    for (const c of CONTRACTS) for (const p of [v2AdoptionPathFor(c.id), ...(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].includes(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
 });
 
 test('missing or forged genesis closes the lane at head and on the base', t => {
@@ -170,7 +171,10 @@ test('record edit, removal/re-add and duplicate introduction are refused', t => 
 
     const dup = fixture(t);
     dup.git('checkout', '-q', '-b', 'other', dup.genesisCommit);
-    dup.put(v2AdoptionPathFor(D3.id), dup.text); dup.put(V2_PINS_PATH, JSON.stringify([dup.sha]) + '\n'); dup.commit();
+    // A distinct message keeps this commit's SHA different from main's identical-tree commit made in the same second;
+    // otherwise the merge is a no-op and there is no independent second introduction to detect.
+    dup.put(v2AdoptionPathFor(D3.id), dup.text); dup.put(V2_PINS_PATH, JSON.stringify([dup.sha]) + '\n'); dup.commit('SYNTHETIC independent duplicate introduction');
+    assert.notEqual(dup.git('rev-parse', 'HEAD'), dup.accepted, 'the duplicate is a separate commit');
     dup.git('checkout', '-q', 'main');
     dup.git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'merge', '-q', '--no-ff', '-m', 'merge', 'other');
     dup.accept();
