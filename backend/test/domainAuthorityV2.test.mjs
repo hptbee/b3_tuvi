@@ -171,7 +171,10 @@ test('record edit, removal/re-add and duplicate introduction are refused', t => 
 
     const dup = fixture(t);
     dup.git('checkout', '-q', '-b', 'other', dup.genesisCommit);
-    dup.put(v2AdoptionPathFor(D3.id), dup.text); dup.put(V2_PINS_PATH, JSON.stringify([dup.sha]) + '\n'); dup.commit();
+    // A distinct message keeps this commit's SHA different from main's identical-tree commit made in the same second;
+    // otherwise the merge is a no-op and there is no independent second introduction to detect.
+    dup.put(v2AdoptionPathFor(D3.id), dup.text); dup.put(V2_PINS_PATH, JSON.stringify([dup.sha]) + '\n'); dup.commit('SYNTHETIC independent duplicate introduction');
+    assert.notEqual(dup.git('rev-parse', 'HEAD'), dup.accepted, 'the duplicate is a separate commit');
     dup.git('checkout', '-q', 'main');
     dup.git('-c', 'commit.gpgsign=false', '-c', 'user.name=Synthetic Fixture', '-c', 'user.email=fixture@example.invalid', 'merge', '-q', '--no-ff', '-m', 'merge', 'other');
     dup.accept();
