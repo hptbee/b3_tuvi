@@ -28,8 +28,8 @@ const sources=[...LINES.map(span),
  file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
  file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
  file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
- {id:'DECISION-RECORD:P2-SETS',path:'docs/planning/adoption/P2-SETS.ai-delegated.json',hashMethod:'FULL_FILE_BYTES',sha256:'9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb'}];
-if(sha(raw('docs/planning/adoption/P2-SETS.ai-delegated.json'))!==sources.at(-1).sha256)throw Error('P2_SETS_RECORD_DRIFT');
+ {id:'DECISION-RECORD:P2-SETS',path:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',hashMethod:'FULL_FILE_BYTES',sha256:'557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67'}];
+if(sha(raw('docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json'))!==sources.at(-1).sha256)throw Error('P2_SETS_RECORD_DRIFT');
 const PACKET=JSON.parse(lf(UNITS));
 const servedUnder=id=>({decisions:[...PACKET.units.find(u=>u.unitId===id).blockers].sort(),adoptionRecordSha256s:[sources.at(-1).sha256]});
 const L601=SECTION_SCOPE_NOTICES.tu_tuc.text;

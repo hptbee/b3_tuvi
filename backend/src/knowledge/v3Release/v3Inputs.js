@@ -601,8 +601,8 @@ export const deriveTatAchD2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_AC
 export const V3_TU_TUC_D2_REGISTRATION=Object.freeze({
  cohortId:'tu-tuc-d2-cohort',
  cohort:'docs/engineering/release-preparation/tu-tuc-d2-cohort/candidates.authored.json',
- cohortSha256:'19139379077fab17e6d7047ac992a154f616553cdf76bb643821540c64e2b299',
- contentDigests:Object.freeze({"P2:thien_tuong:tu_tuc:1":"6ffbf2d040c1f422d52c780f87619428ce09bcdd1d2f80360f44f4f7ddc38255"})
+ cohortSha256:'6a0934964139ca3f39cfb6f5ba864b481b46c9375d44a40fd7d766964ab189ed',
+ contentDigests:Object.freeze({"P2:thien_tuong:tu_tuc:1":"b507f512b5e60d61e41adabdfbc403dd842cea5618f6002bd66ee33509e288e0"})
 });
 export const deriveTuTucD2Records=read=>derivePinnedPalaceCohort(read,V3_TU_TUC_D2_REGISTRATION,TU_TUC_D2_UNIT_IDS,'TU_TUC_D2');
 
