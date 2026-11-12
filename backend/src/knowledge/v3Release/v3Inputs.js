@@ -686,13 +686,16 @@ const pinList=(readRaw,path)=>{const t=lfRead(readRaw,path);try{return t===null?
  * adoptionPins.v2.json and equal to the LF bytes on disk, the contract in the hash-pinned AUTHORITY_V2 genesis scope with every key it is
  * cited for, and every such key in that record's own scope.decisionKeys. A sha never satisfies the other lane's pins.
  */
+/** True only when the genesis scope lists contractId and every key's decision (`<contractId>#<decision>`) is in its decisions. */
+export const v3GenesisCoversKeys=(scope,contractId,keys)=>!!scope&&scope.contractId===contractId&&Array.isArray(scope.decisions)
+ && keys.every(k=>typeof k==='string'&&k.startsWith(contractId+'#')&&scope.decisions.includes(k.slice(contractId.length+1)));
 function citationLane(readRaw,x,ref,keys){
  if(ref.path===adoptionPathFor(x.id)||ref.path===delegatedRecordPathFor(x.id)){const pins=pinList(readRaw,ADOPTION_PINS);return Array.isArray(pins)&&pins.includes(ref.sha256)?'V1':null;}
  if(ref.path!==v3V2AdoptionPathFor(x.id)&&ref.path!==v3V2DelegatedPathFor(x.id))return null;
  const pins=pinList(readRaw,V3_V2_CITATION.pinsPath),genesis=v2GenesisScopes(readRaw),text=lfRead(readRaw,ref.path);
  if(!Array.isArray(pins)||!pins.includes(ref.sha256)||!genesis||text===null||sha256Hex(text)!==ref.sha256)return null;
  const scope=genesis.find(g=>g.contractId===x.id);
- if(!scope||keys.some(k=>!k.startsWith(x.id+'#')||!Array.isArray(scope.decisions)&&scope.decisions.includes(k.slice(x.id.length+1))))return null;
+ if(!v3GenesisCoversKeys(scope,x.id,keys))return null;
  let record;try{record=parseStrictJson(text);}catch{return null;}
  const own=record?.scope?.decisionKeys;
  return Array.isArray(own)&&keys.every(k=>own.includes(k))?'V2':null;

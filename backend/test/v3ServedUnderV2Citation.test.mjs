@@ -78,3 +78,14 @@ test('v3Inputs v2 citation identity equals the AUTHORITY_V2 lane constants (v3In
  assert.deepEqual({...V3_V2_CITATION},{genesisPath:v2.V2_GENESIS_PATH,genesisSha256:v2.V2_GENESIS_SHA256,pinsPath:v2.V2_PINS_PATH});
  for(const c of CONTRACTS){assert.equal(v3V2AdoptionPathFor(c.id),v2.v2AdoptionPathFor(c.id));assert.equal(v3V2DelegatedPathFor(c.id),v2.v2DelegatedPathFor(c.id));}
 });
+
+test('genesis coverage is checked per decision key, not only per contract', async ()=>{
+ const {v3GenesisCoversKeys}=await import('../src/knowledge/v3Release/v3Inputs.js');
+ const scope={contractId:'MDC-D3/1',decisions:['L-10']};
+ assert.equal(v3GenesisCoversKeys(scope,'MDC-D3/1',['MDC-D3/1#L-10']),true);
+ assert.equal(v3GenesisCoversKeys(scope,'MDC-D3/1',['MDC-D3/1#L-10','MDC-D3/1#L-11']),false,'a key outside the genesis decisions is refused');
+ assert.equal(v3GenesisCoversKeys(scope,'MDC-D3/1',['MDC-D1/1#L-10']),false,'a key of another contract is refused');
+ assert.equal(v3GenesisCoversKeys({contractId:'MDC-D3/1',decisions:'L-10'},'MDC-D3/1',['MDC-D3/1#L-10']),false,'non-array decisions is refused, not thrown');
+ assert.equal(v3GenesisCoversKeys(undefined,'MDC-D3/1',['MDC-D3/1#L-10']),false);
+ assert.equal(v3GenesisCoversKeys({contractId:'MDC-D1/1',decisions:['L-10']},'MDC-D3/1',['MDC-D3/1#L-10']),false);
+});
