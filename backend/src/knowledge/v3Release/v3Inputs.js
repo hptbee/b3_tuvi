@@ -6,6 +6,8 @@ import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '
 import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
 // Pure, frozen decision registry data only (no authority, no fs): which decision keys a palace unit may name and where their records live.
 import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';
+// AUTHORITY_V2 citation identity only (pure: hash-pinned genesis parser and v2 record paths; no authority is minted or loaded here).
+import {parseV2Genesis,V2_GENESIS_PATH,V2_PINS_PATH,v2AdoptionPathFor,v2DelegatedPathFor} from '../semantics/domainContracts/authorityV2.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,THIEN_DI_BATCH2_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,NO_BOC_BATCH2_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,PHU_MAU_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH3_UNIT_IDS,PHU_THE_BATCH2_UNIT_IDS,QUAN_LOC_BATCH3_UNIT_IDS,HUYNH_DE_BATCH1_UNIT_IDS,HUYNH_DE_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,TAT_ACH_BATCH1_UNIT_IDS,DIEN_TRACH_D2_UNIT_IDS,HUYNH_DE_D2_UNIT_IDS,PHU_THE_D2_UNIT_IDS,PHUC_DUC_D2_UNIT_IDS,TAI_BACH_D2_UNIT_IDS,TAT_ACH_D2_UNIT_IDS,TU_TUC_D2_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
@@ -559,15 +561,15 @@ export function deriveDienTrachBatch4Records(read){
 export const V3_DIEN_TRACH_D2_REGISTRATION=Object.freeze({
  cohortId:'dien-trach-d2-cohort',
  cohort:'docs/engineering/release-preparation/dien-trach-d2-cohort/candidates.authored.json',
- cohortSha256:'dcd2a9f8f5c885d0e77907c81df8af92a72a2f99ed6671a29dc827cc144455c5',
- contentDigests:Object.freeze({"P2:pha_quan:dien_trach:1":"793b906be3353ff7aedf31ca32fc0b193848bfc532b31cf1177986eff19d67e5","P2:thien_dong:dien_trach:1":"085337f183c8ae7770767c13bb984f9096a72f26ee5b4fb6cc11ae9cd82dcf7b"})
+ cohortSha256:'057b519a329775dc72b122007e1f979166d9e6e87ba46ecee7dbf005a420bbfa',
+ contentDigests:Object.freeze({"P2:pha_quan:dien_trach:1":"07ba429df01917de02b058bb12a36254c08fffb1bf3115cbb60633b4f67451e1","P2:thien_dong:dien_trach:1":"d886f6c4876c1d6f2ffcf6eb50e9de15608ff61c64263f369f551704f37c91d7"})
 });
 export const deriveDienTrachD2Records=read=>derivePinnedPalaceCohort(read,V3_DIEN_TRACH_D2_REGISTRATION,DIEN_TRACH_D2_UNIT_IDS,'DIEN_TRACH_D2');
 export const V3_HUYNH_DE_D2_REGISTRATION=Object.freeze({
  cohortId:'huynh-de-d2-cohort',
  cohort:'docs/engineering/release-preparation/huynh-de-d2-cohort/candidates.authored.json',
- cohortSha256:'47a6683df5c826eaecd433bf69e4a00ea390bf3bf9fb5b0574a05177c3b1d503',
- contentDigests:Object.freeze({"P2:thien_tuong:huynh_de:1":"2dbf70397d70d538050d5092d1006b9a7da60fabf6a159b898c535252d922184"})
+ cohortSha256:'433d5968277240c9f45e7bb874f031ef421d18221ca9f357a928ed66da4b4630',
+ contentDigests:Object.freeze({"P2:thien_tuong:huynh_de:1":"e9fa772dc18f942b2b871504df381b32c6961cf002c4c9ca3d49cc3681cb640f"})
 });
 export const deriveHuynhDeD2Records=read=>derivePinnedPalaceCohort(read,V3_HUYNH_DE_D2_REGISTRATION,HUYNH_DE_D2_UNIT_IDS,'HUYNH_DE_D2');
 export const V3_PHU_THE_D2_REGISTRATION=Object.freeze({
@@ -580,22 +582,22 @@ export const derivePhuTheD2Records=read=>derivePinnedPalaceCohort(read,V3_PHU_TH
 export const V3_PHUC_DUC_D2_REGISTRATION=Object.freeze({
  cohortId:'phuc-duc-d2-cohort',
  cohort:'docs/engineering/release-preparation/phuc-duc-d2-cohort/candidates.authored.json',
- cohortSha256:'1589ebaad5683d5055f4fe2a52d3a74101e657fbd545db7963afa0b3495df73b',
- contentDigests:Object.freeze({"P2:thai_duong:phuc_duc:1":"d70bbd1e2406021ad37d1c8a50b85d775eaed63de7228cbffdf1277288d2c1ef","P2:thien_phu:phuc_duc:1":"c4acfcb042c8ee5a172a1381a288b2b9ae89ac5997ae357eb922ca52f3c752be"})
+ cohortSha256:'07a3351f88de5e339a76f416d555c93d98cb4f67d5f82926ebd850a0d3350aa0',
+ contentDigests:Object.freeze({"P2:thai_duong:phuc_duc:1":"5c0a6e5416dda7fe75edac106cbd9705fdd965583bce19a9d5c36e4113624a84","P2:thien_phu:phuc_duc:1":"ec3b8118d6635fb8e42ab5018c9fe9ae1ba39c3d5fb054c60a74a348463d1d65"})
 });
 export const derivePhucDucD2Records=read=>derivePinnedPalaceCohort(read,V3_PHUC_DUC_D2_REGISTRATION,PHUC_DUC_D2_UNIT_IDS,'PHUC_DUC_D2');
 export const V3_TAI_BACH_D2_REGISTRATION=Object.freeze({
  cohortId:'tai-bach-d2-cohort',
  cohort:'docs/engineering/release-preparation/tai-bach-d2-cohort/candidates.authored.json',
- cohortSha256:'98e62b6e512967dc96123fa3eaa28df97995bbf0fcaeeec5fbc106350816d1ff',
- contentDigests:Object.freeze({"P2:thien_tuong:tai_bach:2":"7062d74a7ecce11cb5eef505f8c42d1a48b51ab05f944b4f0c1caf92bfb10bf8","P2:thien_tuong:tai_bach:3":"29a4f17fc1c7a6bd374453139898516f8f509c4638bfc411ef6958923a4b09fe"})
+ cohortSha256:'2d0c585828741749c5cd87664d70387188d9bdd2a5b21bb2dcfe2887b60c76c6',
+ contentDigests:Object.freeze({"P2:thien_tuong:tai_bach:2":"bcb78003d7e9e176dcf9c1b6ca089f3678d8736e71e2f716f6eebe269223d405","P2:thien_tuong:tai_bach:3":"8ba57ec3f5f92bbb3441fbddde10d6d30729db12149f72890bf0435948177653"})
 });
 export const deriveTaiBachD2Records=read=>derivePinnedPalaceCohort(read,V3_TAI_BACH_D2_REGISTRATION,TAI_BACH_D2_UNIT_IDS,'TAI_BACH_D2');
 export const V3_TAT_ACH_D2_REGISTRATION=Object.freeze({
  cohortId:'tat-ach-d2-cohort',
  cohort:'docs/engineering/release-preparation/tat-ach-d2-cohort/candidates.authored.json',
- cohortSha256:'537103d7d02f3e6aafea3d692d48069ae05f6852f03d087711678707c3f56941',
- contentDigests:Object.freeze({"P2:cu_mon:tat_ach:1":"d5e2f2f5faf157c78f9444c4bf4c035d769156b95be6d38f7269533e1c9cd7f7"})
+ cohortSha256:'79406a053705934e2edbe1c63c01ff7004bb3e2b00180b6c6402b7404fc8aeb4',
+ contentDigests:Object.freeze({"P2:cu_mon:tat_ach:1":"5b5488145ea279dced32d9ebc2f74ecf7d2531cf238411df880021b8a17bb005"})
 });
 export const deriveTatAchD2Records=read=>derivePinnedPalaceCohort(read,V3_TAT_ACH_D2_REGISTRATION,TAT_ACH_D2_UNIT_IDS,'TAT_ACH_D2');
 export const V3_TU_TUC_D2_REGISTRATION=Object.freeze({
@@ -661,7 +663,7 @@ export function deriveQuanLocBatch1Records(read){
 // Palace cohort /2: decision-record sources 'DECISION-RECORD:<adoptionName>' (one per contract, the owner adoption or the AI-delegated record).
 const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>{
  const contract=CONTRACTS.find(x=>`DECISION-RECORD:${x.adoptionName}`===r.id);
- const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id)]:[];
+ const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id),v2AdoptionPathFor(contract.id),v2DelegatedPathFor(contract.id)]:[];
  return [r.id,paths.includes(r.path)?r.path:null];
 }));
 /**
@@ -669,16 +671,36 @@ const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof
  * they belong to (CONTRACTS order), the full-file sha256 of that contract's cited decision record, which must be pinned in adoptionPins.json.
  * It grants nothing by itself: the runtime still needs every key active from the accepted base and the unit lifted by exactly those keys.
  */
+const pinList=(readRaw,path)=>{const t=lfRead(readRaw,path);try{return t===null?null:parseStrictJson(t);}catch{return null;}};
+/**
+ * Lane of one DECISION-RECORD citation for contract x, or null when it is invalid. 'V1': the v1 adoption/delegated path with a sha pinned
+ * in adoptionPins.json (existing records, unchanged). 'V2': exactly v2AdoptionPathFor/v2DelegatedPathFor(x), sha pinned in
+ * adoptionPins.v2.json and equal to the LF bytes on disk, the contract in the hash-pinned AUTHORITY_V2 genesis scope with every key it is
+ * cited for, and every such key in that record's own scope.decisionKeys. A sha never satisfies the other lane's pins.
+ */
+function citationLane(readRaw,x,ref,keys){
+ if(ref.path===adoptionPathFor(x.id)||ref.path===delegatedRecordPathFor(x.id)){const pins=pinList(readRaw,ADOPTION_PINS);return Array.isArray(pins)&&pins.includes(ref.sha256)?'V1':null;}
+ if(ref.path!==v2AdoptionPathFor(x.id)&&ref.path!==v2DelegatedPathFor(x.id))return null;
+ const pins=pinList(readRaw,V2_PINS_PATH),genesis=parseV2Genesis(readRaw(V2_GENESIS_PATH)),text=lfRead(readRaw,ref.path);
+ if(!Array.isArray(pins)||!pins.includes(ref.sha256)||!genesis||text===null||sha256Hex(text)!==ref.sha256)return null;
+ const scope=genesis.contracts.find(g=>g.contractId===x.id);
+ if(!scope||keys.some(k=>!k.startsWith(x.id+'#')||!scope.decisions.includes(k.slice(x.id.length+1))))return null;
+ let record;try{record=parseStrictJson(text);}catch{return null;}
+ const own=record?.scope?.decisionKeys;
+ return Array.isArray(own)&&keys.every(k=>own.includes(k))?'V2':null;
+}
 function palaceServedUnder(readRaw,candidate,pending,sources){
  const d=candidate.servedUnder,fail=m=>{throw Error('P2_COHORT_'+m);};
  if(!exact(d,['decisions','adoptionRecordSha256s'])||!Array.isArray(d.decisions)||!equal(d.decisions,[...pending].sort())||pending.some(k=>!P2_REACHABLE_DECISION_KEYS.includes(k)))fail('SERVED_UNDER');
  const contracts=CONTRACTS.filter(x=>pending.some(k=>DECISION_INFO[k]?.contractId===x.id));
- const pins=(()=>{const t=lfRead(readRaw,ADOPTION_PINS);try{return t===null?null:parseStrictJson(t);}catch{return null;}})();
- if(!Array.isArray(pins)||!Array.isArray(d.adoptionRecordSha256s)||d.adoptionRecordSha256s.length!==contracts.length)fail('SERVED_UNDER');
- contracts.forEach((x,i)=>{
+ if(!Array.isArray(d.adoptionRecordSha256s)||d.adoptionRecordSha256s.length!==contracts.length)fail('SERVED_UNDER');
+ const lanes=contracts.map((x,i)=>{
   const sha=d.adoptionRecordSha256s[i],ref=sources.find(r=>r.id===`DECISION-RECORD:${x.adoptionName}`);
-  if(typeof sha!=='string'||!pins.includes(sha)||!ref||ref.hashMethod!=='FULL_FILE_BYTES'||ref.sha256!==sha)fail('SERVED_UNDER');
+  if(typeof sha!=='string'||!ref||ref.hashMethod!=='FULL_FILE_BYTES'||ref.sha256!==sha)fail('SERVED_UNDER');
+  return citationLane(readRaw,x,ref,pending.filter(k=>DECISION_INFO[k]?.contractId===x.id))??fail('SERVED_UNDER');
  });
+ // One lane per record: v1 and v2 citations are never mixed (the genesis has no precedence or fallback between lanes).
+ if(new Set(lanes).size>1)fail('SERVED_UNDER_MIXED_LANES');
  return Object.freeze({decisions:Object.freeze([...d.decisions]),adoptionRecordSha256s:Object.freeze([...d.adoptionRecordSha256s])});
 }
 export function derivePreparedPalaceCohort(readRaw,cohort){

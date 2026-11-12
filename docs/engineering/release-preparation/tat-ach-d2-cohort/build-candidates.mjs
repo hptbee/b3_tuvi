@@ -26,7 +26,7 @@ const sources=[...LINES.map(span),
  file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
  file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
  file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
- file('DECISION-RECORD:M3-D3','docs/planning/adoption/M3-D3.ai-delegated.json','AI-delegated decision record for MDC-D3/1#L-10 (inactive until merged to the trusted base)')];
+ file('DECISION-RECORD:M3-D3','docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json','AI-delegated decision record for MDC-D3/1#L-10 (inactive until merged to the trusted base)')];
 export const SERVED_UNDER={decisions:['MDC-D3/1#L-10'],adoptionRecordSha256s:[sources.at(-1).sha256]};
 const DISCLOSURE='Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách), dựa trên bản chép iztro. Việc xác định sao nào mang Hóa Kỵ dựa vào bảng an Tứ Hóa theo Can năm sinh; bảng này nằm ngoài quyển 2 của sách, được lấy từ các bảng của những trường phái đã đăng ký và chỉ được dùng ở những Can mà mọi bảng đều thống nhất.';
 const SCOPE='Lời luận nói về tai ách, bệnh tật theo hình ảnh truyền thống của cung Tật Ách; không mở rộng thành lời khẳng định cho toàn bộ lá số.';

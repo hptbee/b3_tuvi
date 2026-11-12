@@ -189,15 +189,15 @@
   },
   {
    "id": "DECISION-RECORD:M3-D3",
-   "path": "docs/planning/adoption/M3-D3.ai-delegated.json",
+   "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
    "hashMethod": "FULL_FILE_BYTES",
-   "sha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2"
+   "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc"
   },
   {
    "id": "DECISION-RECORD:P2-SETS",
-   "path": "docs/planning/adoption/P2-SETS.ai-delegated.json",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
    "hashMethod": "FULL_FILE_BYTES",
-   "sha256": "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
   }
  ],
  "candidates": [
@@ -209,8 +209,8 @@
      "MDC-P2SETS/1#P2-HAO"
     ],
     "adoptionRecordSha256s": [
-     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
-     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
     ]
    },
    "editorialVersion": "phuc-duc-d2-vi/1",
@@ -219,9 +219,9 @@
      "Toàn Thư luận Thái Dương ở cung Phúc Đức: “mang trung phát phúc”, tức trong lúc bận rộn mà được phúc."
     ],
     "conditionVi": "Thái Dương phải là chính tinh duy nhất ở cung Phúc Đức (đứng một mình ở Tý, Thìn, Tỵ, Ngọ, Tuất hoặc Hợi). Khi Thái Dương đồng cung Thái Âm, Cự Môn hay Thiên Lương thì mục này có câu riêng cho từng cặp, và câu mở đầu không áp dụng. Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Cuối mục Thái Dương, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Kỵ Hao, chung thân bất mỹ chi luận” (gặp sáu sát tinh, Hóa Kỵ hay sao Hao thì trọn đời không tốt đẹp). Vì vậy khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, hoặc có Hóa Kỵ, Đại Hao hay Tiểu Hao, thì lời luận này không áp dụng; câu bất lợi ấy được giữ nguyên, không bị bỏ qua. Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); 破軍 (Phá Quân) không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai. Chữ “kỵ” được hiểu là Hóa Kỵ của lá số gốc. Sao nào mang Hóa Kỵ được tính theo bảng Tứ Hóa không nằm trong quyển 2 của sách; với các can mà các trường phái không thống nhất (như Hóa Kỵ của can Canh) thì lời luận để ở trạng thái chưa xác định và nêu rõ sự khác biệt giữa các trường phái. Có một cách hiểu thiểu số coi “kỵ” là Đà La; cách hiểu đó cũng được công khai. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "exclusionVi": "Cuối mục Thái Dương, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Kỵ Hao, chung thân bất mỹ chi luận” (gặp sáu sát tinh, Hóa Kỵ hay sao Hao thì trọn đời không tốt đẹp). Vì vậy khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, hoặc có Hóa Kỵ, Đại Hao hay Tiểu Hao, thì lời luận này không áp dụng; câu bất lợi ấy được giữ nguyên, không bị bỏ qua. Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); Phá Quân không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai. Chữ “kỵ” được hiểu là Hóa Kỵ của lá số gốc. Sao nào mang Hóa Kỵ được tính theo bảng Tứ Hóa không nằm trong quyển 2 của sách; với các can mà các trường phái không thống nhất (như Hóa Kỵ của can Canh) thì lời luận để ở trạng thái chưa xác định và nêu rõ sự khác biệt giữa các trường phái. Có một cách hiểu thiểu số coi “kỵ” là Đà La; cách hiểu đó cũng được công khai. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, có quy ước tính cả cung đối diện và có quy ước không tính; vì chưa chọn quy ước nào, kết quả chưa xác định được và lời luận không được hiển thị.",
     "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu mở đầu mục Thái Dương, “mang trung phát phúc”, nói người có Thái Dương ở cung Phúc Đức bận rộn mà vẫn được phúc. Câu về nữ mệnh trong cùng mục (“nữ nhân hội cát tinh…”) là một lời luận riêng và không được gộp vào đây. Câu gốc không nêu điều kiện về tuổi hay độ sáng. Lời luận này phụ thuộc vào các quyết định về cách hiểu “hao” và “kỵ” (và với câu về nữ mệnh, cách hiểu “cát tinh”) do AI đề xuất, chưa được chủ sở hữu thông qua; trước khi được thông qua, lời luận không được hiển thị.",
+    "detailVi": "Câu mở đầu mục Thái Dương, “mang trung phát phúc”, nói người có Thái Dương ở cung Phúc Đức bận rộn mà vẫn được phúc. Câu về nữ mệnh trong cùng mục (“nữ nhân hội cát tinh…”) là một lời luận riêng và không được gộp vào đây. Câu gốc không nêu điều kiện về tuổi hay độ sáng. Lời luận này dùng các cách hiểu “hao” và “kỵ” nêu ở phần điều kiện loại trừ.",
     "relationNoticeVi": "Lời luận này thuộc mục Thái Dương. Các câu về từng cặp sao và câu về nữ mệnh của cùng mục được trình bày riêng, không được gộp hay cộng trừ với nhau.",
     "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thái Dương trong phần cung Phúc Đức.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
@@ -286,7 +286,7 @@
     },
     {
      "field": "exclusionVi",
-     "sha256": "43c8ed2a333aa1d2102d9b50e3807227e13e963b4b91196cf4f6e1eb6d853d09",
+     "sha256": "ff33258e3709de1f296eed31e517031bf86defea87e89054f87d0751ea1f3dab",
      "sourceIds": [
       "J2-792",
       "J2-793",
@@ -336,7 +336,7 @@
     },
     {
      "field": "detailVi",
-     "sha256": "4a18ebc2289272f996e5039f252a27c3a0434133a050291cf80d2ce4b3f4d11a",
+     "sha256": "b4756dd56ac1bb5aaba6bbaf2f4602ff0a4b54ddd2b540fafcaa6f71634ea0ce",
      "sourceIds": [
       "J2-792",
       "J2-793",
@@ -444,8 +444,8 @@
      "MDC-P2SETS/1#P2-HAO"
     ],
     "adoptionRecordSha256s": [
-     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
-     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
     ]
    },
    "editorialVersion": "phuc-duc-d2-vi/1",
@@ -454,9 +454,9 @@
      "Toàn Thư luận Thiên Phủ ở cung Phúc Đức: “an tĩnh hưởng phúc”, tức sống yên ổn và hưởng phúc."
     ],
     "conditionVi": "Thiên Phủ phải là chính tinh duy nhất ở cung Phúc Đức (đứng một mình ở Sửu, Mão, Tỵ, Mùi, Dậu hoặc Hợi). Khi Thiên Phủ đồng cung Tử Vi, Liêm Trinh hay Vũ Khúc thì mục này có câu riêng cho từng cặp, và câu mở đầu không áp dụng. Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.",
-    "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ lao khổ quá nhật” (gặp sáu sát tinh, sao Hao hay Hóa Kỵ thì sống ngày tháng vất vả). Vì vậy khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, hoặc có Hóa Kỵ, Đại Hao hay Tiểu Hao, thì lời luận này không áp dụng; câu bất lợi ấy được giữ nguyên, không bị bỏ qua. Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); 破軍 (Phá Quân) không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai. Chữ “kỵ” được hiểu là Hóa Kỵ của lá số gốc. Sao nào mang Hóa Kỵ được tính theo bảng Tứ Hóa không nằm trong quyển 2 của sách; với các can mà các trường phái không thống nhất (như Hóa Kỵ của can Canh) thì lời luận để ở trạng thái chưa xác định và nêu rõ sự khác biệt giữa các trường phái. Có một cách hiểu thiểu số coi “kỵ” là Đà La; cách hiểu đó cũng được công khai. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.",
+    "exclusionVi": "Cuối mục Thiên Phủ, sách ghi “gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ lao khổ quá nhật” (gặp sáu sát tinh, sao Hao hay Hóa Kỵ thì sống ngày tháng vất vả). Vì vậy khi cung Phúc Đức có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp, hoặc có Hóa Kỵ, Đại Hao hay Tiểu Hao, thì lời luận này không áp dụng; câu bất lợi ấy được giữ nguyên, không bị bỏ qua. Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); Phá Quân không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai. Chữ “kỵ” được hiểu là Hóa Kỵ của lá số gốc. Sao nào mang Hóa Kỵ được tính theo bảng Tứ Hóa không nằm trong quyển 2 của sách; với các can mà các trường phái không thống nhất (như Hóa Kỵ của can Canh) thì lời luận để ở trạng thái chưa xác định và nêu rõ sự khác biệt giữa các trường phái. Có một cách hiểu thiểu số coi “kỵ” là Đà La; cách hiểu đó cũng được công khai. Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này. Khi các sao này chỉ nằm ở cung đối diện, có quy ước tính cả cung đối diện và có quy ước không tính; vì chưa chọn quy ước nào, kết quả chưa xác định được và lời luận không được hiển thị.",
     "cautionVi": "Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.",
-    "detailVi": "Câu mở đầu mục Thiên Phủ, “an tĩnh hưởng phúc”, nói người có Thiên Phủ ở cung Phúc Đức sống yên ổn và hưởng phúc. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng. Lời luận này phụ thuộc vào các quyết định về cách hiểu “hao” và “kỵ” (và với câu về nữ mệnh, cách hiểu “cát tinh”) do AI đề xuất, chưa được chủ sở hữu thông qua; trước khi được thông qua, lời luận không được hiển thị.",
+    "detailVi": "Câu mở đầu mục Thiên Phủ, “an tĩnh hưởng phúc”, nói người có Thiên Phủ ở cung Phúc Đức sống yên ổn và hưởng phúc. Câu gốc không nêu điều kiện về tuổi, giới tính hay độ sáng. Lời luận này dùng các cách hiểu “hao” và “kỵ” nêu ở phần điều kiện loại trừ.",
     "relationNoticeVi": "Lời luận này thuộc mục Thiên Phủ. Các câu về từng cặp sao của cùng mục (như “Vũ Khúc đồng tảo niên cánh tân khổ, trung vãn an lạc hưởng phúc”) được trình bày riêng, không được gộp hay cộng trừ với nhau.",
     "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép iztro quyển 2, mục Thiên Phủ trong phần cung Phúc Đức.",
     "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro."
@@ -521,7 +521,7 @@
     },
     {
      "field": "exclusionVi",
-     "sha256": "7041135041950f6b00db3fb5f4a8cc1dc333d9185e476d48534a536bd403ca36",
+     "sha256": "d3a8d5867628baa0f3104b7ebda04bc6c5c210cc3e0da593a7890232c9521e01",
      "sourceIds": [
       "J2-792",
       "J2-793",
@@ -571,7 +571,7 @@
     },
     {
      "field": "detailVi",
-     "sha256": "25e46b12bed886ef1d84456a497806a69f14d963897c52d4d885a021375077f1",
+     "sha256": "9d2ae382bbddf44c26f4eadf24af72443f00433285b95fd20ec07329bb3d0fb0",
      "sourceIds": [
       "J2-792",
       "J2-793",

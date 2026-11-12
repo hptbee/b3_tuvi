@@ -27,17 +27,17 @@ const sources=[...LINES.map(span),
  file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
  file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
  // Decision records (cohort /2): MDC-D3/1 (L-10) and MDC-P2SETS/1. The recommendations (chinhtinh-decisions-2/RECOMMENDED_DECISIONS.md) are cited in prose only.
- {id:'DECISION-RECORD:M3-D3',path:'docs/planning/adoption/M3-D3.ai-delegated.json',hashMethod:'FULL_FILE_BYTES',sha256:'f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2'},
- {id:'DECISION-RECORD:P2-SETS',path:'docs/planning/adoption/P2-SETS.ai-delegated.json',hashMethod:'FULL_FILE_BYTES',sha256:'9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb'}];
+ {id:'DECISION-RECORD:M3-D3',path:'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json',hashMethod:'FULL_FILE_BYTES',sha256:'8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc'},
+ {id:'DECISION-RECORD:P2-SETS',path:'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json',hashMethod:'FULL_FILE_BYTES',sha256:'557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67'}];
 for(const s of sources.slice(-2))if(sha(raw(s.path))!==s.sha256)throw Error('DECISION_RECORD_PIN:'+s.id);
 const packetUnits=JSON.parse(lf(UNITS)).units;
 const servedUnder=id=>{const u=packetUnits.find(x=>x.unitId===id);return {decisions:[...u.blockers].sort(),adoptionRecordSha256s:[sources.at(-2).sha256,sources.at(-1).sha256]};};
 const DISCLOSURE='Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Phúc Đức), dựa trên bản chép iztro.';
 const SIX='Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp';
-const OPP='Khi các sao này chỉ nằm ở cung đối diện, việc có tính đến chúng hay không còn tùy quy ước, nên lời luận cũng không được hiển thị.';
+const OPP='Khi các sao này chỉ nằm ở cung đối diện, có quy ước tính cả cung đối diện và có quy ước không tính; vì chưa chọn quy ước nào, kết quả chưa xác định được và lời luận không được hiển thị.';
 const SUB='Các câu bất lợi của các sao phụ trong cùng phần Phúc Đức (Hỏa Tinh, Linh Tinh, Kình Dương, Đà La; Tả Phù, Hữu Bật, Lộc Tồn hoặc Văn Xương khi gặp các sát tinh ấy) đều nằm trong trường hợp này.';
 // Disclosures the decisions require (P2-HAO: matched member + HAO-B; D3: external table, disputed stems, 陀羅 minority reading).
-const HAO_NOTE='Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); 破軍 (Phá Quân) không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai.';
+const HAO_NOTE='Chữ “hao” trong câu gốc được hiểu là Đại Hao hoặc Tiểu Hao (sao nào có mặt sẽ được nêu tên khi hiển thị); Phá Quân không được tính là “hao”. Có một cách hiểu khác chỉ tính Đại Hao; cách hiểu đó được ghi nhận và công khai.';
 const JI_NOTE='Chữ “kỵ” được hiểu là Hóa Kỵ của lá số gốc. Sao nào mang Hóa Kỵ được tính theo bảng Tứ Hóa không nằm trong quyển 2 của sách; với các can mà các trường phái không thống nhất (như Hóa Kỵ của can Canh) thì lời luận để ở trạng thái chưa xác định và nêu rõ sự khác biệt giữa các trường phái. Có một cách hiểu thiểu số coi “kỵ” là Đà La; cách hiểu đó cũng được công khai.';
 const SCOPE='Lời luận nói về phúc phần và sự an vui trong đời; không mở rộng thành lời khẳng định cho toàn bộ lá số.';
 const CAUTION_GOOD='Đây là lời luận cát lợi của sách cổ, không phải lời bảo đảm hay lời đoán chắc chắn về đời sống thực tế. Câu này không xóa bỏ các lời luận khác, kể cả lời luận bất lợi, trong lá số.';
@@ -46,7 +46,7 @@ const TD_TAIL='“gia Dương Đà Hỏa Linh Không Kiếp Kỵ Hao, chung thâ
 const EXCL=(own,tail,meaning)=>`Cuối mục ${own}, sách ghi ${tail} (${meaning}). Vì vậy khi cung Phúc Đức có ${SIX}, hoặc có Hóa Kỵ, Đại Hao hay Tiểu Hao, thì lời luận này không áp dụng; câu bất lợi ấy được giữ nguyên, không bị bỏ qua. ${HAO_NOTE} ${JI_NOTE} ${SUB} ${OPP}`;
 const TD_EX=EXCL('Thái Dương',TD_TAIL,'gặp sáu sát tinh, Hóa Kỵ hay sao Hao thì trọn đời không tốt đẹp');
 const TP_EX=EXCL('Thiên Phủ',TP_TAIL,'gặp sáu sát tinh, sao Hao hay Hóa Kỵ thì sống ngày tháng vất vả');
-const PENDING='Lời luận này phụ thuộc vào các quyết định về cách hiểu “hao” và “kỵ” (và với câu về nữ mệnh, cách hiểu “cát tinh”) do AI đề xuất, chưa được chủ sở hữu thông qua; trước khi được thông qua, lời luận không được hiển thị.';
+const PENDING='Lời luận này dùng các cách hiểu “hao” và “kỵ” nêu ở phần điều kiện loại trừ.';
 // DROPPED from the release cohort (integration, 2026-11-09): P2:thai_duong:phuc_duc:2 is the female 會吉星 clause. Its condition is
 // and(native_sex, star_present host, or(吉星 presence)) with no host_stars exact solo gate and no co-host, so it fits neither anchor path of
 // v3Inputs.derivePreparedPalaceCohort (solo: host_stars exact gate; pair: one same_palace co-host). A third anchor path would widen a

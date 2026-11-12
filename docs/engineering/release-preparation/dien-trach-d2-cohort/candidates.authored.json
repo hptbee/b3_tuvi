@@ -177,15 +177,15 @@
   },
   {
    "id": "DECISION-RECORD:M3-D3",
-   "path": "docs/planning/adoption/M3-D3.ai-delegated.json",
-   "sha256": "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
+   "path": "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+   "sha256": "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "AI-delegated decision record"
   },
   {
    "id": "DECISION-RECORD:P2-SETS",
-   "path": "docs/planning/adoption/P2-SETS.ai-delegated.json",
-   "sha256": "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb",
+   "path": "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+   "sha256": "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67",
    "hashMethod": "FULL_FILE_BYTES",
    "role": "AI-delegated decision record"
   }
@@ -212,8 +212,8 @@
      "MDC-P2SETS/1#P2-HAO"
     ],
     "adoptionRecordSha256s": [
-     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
-     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
     ]
    },
    "scope": "STAR_PLACEMENT",
@@ -439,8 +439,8 @@
      "MDC-P2SETS/1#P2-KONG"
     ],
     "adoptionRecordSha256s": [
-     "f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2",
-     "9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb"
+     "8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc",
+     "557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67"
     ]
    },
    "scope": "STAR_PLACEMENT",
