@@ -8,6 +8,7 @@ Tất cả các thay đổi đáng chú ý của dự án **Tử Vi Việt Nam (
 
 ### Thêm mới (Added)
 
+- Bộ điều phối QA song song cục bộ `scripts/qa/run-parallel.mjs` (`npm run qa:parallel`): chạy đồng thời backend, frontend, kiểm tra phát hành và audit dưới một ngân sách worker, cô lập các test nhạy thời gian bằng `B3_TEST_PHASE` (cấu hình bổ sung của `runTests.mjs`), log và `summary.json` trong `.b3/qa-parallel/`. Không đổi nội dung diễn giải, cổng hay ngưỡng nào; xem `docs/engineering/CI_OPTIMIZATION.md`.
 - Phát hành V3 (2026-11-05/06): Thiên Đồng × Mệnh `04a` và Thất Sát × Thiên Di :5 (#388); Tham Lang, Thiên Lương, Thất Sát × Mệnh theo quyết định chủ sở hữu D-8a (#391, #397); Tử Vi và Thiên Phủ × Tài Bạch :1 (#406; Thiên Phủ bị từ chối khi duyệt, được sửa và phát hành ở #409). Artifact trên `main` `7a96bc40`: 35 RELEASED / 43 ứng viên, 20/168 ô.
 - Đăng ký Quan Lộc batch 1 và r2 (bảy bản ghi, WITHHELD) cùng quan hệ SHOWN_TOGETHER Thất Sát + Liêm Trinh (#387). Gói nghiên cứu: kiểm kê mẫu chủ tinh Tài Bạch (#400), nguồn độ sáng D-1/D-6 với ma trận 168 ô và đề xuất chưa được thông qua (#285).
 - Đăng ký phụ tinh có nguồn, tất cả WITHHELD, kèm chỉ mục 79 danh tính (#384, #385, #390, #393, #396, #399, #401, #403, #404, #408, #410) và quy trình sửa bản ghi phụ tinh (#407): kho phụ tinh hiện có 39 bản ghi, 0 phát hành.

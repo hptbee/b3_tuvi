@@ -120,3 +120,59 @@ test('collect-all CLI preserves failure exits after pooled, serial and final-che
   }finally{rmSync(dir,{recursive:true,force:true});}
  }
 });
+
+test('B3_TEST_PHASE: pooled and serial partition the real registry exactly; all (the default) is unchanged',async()=>{
+ const {filesForPhase,testPhases,serialTests}=await import('../scripts/runTests.mjs');
+ assert.deepEqual([...testPhases],['all','pooled','serial']);
+ const pooled=filesForPhase(registry,'pooled'),serial=filesForPhase(registry,'serial');
+ assert.deepEqual(filesForPhase(registry),registry);assert.deepEqual(filesForPhase(registry,'all'),registry);assert.notEqual(filesForPhase(registry),registry,'a copy, never the input');
+ assert.deepEqual(sorted([...pooled,...serial]),sorted(registry),'no file added, dropped or duplicated');
+ assert.equal(pooled.filter(f=>serial.includes(f)).length,0,'no file in both phases');
+ assert.ok(serial.length>0&&serial.every(f=>serialTests.includes(f)),'the serial phase is exactly the wall-clock-sensitive files');
+ assert.ok(serialTests.every(f=>registry.includes(f)),'every serial-only file is registered');
+ assert.ok(pooled.every(f=>!serialTests.includes(f)));
+ assert.throws(()=>filesForPhase(registry,'both'),/Invalid B3_TEST_PHASE/);
+});
+
+function syntheticRunner(dir,{unit,serial,checks}){
+ mkdirSync(join(dir,'scripts'));mkdirSync(join(dir,'test'));
+ let source=readFileSync(new URL('../scripts/runTests.mjs',import.meta.url),'utf8');
+ const replacements={unitTests:unit,integrationTests:[],serialTests:serial,checks};
+ for(const [name,value]of Object.entries(replacements)){
+  const pattern=new RegExp('((?:export )?const '+name+' = )\\[[\\s\\S]*?\\n\\];');
+  assert.ok(pattern.test(source),name);source=source.replace(pattern,(_,prefix)=>prefix+JSON.stringify(value)+';');
+ }
+ writeFileSync(join(dir,'scripts/runTests.mjs'),source);
+ writeFileSync(join(dir,'scripts/testExecutionEvidence.mjs'),readFileSync(new URL('../scripts/testExecutionEvidence.mjs',import.meta.url),'utf8'));
+ for(const file of unit)writeFileSync(join(dir,file),`import fs from 'node:fs';fs.appendFileSync('ran.log',${JSON.stringify(file)}+'\\n');`);
+}
+
+test('B3_TEST_PHASE CLI: each phase runs only its files, writes complete evidence for its subset, and the final checks belong to the serial phase',()=>{
+ const unit=['test/good1.mjs','test/serial1.mjs','test/good2.mjs'];
+ for(const jobs of ['1','2']){
+  for(const [phase,expectedRan,expectChecks] of [['pooled',['test/good1.mjs','test/good2.mjs'],false],['serial',['test/serial1.mjs'],true]]){
+   const dir=mkdtempSync(join(tmpdir(),'b3-phase-'));
+   try{
+    syntheticRunner(dir,{unit,serial:['test/serial1.mjs'],checks:[['node',['-e',"require('fs').writeFileSync('checked','yes')"]]]});
+    const reportPath=join(dir,'evidence.json'),mode=jobs==='1'?'serial':'concurrent';
+    const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',cwd:dir,env:{...process.env,TEST_JOBS:jobs,B3_TEST_PHASE:phase,B3_TEST_EXECUTION_REPORT:reportPath},timeout:30000});
+    assert.equal(result.error,undefined);assert.equal(result.status,0,result.stderr+result.stdout);
+    assert.deepEqual(readFileSync(join(dir,'ran.log'),'utf8').trim().split('\n').sort(),expectedRan,`${phase}/${jobs}`);
+    assert.equal(existsSync(join(dir,'checked')),expectChecks,`${phase}/${jobs} final checks`);
+    const report=JSON.parse(readFileSync(reportPath));
+    assert.equal(report.complete,true);assert.equal(report.summary.expected,expectedRan.length);assert.equal(report.summary.passed,expectedRan.length);
+    assert.equal(validateExecutionEvidence(report,unit.filter(f=>expectedRan.includes(f)),mode).valid,true,'valid for its own subset');
+    assert.equal(validateExecutionEvidence(report,unit,mode).valid,false,'a phase report never validates as the full inventory');
+   }finally{rmSync(dir,{recursive:true,force:true});}
+  }
+ }
+});
+
+test('B3_TEST_PHASE CLI: an invalid phase fails closed before running anything',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'b3-phase-bad-'));
+ try{
+  syntheticRunner(dir,{unit:['test/good1.mjs'],serial:[],checks:[]});
+  const result=spawnSync(process.execPath,[join(dir,'scripts/runTests.mjs'),'all'],{encoding:'utf8',cwd:dir,env:{...process.env,TEST_JOBS:'1',B3_TEST_PHASE:'everything'},timeout:30000});
+  assert.notEqual(result.status,0);assert.match(result.stderr,/Invalid B3_TEST_PHASE/);assert.equal(existsSync(join(dir,'ran.log')),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
