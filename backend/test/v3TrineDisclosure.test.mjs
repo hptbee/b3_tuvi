@@ -87,6 +87,8 @@ const packet=JSON.parse(readV3Inputs(V3_LIBRARY,root).packet);
 const byStar=new Map(packet.records.map(r=>[r.starId,r]));
 const candidates=artifact.candidates.map(c=>{const r=byStar.get(c.candidateId);assert.ok(r,c.candidateId);return r;});
 const baseline=JSON.parse(fs.readFileSync(BASELINE_PATH,'utf8'));
+// Lower this when entries are removed; never raise it.
+const BASELINE_CEILING=75;
 
 test('committed baseline is a sorted, duplicate-free list of in-scope non-decision P2 candidates',()=>{
  assert.equal(baseline.schema,'b3.v3-trine-disclosure-baseline/1');
@@ -105,6 +107,9 @@ test('every committed P2-KIAN / SISHA / SHA candidate discloses the opposite pal
 test('no NEW trine-disclosure offender appears outside the committed baseline (baseline may only shrink)',t=>{
  const {offenders,newOffenders}=trineDisclosureFindings(candidates,baseline.unitIds);
  assert.deepEqual(newOffenders,[],'add the opposite-palace and tam hợp non-evaluation disclosure instead of growing the baseline');
+ // The baseline is exact: an entry that no longer offends must be removed, so a fixed unit cannot regress silently.
  const fixed=baseline.unitIds.filter(u=>!offenders.includes(u));
- if(fixed.length)t.diagnostic(`baseline entries no longer offending (remove them): ${fixed.join(', ')}`);
+ assert.deepEqual(fixed,[],'remove baseline entries that no longer offend (the baseline may only shrink)');
+ // Ceiling: the baseline was 75 when the lint was introduced (2026-11-13); it may never grow past that.
+ assert.ok(baseline.unitIds.length<=BASELINE_CEILING,`baseline has ${baseline.unitIds.length} entries; ceiling ${BASELINE_CEILING}`);
 });

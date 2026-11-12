@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T20:08:01Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "citations J2-601..J2-630", "text": "All 12 J2 citations re-hash (LF span, no terminal LF) and match derived-juan2.txt lines 601, 604, 618, 619 and 623-630 verbatim. The paragraph renders J2:618 天相無羊陀火鈴同有二子成器 correctly in Hán-Việt ('vô Dương Đà Hỏa Linh đồng hữu nhị tử thành khí') with an accurate gloss (thành khí = nên người). The 有殺 limb (先招祀子居長，親生一二子), the J2:619 end tail (見羊陀火鈴空劫必克，宜偏室生), the J2:601 palace opening and the J2:604 notice are paraphrased faithfully. Nothing is copied at length and no Han characters appear in public text."},
+        {"severity": "LOW", "locator": "relationNoticeVi ('Lời cổ nhân của cung Tử Tức')", "text": "J2:604 carries no 古人 marker in the cited source line or its neighbours. Calling it 'Lời cổ nhân' is a label the cited line does not itself support. A neutral 'Câu khác trong phần cung Tử Tức' would be more exact. This does not change the meaning."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "conditionVi; definition.condition", "text": "The solo gate (host_stars exact) and the stated solo branches Sửu/Mão/Tỵ/Mùi/Dậu/Hợi are correct for Thiên Tướng: Tử Vi pairs at Thìn/Tuất, Vũ Khúc at Dần/Thân, Liêm Trinh at Tý/Ngọ. The Liêm Trinh co-host is UNRESOLVED. The Tử Vi and Vũ Khúc co-hosts are NO_MATCH under the solo gate. Both outcomes withhold the reading, which agrees with the public sentence that it is offered only when Thiên Tướng is alone. No age, sex, brightness, stem or Tứ Hóa condition is invented."},
+        {"severity": "INFO", "locator": "exclusionVi; definition.exclusion", "text": "The prose matches the encoding. Four sát in the palace exclude. Kiếp Sát, Không and Kiếp under the 殺 limb are UNRESOLVED (SHA). Không and Kiếp are excluded via the end tail (EX-1). Opposite-palace members are UNRESOLVED (J2:601 named zone, KIAN). Trine palaces are not evaluated, with the adverse tail and 有殺 limb disclosed and the tam phương alternative named, consistent with S7 ('disclosed or UNRESOLVED, never dropped'). Tả Phù and Lộc Tồn are UNRESOLVED (CO-1 with undefined sets). The statement that Thất Sát never shares a palace with Thiên Tướng is correct (Thiên Phủ-series offsets +4 and +6)."},
+        {"severity": "LOW", "locator": "exclusionVi (vế 'hữu sát' and câu cuối mục)", "text": "When the four sát are in the palace, the text says that the 有殺 limb 'chi phối' and that the end tail 'chi phối'. Under the project's own entry-level EX-1 reading, the end tail also covers the 有殺 limb (as the packet's notAuthored note states), so the two 'governs' claims sit slightly uneasily. Both adverse readings are shown at full strength, so the reader is not misled; the wording could say that both adverse clauses apply."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "exclusionVi; relationNoticeVi; cautionVi", "text": "The adverse kin/fertility readings are kept at full strength and attributed: 先招祀子居長 (adopting an heir as eldest before own children), 必克 ('tất có hình khắc') with 宜偏室生 ('nên có con với vợ lẽ'), J2:601 hình khắc, 必然絕祀 ('tất yếu tuyệt tự, không có con nối dõi') and 恐無兒 ('e không có con'). The 必然/恐 strength contrast is explicitly preserved. Each carries a non-certainty frame without being weakened. The favourable 'hai con nên người' is attributed and not amplified."},
+        {"severity": "LOW", "locator": "relationNoticeVi (J2:604)", "text": "S8 asks for 必然絕祀 'verbatim'. The text names 'tất nhiên' and says 'tuyệt tự' but does not quote the Hán-Việt phrase as a unit (for example “tất nhiên tuyệt tự”). Meaning and strength are intact; this is a presentation nicety only."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "locator": "conditionVi, exclusionVi, relationNoticeVi", "text": "The Vietnamese is accurate and the classical terms are kept (thành khí, tự tử, thiên thất, hình khắc, tuyệt tự, tam phương tứ chính). The copy is long and repeats product-mechanics phrasing ('lời luận không được đưa ra', 'Ứng dụng chưa xác định được'). These phrases are consistent and not self-contradicting, but they make the reading heavy."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "conditionVi; relationNoticeVi", "text": "The prior MEDIUM is fixed. SCOPE-1 is now stated as open: the replace and add readings are both named, the matter is 'chưa được quyết định', and the reading is withheld for any co-host. The EX-1 attachment of the end tail is now flagged as an interpretation, with the PAIR_LEVEL alternative named. Undefined operands are acknowledged: 殺, 忌, 破殺, 諸殺, 刑殺 and 制化相生."},
+        {"severity": "LOW", "locator": "conditionVi (Liêm Trinh); relationNoticeVi", "text": "'mục Thiên Tướng không có câu riêng' for Liêm Trinh is true, but the Liêm Trinh entry itself (J2:612) has a Thiên Tướng pair clause. The Vũ Khúc entry (J2:609) also has a pair clause that diverges from the Thiên Tướng entry's. Neither in-source divergence is mentioned. Both units are unreleased, so they should be mentioned without quoting. The SCOPE-1 DIRECTIONAL alternative is also not named; the 'có cách hiểu' wording is not exhaustive and does not claim to be."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "relationNoticeVi; conditionVi", "text": "The prior MEDIUM is fixed. The unreleased Tử Vi and Vũ Khúc pair-clause readings are no longer quoted, and the claim that they are presented separately is gone. Only this unit's own exclusion arms (the 有殺 limb and the end tail, which notAuthored says are kept in this unit and disclosed) and the palace notices J2:601 and J2:604 are quoted. There is no certain medical, mortality or fertility prediction: the child count is framed as the book's traditional way of speaking, and 'tất', 'tuyệt tự' and 'e không có con' are each framed as classical text, not a prediction."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "sourceDisclosureVi; attributionVi", "text": "The prior HIGH and MEDIUM findings are fixed. sourceDisclosureVi is now plain attribution, with no rights status, internal ids or duplicate unverified-source sentence (the server adds the canonical one). A scan of all public fields finds no snake_case token, project id or Han character. The attribution to Tử Vi Đẩu Số Toàn Thư, quyển 2 (bản chép iztro), mục Thiên Tướng, cung Tử Tức, is correct. Citations keep sourceAuthentication and rights UNRESOLVED, and nothing claims authentication or clearance."},
+        {"severity": "LOW", "locator": "exclusionVi (last sentence)", "text": "'là quy ước của dự án do AI đề xuất, không phải lời của sách và chưa được chủ dự án chấp thuận' rightly separates project convention from the book. However, the AI-origin and owner-approval status is internal governance state that can go stale once adoption lands. It sits close to the display rule that shows nothing about reviewers or models. 'quy ước diễn giải của ứng dụng, không phải lời của sách' would suffice."}
+      ]
+    }
+  },
+  "summary": "Approved. This revision (r1 on base 01b2fcbbd5c9) fixes every MEDIUM and HIGH finding of the earlier rejection. (1) Rights status, internal ids and decision codes are gone from sourceDisclosureVi, which is now plain attribution. (2) The unreleased Tử Vi and Vũ Khúc pair-clause readings are no longer quoted, and the false 'trình bày riêng' claim is removed. (3) SCOPE-1 is stated neutrally as undecided, with the replace and add readings named and the reading withheld for any co-host. The earlier LOW findings are also addressed: the EX-1 attachment is flagged as an interpretation with its alternative, and the impossible Thất Sát case is explained. All 12 J2 citations re-hash and match. The J2:618 favourable reading, its 有殺 limb, the J2:619 end tail and the J2:601 and J2:604 notices are rendered faithfully. The adverse kin and fertility readings (先招祀子, 必克/宜偏室生, 必然絕祀 versus 恐無兒) are kept at full strength, attributed and framed as non-certain. The conditions and exclusions in the prose match the encoding, with UNRESOLVED arms where the source is undefined, and the trine and opposite-palace handling follows S2/S7 (disclosed or UNRESOLVED, never dropped). Remaining findings are LOW only: the 'Lời cổ nhân' label for J2:604; the double 'chi phối' wording; 必然絕祀 not quoted as a Hán-Việt unit; heavy meta wording; the unmentioned J2:609/J2:612 in-source pair divergences and the DIRECTIONAL alternative; and the governance-status phrase about AI and owner approval in exclusionVi.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 27be65f5f23dc9e4 (all sections); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (grep); RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (grep, display and regression rules); RECOMMENDED_DECISIONS.md 6a4e68c6e1ff804f (full); P2_DECISION_CONTRACT_SETS.md d417c5a13670de28 (full); derived-juan2.txt b824c61e1bdec55e (lines 598-631, citation hashes re-verified); tu-tuc-units.json 04a79324f100bfda (unit, about, notAuthored); conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1, CO-1); relations.json e269428566242f34 (hash only); p2-conventions.json 57157f09ce3b0bac (full); contract.authored.json ec54d07a5c660ee1 (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full); prior review 01b2fcbbd5c9 report 24d075b68faa7265 (full). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
