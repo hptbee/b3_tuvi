@@ -133,7 +133,7 @@ test('p2PendingOutcome: a missing key keeps the default (UNRESOLVED) evaluation;
     assert.deepEqual(p2PendingOutcome(infoOf(two), ctxOf(two), { baseline: null, overlay: () => row('APPLIES', two) }).domainContracts.decisions, two);
 });
 
-test('p2PendingOutcome: chart guards, unused D-1 / L-10 keys and a decisive convention never yield a served positive', () => {
+test('p2PendingOutcome: chart guards, an unused L-10 key and a decisive convention never yield a served positive', () => {
     const keys = [DK.P2_SISHA];
     const cal = p2PendingOutcome(infoOf(keys), ctxOf(keys, { calendarCertainty: 'BOUNDARY_UNCERTAIN' }), { baseline: null, overlay: () => row('APPLIES', keys) });
     assert.equal(cal.result, 'UNRESOLVED');
@@ -160,6 +160,8 @@ test('record scope gate: a palace unit listing D-1 is never lifted, even with D-
         assert.equal(r.result, 'UNRESOLVED', keys.join(','));
         assert.equal(r.domainContracts.lifted, false);
         assert.ok(r.domainContracts.reasons.includes('PALACE_BRIGHTNESS_NOT_DECIDED'), r.domainContracts.reasons.join(','));
+        assert.deepEqual(r.domainContracts.details.p2Pending, [...keys].sort());
+        assert.deepEqual(r.domainContracts.decisions, []); // nothing was applied
         // D-1 inactive: still never lifted, and the inactive key is named
         const off = p2PendingOutcome(infoOf(keys, bright), ctxOf([]), { baseline: () => baselineRow(keys), overlay: () => assert.fail('no overlay') });
         assert.equal(off.result, 'UNRESOLVED');

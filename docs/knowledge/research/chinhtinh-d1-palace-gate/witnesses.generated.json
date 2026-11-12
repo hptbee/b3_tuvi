@@ -1,0 +1,37 @@
+{
+ "schema": "b3.chinhtinh-d1-ready-witnesses/1",
+ "status": "RESEARCH_ONLY_NOT_REGISTERED_NOT_ADOPTED",
+ "gridSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+ "witnesses": [
+  {
+   "unitId": "D1READY:cu_mon:no_boc:1",
+   "input": {
+    "day": 15,
+    "month": 12,
+    "year": 1984,
+    "hour": 12,
+    "gender": -1
+   },
+   "branchId": 12,
+   "majors": [
+    "cu_mon"
+   ],
+   "today": {
+    "leaf": "UNRESOLVED",
+    "reasons": [
+     "PALACE_BRIGHTNESS_NOT_DECIDED"
+    ],
+    "unit": "UNRESOLVED"
+   },
+   "simulatedD1B": {
+    "leaf": "UNRESOLVED",
+    "reasons": [
+     "PALACE_BRIGHTNESS_NOT_DECIDED"
+    ],
+    "unit": "UNRESOLVED"
+   },
+   "soloHostCharts": 44,
+   "note": "D-1 palace gate: every solo-host chart is UNRESOLVED (PALACE_BRIGHTNESS_NOT_DECIDED) today and under synthetic D1-B; the earlier DOES_NOT_APPLY / APPLIES witnesses are superseded."
+  }
+ ]
+}

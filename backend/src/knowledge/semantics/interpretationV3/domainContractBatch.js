@@ -294,6 +294,8 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     // Record scope gate: D-1 is not extended to palace units, so a palace unit that lists it is never lifted, whatever is active.
     if (pending.includes(DK.D1)) {
         const meta = metaOf(ctx, { reasons: ['PALACE_BRIGHTNESS_NOT_DECIDED', ...pending.filter((k) => !active.has(k)).map((k) => `P2_DECISION_NOT_ACTIVE:${k}`)] });
+        // The listed keys are recorded for diagnosis; meta.decisions stays [] (finishDecisions is not called): no decision was applied.
+        meta.details.p2Pending = pending;
         return { ...baseline(), domainContracts: meta };
     }
     const missing = pending.filter((k) => !active.has(k));
