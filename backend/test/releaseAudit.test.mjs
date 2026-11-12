@@ -49,3 +49,23 @@ test('committed RELEASE_AUDIT.md covers every released record and records a full
  assert.ok(/Released records: \d+/.test(report));
  assert.equal(Number(report.match(/Released records: (\d+)/)[1]),releasedIds.length);
 });
+
+test('committed RELEASE_AUDIT.md records zero CRITICAL/HIGH and the exact supporting-star witness coverage',async()=>{
+ // The full HTTP witness scan is only verified through the committed report, so the report itself must carry no
+ // CRITICAL/HIGH finding, and its supporting-star coverage must equal what the artifact and effective packet imply.
+ assert.match(report,/^\| CRITICAL \| 0 \|$/m);
+ assert.match(report,/^\| HIGH \| 0 \|$/m);
+ const {readV3Inputs}=await import('../scripts/buildV3Release.mjs');
+ const {getStarById}=await import('../src/engine/starCatalog.js');
+ const packet=new Map(JSON.parse(readV3Inputs().packet).records.map(r=>[r.starId,r]));
+ const isSupporting=starId=>getStarById(starId)?.category!=='chinh_tinh';
+ const cell=pc=>`${pc.starId}:${pc.palace}`;
+ const releasedCells=new Set(releasedIds.filter(c=>isSupporting(c.publicContent.starId)).map(c=>cell(c.publicContent)));
+ const withheld=artifact.candidates.filter(c=>c.publication!=='released').map(c=>packet.get(c.candidateId)?.publicContent);
+ assert.ok(withheld.every(pc=>pc&&typeof pc.starId==='string'&&typeof pc.palace==='string'),'every withheld record has a star and palace');
+ const withheldSupporting=withheld.filter(pc=>isSupporting(pc.starId));
+ const cells=new Set([...releasedCells,...withheldSupporting.map(cell)]);
+ const line=report.match(/supporting-star cells: (\d+) \(of which (\d+) from withheld supporting-star records only; withheld supporting-star records covered: (\d+)\); single-selection requests: (\d+)/);
+ assert.ok(line,'witness line names the supporting-star coverage');
+ assert.deepEqual(line.slice(1).map(Number),[cells.size,cells.size-releasedCells.size,withheldSupporting.length,cells.size*frozenGrid().length]);
+});

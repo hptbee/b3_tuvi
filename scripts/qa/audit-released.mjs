@@ -286,13 +286,13 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
   const isMain=id=>getStarById(candOf.get(id).publicContent.starId)?.category==='chinh_tinh';
   const selOf=id=>({starId:candOf.get(id).publicContent.starId,palaceId:candOf.get(id).publicContent.palace});
   // Withheld records have no artifact publicContent; their (star, function palace) comes from the effective packet record.
-  const withheldSel=id=>{const c=pkt.get(id)?.publicContent;return c&&typeof c.starId==='string'&&typeof c.palace==='string'?{starId:c.starId,palaceId:c.palace}:null;};
+  const withheldSel=id=>{const c=pkt?.get(id)?.publicContent;return c&&typeof c.starId==='string'&&typeof c.palace==='string'?{starId:c.starId,palaceId:c.palace}:null;};
   const cellKey=s=>`${s.starId}:${s.palaceId}`;
   const cellMap=new Map(released.filter(id=>!isMain(id)).map(id=>[cellKey(selOf(id)),selOf(id)]));
   const releasedCellCount=cellMap.size;
   for(const id of withheld){
    const s=withheldSel(id);
-   if(!s){if(pkt.get(id))add('HIGH','witness',id,'withheld record has no star/palace in the effective packet; its cell cannot be requested');continue;}
+   if(!s){add('HIGH','witness',id,'withheld record has no star/palace in the effective packet; its cell cannot be requested');continue;}
    if(getStarById(s.starId)?.category==='chinh_tinh')continue;
    witness.withheldSupportingRecords++;
    if(!cellMap.has(cellKey(s)))cellMap.set(cellKey(s),s);
@@ -443,6 +443,6 @@ async function main(){
   if(flag('fast'))console.error('audit-released: --fast cannot verify the committed report');
   else if(text!==committed){console.error('audit-released: committed RELEASE_AUDIT.md is stale; run --write');process.exit(1);}
  }
- if(flag('check')&&(sev.CRITICAL||sev.HIGH)){console.error('audit-released: CRITICAL/HIGH findings recorded in the report');}
+ if(flag('check')&&(sev.CRITICAL||sev.HIGH)){console.error('audit-released: CRITICAL/HIGH findings recorded in the report');process.exit(1);}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error(e);process.exit(2);});
