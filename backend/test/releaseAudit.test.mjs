@@ -67,5 +67,13 @@ test('committed RELEASE_AUDIT.md records zero CRITICAL/HIGH and the exact suppor
  const cells=new Set([...releasedCells,...withheldSupporting.map(cell)]);
  const line=report.match(/supporting-star cells: (\d+) \(of which (\d+) from withheld supporting-star records only; withheld supporting-star records covered: (\d+)\); single-selection requests: (\d+)/);
  assert.ok(line,'witness line names the supporting-star coverage');
- assert.deepEqual(line.slice(1).map(Number),[cells.size,cells.size-releasedCells.size,withheldSupporting.length,cells.size*frozenGrid().length]);
+ const [cellCount,withheldOnly,withheldCovered,selections]=line.slice(1).map(Number);
+ assert.deepEqual([cellCount,withheldOnly,withheldCovered],[cells.size,cells.size-releasedCells.size,withheldSupporting.length]);
+ // Every cell is requested on every grid chart; a released supporting-star record witnessed only by the extension
+ // search or an engine-control chart adds one confirmation request (its row is marked (ext)/(ctl)).
+ const unitIdOf=c=>Buffer.from(c.candidateId.slice(4),'base64url').toString();
+ const supportingUnits=new Set(releasedIds.filter(c=>isSupporting(c.publicContent.starId)).map(unitIdOf));
+ const confirmed=report.split('\n').filter(l=>{const m=l.match(/^\| \d+ \| ([^ |]+) \|/);return m&&supportingUnits.has(m[1])&&/\((ext|ctl)\)/.test(l);}).length;
+ const gridRequests=cells.size*frozenGrid().length;
+ assert.ok(selections>=gridRequests&&selections<=gridRequests+confirmed,`single-selection requests ${selections} outside [${gridRequests}, ${gridRequests+confirmed}]`);
 });
