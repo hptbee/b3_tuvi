@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ",
+  "reviewedDigest": "d7cfbc788dd530c254cff0d20435da27b9a5e102b11c01ea2498db0d176bd3af",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T17:58:52Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The cited J2-564 and J2-568..J2-572 originals match refs derived-juan2.txt lines 564 and 568-572 word for word, and each line's LF sha256 matches the citation. The core reading 天相和平有二三人，見殺全無 and the end tail 見羊陀火鈴空劫孤單 are rendered faithfully. Only short clauses are quoted.",
+          "locator": "paragraphs; exclusionVi; citations J2-564..J2-572"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The condition host_stars exact [thien_tuong] in huynh_de matches conditionVi (solo at Sửu, Mão, Tỵ, Mùi, Dậu or Hợi). The Tử Vi, Vũ Khúc and Liêm Trinh pair clauses are left to their own cells, and the solo gate is disclosed as the case every SCOPE-1 reading agrees on. No age, sex, brightness or Tứ Hóa condition is invented.",
+          "locator": "definition.condition; conditionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi says the reading is withheld when Thất Sát is in Huynh Đệ. Under the exact solo gate (no other main star), and because Thất Sát never shares a palace with Thiên Tướng, this case cannot happen. The arm is harmless, but the public sentence describes an impossible configuration.",
+          "locator": "exclusionVi: Khi Thất Sát hoặc Kiếp Sát ở cung Huynh Đệ"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The adverse readings 全無 (không có anh chị em nào) and 孤單 (đương số cô đơn, lẻ loi, ít hoặc không có anh chị em) are kept at full strength. For the tứ sát both are now shown, not one chosen silently. Nothing is softened.",
+          "locator": "paragraphs; exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The previous MEDIUM finding is fixed: 孤單 now has the native as its subject (đương số cô đơn, lẻ loi, ít hoặc không có anh chị em), and the meta sentence is gone from paragraphs.",
+          "locator": "exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs keeps 'anh chị em hòa bình'. In modern Vietnamese, hòa bình usually means peace in the political sense; 'hòa thuận' or 'êm thuận', the gloss sourceExplanationVi itself uses, reads more naturally. This is a matter of style, not of meaning.",
+          "locator": "paragraphs"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "The end tail 見羊陀火鈴空劫孤單 names Địa Không and Địa Kiếp, but the encoded tail arm ($.items[1]) checks only presence in Huynh Đệ. When Địa Không or Địa Kiếp sits only in the opposite palace, no exclusion or UNRESOLVED arm fires, so the favourable 'hai ba người' reading is served. Nothing in the public text discloses that the tail might reach that case. exclusionVi raises the 見 opposite-palace ambiguity for the tứ sát only. The recorded KIAN scope requires an adverse listed star found only in the opposite palace to be 'disclosed or UNRESOLVED, never dropped'. B3-ADJ-v1-016 says the wider zone is 'not evaluated (disclosed)', its HOST_PLUS_OPPOSITE alternative would make the case UNRESOLVED, and the packet has no fixture for it. Policy §4 also says a candidate is not served when a related reading may apply. The fix is either to disclose that Không/Kiếp found only in the opposite palace are not evaluated against the tail, or to encode the case as UNRESOLVED.",
+          "locator": "definition.exclusion $.items[1]; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi states that 和平 is 'không phải mức sáng bình' as settled. The research records reading 和平 as the brightness grade 平 as a known alternative that was not adopted (SCH.BRIGHTNESS, needs D-1). The text should call this an unadopted alternative, not deny it outright.",
+          "locator": "sourceExplanationVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "For the tứ sát, the text treats 全無 and 孤單 as the only two adverse readings. The same section also has grade-dependent entries for the malefics themselves: J2:572 羊玲 入廟一人 / 眾吉星加有二三人, which is cited, and the Linh Tinh entry 鈴星入廟相生有兄弟 on the following lines, which is not. Those are separate per-star readings, but a short note would complete the disclosure.",
+          "locator": "exclusionVi: Khi tứ sát ở cung Huynh Đệ"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the text as a classical reading, not a certain prediction about the actual family. There is no medical, mortality or fertility claim. The 殺/見 readings are disclosed as AI recommendations the owner has not approved, which is consistent with the decision record (DELEGATED_DECISION_RECORDED, effective only after owner merge). No internal decision codes or self-contradicting gating sentences remain in public text.",
+          "locator": "cautionVi; exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The text is attributed to Tử Vi Đẩu Số Toàn Thư, quyển 2, Huynh Đệ section, via the iztro transcription. Source authentication and rights stay UNRESOLVED and are not claimed, and only short clauses are quoted.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Revision r1 fixes both earlier MEDIUM findings. 孤單 is now rendered with the native as its subject, and the overlap of 全無 and 孤單 for the tứ sát is disclosed with both readings shown. The meta sentence and the internal decision codes are gone. Source fidelity, conditions, polarity, Vietnamese, the absence of unsupported assertions, and provenance all pass. The review still rejects on one MEDIUM gap in disputes_and_gaps. The end tail names Địa Không and Địa Kiếp, but only their presence in Huynh Đệ is encoded. With Không or Kiếp only in the opposite palace, the favourable 'hai ba người' reading is served, and nothing is disclosed or marked UNRESOLVED. That contradicts the recorded KIAN scope ('disclosed or UNRESOLVED, never dropped') and the disclosure clause of B3-ADJ-v1-016. The public text raises the 見 opposite-palace ambiguity for the tứ sát only. There are also minor LOW findings: an impossible Thất Sát case, the hòa bình wording, the brightness reading of 和平 stated as settled, and the malefics' own graded entries left unmentioned.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 793d7a01aeb1c7ad (publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); derived-juan2 b824c61e1bdec55e (lines 555-576, per-line sha checked); EDITORIAL_POLICY cf165d06b829a9a2 (§1-§7); P2-SETS decision record 557dbe290c9ce055 (full); p1 conventions 87c7cae61c1ce108 (B3-ADJ-v1-016, EX-1, CO-1, SCOPE-1, R-GRADE); p2-conventions 57157f09ce3b0bac (full); huynh-de-units-d2 c2d8596526993111 (fixtures, notes); prior review e9fa772dc18f be8a0fad9927b1fe (full). Not read: RELEASE_GOVERNANCE_V2 37506bc65978ea04, relations e269428566242f34, P6 contract ec54d07a5c660ee1. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

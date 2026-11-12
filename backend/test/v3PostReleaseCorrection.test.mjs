@@ -9,12 +9,17 @@ import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../src/knowledge/v3Releas
 import {applyV3Revisions,RECORDED_V3_QA_FINDINGS,V3_POST_RELEASE_KIND,qaFindingProblem,qaFindingsFor,qaFindingReportPath} from '../src/knowledge/v3Release/v3Revisions.js';
 import {syncAiLedger,serialize} from '../scripts/buildStarRelease.mjs';
 import {QA_FINDING_OPEN} from '../src/knowledge/v3Release/v3Policy.js';
+import {revisionFileNumber} from '../src/knowledge/stars/recordRevisions.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-// The packet before any post-release correction: every committed revision file that cites no QA finding.
+// The packet before any post-release correction: every committed revision file numbered below the first one that cites a
+// QA finding (revision files must stay numbered without a gap, so later files are left out too).
 const committedRevs=readV3Inputs(V3_LIBRARY,root).revisions;
-const preQa=Object.fromEntries(Object.entries(committedRevs).filter(([,t])=>!t.includes('"post_release_correction"')));
-const base=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:preQa}).packet);
+const firstQa=Math.min(...Object.entries(committedRevs).filter(([,t])=>t.includes('"post_release_correction"')).map(([p])=>revisionFileNumber(p.split('/').pop())));
+const preQa=Object.fromEntries(Object.entries(committedRevs).filter(([p])=>revisionFileNumber(p.split('/').pop())<firstQa));
+const preQaInputs=readV3Inputs(V3_LIBRARY,root,{revisions:preQa});
+assert.equal(preQaInputs.revisionProblem,null,'the pre-QA revision files are numbered without a gap');
+const base=JSON.parse(preQaInputs.packet);
 const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const reports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,lf(e.reportPath)]));
 const DT='v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox',dt=base.records.find(r=>r.starId===DT);

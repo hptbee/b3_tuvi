@@ -1,0 +1,63 @@
+{
+ "schema": "b3.ai-review-report/1",
+ "libraryId": "v3-interpretation-units",
+ "starId": "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE",
+ "reviewedDigest": "43b5956e19665b1ae574f467b4a1e07eb8986e903e0460f7e79fc2426b75e12a",
+ "profileId": "claude-opus-editorial",
+ "model": "claude-opus-5-5",
+ "rubricVersion": "b3-ai-editorial-rubric/1",
+ "reviewedAt": "2026-11-12T17:57:30Z",
+ "decision": "approved",
+ "dimensions": {
+  "source_fidelity": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "locator": "paragraphs; exclusionVi", "text": "Paragraph 'an tĩnh hưởng phúc' matches J2-798 天府安靜享福. The quoted tail 'gia Dương Đà Hỏa Linh Không Kiếp Hao Kỵ lao khổ quá nhật' matches 加羊陀火鈴空劫耗忌勞苦過日 in order (耗 then 忌). The description of the tail's position, right after the 武曲同 sub-clause, matches line 798. The supporting-star adverse clauses (J2-806..814) are summarised without lengthy copying."}
+   ]
+  },
+  "conditional_applicability": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "locator": "conditionVi", "text": "The previous MEDIUM finding is resolved. conditionVi no longer states the REPLACE form of SCOPE-1 as settled. It names REPLACE, ADD and DIRECTIONAL, and limits serving to a solo Thiên Phủ, where all three readings agree. The solo branches Sửu/Mão/Tỵ/Mùi/Dậu/Hợi are correct (the pairs sit at Dần/Thân, Thìn/Tuất, Tý/Ngọ). Encoding host_stars exact [thien_phu] matches the P2 solo convention. No age, sex or brightness condition is invented, and the text correctly says the source states none."},
+    {"severity": "LOW", "locator": "exclusionVi, last sentence", "text": "'Khi các sao này chỉ nằm ở cung đối diện' follows directly after the list of supporting stars, so 'các sao này' could be read as those stars. In the definition, the B3-ADJ-v1-016 opposite-palace alternative covers the six malefics, Hóa Kỵ and the Hao stars (and the malefics within the supporting-star arms). The gating result (UNRESOLVED, not shown) is correct, but the antecedent is slightly ambiguous."}
+   ]
+  },
+  "polarity_preservation": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "text": "The favourable opening is kept at its strength. The adverse tail 勞苦過日 is rendered 'sống ngày tháng vất vả' at full strength and is explicitly preserved, not dropped. cautionVi does not soften it and states that other readings, including unfavourable ones, remain. Polarity is favourable, matching the definition valence FAVOURABLE."}
+   ]
+  },
+  "vietnamese_accuracy": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "text": "The Vietnamese is natural and accurate. Classical terms are kept (an tĩnh hưởng phúc, sát tinh, Hóa Kỵ, Đại Hao/Tiểu Hao, đồng cung). The three SCOPE-1 readings are explained in plain language without internal codes."}
+   ]
+  },
+  "disputes_and_gaps": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "locator": "conditionVi; relationNoticeVi; exclusionVi", "text": "The previous MEDIUM finding is resolved. Open SCOPE-1 is now disclosed in both conditionVi and relationNoticeVi, without quoting the unreleased pair clauses. Every disagreement is disclosed neutrally: the EX-1 attachment (whole entry vs the Vũ Khúc clause only vs no tail), Hao (Đại/Tiểu vs Đại only; Phá Quân excluded), Kỵ (natal Hóa Kỵ vs the Đà La minority reading), the Tứ Hóa table being external to Juan 2 (Canh stem dispute, UNRESOLVED), and the opposite-palace convention."},
+    {"severity": "LOW", "locator": "exclusionVi", "text": "The CO-1 alternative (REPORT_BOTH: supporting-star adverse clauses do not exclude the main-star reading) is not named. Every supporting-star arm needs a malefic that the tail already covers, and the text already withholds the reading because the EX-1 readings diverge. The served outcome is therefore unaffected, but the disclosure is incomplete."}
+   ]
+  },
+  "unsupported_assertions": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "text": "There is no medical, mortality or fertility claim. cautionVi frames the reading as a classical statement, not a guarantee or certain prediction. conditionVi limits it to phúc phần and contentment and does not extend it to the whole chart. No internal codes and no self-contradicting gating sentences appear in the public text."}
+   ]
+  },
+  "provenance_and_rights_constraints": {
+   "verdict": "PASS",
+   "findings": [
+    {"severity": "INFO", "text": "The reading is attributed to Tử Vi Đẩu Số Toàn Thư quyển 2, Phúc Đức section, Thiên Phủ entry, iztro transcription. There is no claim of authentication or rights clearance. Every J2 citation carries sourceAuthentication and rights UNRESOLVED, and the quotations are short."}
+   ]
+  }
+ },
+ "summary": "Approved. Revision r1 resolves both MEDIUM findings of the prior rejection (digest ec3b8118d663). conditionVi no longer states the REPLACE form of SCOPE-1 as settled: it names the REPLACE, ADD and DIRECTIONAL readings and serves only a solo Thiên Phủ, where they agree. relationNoticeVi preserves open SCOPE-1 without quoting an unreleased peer. The reading is faithful to J2-798 天府安靜享福, and its adverse tail 加羊陀火鈴空劫耗忌勞苦過日 is kept at full strength. The tail's entry-level attachment (EX-1) and its alternatives are disclosed, as are the Hao, Kỵ, Tứ Hóa and opposite-palace disputes. Attribution is correct and rights and authentication stay UNRESOLVED. Two LOW findings remain: an ambiguous antecedent in the opposite-palace sentence, and an unnamed CO-1 REPORT_BOTH alternative that does not change the outcome.",
+ "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json 866f79203d417bf7 (fully read); derived-juan2.txt b824c61e1bdec55e (lines 785-816); phuc-duc-units-d2.json 0f1fdae103c8f07d (thien_phu unit, HAO notes); conventions.json 87c7cae61c1ce108 and relations.json e269428566242f34 (SCOPE-1/EX-1 grep); p2-conventions.json 57157f09ce3b0bac, M3-D3 8463dc50f55ab351, P2-SETS 557dbe290c9ce055 (grep); EDITORIAL_POLICY cf165d06b829a9a2 (rules section); prior review ec3b8118 report 6d0c8b676f030a93 (read); RELEASE_GOVERNANCE_V2 37506bc65978ea04 and P6 contract ec54d07a5c660ee1 (hash verified only). API request ids are not visible in this session.",
+ "unresolved": {
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+ }
+}
