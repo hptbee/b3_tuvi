@@ -426,7 +426,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | tu_tuc | thai_am | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tu_tuc | tham_lang | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | tu_tuc | cu_mon | `P2:cu_mon:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
-| tu_tuc | thien_tuong | `P2:thien_tuong:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_tuong:tu_tuc:1: withheld, last AI decision none | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| tu_tuc | thien_tuong | `P2:thien_tuong:tu_tuc:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_tuong:tu_tuc:1: withheld, last AI decision rejected@01b2fcbb | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | tu_tuc | thien_co | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 6 (COMPILED; EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2) | school/source dispute recorded in ledger | Registered, not released (EXECUTABLE_WITH_UNRESOLVED_OPERANDS:1 EXECUTABLE:3 BLOCKED_SOURCE:2); needs predicate/decision/research per disposition, then editorial review |
 | tu_tuc | thien_luong | `P2:thien_luong:tu_tuc:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
 | tu_tuc | that_sat | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
@@ -454,7 +454,7 @@ Evidence is the best clause (J2 line and text, or the unit or configuration) wit
 | huynh_de | thai_am | - | NONE | n/a (nothing released) | - | LOCATED (disputed) | 0 | school/source dispute recorded in ledger | Palace research in progress; no units yet |
 | huynh_de | tham_lang | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | cu_mon | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
-| huynh_de | thien_tuong | `P2:thien_tuong:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_tuong:huynh_de:1: withheld, last AI decision rejected@d7cfbc78 | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
+| huynh_de | thien_tuong | `P2:thien_tuong:huynh_de:1` | WITHHELD | n/a (nothing released) | - | LOCATED | 0 | P2:thien_tuong:huynh_de:1: withheld, last AI decision rejected@0b02bba2 | Resolve withheld reason (revision via next free REVISIONS-n, or fresh editorial review); never re-run an unchanged rejected digest |
 | huynh_de | thien_co | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | thien_luong | - | NONE | n/a (nothing released) | - | LOCATED | 0 | - | Palace research in progress; no units yet |
 | huynh_de | that_sat | `P2:that_sat:huynh_de:1` | RELEASED | yes | 1/1 | LOCATED | 0 | - | Released; further units only on new source or decision |
