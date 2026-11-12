@@ -8,7 +8,12 @@
 // V3_DOMAIN_AUTHORITY_BASE and V3_DOMAIN_AUTHORITY_V2_BASE in v3Runtime.js, and the v1 / AUTHORITY_V2 record pins (adoptionPins*.json).
 // A servedUnder that cites AUTHORITY_V2 records (sha pinned in adoptionPins.v2.json, records under docs/planning/adoption/v2/) is
 // runtime-served only while V3_DOMAIN_AUTHORITY_V2_BASE is a full SHA; with it null (the lane off) such a released unit is NOT served.
-// The derived unserved set is cross-checked against backend/test/fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED.
+// With the lane on, a v2-cited unit is counted served only when every one of its servedUnder decisions is in the scope.decisionKeys of
+// the cited v2 records (records matched to their pinned sha by LF sha256). Limitation: whether those records, their genesis and pins are
+// actually on V3_DOMAIN_AUTHORITY_V2_BASE (ancestry, append-only pin history, requires closure) is checked only by the runtime's
+// trusted-base loader; this script does not read the repository at that base, so a "yes" there is a static upper bound, labelled as such.
+// The derived unserved set is cross-checked against backend/test/fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED; a mismatch
+// fails --check.
 // Coverage classes: every cell also gets exactly one class (RELEASED ... NOT_RESEARCHED) computed from the artifact plus the committed
 // research input docs/planning/chinhtinh-campaign/coverage-research-input.json (clause matrix, shortlist ranks, Tai Bach configuration
 // rows, Menh units, with provenance). A cell takes the BEST class of any non-released clause in it. Impact tables list what each
@@ -18,6 +23,7 @@
 // Runtime-served is DERIVED from declarations and the pin, not executed against a chart: executing needs the backend runtime
 // with node_modules and a Git-capable trusted base, which this documentation script does not require.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -40,6 +46,15 @@ const v2Pin = !v2PinMatch ? 'UNKNOWN' : v2PinMatch[1] === 'null' ? null : v2PinM
 const V1_PINS = new Set(js('backend/src/knowledge/semantics/domainContracts/adoptionPins.json'));
 const V2_PINS = new Set(js('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
 const laneOf = (sha) => (V2_PINS.has(sha) ? 'V2' : V1_PINS.has(sha) ? 'V1' : null);
+// Pinned AUTHORITY_V2 record sha -> its scope.decisionKeys (records under docs/planning/adoption/v2/, LF sha256 as the runtime pins them).
+const V2_DIR = 'docs/planning/adoption/v2/';
+const V2_SCOPE = new Map();
+for (const n of readdirSync(new URL(V2_DIR, ROOT)).filter((x) => x.endsWith('.json'))) {
+  const text = rd(`${V2_DIR}${n}`), sha = createHash('sha256').update(text, 'utf8').digest('hex');
+  if (!V2_PINS.has(sha)) continue;
+  const keys = JSON.parse(text)?.scope?.decisionKeys;
+  if (Array.isArray(keys)) V2_SCOPE.set(sha, keys);
+}
 
 const STARS = ledger.starOrder, PALACES = ledger.palaceOrder;
 const unitIdOf = (cid) => Buffer.from(cid.slice(4), 'base64url').toString('utf8');
@@ -59,7 +74,7 @@ for (const f of tracked.filter((x) => x.endsWith('candidates.authored.json'))) {
     if (o && typeof o === 'object') {
       if (o.servedUnder && (o.unitId || o.id)) {
         const shas = [...(o.servedUnder.adoptionRecordSha256s ?? []), ...(o.servedUnder.adoptionRecordSha256 ? [o.servedUnder.adoptionRecordSha256] : [])];
-        served.set(o.unitId || o.id, { decisions: o.servedUnder.decisions, lanes: [...new Set(shas.map(laneOf))] });
+        served.set(o.unitId || o.id, { decisions: o.servedUnder.decisions, shas, lanes: [...new Set(shas.map(laneOf))] });
       }
       Object.values(o).forEach(walk);
     }
@@ -78,7 +93,12 @@ function runtimeOf(decl) {
   if (decl.lanes[0] === 'V2') {
     if (v2Pin === null) return 'no (AUTHORITY_V2 lane off: V3_DOMAIN_AUTHORITY_V2_BASE=null)';
     if (v2Pin === 'UNKNOWN') return 'unknown (V3_DOMAIN_AUTHORITY_V2_BASE unparsed)';
-    return 'yes (derived, AUTHORITY_V2 lane)';
+    if (!decl.shas.every((sha) => V2_SCOPE.has(sha))) return 'unknown (cited AUTHORITY_V2 record not found under docs/planning/adoption/v2/)';
+    const scoped = new Set(decl.shas.flatMap((sha) => V2_SCOPE.get(sha)));
+    const decisions = decl.decisions ?? [];
+    const outside = decisions.filter((d) => !scoped.has(d));
+    if (outside.length || !decisions.length) return `no (decision not in the cited AUTHORITY_V2 record scope: ${outside.join(', ') || 'none declared'})`;
+    return 'yes (derived, AUTHORITY_V2 lane; record presence at V3_DOMAIN_AUTHORITY_V2_BASE not checked statically)';
   }
   const act = decl.decisions.map(decisionActive);
   return act.every((x) => x === true) ? 'yes (derived)' : act.some((x) => x === null) ? 'unknown' : 'no (decision after pin)';
@@ -473,7 +493,9 @@ out.push(`- The registered-units column is the ${ledgerDir} snapshot and can lag
 out.push('- Decisions not adopted (D-1/D-6 brightness, D-3 Tu Hoa, D-5 S3, CO-1, EX-1, source variants) are not listed per cell because the artifacts do not name them per unit; dispositions such as READY_PENDING_DECISION mark where a decision gates a unit.');
 out.push(`- ${decoded ? 'All candidate ids decoded to a known star and palace.' : 'WARNING: some candidate ids did not decode to a known star/palace.'}`, '');
 const text = out.join('\n');
+const fixtureAgrees = !!fixtureUnserved && JSON.stringify(fixtureUnserved) === JSON.stringify(derivedUnserved);
 if (process.argv.includes('--check')) {
+  if (!fixtureAgrees) { console.error(`derived unserved set differs from backend/test/fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED (${derivedUnserved.join(', ')})`); process.exit(1); }
   if (rd(OUT) !== text) { console.error(`${OUT} is stale; run node scripts/planning/build-chinhtinh-coverage.mjs`); process.exit(1); }
   console.log('coverage matrix up to date');
 } else {

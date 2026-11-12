@@ -266,10 +266,12 @@ function m3Intrinsic(handle, view, info, ctx) {
  * Palace-family (wave 5) unit whose source is READY_PENDING_DECISION with decision keys in `blockers` (p2Encoding.palacePendingDecisions).
  * Gate: every listed key must be active in this capability (resolved from the trusted base, like M3); otherwise the result is exactly the
  * default evaluation (UNRESOLVED, P2_DECISION_PENDING). With every key active:
- *   * D-1 (MDC-D1-D6/1#D1) evaluates brightness leaves with the bound J2 profile hook; L-10 (MDC-D3/1#L-10) evaluates Hoa leaves under every
+ *   * D-1 (MDC-D1-D6/1#D1) is Menh-scoped and never decides a palace brightness leaf: a unit listing it stays at its default evaluation
+ *     with PALACE_BRIGHTNESS_NOT_DECIDED (the record leaves "DK.D1 extension to P2 palace units" UNRESOLVED; p2Encoding also refuses it);
+ *   * L-10 (MDC-D3/1#L-10) evaluates Hoa leaves under every
  *     registered complete profile and is determinate only when all agree (natal only, the D3-AM2/AM3 guards, the runtime casting check);
  *   * an MDC-P2SETS/1 key authorises the unit's explicit member encoding; it adds no hook;
- *   * a listed D-1 / L-10 key whose leaves the unit does not have is refused (P2_DECISION_NOT_USED), never silently accepted;
+ *   * a listed L-10 key whose leaves the unit does not have is refused (P2_DECISION_NOT_USED), never silently accepted;
  *   * the chart guards of the open gate apply (calendar certainty COMPUTED, complete host_stars inventory, L-10 casting).
  * A positive is lifted to APPLIES_UNDER_CONVENTION (meta.lifted, meta.decisions = the listed keys); a negative is restored. UNRESOLVED,
  * CONTESTED and NOT_EVALUABLE are never changed. Every failure leaves the unit UNRESOLVED with its reason.
@@ -289,17 +291,20 @@ function p2Intrinsic(handle, info, ctx) {
 export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const active = ctx.active;
     const unit = info.unit, pending = [...info.pendingDecisions].sort();
+    // Record scope gate: D-1 is not extended to palace units, so a palace unit that lists it is never lifted, whatever is active.
+    if (pending.includes(DK.D1)) {
+        const meta = metaOf(ctx, { reasons: ['PALACE_BRIGHTNESS_NOT_DECIDED', ...pending.filter((k) => !active.has(k)).map((k) => `P2_DECISION_NOT_ACTIVE:${k}`)] });
+        return { ...baseline(), domainContracts: meta };
+    }
     const missing = pending.filter((k) => !active.has(k));
     if (missing.length) {
         const meta = metaOf(ctx, { reasons: missing.map((k) => `P2_DECISION_NOT_ACTIVE:${k}`) });
         return { ...baseline(), domainContracts: meta };
     }
     const failures = [];
-    const brightness = hasOp(unit.condition, 'brightness') || hasOp(unit.exclusion, 'brightness');
     const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
-    if (pending.includes(DK.D1) && !brightness) failures.push(`P2_DECISION_NOT_USED:${DK.D1}`);
     if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
-    const d1 = pending.includes(DK.D1) && brightness ? ctx.d1Hook : null;
+    const d1 = null; // never ctx.d1Hook on a palace unit (gate above)
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
     let base, merge = null, hoaGuards = [];

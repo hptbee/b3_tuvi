@@ -6,8 +6,9 @@
 // rewritten D-1 pin edge (scripts/trust/audit-domain-history.mjs) v1 pin history is invalid and every v1 contract closes, so a v1-only
 // load at HEAD yields no capability. SYNTHETIC in-memory approvals of the d2 records stand in for reviews.
 // Every engine-cast witness of the d2 packets is served exactly when its intrinsic result is APPLIES (Hóa Kỵ / Hao / malefic EXCLUDED
-// cases are not served); without the capability nothing is served. This proves nothing about the committed artifact, where these
-// records stay WITHHELD on this branch.
+// cases are not served); without the capability nothing is served. This proves nothing about the committed artifact: there some d2
+// records are RELEASED but not runtime-served while the AUTHORITY_V2 lane is off (V3_DOMAIN_AUTHORITY_V2_BASE = null; they are listed
+// in fixtures/v3CommittedRelease.mjs V3_COMMITTED_UNSERVED) and the others stay WITHHELD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

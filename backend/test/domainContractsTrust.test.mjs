@@ -305,10 +305,18 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['../../../../scripts/trust/authority-v2-adapter.mjs', 'makeTrustedBaseV2'],
     ]);
     assert.equal([...code(join(root, RUNTIME)).matchAll(/\bimport\s*\(/g)].length, 2, 'no other dynamic import in the runtime');
+    // The same count on the raw text: comment stripping is a regex, so a string holding '//' or '/*' could hide code from code(); the
+    // raw text has nowhere to hide it (a comment naming import( would only make this stricter).
+    assert.equal([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/\bimport\s*\(/g)].length, 2, 'no other dynamic import in the runtime (raw text)');
     // No production module outside domainContracts/ names a minter or the v2 trusted-base registry (the adapter claims the v2 minter at
     // import; authorityCombined.js claims the combined minter; simulation.js claims the simulation minter).
     assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && /__claim[A-Za-z]*Minter|trustedBaseV2Registry|authorityV2\.js/.test(code(f))).map(rel), [],
         'no production module outside domainContracts/ reaches a minter, the v2 registry or the v2 internals');
+    // Raw-text variant (nothing stripped): a minter or registry name anywhere, or authorityV2.js as a quoted module specifier. A prose
+    // mention of authorityV2.js in a comment (v3Inputs.js documents the v2 citation identity) is not a specifier and stays allowed.
+    const raw = (f) => readFileSync(f, 'utf8');
+    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && (/__claim[A-Za-z]*Minter|trustedBaseV2Registry/.test(raw(f)) || /['"`][^'"`\n]*authorityV2\.js['"`]/.test(raw(f)))).map(rel), [],
+        'no production module outside domainContracts/ names a minter, the v2 registry or the v2 internals (raw text)');
     // Within domainContracts/, the v2 registry is imported only by authorityV2.js, and only for the membership check (never the minter).
     assert.deepEqual(walk(join(src, 'knowledge/semantics/domainContracts')).filter((f) => /trustedBaseV2Registry/.test(code(f)) && !/trustedBaseV2Registry\.js$/.test(f)).map(rel),
         [`${DC}authorityV2.js`]);
@@ -323,6 +331,8 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual(files.filter((f) => /domainContractBatch/.test(code(f)) && rel(f) !== BATCH).map(rel), [CROSS]);
     assert.deepEqual([...code(join(root, CROSS)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/domainContractBatch\.js['"]/g)].map((m) => m[1].trim()), ['evaluateV3BatchUnderDomainContracts']);
     assert.deepEqual(files.filter((f) => rel(f) !== BATCH && !rel(f).startsWith(DC) && /evaluateV3BatchUnderDomainContractsForSimulation|createSimulatedAdoption|simulation\.js/.test(code(f))).map(rel), [], 'no production module reaches a simulation entry');
+    assert.deepEqual(files.filter((f) => rel(f) !== BATCH && !rel(f).startsWith(DC) && /evaluateV3BatchUnderDomainContractsForSimulation|createSimulatedAdoption|['"`][^'"`\n]*simulation\.js['"`]/.test(raw(f))).map(rel), [],
+        'no production module reaches a simulation entry (raw text)');
     for (const f of [join(root, 'backend', 'server.js'), join(root, 'backend', 'app.js')].filter(existsSync)) assert.ok(!/domainContract/.test(readFileSync(f, 'utf8')));
     // no environment variable, flag or argv can open the gate anywhere in the runtime or the batch
     for (const f of [...walk(join(src, 'knowledge/semantics/domainContracts')), join(root, BATCH)]) {
