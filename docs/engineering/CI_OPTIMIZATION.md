@@ -158,7 +158,7 @@ through the runner's `TEST_JOBS` pool with per-file execution evidence, and the 
 Hosted CI is unchanged and remains `PENDING_QUOTA`; a local PASS is not a hosted PASS.
 
 ```bash
-npm run qa:parallel                                  # all groups, --jobs auto, audit in check mode
+npm run qa:parallel                                  # all groups, default worker budget 3, audit in check mode
 npm run qa:parallel:check                            # same, audit explicitly in check mode
 node scripts/qa/run-parallel.mjs --jobs 4            # explicit worker budget (1 to 16)
 node scripts/qa/run-parallel.mjs --only frontend,release
@@ -179,7 +179,7 @@ npm run qa:parallel:test                             # orchestrator tests (synth
   `pooled` and `serial` phases partition the registry exactly (tested); the serial-only files (`serialTests`) run last, with the
   whole worker budget reserved, so no other job overlaps them. Each phase validates its own per-file evidence against its own file
   list, and the final runner checks belong to the `serial` phase.
-- **Budget.** `--jobs auto` is half the logical CPUs, at most 6. The backend gets about half, vitest at most 2 workers, each light
+- **Budget.** The default is `--jobs 3` (backend 2 workers, vitest 1, light jobs 1). `--jobs auto` is half the logical CPUs, at most 6. The backend gets about half, vitest at most 2 workers, each light
   job 1. Jobs start when their weight fits; the previous run's measured durations (from `.b3/qa-parallel`) only order the starts.
 - **Verdict.** Overall PASS only when every group passed. Any FAIL is FAIL (exit 1); BLOCKED, NOT_RUN or CANCELLED (missing
   dependency, timeout, signal, an unselected group) is INCOMPLETE (exit 2), never PASS. A zero exit code is not trusted alone:

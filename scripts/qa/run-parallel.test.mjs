@@ -21,7 +21,7 @@ async function run(step, opts = {}) {
 }
 
 test('parseArgs: defaults, valid values, and every invalid form is rejected', () => {
-    assert.deepEqual(parseArgs([]), { jobs: 'auto', audit: 'check', only: ['backend', 'frontend', 'release', 'audit'], failFast: false, timeoutMin: 90, plan: false, help: false });
+    assert.deepEqual(parseArgs([]), { jobs: 3, audit: 'check', only: ['backend', 'frontend', 'release', 'audit'], failFast: false, timeoutMin: 90, plan: false, help: false });
     assert.equal(parseArgs(['--jobs', '4']).jobs, 4);
     assert.equal(parseArgs(['--jobs=6', '--audit=write']).audit, 'write');
     assert.deepEqual(parseArgs(['--only', 'release,audit']).only, ['release', 'audit']);

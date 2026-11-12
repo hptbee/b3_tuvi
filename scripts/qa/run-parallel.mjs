@@ -3,7 +3,7 @@
 // worker budget, keeps one log pair per group, and reports an honest verdict. It never edits release decisions, approvals or
 // tracked reports (the audit report is rewritten only with an explicit `--audit write`, after every other job has finished).
 //
-//   node scripts/qa/run-parallel.mjs [--jobs auto|N] [--audit check|skip|write] [--only backend,frontend,release,audit]
+//   node scripts/qa/run-parallel.mjs [--jobs N|auto] (default 3) [--audit check|skip|write] [--only backend,frontend,release,audit]
 //                                    [--fail-fast] [--timeout-min N] [--plan]
 //
 // Groups: backend (the complete registered suite via backend/scripts/runTests.mjs, using its TEST_JOBS pool and per-file execution
@@ -28,6 +28,7 @@ export const SCHEMA = 'b3.qa-parallel/1';
 export const EXIT = Object.freeze({ PASS: 0, FAIL: 1, INCOMPLETE: 2, USAGE: 64, CANCELLED: 130 });
 export const GROUPS = Object.freeze(['backend', 'frontend', 'release', 'audit']);
 export const AUDIT_MODES = Object.freeze(['check', 'skip', 'write']);
+export const DEFAULT_JOBS = 3; // default worker budget; `--jobs auto` is CPU-derived
 export const OUTPUT_DIR = '.b3/qa-parallel';
 const REGISTRY_TEST_IN_RELEASE = 'test/p2Decisions2Served.integration.test.mjs';
 // Worst first: the job status is the worst of its step statuses.
@@ -38,7 +39,7 @@ export class UsageError extends Error {}
 
 // ---------------------------------------------------------------- options and CPU budget
 export function parseArgs(argv) {
-    const options = { jobs: 'auto', audit: 'check', only: [...GROUPS], failFast: false, timeoutMin: 90, plan: false, help: false };
+    const options = { jobs: DEFAULT_JOBS, audit: 'check', only: [...GROUPS], failFast: false, timeoutMin: 90, plan: false, help: false };
     const seen = new Set();
     for (let i = 0; i < argv.length; i++) {
         const raw = argv[i];
@@ -432,7 +433,7 @@ export function renderMarkdown(summary) {
 }
 
 // ---------------------------------------------------------------- main
-const USAGE = 'Usage: node scripts/qa/run-parallel.mjs [--jobs auto|N] [--audit check|skip|write] [--only backend,frontend,release,audit] [--fail-fast] [--timeout-min N] [--plan]';
+const USAGE = 'Usage: node scripts/qa/run-parallel.mjs [--jobs N|auto, default 3] [--audit check|skip|write] [--only backend,frontend,release,audit] [--fail-fast] [--timeout-min N] [--plan]';
 export async function runQa(options, { root = ROOT, out = process.stdout, err = process.stderr, cpus = os.availableParallelism(), npmCli = findNpmCli(), outputRoot = path.join(root, OUTPUT_DIR),
     spawnImpl = spawn, platform = process.platform, registerSignals = true, runId = makeRunId() } = {}) {
     const { budget, oversubscribed, requested } = computeBudget(options.jobs, cpus), workers = allocateWorkers(budget);
