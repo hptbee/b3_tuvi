@@ -286,11 +286,39 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     for (const f of [INPUTS, P2ENC]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+    // The runtime also takes the AUTHORITY_V2 lane (#548, switched off by V3_DOMAIN_AUTHORITY_V2_BASE = null): only the v2 loader and the
+    // combiner, never authorityV2.js internals, the trusted-base registry (whose minter only scripts/trust/authority-v2-adapter.mjs claims)
+    // or a minter. Exact module list and exact named bindings, so a new authority edge is a test change, not a silent one.
     assert.deepEqual([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
-        ['../semantics/domainContracts/loadAuthority.js', '../semantics/domainContracts/authority.js']);
+        ['../semantics/domainContracts/loadAuthority.js', '../semantics/domainContracts/authority.js',
+            '../semantics/domainContracts/loadAuthorityV2.js', '../semantics/domainContracts/authorityCombined.js']);
+    assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/([^'"]*)['"]/g)].map((m) => [m[2], m[1].split(',').map((s) => s.trim()).sort()]), [
+        ['loadAuthority.js', ['loadDomainContractAuthority']],
+        ['authority.js', ['COMBINED_AUTHORITY_MODE', 'activeDecisions', 'inspectAuthority']],
+        ['loadAuthorityV2.js', ['loadDomainContractAuthorityV2']],
+        ['authorityCombined.js', ['combineDomainAuthority']],
+    ]);
+    // The only dynamic imports in the runtime are the two optional trust adapters, each taking only its trusted-base builder.
+    assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/\(\s*\{([^}]*)\}\s*=\s*await\s+import\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => [m[2], m[1].trim()]), [
+        ['../../../../scripts/trust/oa1-adapter.mjs', 'makeTrustedBase'],
+        ['../../../../scripts/trust/authority-v2-adapter.mjs', 'makeTrustedBaseV2'],
+    ]);
+    assert.equal([...code(join(root, RUNTIME)).matchAll(/\bimport\s*\(/g)].length, 2, 'no other dynamic import in the runtime');
+    // No production module outside domainContracts/ names a minter or the v2 trusted-base registry (the adapter claims the v2 minter at
+    // import; authorityCombined.js claims the combined minter; simulation.js claims the simulation minter).
+    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && /__claim[A-Za-z]*Minter|trustedBaseV2Registry|authorityV2\.js/.test(code(f))).map(rel), [],
+        'no production module outside domainContracts/ reaches a minter, the v2 registry or the v2 internals');
+    // Within domainContracts/, the v2 registry is imported only by authorityV2.js, and only for the membership check (never the minter).
+    assert.deepEqual(walk(join(src, 'knowledge/semantics/domainContracts')).filter((f) => /trustedBaseV2Registry/.test(code(f)) && !/trustedBaseV2Registry\.js$/.test(f)).map(rel),
+        [`${DC}authorityV2.js`]);
+    assert.deepEqual([...code(join(root, `${DC}authorityV2.js`)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/trustedBaseV2Registry\.js['"]/g)].map((m) => m[1].trim()), ['isMintedTrustedBaseV2']);
+    // (That only scripts/trust/authority-v2-adapter.mjs claims the v2 trusted-base minter is the repo-wide static guard in
+    // domainAuthorityV2.test.mjs; it is not restated here so this file does not name the claim.)
+    // The lane stays off in production: the pin is the literal null.
+    assert.match(code(join(root, RUNTIME)), /export const V3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*null\s*;/);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)
     assert.deepEqual([...readFileSync(join(root, APP), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), ['../domainContracts/authority.js']);
-    const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
     // Only the cross-wave evaluator imports the batch, and only its owner-only entry (never the simulation entry).
     assert.deepEqual(files.filter((f) => /domainContractBatch/.test(code(f)) && rel(f) !== BATCH).map(rel), [CROSS]);
     assert.deepEqual([...code(join(root, CROSS)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/domainContractBatch\.js['"]/g)].map((m) => m[1].trim()), ['evaluateV3BatchUnderDomainContracts']);
