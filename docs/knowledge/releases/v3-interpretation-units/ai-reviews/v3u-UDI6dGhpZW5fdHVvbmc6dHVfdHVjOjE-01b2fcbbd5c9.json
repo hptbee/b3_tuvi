@@ -1,0 +1,67 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE",
+  "reviewedDigest": "01b2fcbbd5c95911a4a2864839858a2c0d6f78d494d676ac66fd1999c2b8da8d",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T19:11:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "citations J2-601..J2-630", "text": "All 12 J2 citations re-hash (LF span) and match derived-juan2.txt lines 601, 604, 618, 619, 623-630 verbatim. The main paragraph renders J2:618 天相無羊陀火鈴同有二子成器 correctly (thành khí = nên người). The 有殺 limb, the J2:619 tail 見羊陀火鈴空劫必克，宜偏室生, J2:601 and J2:604 are rendered faithfully and not copied at length."}
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "conditionVi; definition.condition/exclusion", "text": "The prose matches the encoding. The solo gate is host_stars exact, and the stated solo branches Sửu/Mão/Tỵ/Mùi/Dậu/Hợi are correct for Thiên Tướng. The Liêm Trinh co-host case is UNRESOLVED. The exclusions cover four sát in the palace; Thất Sát/Không/Kiếp/Kiếp Sát as UNRESOLVED; Không/Kiếp via the end tail; opposite-palace members as UNRESOLVED; and Tả Phù/Lộc Tồn as UNRESOLVED. The adverse arms of J2:624-630 are subsumed by the sát exclusions. No age, sex, brightness or Tứ Hóa condition is invented."},
+        {"severity": "LOW", "locator": "exclusionVi (Thất Sát)", "text": "Thất Sát can never share a palace with Thiên Tướng (different Thiên Phủ-series offsets). The Thất Sát arm is harmless, but it is mentioned to users as a live case."}
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "INFO", "locator": "exclusionVi; relationNoticeVi", "text": "The adverse kin/fertility readings are kept at full strength and attributed. 先招祀子 (adopt an heir first), 必克 ('tất có hình khắc') with 宜偏室生, 必然絕祀 ('tuyệt tự', with the original kept) and 恐無兒 ('e không có con'). The 必然/恐 strength difference is explicitly preserved. Each carries a non-certainty caveat without being weakened. The favourable claim is not amplified."}
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {"severity": "LOW", "locator": "conditionVi, exclusionVi", "text": "The text repeats product-mechanics sentences ('lời luận không được hiển thị', 'Ứng dụng chưa xác định được'). They are consistent with the encoding and not self-contradicting, but they are meta wording inside the reading. They make it long and less natural."}
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "locator": "relationNoticeVi; conditionVi", "text": "SCOPE-1 (the scope of a generic opening when a main star co-hosts) is an open owner decision (D-8a, no chosen form). Its alternatives include ADD (both base and pair clause apply). Yet the public text states as settled that the Tử Vi/Vũ Khúc pair clauses 'chi phối' and this reading 'không áp dụng', and that the reading is 'chỉ dành cho Thiên Tướng đứng một mình'. servingRules require the relation disclosure to preserve open SCOPE-1; it is presented as resolved instead."},
+        {"severity": "LOW", "locator": "exclusionVi (cuối mục Thiên Tướng)", "text": "The attribution of the end tail 見羊陀火鈴空劫必克 to the whole entry follows project convention EX-1 entry-level. EX-1 is disputed (DSP-33/36; PAIR_LEVEL alternative; the packet notes the attachment is not settled). The text says 'sách nói' this of solo Thiên Tướng without signalling that the attachment is a reading of the entry structure."},
+        {"severity": "LOW", "locator": "relationNoticeVi (Vũ Khúc)", "text": "Quoting the Thiên Tướng entry's 武曲同有三人 omits that the Vũ Khúc entry (J2:610) gives a divergent reading for the same pair: 天相同先招外子，後親生一子. Cf. the Liêm Trinh entry J2:612 天相同有二子 versus 'mục Thiên Tướng không có câu riêng'. The in-source divergence is not shown."}
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "MEDIUM", "locator": "relationNoticeVi", "text": "The notice quotes the readings of the unreleased peer pair clauses: Tử Vi 'như Xương Khúc Tả Hữu hữu tam tứ nhân', Vũ Khúc 'hữu tam nhân'. The packet lists both as notAuthored. servingRules forbid quoting an unreleased peer, and OD-UX-01 shows only released readings. The notice also claims 'các câu ấy được trình bày riêng theo sao được chọn', which is unsupported: no such units exist to be presented."},
+        {"severity": "INFO", "locator": "cautionVi; exclusionVi; relationNoticeVi", "text": "No certain medical, mortality or fertility prediction about the reader. 'tất', 'tuyệt tự' and 'e không có con' are each explicitly framed as the classical text, not a certain prediction."}
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {"severity": "HIGH", "locator": "sourceDisclosureVi", "text": "Public text states 'bản quyền chưa được giải quyết'. Per OD-REL-03 and RELEASE_GOVERNANCE_V2 §4/display rule, rights status is internal, never appears in a public response, and the display shows nothing about rights. servingRules also state that rights remain internal."},
+        {"severity": "MEDIUM", "locator": "sourceDisclosureVi", "text": "Public text contains raw internal ids 'câu J2:604' and 'MDC-P2SETS/1'. This breaches the 'no raw internal id' regression rule (§2.2) and the bundle requirement that public text carry no internal codes. It also carries decision provenance ('khuyến nghị do AI đề xuất ... chưa phải quyết định của chủ dự án'), which servingRules keep internal. It also adds a second, non-canonical unverified-source statement; the server adds the canonical disclosure sentence (OD-REL-04: one short sentence)."},
+        {"severity": "INFO", "locator": "attributionVi", "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, quyển 2 (bản chép iztro), mục Thiên Tướng, cung Tử Tức, is correct. Citations record sourceAuthentication and rights as UNRESOLVED; nothing claims authentication or clearance."}
+      ]
+    }
+  },
+  "summary": "Rejected. The classical content is sound. All cited J2 lines re-hash and match. The J2:618 favourable reading, its 有殺 limb, the J2:619 tail and the J2:601/J2:604 palace notices are translated faithfully. The adverse kin/fertility readings (先招祀子, 必克/宜偏室生, 必然絕祀, 恐無兒) are kept at full strength, attributed, and framed as non-certain. Conditions match the encoding with UNRESOLVED arms where the source is undefined. The public copy has four policy defects. (1) sourceDisclosureVi exposes rights status ('bản quyền chưa được giải quyết'), contrary to OD-REL-03 and the display rule (HIGH). (2) sourceDisclosureVi contains raw internal ids (J2:604, MDC-P2SETS/1) and decision provenance, and duplicates the server's canonical disclosure (MEDIUM). (3) relationNoticeVi quotes unreleased, unauthored peer pair-clause readings and falsely says they are presented separately (MEDIUM). (4) The text presents open owner decision SCOPE-1 (D-8a) as settled instead of preserving it as open (MEDIUM). Fix: trim sourceDisclosureVi to plain attribution without rights, codes or decision provenance. Remove the peer quotes and the 'trình bày riêng' claim. State neutrally that how this opening applies when another main star co-hosts is not settled. Optionally note the EX-1 attachment uncertainty and the J2:610/J2:612 divergence.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: bundle.json dafbb1a78da0750b (all sections); INTERPRETATION_EDITORIAL_POLICY.md cf165d06b829a9a2 (grep); RELEASE_GOVERNANCE_V2.md 37506bc65978ea04 (§0-2, §4 display); derived-juan2.txt b824c61e1bdec55e (lines 596-634, citation line hashes re-verified); tu-tuc-units.json 04a79324f100bfda (unit, notAuthored); relations.json e269428566242f34 (grep); conventions.json 87c7cae61c1ce108 (SCOPE-1, EX-1, CO-1, RU.UNDEFINED_SET); p2-conventions.json 57157f09ce3b0bac (full); contract.authored.json ec54d07a5c660ee1 (full); P2-SETS.ai-delegated.v2.json 557dbe290c9ce055 (full). API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
