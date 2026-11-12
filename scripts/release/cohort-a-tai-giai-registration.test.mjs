@@ -8,10 +8,10 @@ import{aiReportPath,createAiReleaseEvaluator,supportingServedTexts}from'../../ba
 import{createReleaseEvaluator}from'../../backend/src/knowledge/stars/starReleaseGates.js';
 import{composeSupportingPacket}from'../../backend/src/knowledge/stars/supportingAdditions.js';
 import{SUPPORTING_COHORT_A_PATH,SUPPORTING_COHORT_A_SOURCES}from'../../backend/src/knowledge/stars/supportingRegistrations.js';
-import{buildSupportingPublicContent,SUPPORTING_STAR_PROFILE,supportingPublicContentProblems}from'../../backend/src/knowledge/stars/supportingStarContent.js';
+import{buildSupportingPublicContent,SUPPORTING_STAR_PROFILE,supportingPublicContentProblems,CANONICAL_SUPPORTING_STAR_IDS}from'../../backend/src/knowledge/stars/supportingStarContent.js';
 import{canonicalJson,sha256Hex}from'../../backend/src/knowledge/stars/starContent.js';
 import{defaultSupportingStarRelease}from'../../backend/src/knowledge/stars/supportingStarRelease.js';
-import{buildBundle,writeBundle}from'./prepare-ai-review.mjs';
+import{buildBundle,writeBundle,requiresFullOriginalContext}from'./prepare-ai-review.mjs';
 import{createApp}from'../../backend/src/app.js';
 import {prepareCohortA} from './prepare-cohort-a-review.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),dir='docs/engineering/release-preparation/cohort-a-tai-giai-canonical/';
@@ -51,10 +51,24 @@ function assertHanGateOnBase(id){
  assert.doesNotMatch(JSON.stringify(packet.records.find(x=>x.starId===id).publicContent),HAN);
 }
 // The review bundle as it stood at intake: the current bundle with the canonical record and the pre-review evaluation.
+// Intake (2026-11-06) predates the full-original-context readiness gate (cdb0edf0), so the frozen shape carries no
+// reviewInputReadiness field; the current gate is asserted separately (assertFullContextGate), never dropped.
 function intakeBundle(id){
- const b=buildBundle('supporting',id,{root}),r=canonical.records.find(x=>x.starId===id),e=preReviewEvaluation.records.find(x=>x.starId===id);
+ const {reviewInputReadiness:_gate,...b}=buildBundle('supporting',id,{root}),r=canonical.records.find(x=>x.starId===id),e=preReviewEvaluation.records.find(x=>x.starId===id);
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:{reasons:e.reasons,checks:e.checks},publicContent:r.publicContent,
   claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
+}
+// Current gate: a record citing a FULL_ORIGINAL_* section stays BLOCKED until the complete private section is bound, and
+// such a bundle can never be written for review.
+function assertFullContextGate(id,bundle=buildBundle('supporting',id,{root})){
+ const r=packet.records.find(x=>x.starId===id);
+ if(requiresFullOriginalContext(r,bundle.citations)){
+  assert.equal(bundle.reviewInputReadiness,'BLOCKED_FULL_ORIGINAL_CONTEXT',id);
+  assert.throws(()=>writeBundle(root,'supporting',id,bundle),/Full original source context/,id);
+  return true;
+ }
+ assert.equal(Object.hasOwn(bundle,'reviewInputReadiness'),false,id);
+ return false;
 }
 const currentEvaluation=lib.evaluator.evaluate({...texts,now:Date.now()});
 // Every ledger decision is backed by exactly one committed report whose sha256, star, digest and decision match;
@@ -88,7 +102,9 @@ function assertCurrentBundle(id){
 }
 
 test('proof: all 37 prior records, source definitions, ledger and artifact entries are unchanged',()=>{
- assert.equal(texts.revisionProblem,null);assert.equal(packet.records.length,49);assert.equal(canonical.records.length,49);
+ assert.equal(texts.revisionProblem,null);
+ // Later canonical additions append after this cohort; the census is the committed canonical id list, not a literal count.
+ for(const x of [packet.records,canonical.records])assert.deepEqual(x.map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);
  // Registration baseline: pre-revision records, sources, decision-free ledger and all-withheld artifact, byte-exact.
  assert.equal(sha256Hex(canonicalJson(canonical.records.slice(0,37))),baseline.recordObjectsSha256);
  const oldSources=Object.fromEntries(baseline.sourceKeys.map(key=>[key,canonical.sourceFiles[key]]));
@@ -129,6 +145,8 @@ test('bundles: every original anchor/context is available, never an editorial ap
    assert.match(c.sourceDefinition.originalContext.requirement,/FULL_ORIGINAL_PDF_SECTION_REQUIRED/);
   }
   assert.match(b.reportTemplate.decision,/^</);
+  // The bounded anchors require the complete original section: the current bundle stays BLOCKED and unwritable.
+  assert.equal(assertFullContextGate(row.starId,b),true,row.starId);
   if(!revisionChain(row.starId).length)assert.equal(b.contentDigest,row.contentDigest);
  }
  assertArtifactFollowsEvaluator();
@@ -166,12 +184,13 @@ test('existing intake: three unchanged canonical records have reproducible curre
   assert.deepEqual(h.currentEvaluation,{reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}});
   assert.equal(row.reviewState,'REVIEW_NOT_PERFORMED');assertHanGateOnBase(row.starId);
   // Current state: any later change is a committed revision and every decision is a committed genuine report.
-  assertCurrentBundle(row.starId);
+  assertFullContextGate(row.starId,assertCurrentBundle(row.starId));
  }
  assertOnlyCommittedRevisions();
 });
 test('HTTP: real private bundle creation does not release content or expose files',async t=>{
- for(const {starId}of handoff.records)writeBundle(root,'supporting',starId,buildBundle('supporting',starId,{root}));
+ // A bundle still BLOCKED on the full original section is refused (asserted by the gate), never written; any other is written.
+ for(const {starId}of handoff.records){const b=buildBundle('supporting',starId,{root});if(!assertFullContextGate(starId,b))writeBundle(root,'supporting',starId,b);}
  const s=createApp({publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{s.once('listening',resolve);s.once('error',reject);});t.after(()=>new Promise(resolve=>s.close(resolve)));
  const base=`http://127.0.0.1:${s.address().port}`;
  for(const row of handoff.records){for(const q of ['', '?approved=true&includeDraft=1']){const r=await fetch(base+'/api/supporting-stars/'+row.starId+q),b=await r.json();assert.equal(r.status,200);assert.equal(b.publication.state,'withheld');assert.deepEqual(Object.keys(b).sort(),['displayName','publication','schema','scope','starId']);}assert.equal((await fetch(base+'/'+row.localBundle)).status,404);}

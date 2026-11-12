@@ -1,0 +1,39 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:luu_ha:menh:1",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+  "reviewedDigest": "7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00",
+  "bundleSha256": "dc7721f34e066440f63d2c44320530eb8b6080dbd7c6d2fe62d2755cb9ab8e3f",
+  "allegedDefect": "Alleged: the released relationNoticeVi of P2:luu_ha:menh:1 is byte-identical to the relationNoticeVi of the withheld unit P2:pha_toai:menh:1 (the §3.55 Lưu Hà + Phá Toái đồng cung Mệnh clause), so released public text carries distinctive text of a withheld unit, and the notice may characterise the unreleased §3.55 reading.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "Release invariant breach: the served relationNoticeVi is the exact relationNoticeVi authored for the withheld unit P2:pha_toai:menh:1. The release audit counts that string as a withheld-unit needle, not boilerplate, because only two released records (luu_ha:menh:1 and luu_ha:menh:2) contain it and the boilerplate exemption needs three or more.",
+      "evidence": "Bundle publicContent.relationNoticeVi = 'Giữ các lời thuận lợi và bất lợi ở hai mục riêng theo điều kiện của từng câu; chúng không tự triệt tiêu nhau và không tạo thêm điều kiện hay loại trừ cho câu này.' The same string is in pha-toai.authored.json candidates[0].editorial.relationNoticeVi, and both sentenceMap entries have sha256 963f1668c3978ffdcebe26a9752aaca88d6a15b6bfddcc8b7973cb2dd2d0d01d. audit-released.mjs lines 186-199 add relationNoticeVi of every withheld record (length 20 or more) as a needle. I ran `node scripts/qa/audit-released.mjs --fast` (stdout only) and it reports CRITICAL leak-static on P2:luu_ha:menh:1 and on P2:luu_ha:menh:2, both against withheld P2:pha_toai:menh:1 (AI_NO_DECISION), with 0 boilerplate exclusions.",
+      "severity": "HIGH",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "Editorial/serving: the notice says there are favourable readings, kept 'ở hai mục riêng' (in the two sections, §3.54 and §3.55). For this unit that statement can only point to the withheld §3.55 clause, because it is the only favourable statement in either section (§3.54 is entirely adverse). So the notice reveals the existence and the favourable polarity of an unreleased peer. It does not quote the peer. Policy §7 says released serving never exposes withheld candidates. The bundle serving rule permits a relation disclosure only in a form that does not quote an unreleased peer. A neutral mention that other clauses in the sections exist is acceptable (sourceDisclosureVi already says that). Naming the peer's polarity goes beyond it. The text was also written from the perspective of the §3.55 unit ('Luận thuận lợi này không xóa các lời bất lợi'), so for a male Lưu Hà reader it refers to a reading they cannot see.",
+      "evidence": "Cited sources: T1-LUU-HA-CONTEXT §3.54 lines 1-5 contain only adverse statements (thâm trầm, gian hiểm…, tác họa…, chết ở giữa nơi đường xá…). T1-PHA-TOAI-CONTEXT §3.55 line 2 is adverse (táo bạo… hao tán, gây trở ngại); lines 4-5 are the sole favourable statement (dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy), which is P2:pha_toai:menh:1, withheld.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "Minor ambiguity: 'chúng không tự triệt tiêu nhau' can be read as saying the base and the co-host variant both hold together (an ADD reading). On a chart where Phá Toái also sits in Mệnh, that would resolve the open SCOPE-1 question (REPLACE / DIRECTIONAL / ADD). The bundle's knownNonClaims meant only 'no automatic polarity cancellation', which is the contract's no-netting rule. The served wording does not make the difference clear.",
+      "evidence": "servingRules[2]: 'The relation disclosure preserves open SCOPE-1 without quoting an unreleased peer.' definition.anchors.cohostStarIds = [] and the condition is star_present(menh, luu_ha) AND native_sex male, so this unit is also served on Lưu Hà + Phá Toái Mệnh charts.",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Replace relationNoticeVi only, with: 'Các câu khác trong mục 3.54 và 3.55 có điều kiện riêng và được xét riêng; chúng không tạo thêm điều kiện hay loại trừ cho câu này, và quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định.' The new text names no polarity and does not quote or paraphrase the §3.55 clause. It contains no Han characters, no release-status wording and no new condition. It keeps SCOPE-1 open and is not byte-identical to any withheld unit's text. Leave the paragraphs, conditionVi, exclusionVi, cautionVi, sourceExplanationVi, attributionVi and sourceDisclosureVi unchanged; they are faithful and keep the adverse polarity. P2:luu_ha:menh:2 shares the same notice and has the same CRITICAL finding, so it needs the same correction through its own revision and review. The revised digest needs a fresh independent review before release.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "a6a954e99a3409f3f"
+  },
+  "reviewedAt": "2026-11-12T14:40:15Z"
+}

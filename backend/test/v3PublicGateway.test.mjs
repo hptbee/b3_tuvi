@@ -189,6 +189,11 @@ test('declared production image data supports canonical checks and real released
   'docs/engineering/release-preparation/quan-loc-batch2-cohort/candidates.authored.json',
   'docs/knowledge/research/v3-p2-quan-loc-units-r2/quan-loc-units-r2.json',
   'docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json',
+  // Supporting-star contextual units: each registration receipt's sourceInputs (derivation) plus every file the supporting
+  // context pin descriptors make the public executor load (hash-checked, fail closed).
+  ...['giai','khong-dao','tue-cai-tuong','luu-pha'].flatMap(n=>JSON.parse(fs.readFileSync(path.join(root,`docs/engineering/release-preparation/supporting-${n}-context-1/handoff.json`),'utf8')).sourceInputs),
+  ...['supporting-context','supporting-thien-khong-context','supporting-tue-cai-tuong-context','supporting-luu-ha-pha-toai-context']
+   .flatMap(n=>Object.keys(JSON.parse(fs.readFileSync(path.join(root,`backend/src/knowledge/semantics/interpretationV3/${n}-registry-pins.v1.json`),'utf8')).files)),
   ...records.flatMap(r=>r.definition.lineage.sourceRefs.map(s=>s.path)),...Object.values(V3_LIBRARY.paths).filter(p=>p.startsWith('docs/'))];
  const docker=fs.readFileSync(new URL('../../deploy/backend.Dockerfile',import.meta.url),'utf8');
  const copies=docker.split('\n').filter(l=>l.startsWith('COPY ')&&!l.includes('--from')).flatMap(l=>l.split(/\s+/u).slice(1,-1));
@@ -200,7 +205,10 @@ test('declared production image data supports canonical checks and real released
  // image derives the same effective packet and serves the committed release.
  // The post-release QA finding reports (RECORDED_V3_QA_FINDINGS) are read by the same derivation and ship exactly.
  const qaFindings=['docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox-31e58f5bd0e4-qa1.json',
-  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json'];
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json',
+  // V3-QA-03 / V3-QA-04: the governed post-release correction of the released Lưu Hà × Mệnh :1/:2 (REVISIONS-16).
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6MQ-7347ad93e6bd-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json'];
  assert.deepEqual(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>e.reportPath).sort(),[...qaFindings].sort());
  const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports),...qaFindings];assert.ok(shipped.length>=2);
  for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
@@ -217,6 +225,15 @@ test('declared production image data supports canonical checks and real released
  assert.equal(image.releasedCount(),V3_COMMITTED_RELEASED.length-declaredReleased.length); // Git-less image cannot acquire accepted domain authority
  assert.equal(fs.existsSync(path.join(dir,'.git')),false);
  assert.equal(image.interpret({day:10,month:3,year:1993,hour:12,gender:1},{starId:'vu_khuc',palaceId:'thien_di'}).availability,'released');
+ // A released supporting contextual unit executes from the image-admitted pinned sources alone.
+ const giaiPositive=JSON.parse(fs.readFileSync(path.join(root,'docs/knowledge/research/v3-p2-supporting-giai-than/engine-controls.json'),'utf8')).cases.find(c=>c.id==='positive_dien').input;
+ assert.equal(image.interpret(giaiPositive,{starId:'giai_than',palaceId:'dien_trach'}).availability,'released');
+ // A post-release-corrected unit (V3-QA-03, REVISIONS-16) serves its corrected effective content from the image, never the base.
+ assert.ok(Object.hasOwn(real.revisions,'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-16.json'));
+ const luuMale=records.find(r=>r.starId==='v3u-UDI6bHV1X2hhOm1lbmg6MQ'),luuServed=JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json'),'utf8'))
+  .observations.map(o=>image.interpret(o.input,{starId:'luu_ha',palaceId:'menh'})).filter(v=>v.availability==='released').flatMap(v=>v.interpretations);
+ assert.ok(luuServed.some(i=>i.relationNoticeVi===luuMale.publicContent.relationNoticeVi&&i.sourceDisclosureVi===luuMale.publicContent.sourceDisclosureVi),'corrected Lưu Hà :1 served from the image');
+ assert.equal(luuMale.editorialDefinition.revision.motivatedBy.findingId,'V3-QA-03');
  const data=readV3Inputs(V3_LIBRARY,dir);assert.equal(data.revisionProblem,null);
  const x=aiFixtureTexts(V3_LIBRARY,data.packet,{approve:[PILOT_TOKEN]}),a=deriveV3Release(x,{now:NOW}).artifact;
  const r=createV3ReleaseRuntime(x,JSON.stringify(a),{root:dir,now:NOW});assert.equal(r.interpret(input,selection).availability,'released');

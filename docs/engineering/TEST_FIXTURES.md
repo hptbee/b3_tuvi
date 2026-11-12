@@ -612,6 +612,8 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 
 - supportingLuuPhaV3Registration.test.mjs: complete source/profile/current-digest registration, immutable64-record predecessor proof, canonical WITHHELD HTTP privacy and in-memory synthetic future approval through actual ENGINE_CAST sex/cohost/calendar/T1 gates. First supporting call budget starts after documented shared major initialization; no whole cold-HTTP PASS or genuine approval.
 
+- supportingContextualReleased.integration.test.mjs (integration list): regression fixture on the committed release state: the seven supporting contextual units are released at their committed-ledger-approved digests and Phá Toái × Mệnh stays withheld; actual public HTTP over real ENGINE_CAST matching/non-matching/wrong-sex/cohost-absent/wrong-palace/uncertain-calendar controls serves exactly the released public content and provenance, never withheld text, Han text or private birth data. Reads committed approvals only; no synthetic approval, ledger write, source authentication or natal golden.
+
 - v3PalaceRegistryLifetime.test.mjs: real source-bound executor construction and cached palace selection after isolated temporary-source removal; detects accidental per-selection registry rebuilding, plus lazy Quan Lộc source failure isolation/cached closure/fresh-executor recovery, without changing source or publication authority.
 
 - releaseAudit.test.mjs: Live source/digest/release-policy regression checks plus committed ENGINE_CAST HTTP audit receipts; not independent natal or source authentication.

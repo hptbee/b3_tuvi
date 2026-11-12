@@ -12,6 +12,7 @@ import {readV3Inputs} from '../scripts/buildV3Release.mjs';
 import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
+import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND, qaFindingProblem} from '../src/knowledge/v3Release/v3Revisions.js';
 import {V3_COMMITTED_RELEASED_DIGESTS} from './fixtures/v3CommittedRelease.mjs';
 import {SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED, SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS as WITHHELD, HAN, INTERNALS} from './fixtures/supportingContextualRelease.mjs';
 
@@ -22,6 +23,18 @@ const ledger = json('docs/knowledge/releases/v3-interpretation-units/ai-release-
 const records = JSON.parse(readV3Inputs().packet).records;
 const candidate = unitId => artifact.candidates.find(c => c.candidateId === tokenOf(unitId));
 const record = unitId => records.find(r => r.starId === tokenOf(unitId));
+const qaReports = Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e => [e.reportPath, fs.readFileSync(root + e.reportPath, 'utf8').replaceAll('\r\n', '\n')]));
+// Digests of a record that a governed post-release correction superseded: the effective record's committed revision is motivated
+// by a listed QA finding of this record whose committed report verifies, and the finding binds exactly the revision's base digest.
+const correctedBases = r => {
+    const rev = r.editorialDefinition.revision;
+    if (rev?.motivatedBy?.kind !== V3_POST_RELEASE_KIND) return new Set();
+    const finding = RECORDED_V3_QA_FINDINGS[rev.motivatedBy.findingId];
+    assert.ok(finding && finding.starId === r.starId && finding.reviewedDigest === rev.baseDigest, r.starId);
+    assert.equal(qaFindingProblem(rev.motivatedBy.findingId, qaReports), null, r.starId);
+    assert.notEqual(rev.baseDigest, r.contentDigest, r.starId);
+    return new Set([rev.baseDigest]);
+};
 const SENTINEL = 'PRIVATE_BIRTH_SENTINEL';
 const forbidden = new RegExp(`${SENTINEL}|${INTERNALS.source}|reviewer|"year"|"month"|"day"|"hour"|"gender"`, 'u');
 // No text of any withheld unit (including Phá Toái) may be served on any chart.
@@ -63,7 +76,12 @@ test('committed state: the seven units are released at their approved digests; P
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);
         assert.equal(V3_COMMITTED_RELEASED_DIGESTS[tokenOf(unitId)], c.contentDigest, unitId);
-        assert.ok(entry.aiVerification.length >= 1 && entry.aiVerification.every(v => v.decision === 'approved' && v.reviewedDigest === c.contentDigest), unitId);
+        // The latest decision approves exactly the current effective digest; any earlier decision is an approval of a verified
+        // post-release-correction base of this record (history), never of an unrelated digest.
+        const history = correctedBases(r);
+        assert.ok(entry.aiVerification.length >= 1, unitId);
+        assert.equal(entry.aiVerification.at(-1).decision, 'approved', unitId); assert.equal(entry.aiVerification.at(-1).reviewedDigest, c.contentDigest, unitId);
+        assert.ok(entry.aiVerification.every(v => v.decision === 'approved' && (v.reviewedDigest === c.contentDigest || history.has(v.reviewedDigest))), unitId);
         assert.deepEqual(c.publicContent, r.publicContent, unitId); assert.deepEqual(c.provenance.noteVi, PROVENANCE_NOTE_VI, unitId);
         assert.doesNotMatch(JSON.stringify(c.publicContent), HAN, unitId);
     }
