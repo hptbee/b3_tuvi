@@ -23,10 +23,10 @@ const sources=[...LINES.map(span),
  file('P2-CONVENTIONS','docs/knowledge/research/v3-p2-ref001-star-specs/p2-conventions.json','frozen P2 alternatives'),
  file('EDITORIAL-POLICY','docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md','editorial qualifications'),
  file('P6-PRESENTATION','docs/knowledge/research/v3-p6-editorial-presentation/contract.authored.json','presentation contract'),
- file('DECISION-RECORD:P2-SETS','docs/planning/adoption/P2-SETS.ai-delegated.json','AI-delegated adoption record for MDC-P2SETS/1')];
+ file('DECISION-RECORD:P2-SETS','docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json','AI-delegated adoption record for MDC-P2SETS/1')];
 export const DECISIONS=['MDC-P2SETS/1#P2-KIAN','MDC-P2SETS/1#P2-SHA','MDC-P2SETS/1#P2-SISHA'];
 export const SOLO_IDS=['P2:thien_tuong:huynh_de:1'];
-const servedUnder={decisions:DECISIONS,adoptionRecordSha256s:[sha(raw('docs/planning/adoption/P2-SETS.ai-delegated.json'))]};
+const servedUnder={decisions:DECISIONS,adoptionRecordSha256s:[sha(raw('docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json'))]};
 const DISCLOSURE='Diễn giải theo sách cổ Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), dựa trên bản chép iztro.';
 const SUPPORT='Văn Xương, Văn Khúc, Tả Phù hoặc Hữu Bật';
 const SCOPE='Lời luận nói về anh chị em theo sách cổ; không mở rộng thành lời khẳng định cho toàn bộ lá số.';
