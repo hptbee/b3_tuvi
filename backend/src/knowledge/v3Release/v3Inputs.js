@@ -6,8 +6,6 @@ import {applyQuanLocRelationSuccessors,QUAN_LOC_RELATION_SUCCESSORS_PATH} from '
 import {reviewedDigest} from '../semantics/interpretationV3/reviewedPacket.js';
 // Pure, frozen decision registry data only (no authority, no fs): which decision keys a palace unit may name and where their records live.
 import {CONTRACTS,DECISION_INFO,P2_REACHABLE_DECISION_KEYS,adoptionPathFor,delegatedRecordPathFor} from '../semantics/domainContracts/contracts.js';
-// AUTHORITY_V2 citation identity only (pure: hash-pinned genesis parser and v2 record paths; no authority is minted or loaded here).
-import {parseV2Genesis,V2_GENESIS_PATH,V2_PINS_PATH,v2AdoptionPathFor,v2DelegatedPathFor} from '../semantics/domainContracts/authorityV2.js';
 import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,PILOT_UNIT_ID,REF001_UNIT_IDS,REF001_COHORT_UNIT_IDS,WAVE_UNIT_IDS,recordOf,equal,exact,EDITORIAL_FIELDS,digestOf,validEditorial,PREPARED_PALACE_UNIT_IDS,TAI_BACH_BATCH1_UNIT_IDS,TAI_BACH_BATCH2_UNIT_IDS,TAI_BACH_BATCH4_UNIT_IDS,TAI_BACH_BATCH5_UNIT_IDS,THIEN_DI_BATCH1_UNIT_IDS,THIEN_DI_BATCH2_UNIT_IDS,NO_BOC_BATCH1_UNIT_IDS,NO_BOC_BATCH2_UNIT_IDS,PHUC_DUC_BATCH1_UNIT_IDS,PHU_THE_BATCH1_UNIT_IDS,PHUC_DUC_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH1_UNIT_IDS,TU_TUC_BATCH1_UNIT_IDS,PHU_MAU_BATCH1_UNIT_IDS,PHU_MAU_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH3_UNIT_IDS,PHU_THE_BATCH2_UNIT_IDS,QUAN_LOC_BATCH3_UNIT_IDS,HUYNH_DE_BATCH1_UNIT_IDS,HUYNH_DE_BATCH2_UNIT_IDS,DIEN_TRACH_BATCH4_UNIT_IDS,QUAN_LOC_BATCH1_UNIT_IDS,TAT_ACH_BATCH1_UNIT_IDS,DIEN_TRACH_D2_UNIT_IDS,HUYNH_DE_D2_UNIT_IDS,PHU_THE_D2_UNIT_IDS,PHUC_DUC_D2_UNIT_IDS,TAI_BACH_D2_UNIT_IDS,TAT_ACH_D2_UNIT_IDS,TU_TUC_D2_UNIT_IDS} from './v3Content.js';
 export const V3_SOURCE_PATHS=Object.freeze({sourceDescriptor:'docs/knowledge/research/contextual-stars-v2/SPECS.json',pilot:'docs/knowledge/research/v3-p6-release-candidate-pilot/candidate.json',
  units:'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json',relations:'docs/knowledge/research/v3-domain-rulings-p1/relations.json'});
@@ -663,7 +661,7 @@ export function deriveQuanLocBatch1Records(read){
 // Palace cohort /2: decision-record sources 'DECISION-RECORD:<adoptionName>' (one per contract, the owner adoption or the AI-delegated record).
 const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof r?.id==='string'&&r.id.startsWith('DECISION-RECORD:')).map(r=>{
  const contract=CONTRACTS.find(x=>`DECISION-RECORD:${x.adoptionName}`===r.id);
- const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id),v2AdoptionPathFor(contract.id),v2DelegatedPathFor(contract.id)]:[];
+ const paths=contract?[adoptionPathFor(contract.id),delegatedRecordPathFor(contract.id),v3V2AdoptionPathFor(contract.id),v3V2DelegatedPathFor(contract.id)]:[];
  return [r.id,paths.includes(r.path)?r.path:null];
 }));
 /**
@@ -671,20 +669,30 @@ const decisionRecordSources=sources=>Object.fromEntries(sources.filter(r=>typeof
  * they belong to (CONTRACTS order), the full-file sha256 of that contract's cited decision record, which must be pinned in adoptionPins.json.
  * It grants nothing by itself: the runtime still needs every key active from the accepted base and the unit lifted by exactly those keys.
  */
+// AUTHORITY_V2 citation identity as pure data (no domain-contract code is imported here). These equal authorityV2.js V2_GENESIS_PATH,
+// V2_GENESIS_SHA256, V2_PINS_PATH, v2AdoptionPathFor and v2DelegatedPathFor; v3ServedUnderV2Citation.test.mjs asserts the equality.
+export const V3_V2_CITATION=Object.freeze({genesisPath:'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
+ genesisSha256:'a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e',pinsPath:'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'});
+const contractName=id=>CONTRACTS.find(c=>c.id===id).adoptionName;
+export const v3V2AdoptionPathFor=id=>`docs/planning/adoption/v2/${contractName(id)}.adoption.v2.json`;
+export const v3V2DelegatedPathFor=id=>`docs/planning/adoption/v2/${contractName(id)}.ai-delegated.v2.json`;
+/** Genesis contract scopes [{contractId,decisions}] from the exact pinned genesis bytes, or null. */
+const v2GenesisScopes=readRaw=>{const t=lfRead(readRaw,V3_V2_CITATION.genesisPath);if(t===null||sha256Hex(t)!==V3_V2_CITATION.genesisSha256)return null;
+ try{const g=parseStrictJson(t);return g.schema==='b3.domain-authority-v2-genesis/1'&&g.lane==='AUTHORITY_V2'&&Array.isArray(g.contracts)?g.contracts:null;}catch{return null;}};
 const pinList=(readRaw,path)=>{const t=lfRead(readRaw,path);try{return t===null?null:parseStrictJson(t);}catch{return null;}};
 /**
  * Lane of one DECISION-RECORD citation for contract x, or null when it is invalid. 'V1': the v1 adoption/delegated path with a sha pinned
- * in adoptionPins.json (existing records, unchanged). 'V2': exactly v2AdoptionPathFor/v2DelegatedPathFor(x), sha pinned in
+ * in adoptionPins.json (existing records, unchanged). 'V2': exactly v2AdoptionPathFor/v3V2DelegatedPathFor(x), sha pinned in
  * adoptionPins.v2.json and equal to the LF bytes on disk, the contract in the hash-pinned AUTHORITY_V2 genesis scope with every key it is
  * cited for, and every such key in that record's own scope.decisionKeys. A sha never satisfies the other lane's pins.
  */
 function citationLane(readRaw,x,ref,keys){
  if(ref.path===adoptionPathFor(x.id)||ref.path===delegatedRecordPathFor(x.id)){const pins=pinList(readRaw,ADOPTION_PINS);return Array.isArray(pins)&&pins.includes(ref.sha256)?'V1':null;}
- if(ref.path!==v2AdoptionPathFor(x.id)&&ref.path!==v2DelegatedPathFor(x.id))return null;
- const pins=pinList(readRaw,V2_PINS_PATH),genesis=parseV2Genesis(readRaw(V2_GENESIS_PATH)),text=lfRead(readRaw,ref.path);
+ if(ref.path!==v3V2AdoptionPathFor(x.id)&&ref.path!==v3V2DelegatedPathFor(x.id))return null;
+ const pins=pinList(readRaw,V3_V2_CITATION.pinsPath),genesis=v2GenesisScopes(readRaw),text=lfRead(readRaw,ref.path);
  if(!Array.isArray(pins)||!pins.includes(ref.sha256)||!genesis||text===null||sha256Hex(text)!==ref.sha256)return null;
- const scope=genesis.contracts.find(g=>g.contractId===x.id);
- if(!scope||keys.some(k=>!k.startsWith(x.id+'#')||!scope.decisions.includes(k.slice(x.id.length+1))))return null;
+ const scope=genesis.find(g=>g.contractId===x.id);
+ if(!scope||keys.some(k=>!k.startsWith(x.id+'#')||!Array.isArray(scope.decisions)&&scope.decisions.includes(k.slice(x.id.length+1))))return null;
  let record;try{record=parseStrictJson(text);}catch{return null;}
  const own=record?.scope?.decisionKeys;
  return Array.isArray(own)&&keys.every(k=>own.includes(k))?'V2':null;

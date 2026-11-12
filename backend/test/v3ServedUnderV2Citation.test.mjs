@@ -71,3 +71,10 @@ test('a missing or edited genesis closes v2 citations', ()=>{
  const edited=JSON.parse(disk(g));edited.contracts=edited.contracts.filter(c=>c.contractId!=='MDC-D3/1');
  rejects(reader(V2,{[g]:JSON.stringify(edited,null,2)+'\n'}));
 });
+test('v3Inputs v2 citation identity equals the AUTHORITY_V2 lane constants (v3Inputs imports no domain-contract code)', async ()=>{
+ const v2=await import('../src/knowledge/semantics/domainContracts/authorityV2.js');
+ const {CONTRACTS}=await import('../src/knowledge/semantics/domainContracts/contracts.js');
+ const {V3_V2_CITATION,v3V2AdoptionPathFor,v3V2DelegatedPathFor}=await import('../src/knowledge/v3Release/v3Inputs.js');
+ assert.deepEqual({...V3_V2_CITATION},{genesisPath:v2.V2_GENESIS_PATH,genesisSha256:v2.V2_GENESIS_SHA256,pinsPath:v2.V2_PINS_PATH});
+ for(const c of CONTRACTS){assert.equal(v3V2AdoptionPathFor(c.id),v2.v2AdoptionPathFor(c.id));assert.equal(v3V2DelegatedPathFor(c.id),v2.v2DelegatedPathFor(c.id));}
+});
