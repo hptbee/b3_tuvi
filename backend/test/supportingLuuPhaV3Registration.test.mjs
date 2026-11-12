@@ -15,12 +15,15 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {calculationIdentityFromProducer} from '../src/knowledge/semantics/interpretationV3/calculationIdentity.js';
-import {assertCommittedState,SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as releasedUnits,INTERNALS,HAN} from './fixtures/supportingContextualRelease.mjs';
+import {assertCommittedState,assertEffectiveRecord,SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as releasedUnits,INTERNALS,HAN} from './fixtures/supportingContextualRelease.mjs';
 import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const folder='docs/engineering/release-preparation/supporting-luu-pha-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
+// records: the registration-time base derivation (no revision). effective: the committed packet record, i.e. base plus the
+// committed revision chain (Lưu Hà :1/:2 carry the governed post-release correction V3-QA-03/V3-QA-04, REVISIONS-16).
 const {artifact,evaluation}=deriveV3Release(raw),records=deriveSupportingLuuPhaRecords(read);
+const effectiveOf=r=>JSON.parse(raw.packet).records.find(x=>x.starId===r.starId);
 const controls=JSON.parse(read('docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json')).observations;
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|sourceScopeEvidence|lineage|docs\/|P2:|v3u-|native_sex|chết ở giữa nơi đường xá|chết khi lâm bồn|dũng mãnh/u;
 
@@ -31,19 +34,24 @@ test('original 3 registrations preserve all 64 predecessor identities, digests, 
  for(const [i,r]of records.entries()){
   assert.equal(r.definition.unitId,ids[i]);assert.equal(validPublicContent(r.publicContent,ids[i]),true);assert.equal(r.publicContent.polarity,i===2?'favourable':'unfavourable');assert.deepEqual(r.definition.requiredCalculationIdentity,{luuHaTable:'t1-tan-bien-8-31'});
   assert.equal(r.definition.exclusion,null);assert.deepEqual(r.definition.conventions,[]);assert.deepEqual(r.definition.alternatives,[]);
-  // Registered WITHHELD (assertHistoricalRegistration above). Lưu Hà :1/:2 are now released by genuine committed approvals of this
-  // exact digest; Phá Toái :1 has no decision and stays withheld.
-  assertCommittedState({record:r,evaluation,ledger,artifact});
+  // Registered WITHHELD (assertHistoricalRegistration above) at exactly this base, which is the pre-revision packet record.
+  // Lưu Hà :1/:2 are now released by genuine committed approvals of their current effective digest (the verified corrected base
+  // approvals stay as history); Phá Toái :1 has no decision and stays withheld.
+  const effective=effectiveOf(r);assertEffectiveRecord(r,effective,raw.postReleaseBases);
+  assertCommittedState({record:effective,evaluation,ledger,artifact,postReleaseBases:raw.postReleaseBases});
  }
 });
 
 test('full contexts, technical identity and exact review bundles remain bound and tamper closed',()=>{
  for(const r of records){const pin=pins.find(p=>p.unitIds.includes(r.definition.unitId)),cohort=JSON.parse(read(pin.cohort)),bundle=buildV3Bundle(r.starId,{root});
-  assert.equal(bundle.contentDigest,r.contentDigest);assert.equal(bundle.sourceRevision,r.sourceRevision);assert.deepEqual(bundle.citations,r.definition.lineage.sourceRefs);
+  // The review bundle is of the current effective record; its definition, source and citations are the registered base's.
+  const effective=effectiveOf(r);assertEffectiveRecord(r,effective,raw.postReleaseBases);
+  assert.equal(bundle.contentDigest,effective.contentDigest);assert.equal(bundle.editorialVersion,effective.editorialVersion);assert.deepEqual(bundle.publicContent,effective.publicContent);
+  assert.equal(bundle.sourceRevision,r.sourceRevision);assert.deepEqual(bundle.definition,r.definition);assert.deepEqual(bundle.citations,r.definition.lineage.sourceRefs);
   assert.deepEqual(bundle.currentEvaluation.reasons,releasedUnits.includes(r.definition.unitId)?[]:['AI_NO_DECISION']);
   assert.deepEqual(bundle.citations.filter(c=>c.id.endsWith('-CONTEXT')).map(c=>[c.startLine,c.endLine]),[[1,5],[1,5]]);
   assert.equal(r.definition.requiredCalculationIdentity.luuHaTable,'t1-tan-bien-8-31');
-  for(const m of r.editorialDefinition.sentenceMap)assert.deepEqual(m.sourceIds,cohort.sources.map(s=>s.id));
+  for(const m of [...r.editorialDefinition.sentenceMap,...effective.editorialDefinition.sentenceMap])assert.deepEqual(m.sourceIds,cohort.sources.map(s=>s.id));
  }
  for(const pin of pins){const cohort=JSON.parse(read(pin.cohort));for(const f of [pin.cohort,pin.units,...cohort.sources.map(s=>s.path)])for(const changed of [null,read(f)+'changed'])assert.throws(()=>deriveSupportingLuuPhaRecords(p=>p===f?changed:read(p)));}
  assert.deepEqual(deriveSupportingLuuPhaRecords(p=>p.endsWith('.txt')?read(p).replaceAll('\n','\r\n'):read(p)),records);

@@ -76,7 +76,14 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ['relationNoticeVi quotes and glosses the unreleased Tu Vi entry pair clause J2:766 (with Thien Tuong)']),
  // M3:menh:thien_dong:04a (approved digest ffd4ac61…, already withheld by V3_PUBLIC_RIGHTS_WORDING)
  'V3-QA-02':qaEntry('v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ','ffd4ac612b206402bc3e7bc686dc950b637ff85bb57c2bbb1e966e51549bb22b','ed203795a79606160c73154138506531c7a6a93bd818e8c5d6fa965caf65e879',
-  ['sourceDisclosureVi serves internal rights status to readers (V3_PUBLIC_RIGHTS_WORDING)'])
+  ['sourceDisclosureVi serves internal rights status to readers (V3_PUBLIC_RIGHTS_WORDING)']),
+ // P2:luu_ha:menh:1 (released, approved digest 7347ad93…). One earlier QA review refuted the defect; its report is kept
+ // at docs/engineering/release-preparation/supporting-contextual-qa/ (not listed). This tie-break review confirmed it.
+ 'V3-QA-03':qaEntry('v3u-UDI6bHV1X2hhOm1lbmg6MQ','7347ad93e6bde088611d8dcf1ffe16cb80611e4e7ee73cc5553f06c8efef9b00','dad49fb356cc21ed929a2afbd4ec9e0f75042aaf2d62ba10587a5cbf40d4d4ec',
+  ['relationNoticeVi is byte-identical to the withheld P2:pha_toai:menh:1 notice and implies the unreleased favourable §3.55 Lưu Hà–Phá Toái reading (release audit leak-static)']),
+ // P2:luu_ha:menh:2 (released, approved digest a17f4f21…)
+ 'V3-QA-04':qaEntry('v3u-UDI6bHV1X2hhOm1lbmg6Mg','a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322','37fc78f4e622b5ed0af601ece3a28953b6dfa8e1b8e5ecf7678ef5a2f6af260e',
+  ['relationNoticeVi is byte-identical to the withheld P2:pha_toai:menh:1 notice and implies the unreleased favourable §3.55 Lưu Hà–Phá Toái reading (release audit leak-static)'])
 });
 const QA_MODELS=['claude-opus-5-5','claude-fable-5-1'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */

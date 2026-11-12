@@ -1,0 +1,39 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:luu_ha:menh:2",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+  "reviewedDigest": "a17f4f219f6dccfad0826ecb1aaba3b9466a6a3112c9abfd861c303135014322",
+  "bundleSha256": "f4a739e354b0e135c544f88aba60adb72fa0cd85eccbd0d8fc46d979210c4a9b",
+  "allegedDefect": "Alleged: relationNoticeVi is byte-identical to the relation notice authored for the withheld unit P2:pha_toai:menh:1. This unit's own §3.54 clause is unfavourable only. The phrase 'các lời thuận lợi và bất lợi ở hai mục riêng' could then only point to the unreleased §3.55 Lưu Hà + Phá Toái clause, so the released text would characterise a withheld peer reading (its existence and favourable polarity) without releasing it. The serving rules and policy §7 forbid that.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "relationNoticeVi describes the withheld peer P2:pha_toai:menh:1 by implication. It tells the reader that a favourable statement exists in the two cited sections and that it does not cancel this reading. The text was authored for the Phá Toái unit, where 'thuận lợi' referred to that unit's own clause. Reused here, the only possible referent of 'thuận lợi' is the withheld §3.55 Lưu Hà + Phá Toái clause, and that clause applies to the same Lưu Hà-at-Mệnh placement. So the served card discloses the existence, favourable polarity and non-cancellation relation of a withheld candidate. Policy §7 says the inspector 'never exposes withheld candidates'. The bundle serving rule allows the relation disclosure only 'without quoting an unreleased peer'. Strictly, the notice does not quote: it contains no source wording and no content of the peer. That is why this is MEDIUM and not HIGH.",
+      "evidence": "The three relationNoticeVi strings are byte-identical: luu-ha.authored.json lines 109 and 238, pha-toai.authored.json line 111, and bundle publicContent/editorialDefinition. The released P2:luu_ha:menh:1 bundle has the same string at line 33. 'mục' in attributionVi and sourceDisclosureVi means §3.54 and §3.55, so 'hai mục riêng' means those two sections. §3.54 (T1-LUU-HA-CONTEXT, L1-5) has only adverse lines: character, the Kiếp Sát calamity, and death on the road or in childbirth. §3.55 (T1-PHA-TOAI-CONTEXT, L1-5) has one adverse trait line. Its only favourable line is L4-5 'dũng mãnh, hiển đạt về võ nghiệp, có uy danh lừng lẫy' (Lưu + Phá at Mệnh), which is P2:pha_toai:menh:1, FAVOURABLE. docs/engineering/supporting-campaign/README.md records that P2:pha_toai:menh:1 stays WITHHELD (label 'toán quân lưỡng phá' unresolved, D-2 not adopted). The bundle relations list is []. No released unit carries a favourable §3.54/§3.55 reading.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "The same relationNoticeVi is served on the already released sibling P2:luu_ha:menh:1, so the same withheld-peer disclosure is live there too. That record needs the same correction under its own digest.",
+      "evidence": "D:/Project/.phutinh/.b3/ai-review/v3/v3u-UDI6bHV1X2hhOm1lbmg6MQ.json line 33 (publicContent.relationNoticeVi) is identical to this unit's notice. docs/engineering/supporting-campaign/README.md lists P2:luu_ha:menh:1 as approved and released.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "sourceDisclosureVi says 'Diễn giải riêng câu nam hoặc nữ có Lưu Hà tại Mệnh'. That is generic text shared with the male unit. This unit interprets only the female half of the sentence, and its condition is native_sex female. Read on its own, the disclosure leaves unclear which half is interpreted here. The condition, paragraph and sourceExplanationVi ('câu nguồn nêu riêng nam và nữ') are correct, so the reader is not misled about applicability. Suggested wording: 'Diễn giải riêng vế nói về nữ trong câu Lưu Hà tọa thủ cung Mệnh ở mục 3.54; giữ trọn mục 3.54 và 3.55 để đối chiếu tên gọi, phạm vi và các lời luận lân cận.'",
+      "evidence": "Bundle publicContent.sourceDisclosureVi has the same text as P2:luu_ha:menh:1 line 35. definition.condition.items[1] = {op: native_sex, sex: female}. The paragraph covers only 'đàn bà ... chết khi lâm bồn'.",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Replace relationNoticeVi only. Use: 'Lời luận này được xét riêng theo đúng điều kiện của câu nguồn; các câu khác trong mục 3.54 và 3.55 không triệt tiêu, không thay thế và không tạo thêm điều kiện hay loại trừ cho câu này.' The replacement mentions no polarity, content, quote or existence of any particular unreleased clause. It has no Han characters, no rights, review or release status, and no new condition. It keeps the non-cancellation and no-added-condition guarantee. It names only the sections that attributionVi already cites. Apply the same replacement to P2:luu_ha:menh:1, and optionally tighten sourceDisclosureVi as in finding 3. Leave the paragraph, conditionVi, exclusionVi, cautionVi, sourceExplanationVi, attributionVi and the condition tree unchanged; they are faithful to §3.54 L4-5 and keep the adverse polarity with the non-prediction caution. Any text change produces a new content digest, so the record needs fresh editorial verification before it is served again.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "agentId": "a312b1da6ac898f32"
+  },
+  "reviewedAt": "2026-11-12T14:33:10Z"
+}

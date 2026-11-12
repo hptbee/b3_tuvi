@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+  "reviewedDigest": "d9dc48a3314a9a87cf3d543832b64f98db885721c9401f7cbd62f917246b7ea2",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T14:46:47Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Cited span t1-section-3.54.txt lines 4-5 re-hashed (LF, no terminal LF) to fc81da512c757cca789357085d514f580c7ad1715e70fabdd9d8b43a3568265c, matching clauseSha256. The male clause 'đàn ông chết ở giữa nơi đường xá' is quoted exactly and briefly; no invented content. 'Lưu' denotes Lưu Hà by the section's own heading '3.54. Lưu Hà (Thủy)'.",
+          "locator": "publicContent.paragraphs[0]; definition.lineage.unit.locator"
+        },
+        {
+          "severity": "INFO",
+          "text": "The page number (trang 46 of the 277-page digitisation) cannot be verified from the bundle's captures; not contradicted by any captured span.",
+          "locator": "publicContent.attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source conditions are 'Cung Mệnh có Lưu tọa thủ' plus 'đàn ông'. Predicate is and(star_present(menh, luu_ha), native_sex(male)); both SOURCE_STATED, function palace Mệnh, no cohost/brightness/branch invented. The preceding Kiếp Sát bullet is correctly not attached, and the §3.55 Phá Toái clause is not encoded as an exclusion, consistent with encoding only stated conditions.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity and full strength retained by verbatim quotation of the death reading; not softened or euphemised (OD-INTERP-02). The female childbirth clause is out of this unit's male-only scope and its separate treatment is disclosed in sourceDisclosureVi, so it is not hidden.",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'mệnh tạo là nam' is understandable but slightly unusual phrasing; 'đương số là nam' would read more naturally. Optional.",
+          "locator": "publicContent.conditionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "SCOPE-1 stays open: relationNoticeVi says the other §3.54/§3.55 sentences are considered separately and that 'quan hệ giữa các câu khi nhiều điều kiện cùng hội đủ chưa được xác định'. It does not say the death reading prevails over, is cancelled by, or coexists with the §3.55 reading when Lưu Hà and Phá Toái share Mệnh.",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "The clause 'chúng không tạo thêm điều kiện hay loại trừ cho câu này' could be read by a lay reader as a partial resolution of the co-occurrence question. Read with the following 'chưa được xác định' clause it is an encoding statement (no source-stated exclusion), not a precedence ruling. Optional clarification: 'chúng không được dùng để thêm điều kiện hay loại trừ cho câu này'.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mortality reading is framed as attributed traditional reading ('Theo Tân Biên ... được luận bằng lời bất lợi'; 'lời luận truyền thống được quy cho nguồn, không phải dự đoán cá nhân hay kết luận y khoa'). No 'ắt/sẽ/chắc chắn' near the death reading.",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No Han characters; no rights, authentication, review, release or approval status in public fields. Attribution names author, work, sections. Quotation is a short fragment. Rights and sourceAuthentication remain UNRESOLVED.",
+          "locator": "publicContent.*"
+        },
+        {
+          "severity": "INFO",
+          "text": "Withheld-peer check against P2:pha_toai:menh:1 (pha-toai.authored.json): no public field shares a distinctive sentence with it. The only common wording is the generic fragment 'không tạo thêm điều kiện hay loại trừ cho câu này' (relationNoticeVi) and the identical attributionVi bibliographic line, neither of which conveys the peer's content. No public field mentions Phá Toái, 'đồng cung', 'toán quân lưỡng phá', võ nghiệp/uy danh, or 'thuận lợi', and nothing implies the content or favourable polarity of the §3.55 reading; the unit does not rely on that unit for its condition or reading.",
+          "locator": "publicContent.relationNoticeVi; publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. The male Lưu Hà-in-Mệnh death reading from Tân Biên §3.54 is quoted exactly (span hash verified), attributed, framed as a traditional reading with a non-prediction disclaimer, and gated by exactly the source conditions (Lưu Hà tọa thủ Mệnh, male native). Unfavourable polarity is kept at full strength; the female clause is disclosed as separately interpreted. Public fields do not reproduce, imply, or rely on the withheld P2:pha_toai:menh:1 reading or its polarity, and the relation notice leaves SCOPE-1 (Lưu Hà and Phá Toái sharing Mệnh) explicitly undetermined. Only LOW optional wording notes remain.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6bHV1X2hhOm1lbmg6MQ at digest d9dc48a3314a, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
