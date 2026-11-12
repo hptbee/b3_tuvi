@@ -18,6 +18,9 @@ import { delegatedPathFor, DELEGATION_INSTRUCTIONS, DELEGATED_SCHEMA, DELEGATED_
 import { palacePendingDecisions } from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import { p2PendingOutcome } from '../src/knowledge/semantics/interpretationV3/domainContractBatch.js';
 import { makeTrustedBase } from '../../scripts/trust/oa1-adapter.mjs';
+import { createD1Hook } from '../src/knowledge/semantics/domainContracts/d1Brightness.js';
+import { simulatedApprovedProfiles } from '../src/knowledge/semantics/domainContracts/simulation.js';
+import { loadM3Units } from '../src/knowledge/semantics/domainContracts/m3Units.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const lf = (s) => s.replaceAll('\r\n', '\n');
@@ -45,7 +48,9 @@ test('additive spec: M3-DFR/1 keeps its pinned sha (077a0803...) and P2-DFR/1 is
     assert.deepEqual(rows.map((r) => r.id), [...P2_STATEMENT_IDS]);
     assert.deepEqual(P2.decisions.map((d) => [d.statements, d.id, d.requires]), rows.map((r) => [[r.id], r.decision, r.requires]));
     assert.deepEqual(P2_KEYS, [DK.P2_HAO, DK.P2_J2_604, DK.P2_JI, DK.P2_KIAN, DK.P2_KONG, DK.P2_RECIPROCAL, DK.P2_SHA, DK.P2_SISHA, DK.P2_XIANGSHENG_ZHI].sort());
-    assert.deepEqual(P2_REACHABLE_DECISION_KEYS, [DK.D1, DK.L10, ...P2_KEYS].sort());
+    // D-1 is Menh-scoped: the record leaves "DK.D1 extension to P2 palace units" UNRESOLVED, so it is not P2-reachable
+    assert.deepEqual(P2_REACHABLE_DECISION_KEYS, [DK.L10, ...P2_KEYS].sort());
+    assert.equal(P2_REACHABLE_DECISION_KEYS.includes(DK.D1), false);
     assert.ok(P2_KEYS.every((k) => ALL_DECISION_KEYS.includes(k)));
     // JI needs KIAN, SHA needs SISHA (closure)
     assert.deepEqual([...closeDecisions([DK.P2_JI])], []);
@@ -81,12 +86,14 @@ test('registered palace units wait only in the decisions-2 (*-d2) packets, each 
 
 test('palacePendingDecisions: only READY_PENDING_DECISION with known, unique P2-reachable keys; everything else fails closed', () => {
     assert.deepEqual(palacePendingDecisions({ encodeStatus: 'READY', blockers: [] }), []);
-    assert.deepEqual(palacePendingDecisions({ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.P2_SISHA, DK.D1] }), [DK.D1, DK.P2_SISHA].sort());
+    assert.deepEqual(palacePendingDecisions({ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.P2_SISHA, DK.L10] }), [DK.L10, DK.P2_SISHA].sort());
     const bad = [
         [{ encodeStatus: 'READY', blockers: [DK.P2_SISHA] }, 'PALACE_BLOCKERS_NOT_EXECUTABLE'],
         [{ encodeStatus: 'READY_PENDING_DECISION', blockers: [] }, 'PALACE_DECISION_BLOCKER_INVALID'],
         [{ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.P2_SISHA, DK.P2_SISHA] }, 'PALACE_DECISION_BLOCKER_INVALID'],
         [{ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.D8_REG] }, 'PALACE_DECISION_BLOCKER_INVALID'], // an M3-only key never reaches P2
+        [{ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.D1] }, 'PALACE_DECISION_BLOCKER_INVALID'], // D-1 is not extended to palace units
+        [{ encodeStatus: 'READY_PENDING_DECISION', blockers: [DK.P2_SISHA, DK.D1] }, 'PALACE_DECISION_BLOCKER_INVALID'],
         [{ encodeStatus: 'READY_PENDING_DECISION', blockers: ['P2-SISHA'] }, 'PALACE_DECISION_BLOCKER_INVALID'],
         [{ encodeStatus: 'READY_PENDING_DECISION', blockers: ['MDC-P2SETS/1#P2-GUI'] }, 'PALACE_DECISION_BLOCKER_INVALID'],
         [{ encodeStatus: 'READY_PENDING_DECISION' }, 'PALACE_BLOCKERS_INVALID'],
@@ -126,7 +133,7 @@ test('p2PendingOutcome: a missing key keeps the default (UNRESOLVED) evaluation;
     assert.deepEqual(p2PendingOutcome(infoOf(two), ctxOf(two), { baseline: null, overlay: () => row('APPLIES', two) }).domainContracts.decisions, two);
 });
 
-test('p2PendingOutcome: chart guards, unused D-1 / L-10 keys and a decisive convention never yield a served positive', () => {
+test('p2PendingOutcome: chart guards, an unused L-10 key and a decisive convention never yield a served positive', () => {
     const keys = [DK.P2_SISHA];
     const cal = p2PendingOutcome(infoOf(keys), ctxOf(keys, { calendarCertainty: 'BOUNDARY_UNCERTAIN' }), { baseline: null, overlay: () => row('APPLIES', keys) });
     assert.equal(cal.result, 'UNRESOLVED');
@@ -134,7 +141,7 @@ test('p2PendingOutcome: chart guards, unused D-1 / L-10 keys and a decisive conv
     const inv = p2PendingOutcome(infoOf(keys, { op: 'host_stars', target: 'tat_ach', mode: 'exact', stars: ['liem_trinh'] }), ctxOf(keys, { inventory: { complete: false } }),
         { baseline: null, overlay: () => row('APPLIES', keys) });
     assert.ok(inv.domainContracts.reasons.includes('HOST_STARS_INVENTORY_INCOMPLETE'));
-    for (const k of [DK.D1, DK.L10]) {
+    for (const k of [DK.L10]) {
         const r = p2PendingOutcome(infoOf([k]), ctxOf([k]), { baseline: null, overlay: () => row('APPLIES', [k]) });
         assert.equal(r.result, 'UNRESOLVED', k);
         assert.ok(r.domainContracts.reasons.includes(`P2_DECISION_NOT_USED:${k}`), k);
@@ -142,6 +149,60 @@ test('p2PendingOutcome: chart guards, unused D-1 / L-10 keys and a decisive conv
     // a decisive convention stays on the row: the runtime serves only a convention-free lift (servedUnderDecision)
     const conv = p2PendingOutcome(infoOf(keys), ctxOf(keys), { baseline: null, overlay: () => row('APPLIES_UNDER_CONVENTION', keys, { conventions: ['EX-1'] }) });
     assert.deepEqual(conv.conventions, ['EX-1']);
+});
+
+test('record scope gate: a palace unit listing D-1 is never lifted, even with D-1 and DN-COMBINED active and a positive overlay', () => {
+    const bright = { op: 'and', items: [{ op: 'star_present', target: 'phu_the', starId: 'thai_duong' }, { op: 'brightness', target: 'phu_the', star: 'thai_duong', grades: ['M'] }] };
+    for (const keys of [[DK.D1], [DK.D1, DK.P2_SISHA]]) {
+        const allActive = [DK.D1, DK.DN_COMBINED, ...keys];
+        const r = p2PendingOutcome(infoOf(keys, bright), ctxOf(allActive, { d1Hook: () => ({ status: 'MATCH', detail: {} }) }),
+            { baseline: () => baselineRow(keys), overlay: () => assert.fail('D-1 never reaches a palace overlay') });
+        assert.equal(r.result, 'UNRESOLVED', keys.join(','));
+        assert.equal(r.domainContracts.lifted, false);
+        assert.ok(r.domainContracts.reasons.includes('PALACE_BRIGHTNESS_NOT_DECIDED'), r.domainContracts.reasons.join(','));
+        assert.deepEqual(r.domainContracts.details.p2Pending, [...keys].sort());
+        assert.deepEqual(r.domainContracts.decisions, []); // nothing was applied
+        // D-1 inactive: still never lifted, and the inactive key is named
+        const off = p2PendingOutcome(infoOf(keys, bright), ctxOf([]), { baseline: () => baselineRow(keys), overlay: () => assert.fail('no overlay') });
+        assert.equal(off.result, 'UNRESOLVED');
+        assert.ok(off.domainContracts.reasons.includes(`P2_DECISION_NOT_ACTIVE:${DK.D1}`));
+    }
+});
+
+test('record scope gate: the D-1 hook decides only Menh-targeted leaves; a palace Thai Duong leaf is DN_GRADE_OPEN even with DN-COMBINED', () => {
+    const hook = createD1Hook({ profiles: simulatedApprovedProfiles(true), dnCombined: true });
+    const env = (target, star, branch, hour) => ({ normalized: { palaces: [{ functionId: target, branchId: branch, stars: [{ starId: star }] }] }, chartRef: { hourBranch: hour }, inputMissing: false });
+    // Menh witness: hour 子, Menh Ty, Thai Duong 陷 leaf => MATCH under DN-AGREE/1 + COMBINED (unchanged)
+    assert.equal(hook({ op: 'brightness', target: 'menh', star: 'thai_duong', grades: ['H'] }, 'condition', '$', env('menh', 'thai_duong', 1, 1)).status, 'MATCH');
+    // the same chart cell in a palace: never decided
+    for (const target of ['phu_the', 'phuc_duc', 'tai_bach', 'quan_loc']) {
+        const td = hook({ op: 'brightness', target, star: 'thai_duong', grades: ['H'] }, 'condition', '$', env(target, 'thai_duong', 1, 1));
+        assert.equal(td.status, 'UNRESOLVED', target);
+        assert.deepEqual(td.detail.reasons, ['DN_GRADE_OPEN'], target);
+        const other = hook({ op: 'brightness', target, star: 'tu_vi', grades: ['V'] }, 'condition', '$', env(target, 'tu_vi', 3, 1));
+        assert.equal(other.status, 'UNRESOLVED', target);
+        assert.deepEqual(other.detail.reasons, ['PALACE_BRIGHTNESS_NOT_DECIDED'], target);
+    }
+    // Menh tu_vi 旺 at 寅 stays determinate (unchanged)
+    assert.notEqual(hook({ op: 'brightness', target: 'menh', star: 'tu_vi', grades: ['V'] }, 'condition', '$', env('menh', 'tu_vi', 3, 1)).status, 'UNRESOLVED');
+});
+
+test('record scope gate leaves Menh unchanged: every M3 unit brightness leaf targets menh', () => {
+    const leaves = [];
+    const walk = (t) => { if (!t || typeof t !== 'object') return; if (t.op === 'brightness') leaves.push(t); Object.values(t).forEach(walk); };
+    for (const [, v] of loadM3Units().units) walk(v);
+    assert.ok(leaves.length > 1000, `${leaves.length}`);
+    assert.deepEqual([...new Set(leaves.map((l) => l.target))], ['menh']);
+});
+
+test('record scope gate: an L-10 palace unit with a brightness leaf never receives the D-1 hook', () => {
+    const keys = [DK.L10];
+    const cond = { op: 'and', items: [{ op: 'brightness', target: 'tai_bach', star: 'thien_tuong', grades: ['M'] }, { op: 'tu_hoa', target: 'tai_bach', hoa: 'loc' }] };
+    const hooks = [];
+    p2PendingOutcome(infoOf(keys, cond), ctxOf([DK.D1, DK.DN_COMBINED, DK.L10], { d1Hook: () => ({ status: 'MATCH', detail: {} }) }),
+        { baseline: () => baselineRow(keys), overlay: (h) => { hooks.push(h); return row('UNRESOLVED', null); } });
+    assert.ok(hooks.length > 0);
+    for (const h of hooks) if (h) assert.equal(h({ op: 'brightness', target: 'tai_bach', star: 'thien_tuong', grades: ['M'] }, 'condition', '/c', { normalized: { palaces: [] } }), undefined);
 });
 
 // ---- simulated merge to main: the real trusted-base adapter on an isolated synthetic Git history --------------------------------------
