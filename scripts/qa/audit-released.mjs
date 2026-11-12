@@ -239,7 +239,7 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
  for(const d of revised)add('INFO','main-parity',d.id,`revised since main via recorded REVISIONS successor ${d.from.slice(0,12)} -> ${d.to.slice(0,12)}`);
 
  // Witnesses (executor + HTTP) over the frozen grid.
- const witness={grid:{charts:0,sha256:GRID_SHA256},leakNeedles:[...needles.values()].reduce((n,l)=>n+l.length,0),boilerplate,leaks:0,servedUnknown:0,servedMismatch:0,extension:0,selections:0,supportingCells:0,controls:0,skipped:fast};
+ const witness={grid:{charts:0,sha256:GRID_SHA256},leakNeedles:[...needles.values()].reduce((n,l)=>n+l.length,0),boilerplate,leaks:0,servedUnknown:0,servedMismatch:0,extension:0,selections:0,supportingCells:0,withheldSupportingRecords:0,withheldOnlyCells:0,controls:0,skipped:fast};
  if(!fast){
   const {createApp}=await load('backend/src/app.js');
   const {validateChartInput}=await load('backend/src/engine/chartInput.js');
@@ -285,8 +285,20 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
   const {getStarById}=await load('backend/src/engine/starCatalog.js');
   const isMain=id=>getStarById(candOf.get(id).publicContent.starId)?.category==='chinh_tinh';
   const selOf=id=>({starId:candOf.get(id).publicContent.starId,palaceId:candOf.get(id).publicContent.palace});
-  const supportingCells=[...new Map(released.filter(id=>!isMain(id)).map(id=>[`${selOf(id).starId}:${selOf(id).palaceId}`,selOf(id)])).values()];
-  witness.supportingCells=supportingCells.length;
+  // Withheld records have no artifact publicContent; their (star, function palace) comes from the effective packet record.
+  const withheldSel=id=>{const c=pkt.get(id)?.publicContent;return c&&typeof c.starId==='string'&&typeof c.palace==='string'?{starId:c.starId,palaceId:c.palace}:null;};
+  const cellKey=s=>`${s.starId}:${s.palaceId}`;
+  const cellMap=new Map(released.filter(id=>!isMain(id)).map(id=>[cellKey(selOf(id)),selOf(id)]));
+  const releasedCellCount=cellMap.size;
+  for(const id of withheld){
+   const s=withheldSel(id);
+   if(!s){if(pkt.get(id))add('HIGH','witness',id,'withheld record has no star/palace in the effective packet; its cell cannot be requested');continue;}
+   if(getStarById(s.starId)?.category==='chinh_tinh')continue;
+   witness.withheldSupportingRecords++;
+   if(!cellMap.has(cellKey(s)))cellMap.set(cellKey(s),s);
+  }
+  const supportingCells=[...cellMap.values()];
+  witness.supportingCells=supportingCells.length;witness.withheldOnlyCells=supportingCells.length-releasedCellCount;
   // The public response serving the record's star and palace, through the route the product serves that record by.
   const witnessResponse=async(id,input)=>{
    if(!isMain(id))return postSelection(input,selOf(id));
@@ -299,7 +311,8 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    const out=JSON.parse(res.text);
    if(out.formations?.availability!=='withheld'||out.synthesis?.availability!=='withheld')add('HIGH','http','*',`formations/synthesis not withheld for ${JSON.stringify(input)}`);
    scan(input,out,'grid');
-   // Every supporting (star, palace) cell is requested on every grid chart, placed there or not: a serve without the star is still caught.
+   // Every supporting (star, palace) cell of a released or withheld record is requested on every grid chart, placed there or not:
+   // a serve without the star is still caught, and anything served for a withheld-only cell is served-unknown or a leak.
    for(const sel of supportingCells){const hs=await postSelection(input,sel);if(hs)scan(input,hs,'grid selection');}
   }
   const gridFirst=new Map(first);
@@ -385,14 +398,14 @@ export function renderReport(a,{auditBase,mainSha}){
   '4. Provenance: every `sourceRef` span re-reads from the repository at its recorded lines with the recorded sha256; relation files and clause hash resolve; ledger `sourceAuthentication` is consistent with the public disclosure.',
   '5. Declared decisions: every `servedUnder` decision is active in the domain capability at the runtime accepted base and its adoption record sha256 is pinned.',
   '6. Witness: a real chart on the frozen grid (else a deterministic extension search, then for supporting-star records the committed supporting-star engine-control charts, reported as MEDIUM) for which the public HTTP response serves the record (main-star records: the chart batch route `POST /api/released-interpretations/v3/chart`; supporting-star records: the single-selection route `POST /api/released-interpretations/v3` with the star and function palace of the record, requested on every grid chart) and the canonical executor returns APPLIES (`APPLIES_UNDER_CONVENTION` lifted by exactly the declared decisions for declared records). Every served item must equal a released artifact record.',
-  '7. Withheld text: no string of a WITHHELD record (including sentences and Han clauses) appears in any HTTP response over the grid, nor in any released record\'s served text. Strings present in 3 or more released records (disclosure and attribution boilerplate) are excluded as needles.',
+  '7. Withheld text: no string of a WITHHELD record (including sentences and Han clauses) appears in any HTTP response over the grid (the chart batch route, plus the single-selection route for the star and function palace of every released and every withheld supporting-star record, deduplicated, on every grid chart; any item served for such a cell must equal a released artifact record), nor in any released record\'s served text. Strings present in 3 or more released records (disclosure and attribution boilerplate) are excluded as needles.',
   '8. Main parity: every record released on the main commit above is present, released and unchanged, or changed only through a recorded REVISIONS successor.','');
  L.push('## Findings','');
  if(!a.findings.length)L.push('None.','');
  else{L.push('| Severity | Check | Record | Message |','| --- | --- | --- | --- |');for(const f of a.findings)L.push(`| ${f.severity} | ${f.check} | ${esc(f.record==='*'?'*':safeUnit(f.record))} | ${esc(f.message)} |`);L.push('');}
  L.push('## Withheld records','','| Unit | Reasons |','| --- | --- |',...a.withheld.map(w=>`| ${esc(w.unitId)} | ${w.reasons.join(', ')} |`),'');
  L.push('## Witness and leak scan','',
-  a.witness.skipped?'Skipped (--fast).':`- Grid charts served over HTTP: ${a.witness.grid.charts}; extension charts evaluated by the executor: ${a.witness.extension}; supporting-star cells: ${a.witness.supportingCells}; single-selection requests: ${a.witness.selections}; engine-control charts evaluated by the executor: ${a.witness.controls}`,
+  a.witness.skipped?'Skipped (--fast).':`- Grid charts served over HTTP: ${a.witness.grid.charts}; extension charts evaluated by the executor: ${a.witness.extension}; supporting-star cells: ${a.witness.supportingCells} (of which ${a.witness.withheldOnlyCells} from withheld supporting-star records only; withheld supporting-star records covered: ${a.witness.withheldSupportingRecords}); single-selection requests: ${a.witness.selections}; engine-control charts evaluated by the executor: ${a.witness.controls}`,
   `- Withheld-text needles: ${a.witness.leakNeedles} (${a.witness.boilerplate} shared-boilerplate strings excluded: present in 3 or more released records); leaks found: ${a.witness.leaks}`,
   `- Served items not in the release artifact: ${a.witness.servedUnknown}; shape mismatches: ${a.witness.servedMismatch}`,'');
  L.push('## Main parity','',a.main.checked?`Records released on main: ${a.main.released}. Unrecorded problems: ${a.main.problems}. Revised via recorded REVISIONS successor: ${a.main.detail.filter(d=>d.state==='REVISED').length}.`:'Not compared.','');
