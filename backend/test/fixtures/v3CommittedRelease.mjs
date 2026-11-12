@@ -144,7 +144,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted base does not yet carry.
-// Empty since the base moved to the #430 merge (D-8a and D-8 S1/S2): Thien Co 03a (MDC-D8/1#D8-REG) is served. The real runtime serves
+// The v1 base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the listed records cite
+// AUTHORITY_V2 decisions and stay unserved while V3_DOMAIN_AUTHORITY_V2_BASE is null. The real runtime serves
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
 export const V3_COMMITTED_UNSERVED = Object.freeze(["v3u-UDI6cGhhX3F1YW46ZGllbl90cmFjaDox", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mg", "v3u-UDI6dGhpZW5fdHVvbmc6dGFpX2JhY2g6Mw", "v3u-UDI6Y3VfbW9uOnRhdF9hY2g6MQ", "v3u-UDI6dGhpZW5fZG9uZzpkaWVuX3RyYWNoOjE", "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox", "v3u-UDI6dGhpZW5fcGh1OnBodWNfZHVjOjE", "v3u-UDI6dGhpZW5fdHVvbmc6aHV5bmhfZGU6MQ", "v3u-UDI6dGhpZW5fdHVvbmc6dHVfdHVjOjE"]);
 export const V3_COMMITTED_RUNTIME_RELEASED_COUNT = V3_COMMITTED_RELEASED.length - V3_COMMITTED_UNSERVED.length;

@@ -157,10 +157,13 @@ export const DK = Object.freeze({
 });
 
 /**
- * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). D-1 and D-3 (L-10)
- * keys reach P2 units through their existing hooks; every MDC-P2SETS/1 key authorises an explicit member encoding.
+ * Decision keys a P2 palace-family (wave 5) unit may list in `blockers` (with encodeStatus READY_PENDING_DECISION). The D-3 (L-10) key
+ * reaches P2 units through its existing hook; every MDC-P2SETS/1 key authorises an explicit member encoding. D-1 (MDC-D1-D6/1#D1) is NOT
+ * reachable: the recorded D-1 decision is Menh-scoped and leaves "DK.D1 extension to P2 palace units" UNRESOLVED
+ * (docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json scope.leftUnresolved), so a palace unit listing it fails to compile and a
+ * palace brightness leaf is never decided by D-1 (PALACE_BRIGHTNESS_NOT_DECIDED). A future palace brightness decision needs its own key.
  */
-export const P2_REACHABLE_DECISION_KEYS = Object.freeze([DK.D1, DK.L10, ...CONTRACTS.find((c) => c.contractId === 'MDC-P2SETS').decisions.map((d) => decisionKey('MDC-P2SETS/1', d.id))].sort());
+export const P2_REACHABLE_DECISION_KEYS = Object.freeze([DK.L10, ...CONTRACTS.find((c) => c.contractId === 'MDC-P2SETS').decisions.map((d) => decisionKey('MDC-P2SETS/1', d.id))].sort());
 /** Spec bound by a contract's records (M3 contracts: DECISION_SPEC). */
 export const specOf = (contract) => contract?.spec ?? DECISION_SPEC;
 

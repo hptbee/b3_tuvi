@@ -245,15 +245,21 @@ An Owner record for the same contract always wins: if both exist the contract is
 
 A record is `docs/planning/adoption/P2-SETS.adoption.json` (owner) or `P2-SETS.ai-delegated.json` (delegated). The rules are the same as for M3: the record must be pinned and must be on the trusted base. The public runtime reads authority at `V3_DOMAIN_AUTHORITY_BASE`, so a new record takes effect only after a reviewed change moves that pin to a main commit that carries it.
 
-**Unit side.** A palace-family (wave 5) source unit opts in with `encodeStatus: "READY_PENDING_DECISION"` and `blockers` set to a non-empty list of `P2_REACHABLE_DECISION_KEYS`. The allowed keys are `MDC-D1-D6/1#D1`, `MDC-D3/1#L-10` and the nine P2 keys (`p2Encoding.palacePendingDecisions`). Any other wave-5 unit with blockers fails to compile.
+**Unit side.** A palace-family (wave 5) source unit opts in with `encodeStatus: "READY_PENDING_DECISION"` and `blockers` set to a non-empty list of `P2_REACHABLE_DECISION_KEYS`. The allowed keys are `MDC-D3/1#L-10` and the nine P2 keys (`p2Encoding.palacePendingDecisions`). Any other wave-5 unit with blockers fails to compile.
+
+**D-1 palace gate.** `MDC-D1-D6/1#D1` is not P2-reachable. The D-1 record (`docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json`) is Mệnh-scoped, and its `scope.leftUnresolved` lists "DK.D1 extension to P2 palace units". The code enforces this in three places:
+- A palace unit that lists D-1 fails to compile (`PALACE_DECISION_BLOCKER_INVALID`).
+- `p2PendingOutcome` is a second guard. A unit that lists D-1 keeps its default `UNRESOLVED` evaluation with `PALACE_BRIGHTNESS_NOT_DECIDED`, even when D-1 is active. No palace overlay ever receives the D-1 hook.
+- The D-1 hook decides only brightness leaves that target `menh`. Any other target is `UNRESOLVED`. A Thái Dương leaf gets `DN_GRADE_OPEN`, because DN-COMBINED is Mệnh-scoped too, even with DN-COMBINED active. Any other star gets `PALACE_BRIGHTNESS_NOT_DECIDED`.
+
+Mệnh units are unchanged: every M3 brightness leaf targets `menh`. Deciding palace brightness needs a separate recorded decision with its own key.
 
 **Default path.** Every determinate result of such a unit is `UNRESOLVED`, with `P2_DECISION_PENDING:<keys>`.
 
 **Domain-contract path.** `domainContractBatch.p2Intrinsic` lifts the unit only when every listed key is active:
-- D-1 uses the bound J2 brightness hook.
 - L-10 runs the all-profile Tứ Hóa agreement, natal only, with the D3 guards.
 - A P2 key authorises the unit's explicit member encoding and adds no hook.
-- A listed D-1 or L-10 key with no matching leaf is refused (`P2_DECISION_NOT_USED`).
+- A listed L-10 key with no matching leaf is refused (`P2_DECISION_NOT_USED`).
 - The open-gate chart guards apply.
 
 A lifted positive is `APPLIES_UNDER_CONVENTION`, with `meta.decisions` equal to the listed keys. A negative is restored as it was. `UNRESOLVED` and `CONTESTED` are never changed.
