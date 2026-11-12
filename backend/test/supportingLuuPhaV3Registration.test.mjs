@@ -15,6 +15,8 @@ import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {calculationIdentityFromProducer} from '../src/knowledge/semantics/interpretationV3/calculationIdentity.js';
+import {assertCommittedState,SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as releasedUnits,INTERNALS,HAN} from './fixtures/supportingContextualRelease.mjs';
+import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const folder='docs/engineering/release-preparation/supporting-luu-pha-context-1/';
 const raw=readV3Inputs();assert.equal(raw.revisionProblem,null);
@@ -29,15 +31,16 @@ test('original 3 registrations preserve all 64 predecessor identities, digests, 
  for(const [i,r]of records.entries()){
   assert.equal(r.definition.unitId,ids[i]);assert.equal(validPublicContent(r.publicContent,ids[i]),true);assert.equal(r.publicContent.polarity,i===2?'favourable':'unfavourable');assert.deepEqual(r.definition.requiredCalculationIdentity,{luuHaTable:'t1-tan-bien-8-31'});
   assert.equal(r.definition.exclusion,null);assert.deepEqual(r.definition.conventions,[]);assert.deepEqual(r.definition.alternatives,[]);
-  const evaluated=evaluation.records.find(e=>e.starId===r.starId);assert.deepEqual(evaluated.reasons,['AI_NO_DECISION']);assert.deepEqual(evaluated.checks,{integrity:true,regression:true,aiVerification:false});
-  assert.deepEqual(ledger.entries.find(e=>e.starId===r.starId).aiVerification,[]);assert.deepEqual(artifact.candidates.find(c=>c.candidateId===r.starId),{candidateId:r.starId,publication:'withheld'});
+  // Registered WITHHELD (assertHistoricalRegistration above). Lưu Hà :1/:2 are now released by genuine committed approvals of this
+  // exact digest; Phá Toái :1 has no decision and stays withheld.
+  assertCommittedState({record:r,evaluation,ledger,artifact});
  }
 });
 
 test('full contexts, technical identity and exact review bundles remain bound and tamper closed',()=>{
  for(const r of records){const pin=pins.find(p=>p.unitIds.includes(r.definition.unitId)),cohort=JSON.parse(read(pin.cohort)),bundle=buildV3Bundle(r.starId,{root});
   assert.equal(bundle.contentDigest,r.contentDigest);assert.equal(bundle.sourceRevision,r.sourceRevision);assert.deepEqual(bundle.citations,r.definition.lineage.sourceRefs);
-  assert.deepEqual(bundle.currentEvaluation.reasons,['AI_NO_DECISION']);
+  assert.deepEqual(bundle.currentEvaluation.reasons,releasedUnits.includes(r.definition.unitId)?[]:['AI_NO_DECISION']);
   assert.deepEqual(bundle.citations.filter(c=>c.id.endsWith('-CONTEXT')).map(c=>[c.startLine,c.endLine]),[[1,5],[1,5]]);
   assert.equal(r.definition.requiredCalculationIdentity.luuHaTable,'t1-tan-bien-8-31');
   for(const m of r.editorialDefinition.sentenceMap)assert.deepEqual(m.sourceIds,cohort.sources.map(s=>s.id));
@@ -46,15 +49,32 @@ test('full contexts, technical identity and exact review bundles remain bound an
  assert.deepEqual(deriveSupportingLuuPhaRecords(p=>p.endsWith('.txt')?read(p).replaceAll('\n','\r\n'):read(p)),records);
  assert.match(records[0].publicContent.paragraphs.join(' '),/chết ở giữa nơi đường xá/);assert.match(records[1].publicContent.paragraphs.join(' '),/chết khi lâm bồn/);
 });
-test('actual canonical WITHHELD HTTP never calls applicability or exposes prose, private AST, source scope or reviewer material',async t=>{
- let executions=0;const runtime=createV3ReleaseRuntime(raw,read(V3_LIBRARY.paths.artifact),{root,executorFactory:()=>{executions++;throw Error('WITHHELD_EXECUTION_FORBIDDEN');}});
+test('actual canonical HTTP serves released Lưu Hà only on matching computed charts, never executes or serves withheld Phá Toái, and never exposes private material',async t=>{
+ const execute=createPublishedP2Executor(root),executed=new Set();
+ const runtime=createV3ReleaseRuntime(raw,read(V3_LIBRARY.paths.artifact),{root,executorFactory:()=>(chart,unitId,...rest)=>{executed.add(unitId);return execute(chart,unitId,...rest);}});
  const server=createApp({v3Release:runtime,publicRateLimit:{limit:1000}}).listen(0,'127.0.0.1');await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);});
  t.after(()=>new Promise(resolve=>server.close(resolve)));const url='http://127.0.0.1:'+server.address().port;
+ const internals=new RegExp(privatePattern.source.split('|').filter(p=>!/chết|dũng mãnh/u.test(p)).join('|'),'u'),phaText=records[2].publicContent.paragraphs;
  for(const f of controls)for(const starId of ['luu_ha','pha_toai']){
+  const cast=castLocalChart(f.input);
   const response=await fetch(url+'/api/released-interpretations/v3?approved=1&includeDraft=1&source=1',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:f.input,selection:{starId,palaceId:'menh'}})});
-  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.json();assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
+  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.json(),text=JSON.stringify(body);
+  assert.doesNotMatch(text,internals);assert.doesNotMatch(text,INTERNALS);assert.ok(phaText.every(p=>!text.includes(p)),f.id+': no withheld Phá Toái prose');
+  const sex=f.input.gender===1?'male':'female';
+  const matching=starId==='luu_ha'&&f.expectedNominalConjunction['luu_'+sex];
+  const expected=starId==='pha_toai'?null:cast.calendar.certainty!=='COMPUTED'?'not_evaluable':matching?'released':'no_applicable';
+  if(expected)assert.equal(body.availability,expected,f.id+':'+starId);else assert.notEqual(body.availability,'released',f.id+':'+starId);
+  assert.equal(body.interpretations.length,expected==='released'?1:0,f.id+':'+starId);
+  if(expected==='released'){
+   const record=records.find(r=>r.publicContent.starId==='luu_ha'&&r.definition.condition.items.some(n=>n.op==='native_sex'&&n.sex===sex));
+   const other=records.find(r=>r!==record&&r.publicContent.starId==='luu_ha');
+   const [item]=body.interpretations;assert.equal(item.starId,'luu_ha');assert.equal(item.palace,'menh');
+   assert.deepEqual(item.paragraphs,record.publicContent.paragraphs);assert.ok(!text.includes(other.publicContent.paragraphs[0]),'the other-sex reading is not served');
+   assert.doesNotMatch(item.paragraphs.join(' '),HAN);assert.equal(text.split(PROVENANCE_NOTE_VI).length-1,1,f.id);
+  }else assert.doesNotMatch(text,privatePattern,f.id+':'+starId+' serves no prose');
  }
- assert.equal(executions,0);
+ assert.ok(executed.has(ids[0])&&executed.has(ids[1]),'released Lưu Hà units are evaluated');
+ assert.equal(executed.has(ids[2]),false,'withheld Phá Toái is never evaluated');
  for(const p of pins.flatMap(p=>[p.cohort,p.units,...JSON.parse(read(p.cohort)).sources.map(s=>s.path),'.b3/ai-review/v3/'+tokenOf(p.unitIds[0])+'.json']))assert.equal((await fetch(url+'/'+p)).status,404);
 });
 

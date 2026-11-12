@@ -7,6 +7,10 @@ import {readCampaignInputs, buildSupportingCampaign, serializeCampaign, verifySo
 
 const input = readCampaignInputs();
 const mutate = change => {const copy = structuredClone(input); change(copy); return copy;};
+// Supporting contextual units released by genuine committed approvals (two independent approvals each); Pha Toai :1 stays withheld.
+// The inventory reads publication from the committed V3 artifact; these expectations name the committed release state.
+const RELEASED_CONTEXTUAL = ['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2'];
+const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
 test('current 79-identity and 948-cell census is deterministic and preserves general/contextual separation', () => {
   const result = buildSupportingCampaign(input);
@@ -16,7 +20,7 @@ test('current 79-identity and 948-cell census is deterministic and preserves gen
   assert.equal(result.totals.generalReleased, input.artifact.stars.filter(row => row.publication === 'released').length);
   assert.equal(result.totals.generalRuntimeProjectedReleased, result.totals.generalReleased);
   assert.equal(result.totals.contextualCanonicalUnits, input.v3Packet.records.filter(r=>input.catalog.some(s=>s.starId===r.publicContent.starId)).length);
-  assert.equal(result.totals.contextualReleasedUnits, 0);
+  assert.equal(result.totals.contextualReleasedUnits, RELEASED_CONTEXTUAL.length);
   assert.equal(new Set(result.cells.map(cell => `${cell.starId}:${cell.palaceId}`)).size, 948);
   assert.equal(serializeCampaign(result), serializeCampaign(buildSupportingCampaign(input)));
   const target = fileURLToPath(new URL('../../docs/engineering/supporting-campaign/inventory.generated.json', import.meta.url));
@@ -30,7 +34,7 @@ test('structured source clauses locate a bounded source scope without executable
     ['pha_toai','menh'], ['luu_ha','menh'], ['thien_khong','menh'], ['giai_than','dien_trach'], ['giai_than','tai_bach']]) {
     assert.equal(cell(star,palace).sourceStatus, 'LOCATED');
     assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].predicate,cell(star,palace).canonicalUnitIds.length?'REQUIRES_EXECUTOR_VERIFICATION':'NO_REGISTERED_SUPPORTING_UNIT');
-    assert.deepEqual(cell(star,palace).releasedUnitIds, []);
+    assert.deepEqual(cell(star,palace).releasedUnitIds, releasedIn(star,palace));
     assert.equal(result.cellStatusDefinitions.execution[cell(star,palace).executionStatus].runtimeAuthorization,cell(star,palace).canonicalUnitIds.length?'NOT_EVALUATED_BY_INVENTORY':'NO_REGISTERED_SUPPORTING_UNIT');
   }
   assert.equal(result.totals.contextualSourceLocatedCells, 11);
@@ -106,7 +110,7 @@ test('bounded heading discoveries preserve groups, precise clauses and unassesse
  assert.equal(cell('giai_than','tat_ach').headingDiscovery.status,'GROUP_ONLY');
  assert.equal(cell('giai_than','dien_trach').headingDiscovery.status,'NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION');
  assert.equal(cell('giai_than','dien_trach').sourceStatus,'LOCATED');
- assert.equal(r.cells.length,948);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.equal(r.cells.length,948);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.locatedCells.push(x.headingIndex.locatedCells[0]))),/Duplicate heading cell/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.locatedCells[0][0]='tu_vi')),/Heading identity/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.headingIndex.headings.find(h=>h.kind==='GROUP').kind='INDIVIDUAL')),/heading scope/);
@@ -121,15 +125,15 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,0);assert.equal(r.totals.contextualCanonicalUnits,8);
+ assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,8);
 });
 
 
 test('private typed-source compilation remains separate from canonical registration and public release',()=>{
  const r=buildSupportingCampaign(input);assert.equal(r.totals.contextualCompiledSourceUnits,8);
  const tk=r.cells.find(c=>c.starId==='thien_khong'&&c.palaceId==='menh');
- assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,[]);
- assert.equal(r.totals.contextualCanonicalUnits,8);assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.deepEqual(tk.privateCompiledUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.canonicalUnitIds,['P2:thien_khong:menh:1']);assert.deepEqual(tk.releasedUnitIds,['P2:thien_khong:menh:1']);
+ assert.equal(r.totals.contextualCanonicalUnits,8);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });
@@ -145,7 +149,7 @@ test('Tue Cai and female Tuong source successors keep original proposal scope, t
   assert.deepEqual(claim.starIds,[star]);assert.deepEqual(claim.palaceIds,['menh']);
   assert.equal(claim.scope,'PRIVATE_SOURCE_PROPOSAL_NOT_REGISTERED');assert.equal(claim.operandBinding,'SOURCE_SCOPED_PROPOSAL_NOT_REGISTERED');
   assert.ok(claim.evidence.length>=2);assert.deepEqual(cell(star).privateCompiledUnitIds,[`P2:${star}:menh:1`]);
-  assert.deepEqual(cell(star).canonicalUnitIds,[`P2:${star}:menh:1`]);assert.deepEqual(cell(star).releasedUnitIds,[]);
+  assert.deepEqual(cell(star).canonicalUnitIds,[`P2:${star}:menh:1`]);assert.deepEqual(cell(star).releasedUnitIds,[`P2:${star}:menh:1`]);
  }
  assert.deepEqual(claims.find(c=>c.starIds[0]==='thai_tue').cohostStarIds,['hoa_cai']);
  assert.deepEqual(claims.find(c=>c.starIds[0]==='tuong_quan').cohostStarIds,[]);
@@ -168,8 +172,8 @@ test('Luu Ha sex clauses and Luu Pha primitive share existing cells without prof
  assert.deepEqual(cell('luu_ha').privateCompiledUnitIds,['P2:luu_ha:menh:1','P2:luu_ha:menh:2']);
  assert.deepEqual(cell('pha_toai').privateCompiledUnitIds,['P2:pha_toai:menh:1']);
  for(const star of ['luu_ha','pha_toai']){
-  assert.deepEqual(cell(star).canonicalUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);assert.deepEqual(cell(star).releasedUnitIds,[]);
+  assert.deepEqual(cell(star).canonicalUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:['P2:pha_toai:menh:1']);assert.deepEqual(cell(star).releasedUnitIds,star==='luu_ha'?['P2:luu_ha:menh:1','P2:luu_ha:menh:2']:[]);
   assert.equal(cell(star).executionStatus,'REGISTERED_UNVERIFIED');
  }
- assert.equal(r.totals.contextualRuntimeAuthorized,'NOT_EVALUATED');assert.equal(r.totals.contextualReleasedUnits,0);
+ assert.equal(r.totals.contextualRuntimeAuthorized,'NOT_EVALUATED');assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
 });

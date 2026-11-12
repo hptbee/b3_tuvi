@@ -13,6 +13,8 @@ import {createV3ReleaseRuntime} from '../src/knowledge/v3Release/v3Runtime.js';
 import {castLocalChart} from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import {createApp} from '../src/app.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {assertGenuinelyReleased,INTERNALS,HAN} from './fixtures/supportingContextualRelease.mjs';
+import {PROVENANCE_NOTE_VI} from '../src/knowledge/stars/starContent.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -25,7 +27,7 @@ const controls=JSON.parse(read('docs/knowledge/research/v3-p2-supporting-giai-th
 const records=packet.records.filter(r=>tokens.includes(r.starId));
 const privatePattern=/contentDigest|sourceRevision|editorialVersion|profileId|reviewerId|reportPath|aiVerification|lineage|docs\/|P2:|v3u-|rights|05316a7e/u;
 
-test('bounded additive supporting records preserve committed peers and remain canonical WITHHELD until genuine review',()=>{
+test('bounded additive supporting records preserve committed peers and are RELEASED only by their genuine committed approvals',()=>{
  assert.deepEqual(records.map(r=>r.definition.unitId),SUPPORTING_CONTEXT_UNIT_IDS);
  assert.deepEqual(derived.evaluation.fileReasons,[]);
  const committed=JSON.parse(read(V3_LIBRARY.paths.artifact));
@@ -42,10 +44,9 @@ test('bounded additive supporting records preserve committed peers and remain ca
   assert.deepEqual(r.definition.lineage.sourceRefs.filter(s=>s.id!=='T1-GIAI-UNITS').map(s=>[s.startLine,s.endLine]),[[4,5],[1,5]]);
   assert.match(r.publicContent.paragraphs[0],/không thể giàu có lớn, của cải hay bị hao hụt/u);
   assert.doesNotMatch(JSON.stringify(r.publicContent),/quyền sử dụng|xác thực|review|AST|predicate/u);
-  const result=derived.evaluation.records.find(e=>e.starId===r.starId);
-  assert.deepEqual(result.reasons,['AI_NO_DECISION']);assert.deepEqual(result.checks,{integrity:true,regression:true,aiVerification:false});
-  assert.deepEqual(newLedger.entries.find(e=>e.starId===r.starId).aiVerification,[]);
-  assert.deepEqual(derived.artifact.candidates.find(e=>e.candidateId===r.starId),{candidateId:r.starId,publication:'withheld'});
+  // Released after two independent approvals: every committed decision approves exactly this digest.
+  assertGenuinelyReleased({record:r,evaluation:derived.evaluation,ledger:newLedger,artifact:derived.artifact});
+  assertGenuinelyReleased({record:r,ledger:newLedger,artifact:committed});
  }
 });
 
@@ -80,12 +81,19 @@ async function host(t,runtime){
  t.after(()=>new Promise(resolve=>server.close(resolve)));const url='http://127.0.0.1:'+server.address().port;
  return {url,post:(input,selection,suffix='')=>fetch(url+'/api/released-interpretations/v3'+suffix,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,selection})})};
 }
-test('actual HTTP withholds canonical unreviewed supporting prose regardless of query flags and hides source/review paths',async t=>{
+test('actual canonical HTTP serves the released prose only on matching computed charts, regardless of query flags, and hides source/review paths',async t=>{
  const runtime=createV3ReleaseRuntime(inputs,serialize(derived.artifact),{root}),h=await host(t,runtime);
- for(const fixture of controls.cases)for(const palaceId of ['dien_trach','tai_bach']){
-  const selection={starId:'giai_than',palaceId},res=await h.post(fixture.input,selection,'?approved=true&includeDraft=1&completeSourceContext=1');
+ for(const fixture of controls.cases)for(const [i,palaceId]of ['dien_trach','tai_bach'].entries()){
+  const id=SUPPORTING_CONTEXT_UNIT_IDS[i],selection={starId:'giai_than',palaceId},res=await h.post(fixture.input,selection,'?approved=true&includeDraft=1&completeSourceContext=1');
   assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
-  const body=await res.json();assert.deepEqual(body.interpretations,[]);assert.doesNotMatch(JSON.stringify(body),privatePattern);
+  const body=await res.json(),text=JSON.stringify(body);assert.doesNotMatch(text,privatePattern);assert.doesNotMatch(text,INTERNALS);
+  const expected=fixture.observed.calendarCertainty!=='COMPUTED'?'not_evaluable':fixture.expected[id]==='APPLIES'?'released':'no_applicable';
+  assert.equal(body.availability,expected,fixture.id+':'+id);assert.equal(body.interpretations.length,expected==='released'?1:0,fixture.id+':'+id);
+  if(expected==='released'){const record=records[i],[item]=body.interpretations;
+   assert.equal(item.starId,'giai_than');assert.equal(item.palace,palaceId);assert.equal(item.applicability,'APPLIES');
+   assert.deepEqual(item.paragraphs,record.publicContent.paragraphs);assert.doesNotMatch(item.paragraphs.join(' '),HAN);
+   assert.equal(text.split(PROVENANCE_NOTE_VI).length-1,1,'the canonical provenance note appears once');}
+  else assert.ok(!records.some(r=>text.includes(r.publicContent.paragraphs[0])),fixture.id+':'+id+' serves no Giải Thần prose');
  }
  for(const file of [pin.cohort,pin.units,records[0].definition.lineage.sourceRefs[0].path,'.b3/ai-review/v3/'+tokens[0]+'.json'])
   assert.equal((await fetch(h.url+'/'+file)).status,404);

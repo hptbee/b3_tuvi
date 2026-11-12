@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+  "reviewedDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-11T16:24:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph restates exactly the three predicates of the source clause (xảo trá, đa mưu, túc trí) without additions. Cited files re-hashed: §3.22 full file cde6fc18..., line 3 LF span 9612690e... and §3.36 file 7be3ba19... all match the bundle. 'Không' is bound by the §3.22 heading 'Thiên Không'; 'Đào' is bound by the same-edition §3.36 heading 'Đào Hoa ... Hồng Loan' which reuses 'Đào, Hồng'. Binding is source-scoped and plausible.",
+          "locator": "publicContent.paragraphs[0]; t1-section-3.22.txt line 3"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Source condition is Mệnh (function palace) with Không and Đào 'tọa thủ đồng cung'. Predicate and(star_present menh thien_khong, star_present menh dao_hoa) matches; no sex, brightness, branch or Thân condition is stated or invented. cautionVi correctly excludes Thân, other palaces and mere hội chiếu. §3.36 conditions are not imported.",
+          "locator": "definition.condition; publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse moral reading 'xảo trá' is kept unsoftened alongside the capacities 'đa mưu, túc trí'; valence MIXED with CHARACTER and MORALITY domains is appropriate; no net score.",
+          "locator": "publicContent.polarity; definition.attributes"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "'Theo Tân Biên, ... nguồn mô tả ...' is slightly redundant (attribution stated twice in one sentence) but accurate and natural; not a defect requiring change.",
+          "locator": "publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Shorthand-name resolution is disclosed in sourceExplanationVi and sourceDisclosureVi; the separate Không/Hồng clause is acknowledged as a distinct case in relationNoticeVi without quoting it. Single-source unit; no school dispute applicable.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution (Vân Đằng Thái Thứ Lang, Tử Vi đẩu số tân biên, §3.22 and §3.36, pages 40 and 44 of 277) matches sources.json (originalPdfPage1Based 40 and 44, pages 277). No Han characters; no rights, authentication, review or release claim in public text; short clause paraphrased, not copied at length. sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; docs/engineering/supporting-campaign/thien-khong-menh/sources.json"
+        }
+      ]
+    }
+  },
+  "summary": "Independent review of P2:thien_khong:menh:1 approves the current text. The single paragraph faithfully renders the Tân Biên §3.22 clause on Thiên Không and Đào Hoa co-seated in Mệnh, keeps the adverse 'xảo trá' with the capacities as MIXED, the typed predicate matches the source condition exactly without widening to Thân or hội chiếu, scoped name bindings are disclosed, and attribution/page numbers verify against the cited files. Only a LOW stylistic note.",
+  "provenanceEvidence": "Independent Claude Code subagent review of v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox at digest b049547913e0, bundle read only, session 8790cfec-8b1d-421f-ba87-40639a727cd0, model identity self-reported, no API request id available",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

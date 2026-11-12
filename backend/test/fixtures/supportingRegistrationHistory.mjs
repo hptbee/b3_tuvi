@@ -2,6 +2,8 @@
 // These pins confer no editorial approval or source authentication.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {V3_COMMITTED_RELEASED} from './v3CommittedRelease.mjs';
+import {assertCommittedState} from './supportingContextualRelease.mjs';
 const artifactPath='backend/src/knowledge/v3Release/v3-release.v1.json';
 const ledgerPath='docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json';
 export const committedJSON=(root,commit,file)=>JSON.parse(execFileSync('git',['show',`${commit}:${file}`],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}));
@@ -40,16 +42,18 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
  assert.equal(own.length,8);assert.equal(new Set(own.map(row=>row.starId)).size,8);
  const oldLedger=committedJSON(root,supporting,ledgerPath).entries;
  const oldOwn=oldLedger.filter(row=>own.some(pin=>pin.starId===row.starId));assert.equal(oldOwn.length,8);
- containsExact(oldOwn,ledger,'starId');
+ // Their registered identity (digest, source and editorial version) is unchanged; only the AI decisions were added since.
+ assert.equal(new Set(ledger.map(row=>row.starId)).size,ledger.length,'duplicate starId');
+ for(const old of oldOwn)assert.deepEqual(identity(ledger.find(row=>row.starId===old.starId)),identity(old),old.starId);
  for(const pin of own){
   assert(!mainLedger.some(row=>row.starId===pin.starId));
   const record=packet.find(row=>row.starId===pin.starId);assert.deepEqual(identity(record),identity(pin));
   assert.equal(record.definition.unitId,pin.unitId);
-  assert.deepEqual(ledger.find(row=>row.starId===pin.starId).aiVerification,[]);
-  assert.deepEqual(artifact.candidates.find(row=>row.candidateId===pin.starId),{candidateId:pin.starId,publication:'withheld'});
+  // Seven of the eight are now released by genuine committed approvals of this exact digest; Pha Toai stays withheld.
+  assertCommittedState({record,ledger:{entries:ledger},artifact});
  }
  const expected=[...mainLedger.map(row=>row.starId),...own.map(row=>row.starId)].sort();
  for(const rows of [packet,ledger])assert.deepEqual(rows.map(row=>row.starId).sort(),expected);
  assert.deepEqual(artifact.candidates.map(row=>row.candidateId).sort(),expected);
- assert.equal(artifact.candidates.filter(row=>row.publication==='released').length,106);
+ assert.equal(artifact.candidates.filter(row=>row.publication==='released').length,V3_COMMITTED_RELEASED.length);
 }
