@@ -14,6 +14,7 @@ import {inspectAuthority, activeDecisions} from '../src/knowledge/semantics/doma
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
 import {aiFixtureTexts} from './fixtures/aiReleaseFixtures.mjs';
+import {V3_COMMITTED_UNSERVED} from './fixtures/v3CommittedRelease.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const D8A = 'MDC-D8A/1#D8A-SOLO';
@@ -108,12 +109,15 @@ test('committed runtime: declared records are authorized only with an owner capa
     assert.deepEqual(DECLARED.filter(id => !releasedDeclared.includes(id)), ['M3:menh:that_sat:19']);
     // The real pinned base (merge of #430) carries D-8a and D-8 S1/S2: every released declared record, Thien Co 03a (D8-REG) included, is authorized.
     assert.deepEqual([...activeDecisions(capability)].sort(), [D8REG, D8A].sort());
-    assert.equal(on.releasedCount(), released);
+    // Released records citing AUTHORITY_V2 decisions are never served while V3_DOMAIN_AUTHORITY_V2_BASE is null.
+    const unservedV2 = V3_COMMITTED_UNSERVED.filter(id => releasedRows.some(c => c.candidateId === id));
+    assert.deepEqual(unservedV2, [...V3_COMMITTED_UNSERVED], 'every listed unserved record is released in the artifact');
+    assert.equal(on.releasedCount(), released - unservedV2.length);
     // The previous pin (D-8a only) still drops the D8-REG record: it is honoured only from a base that carries its adoption record.
     const prior = createV3ReleaseRuntime(inputs, artifactText, {root, domainAuthority: (r, n) => loadPublishedDomainAuthority(r, n, 'b2fe16ff473ddc32d0e680a6d1e5101077cd2efb')});
-    assert.equal(prior.releasedCount(), released - 1);
+    assert.equal(prior.releasedCount(), released - unservedV2.length - 1);
     // Without the capability the declared records are dropped, so no selection becomes undetermined because of them.
-    assert.equal(off.releasedCount(), released - releasedDeclared.length);
+    assert.equal(off.releasedCount(), released - unservedV2.length - releasedDeclared.length);
     // Thien Co 03a (D8-REG) is served on the real base exactly on its literal APPLIES witness; its UNRESOLVED and negative witnesses never serve it.
     const co = releasedRows.find(c => c.candidateId === tokenOf('M3:menh:thien_co:03a'));
     assert.ok(co);
