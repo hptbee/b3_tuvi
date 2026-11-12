@@ -396,6 +396,18 @@ export const integrationTests = [
     'test/unifiedEvidenceV2Regression.test.mjs'
 ];
 
+// B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA
+// orchestrator (scripts/qa/run-parallel.mjs) runs `pooled` beside its other jobs and `serial` (the serialTests above plus the final
+// checks) alone afterwards, so wall-clock assertions never compete with other jobs. The two phases partition the registry exactly;
+// each phase writes its own execution evidence for its own subset, and the orchestrator checks both against the full inventory.
+export const testPhases = Object.freeze(['all', 'pooled', 'serial']);
+export function filesForPhase(list, phase = 'all', alone = serialTests) {
+    if (!testPhases.includes(phase)) throw new Error(`Invalid B3_TEST_PHASE: ${phase}`);
+    if (phase === 'all') return [...list];
+    const exclusive = new Set(alone);
+    return list.filter(file => (phase === 'serial') === exclusive.has(file));
+}
+
 const checks = [
     ['node', ['--check', 'src/scripts/migrate.js']]
 ];
@@ -497,13 +509,15 @@ const files = mode === 'unit'
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const jobs = jobCount(process.env.TEST_JOBS);
-    if (process.env.B3_TEST_EXECUTION_REPORT) executionEvidence = createExecutionEvidence({ registry: files,
+    const phase = process.env.B3_TEST_PHASE || 'all';
+    const phaseFiles = filesForPhase(files, phase);
+    if (process.env.B3_TEST_EXECUTION_REPORT) executionEvidence = createExecutionEvidence({ registry: phaseFiles,
         mode: jobs === 1 ? 'serial' : 'concurrent', reportPath: process.env.B3_TEST_EXECUTION_REPORT });
-    if (jobs === 1) for (const file of files) run('node', [file]);
+    if (jobs === 1) for (const file of phaseFiles) run('node', [file]);
     else {
         const alone = new Set(serialTests);
         const timings = process.env.B3_TEST_TIMINGS_REPORT ? new Map() : null;
-        const pooled = orderByDuration(files.filter(file => !alone.has(file)), loadDurations());
+        const pooled = orderByDuration(phaseFiles.filter(file => !alone.has(file)), loadDurations());
         const failed = await runPool(pooled, jobs, process.stdout, executionEvidence, timings, {continueOnFailure});
         if (timings && (!failed || continueOnFailure)) fs.writeFileSync(process.env.B3_TEST_TIMINGS_REPORT, `${JSON.stringify({ schema: 'b3.test-durations/1', unit: 'ms', files: Object.fromEntries([...timings].sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 2)}
 `);
@@ -511,9 +525,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             if (continueOnFailure) collectedFailure ??= failed;
             else { executionEvidence?.finishRun({ exitCode: failed.code }); console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
         }
-        for (const file of files.filter(file => alone.has(file))) run('node', [file]);
+        for (const file of phaseFiles.filter(file => alone.has(file))) run('node', [file]);
     }
-    if (mode === 'all' || mode === 'ci') {
+    if ((mode === 'all' || mode === 'ci') && phase !== 'pooled') {
         for (const [command, args] of checks) run(command, args);
     }
     executionEvidence?.finishRun({ exitCode: collectedFailure?.code ?? 0 });
