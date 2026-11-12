@@ -6,13 +6,14 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {V3_LIBRARY,readV3Inputs} from '../../../../backend/scripts/buildV3Release.mjs';
 import {readRevisions} from '../../../../backend/scripts/buildStarRelease.mjs';
+import {revisionFileNumber} from '../../../../backend/src/knowledge/stars/recordRevisions.js';
 import {V3_LIBRARY_ID,EDITORIAL_FIELDS,digestOf} from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import {aiReportPath} from '../../../../backend/src/knowledge/stars/aiReleasePolicy.js';
 const ROOT=fileURLToPath(new URL('../../../../',import.meta.url));
 const NAME='REVISIONS-16.json';
 const OUT=ROOT+'docs/knowledge/releases/v3-interpretation-units/revisions/'+NAME;
-// Base = the effective packet under every earlier revision file (this file excluded), so the base digests are current.
-const earlier=Object.fromEntries(Object.entries(readRevisions(V3_LIBRARY,ROOT)).filter(([k])=>!k.endsWith('/'+NAME)));
+// Base = the effective packet under every revision file numbered below this one, so later files never move the base.
+const earlier=Object.fromEntries(Object.entries(readRevisions(V3_LIBRARY,ROOT)).filter(([k])=>revisionFileNumber(k.split('/').pop())<16));
 const inputs=readV3Inputs(V3_LIBRARY,ROOT,{revisions:earlier});
 if(inputs.revisionProblem)throw Error(inputs.revisionProblem);
 const base=JSON.parse(inputs.packet);
