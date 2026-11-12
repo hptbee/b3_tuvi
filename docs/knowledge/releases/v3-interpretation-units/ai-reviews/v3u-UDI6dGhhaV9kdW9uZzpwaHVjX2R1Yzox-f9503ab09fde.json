@@ -1,0 +1,95 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVjX2R1Yzox",
+  "reviewedDigest": "f9503ab09fde4552bcccf1564c85f3ad46a921b71f7bff304e85e1acbbb8bf26",
+  "profileId": "claude-opus-editorial",
+  "model": "claude-opus-5-5",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-12T17:58:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "paragraphs; exclusionVi",
+          "text": "The paragraph 'mang trung phát phúc' (bận rộn mà được phúc) matches J2:792 '太陽忙中發福'. The tail quote 'gia Dương Đà Hỏa Linh Không Kiếp Kỵ Hao, chung thân bất mỹ chi luận' matches J2:793, in the source order 忌耗. The supporting-star adverse clauses J2:806-814 (文昌 陷地遇羊陀…, 左輔/右弼/祿存 見羊陀火鈴空劫, 擎羊/陀羅 陷, 火星, 鈴星) are summarised correctly and match the encoded arms. Nothing is copied at length."
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi; definition.condition",
+          "text": "The solo gate host_stars(phuc_duc,[thai_duong],exact) and the branches Tý, Thìn, Tỵ, Ngọ, Tuất, Hợi are correct for a solo Thái Dương (the pairs sit at Sửu/Mùi, Dần/Thân, Mão/Dậu). The text now presents the gate as the case where every SCOPE-1 reading agrees, not as a source condition. No age or brightness condition is invented for the opening; the text says the clause states none."
+        },
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi, opposite-palace sentence",
+          "text": "The text says that when the listed stars sit only in the opposite palace, the result is undetermined and the reading is not shown. The definition targets only phuc_duc. The HOST_PLUS_OPPOSITE alternative for B3-ADJ-v1-016 supports that behaviour. The runtime evaluation itself cannot be verified from this bundle."
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The favourable polarity of 忙中發福 is kept without amplification. The adverse tail 終身不美 keeps its full strength ('trọn đời không tốt đẹp'), and the text says it is kept, not dropped. cautionVi says the reading does not erase other readings, including adverse ones."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "locator": "exclusionVi, '(sao nào có mặt sẽ được nêu tên khi hiển thị)'",
+          "text": "The parenthetical says the matched Hao star 'will be named when displayed'. This favourable reading is withheld whenever a Hao star is present, so this text never appears alongside a matched Hao star. The sentence does not misstate the gate, but it reads slightly incoherently in this context. It comes from the packet's matched-member disclosure requirement."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "locator": "conditionVi; relationNoticeVi; exclusionVi",
+          "text": "Both MEDIUM findings from the prior rejection are resolved. Open SCOPE-1 is now shown neutrally: the replace, both-apply and direction-dependent readings are named, it is stated as undecided, and the solo-only offering is explained. EX-1 is now disclosed: the tail directly follows the women's clause, and the alternatives (women's clause only, or no effect on the opening) are named. The 忌耗 two-star reading, HAO-A versus HAO-B (Đại Hao only), Phá Quân not counted as 耗, the Tứ Hóa table outside Juan 2, the Canh-stem dispute left undetermined, and the minority 忌 = Đà La reading are all disclosed."
+        },
+        {
+          "severity": "INFO",
+          "text": "The CO-1 REPORT_BOTH and R-GRADE REVISION_1 alternatives are not named in the text. Every supporting-star arm requires a malefic in Phúc Đức, so under the chosen EX-1 these arms are subsumed by the six-malefic arm. Under the EX-1 alternatives, the text already says the reading is withheld because the readings differ. These alternatives are therefore not decisive for what the reader sees."
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "There is no medical, mortality or fertility claim, no scientific framing and no certain prediction. cautionVi says this is a classical reading, not a guarantee. The scope is limited to phúc phần and an vui, with no claim about the whole chart."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "The attribution to Tử Vi Đẩu Số Toàn Thư, quyển 2 (iztro transcription), Thái Dương entry of the Phúc Đức section, is correct. The public text contains no internal codes. Source authentication and rights stay UNRESOLVED and neither is claimed. The text makes no claim about reviewers or rights."
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Revision 1 (digest f9503ab09fde) resolves the prior rejection of 5c0a6e5416dd. conditionVi and relationNoticeVi now present SCOPE-1 as undecided and name the replace, both-apply and direction-dependent readings, and the reading is offered only for a solo Thái Dương, where all readings agree. exclusionVi now discloses that the J2:793 tail directly follows the women's clause and names the alternatives where it does not reach the opening; under the reading used here the reading is withheld, and where readings differ it is not shown. 忌耗 is read as two stars. The text is faithful to J2:792-793 and J2:806-814. Favourable polarity is kept, and the adverse tail keeps its full strength ('trọn đời không tốt đẹp'). The Vietnamese is accurate. The Hao, Kỵ, Tứ Hóa (Canh) and opposite-palace disputes are disclosed. There is no certain or medical prediction, attribution is correct, and rights and authentication remain UNRESOLVED. Two LOW findings remain. First, the opposite-palace runtime behaviour cannot be verified from this bundle. Second, the parenthetical saying the matched Hao star 'will be named when displayed' is slightly incoherent, since this reading is withheld whenever a Hao star is present.",
+  "provenanceEvidence": "Fresh Claude Code subagent session, model claude-opus-5-5, profile claude-opus-editorial, no authoring context. Only files in the review directory were read; sha256sum -c MANIFEST.txt all OK: 8fd072c3ab4dad43 bundle.json (publicContent, definition, editorialDefinition, citations, rubric, servingRules, reportTemplate); b824c61e1bdec55e derived-juan2.txt (lines 788-816); 87c7cae61c1ce108 P1 conventions.json (SCOPE-1, EX-1, CO-1, R-GRADE, rewrite glossary); 0f1fdae103c8f07d phuc-duc-units-d2.json (grep for unit rules/HAO); 557dbe290c9ce055 P2-SETS v2 record; 8463dc50f55ab351 M3-D3 v2 record (grep L-10); ec54d07a5c660ee1 P6 contract; 74636d5bf3fa1fd7 prior AI review 5c0a6e5416dd; cf165d06b829a9a2 editorial policy and 37506bc65978ea04 release governance (grep); e269428566242f34 relations.json and 57157f09ce3b0bac p2-conventions.json hash-verified only. API request ids are not visible in this session.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
